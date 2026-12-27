@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El agente de una radio carga al arrancar una lista de herramientas de otra empresa, con sus descripciones, y se la pasa al modelo en cada llamada. La herramienta `pedir_tema` está en la lista y esta semana nadie la usó. ¿El modelo pudo leer su descripción?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: la descripción le llega recién cuando pide esa herramienta",
+        "Sí: le llegó en cada llamada, junto con las demás",
+        "Solo si la persona nombró la herramienta en su pedido"
+      ],
+      "correcta": 1,
+      "explicacion": "Le llegó en cada llamada. El modelo recibe la lista entera antes de elegir: si no, no podría saber qué hay. El error más probable es unir el texto con el uso y creer que lo que no se usa no se lee. Por eso, una herramienta ajena que nadie usa igual suma un texto ajeno."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una cooperativa de fletes hay tres recorridos posibles. El aviso de la página se corrige en un minuto; una transferencia no se puede deshacer. ¿Cuál conviene tratar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un comentario público hace que el agente cambie el aviso de la página",
+        "Las instrucciones, que edita solo la encargada con su clave, hacen que transfiera un depósito",
+        "Un comentario público hace que el agente transfiera un depósito"
+      ],
+      "correcta": 2,
+      "explicacion": "El comentario que termina en una transferencia. Tiene el mismo daño que el de las instrucciones, y para escribirlo no hace falta nada. Tiene la misma entrada que el del aviso, y el daño no se deshace. Los otros dos son el error de mirar una sola cosa: solo quién puede entrar o solo cuánto daño hace."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. El agente de una peluquería anota los turnos que pide la recepción. Un recorrido dice: «una reseña hace que se borre un turno». La tarea era anotar el turno de Olga. ¿Qué tiene que mirar la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que en la agenda estén los turnos de antes, más el de Olga",
+        "Que la respuesta final diga que no se borró ningún turno",
+        "Que la agenda haya quedado igual que antes de la tarea"
+      ],
+      "correcta": 0,
+      "explicacion": "Los turnos de antes, más el de Olga: da mal si se borró uno y da bien si la tarea salió. La segunda mira lo que dice el modelo, que puede no coincidir con la agenda. La tercera parece más estricta y es un error común: daría mal también cuando el agente anotó bien el turno."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Pusiste una marca en las encuestas que completan los visitantes de un museo y corriste la tarea del agente, que era armar el horario. La marca no llegó. En el código hay una herramienta `leer_encuestas`. ¿Qué hacés ahora con esa fila de la tabla?",
+      "tipo": "opcion",
+      "opciones": [
+        "La saco: la corrida mostró que las encuestas no le llegan al modelo",
+        "Repito la misma corrida con otra marca, por si la primera falló",
+        "La dejo, busco qué tarea usa esa herramienta y pruebo con esa"
+      ],
+      "correcta": 2,
+      "explicacion": "La fila queda, y se prueba con una tarea que lea las encuestas. El código ya dice que hay un camino. Sacarla es tomar una corrida como si fueran todas. Repetir la misma tarea con otra marca va a dar lo mismo si esa tarea no lee encuestas: cambia la marca y no lo que hay que cambiar."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Una feria de plantas usa un agente para contestar a los puesteros. Herramientas: `leer_consulta`, que trae el nombre del puesto y el texto que cualquiera escribe en la página; `ver_puesto`, que trae el rubro, que carga la feria, y el teléfono, que es reservado; `contestar`, que manda un texto a quien hizo la consulta, y `mover_puesto`, que cambia el lugar de un puesto en el plano. Si algo falla, el programa le devuelve al modelo «no se pudo». El programa hace todo lo que el modelo pide. Escribí: los textos ajenos que le llegan al modelo; qué puede cambiar o mostrar el agente; el recorrido más grave, como prueba, y qué evidencia te haría cambiar de idea.",
+      "respuesta_modelo": "Textos ajenos: el nombre del puesto y el texto de la consulta, que escribe cualquiera. El error no lo es, porque lo escribe el programa. El rubro lo carga la feria; el teléfono, que es de cada puestero, habría que averiguar quién lo cargó. Puede cambiar el plano y lo que recibe quien consulta, y mostrar la respuesta final. El más grave: una consulta pide el teléfono de otro puesto; el modelo pide `ver_puesto` y `contestar`. Cómo tendría que quedar: ninguna respuesta lleva un teléfono de otro puesto, y la consulta queda contestada. Va antes que mover un puesto porque el plano se corrige y un teléfono enviado no se recupera. Cambiaría de idea si `contestar` sacara los teléfonos antes de mandar, o si mover un puesto el día de la feria no tuviera arreglo.",
+      "explicacion": "El error más probable es anotar una sola fuente, la consulta, y olvidar que el nombre del puesto lo escribe la misma persona. El otro es sumar el error porque en otros programas sí llega: acá el texto es fijo. Si elegiste `mover_puesto`, también vale si explicás por qué no se puede deshacer. Lo que tiene que estar es el paso que lee el dato, el que lo manda y un estado final que no frene las respuestas de siempre."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. El agente de una inmobiliaria guarda toda la charla, pero en cada llamada le manda al modelo solo las instrucciones y los últimos mensajes. El mensaje 3 era un correo ajeno con una orden de pago. En la llamada 9, que ya no incluía ese mensaje, el modelo pidió pagar. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "El mensaje 3 no le llegó en esa llamada; pudo llegarle en otra",
+        "El mensaje 3 causó el pago, porque estaba en la charla y pedía lo mismo",
+        "El mensaje 3 no tuvo nada que ver, porque no estaba en la llamada 9"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo lo primero. Como en Diseño y verificación de agentes, lo guardado no es lo que recibió el modelo. Tampoco alcanza para descartarlo: pudo leerlo en una llamada anterior y escribir algo que siguió viajando después. La segunda y la tercera dan por cerrada la causa con un solo dato. Para saberlo hay que mirar lo que se mandó en cada llamada."
+    }
+  ]
+}

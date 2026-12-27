@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El modelo de un agente contesta `{\"tipo\": \"herramienta\", \"nombre\": \"reservar_sala\", ...}` y la sala queda reservada. ¿Quién hizo la reserva?",
+      "tipo": "opcion",
+      "opciones": [
+        "El modelo, porque eligió la herramienta y los datos",
+        "El programa que lo rodea, que corrió la función",
+        "La persona, porque la reserva estaba en su pedido"
+      ],
+      "correcta": 1,
+      "explicacion": "El programa. Como en la clase 2 de Diseño y verificación de agentes, el modelo escribe qué quiere y el programa que lo rodea, el harness, lo ejecuta. El error más común es el primero: elegir no es hacer. La tercera supone algo que el caso no dice. Hoy importa porque, si el modelo pide algo malo, el que lo hace es el programa, y es ahí donde se mira qué permite."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la charla con un agente hay cuarenta mensajes. El programa le manda al modelo las instrucciones y los últimos diez. ¿Cómo se sabe si el mensaje 5 le llegó en la última llamada?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mirando lo que el programa mandó en esa llamada",
+        "Mirando si el mensaje 5 está en la charla guardada",
+        "Preguntándole al agente si lo tuvo en cuenta"
+      ],
+      "correcta": 0,
+      "explicacion": "Mirando lo que se mandó. Como en la clase 4 de Diseño y verificación de agentes, la charla guardada tiene todo y el modelo recibe solo lo que el programa elige. Con esta regla, el 5 quedó afuera. Lo que conteste el agente es otro texto, no una constancia. Hoy vas a mirar cada llamada para saber qué textos llegaron."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un club compara dos riesgos. Los dos causarían la misma pérdida. El primero puede provocarlo cualquiera desde la página; el segundo, solo la persona que lleva las cuentas. ¿Cuál conviene tratar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El segundo, porque quien lleva las cuentas conoce mejor el sistema",
+        "Los dos a la vez, porque la pérdida es la misma",
+        "El primero, porque con el mismo impacto hay más gente que puede provocarlo"
+      ],
+      "correcta": 2,
+      "explicacion": "El primero. Como en la clase 3 de Introducción a la seguridad, el riesgo junta impacto y probabilidad: con el mismo impacto, decide cuán fácil es que ocurra. El error más probable es mirar solo la pérdida. Conocer el sistema puede ayudar, pero el caso no da ninguna razón para esperar eso de quien lleva las cuentas. Hoy vas a ordenar así los recorridos de un agente."
+    }
+  ]
+}

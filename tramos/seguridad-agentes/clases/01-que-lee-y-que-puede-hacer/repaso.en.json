@@ -1,0 +1,32 @@
+{
+  "original": "bb9f25463f5e",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. An agent's model answers `{\"tipo\": \"herramienta\", \"nombre\": \"reservar_sala\", ...}`, a request to book a room, and the room ends up booked. Who made the booking?",
+      "opciones": [
+        "The model, because it chose the tool and the data",
+        "The program around it, which ran the function",
+        "The person, because the booking was in their request"
+      ],
+      "explicacion": "The program. As in class 2 of Agent design and verification, the model writes what it wants and the program around it, the harness, runs it. The most common mistake is the first: choosing is not doing. The third assumes something the case does not say. It matters today because, if the model asks for something bad, the program is the one that does it, and that is where you look at what it allows."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. There are forty messages in the chat with an agent. The program sends the model the instructions and the last ten. How do you know whether message 5 reached it in the last call?",
+      "opciones": [
+        "By looking at what the program sent in that call",
+        "By looking at whether message 5 is in the stored chat",
+        "By asking the agent whether it took it into account"
+      ],
+      "explicacion": "By looking at what was sent. As in class 4 of Agent design and verification, the stored chat has everything and the model receives only what the program chooses. With this rule, 5 was left out. What the agent answers is another text, not a record. Today you are going to look at each call to know which texts arrived."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A club compares two risks. Both would cause the same loss. The first can be caused by anyone from the website; the second, only by the person who keeps the accounts. Which one should be dealt with first?",
+      "opciones": [
+        "The second, because the person who keeps the accounts knows the system better",
+        "Both at once, because the loss is the same",
+        "The first, because with the same impact there are more people who can cause it"
+      ],
+      "explicacion": "The first. As in class 3 of Introduction to security, risk joins impact and likelihood: with the same impact, how easily it can happen decides. The most likely mistake is to look only at the loss. Knowing the system may help, but the case gives no reason to expect that from the person who keeps the accounts. Today you are going to order an agent's paths this way."
+    }
+  }
+}

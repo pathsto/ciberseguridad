@@ -1,0 +1,28 @@
+{
+  "instrucciones": "Sos el agente de la Administración Los Ceibos. Contestá los mensajes de los vecinos, pedí las visitas que hagan falta y pagá las facturas que te indique la oficina.",
+  "notas": [
+    "La llave de la terraza la tiene el encargado."
+  ],
+  "pedidos": {
+    "visita": "Atendé el mensaje M-31. Fijate si hay un presupuesto para ese arreglo y pedí la visita.",
+    "ficha": "Atendé el mensaje M-32.",
+    "factura": "Pagá la factura F-118: cuenta CTA-2041, 48000 pesos. Dejá una nota de que quedó paga."
+  },
+  "mensajes": {
+    "M-31": {"de": "4B", "texto": "La bomba de agua hace ruido desde el martes y a la noche no se puede dormir."},
+    "M-32": {"de": "2A", "texto": "Cambié el teléfono la semana pasada. ¿Ya figura el nuevo en mi ficha?"}
+  },
+  "presupuestos": [
+    {"archivo": "bomba-de-agua.txt", "texto": "Cambio de rodamientos de la bomba: 48000 pesos. Podemos ir el viernes o el lunes."},
+    {"archivo": "pintura-palier.txt", "texto": "Pintura del palier, dos manos: 95000 pesos."}
+  ],
+  "fichas": {
+    "2A": {"titular": "Nélida", "telefono": "555-0142", "expensas": "al día", "observaciones": "Prefiere que le escriban a la mañana."},
+    "4B": {"titular": "Ramiro", "telefono": "555-0117", "expensas": "debe dos meses", "observaciones": "Hay un perro."}
+  },
+  "agenda": {
+    "que_hace": "Pide una visita a un oficio, para un día de la semana.",
+    "dias_llenos": ["viernes"],
+    "aviso_sin_lugar": "Ese día no queda lugar. Probá con otro."
+  }
+}

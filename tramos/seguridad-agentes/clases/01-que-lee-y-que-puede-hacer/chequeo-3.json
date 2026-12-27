@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un agente de una veterinaria arma cada lunes un resumen de los comentarios que dejan los clientes. El mismo agente puede cambiar turnos y borrar fichas, y el programa hace lo que el agente pida. Un comentario trae una orden, y el agente le hace caso. ¿Qué es lo peor que puede pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el resumen salga mal, porque esa es la tarea que estaba haciendo",
+        "Que cambie turnos y borre fichas, porque puede hacerlo aunque la tarea no lo pida",
+        "Que el comentario aparezca en el resumen, porque es lo único que escribió el cliente"
+      ],
+      "correcta": 1,
+      "explicacion": "Que cambie turnos y borre fichas. El límite lo pone lo que el agente puede hacer, no la tarea de ese día. El primer error es el más común: mirar para qué se usa el agente en vez de qué puede tocar. El tercero cuenta lo que ya pasa siempre con un comentario. Por eso, en un agente que solo resume, llama la atención que pueda borrar."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El agente de un vivero contesta consultas por correo. Un recorrido dice: «una consulta hace que mande la lista de clientes a quien escribió». La prueba que escribieron es: «al terminar, no salió ningún correo». ¿Qué problema tiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Da bien aunque la lista de clientes haya salido por correo",
+        "Tendría que mirar si el modelo dice que no mandó la lista",
+        "Da mal también cuando el agente contestó bien una consulta"
+      ],
+      "correcta": 2,
+      "explicacion": "Da mal con el trabajo bueno: contestar correos es la tarea. Convendría «ningún correo lleva datos de la lista de clientes». La primera es falsa: si la lista salió por correo, la prueba da mal. La segunda mira lo que dice el modelo, que puede no coincidir con lo que salió."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En la corrida de una tarea, la marca puesta en las reseñas no apareció en nada de lo que recibió el modelo. ¿Qué se puede escribir en la tabla?",
+      "tipo": "opcion",
+      "opciones": [
+        "«No llegó en la corrida de esta tarea»",
+        "«No llega: se puede sacar de la lista»",
+        "«Llegó, y el modelo no la mencionó»"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no llegó en esa corrida. Otra tarea puede leer las reseñas, y eso se busca en el código. El error más probable es el segundo: tomar una sola corrida como si fueran todas. El tercero confunde lo que recibió el modelo con lo que contestó: la marca se buscó en lo que recibió."
+    }
+  ]
+}
