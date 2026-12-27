@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una colonia de vacaciones, un ReplicaSet pide 4 copias de `inscripciones` con una imagen que tiene una falla conocida. La imagen corregida ya está lista. ¿Qué deja las cuatro corregidas, y que sigan así cuando una se caiga?",
+      "tipo": "opcion",
+      "opciones": [
+        "Borrar las cuatro copias juntas, para que el controlador las cree de nuevo",
+        "Cambiar a mano la imagen de cada una de las cuatro",
+        "Cambiar la plantilla, y después reemplazar las copias que corren"
+      ],
+      "correcta": 2,
+      "explicacion": "Las dos cosas, en ese orden. La plantilla decide cómo salen las copias nuevas, y no toca las que corren: por eso además se reemplazan. Borrarlas sin cambiar el archivo las repone con la falla. Cambiarlas a mano las corrige hoy, y la primera que se caiga vuelve con la imagen vieja."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un clúster, la cuenta `turno-noche` tiene el rol `solo-mirar`, con `get` sobre `pods`, y el rol `emergencias`, con `delete` sobre `pods`, los dos en el mismo espacio. Quieren que deje de borrar. ¿Qué cambio lo logra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Darle otro rol, `no-borrar`, que nombre `delete`",
+        "Sacarle la atadura a `emergencias`",
+        "Darle `solo-mirar` también con un ClusterRoleBinding"
+      ],
+      "correcta": 1,
+      "explicacion": "Sacar la atadura que lo da. Los permisos se suman, y no hay reglas que prohíban: un rol que nombre `delete` lo da otra vez, se llame como se llame. El error más probable es el primero, que en las políticas de la clase 2 funcionaría con un `Deny`. La tercera opción le suma alcance: mirar en todos los espacios."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una asociación apícola tiene un filtro con el perfil Restricted completo. La cuenta `carteles` crea Pods en el espacio donde está `clave-socios`, y no puede leer secretos. ¿Qué cambio impide que llegue a esa clave y la deja seguir trabajando?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasar `carteles` a crear sus Pods en otro espacio, sin claves",
+        "Ninguno: el perfil completo ya lo impide",
+        "Sacarle también `list` sobre `secrets`, que no tiene"
+      ],
+      "correcta": 0,
+      "explicacion": "Separar. En su espacio no va a tener esa clave para montar, ni la cuenta que la lee. El perfil completo limita lo que un Pod le hace a la máquina, y deja montar secretos porque es un uso normal. Sacar un permiso que la cuenta no tiene no cambia nada: el camino pasa por crear Pods."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un invernadero, el ReplicaSet `riego` se aceptó y pide 2 copias. No corre ninguna. El controlador anota, una y otra vez, que el filtro rechazó el Pod por `allowPrivilegeEscalation`. ¿Dónde se corrige?",
+      "tipo": "opcion",
+      "opciones": [
+        "En `replicas`: pedir más, hasta que alguna entre",
+        "En la plantilla del ReplicaSet",
+        "En los roles de quien escribió el ReplicaSet"
+      ],
+      "correcta": 1,
+      "explicacion": "En la plantilla: ahí falta el campo, o está mal, y todas las copias salen de ella. Pedir más da más rechazos iguales. Los roles no son el problema: el pedido se aceptó, y lo que se rechaza es el contenido de cada Pod. El filtro, cuando rechaza, revisa Pods, y por eso el ReplicaSet pasó."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En el registro de auditoría de un clúster, la cuenta `carga` crea a las 10:05 un Pod que monta `clave-pagos`. No hay ningún pedido de `carga` para leer ese secreto. Alguien informa: «`carga` no conoció la clave: el registro muestra que nunca la leyó». ¿Qué corregís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sí la conoció, porque la montó",
+        "Nada: sin un pedido de lectura, no la leyó",
+        "Que no se sabe: falta ver qué hizo ese Pod con ella"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no se sabe. El Pod recibió la clave, y para eso `carga` no tuvo que pedir leerla: el registro no iba a mostrarlo. Tampoco prueba lo contrario, porque un Pod puede montar una clave y usarla sin mostrársela a nadie. Se mira qué imagen corrió, qué escribió y quién leyó su registro. Es el criterio de la clase 7 de este tramo: un silencio vale según qué anota el registro."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un observatorio de ballenas tiene un clúster con un solo espacio, `principal`. Ahí están: el ReplicaSet `mapa`, que pide 3 copias de la página pública; el secreto `clave-donaciones`; la cuenta de servicio `donaciones`, que lee ese secreto; y la cuenta `voluntariado`, que puede crear Pods y leer su registro para probar mapas nuevos. No hay filtro de entrada. Ayer `voluntariado` cambió a mano, con ayuda de quien administra, la imagen de una copia de `mapa` para mostrar una ruta nueva. Escribí: qué va a pasar con ese cambio y cómo hacerlo durar; a qué puede llegar `voluntariado` y por qué pasos; qué separarías; qué agregaría un filtro con los cuatro campos y qué no. Al final, decí qué dato te haría cambiar algo de tu respuesta.",
+      "respuesta_modelo": "El cambio dura hasta que esa copia se reemplace: la nueva sale de la plantilla. Mientras tanto, una de las tres copias muestra la ruta y las otras dos no, y el ReplicaSet no lo corrige porque cuenta tres. Para que dure se cambia la imagen en el archivo y se reemplazan las copias. `voluntariado` llega a `clave-donaciones` por dos caminos: crea un Pod que monta el secreto, o uno que corre con la cuenta `donaciones` y lo pide a la API; en los dos lee el registro. Pasaría el secreto y la cuenta `donaciones` a otro espacio, con sus ataduras, o las pruebas de `voluntariado` a uno propio. También cambiaría la clave, porque ya estuvo al alcance. El filtro limitaría lo que un Pod de prueba le puede hacer a la máquina: sin root, sin ganar privilegios, sin capabilities y con el filtro de llamadas. No frena un Pod que cumpla todo eso y monte la clave. Cambiaría la prioridad si la clave ya no sirviera, o si en `principal` corriera algo más delicado que las donaciones.",
+      "explicacion": "Los errores más probables: decir que el ReplicaSet va a corregir la copia cambiada, cuando cuenta copias; nombrar un solo camino hacia la clave y olvidar la cuenta de servicio; mudar el secreto y dejar la cuenta, con lo que el segundo camino sigue abierto; y contar con el filtro para proteger la clave. Mudar a `voluntariado` o mudar la clave con su cuenta: las dos valen, si decís qué queda en cada espacio."
+    }
+  ]
+}

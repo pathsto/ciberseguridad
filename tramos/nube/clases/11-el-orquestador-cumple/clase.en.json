@@ -1,0 +1,98 @@
+{
+  "original": "3d1cf0d80890",
+  "titulo": "The orchestrator does what is written",
+  "saber_antes": [
+    "Know that a container is a process with limits, and that some have to be asked for. It is class 6 of this stage; the four that are used are recalled here.",
+    "Read a JSON file, with lists and objects inside others.",
+    "Read an `if` and a `for`, and add an element to a list in Python.",
+    "You don't need to have used Kubernetes or Docker, or to have a cluster."
+  ],
+  "entender": [
+    "Why a fix made by hand in one copy is lost, even if nobody deletes it.",
+    "Why whoever can create a Pod reaches secrets the API doesn't let them read.",
+    "What an admission filter limits, and what is only fixed by separating."
+  ],
+  "construir": {
+    "que": "A loop in Python that keeps the number of copies asked for, the permissions of five accounts separated into namespaces without stopping any task, and a filter that accepts or rejects a Pod by four fields.",
+    "comprobar": "The checker tests your loop with other numbers, follows each account's routes in your permissions file and runs Pods you haven't seen through your filter. To know whether your filter works, delete a field from a Pod that gets in: it has to reject it. If it accepts it, it looks for the bad value and doesn't demand the good one."
+  },
+  "objetivos": [
+    "Predict what a ReplicaSet does when a copy goes down, is changed by hand or its template changes.",
+    "Complete a loop that compares how many copies were asked for with how many are running.",
+    "Decide whether the API accepts a request from the roles and the bindings, and follow what else an account that creates Pods reaches.",
+    "Separate into namespaces what must not mix, without stopping anyone's work.",
+    "Complete an admission filter that also rejects what is missing, and say what it doesn't protect."
+  ],
+  "bibliografia": {
+    "k8s-controladores": {
+      "para_que": "In Spanish and in English: the desired state, the current state and the thermostat. It is read in part 2 of the practice."
+    },
+    "k8s-rbac": {
+      "para_que": "“Role and ClusterRole” and “RoleBinding and ClusterRoleBinding”: that permissions add up and where each one holds. The first section is read in part 2."
+    },
+    "k8s-rbac-practicas": {
+      "para_que": "“Listing secrets” and “Workload creation”: the extra that `list` and creating a Pod give. Also part 2."
+    },
+    "k8s-replicaset": {
+      "para_que": "“Deleting just a ReplicaSet”: that it doesn't make the Pods already running match a new template."
+    },
+    "k8s-pods": {
+      "para_que": "“Pod update and replacement”: what can be changed in a running Pod."
+    },
+    "k8s-secretos": {
+      "para_que": "The caution at the beginning: whoever creates a Pod can read the secrets in its namespace."
+    },
+    "k8s-perfiles": {
+      "para_que": "“Restricted”: the filter's four controls and the ones this class leaves out."
+    },
+    "k8s-admision": {
+      "para_que": "“Workload resources and Pod templates”: why a request can be accepted and its Pods rejected."
+    },
+    "k8s-objetos": {
+      "para_que": "“Describing a Kubernetes object”: what a file is like, and that it can also be in JSON."
+    },
+    "k8s-deployment": {
+      "para_que": "“Updating a Deployment”: how copies are gradually replaced when the template changes, which is what the class's loop doesn't do."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It's fixed now” (8 min)",
+      "texto": "Fictional case. The Red de Bibliotecas Populares Calafate, a network of community libraries, has three identical copies of its catalogue's page. A program maintains them: someone wrote “there have to be three”, and if one goes down, it creates another. Today the page showed a mistake. Nahuel Ortiz, who looks after the systems, went into one of the three, corrected it and said: “It's fixed now”. Celia Brizuela, who coordinates, asked about something else: the account «publicador» (publisher) launches programs next to the key for the backups. Nahuel answered: “It can't read secrets, so the key is safe”. What could go wrong with each of the two answers? For each one, write what you would check. Answer without looking anything up. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What is written and what there is (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What does the controller do? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Who can write it (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "How far does it get? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "A filter at the entrance (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Does it get in or not? (5 min)"
+    },
+    "practica": {
+      "titulo": "Three copies, five accounts and six files (185 min)"
+    },
+    "error": {
+      "titulo": "The dairy farm's notes (18 min)",
+      "pista": "For each note, ask yourself who creates the Pod, in which namespace and where each field comes from."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (15 min)"
+    }
+  }
+}

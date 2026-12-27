@@ -859,6 +859,61 @@
       "revisado": null
     },
     {
+      "id": "k8s-pods",
+      "titulo": "Kubernetes: Pods",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: «Pod update and replacement». Dice qué campos se pueden cambiar en un Pod que corre, y la imagen es uno.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-secretos",
+      "titulo": "Kubernetes: Secrets",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: el aviso del comienzo. Quien puede crear un Pod en un espacio puede leer cualquier secreto de ese espacio.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-admision",
+      "titulo": "Kubernetes: Pod Security Admission",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: los modos y «Workload resources and Pod templates». Al rechazar, revisa Pods y no los recursos que los crean.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-objetos",
+      "titulo": "Kubernetes: Objects in Kubernetes",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: «Describing a Kubernetes object». Los archivos suelen ir en YAML y también pueden ir en JSON.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-deployment",
+      "titulo": "Kubernetes: Deployments",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11, para profundizar. Leído: el comienzo de «Updating a Deployment». Cambiar la plantilla reemplaza las copias de a poco; cambiar la cantidad, no.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "oci-capas",
       "titulo": "OCI Image Format v1.1.1: Image Layer Filesystem Changeset",
       "autor": "Open Container Initiative",

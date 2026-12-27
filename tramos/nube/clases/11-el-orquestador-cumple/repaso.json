@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En unas termas, un contenedor se lanzó con Docker así: `User` es `10001:10001`, `CapDrop` tiene `ALL`, `SecurityOpt` tiene `no-new-privileges` y `seccomp=unconfined`, y hay un tope de memoria. ¿Qué límite perdió?",
+      "tipo": "opcion",
+      "opciones": [
+        "La cuenta, porque nadie eligió otra",
+        "Las capabilities, porque dice `ALL`",
+        "El filtro de llamadas al sistema"
+      ],
+      "correcta": 2,
+      "explicacion": "El filtro: `seccomp=unconfined` lo apaga. El error más probable es el segundo, leer `ALL` sin mirar el campo: `CapDrop` saca, así que las sacó todas. La cuenta es 10001, que no es root. Es de la clase 6 de este tramo, y hoy esos mismos límites vuelven con otros nombres."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En unas termas que usan AWS, `role/turnos` tiene una línea que le permite leer `termas-ejemplo-fichas/*` y otra que le prohíbe leer `termas-ejemplo-fichas/medicas/*`. Le suman una tercera, que le permite leer todo. ¿Puede leer una ficha médica?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí, porque ahora dos líneas lo permiten",
+        "No, porque la prohibición coincide y gana",
+        "Sí, porque la última línea es la que vale"
+      ],
+      "correcta": 1,
+      "explicacion": "No. En esas políticas, una prohibición que coincide gana siempre, sin importar el orden ni cuántas líneas permitan. Es de la clase 2 de este tramo. Tenela a mano: hoy vas a leer permisos de otro sistema, y conviene preguntar si ahí la regla es la misma."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El programa «cierre» de unas termas tiene permiso para leer y para guardar. En los últimos 30 días solo leyó. Su tarea escrita dice: «Lee los turnos cada noche y guarda el balance cada diciembre». Es marzo. ¿Qué hacés con el permiso de guardar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarlo, limitado al lugar donde va el balance",
+        "Sacarlo, porque hace 30 días que no lo usa",
+        "Cambiarlo por un permiso total, para que no falle en diciembre"
+      ],
+      "correcta": 0,
+      "explicacion": "Dejarlo, limitado. La tarea lo pide, y 30 días de registro no llegan a diciembre. El error más probable es el segundo: tomar lo que se usó por lo que hace falta. Es de la clase 3 de este tramo. Hoy también vas a achicar un acceso sin cortar el trabajo, y el cambio va a estar en otro lado."
+    }
+  ]
+}

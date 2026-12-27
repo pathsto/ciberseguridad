@@ -1,0 +1,32 @@
+{
+  "original": "27e4d2928db4",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In Kubernetes, a system that launches programs in containers, the account `prensa` (press) doesn't have permission to read stored passwords. It can launch any programs it wants, and see what they write, in the same space where those passwords are. Can it get to know them?",
+      "opciones": [
+        "No, because the system rejects it reading them",
+        "No, unless someone adds a permission",
+        "Yes, with a program that receives them"
+      ],
+      "explicacion": "Yes. It launches a Pod that has the password mounted as a file, the program writes it out and the account reads the log. Mounting it doesn't need permission to read: being able to create the Pod in that namespace is enough. If you answered no, you looked at whether the API accepts the direct request. That is true, and it is another question."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A RoleBinding in the namespace `piletas` (pools) gives the account `limpieza` (cleaning) the ClusterRole `leer-todo` (read everything). It has no other binding. Where can it read?",
+      "opciones": [
+        "In every namespace, because it is a ClusterRole",
+        "Only in `piletas`",
+        "Nowhere: that combination isn't valid"
+      ],
+      "explicacion": "Only in `piletas`. What decides where it holds is the binding, and a RoleBinding holds in its namespace. The combination is normal: it allows writing a role once and using it in several places. The most likely mistake is the first one, reading the name of the role and not that of the binding."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. The account `turnos` (bookings) has two roles in the same namespace. `no-tocar` (don't touch) gives it `get` on `configmaps`, some configuration texts. `carga` (upload) gives it `get` and `delete` on `configmaps`. Can it delete one?",
+      "opciones": [
+        "Yes, because permissions add up",
+        "No, because `no-tocar` prevents it",
+        "No, because when two roles differ the smaller one counts"
+      ],
+      "explicacion": "Yes. One role giving it is enough. In RBAC there are no rules that forbid, and the name of a role decides nothing. The most likely mistake is bringing over the rule from class 2, where a `Deny` wins: `no-tocar` has no `Deny`, because here it doesn't exist. To stop it deleting, you remove the binding of `carga` or the verb."
+    }
+  }
+}
