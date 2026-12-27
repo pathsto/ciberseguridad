@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un club de aeromodelismo usa un agente que escribe programas y los corre. Alguien pide «Ordená las fotos por fecha», y una persona aprueba ese pedido. Nadie mira el código. ¿Qué se sabe de lo que va a hacer el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que va a ordenar fotos y nada más, porque eso se aprobó",
+        "Que va a hacer algo dañino, porque nadie lo leyó",
+        "Qué se pidió: lo que hace el programa todavía no se sabe"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo qué se pidió. El código puede hacer eso, menos o bastante más. El error más común es el primero: se aprobó un texto y se ejecuta otro. El segundo va demasiado lejos, porque que nadie lo haya leído no lo vuelve dañino. Por eso el límite se pone para cualquier programa que salga, bueno o malo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un agente escribe programas y los corre en la computadora de quien lo usa. Uno de esos programas, por error, intenta abrir la carpeta de fotos personales. ¿Qué decide si lo logra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo que dicen las instrucciones que recibió el agente",
+        "Los permisos que el sistema operativo le da al programa",
+        "Lo que decía el pedido que hizo la persona"
+      ],
+      "correcta": 1,
+      "explicacion": "Los permisos que le da el sistema operativo. Cuando el programa ya está corriendo, es el sistema el que abre o no abre un archivo. Las instrucciones y el pedido influyen en qué código se escribe. Son opciones tentadoras porque son lo que uno controla con palabras. Una vez escrito el código, nadie las vuelve a leer para abrir una carpeta."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un campanario usa dos encierros para el código de su agente. El encierro A deja ver todo, menos las tres carpetas con claves. El B deja ver solo la carpeta de los horarios. En junio, alguien crea una carpeta nueva con contraseñas, y nadie toca los encierros. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Queda a la vista en A y no en B",
+        "Queda a la vista en los dos, porque nadie los actualizó",
+        "No queda a la vista en ninguno: los dos protegen claves"
+      ],
+      "correcta": 0,
+      "explicacion": "Queda a la vista en A. A nombra lo peligroso, y lo que nadie nombró pasa. B nombra lo necesario, y lo que nadie nombró no está. El segundo error supone que todo encierro sin actualizar se abre: B sigue igual de cerrado, y lo que puede pasar es que un día le falte algo. El tercero se queda con la intención de A, no con lo que dice."
+    }
+  ]
+}

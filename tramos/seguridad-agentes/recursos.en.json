@@ -120,6 +120,22 @@
     "python-json-en": {
       "titulo": "json: JSON encoder and decoder",
       "por_que": "Classes 5 and 11. It is the English edition of the same page; the reading was done in the Spanish edition."
+    },
+    "timeout-man": {
+      "titulo": "timeout(1), Debian 13 manual",
+      "por_que": "Class 14. Read in full. It says that when the time is up it sends TERM, that a program can ignore it, and what --signal and --kill-after are for."
+    },
+    "pdeathsig-man": {
+      "titulo": "PR_SET_PDEATHSIG(2const), Debian 13 manual",
+      "por_que": "Class 14. Read: the description. It says that the notice of the parent process's death is cleared in children created with fork."
+    },
+    "pid-namespaces-man": {
+      "titulo": "pid_namespaces(7), Debian 13 manual",
+      "por_que": "Class 14. Read: the part on the init process. It says that, when it ends, the kernel ends all the processes in that namespace."
+    },
+    "ubuntu-2404-notas": {
+      "titulo": "Ubuntu 24.04 LTS (Noble Numbat) release notes",
+      "por_que": "Class 14. Read: the part on unprivileged user namespaces. It explains why AppArmor limits them, which is what prevents using bwrap as is."
     }
   }
 }

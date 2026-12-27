@@ -1,0 +1,32 @@
+{
+  "original": "f4f6b76b78de",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A model aircraft club uses an agent that writes programs and runs them. Someone asks “Sort the photos by date”, and a person approves that request. Nobody looks at the code. What's known about what the program will do?",
+      "opciones": [
+        "That it will sort photos and nothing else, because that's what was approved",
+        "That it will do something harmful, because nobody read it",
+        "What was requested: what the program does isn't known yet"
+      ],
+      "explicacion": "Only what was requested. The code may do that, less, or quite a bit more. The most common mistake is the first: one text was approved and another one runs. The second goes too far, because the fact that nobody read it doesn't make it harmful. That's why the limit is set for any program that comes out, good or bad."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An agent writes programs and runs them on the computer of whoever uses it. One of those programs, by mistake, tries to open the folder of personal photos. What decides whether it succeeds?",
+      "opciones": [
+        "What the instructions the agent received say",
+        "The permissions the operating system gives the program",
+        "What the person's request said"
+      ],
+      "explicacion": "The permissions the operating system gives it. Once the program is running, it's the system that opens a file or doesn't. The instructions and the request influence which code gets written. They're tempting options because they're what you control with words. Once the code is written, nobody reads them again to open a folder."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A bell tower uses two enclosures for its agent's code. Enclosure A shows everything, except the three folders with keys. B shows only the timetable folder. In June, someone creates a new folder with passwords, and nobody touches the enclosures. What happens?",
+      "opciones": [
+        "It's in view in A and not in B",
+        "It's in view in both, because nobody updated them",
+        "It isn't in view in either: both protect keys"
+      ],
+      "explicacion": "It's in view in A. A names what's dangerous, and what nobody named gets through. B names what's needed, and what nobody named isn't there. The second mistake assumes that any enclosure left alone opens up: B stays just as closed, and what may happen is that one day it's missing something. The third goes by A's intention, not by what it says."
+    }
+  }
+}

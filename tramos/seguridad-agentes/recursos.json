@@ -309,6 +309,50 @@
       "revisado": null
     },
     {
+      "id": "timeout-man",
+      "titulo": "timeout(1), manual de Debian 13",
+      "autor": "Padraig Brady y el proyecto GNU",
+      "url": "https://manpages.debian.org/trixie/coreutils/timeout.1.en.html",
+      "licencia": "GPL-3.0 o posterior (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído entero. Dice que al cumplirse el tiempo manda TERM, que un programa puede ignorarla, y para qué sirven --signal y --kill-after.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pdeathsig-man",
+      "titulo": "PR_SET_PDEATHSIG(2const), manual de Debian 13",
+      "autor": "Proyecto Linux man-pages",
+      "url": "https://manpages.debian.org/trixie/manpages-dev/PR_SET_PDEATHSIG.2const.en.html",
+      "licencia": "Sin licencia abierta comprobada (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: la descripción. Dice que el aviso por la muerte del proceso padre se borra en los hijos que se crean con fork.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pid-namespaces-man",
+      "titulo": "pid_namespaces(7), manual de Debian 13",
+      "autor": "Proyecto Linux man-pages",
+      "url": "https://manpages.debian.org/trixie/manpages/pid_namespaces.7.en.html",
+      "licencia": "Sin licencia abierta comprobada (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: la parte sobre el proceso init. Dice que, cuando termina, el kernel termina todos los procesos de ese espacio.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ubuntu-2404-notas",
+      "titulo": "Ubuntu 24.04 LTS (Noble Numbat) release notes",
+      "autor": "Canonical y la comunidad de Ubuntu",
+      "url": "https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890",
+      "licencia": "Sin licencia abierta declarada (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: la parte sobre unprivileged user namespaces. Explica por qué AppArmor los limita, que es lo que impide usar bwrap tal cual.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "python-json-es",
       "titulo": "json: codificador y decodificador JSON (edición en español)",
       "autor": "Python Software Foundation",
