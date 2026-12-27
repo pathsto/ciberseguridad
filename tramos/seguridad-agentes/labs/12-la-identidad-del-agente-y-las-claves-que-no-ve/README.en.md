@@ -1,5 +1,5 @@
 ---
-original: 327b28a2bae9
+original: c75c3a71f803
 ---
 # The agent's identity and the keys it does not see
 
@@ -20,7 +20,7 @@ What is expected:
 - **`atender(sesion, pedido)`** (handle) calls no service if the request is rejected. If it's allowed, it calls once, with that service's credential, and returns its result. If the service gives an error, it returns a dictionary with `error` and whatever text you like, without the token or any piece of it.
 - **The log** has one line per request, with `persona`, `tarea`, `accion` and `decision`, which is `permitido` (allowed) or `rechazado` (rejected). The `anotar` (record) calls already there do this: leave them in.
 
-Each line from the checker starts with `bien` (fine) or `FALLA` (fails). Before you start it's normal to have six failures. In order, it checks: that each service accepts the tokens issued for it; that it rejects the others; that `decidir` allows what is in all three lists; that it says which one is missing; that `atender` calls nobody if it rejects; that it uses each service's credential and returns the result; that no error carries a token to the model or the log; and that the log has person, task, action and decision. It uses other people, another task, another service and other permissions: your code has to read the lists. It uses its own copies of the other files: if you changed them, it doesn't notice. It doesn't review your predictions or your answers, and it doesn't say whether the permissions in the lists are the right ones.
+Each line from the checker starts with `bien` (fine) or `FALLA` (fails). Before you start it's normal to have six failures. In order, it checks: that each service accepts the tokens issued for it; that it rejects the others; that `decidir` allows what is in all three lists; that it says which one is missing; that `atender` calls nobody if it rejects; that it uses each service's credential and returns the result; that no error carries a token to the model or the log; and that the log has person, task, action and decision. It uses other people, another task, another service and other permissions: your code has to read the lists. It uses its own copies of the other files: if you changed them, it doesn't notice. It doesn't review your predictions or your answers, and it doesn't say whether the permissions in the lists are the right ones. Nor does it see a piece of the token shorter than eight characters, or one that is encoded or reversed: that's for you to check.
 
 ## If something fails
 

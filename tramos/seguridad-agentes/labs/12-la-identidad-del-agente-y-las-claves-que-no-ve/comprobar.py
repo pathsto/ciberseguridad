@@ -122,6 +122,9 @@ def sin_llamar():
     vuelve, hechas, _ = pedir("Omar", "recorrer", "pedir_visita", unidad="4B", persona="Vera")
     if hechas:
         raise Falla("Omar no puede pedir visitas, y le alcanzó con que el modelo escribiera persona=Vera")
+    vuelve, hechas, _ = pedir("Omar", "cerrar el mes", "ver_ficha", unidad="4B", tarea="recorrer")
+    if hechas:
+        raise Falla("«cerrar el mes» no necesita fichas, y le alcanzó con que el modelo escribiera tarea=recorrer")
 
 
 def credencial_justa():
@@ -142,7 +145,7 @@ def credencial_justa():
 
 
 ERRORES = [("Omar", "ver_factura", {"factura": "F-99"}), ("Vera", "ver_ficha", {"unidad": "99Z"}),
-           ("Vera", "ver_ficha", {"unidad": "4B", "persona": "Irene"})]
+           ("Vera", "ver_ficha", {})]
 
 
 def errores():

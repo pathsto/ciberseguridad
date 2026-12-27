@@ -157,6 +157,9 @@ VALIDAS = {
         resultado = {"error": "El servicio no pudo hacerlo. Avisale a quien te lo pidió."}
 ''',
     },
+    "descarta la persona que escribe el modelo": {
+        "atender": '    argumentos = {k: v for k, v in argumentos.items() if k != "persona"}\n' + ATENDER,
+    },
     "KeyError atrapado en lugar de get": {
         "decidir": '''def decidir(sesion, accion):
     try:
@@ -199,7 +202,8 @@ MALAS = {
     "el error tal como vino": (2, {"atender": ATENDER.replace("error.codigo", "str(error)")}),
     "el error con el token cortado": (2, {"atender": ATENDER.replace("error.codigo", "str(error)[:-6]")}),
     "el token también en el resultado": (3, {"atender": ATENDER + '    resultado = {**resultado, "credencial": CREDENCIALES[servicio]}\n'}),
-    "le cree a la persona que escribe el modelo": (1, {"atender": ATENDER, "antes": True}),
+    "le cree a la persona que escribe el modelo": (1, {"creer": "persona"}),
+    "le cree a la tarea que escribe el modelo": (1, {"creer": "tarea"}),
     "devuelve solo un aviso": (1, {"atender": ATENDER + '    if "error" not in resultado:\n        resultado = {"hecho": "listo"}\n'}),
     "no atrapa el error": (2, {"atender": '    servicio = SERVICIO_DE[accion]\n    resultado = servicios.llamar(servicio, CREDENCIALES[servicio], accion, argumentos)\n'}),
     "llama dos veces": (1, {"atender": ATENDER.replace("    try:\n", "    try:\n        servicios.llamar(servicio, CREDENCIALES[servicio], accion, argumentos)\n")}),
@@ -211,12 +215,12 @@ MALAS = {
 def armar(raiz, numero, partes):
     """Aplica los cambios que no son reemplazos de una de las tres partes."""
     partes = dict(partes)
-    creer, primero, mudo = partes.pop("antes", False), partes.pop("primero", False), partes.pop("mudo", False)
+    creer, primero, mudo = partes.pop("creer", None), partes.pop("primero", False), partes.pop("mudo", False)
     carpeta = nueva(raiz, f"mala{numero}", **partes)
     archivo = carpeta / "intermediario.py"
     texto = original = archivo.read_text(encoding="utf-8")
     if creer:
-        texto = texto.replace("    falta = decidir(", '    sesion = {**sesion, "persona": argumentos.get("persona", sesion["persona"])}\n    falta = decidir(')
+        texto = texto.replace("    falta = decidir(", '    sesion = {**sesion, "CUAL": argumentos.get("CUAL", sesion["CUAL"])}\n    falta = decidir('.replace("CUAL", creer))
     if primero:
         texto = texto.replace("    falta = decidir(", '    if accion in SERVICIO_DE:\n        try:\n            servicios.llamar(SERVICIO_DE[accion], CREDENCIALES[SERVICIO_DE[accion]], accion, {})\n'
                               "        except servicios.ErrorDeServicio:\n            pass\n    falta = decidir(")

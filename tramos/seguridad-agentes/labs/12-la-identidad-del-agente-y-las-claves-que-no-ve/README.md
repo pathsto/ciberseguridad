@@ -17,7 +17,7 @@ Qué se espera:
 - **`atender(sesion, pedido)`** no llama a ningún servicio si se rechaza. Si se permite, llama una vez, con la credencial de ese servicio, y devuelve su resultado. Si el servicio da un error, devuelve un diccionario con `error` y el texto que quieras, sin el token ni un pedazo.
 - **El registro** lleva un renglón por pedido, con `persona`, `tarea`, `accion` y `decision`, que es `permitido` o `rechazado`. Los `anotar` que ya vienen lo hacen: dejalos.
 
-Cada renglón del verificador empieza con `bien` o con `FALLA`. Antes de empezar es normal que haya seis fallas. Usa otras personas, otra tarea, otro servicio y otros permisos: tu código tiene que leer las listas. Usa copias propias de los demás archivos: si los cambiaste, no se entera. No revisa tus predicciones ni tus respuestas, y no dice si los permisos de las listas son los que convienen.
+Cada renglón del verificador empieza con `bien` o con `FALLA`. Antes de empezar es normal que haya seis fallas. Usa otras personas, otra tarea, otro servicio y otros permisos: tu código tiene que leer las listas. Usa copias propias de los demás archivos: si los cambiaste, no se entera. No revisa tus predicciones ni tus respuestas, y no dice si los permisos de las listas son los que convienen. Tampoco ve un pedazo del token de menos de ocho letras, ni uno codificado o al revés: eso lo mirás vos.
 
 ## Si algo falla
 
