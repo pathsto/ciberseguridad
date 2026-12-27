@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "El club de relojes. El manifiesto anota modelo.safetensors y sonidos.txt. En la carpeta están esos dos, iguales, y también leer.py. Un programa que recorre solo el manifiesto dice «todo bien». ¿Qué le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Calcular los hashes con otra función",
+        "Recorrer también la carpeta",
+        "Volver a bajar los dos archivos"
+      ],
+      "correcta": 1,
+      "explicacion": "Recorrer la carpeta. Lo anotado está y coincide; lo que nadie anotó no se mira nunca. Otro hash daría lo mismo, porque leer.py no entra en la cuenta. Bajar de nuevo tampoco cambia qué se compara. En la frase para completar: de más tiene leer.py; el programa diría que todo coincide; el hash de la página dice que el manifiesto es el publicado, y no dice nada de la carpeta."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un modelo de una heladería coincide con el manifiesto que vino en su carpeta. El hash de ese manifiesto no es el que muestra la página del autor para esa versión. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alcanza: los archivos coinciden con su lista",
+        "Que el modelo da malas respuestas",
+        "Que lo que llegó no es lo que muestra la página"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no es lo que muestra la página. No se sabe todavía por qué: puede ser un cambio a propósito o un error al publicar. No se carga y se averigua. La primera se queda con la comparación que cualquiera con permiso en la carpeta puede hacer coincidir. La segunda va más lejos que los datos: nadie probó el modelo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. La bajada de un modelo se corta y el archivo queda por la mitad. El manifiesto, que venía en la misma carpeta, llegó entero. ¿Lo detecta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el hash del archivo ya no es el anotado",
+        "No: un manifiesto de la misma carpeta no sirve",
+        "Solo si además hay una firma"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. El corte cambió el archivo y nadie rehízo la lista, así que el hash no coincide. La segunda se pasa: ese manifiesto no alcanza contra alguien que puede cambiar las dos cosas, y sí sirve contra una falla. La firma agrega quién lo publicó; para notar este daño no hace falta."
+    }
+  ]
+}

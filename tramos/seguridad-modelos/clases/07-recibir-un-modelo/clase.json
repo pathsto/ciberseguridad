@@ -1,0 +1,160 @@
+{
+  "id": "seguridad-modelos/07",
+  "titulo": "Recibir un modelo sin ejecutar nada",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y cambiar un programa corto en Python: una lista, un diccionario, un for y un if. Correr un comando en la terminal.",
+    "Saber que un modelo entrenado se guarda como números, los pesos, y que un hash cambia si cambia el archivo, como en Criptografía aplicada. La clase recuerda las dos cosas."
+  ],
+  "entender": [
+    "Por qué cargar un archivo de modelo puede ejecutar código, y cómo mirarlo sin cargarlo.",
+    "Qué muestra un manifiesto con el hash de cada archivo, y por qué no alcanza si vino en la misma carpeta.",
+    "Por qué un archivo sin código, y que además es el publicado, puede ser igual un mal modelo."
+  ],
+  "construir": {
+    "que": "Una función que compara una carpeta con su manifiesto, una tabla con lo que detectó cada control en cinco copias y una regla de ingreso con la versión exacta.",
+    "comprobar": "Corré el verificador: prueba tu función con las cinco copias y con otros casos. Como referencia, tenés una copia intacta. Para ver un error, recorré solo el manifiesto: el archivo de más no aparece."
+  },
+  "objetivos": [
+    "Listar las instrucciones de un pickle sin cargarlo y señalar si llama a una función.",
+    "Leer la cabecera de un safetensors y calcular cuánto tiene que medir el archivo.",
+    "Comparar una carpeta con su manifiesto y detectar lo que cambió, falta o sobra.",
+    "Explicar cuándo hace falta un hash conseguido por otro camino o una firma.",
+    "Escribir una regla de ingreso con la versión exacta, y decir qué queda sin saber."
+  ],
+  "minutos": 265,
+  "bibliografia": [
+    {
+      "ref": "python-pickle-es",
+      "grupo": "base",
+      "para_que": "En español, con partes en inglés. Del comienzo sale que cargar uno ajeno puede ejecutar código; de «Pickle structure and opcodes», que un pickle es un programa; de «Interfaz de línea de comandos», la diferencia con pickletools. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "python-pickle-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés, para quien prefiera leerla entera en un idioma."
+    },
+    {
+      "ref": "python-pickletools-es",
+      "grupo": "base",
+      "para_que": "En español, con partes en inglés. Es el manual del comando que lista las instrucciones sin ejecutarlas. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "python-pickletools-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "safetensors",
+      "grupo": "base",
+      "para_que": "En inglés. «Format» describe las tres partes del archivo y avisa que los valores no se revisan. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "firma-modelos-openssf",
+      "grupo": "base",
+      "para_que": "En inglés. «What Model Signing is NOT» dice qué no garantiza una firma. Se lee en la parte 1 de la práctica. De «OMS Signature Format» sale juntar todos los archivos en una lista de hashes."
+    },
+    {
+      "ref": "owasp-suministro-2026",
+      "grupo": "base",
+      "para_que": "En inglés. De acá salen que una firma prueba origen e integridad, no que el modelo sea seguro, y que un archivo dañado puede ejecutar algo antes del error."
+    },
+    {
+      "ref": "hf-pickle",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Explica las instrucciones de un pickle con más ejemplos y cómo los busca un escáner, que puede no ver todo. Uno de sus ejemplos arma un archivo que ejecuta código: alcanza con leerlo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "¿Lo cargarías? (7 min)",
+      "texto": "Caso ficticio. Irma se ocupa de los programas de una red de ludotecas. Recibe un modelo hecho afuera: un archivo y, al lado, una nota con su hash, un resumen que cambia si cambia el archivo. Lo calcula y coincide. Quien lo manda le escribe: «Cargalo y fijate qué trae. Si no te convence, lo borrás». ¿Lo cargarías? ¿Qué te dice que el hash coincida? ¿Qué te falta saber antes de usarlo? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "¿El archivo puede ejecutar algo? (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Solo números? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "¿Es el archivo que se publicó? (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Qué mostró la comparación? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Una regla para recibir (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Qué falta antes de usarlo? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/07-recibir-un-modelo",
+      "verifica": "labs/07-recibir-un-modelo/check.sh",
+      "titulo": "Dos archivos y cinco copias (155 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El informe de marzo (17 min)",
+      "pista": "Para cada afirmación, preguntate qué dos cosas se compararon, y quién podría cambiar cada una."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

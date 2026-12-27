@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El modelo de una bicicletería memorizó números de socio. Una limpieza borra los números escritos con cifras, y ahora el canary queda último, empatado con todos. ¿Se puede prometer que no quedan datos de los socios?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el canary está para eso",
+        "No: lo escrito de otra forma puede seguir",
+        "Sí, si se usaron varios canaries iguales"
+      ],
+      "correcta": 1,
+      "explicacion": "No. El canary muestra que el modelo no distingue los números escritos como él. Un teléfono en palabras o una dirección no pasan por esa regla y hay que medirlos aparte. La primera toma una medida como si valiera para todo. Más canaries iguales miden otra vez lo mismo. Hoy vas a ver otros controles que también contestan una sola pregunta cada uno."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Alguien puede escribir en la carpeta donde una óptica guarda su modelo. No puede tocar los datos con los que se entrena. ¿Qué puede hacer sin esperar al próximo entrenamiento?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: sin los datos, el modelo no cambia",
+        "Cambiar etiquetas para que aprenda mal",
+        "Poner otro archivo en lugar del modelo"
+      ],
+      "correcta": 2,
+      "explicacion": "Poner otro archivo. El modelo guardado es un archivo, y quien escribe en su carpeta puede reemplazarlo. No hace falta entrenar nada. La primera piensa que lo único que cuenta son los datos. Cambiar etiquetas es otra etapa, y el caso dice que ahí no llega."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Dos archivos se llaman igual y miden lo mismo. Sus SHA-256 son distintos. ¿Qué sabés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el contenido no es el mismo",
+        "Que uno de los dos está dañado",
+        "Que se guardaron en fechas distintas"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el contenido es distinto: el mismo contenido da siempre el mismo hash. No dice cuál es el bueno ni si alguno está dañado; pueden ser dos versiones buenas. La fecha no entra en la cuenta. Y el nombre y el tamaño iguales no alcanzan para decir que son el mismo archivo."
+    }
+  ]
+}

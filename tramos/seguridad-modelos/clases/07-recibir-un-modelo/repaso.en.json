@@ -1,0 +1,32 @@
+{
+  "original": "4908fcc499f5",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A bicycle shop's model memorised membership numbers. A clean-up deletes the numbers written in digits, and now the canary comes last, tied with all the others. Can you promise that no members' data is left?",
+      "opciones": [
+        "Yes: that is what the canary is for",
+        "No: what is written another way may still be there",
+        "Yes, if several identical canaries were used"
+      ],
+      "explicacion": "No. The canary shows that the model cannot tell apart the numbers written the way it is. A phone number in words or an address does not go through that rule and has to be measured separately. The first option takes one measurement as if it held for everything. More identical canaries measure the same thing again. Today you will see other controls that also answer a single question each."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Someone can write to the folder where an optician's keeps its model. They cannot touch the data it is trained with. What can they do without waiting for the next training?",
+      "opciones": [
+        "Nothing: without the data, the model does not change",
+        "Change labels so that it learns wrong",
+        "Put another file in place of the model"
+      ],
+      "explicacion": "Put another file. The saved model is a file, and whoever writes to its folder can replace it. There is no need to train anything. The first option thinks that data is the only thing that counts. Changing labels belongs to another stage, and the case says they cannot reach it."
+    },
+    "rep-3": {
+      "enunciado": "Two files have the same name and the same size. Their SHA-256 hashes are different. What do you know?",
+      "opciones": [
+        "That the content is not the same",
+        "That one of the two is damaged",
+        "That they were saved on different dates"
+      ],
+      "explicacion": "That the content is different: the same content always gives the same hash. It does not say which one is the good one or whether either is damaged; they may be two good versions. The date does not enter the calculation. And the same name and size are not enough to say they are the same file."
+    }
+  }
+}
