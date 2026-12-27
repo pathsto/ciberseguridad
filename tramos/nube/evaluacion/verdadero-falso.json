@@ -1,0 +1,772 @@
+{
+  "preguntas": [
+    {
+      "id": "vf-rep-01",
+      "tipo": "opcion",
+      "enunciado": "Una juguetería contrata una base de datos administrada. Decidir cuánto tiempo se guardan los teléfonos de sus clientes le sigue tocando a la juguetería, aunque el proveedor mantenga la base.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Contratar un servicio cambia quién hace algunas tareas. Qué se guarda y hasta cuándo lo decide quien contrata. Clase 1."
+    },
+    {
+      "id": "vf-rep-02",
+      "tipo": "opcion",
+      "enunciado": "Una zapatería usa un programa de facturación listo para usar. Como el proveedor mantiene el programa entero, también le toca cerrar la cuenta de quien dejó de trabajar en la zapatería.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El proveedor no sabe quién se fue. Crear y cerrar cuentas es configurar el acceso, y le toca a la zapatería. Clase 1."
+    },
+    {
+      "id": "vf-rep-03",
+      "tipo": "opcion",
+      "enunciado": "El panel de un almacenamiento dice «equipos al día». Quien lo lee desde su propia sesión ya comprobó por su cuenta que las máquinas del proveedor están actualizadas, y no hace falta aclarar nada más.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El panel muestra lo que el proveedor informa sobre sus máquinas. No hay cómo probarlo desde afuera: se escribe que lo informa él, con la fecha. Clase 1."
+    },
+    {
+      "id": "vf-rep-04",
+      "tipo": "opcion",
+      "enunciado": "Una granja educativa contrata una máquina virtual sin administración. Sale una corrección del sistema operativo de esa máquina: instalarla le toca a la granja, y puede comprobar por su cuenta si está puesta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Adentro de la máquina virtual manda quien la contrata, desde el sistema operativo. Puede entrar y mirar. Clase 1."
+    },
+    {
+      "id": "vf-rep-05",
+      "tipo": "opcion",
+      "enunciado": "Un informe de auditoría cubre de abril de 2026 a marzo de 2027. En junio de 2027 sirve para decir qué se revisó en ese período, y no para decir cómo están hoy los centros de datos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Toda evidencia tiene un autor, una fecha y un borde. Lo que pasó después de la fecha que cubre queda afuera. Clase 1."
+    },
+    {
+      "id": "vf-rep-06",
+      "tipo": "opcion",
+      "enunciado": "Una lavandería corre su propio programa en una plataforma administrada. Como la plataforma la mantiene el proveedor, un error en el código del programa también le toca arreglarlo a él.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. En esa fila cada parte tiene lo suyo: el proveedor mantiene la plataforma, y la lavandería se ocupa del código y de la configuración de su programa. Clase 1."
+    },
+    {
+      "id": "vf-rep-07",
+      "tipo": "opcion",
+      "enunciado": "Una quesería le pregunta al proveedor si destruyó un disco roto. Pasan dos semanas sin respuesta. Con eso ya puede escribir en su informe que el disco no se destruyó y que hubo una falla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Que falte evidencia no prueba una falla. Se escribe que se preguntó y no contestaron, y se vuelve a preguntar. Clase 1."
+    },
+    {
+      "id": "vf-rep-08",
+      "tipo": "opcion",
+      "enunciado": "El contrato de un hostel no dice en cuánto tiempo le avisan si se corta su máquina virtual. Lo correcto es escribir esa pregunta para el proveedor, y no completar el dato con lo que otros suelen ofrecer.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Cuando falta un dato, la respuesta es una pregunta que se pueda contestar. Suponer el plazo es inventarlo. Clase 1."
+    },
+    {
+      "id": "vf-pol-01",
+      "tipo": "opcion",
+      "enunciado": "Una identidad tiene dos líneas `Allow` que le dejan leer un archivo, y el depósito tiene una sola línea `Deny` que se lo prohíbe. Como son dos contra una, el pedido se acepta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. No se cuentan. Un `Deny` que coincide gana siempre, sin importar cuántos `Allow` haya ni en qué orden estén. Clase 2."
+    },
+    {
+      "id": "vf-pol-02",
+      "tipo": "opcion",
+      "enunciado": "La política de `role/visitas` no nombra el depósito `folletos`. La del depósito tiene una línea `Allow` para `role/visitas`, y ninguna otra línea prohíbe nada. En la misma cuenta, ese rol puede leer los folletos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Dentro de una cuenta se juntan las dos políticas, y alcanza con un `Allow` en una. Clase 2."
+    },
+    {
+      "id": "vf-pol-03",
+      "tipo": "opcion",
+      "enunciado": "El recurso de una línea termina en `planos*`, sin barra. Si mañana alguien crea al lado una carpeta `planos-clientes/`, esa línea también la alcanza, sin que nadie toque la política.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El comodín compara letras. Lo que empieza igual entra, también lo que se cree después. Clase 2."
+    },
+    {
+      "id": "vf-pol-04",
+      "tipo": "opcion",
+      "enunciado": "Una línea `Allow` deja leer si la etiqueta `nivel` es distinta de `reservado`, con `StringNotEquals`. Un archivo sin ninguna etiqueta queda afuera, porque no hay nada que comparar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Con `StringNotEquals` pasa al revés: lo que no está es distinto de `reservado`, y la línea lo deja leer. Clase 2."
+    },
+    {
+      "id": "vf-pol-05",
+      "tipo": "opcion",
+      "enunciado": "Una línea permite `s3:GetObject` sobre `mapas-ejemplo-2027/*`. Con eso se puede leer `mapas-ejemplo-2027/norte/ruta.pdf`: el comodín no se detiene en las barras.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Para el almacenamiento, la barra es un carácter más del nombre, y `*` alcanza cualquier cantidad. Clase 2."
+    },
+    {
+      "id": "vf-pol-06",
+      "tipo": "opcion",
+      "enunciado": "Una política trae `NotAction`, un campo que tu evaluador no conoce. Aunque otra línea parezca permitir el pedido, la respuesta correcta es «no lo puedo evaluar», con el campo que lo frenó.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Saltear la línea que no se entiende podría esconder un `Deny`, o un `Allow` enorme. Clase 2."
+    },
+    {
+      "id": "vf-pol-07",
+      "tipo": "opcion",
+      "enunciado": "Un pedido se rechaza porque ninguna línea lo permite, y otro porque un `Deny` coincide. Si mañana suman un `Allow` para cada uno, los dos pasan a aceptarse.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Pasa solo el primero. En el segundo, el `Deny` sigue ganando: para que se acepte hay que cambiar esa línea. Clase 2."
+    },
+    {
+      "id": "vf-pol-08",
+      "tipo": "opcion",
+      "enunciado": "Una condición `StringEquals` pide que la etiqueta `uso` sea `folleto-*`. Alcanza a los archivos con la etiqueta en `folleto-verano` y en `folleto-invierno`, porque el asterisco los reemplaza.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. En `StringEquals`, un asterisco es solo un asterisco. Para que funcione como comodín hace falta `StringLike`. Clase 2."
+    },
+    {
+      "id": "vf-ach-01",
+      "tipo": "opcion",
+      "enunciado": "El programa de una pista de patinaje cierra el año cada 31 de diciembre. En el registro de mayo no figura ese permiso. Antes de sacarlo hay que mirar la tarea escrita, y no solo el registro.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Que no figure dice que no se usó en mayo. El permiso sale de la tarea, también lo que pasa una vez por año. Clase 3."
+    },
+    {
+      "id": "vf-ach-02",
+      "tipo": "opcion",
+      "enunciado": "Para saber si una tabla avisa, se abre la política a propósito en una copia, de a un cambio por vez. Si se pone `s3:*` y ninguna fila falla, a la tabla le falta una fila.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La tabla se prueba haciéndola fallar. Falta una fila que pida otra acción en el mismo lugar, como borrar. Clase 3."
+    },
+    {
+      "id": "vf-ach-03",
+      "tipo": "opcion",
+      "enunciado": "Una tabla de pruebas tiene nueve filas, todas de cosas que el programa tiene que poder hacer. Las nueve dan «permitido». Con eso queda comprobado que la política no permite de más.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Una política que permite todo también pasa esas nueve. Lo que nota un permiso de más son las filas que esperan un rechazo. Clase 3."
+    },
+    {
+      "id": "vf-ach-04",
+      "tipo": "opcion",
+      "enunciado": "La tarea de un programa es guardar un informe por semana en `informes/`. Por eso también le corresponde el permiso de leer `informes/`: quien guarda en un lugar necesita leerlo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Cada pedido es una acción y un lugar. Si la tarea no dice que lee los informes, no lleva ese permiso. Clase 3."
+    },
+    {
+      "id": "vf-ach-05",
+      "tipo": "opcion",
+      "enunciado": "Un programa puede guardar en `fotos/` y no puede borrar. Con ese permiso, una falla del programa no puede dañar las fotos que ya están: lo peor que hace es sumar archivos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Guardar con un nombre que ya existe reemplaza lo que había. Eso no lo cuida el permiso, sino otra defensa, como conservar versiones. Clase 3."
+    },
+    {
+      "id": "vf-ach-06",
+      "tipo": "opcion",
+      "enunciado": "La línea de un programa permite `s3:Put*` sobre su carpeta. Además de guardar archivos, eso puede alcanzar a la acción que cambia quién los usa. Conviene escribir `s3:PutObject`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El comodín en la acción también compara letras: `s3:PutObjectAcl` empieza igual. Clase 3."
+    },
+    {
+      "id": "vf-ach-07",
+      "tipo": "opcion",
+      "enunciado": "Después de achicar un permiso, algo falla en un paso que la tarea necesita. Lo que conviene es volver a poner la política anterior y dejarla así, porque ya se sabe que con esa todo anda.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Eso reabre todo lo demás. Se suma esa acción sobre ese recurso, con su fila. Si volver atrás resuelve una urgencia, se anota hasta cuándo. Clase 3."
+    },
+    {
+      "id": "vf-ach-08",
+      "tipo": "opcion",
+      "enunciado": "Un programa pide la lista de `recetas/`. La regla deja listar el depósito solo si `s3:prefix` es igual a `recetas/`. Si el programa pide la lista sin ningún prefijo, se rechaza.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Si el pedido no trae el dato, `StringEquals` no se cumple y la regla no permite nada. Clase 3."
+    },
+    {
+      "id": "vf-cre-01",
+      "tipo": "opcion",
+      "enunciado": "En una misma máquina corren dos programas, y los dos usan el rol de la máquina. Para que uno pueda menos que el otro, alcanza con anotar en la tarea de cada uno qué le corresponde.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Los dos reciben la misma credencial y pueden lo mismo. Para separarlos, cada uno tiene que correr aparte, con su propio rol. Clase 4."
+    },
+    {
+      "id": "vf-cre-02",
+      "tipo": "opcion",
+      "enunciado": "Un token de GitHub llega con la firma, el emisor, el destinatario y el vencimiento en orden. Con esas cuatro cosas bien, ya se sabe que viene del repositorio propio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Cualquier repositorio de GitHub puede conseguir un token así. De quién es lo decide la condición que escribís vos. Clase 4."
+    },
+    {
+      "id": "vf-cre-03",
+      "tipo": "opcion",
+      "enunciado": "Un programa corre en una máquina virtual de la nube y guarda una clave larga en un archivo. Si pasa a usar el rol de esa máquina, ya no hace falta que quede ninguna clave escrita ahí.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El proveedor le entrega una credencial temporal y la renueva solo. La clave vieja se borra. Clase 4."
+    },
+    {
+      "id": "vf-cre-04",
+      "tipo": "opcion",
+      "enunciado": "La clave de un programa que cobra cuotas apareció en un repositorio público. En ese caso no se espera una semana para ver si alguien más la usa: se retira ahora, aunque el programa pare un rato.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Si se copió, cada hora con la clave activa es una hora en que otra persona puede entrar. La espera es para los cambios sin apuro. Clase 4."
+    },
+    {
+      "id": "vf-cre-05",
+      "tipo": "opcion",
+      "enunciado": "La condición de un rol pide solo que `repository_id` sea el del repositorio propio. Un *pull request* de ese repositorio, que nadie aceptó todavía, también puede recibir el rol.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El número dice de qué repositorio viene, y nada más. La condición tiene que decir también la rama o el trabajo. Clase 4."
+    },
+    {
+      "id": "vf-cre-06",
+      "tipo": "opcion",
+      "enunciado": "Una clave copiada se desactivó a las 11. Quien la tenía había pedido con ella, a las 10, una credencial temporal de doce horas. Desde las 11 esa credencial tampoco sirve.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. En AWS, lo que ya se pidió con la clave sigue valiendo hasta que vence. Para cortarlo antes hay que cambiar los permisos. Clase 4."
+    },
+    {
+      "id": "vf-cre-07",
+      "tipo": "opcion",
+      "enunciado": "Un taller cambia la clave de su programa todos los meses y la deja en el mismo archivo de siempre. Con eso ya no importa quién pueda copiar ese archivo, porque la clave es siempre nueva.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Cambiarla acorta cuánto dura. Sigue habiendo un archivo para copiar, y la copia sirve hasta el próximo cambio. Clase 4."
+    },
+    {
+      "id": "vf-cre-08",
+      "tipo": "opcion",
+      "enunciado": "En un cambio de clave sin apuro, primero se comprueba que el programa hace su tarea con la nueva y después se desactiva la vieja. Borrarla queda para el final, porque eso no tiene vuelta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Durante un rato valen las dos. Desactivada se puede volver a activar si algo falla; borrada, no. Clase 4."
+    },
+    {
+      "id": "vf-alm-01",
+      "tipo": "opcion",
+      "enunciado": "La política de un depósito nombra solo a un rol propio. La lista de acceso de un archivo le da `READ` a `AllUsers`, y el bloqueo general está apagado. A ese archivo le llega cualquiera.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Alcanza con que lo abra uno de los dos. Quien lee la política sola contesta que está cerrado. Clase 5."
+    },
+    {
+      "id": "vf-alm-02",
+      "tipo": "opcion",
+      "enunciado": "La lista de acceso de un archivo le da lectura a `AuthenticatedUsers`, y el bloqueo está apagado. Lo pueden leer las cuentas de la propia organización, y nadie más.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `AuthenticatedUsers` es cualquiera que tenga una cuenta de AWS, de cualquier parte. Hacerse una no depende de vos. Clase 5."
+    },
+    {
+      "id": "vf-alm-03",
+      "tipo": "opcion",
+      "enunciado": "Un depósito tiene una línea que lo abre a cualquiera, y el bloqueo general está prendido. Hoy no le llega a nadie de afuera. Si alguien apaga el bloqueo por otro motivo, sí le llega.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El bloqueo tapa y no borra. La línea sigue escrita y vuelve a contar. Clase 5."
+    },
+    {
+      "id": "vf-alm-04",
+      "tipo": "opcion",
+      "enunciado": "Un enlace firmado a un plano vence mañana. La arquitecta que lo recibió lo reenvía a otra persona, que no tiene cuenta. Esa persona lo puede abrir hasta que venza.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El enlace no pregunta quién sos. Quien lo tiene, entra. Clase 5."
+    },
+    {
+      "id": "vf-alm-05",
+      "tipo": "opcion",
+      "enunciado": "Alguien abre la dirección de un archivo en una ventana sin sesión y ve «acceso denegado». Con esa prueba sola queda claro que ninguna regla del depósito lo abre a la gente de afuera.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Puede haber una regla que lo abre, tapada por el bloqueo. Y la lista puede abrirlo a quien tenga una cuenta, que esa prueba no mira. Clase 5."
+    },
+    {
+      "id": "vf-alm-06",
+      "tipo": "opcion",
+      "enunciado": "Se escapó un enlace firmado. Para cortarlo se retira la clave con la que se firmó. Los otros enlaces que se habían firmado con esa clave siguen andando, porque ya estaban entregados.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Retirar la clave corta todos los que se firmaron con ella, también los que estaban bien. Hay que volver a mandarlos. Clase 5."
+    },
+    {
+      "id": "vf-alm-07",
+      "tipo": "opcion",
+      "enunciado": "El servicio cifra los discos con sus propias claves. Si la política de un depósito deja leer a cualquiera, el archivo le llega legible a quien lo pida, aunque en el disco esté cifrado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El servicio tiene la clave y descifra para quien las reglas dejan pasar. El cifrado protege si alguien se lleva el disco. Clase 5."
+    },
+    {
+      "id": "vf-alm-08",
+      "tipo": "opcion",
+      "enunciado": "Un depósito quedó abierto a cualquiera. Cerrar los puertos en el firewall de la oficina lo resuelve mientras se corrige la política, porque los pedidos de afuera pasan por ahí.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Esos pedidos van directo a los servidores del proveedor y no pasan por la oficina. Se cierra donde se abrió: la política, la lista o el bloqueo. Clase 5."
+    },
+    {
+      "id": "vf-con-01",
+      "tipo": "opcion",
+      "enunciado": "A un contenedor le montaron el socket de Docker con `:ro` al final. Como es de solo lectura, el programa puede ver los otros contenedores, y Docker rechaza el pedido de crear uno.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `:ro` frena cambiar el archivo del socket. No frena las órdenes que pasan por él, y Docker las cumple afuera del contenedor. Clase 6."
+    },
+    {
+      "id": "vf-con-02",
+      "tipo": "opcion",
+      "enunciado": "La configuración de un contenedor no trae ninguna opción rara: `User` está vacío y `Memory` es 0. Igual hay dos límites que faltan: corre como root y no tiene tope de memoria.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Son los dos límites que se pierden por no escribir nada. Quien busca solo opciones de más no los ve. Clase 6."
+    },
+    {
+      "id": "vf-con-03",
+      "tipo": "opcion",
+      "enunciado": "Un contenedor usa `NetworkMode` en `host`. En la misma máquina hay una base que escucha solo en `127.0.0.1` y no pide contraseña. El programa del contenedor puede llegar a esa base.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Con la red de la máquina, el contenedor cuenta como la misma máquina. Clase 6."
+    },
+    {
+      "id": "vf-con-04",
+      "tipo": "opcion",
+      "enunciado": "Un programa corre en una máquina virtual chica, con una clave adentro que permite borrar las facturas. Como tiene su propio kernel, las facturas están protegidas aunque alguien tome el programa.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Lo que se le da a un programa ya cruzó la separación. Quien lo tome usa la clave. Se arregla sacándola o achicando lo que permite. Clase 6."
+    },
+    {
+      "id": "vf-con-05",
+      "tipo": "opcion",
+      "enunciado": "En un contenedor, `SecurityOpt` está vacío y `Privileged` es `false`. Que esté vacío quiere decir que el filtro de llamadas al sistema está apagado y hay que prenderlo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Docker pone su filtro si nadie lo apaga. Se apaga con `seccomp=unconfined` o con el modo privilegiado. Clase 6."
+    },
+    {
+      "id": "vf-con-06",
+      "tipo": "opcion",
+      "enunciado": "Un agente escribe un programa y lo corre sin que nadie lo lea. Un contenedor con lo justo comparte el kernel con la máquina. Para ese código conviene una máquina virtual chica, que arranca uno propio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Cuando no se confía en el código, vale el costo de separar también el kernel. Clase 6."
+    },
+    {
+      "id": "vf-con-07",
+      "tipo": "opcion",
+      "enunciado": "Un contenedor corre con `ReadonlyRootfs` en `true` y con una carpeta propia montada sin `:ro`. El programa puede cambiar los archivos de esa carpeta, si su cuenta tiene permiso.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. `ReadonlyRootfs` cuida los archivos de la imagen. Una carpeta montada tiene su propia opción. Clase 6."
+    },
+    {
+      "id": "vf-con-08",
+      "tipo": "opcion",
+      "enunciado": "Un programa necesita usar un solo dispositivo de la máquina, un lector de tarjetas. Lo correcto es lanzarlo con `--privileged`, porque esa opción da acceso al lector y no cambia nada más.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `--privileged` da todas las capabilities, apaga el filtro y abre todos los dispositivos. Se da solo el que hace falta, con `--device`. Clase 6."
+    },
+    {
+      "id": "vf-reg-01",
+      "tipo": "opcion",
+      "enunciado": "Un evento dice `DeleteBucketPolicy` y trae `errorCode: AccessDenied`. Lo que se puede escribir es que alguien pidió borrar la política y no pudo. La política no cambió por ese pedido.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Los pedidos rechazados también se anotan, con el mismo nombre. La diferencia es ese campo. Clase 7."
+    },
+    {
+      "id": "vf-reg-02",
+      "tipo": "opcion",
+      "enunciado": "El registro anotó las lecturas de `recibos` todo el día, está entero y no tiene ninguna sin cuenta. Con AWS, eso alcanza para decir que ese día nadie sin cuenta leyó un archivo de `recibos`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Una ausencia prueba algo si el pedido se habría anotado y el registro está completo. En AWS, con esas lecturas encendidas, los pedidos sin cuenta figuran. Clase 7."
+    },
+    {
+      "id": "vf-reg-03",
+      "tipo": "opcion",
+      "enunciado": "Tres personas toman el rol `soporte`, y las tres usan `soporte` como nombre de sesión. El campo `arn` de cada evento permite saber cuál de las tres hizo cada cambio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El `arn` de las tres es igual. Hace falta que cada una use su propio nombre de sesión, u otro dato que las separe. Clase 7."
+    },
+    {
+      "id": "vf-reg-04",
+      "tipo": "opcion",
+      "enunciado": "Un depósito estuvo abierto de 15 a 17. El registro anota los cambios de configuración, y las lecturas no. Como no figura ninguna lectura, se puede escribir que nadie lo leyó.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Esas lecturas no se habrían anotado. No se puede saber, y falta el dato: un registro de lecturas de ese rato. Clase 7."
+    },
+    {
+      "id": "vf-reg-05",
+      "tipo": "opcion",
+      "enunciado": "Los eventos de un archivo de CloudTrail están en orden: el que aparece primero pasó primero. Para contar qué ocurrió alcanza con leerlos de arriba hacia abajo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Esos archivos no traen los eventos ordenados. Antes de contar una historia, se ordenan por `eventTime`. Clase 7."
+    },
+    {
+      "id": "vf-reg-06",
+      "tipo": "opcion",
+      "enunciado": "Un agente cambia una regla porque alguien se lo pidió por chat. El evento muestra la sesión del agente. Quién se lo pidió no figura, salvo que se haya configurado que ese dato viaje o quede anotado aparte.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El registro ve a quien hace el pedido. Un campo como `sourceIdentity`, o el registro propio del agente, puede guardar lo otro. Clase 7."
+    },
+    {
+      "id": "vf-reg-07",
+      "tipo": "opcion",
+      "enunciado": "Dos eventos traen la misma `sourceIPAddress`. Eso no alcanza para decir que los hizo la misma persona: detrás de una dirección de internet puede haber una oficina entera.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La dirección dice desde dónde llegó el pedido. No es una persona ni un lugar. Clase 7."
+    },
+    {
+      "id": "vf-reg-08",
+      "tipo": "opcion",
+      "enunciado": "El registro de una cuenta se guarda con una retención que no deja borrar nada durante un año. Con eso, quien administra la cuenta ya no puede apagar el registro ni dejar de anotar lo que viene.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La retención cuida lo que ya se guardó. Apagar lo que viene es otro pedido, y para enterarse hace falta un aviso. Clase 7."
+    },
+    {
+      "id": "vf-com-01",
+      "tipo": "opcion",
+      "enunciado": "Un pedido aprobado decía que un rol podía leer `actas/` «hasta el 15 de mayo». Es 2 de junio y el permiso sigue. Como el pedido estaba aprobado, se queda y se actualiza lo decidido.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Ya no está vigente. Vuelve a lo decidido y, si todavía hace falta, se pide de nuevo. Clase 8."
+    },
+    {
+      "id": "vf-com-02",
+      "tipo": "opcion",
+      "enunciado": "Un comando que compara la nube con lo decidido no encuentra el archivo de una política. Tiene que avisar que esa fila quedó sin comprobar, y no contarla entre las que dieron bien.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Son tres salidas: igual, distinto y no lo pude comprobar. La tercera es una pregunta abierta, con su motivo. Clase 8."
+    },
+    {
+      "id": "vf-com-03",
+      "tipo": "opcion",
+      "enunciado": "El comando avisa que una credencial dura 600 minutos y se esperaban 60. Nadie pidió el cambio. Para que deje de avisar, lo correcto es escribir 600 en la columna de lo esperado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Eso borra la decisión. Lo esperado cambia solo si un pedido aprobado y vigente dice eso, o si alguien lo acepta por escrito. Clase 8."
+    },
+    {
+      "id": "vf-com-04",
+      "tipo": "opcion",
+      "enunciado": "Una comprobación encuentra dos cosas: el registro dejó de anotar lecturas, y una planilla con nombres le llega a cualquiera. Conviene cerrar primero la planilla, porque mientras tanto siguen entrando.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Va primero lo que está más al alcance. El registro apagado puede ir enseguida, para que quede escrito lo que pase después. Clase 8."
+    },
+    {
+      "id": "vf-com-05",
+      "tipo": "opcion",
+      "enunciado": "Se corrigieron cinco diferencias y se vuelve a correr toda la comprobación, no solo esas cinco filas. Se hace porque un arreglo puede romper otra cosa que antes estaba bien.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Por ejemplo, un `Deny` para todos que cierra un depósito y deja al sitio sin sus fotos. Eso lo nota otra fila. Clase 8."
+    },
+    {
+      "id": "vf-com-06",
+      "tipo": "opcion",
+      "enunciado": "La comprobación de hoy termina con «0 distintas, 0 sin comprobar». Con ese resultado se puede escribir que la semana pasada nadie de afuera leyó los archivos privados.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Dice que cada fila coincide hoy, con estos archivos. Lo que ya pasó lo dice el registro, si estaba anotando. Clase 8."
+    },
+    {
+      "id": "vf-com-07",
+      "tipo": "opcion",
+      "enunciado": "Alguien pide sacar un `Deny` porque «está de más». Antes de contestar hay que mirar qué líneas `Allow` alcanza: puede ser lo único que frena un permiso escrito con un comodín demasiado amplio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Hay cambios que miran bien de a uno y juntos abren algo. La pregunta es qué estaba tapando. Clase 8."
+    },
+    {
+      "id": "vf-com-08",
+      "tipo": "opcion",
+      "enunciado": "Se decidió que las personas entren con segundo factor, y ninguna fila lo mira. Si mañana alguien lo apaga, el comando lo va a avisar igual, porque es algo que estaba decidido.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El comando compara solo lo que tiene fila. Se busca al revés: tomar cada decisión escrita y preguntar qué fila la cuida. Clase 8."
+    }
+  ]
+}

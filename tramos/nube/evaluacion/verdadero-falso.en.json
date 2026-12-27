@@ -1,0 +1,581 @@
+{
+  "original": "012bb3dfd4cc",
+  "preguntas": {
+    "vf-rep-01": {
+      "enunciado": "A toy shop contracts a managed database. Deciding how long its customers’ phone numbers are kept is still up to the toy shop, even though the provider maintains the database.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Contracting a service changes who does some tasks. What is kept, and until when, is decided by whoever contracts it. Class 1."
+    },
+    "vf-rep-02": {
+      "enunciado": "A shoe shop uses a ready-made invoicing program. Since the provider maintains the whole program, closing the account of someone who no longer works at the shop is also its job.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The provider does not know who left. Creating and closing accounts is configuring access, and that is up to the shoe shop. Class 1."
+    },
+    "vf-rep-03": {
+      "enunciado": "A storage service’s panel says “machines up to date”. Whoever reads it from their own session has checked for themselves that the provider’s machines are updated, and nothing else needs to be said.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The panel shows what the provider reports about its machines. There is no way to test it from outside: you write that the provider reports it, with the date. Class 1."
+    },
+    "vf-rep-04": {
+      "enunciado": "A teaching farm contracts a virtual machine with no administration included. A fix for that machine’s operating system comes out: installing it is up to the farm, and it can check for itself whether it is in place.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Inside the virtual machine, whoever contracts it is in charge, from the operating system up. They can get in and look. Class 1."
+    },
+    "vf-rep-05": {
+      "enunciado": "An audit report covers April 2026 to March 2027. In June 2027 it can be used to say what was reviewed in that period, and not to say how the data centers are today.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. All evidence has an author, a date and an edge. What happened after the date it covers is left out. Class 1."
+    },
+    "vf-rep-06": {
+      "enunciado": "A laundry runs its own program on a managed platform. Since the provider maintains the platform, fixing a mistake in the program’s code is also up to the provider.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. In that row each side has its own part: the provider maintains the platform, and the laundry takes care of its program’s code and configuration. Class 1."
+    },
+    "vf-rep-07": {
+      "enunciado": "A cheese maker asks the provider whether it destroyed a broken disk. Two weeks go by with no answer. That is enough to write in its report that the disk was not destroyed and that there was a failure.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Missing evidence does not prove a failure. You write that you asked and got no answer, and you ask again. Class 1."
+    },
+    "vf-rep-08": {
+      "enunciado": "A hostel’s contract does not say how soon it is told if its virtual machine goes down. The right thing is to write that question for the provider, and not to fill in the fact with what others usually offer.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. When a fact is missing, the answer is a question that can be answered. Assuming the time limit is making it up. Class 1."
+    },
+    "vf-pol-01": {
+      "enunciado": "An identity has two `Allow` lines that let it read a file, and the bucket has a single `Deny` line that forbids it. Since it is two against one, the request is accepted.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. They are not counted. A `Deny` that matches always wins, no matter how many `Allow` lines there are or in what order. Class 2."
+    },
+    "vf-pol-02": {
+      "enunciado": "The policy on `role/visitas` does not name the bucket `folletos`. The bucket’s policy has an `Allow` line for `role/visitas`, and no other line forbids anything. In the same account, that role can read the brochures.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Within one account the two policies are put together, and one `Allow` in either of them is enough. Class 2."
+    },
+    "vf-pol-03": {
+      "enunciado": "The resource in a line ends in `planos*`, with no slash. If someone creates a folder `planos-clientes/` next to it tomorrow, that line reaches it too, without anyone touching the policy.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The wildcard compares letters. Whatever starts the same gets in, including what is created later. Class 2."
+    },
+    "vf-pol-04": {
+      "enunciado": "An `Allow` line lets you read if the tag `nivel` is different from `reservado`, with `StringNotEquals`. A file with no tags at all is left out, because there is nothing to compare.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. With `StringNotEquals` it is the other way round: what is not there is different from `reservado`, and the line lets it be read. Class 2."
+    },
+    "vf-pol-05": {
+      "enunciado": "A line allows `s3:GetObject` on `mapas-ejemplo-2027/*`. That is enough to read `mapas-ejemplo-2027/norte/ruta.pdf`: the wildcard does not stop at slashes.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. To the storage, a slash is just another character in the name, and `*` reaches any number of them. Class 2."
+    },
+    "vf-pol-06": {
+      "enunciado": "A policy contains `NotAction`, a field your evaluator does not know. Even if another line seems to allow the request, the right answer is “I can’t evaluate this”, with the field that stopped it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Skipping the line it does not understand could hide a `Deny`, or a huge `Allow`. Class 2."
+    },
+    "vf-pol-07": {
+      "enunciado": "One request is rejected because no line allows it, and another because a `Deny` matches. If an `Allow` is added tomorrow for each one, both start being accepted.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Only the first one does. In the second, the `Deny` still wins: for it to be accepted, that line has to change. Class 2."
+    },
+    "vf-pol-08": {
+      "enunciado": "A `StringEquals` condition asks for the tag `uso` to be `folleto-*`. It reaches the files tagged `folleto-verano` and `folleto-invierno`, because the asterisk stands for them.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. In `StringEquals`, an asterisk is just an asterisk. For it to work as a wildcard you need `StringLike`. Class 2."
+    },
+    "vf-ach-01": {
+      "enunciado": "A skating rink’s program closes the year every 31 December. That permission does not appear in the May log. Before removing it you have to look at the written task, and not only at the log.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Its absence says it was not used in May. The permission comes from the task, including what happens once a year. Class 3."
+    },
+    "vf-ach-02": {
+      "enunciado": "To find out whether a table warns you, you open the policy on purpose in a copy, one change at a time. If you put in `s3:*` and no row fails, the table is missing a row.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. You test the table by making it fail. A row asking for another action in the same place, such as deleting, is missing. Class 3."
+    },
+    "vf-ach-03": {
+      "enunciado": "A test table has nine rows, all of them things the program must be able to do. All nine give “allowed”. That proves the policy does not allow too much.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. A policy that allows everything passes those nine too. What notices an extra permission are the rows that expect a rejection. Class 3."
+    },
+    "vf-ach-04": {
+      "enunciado": "A program’s task is to save one report a week in `informes/`. So it should also have permission to read `informes/`: whoever saves in a place needs to read it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Each request is an action and a place. If the task does not say it reads the reports, it does not get that permission. Class 3."
+    },
+    "vf-ach-05": {
+      "enunciado": "A program can save in `fotos/` and cannot delete. With that permission, a failure in the program cannot damage the photos already there: the worst it can do is add files.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Saving with a name that already exists replaces what was there. The permission does not guard against that; another defense does, such as keeping versions. Class 3."
+    },
+    "vf-ach-06": {
+      "enunciado": "A program’s line allows `s3:Put*` on its folder. Besides saving files, that can reach the action that changes who may use them. It is better to write `s3:PutObject`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The wildcard in the action compares letters too: `s3:PutObjectAcl` starts the same. Class 3."
+    },
+    "vf-ach-07": {
+      "enunciado": "After trimming a permission, something fails in a step the task needs. The best thing is to put the previous policy back and leave it, because you already know everything works with it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. That reopens everything else. You add that action on that resource, with its row. If going back solves an emergency, you write down until when. Class 3."
+    },
+    "vf-ach-08": {
+      "enunciado": "A program asks for the list of `recetas/`. The rule lets it list the bucket only if `s3:prefix` equals `recetas/`. If the program asks for the list with no prefix at all, it is rejected.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. If the request does not bring the value, `StringEquals` is not met and the rule allows nothing. Class 3."
+    },
+    "vf-cre-01": {
+      "enunciado": "Two programs run on the same machine, and both use the machine’s role. For one of them to be able to do less than the other, it is enough to write in each one’s task what it is entitled to.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Both receive the same credential and can do the same. To separate them, each one has to run apart, with its own role. Class 4."
+    },
+    "vf-cre-02": {
+      "enunciado": "A GitHub token arrives with the signature, the issuer, the audience and the expiry in order. With those four things right, you already know it comes from your own repository.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Any GitHub repository can get a token like that. Whose it is depends on the condition you write. Class 4."
+    },
+    "vf-cre-03": {
+      "enunciado": "A program runs on a virtual machine in the cloud and keeps a long key in a file. If it switches to using that machine’s role, no key needs to stay written there any more.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The provider hands it a temporary credential and renews it on its own. The old key is deleted. Class 4."
+    },
+    "vf-cre-04": {
+      "enunciado": "The key of a program that collects fees turned up in a public repository. In that case you do not wait a week to see whether anyone else uses it: you withdraw it now, even if the program stops for a while.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. If it was copied, every hour the key stays active is an hour in which someone else can get in. The wait is for changes with no rush. Class 4."
+    },
+    "vf-cre-05": {
+      "enunciado": "A role’s condition only asks for `repository_id` to be that of your own repository. A pull request in that repository, which nobody has accepted yet, can also receive the role.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The number says which repository it comes from, and nothing more. The condition also has to say which branch or job. Class 4."
+    },
+    "vf-cre-06": {
+      "enunciado": "A copied key was deactivated at 11. Whoever had it had used it at 10 to request a temporary credential lasting twelve hours. From 11 on, that credential is no use either.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. In AWS, what was already requested with the key stays valid until it expires. To cut it off earlier you have to change the permissions. Class 4."
+    },
+    "vf-cre-07": {
+      "enunciado": "A workshop changes its program’s key every month and leaves it in the same file as always. That way it no longer matters who can copy that file, because the key is always new.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Changing it shortens how long it lasts. There is still a file to copy, and the copy works until the next change. Class 4."
+    },
+    "vf-cre-08": {
+      "enunciado": "In a key change with no rush, you first check that the program does its job with the new one and then you deactivate the old one. Deleting it is left for last, because that cannot be undone.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. For a while both are valid. A deactivated key can be activated again if something fails; a deleted one cannot. Class 4."
+    },
+    "vf-alm-01": {
+      "enunciado": "A bucket’s policy names only one of your own roles. A file’s access list gives `READ` to `AllUsers`, and the general block is off. Anyone can reach that file.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. It is enough for one of the two to open it. Whoever reads the policy alone answers that it is closed. Class 5."
+    },
+    "vf-alm-02": {
+      "enunciado": "A file’s access list gives read access to `AuthenticatedUsers`, and the block is off. The accounts of your own organization can read it, and nobody else.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. `AuthenticatedUsers` is anyone with an AWS account, from anywhere. Opening one does not depend on you. Class 5."
+    },
+    "vf-alm-03": {
+      "enunciado": "A bucket has a line that opens it to anyone, and the general block is on. Today nobody from outside can reach it. If someone turns the block off for another reason, they can.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The block covers and does not delete. The line is still written and counts again. Class 5."
+    },
+    "vf-alm-04": {
+      "enunciado": "A signed link to a floor plan expires tomorrow. The architect who received it forwards it to someone else, who has no account. That person can open it until it expires.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The link does not ask who you are. Whoever has it gets in. Class 5."
+    },
+    "vf-alm-05": {
+      "enunciado": "Someone opens a file’s address in a window with no session and sees “access denied”. That test alone makes it clear that no rule on the bucket opens it to people from outside.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. There may be a rule that opens it, covered by the block. And the list may open it to anyone with an account, which that test does not look at. Class 5."
+    },
+    "vf-alm-06": {
+      "enunciado": "A signed link got out. To cut it off, the key it was signed with is withdrawn. The other links signed with that key keep working, because they had already been handed out.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Withdrawing the key cuts off every link signed with it, including the ones that were fine. They have to be sent again. Class 5."
+    },
+    "vf-alm-07": {
+      "enunciado": "The service encrypts its disks with its own keys. If a bucket’s policy lets anyone read, the file reaches whoever asks for it in readable form, even though it is encrypted on the disk.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The service has the key and decrypts for whoever the rules let through. Encryption protects if someone takes the disk. Class 5."
+    },
+    "vf-alm-08": {
+      "enunciado": "A bucket was left open to anyone. Closing the ports in the office firewall solves it while the policy is being corrected, because requests from outside go through there.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Those requests go straight to the provider’s servers and do not pass through the office. You close it where it was opened: the policy, the list or the block. Class 5."
+    },
+    "vf-con-01": {
+      "enunciado": "A container was given the Docker socket mounted with `:ro` at the end. Since it is read-only, the program can see the other containers, and Docker rejects a request to create one.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. `:ro` stops changes to the socket file. It does not stop the orders that go through it, and Docker carries them out outside the container. Class 6."
+    },
+    "vf-con-02": {
+      "enunciado": "A container’s configuration has no odd options: `User` is empty and `Memory` is 0. Two limits are still missing: it runs as root and has no memory cap.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. They are the two limits lost by writing nothing. Whoever looks only for extra options does not see them. Class 6."
+    },
+    "vf-con-03": {
+      "enunciado": "A container uses `NetworkMode` set to `host`. On the same machine there is a database that listens only on `127.0.0.1` and asks for no password. The container’s program can reach that database.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. With the machine’s network, the container counts as the same machine. Class 6."
+    },
+    "vf-con-04": {
+      "enunciado": "A program runs in a microVM, with a key inside that allows deleting the invoices. Since it has its own kernel, the invoices are protected even if someone takes over the program.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. What you give a program has already crossed the separation. Whoever takes it over uses the key. You fix it by removing the key or trimming what it allows. Class 6."
+    },
+    "vf-con-05": {
+      "enunciado": "In a container, `SecurityOpt` is empty and `Privileged` is `false`. Its being empty means that the system call filter is off and has to be turned on.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Docker sets its filter if nobody turns it off. It is turned off with `seccomp=unconfined` or with privileged mode. Class 6."
+    },
+    "vf-con-06": {
+      "enunciado": "An agent writes a program and runs it without anyone reading it. A container with just enough shares the kernel with the machine. For that code a microVM, which boots its own kernel, is a better fit.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. When the code is not trusted, separating the kernel as well is worth the cost. Class 6."
+    },
+    "vf-con-07": {
+      "enunciado": "A container runs with `ReadonlyRootfs` set to `true` and with a folder of yours mounted without `:ro`. The program can change the files in that folder, if its account has permission.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. `ReadonlyRootfs` guards the image’s files. A mounted folder has its own option. Class 6."
+    },
+    "vf-con-08": {
+      "enunciado": "A program needs to use a single device on the machine, a card reader. The right thing is to launch it with `--privileged`, because that option gives access to the reader and changes nothing else.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. `--privileged` gives every capability, turns off the filter and opens all the devices. You give only the one it needs, with `--device`. Class 6."
+    },
+    "vf-reg-01": {
+      "enunciado": "An event says `DeleteBucketPolicy` and carries `errorCode: AccessDenied`. What you can write is that someone asked to delete the policy and could not. The policy did not change because of that request.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Rejected requests are logged too, with the same name. The difference is that field. Class 7."
+    },
+    "vf-reg-02": {
+      "enunciado": "The log recorded the reads of `recibos` all day, it is complete and it has none without an account. With AWS, that is enough to say that nobody without an account read a file in `recibos` that day.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. An absence proves something if the request would have been logged and the log is complete. In AWS, with those reads turned on, requests without an account do appear. Class 7."
+    },
+    "vf-reg-03": {
+      "enunciado": "Three people take the role `soporte`, and all three use `soporte` as the session name. The `arn` field in each event lets you know which of the three made each change.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. All three have the same `arn`. Each one needs to use their own session name, or some other fact that separates them. Class 7."
+    },
+    "vf-reg-04": {
+      "enunciado": "A bucket was open from 15:00 to 17:00. The log records configuration changes, and not reads. Since no read appears, you can write that nobody read it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Those reads would not have been logged. It cannot be known, and the missing fact is a log of reads for that period. Class 7."
+    },
+    "vf-reg-05": {
+      "enunciado": "The events in a CloudTrail file are in order: the one that appears first happened first. To tell what happened it is enough to read them from top to bottom.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Those files do not carry the events in order. Before telling a story, you sort them by `eventTime`. Class 7."
+    },
+    "vf-reg-06": {
+      "enunciado": "An agent changes a rule because someone asked it to in a chat. The event shows the agent’s session. Who asked is not there, unless that fact was set up to travel along or be written down separately.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The log sees whoever makes the request. A field such as `sourceIdentity`, or the agent’s own log, can keep the rest. Class 7."
+    },
+    "vf-reg-07": {
+      "enunciado": "Two events carry the same `sourceIPAddress`. That is not enough to say the same person made them: there may be a whole office behind one internet address.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The address says where the request came from. It is not a person or a place. Class 7."
+    },
+    "vf-reg-08": {
+      "enunciado": "An account’s log is kept with a retention that lets nothing be deleted for a year. With that, whoever administers the account can no longer turn the log off or stop recording what comes next.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Retention guards what has already been saved. Turning off what comes next is another request, and to find out you need an alert. Class 7."
+    },
+    "vf-com-01": {
+      "enunciado": "An approved request said a role could read `actas/` “until 15 May”. It is 2 June and the permission is still there. Since the request was approved, it stays and what was decided is updated.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. It is no longer in force. It goes back to what was decided and, if it is still needed, it is requested again. Class 8."
+    },
+    "vf-com-02": {
+      "enunciado": "A command that compares the cloud with what was decided cannot find a policy’s file. It has to warn that this row was left unchecked, and not count it among the ones that came out right.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. There are three outcomes: same, different and couldn’t be checked. The third is an open question, with its reason. Class 8."
+    },
+    "vf-com-03": {
+      "enunciado": "The command warns that a credential lasts 600 minutes and 60 were expected. Nobody requested the change. To make it stop warning, the right thing is to write 600 in the expected column.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. That erases the decision. What is expected changes only if an approved request in force says so, or if someone accepts it in writing. Class 8."
+    },
+    "vf-com-04": {
+      "enunciado": "A check finds two things: the log stopped recording reads, and a spreadsheet with names can be reached by anyone. It is better to close the spreadsheet first, because meanwhile people keep getting in.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. What is most within reach goes first. The log that was turned off can go right after, so that whatever happens next is written down. Class 8."
+    },
+    "vf-com-05": {
+      "enunciado": "Five differences were corrected and the whole check is run again, not only those five rows. It is done because one fix can break something else that was fine before.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. For example, a `Deny` for everyone that closes a bucket and leaves the site without its photos. Another row notices that. Class 8."
+    },
+    "vf-com-06": {
+      "enunciado": "Today’s check ends with “0 different, 0 unchecked”. With that result you can write that nobody from outside read the private files last week.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. It says that each row matches today, with these files. What already happened is told by the log, if it was recording. Class 8."
+    },
+    "vf-com-07": {
+      "enunciado": "Someone asks to remove a `Deny` because “it is not needed”. Before answering you have to look at which `Allow` lines it covers: it may be the only thing stopping a permission written with a wildcard that is too wide.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Some changes look fine one by one and open something together. The question is what it was covering. Class 8."
+    },
+    "vf-com-08": {
+      "enunciado": "It was decided that people sign in with a second factor, and no row looks at it. If someone turns it off tomorrow, the command will still warn, because it is something that had been decided.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The command compares only what has a row. You search the other way round: take each written decision and ask which row guards it. Class 8."
+    }
+  }
+}
