@@ -1,12 +1,8 @@
 ---
-original: f88b7a17e3e8
+original: 166d52d9c5e7
 ---
 
-# To compare · Use queries to answer what happened in a fictional organization
-
-**Open it once your work is finished.** Part 1 has results. The solution appears from part 3 on.
-
-It is for validating your work without an agent. Also for checking what one answered you.
+Parts 1 and 2 have results. The solution appears from part 3 on. If you use an assistant, it also helps you review what it tells you.
 
 ## 1. Your queries with the data you got
 
@@ -86,7 +82,7 @@ That the count matches does not prove that each use is in its group: moving one 
 
 **What can be claimed.** Zulma comes out: there is no key tag **recorded** in that name. It cannot be claimed that Zulma does not have one. L6 was used and nobody wrote down who it was given to, and L9 is not even on the list. Nor can it be claimed that either of them is Zulma’s.
 
-**Objective 3 is “achieved”** if your checks are compared with the source data and match, if you explained what the `NULL` causes, if your query returns Zulma with the first data and Rita and Saúl with the other, and if you said at least one thing that cannot be claimed.
+**Objective 3 is “achieved”** if you said what a row is in each result, if your checks are compared with the source data and match, if you explained what the `NULL` causes, if your query returns Zulma with the first data and Rita and Saúl with the other, and if you said at least one thing that cannot be claimed.
 
 ## 4. A solution
 
@@ -150,6 +146,6 @@ If yours is different and passes parts 1 and 2, it is valid.
 
 - **All three objectives “achieved”:** the challenge is complete. Keep your queries.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you needed to copy the solution, close it and write it again another day, without looking.
-- **If an agent told you something else,** look for the use it names in the tables of the assignment and run your query with the data it gave you. What the tables show is what counts.
+- **If an assistant told you something else,** look for the use it names in the tables of the assignment and run your query with the data it gave you. What the tables show is what counts.
 
 > **Source:** the case, the data and the queries are our own.

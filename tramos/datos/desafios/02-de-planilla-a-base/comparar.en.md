@@ -1,12 +1,8 @@
 ---
-original: 542213617404
+original: 28f79814bdbb
 ---
 
-# To compare · Turn a spreadsheet with repeated data into a database that is not left half done
-
-**Open it once your work is finished.** Parts 1 and 2 have rows and results to test yours with. The solution appears from part 3 on.
-
-It is for validating your work without an agent. Also for checking what one answered you.
+Parts 1 and 2 have rows and results to test yours with. The solution appears from part 3 on. If you use an assistant, it also helps you review what it tells you.
 
 Your tables can be different. Adapt each test to your columns.
 
@@ -64,7 +60,7 @@ The answer is one for all of them. If you kept the park next to each signed-up d
 | The third Milo, or Funes, did not get in | There is a `UNIQUE` that no rule asks for |
 | Vera’s outing did not get in | The day, the shift and the park were made the key |
 
-**Objective 2 is “achieved”** if the bad ones gave an error and the good ones got in, and if your own tests cover rules 1 to 6.
+**Objective 2 is “achieved”** if the bad ones gave an error and the good ones got in, and if your own tests cover rules 1 to 6 and include at least four valid rows with the rule that allows them.
 
 ## 2. Your program
 
@@ -184,6 +180,6 @@ except (sqlite3.Error, ValueError) as error:
 
 - **All three objectives “achieved”:** the challenge is complete. Keep your files.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you needed to copy the solution, close it and write it again another day, without looking.
-- **If an agent told you something else,** run its row or its request on a copy of your database. What the database answers and what the rule says are what count.
+- **If an assistant told you something else,** run its row or its request on a copy of your database. What the database answers and what the rule says are what count.
 
 > **Source:** the case, the data, the tables and the program are our own. That a text is greater than any number when they are compared, from §4.1 of [Datatypes In SQLite](https://www.sqlite.org/datatype3.html), by the SQLite project, in the public domain.

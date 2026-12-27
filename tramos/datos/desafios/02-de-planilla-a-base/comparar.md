@@ -1,8 +1,4 @@
-# Para comparar · Pasar una planilla con datos repetidos a una base que no quede a medias
-
-**Abrilo con tu trabajo terminado.** Las partes 1 y 2 traen filas y resultados para probar lo tuyo. Desde la parte 3 aparece la solución.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+Las partes 1 y 2 traen filas y resultados para probar lo tuyo. Desde la parte 3 aparece la solución. Si usás un asistente, también sirve para revisar lo que te conteste.
 
 Tus tablas pueden ser otras. Adaptá cada prueba a tus columnas.
 
@@ -60,7 +56,7 @@ La respuesta es una en todos. Si guardaste la plaza junto a cada perro anotado, 
 | No entró el tercer Milo, o Funes | Hay un `UNIQUE` que ninguna regla pide |
 | No entró la salida de Vera | Se puso como clave el día, el turno y la plaza |
 
-**El objetivo 2 queda en «logrado»** si las malas dieron error y las buenas entraron, y si tus propias pruebas cubren las reglas 1 a 6.
+**El objetivo 2 queda en «logrado»** si las malas dieron error y las buenas entraron, y si tus propias pruebas cubren las reglas 1 a 6 y traen al menos cuatro filas válidas con la regla que las permite.
 
 ## 2. Tu programa
 
@@ -180,6 +176,6 @@ except (sqlite3.Error, ValueError) as error:
 
 - **Los tres objetivos en «logrado»:** el desafío está cumplido. Guardá tus archivos.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
-- **Si un agente te dijo otra cosa,** corré su fila o su pedido en una copia de tu base. Vale lo que contesta la base y lo que dice la regla.
+- **Si un asistente te dijo otra cosa,** corré su fila o su pedido en una copia de tu base. Vale lo que contesta la base y lo que dice la regla.
 
 > **Fuente:** el caso, los datos, las tablas y el programa son propios. Que un texto es mayor que cualquier número al comparar, del §4.1 de [Datatypes In SQLite](https://www.sqlite.org/datatype3.html), en inglés, del proyecto SQLite, de dominio público.

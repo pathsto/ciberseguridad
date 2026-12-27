@@ -1,12 +1,10 @@
 ---
-original: ce5ed0fac6b2
+original: 5a09385cba79
 ---
 
-# To compare · Review permissions, reconstruct a change and recover the data from a backup
+It has the solution from the start, one part at a time, in the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
-**Open it once your work is finished.** It has the solution from the start, one part at a time. Compare each one before you move on to the next.
-
-It is for validating your work without an agent. Also for checking what one answered you.
+**If you did the essential version,** go straight to part 4.
 
 ## 1. Just the right permissions
 
@@ -42,7 +40,7 @@ GRANT UPDATE ON reservas TO torre;
 | `GRANT INSERT ON reservas TO asistente` | It gives all the columns, including `estado` |
 | `REVOKE INSERT ON cambios FROM torre`, and nothing else | It still reads the log |
 
-**Objective 1 is “achieved”** if you found all five, if your commands leave each role with exactly what it needs and if each difference has an attempt with its role.
+**Objective 1 is “achieved”** if you found all five, if your commands leave each role with exactly what it needs and if each difference has an attempt with its role. The two that have to keep working are things that role needs.
 
 ## 2. What each date said
 
@@ -72,7 +70,7 @@ WHERE c.id BETWEEN 34 AND 39;
 
 Number 33 is missing. It may be a change that ended in `ROLLBACK`: it does not prove that something was deleted.
 
-**Objective 2 is “achieved”** if you have the six dates with their two pieces of evidence, if PL-5 is the one that does not match and if you put at least one limit on each conclusion.
+**Objective 2 is “achieved”** if you have the six dates with their two pieces of evidence, if PL-5 is the one that does not match, if you named the role `asistente` with something that supports it and if you put at least one limit on each conclusion.
 
 ## 3. Repair
 
@@ -130,12 +128,12 @@ Code 0 does not contradict this: by default, `psql` carries on after an error.
 
 The whole backup also brings the extra permissions and the damaged dates: parts 1 and 3 would have to be repeated.
 
-**Objective 4 is “achieved”** if you named the table, the view and the trigger or its function, two different consequences, a backup that includes them and a check that would have uncovered this.
+**Objective 4 is “achieved”** if you said what is true and if you named the table, the view and the trigger or its function, two different consequences, a backup that includes them and a check that would have uncovered this.
 
 ## 5. What comes next
 
-- **All four objectives “achieved”:** the challenge is complete. Keep your work.
+- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and objective 4 in the essential one. Keep your work.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you needed to copy the solution, close it and write it again another day, without looking.
-- **If an agent told you something else,** look for the letter in `salidas.txt` or the row in your database. What is there is what counts.
+- **If an assistant told you something else,** look for the letter in `salidas.txt` or the row in your database. What is there is what counts.
 
 > **Source:** the case, the data and the commands are our own. The codes in part 1 were checked in PostgreSQL 17. That removing a permission from the table removes it from its columns, and not the other way round, from [REVOKE](https://www.postgresql.org/docs/17/sql-revoke.html); that `-t` copies only the tables that are named, from [pg_dump](https://www.postgresql.org/docs/17/app-pgdump.html); that a simple view can be written through with its owner’s permissions, from [CREATE VIEW](https://www.postgresql.org/docs/17/sql-createview.html). All of it is from the PostgreSQL 17 documentation, © The PostgreSQL Global Development Group, [PostgreSQL License](https://www.postgresql.org/about/licence/).

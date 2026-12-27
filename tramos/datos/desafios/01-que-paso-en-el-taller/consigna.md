@@ -1,15 +1,12 @@
-# Desafío 1 · Contestar con consultas qué pasó en una organización ficticia, sin perder ni repetir filas
+**`otros-datos.sql` es para el final.** Trae otra semana del mismo taller, para probar tus consultas cuando las termines. Para resolver alcanza con `datos.sql`.
 
-Cubre las clases 1 a 5 y se resuelve con lo visto hasta la 5.
+Recibís cuatro tablas chicas y cuatro preguntas. Escribís las consultas, mostrás con una cuenta que no se perdió ni se repitió nada y corregís la conclusión de otra persona.
 
 **Alcanza con las clases esenciales.** La 1 ayuda, pero es para profundizar: no hace falta.
 
-Recibís cuatro tablas chicas y cuatro preguntas. Escribís las consultas, mostrás con una cuenta que no se perdió ni se repitió nada y corregís la conclusión de otra persona. Validás tu trabajo con un agente o con los resultados para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: documentación.** Valen las lecturas de las clases y la [documentación de SQLite](https://www.sqlite.org/lang_select.html), en inglés. El asistente entra recién para validar.
+- **Ayuda permitida: documentación.** Valen las lecturas de las clases y la [documentación de SQLite](https://www.sqlite.org/lang_select.html), en inglés. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En SQLite, en tu computadora, con lo mismo que usaste en las clases.
-- **Cuánto lleva.** Entre una hora y media y dos horas. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase 6 o con otro tramo aunque no lo hayas terminado.
+- **A tu ritmo.** Podés cortar al terminar cualquier parte y no hay límite de intentos.
 
 ## El caso
 
@@ -72,16 +69,17 @@ Caso ficticio. Un taller comparte máquinas. Cada máquina arranca cuando alguie
 
 ## Preparar la base
 
-Las cuatro tablas están en [`datos.sql`](datos.sql). Con una copia del camino, desde la carpeta de este desafío:
+Las cuatro tablas están en [`datos.sql`](datos.sql). Bajalo a una carpeta nueva, desde acá o desde «Archivos de trabajo», y abrí la terminal ahí:
 
 ```sh
 sqlite3 taller.db < datos.sql
 sqlite3 -box -nullvalue NULL taller.db
 ```
 
-La segunda orden abre la consola. Si preferís no copiar el repositorio, abrí `datos.sql`, copiá el texto y pegalo en una consola de SQLite recién abierta.
+La segunda orden abre la consola. Si preferís no usar el archivo desde la terminal, abrilo con un editor de texto, copiá todo y pegalo en una consola de SQLite recién abierta.
 
 - **No tenés `sqlite3`.** Con Python 3.12 o más nuevo, `python3 -m sqlite3 taller.db` abre otra consola: pegá ahí el texto de `datos.sql`. En Windows, donde dice `python3` probá con `py`.
+- **Usás PowerShell.** Ahí `<` no funciona. La primera orden es `sqlite3 taller.db ".read datos.sql"`.
 - **`table personas already exists`.** Ya la habías cargado. Seguí, o borrá `taller.db` y empezá de nuevo.
 
 ## Qué hay que hacer
@@ -111,39 +109,38 @@ No salió ninguna fila. Escribió: «Todas las personas tienen llavero». Explic
 
 Tus consultas tienen que dar bien **con cualquier otra semana del taller**, no solo con esta. Las reglas son las del caso: el `numero` de un llavero no se repite, todo `legajo` que figura en otra tabla existe en `personas`, y en `usos` solo pueden faltar los minutos.
 
-## Qué tenés que lograr
-
-1. **Los usos están todos y una sola vez.** Las consultas 1 y 2 no pierden ni repiten ninguno, y cada uso cae en el grupo que corresponde.
-2. **Los resúmenes cuentan lo que se pide.** Las consultas 3 y 4 dan bien también con personas sin usos, nombres repetidos y minutos que faltan.
-3. **Sabés qué demuestra cada resultado.** Las cuentas de control cierran con el total de origen, y la conclusión de Fabio queda explicada, corregida y sin afirmar de más.
-
 ## Qué entregás
 
 Un solo texto con las seis partes: las consultas, lo que devolvieron con `datos.sql`, las cuentas y la respuesta sobre Fabio.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae los resultados con los dos juegos de datos, las fallas más comunes y una solución.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus seis partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con filas concretas. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Va primero con los datos que recibiste, después con los de otra semana y al final con las cuentas y la respuesta a Fabio. Dice qué hace falta para que cada objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **Un uso en un grupo:** buscá el llavero, la persona, la máquina y el día en las tablas de esta página.
+   - **Un renglón de un resumen:** elegí una persona o una máquina y sumá a mano sus minutos en la tabla `usos`.
+   - **Una cuenta de control:** comparala con el total de la tabla de origen.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede inventar una salida, decir que corrió algo que no corrió o aprobar de más. No le creas sin mirar:
+Está cumplido cuando **los tres objetivos quedan en «logrado»** y comprobaste un dato de cada uno. Lo decidís vos.
+
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
+
+- **Cuando te pida el trabajo,** pegá tus seis partes en un solo mensaje, sin datos personales.
+- **Por cada objetivo contesta** «logrado» o «todavía no», con filas concretas. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede inventar una salida, decir que corrió algo que no corrió o dar por logrado algo que no lo está. No le creas sin mirar:
 
 - **Si dice que una consulta falla,** pedile los datos con los que falla y la fila que falta o sobra. Cargalos en otra base y corré tu consulta.
-- **Si dice que anda,** probala vos con [`otros-datos.sql`](otros-datos.sql), que trae otra semana del mismo taller. Los resultados están en `comparar.md`.
-- **Si discute en qué grupo va un uso,** buscá el llavero, la persona, la máquina y el día en las tablas de esta página.
+- **Si dice que anda,** probala vos con [`otros-datos.sql`](otros-datos.sql). Los resultados están en «Compará tu solución», parte 2.
+- **Si discute en qué grupo va un uso,** buscalo en las tablas, como en el paso 3 de arriba.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
-
-### Sin un agente
-
-Usá [`comparar.md`](comparar.md). Trae los resultados con los dos juegos de datos, las fallas más comunes y una solución. Alcanza para cerrar el desafío. Abrilo cuando tengas tu trabajo terminado.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los tres objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
 ## Si te trabás
 
@@ -152,6 +149,6 @@ Lo decidís vos. Está cumplido cuando **los tres objetivos quedan en «logrado�
 - **No sabés cómo encontrar los que no estaban habilitados.** Empezá por los que sí. Después pensá qué le pasa a un uso en un `LEFT JOIN` cuando ninguna habilitación cumple la condición, y qué parte de la condición va en `ON`.
 - **En la consulta 3 faltan personas, o los minutos crecieron.** Decí en voz alta qué es una fila antes de agrupar. Volvé a la [lectura 3 de la clase 5](../../clases/05-contar-y-resumir/lectura-3.md).
 - **La consulta de Fabio no se entiende.** Corré sola la que está entre paréntesis y mirá todos los valores. Volvé a la [lectura 3 de la clase 3](../../clases/03-lo-que-no-se-sabe/lectura-3.md).
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la primera parte.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte 1.
 
 > **Fuente:** el caso, los datos y las consultas son propios. Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2, en inglés.

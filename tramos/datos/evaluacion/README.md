@@ -20,7 +20,7 @@ Cubre las clases 1 a 16.
 
 - **El proyecto:** la base de una organización ficticia que presta equipos, armada con scripts, con sus roles, su registro de cambios, su copia restaurada y su informe. Lo validás vos con [`validar-proyecto.md`](validar-proyecto.md), y vos decidís si está. No entra en la regla.
 - **La evaluación final, sin ayuda:** tres de seis tareas, elegidas con un dado, sobre una copia restaurada de la base de tu proyecto. Los casos de este kit piden esas seis tareas en papel y con datos ajenos, así que sirven para llegar preparado. Hacerlas en tu base muestra lo que el papel no puede: que tus instrucciones andan.
-- **Los desafíos:** están en el plan del tramo. No frenan «aprobado para vos» ni nada de lo que sigue.
+- **Los desafíos:** el tramo tiene tres. Están en el sitio y son optativos. No frenan «aprobado para vos» ni nada de lo que sigue.
 
 ## Los criterios
 

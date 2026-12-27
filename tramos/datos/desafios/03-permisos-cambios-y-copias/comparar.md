@@ -1,8 +1,6 @@
-# Para comparar · Revisar permisos, reconstruir un cambio y recuperar los datos de una copia
+Trae la solución desde el comienzo, una parte por vez, en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
-**Abrilo con tu trabajo terminado.** Trae la solución desde el comienzo, una parte por vez. Compará cada una antes de pasar a la siguiente.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+**Si hiciste la versión esencial,** andá directo a la parte 4.
 
 ## 1. Permisos justos
 
@@ -38,7 +36,7 @@ GRANT UPDATE ON reservas TO torre;
 | `GRANT INSERT ON reservas TO asistente` | Da todas las columnas, también `estado` |
 | `REVOKE INSERT ON cambios FROM torre`, y nada más | Sigue leyendo el registro |
 
-**El objetivo 1 queda en «logrado»** si encontraste las cinco, si tus órdenes dejan a cada rol justo con lo que necesita y si cada diferencia tiene un intento con su rol.
+**El objetivo 1 queda en «logrado»** si encontraste las cinco, si tus órdenes dejan a cada rol justo con lo que necesita y si cada diferencia tiene un intento con su rol. Los dos que tienen que seguir andando son cosas que ese rol necesita.
 
 ## 2. Qué decía cada fecha
 
@@ -68,7 +66,7 @@ WHERE c.id BETWEEN 34 AND 39;
 
 El número 33 falta. Puede ser un cambio que terminó en `ROLLBACK`: no prueba que hayan borrado algo.
 
-**El objetivo 2 queda en «logrado»** si tenés las seis fechas con sus dos evidencias, si PL-5 quedó como lo que no coincide y si pusiste al menos un límite a cada conclusión.
+**El objetivo 2 queda en «logrado»** si tenés las seis fechas con sus dos evidencias, si PL-5 quedó como lo que no coincide, si nombraste el rol `asistente` con algo que lo respalde y si pusiste al menos un límite a cada conclusión.
 
 ## 3. Reparar
 
@@ -126,12 +124,12 @@ El código 0 no lo desmiente: por defecto, `psql` sigue después de un error.
 
 La copia entera trae también los permisos de más y las fechas dañadas: habría que repetir las partes 1 y 3.
 
-**El objetivo 4 queda en «logrado»** si nombraste la tabla, la vista y el trigger o su función, dos consecuencias distintas, una copia que los incluya y una comprobación que habría descubierto esto.
+**El objetivo 4 queda en «logrado»** si dijiste qué es cierto y si nombraste la tabla, la vista y el trigger o su función, dos consecuencias distintas, una copia que los incluya y una comprobación que habría descubierto esto.
 
 ## 5. Cómo seguir
 
-- **Los cuatro objetivos en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
+- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 4 en la esencial. Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
-- **Si un agente te dijo otra cosa,** buscá la letra en `salidas.txt` o la fila en tu base. Vale lo que está ahí.
+- **Si un asistente te dijo otra cosa,** buscá la letra en `salidas.txt` o la fila en tu base. Vale lo que está ahí.
 
 > **Fuente:** el caso, los datos y las órdenes son propios. Los códigos de la parte 1 se comprobaron en PostgreSQL 17. Que sacar un permiso de la tabla lo saca de sus columnas, y no al revés, de [REVOKE](https://www.postgresql.org/docs/17/sql-revoke.html); que `-t` copia solo las tablas nombradas, de [pg_dump](https://www.postgresql.org/docs/17/app-pgdump.html); que por una vista simple se puede escribir con los permisos de su dueño, de [CREATE VIEW](https://www.postgresql.org/docs/17/sql-createview.html). Todo es de la documentación de PostgreSQL 17, en inglés, © The PostgreSQL Global Development Group, [PostgreSQL License](https://www.postgresql.org/about/licence/).

@@ -1,8 +1,4 @@
-# Para comparar · Contestar con consultas qué pasó en una organización ficticia
-
-**Abrilo con tu trabajo terminado.** La parte 1 trae resultados. Desde la parte 3 aparece la solución.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+Las partes 1 y 2 traen resultados. Desde la parte 3 aparece la solución. Si usás un asistente, también sirve para revisar lo que te conteste.
 
 ## 1. Tus consultas con los datos que recibiste
 
@@ -82,7 +78,7 @@ Que la cuenta cierre no prueba que cada uso esté en su grupo: mover uno de un g
 
 **Qué se puede afirmar.** Sale Zulma: no hay ningún llavero **anotado** a su nombre. No se puede afirmar que no tenga ninguno. El L6 se usó y nadie anotó a quién se le dio, y el L9 ni siquiera está en la lista. Tampoco se puede afirmar que alguno sea de ella.
 
-**El objetivo 3 queda en «logrado»** si tus cuentas se comparan con los datos de origen y cierran, si explicaste qué provoca el `NULL`, si tu consulta trae a Zulma con los primeros datos y a Rita y Saúl con los otros, y si dijiste al menos una cosa que no se puede afirmar.
+**El objetivo 3 queda en «logrado»** si dijiste qué es una fila en cada resultado, si tus cuentas se comparan con los datos de origen y cierran, si explicaste qué provoca el `NULL`, si tu consulta trae a Zulma con los primeros datos y a Rita y Saúl con los otros, y si dijiste al menos una cosa que no se puede afirmar.
 
 ## 4. Una solución
 
@@ -146,6 +142,6 @@ Si la tuya es distinta y pasa las partes 1 y 2, vale.
 
 - **Los tres objetivos en «logrado»:** el desafío está cumplido. Guardá tus consultas.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
-- **Si un agente te dijo otra cosa,** buscá el uso que nombra en las tablas de la consigna y corré tu consulta con los datos que te dio. Vale lo que muestran las tablas.
+- **Si un asistente te dijo otra cosa,** buscá el uso que nombra en las tablas de la consigna y corré tu consulta con los datos que te dio. Vale lo que muestran las tablas.
 
 > **Fuente:** el caso, los datos y las consultas son propios.

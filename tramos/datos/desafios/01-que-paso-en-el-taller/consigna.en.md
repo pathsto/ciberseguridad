@@ -1,19 +1,16 @@
 ---
-original: 02e8dfa17d06
+original: 5ce6e100c9ad
 ---
 
-# Challenge 1 · Use queries to answer what happened in a fictional organization, without losing or repeating rows
+**`otros-datos.sql` (“other data”) is for the end.** It has another week of the same workshop, to try your queries on once you have finished them. `datos.sql` is enough to solve the challenge.
 
-It covers classes 1 to 5 and can be solved with what you have seen up to class 5.
+You get four small tables and four questions. You write the queries, use a count to show that nothing was lost or repeated, and correct someone else’s conclusion.
 
 **The essential classes are enough.** Class 1 helps, but it is to go deeper: you do not need it.
 
-You get four small tables and four questions. You write the queries, use a count to show that nothing was lost or repeated, and correct someone else’s conclusion. You validate your work with an agent or with the results for comparing. You do not have to wait for anyone.
-
-- **Help allowed: documentation.** The class readings and the [SQLite documentation](https://www.sqlite.org/lang_select.html) are fine. The assistant comes in only to validate.
+- **Help allowed: documentation.** The class readings and the [SQLite documentation](https://www.sqlite.org/lang_select.html) are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** In SQLite, on your computer, with the same tools you used in the classes.
-- **How long it takes.** Between an hour and a half and two hours. It is an estimate: we have not measured it yet. You can stop at the end of any part and there is no limit on attempts.
-- **It blocks nothing.** You can go on to class 6 or to another stage even if you have not finished it.
+- **At your own pace.** You can stop at the end of any part and there is no limit on attempts.
 
 ## The case
 
@@ -76,16 +73,17 @@ Fictional case. A workshop shares machines. Each machine starts when someone hol
 
 ## Set up the database
 
-The four tables are in [`datos.sql`](datos.sql). With a copy of the path, from this challenge’s folder:
+The four tables are in [`datos.sql`](datos.sql). Download it to a new folder, from here or from “Working files”, and open the terminal there:
 
 ```sh
 sqlite3 taller.db < datos.sql
 sqlite3 -box -nullvalue NULL taller.db
 ```
 
-The second command opens the console. If you would rather not copy the repository, open `datos.sql`, copy the text and paste it into a newly opened SQLite console.
+The second command opens the console. If you would rather not use the file from the terminal, open it in a text editor, copy everything and paste it into a newly opened SQLite console.
 
 - **You do not have `sqlite3`.** With Python 3.12 or newer, `python3 -m sqlite3 taller.db` opens another console: paste the text of `datos.sql` there. On Windows, where it says `python3` try `py`.
+- **You use PowerShell.** `<` does not work there. The first command is `sqlite3 taller.db ".read datos.sql"`.
 - **`table personas already exists`.** You had already loaded it. Carry on, or delete `taller.db` and start again.
 
 ## What to do
@@ -115,39 +113,38 @@ No rows came out. He wrote: “Everyone has a key tag”. Explain why the query 
 
 Your queries have to be right **with any other week of the workshop**, not only with this one. The rules are those of the case: the `numero` of a tag is not repeated, every `legajo` that appears in another table exists in `personas`, and in `usos` only the minutes can be missing.
 
-## What you have to achieve
-
-1. **The uses are all there, once each.** Queries 1 and 2 do not lose or repeat any, and each use falls in the group it belongs to.
-2. **The summaries count what is asked.** Queries 3 and 4 are also right with people who have no uses, repeated names and missing minutes.
-3. **You know what each result shows.** The checks match the source total, and Fabio’s conclusion is explained, corrected and does not claim too much.
-
 ## What you hand in
 
 A single text with the six parts: the queries, what they returned with `datos.sql`, the checks and the answer about Fabio.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has the results with both sets of data, the most common faults and a solution.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste your six parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with specific rows. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** It goes first through the data you got, then through another week’s, and last through the checks and the answer to Fabio. It says what each objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **A use in a group:** look up the tag, the person, the machine and the day in the tables on this page.
+   - **A line of a summary:** choose a person or a machine and add up its minutes by hand in the `usos` table.
+   - **A check:** compare it with the total of the source table.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can make up an output, say it ran something it did not run, or approve too much. Do not believe it without looking:
+It is complete when **all three objectives are “achieved”** and you have checked one fact for each. You decide.
+
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has results inside, and before you open the solution. A free one will do.
+
+- **When it asks for your work,** paste your six parts in a single message, without personal data.
+- **For each objective it answers** “achieved” or “not yet”, with specific rows. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can make up an output, say it ran something it did not run, or call something achieved when it is not. Do not believe it without looking:
 
 - **If it says a query fails,** ask for the data it fails with and the row that is missing or extra. Load that data into another database and run your query.
-- **If it says a query works,** try it yourself with [`otros-datos.sql`](otros-datos.sql), which has another week of the same workshop. The results are in `comparar.en.md`.
-- **If it disagrees about which group a use belongs to,** look up the tag, the person, the machine and the day in the tables on this page.
-- If it does not match what the agent said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
-
-### Without an agent
-
-Use [`comparar.en.md`](comparar.en.md). It has the results with both sets of data, the most common faults and a solution. It is enough to complete the challenge. Open it once your work is finished.
-
-## When it is complete
-
-You decide. It is complete when **all three objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again.
+- **If it says a query works,** try it yourself with [`otros-datos.sql`](otros-datos.sql). The results are in “Compare your solution”, part 2.
+- **If it disagrees about which group a use belongs to,** look it up in the tables, as in step 3 above.
+- If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
 ## If you get stuck
 
@@ -156,6 +153,6 @@ You decide. It is complete when **all three objectives are “achieved”** and,
 - **You do not know how to find those who were not authorized.** Start with those who were. Then think about what happens to a use in a `LEFT JOIN` when no authorization meets the condition, and which part of the condition goes in `ON`.
 - **In query 3 people are missing, or the minutes grew.** Say out loud what a row is before grouping. Go back to [reading 3 of class 5](../../clases/05-contar-y-resumir/lectura-3.en.md).
 - **Fabio’s query makes no sense to you.** Run the part in parentheses on its own and look at every value. Go back to [reading 3 of class 3](../../clases/03-lo-que-no-se-sabe/lectura-3.en.md).
-- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open `comparar.en.md` and read only the first part.
+- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open “Compare your solution” and read only part 1.
 
 > **Source:** the case, the data and the queries are our own. That a model can present something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2.
