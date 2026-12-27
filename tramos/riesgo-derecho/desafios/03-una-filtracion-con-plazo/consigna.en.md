@@ -1,5 +1,5 @@
 ---
-original: 311f8005f983
+original: 076dbc7a6d92
 ---
 
 A list with addresses, and with the place where each person leaves the key, is going around in a neighbourhood group. There is a time limit running, a contract with gaps and a USB stick that has passed from hand to hand. You decide who gives notice, when and with what.
@@ -74,7 +74,7 @@ Before you start, write down until what day and time you think there is to give 
 **2. The notices and the data that is no longer needed.**
 
 1. Write the draft for the AEPD with the four points of Article 33. It has to be clear what is known, what is not known and who is finding out, and when it will be completed.
-2. Write the notice for the people, in 150 words at most: what happened, which data, what each person can do today, what has been done and who to call. Say how many people it goes to and by what route.
+2. Write the notice for the people, in 150 words at most: what happened, which data, what may happen, what each person can do today, what has been done and who to call. Say how many people it goes to and by what route.
 3. In the agenda there is data that was no longer needed. Say which and why. Then write what is deleted, from which places, who does it and on what day. Think about the order, so that you are not left unable to tell people.
 
 **3. The contract and the law.**

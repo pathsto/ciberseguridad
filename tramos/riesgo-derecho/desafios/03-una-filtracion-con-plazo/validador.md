@@ -73,7 +73,7 @@ Antes de empezar, anotá hasta qué día y hora te parece que hay tiempo para av
 **2. Los avisos y los datos que sobran.**
 
 1. Escribí el borrador para la AEPD con los cuatro puntos del artículo 33. Tiene que verse qué se sabe, qué no se sabe y quién lo averigua, y cuándo se completa.
-2. Escribí el aviso para las personas, en 150 palabras como mucho: qué pasó, qué datos, qué puede hacer cada una hoy, qué se hizo y a quién llamar. Decí a cuántas se manda y por qué camino.
+2. Escribí el aviso para las personas, en 150 palabras como mucho: qué pasó, qué datos, qué puede pasar, qué puede hacer cada una hoy, qué se hizo y a quién llamar. Decí a cuántas se manda y por qué camino.
 3. En la agenda hay datos que ya no hacían falta. Decí cuáles y por qué. Después escribí qué se borra, en qué lugares, quién lo hace y qué día. Fijate en qué orden, para no quedarte sin poder avisar.
 
 **3. El contrato y la ley.**
@@ -156,7 +156,7 @@ Validá los objetivos en orden y con mi texto delante. **Aceptá otras maneras d
 
 - el borrador para la AEPD con a), b), c) y d). Lo que no se sabe está dicho como tal, con quién lo averigua. Hay un día en que se completa. El contacto puede ser un hueco;
 - nada inventado dado por cierto: quién bajó el archivo, que circula entero, que nadie lo usó. Baja si lo afirmo;
-- el aviso para las personas: qué pasó, qué datos, con la llave nombrada, qué hacer hoy con esa llave, qué se hizo y a quién llamar. No trae enlaces, no pide claves ni documentos y no dice que no hay riesgo. Decir que ya se avisó a la AEPD vale si el plan es avisarle antes o ese mismo día;
+- el aviso para las personas: qué pasó, qué datos, con la llave nombrada, qué puede pasar con esos datos, qué hacer hoy con esa llave, qué se hizo y a quién llamar. No trae enlaces, no pide claves ni documentos y no dice que no hay riesgo. Decir que ya se avisó a la AEPD vale si el plan es avisarle antes o ese mismo día;
 - que va a las 96 personas, por un mensaje, una llamada, un correo o una carta para cada una. Por el grupo del barrio, no;
 - qué datos sobran y por qué ya no hacen falta; qué se borra, en la agenda y por lo menos en otra copia, con quién y qué día. Vale borrar todo lo de las 31, o empezar por la casa vacía y la llave;
 - el orden: nadie se queda sin aviso porque se borró antes su contacto. Si guardo una copia aparte como evidencia, está bien y no baja.

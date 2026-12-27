@@ -47,17 +47,19 @@ El objetivo 1 queda en «logrado» si:
 
 **El aviso para las personas:**
 
-> Te escribimos de la empresa que limpia chimeneas. El lunes 7 de junio, un archivo con nuestras visitas quedó en internet sin clave. Alguien que no conocemos lo bajó, y una parte circula en un grupo del barrio.
+> Te escribimos de la empresa que limpia tu chimenea. El lunes 7 de junio, un archivo con nuestras visitas quedó en internet sin clave. Hubo dos descargas desde una dirección que no reconocemos, y una parte circula en un grupo del barrio.
 >
 > **Qué tiene:** tu nombre, dirección, teléfono, el día de la visita, si tu casa queda vacía y dónde dejás la llave.
 >
-> **Qué podés hacer hoy:** sacá la llave de ese lugar. Si estuvo ahí estos días, pensá en cambiar la cerradura. Desconfiá de quien llame con estos datos.
+> **Qué puede pasar:** que alguien entre en tu casa o te llame haciéndose pasar por nosotros.
+>
+> **Qué podés hacer hoy:** sacá la llave de ese lugar. Si estuvo ahí estos días, pensá en cambiar la cerradura.
 >
 > **Qué hicimos:** el archivo ya no está en internet, y le avisamos a la Agencia Española de Protección de Datos.
 >
 > **Qué no sabemos:** quién lo bajó ni cuánta gente vio la lista.
 >
-> **Consultas:** Inés, al teléfono de siempre, de 9 a 18. No vamos a pedirte claves ni documentos.
+> **Consultas:** Inés, al teléfono de siempre, de 9 a 18. No pedimos claves ni documentos.
 
 Se manda a las **96**, también a las 31 que no van a volver: su dirección y su llave están en el mismo archivo. Por mensaje al teléfono de cada una y con una llamada a quien no conteste. No por el grupo del barrio.
 
@@ -67,7 +69,7 @@ Se manda a las **96**, también a las 31 que no van a volver: su dirección y su
 
 1. Primero se avisa a las 96, porque para eso hacen falta el nombre y el teléfono.
 2. El lunes 14 de junio, Teo borra de la agenda los datos de las 31. Vera le pide por escrito a la empresa de la agenda que los borre también de sus copias, y que lo confirme.
-3. El archivo `visitas.csv` se borra de la computadora de Inés. Queda una sola copia, guardada para explicar el hecho, que ven solo Vera y la abogada. Teo la borra el 10 de diciembre de 2027, salvo que haya un reclamo abierto.
+3. El archivo `visitas.csv` se borra de la computadora de Inés. Queda una sola copia, guardada para explicar el hecho, que ven solo Vera y la abogada. Teo la borra el 10 de diciembre de 2027 (fecha elegida para este ejemplo, no un plazo legal), salvo que haya un reclamo abierto.
 4. Desde ahora, el lugar de la llave se borra al terminar cada visita.
 
 **También alcanza:** borrar hoy mismo el lugar de la llave y dejar el nombre y el teléfono hasta haber avisado. Si te parece que alguna norma obliga a guardar algo, como una factura, dejalo como pregunta para una persona especialista.
@@ -76,7 +78,7 @@ El objetivo 2 queda en «logrado» si:
 
 - [ ] tu borrador tiene los cuatro puntos, separa lo que no se sabe y dice quién lo averigua y qué día se completa;
 - [ ] no da por seguro algo que el caso no dice, como quién bajó el archivo o que circula entero;
-- [ ] tu aviso nombra la llave y dice qué hacer con ella hoy. No trae enlaces ni pide datos;
+- [ ] tu aviso nombra la llave, dice qué puede pasar y qué hacer con ella hoy. No trae enlaces ni pide datos;
 - [ ] va a las 96, por un camino propio;
 - [ ] dijiste qué sobra y por qué, y el borrado tiene lugares, persona y día. Nombraste la agenda y por lo menos otra copia;
 - [ ] no borrás el contacto de nadie antes de avisarle.

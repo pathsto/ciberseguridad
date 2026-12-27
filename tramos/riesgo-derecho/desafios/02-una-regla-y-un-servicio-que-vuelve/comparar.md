@@ -117,14 +117,15 @@ La línea 4 así escrita usa la regla D. Entonces hay que cambiar la C: «Las fi
 
 **La lectura del 20 de mayo** muestra que el plan se entendió y que nadie vio un problema ese día. No muestra cuánto tarda, si la copia abre ni si las líneas se pueden seguir: tenía cuatro que no.
 
-**Una prueba:** «El jueves 24 de junio, el técnico y Berta instalan el programa en una computadora aparte y traen la copia de la noche anterior. La del mostrador no se toca. Se toma el tiempo de cada paso. Al final tiene que abrir la ficha de la baulera 14, con las salidas que se cargaron hasta esa copia. Se anota cuánto llevó y se compara con las 6 horas».
+**Una prueba:** «El jueves 24 de junio, el técnico y Berta consiguen una computadora aparte, instalan el programa, traen la copia de la noche anterior y cargan tres salidas de prueba anotadas en papel. La del mostrador no se toca. Se toma el tiempo de cada paso, también el de conseguir la computadora. Al final tiene que abrir la ficha de la baulera 14 y verse las tres salidas. Se suma todo y se compara con las 6 horas».
 
 El objetivo 4 queda en «logrado» si:
 
 - [ ] encontraste las líneas 2, 4, 5 y 6, con su razón;
 - [ ] tus arreglos no usan nada que esté en el programa caído, y nadie retira sin una comparación;
 - [ ] dijiste qué muestra y qué no muestra la lectura;
-- [ ] tu prueba hace algo de verdad, en un lugar aparte y con reloj, y termina en algo que se ve. Tiene persona y día.
+- [ ] tu prueba hace algo de verdad, en un lugar aparte y con reloj, y termina en algo que se ve. Tiene persona y día;
+- [ ] el total que comparás con las 6 horas cuenta también conseguir la computadora y cargar el papel, medidos o sumados.
 
 ## Cómo seguir
 

@@ -1,5 +1,5 @@
 ---
-original: 4f976e9c78de
+original: 1a9e82ea810d
 ---
 
 It has the results, an answer that is enough, and what each objective needs to be “achieved”. If you use an assistant, it also helps you review what it tells you.
@@ -51,17 +51,19 @@ Objective 1 is “achieved” if:
 
 **The notice for the people:**
 
-> We are writing from the company that sweeps chimneys. On Monday 7 June, a file with our visits was left on the internet with no password. A stranger downloaded it, and part of it is going around in a neighbourhood group.
+> We are the company that sweeps your chimney. On Monday 7 June, a file with our visits was left on the internet with no password. It was downloaded twice from an address we do not recognize, and part of it is in a neighbourhood group.
 >
 > **What it has:** your name, address, phone, the day of the visit, whether your house is empty and where you leave the key.
 >
-> **What you can do today:** take the key away from that place. If it was there this week, consider changing the lock. Be wary of anyone who calls with these details.
+> **What may happen:** someone could enter your home or call pretending to be us.
 >
-> **What we have done:** the file is no longer on the internet, and we have notified the Spanish Data Protection Agency.
+> **What you can do today:** move the key. If it was there this week, consider changing the lock.
+>
+> **What we have done:** the file is offline, and we have notified the Spanish Data Protection Agency.
 >
 > **What we do not know:** who downloaded it or how many people saw the list.
 >
-> **Questions:** Inés, on the usual number, from 9:00 to 18:00. We will not ask you for passwords or documents.
+> **Questions:** Inés, on the usual number, from 9:00 to 18:00. We will not ask for passwords or documents.
 
 It goes to all **96**, including the 31 who are not coming back: their address and their key are in the same file. By a message to each person’s phone, and a call to anyone who does not answer. Not through the neighbourhood group.
 
@@ -71,7 +73,7 @@ It goes to all **96**, including the 31 who are not coming back: their address a
 
 1. First the 96 are told, because the name and the phone are needed for that.
 2. On Monday 14 June, Teo deletes the data of the 31 from the agenda. Vera asks the agenda company in writing to delete it from its copies too, and to confirm it.
-3. The file `visitas.csv` is deleted from Inés’s computer. A single copy is left, kept to explain what happened, which only Vera and the lawyer see. Teo deletes it on 10 December 2027, unless there is a claim open.
+3. The file `visitas.csv` is deleted from Inés’s computer. A single copy is left, kept to explain what happened, which only Vera and the lawyer see. Teo deletes it on 10 December 2027 (a date chosen for this example, not a legal time limit), unless there is a claim open.
 4. From now on, the place of the key is deleted at the end of each visit.
 
 **Also enough:** deleting the place of the key today and keeping the name and the phone until people have been told. If you think some law requires keeping something, such as an invoice, leave it as a question for a specialist.
@@ -80,7 +82,7 @@ Objective 2 is “achieved” if:
 
 - [ ] your draft has the four points, sets apart what is not known, and says who is finding out and on what day it will be completed;
 - [ ] it does not take as certain something the case does not say, such as who downloaded the file or that the whole of it is going around;
-- [ ] your notice names the key and says what to do with it today. It has no links and does not ask for data;
+- [ ] your notice names the key, says what may happen and what to do with it today. It has no links and does not ask for data;
 - [ ] it goes to the 96, by a route of its own;
 - [ ] you said what is no longer needed and why, and the deletion has places, a person and a day. You named the agenda and at least one other copy;
 - [ ] you do not delete anyone’s contact details before telling them.

@@ -121,7 +121,7 @@ Antes de empezar, anotá si te parece que la regla A se cumplió en las diez sal
 
 1. Cuatro de las seis líneas del plan fallan. Decí cuáles y por qué.
 2. Reescribilas. Con el programa caído, nadie se lleva nada sin que se compare algo que esa persona no trajo.
-3. ¿Qué muestra la lectura del 20 de mayo y qué no? Escribí una prueba que muestre si el plan llega a tiempo: qué se hace, dónde, qué se mide, qué se ve al final, quién la hace y qué día.
+3. ¿Qué muestra la lectura del 20 de mayo y qué no? Escribí una prueba que muestre si el plan entero llega a tiempo: qué se hace, dónde, qué se mide, qué se ve al final, quién la hace y qué día.
 
 ## Qué entregás
 

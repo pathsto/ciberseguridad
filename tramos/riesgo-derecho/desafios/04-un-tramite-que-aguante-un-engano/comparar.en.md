@@ -1,5 +1,5 @@
 ---
-original: ec7252c25163
+original: b0735036bc0b
 ---
 
 It has the results, an answer that is enough, and what each objective needs to be “achieved”. If you use an assistant, it also helps you review what it tells you.
@@ -136,7 +136,7 @@ Objective 3 is “achieved” if:
 
 > On Thursday 17, at 15:10, an email arrived asking to change the address of a delivery. The order number and the name of the site were right. At 15:12, the agent changed the address and sent a confirmation to the same mailbox. At 16:05, someone from Deliveries called the phone number that appeared in the email, and the change was confirmed. On Friday 18, at 8:10, 240 pieces were unloaded on a plot where there was no building site. The person driving noticed at that moment and reported it on Monday 21 at 9:40. At 10:00, the site said that it had received nothing and had not asked for a change. The pieces have not turned up.
 >
-> **What made it possible:** the procedure said to call the phone number in the email. The agent could change addresses with nobody else involved. Problems were reported in person, and the person who receives them is at the depot only on Mondays. The last time someone reported a mistake, they lost a day’s pay.
+> **What made it possible:** the procedure said to call the phone number in the email. The agent could change addresses with nobody else involved. Problems were reported in person, and the person who receives them is at the depot only on Mondays. In April, someone who reported a mistake lost a day’s pay.
 
 **Fausto’s delay:** from Friday at 8:10 to Monday at 9:40 is **73 and a half hours**. It is counted from when he noticed. Before that he could not report something he had not seen.
 

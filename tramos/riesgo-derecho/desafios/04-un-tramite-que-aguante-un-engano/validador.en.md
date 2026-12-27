@@ -1,5 +1,5 @@
 ---
-original: d2dc9639eda4
+original: eb4322a068d0
 ---
 
 Act as the **validator** of an exercise in processes and people: redesigning a procedure after a deception and deciding who answers for an agent. Everything is on paper. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which sentence or calculation in my work shows it. Do not give me the answer: if something is missing, name it and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -181,7 +181,7 @@ Validate the objectives in order and with my text in front of you. **Accept othe
 - two conditions that can be changed: which phone is called, what the agent can do alone, that problems are reported in person, the pay docked in April or another one from the case;
 - 73 and a half hours, or 73 hours and 30 minutes, counted from when he noticed;
 - Lisandro, mistake; Fausto, shortcut. Another name is fine if I say the same thing: that the rule could not be followed. Each with the fact and the response. A punishment for either of them: not yet. That fear also played a part is right and does not change the group;
-- two actions with what, who, date and how it can be seen. One is a single-step route that works even when Abril is not there. “Being more careful” does not count. What the person who reports hears is there, and it does not promise what cannot be kept.
+- two actions with what, who, date and how it can be seen. One is a single-step route that works even when Abril is not there. “Being more careful” does not count. What the person who reports hears is there. The message for when a person answers is enough: there is no need for another one for each time of day. It does not promise anything that person cannot keep, such as “nobody will find out”.
 
 ## What you answer
 

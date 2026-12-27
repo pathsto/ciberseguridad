@@ -1,5 +1,5 @@
 ---
-original: e8dc25749c8c
+original: 9176b960f602
 ---
 
 It has the results, an answer that is enough, and what each objective needs to be “achieved”. If you use an assistant, it also helps you review what it tells you.
@@ -30,7 +30,7 @@ The calculations, the orders and the rules the sheet breaks are fixed. In the re
 | Agent | They continue in part: Olga enters by hand and they leave two hours later | They continue as usual | Olga |
 | Account `tecnico` | They continue as usual, unless the labels computer also breaks down | They continue as usual, with the same exception | Casimiro |
 
-**Also enough:** “they continue in part” for the program or the internet at 8:30, if you say that some orders may already have been entered or that it comes back in time to leave later. And another person who answers, if they are in line 5. The agent, the technician, the provider or “systems” are not enough: none of them decides for the factory.
+**Also enough:** “they continue in part” for the program or the internet at 8:30, if you say that some orders may already have been entered or that it comes back in time to leave later. For the labels computer at 10:30, “they continue in part” is fine, if you say that what was already labelled can leave. And another person who answers, if they are in line 5. The agent, the technician, the provider or “systems” are not enough: none of them decides for the factory.
 
 Objective 1 is “achieved” if:
 

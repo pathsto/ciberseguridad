@@ -1,5 +1,5 @@
 ---
-original: 623042ac4477
+original: a8360ce4fcf9
 ---
 
 Act as the **validator** of an exercise in personal data, contracts and evidence: handling a data leak at a company in Spain. Everything is on paper. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which sentence or calculation in my work shows it. Do not give me the answer: if something is missing, name it and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -77,7 +77,7 @@ Before you start, write down until what day and time you think there is to give 
 **2. The notices and the data that is no longer needed.**
 
 1. Write the draft for the AEPD with the four points of Article 33. It has to be clear what is known, what is not known and who is finding out, and when it will be completed.
-2. Write the notice for the people, in 150 words at most: what happened, which data, what each person can do today, what has been done and who to call. Say how many people it goes to and by what route.
+2. Write the notice for the people, in 150 words at most: what happened, which data, what may happen, what each person can do today, what has been done and who to call. Say how many people it goes to and by what route.
 3. In the agenda there is data that was no longer needed. Say which and why. Then write what is deleted, from which places, who does it and on what day. Think about the order, so that you are not left unable to tell people.
 
 **3. The contract and the law.**
@@ -160,7 +160,7 @@ Validate the objectives in order and with my text in front of you. **Accept othe
 
 - the draft for the AEPD with a), b), c) and d). What is not known is said as such, with who is finding out. There is a day when it will be completed. The contact can be a gap;
 - nothing made up and taken as certain: who downloaded the file, that the whole of it is going around, that nobody used it. It lowers the objective if I state it;
-- the notice for the people: what happened, which data, with the key named, what to do today about that key, what has been done and who to call. It has no links, does not ask for passwords or documents and does not say there is no risk. Saying that the AEPD has already been notified is fine if the plan is to notify it first or on the same day;
+- the notice for the people: what happened, which data, with the key named, what may happen with that data, what to do today about that key, what has been done and who to call. It has no links, does not ask for passwords or documents and does not say there is no risk. Saying that the AEPD has already been notified is fine if the plan is to notify it first or on the same day;
 - that it goes to the 96 people, by a message, a call, an email or a letter for each one. Through the neighbourhood group, no;
 - which data is no longer needed and why; what is deleted, from the agenda and at least one other copy, with who and what day. It is fine to delete everything about the 31, or to start with the empty house and the key;
 - the order: nobody is left without notice because their contact details were deleted first. If I keep a separate copy as evidence, that is fine and does not lower it.

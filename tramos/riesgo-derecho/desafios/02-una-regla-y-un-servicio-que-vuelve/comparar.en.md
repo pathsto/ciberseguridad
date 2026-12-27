@@ -1,5 +1,5 @@
 ---
-original: d20953caf377
+original: caf1753e4931
 ---
 
 It has the results, an answer that is enough, and what each objective needs to be “achieved”. If you use an assistant, it also helps you review what it tells you.
@@ -121,14 +121,15 @@ Line 4 written this way uses rule D. So C has to change: “The records are not 
 
 **The reading on 20 May** shows that the plan was understood and that nobody saw a problem that day. It does not show how long it takes, whether the copy opens or whether the lines can be followed: four of them could not.
 
-**A test:** “On Thursday 24 June, the technician and Berta install the program on a separate computer and bring back the copy from the night before. The one on the front desk is not touched. Each step is timed. At the end the record for unit 14 has to open, with the exits entered up to that copy. How long it took is written down and compared with the 6 hours”.
+**A test:** “On Thursday 24 June, the technician and Berta get a separate computer, install the program, bring back the copy from the night before and enter three test exits written on paper. The one on the front desk is not touched. Each step is timed, including getting the computer. At the end the record for unit 14 has to open and the three exits have to be there. Everything is added up and compared with the 6 hours”.
 
 Objective 4 is “achieved” if:
 
 - [ ] you found lines 2, 4, 5 and 6, with your reason;
 - [ ] your fixes use nothing that is in the program that is down, and nobody takes things out without a comparison;
 - [ ] you said what the reading shows and what it does not;
-- [ ] your test really does something, in a separate place and timed, and ends in something that can be seen. It has a person and a day.
+- [ ] your test really does something, in a separate place and timed, and ends in something that can be seen. It has a person and a day;
+- [ ] the total you compare with the 6 hours also counts getting the computer and entering what is on paper, timed or added.
 
 ## What to do next
 

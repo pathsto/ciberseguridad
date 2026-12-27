@@ -1,5 +1,5 @@
 ---
-original: e45399ec1748
+original: 34ac969815df
 ---
 
 Act as the **validator** of an exercise in policies, evidence and continuity: showing that a rule is followed and that a service comes back in time. Everything is on paper. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which sentence or calculation in my work shows it. Do not give me the answer: if something is missing, name it and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -118,7 +118,7 @@ Before you start, write down whether you think rule A was followed in all ten ex
 
 1. Four of the six lines of the plan fail. Say which ones and why.
 2. Rewrite them. With the program down, nobody takes anything away without something being compared that they did not bring themselves.
-3. What does the reading on 20 May show and what does it not? Write a test that shows whether the plan makes it in time: what is done, where, what is measured, what can be seen at the end, who does it and on what day.
+3. What does the reading on 20 May show and what does it not? Write a test that shows whether the whole plan makes it in time: what is done, where, what is measured, what can be seen at the end, who does it and on what day.
 
 ## The four objectives
 
@@ -193,7 +193,7 @@ Validate the objectives in order and with my text in front of you. **Accept othe
 - lines 2, 4, 5 and 6, each with its reason. If I add 1 or 3 as an improvement, it does not lower it; if I say they cannot be followed, show me the line of the case that contradicts it;
 - the fixes. They do not use the program that is down, or data that is only there. In 4 it is fine to compare with the printed list, to call the phone number on that list or not to open until the program is back. If I use the printed list and do not make clear what happens with rule C, point it out; it does not lower the objective;
 - what the reading on 20 May shows and what it does not;
-- the test: it really does something, such as bringing back the copy, in a separate place; the time is measured; it ends in something that can be seen, and it has who and what day. Reading the plan again, or going through it without touching anything, does not show whether it makes it in time: not yet.
+- the test: it really does something, such as bringing back the copy, in a separate place; the time is measured; the total compared with the 6 hours also counts getting the computer and entering what is on paper, timed or added; it ends in something that can be seen, and it has who and what day. Reading the plan again, or going through it without touching anything, does not show whether it makes it in time: not yet.
 
 ## What you answer
 

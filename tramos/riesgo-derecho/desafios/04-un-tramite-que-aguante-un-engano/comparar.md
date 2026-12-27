@@ -132,7 +132,7 @@ El objetivo 3 queda en «logrado» si:
 
 > El jueves 17, a las 15:10, llegó un correo que pedía cambiar la dirección de una entrega. Traía bien el número de pedido y el nombre de la obra. A las 15:12, el agente cambió la dirección y mandó una confirmación a la misma casilla. A las 16:05, una persona de Entregas llamó al teléfono que figuraba en el correo, y le confirmaron el cambio. El viernes 18, a las 8:10, se descargaron 240 piezas en un terreno donde no había ninguna obra. Quien manejaba lo notó en ese momento y lo contó el lunes 21 a las 9:40. A las 10:00, la obra avisó que no había recibido nada ni pedido un cambio. Las piezas no aparecieron.
 >
-> **Qué lo hizo posible:** el trámite mandaba llamar al teléfono del correo. El agente podía cambiar direcciones sin nadie más. Los problemas se contaban en persona, y quien los recibe está en el depósito solo los lunes. La última vez que alguien contó un error, le descontaron el día.
+> **Qué lo hizo posible:** el trámite mandaba llamar al teléfono del correo. El agente podía cambiar direcciones sin nadie más. Los problemas se contaban en persona, y quien los recibe está en el depósito solo los lunes. En abril, a alguien que contó un error le descontaron el día.
 
 **La demora de Fausto:** del viernes a las 8:10 al lunes a las 9:40 son **73 horas y media**. Se cuenta desde que lo notó. Antes no podía contar algo que no había visto.
 

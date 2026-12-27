@@ -114,7 +114,7 @@ Antes de empezar, anotá si te parece que la regla A se cumplió en las diez sal
 
 1. Cuatro de las seis líneas del plan fallan. Decí cuáles y por qué.
 2. Reescribilas. Con el programa caído, nadie se lleva nada sin que se compare algo que esa persona no trajo.
-3. ¿Qué muestra la lectura del 20 de mayo y qué no? Escribí una prueba que muestre si el plan llega a tiempo: qué se hace, dónde, qué se mide, qué se ve al final, quién la hace y qué día.
+3. ¿Qué muestra la lectura del 20 de mayo y qué no? Escribí una prueba que muestre si el plan entero llega a tiempo: qué se hace, dónde, qué se mide, qué se ve al final, quién la hace y qué día.
 
 ## Los cuatro objetivos
 
@@ -189,7 +189,7 @@ Validá los objetivos en orden y con mi texto delante. **Aceptá otras maneras d
 - las líneas 2, 4, 5 y 6, cada una con su razón. Si agrego la 1 o la 3 como mejora, no baja; si digo que no se pueden seguir, mostrame la línea del caso que lo contradice;
 - los arreglos. No usan el programa caído, ni un dato que solo está ahí. En la 4 vale comparar con la lista impresa, llamar al teléfono de esa lista o no abrir hasta que vuelva el programa. Si uso la lista impresa y no aclaro qué pasa con la regla C, señalalo; no baja;
 - qué muestra y qué no muestra la lectura del 20 de mayo;
-- la prueba: hace algo de verdad, como traer la copia, en un lugar aparte; se mide el tiempo; termina en algo que se ve, y tiene quién y qué día. Volver a leer el plan, o recorrerlo sin tocar nada, no muestra si llega a tiempo: todavía no.
+- la prueba: hace algo de verdad, como traer la copia, en un lugar aparte; se mide el tiempo; el total que se compara con las 6 horas cuenta también conseguir la computadora y cargar el papel, medidos o sumados; termina en algo que se ve, y tiene quién y qué día. Volver a leer el plan, o recorrerlo sin tocar nada, no muestra si llega a tiempo: todavía no.
 
 ## Qué me contestás
 

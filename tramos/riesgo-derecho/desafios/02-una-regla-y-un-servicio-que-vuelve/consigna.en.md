@@ -1,5 +1,5 @@
 ---
-original: 4e27500d0c09
+original: 0da3c3e370d0
 ---
 
 A furniture storage business has a rule so that nobody takes what belongs to someone else, and ten sheets that seem to show it is followed. It also has a plan for when the computer breaks down. You check both, and fix them where they fail.
@@ -125,7 +125,7 @@ Before you start, write down whether you think rule A was followed in all ten ex
 
 1. Four of the six lines of the plan fail. Say which ones and why.
 2. Rewrite them. With the program down, nobody takes anything away without something being compared that they did not bring themselves.
-3. What does the reading on 20 May show and what does it not? Write a test that shows whether the plan makes it in time: what is done, where, what is measured, what can be seen at the end, who does it and on what day.
+3. What does the reading on 20 May show and what does it not? Write a test that shows whether the whole plan makes it in time: what is done, where, what is measured, what can be seen at the end, who does it and on what day.
 
 ## What you hand in
 

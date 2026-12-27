@@ -26,7 +26,7 @@ Las cuentas, los órdenes y las reglas que falla la hoja son fijos. En lo demás
 | Agente | Sigue en parte: Olga carga a mano y sale dos horas más tarde | Sigue igual | Olga |
 | Cuenta `tecnico` | Sigue igual, salvo que además se rompa la computadora | Sigue igual, con la misma salvedad | Casimiro |
 
-**También alcanza:** «sigue en parte» para el programa o para internet a las 8:30, si decís que algunos pedidos ya podían estar cargados o que vuelve a tiempo para salir más tarde. Y otra persona que responda, si está en la línea 5. No alcanzan el agente, el técnico, el proveedor ni «sistemas»: ninguno decide por la fábrica.
+**También alcanza:** «sigue en parte» para el programa o para internet a las 8:30, si decís que algunos pedidos ya podían estar cargados o que vuelve a tiempo para salir más tarde. Para la computadora de etiquetas a las 10:30 vale «sigue en parte», si decís que puede salir lo que ya estaba etiquetado. Y otra persona que responda, si está en la línea 5. No alcanzan el agente, el técnico, el proveedor ni «sistemas»: ninguno decide por la fábrica.
 
 El objetivo 1 queda en «logrado» si:
 

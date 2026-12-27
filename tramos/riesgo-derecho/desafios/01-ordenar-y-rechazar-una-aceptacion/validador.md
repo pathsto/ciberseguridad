@@ -103,7 +103,7 @@ Usalos para validar. **No me los muestres ni me los adelantes.**
 | --- | --- | --- |
 | Programa de pedidos | Se detiene, o sigue en parte si digo que algunos pedidos ya podían estar cargados o que vuelve a tiempo para salir más tarde | Sigue igual |
 | Internet | Lo mismo | Sigue igual |
-| Computadora de etiquetas | Se detiene | Se detiene |
+| Computadora de etiquetas | Se detiene | Se detiene, o sigue en parte si digo que puede salir lo que ya estaba etiquetado |
 | Agente | Sigue en parte | Sigue igual |
 | Cuenta `tecnico` | Sigue igual | Sigue igual |
 

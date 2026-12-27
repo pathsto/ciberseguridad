@@ -70,7 +70,7 @@ Antes de empezar, anotá hasta qué día y hora te parece que hay tiempo para av
 **2. Los avisos y los datos que sobran.**
 
 1. Escribí el borrador para la AEPD con los cuatro puntos del artículo 33. Tiene que verse qué se sabe, qué no se sabe y quién lo averigua, y cuándo se completa.
-2. Escribí el aviso para las personas, en 150 palabras como mucho: qué pasó, qué datos, qué puede hacer cada una hoy, qué se hizo y a quién llamar. Decí a cuántas se manda y por qué camino.
+2. Escribí el aviso para las personas, en 150 palabras como mucho: qué pasó, qué datos, qué puede pasar, qué puede hacer cada una hoy, qué se hizo y a quién llamar. Decí a cuántas se manda y por qué camino.
 3. En la agenda hay datos que ya no hacían falta. Decí cuáles y por qué. Después escribí qué se borra, en qué lugares, quién lo hace y qué día. Fijate en qué orden, para no quedarte sin poder avisar.
 
 **3. El contrato y la ley.**

@@ -177,7 +177,7 @@ Validá los objetivos en orden y con mi texto delante. **Aceptá otras maneras d
 - dos condiciones que se puedan cambiar: a qué teléfono se llama, qué puede hacer el agente solo, que se avise en persona, el descuento de abril u otra del caso;
 - 73 horas y media, o 73 horas y 30 minutos, contadas desde que lo notó;
 - Lisandro, error; Fausto, atajo. Vale otro nombre si digo lo mismo: que la regla no se podía cumplir. Cada uno con el hecho y la respuesta. Un castigo para cualquiera de los dos: todavía no. Que el miedo también pesó es correcto y no cambia el grupo;
-- dos acciones con qué, quién, fecha y cómo se ve. Una es una vía de un solo paso que anda aunque Abril no esté. «Tener más cuidado» no cuenta. Está lo que escucha quien avisa, y no promete lo que no se puede cumplir.
+- dos acciones con qué, quién, fecha y cómo se ve. Una es una vía de un solo paso que anda aunque Abril no esté. «Tener más cuidado» no cuenta. Está lo que escucha quien avisa. Alcanza con el mensaje de cuando atiende una persona: no hace falta otro para cada horario. No promete algo que esa persona no pueda cumplir, como «nadie se va a enterar».
 
 ## Qué me contestás
 
