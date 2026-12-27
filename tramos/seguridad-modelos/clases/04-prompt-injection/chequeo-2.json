@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. De las órdenes de una familia nueva, con el filtro A pasan 16 de 20 y con el B, 9 de 20. De las notas comunes, A frena 6 de 50 y B, 21 de 50. Llegan unas 50 por semana, casi todas comunes, y una persona puede leer hasta 10 frenadas por semana. ¿Cuál elegís?",
+      "tipo": "opcion",
+      "opciones": [
+        "El A: lo que frena se llega a leer",
+        "El B: deja pasar menos órdenes",
+        "Cualquiera: los dos dejan pasar órdenes"
+      ],
+      "correcta": 0,
+      "explicacion": "El A. Con el B se juntarían unas 21 notas comunes por semana para alguien que puede leer 10, y las demás quedarían sin leer. El B es mejor en una cuenta y peor en la otra; mirar solo las órdenes es el error más común. La tercera acierta en que ninguno las frena todas, pero la diferencia entre 6 y 21 le cambia el trabajo a una persona."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una agencia de viajes muestra que su filtro deja pasar 5 de 100 órdenes. Son las mismas 100 que usó para escribir las frases. ¿Qué dice eso sobre órdenes pedidas de otra manera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que pasarán cerca de 5 de cada 100, como en la prueba",
+        "Que pasarán casi todas",
+        "Poco: hay que medir con otras que no miró"
+      ],
+      "correcta": 2,
+      "explicacion": "Poco. El filtro se ajustó a esas 100, y con otras puede ir parecido o mucho peor. La primera traslada el número sin prueba. La segunda se pasa para el otro lado: en la lectura pasaron 16 de 20 de la familia nueva, pero ese es otro filtro y otras notas. Lo que falta es medir."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una revista probó su filtro. Frenó 3 de 60 cartas comunes, sorteadas entre las del mes. Dejó pasar 8 de 20 órdenes que escribió su editora. ¿Qué resultado va con un intervalo del 95 %?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los dos: son cuentas sobre un total",
+        "El de las cartas comunes",
+        "El de las órdenes, porque tiene menos casos"
+      ],
+      "correcta": 1,
+      "explicacion": "El de las cartas comunes: va de 1,7 % a 13,7 %. Salieron de un sorteo, y el intervalo mide lo que pudo mover ese azar. Las órdenes las eligió la editora: se dice 8 de 20 y qué sabía ella del filtro. La tercera razona al revés: tener pocos casos hace más ancho un intervalo que corresponde, y no lo vuelve válido donde no hubo sorteo."
+    }
+  ]
+}

@@ -58,6 +58,7 @@
     {
       "numero": 4,
       "titulo": "Prompt injection: un límite del modelo",
+      "carpeta": "04-prompt-injection",
       "practica": "Qué se aprende: un modelo de lenguaje recibe instrucciones y datos como un mismo texto y no tiene una barrera interna que los separe; un filtro baja la frecuencia de la falla, no la elimina. Leer en inglés, en el artículo del NCSC sobre prompt injection, la parte que explica que solo hay «next token», y «Prevention and Mitigation Strategies» en LLM01:2026 de OWASP. Trabajar con textos y respuestas inventados que la clase trae guardados: no hace falta un modelo ni una cuenta. Las órdenes escondidas son inofensivas, como pedir que la respuesta termine en una palabra. Escribir un filtro mirando tres familias de frases y medirlo con una cuarta que no se miró, en mensajes con orden y en mensajes comunes que hablan de órdenes. Después, escribir el código que recibe la respuesta del modelo y solo acepta una de las categorías previstas, diga lo que diga el texto. Resultado: las tasas por familia, los mensajes buenos rechazados y qué daño queda posible aunque el filtro falle. Lo que pasa cuando el modelo usa herramientas queda para Seguridad de agentes. Se apoya en la clase 2."
     },
     {
