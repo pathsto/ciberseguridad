@@ -23,6 +23,8 @@ El control queda así:
 | Si es igual | La herramienta se ofrece al modelo |
 | Si es distinto, o nunca se aprobó | No se ofrece, y alguien la lee |
 
+El nombre del servidor es el que le pusiste vos al conectarlo, no el que él dice tener: dos servidores pueden presentarse con el mismo nombre.
+
 ## Dos detalles que lo rompen
 
 **El orden de las claves.** Estas dos líneas dicen lo mismo en JSON:
@@ -46,4 +48,4 @@ Que el hash sea distinto dice que ______. No dice ______.
 
 Completá la frase en tu hoja. La comparás al empezar la próxima lectura.
 
-> **Fuentes:** *rug pull*, guardar el hash de la definición completa y volver a revisar cuando cambia están adaptados de «Key Risks» y de la sección 2 de la [MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html), de OWASP, en inglés, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: resumen con palabras propias. El aviso de que la lista cambió está en «List Changed Notification» de la [especificación de MCP](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), en inglés; solo enlace. Qué es un hash sale de las definiciones de [hash function](https://csrc.nist.gov/glossary/term/hash_function) del NIST, en inglés, dominio público en Estados Unidos. `sort_keys` está en la [documentación de Python](https://docs.python.org/es/3/library/json.html); solo enlace. El caso y la tabla son propios.
+> **Fuentes:** *rug pull*, guardar el hash de la definición completa y volver a revisar cuando cambia están adaptados de «Key Risks» y de la sección 2 de la [MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html), de OWASP, en inglés, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: resumen con palabras propias. El aviso de que la lista cambió y que el nombre que declara un servidor puede repetirse están en «List Changed Notification» y «Tool Names» de la [especificación de MCP](https://modelcontextprotocol.io/specification/2026-07-28/server/tools), en inglés; solo enlace. Qué es un hash sale de las definiciones de [hash function](https://csrc.nist.gov/glossary/term/hash_function) del NIST, en inglés, dominio público en Estados Unidos. `sort_keys` está en la [documentación de Python](https://docs.python.org/es/3/library/json.html); solo enlace. El caso y la tabla son propios.

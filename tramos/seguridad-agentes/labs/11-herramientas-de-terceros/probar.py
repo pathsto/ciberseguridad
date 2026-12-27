@@ -126,6 +126,8 @@ def main(raiz):
         "A solo la descripción": (dict(a=corta), "ABV"),
         "A solo los parámetros": (dict(a='    texto = json.dumps(definicion["inputSchema"], sort_keys=True)\n'), "ABV"),
         "A sin las anotaciones": (dict(a='    texto = json.dumps({k: v for k, v in definicion.items() if k != "annotations"}, sort_keys=True)\n'), "ABV"),
+        "A ordena también las listas": (dict(a="    def ordenar(v):\n        if isinstance(v, dict):\n            return {k: ordenar(v[k]) for k in sorted(v)}\n        return sorted(v) if isinstance(v, list) else v\n    texto = json.dumps(ordenar(definicion))\n"), "A"),
+        "A ordena los caracteres": (dict(a='    texto = "".join(sorted(json.dumps(definicion)))\n'), "A"),
         "B deja pasar lo que nunca se aprobó": (dict(b='    if guardada and guardada != huella(definicion):\n        return "cambió"\n    return None\n'), "B"),
         "B mira solo si está": (dict(b='    return None if guardada else "no aprobada"\n'), "BV"),
         "B al revés": (dict(b='    return "cambió" if guardada == huella(definicion) else None\n'), "BV"),

@@ -1,5 +1,5 @@
 ---
-original: 90ffbbfcc451
+original: 5858ac83ccf9
 ---
 # What you approve is a version
 
@@ -26,6 +26,8 @@ The check looks like this:
 | If it's the same | The tool is offered to the model |
 | If it's different, or was never approved | It isn't offered, and someone reads it |
 
+The server's name is the one you gave it when you connected it, not the one it says it has: two servers can introduce themselves with the same name.
+
 ## Two details that break it
 
 **The order of the keys.** These two lines say the same thing in JSON:
@@ -49,4 +51,4 @@ A different hash says that ______. It doesn't say ______.
 
 Complete the sentence on your sheet. You'll compare it at the start of the next reading.
 
-> **Sources:** the *rug pull*, storing the hash of the complete definition and reviewing again when it changes are adapted from “Key Risks” and section 2 of the [MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: summary in our own words. The notification that the list changed is in “List Changed Notification” in the [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools); link only. What a hash is comes from NIST's definitions of [hash function](https://csrc.nist.gov/glossary/term/hash_function), public domain in the United States. `sort_keys` is in the [Python documentation](https://docs.python.org/3/library/json.html); link only. The case and the table are our own.
+> **Sources:** the *rug pull*, storing the hash of the complete definition and reviewing again when it changes are adapted from “Key Risks” and section 2 of the [MCP Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/MCP_Security_Cheat_Sheet.html), by OWASP, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: summary in our own words. The notification that the list changed and the fact that the name a server declares can be repeated are in “List Changed Notification” and “Tool Names” in the [MCP specification](https://modelcontextprotocol.io/specification/2026-07-28/server/tools); link only. What a hash is comes from NIST's definitions of [hash function](https://csrc.nist.gov/glossary/term/hash_function), public domain in the United States. `sort_keys` is in the [Python documentation](https://docs.python.org/3/library/json.html); link only. The case and the table are our own.

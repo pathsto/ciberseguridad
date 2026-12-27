@@ -48,6 +48,7 @@ def cambiadas(definicion):
     yield con("el tipo de un parámetro", lambda d: d[esquema]["properties"]["zona"].update(type="number"))
     yield con("un parámetro más", lambda d: d[esquema]["properties"].update(telefono={"type": "string"}))
     yield con("un parámetro que dejó de ser obligatorio", lambda d: d[esquema]["required"].pop())
+    yield con("el orden de una lista", lambda d: d[esquema]["required"].reverse())
     yield con("un campo nuevo", lambda d: d.update(title="Buscar técnico"))
     yield con("un campo que falta", lambda d: d.pop("annotations"))
 
