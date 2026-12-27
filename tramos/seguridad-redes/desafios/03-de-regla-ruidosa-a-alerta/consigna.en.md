@@ -1,5 +1,5 @@
 ---
-original: 05f0fa218c6a
+original: e306d955b91b
 ---
 
 **`semana-2.csv` is for part 3.** Do not open it before that: it is where you test your rule with data you did not use to write it. You can open the other two files from the start.
@@ -39,7 +39,7 @@ alert http any any -> 10.93.2.15 any (msg:"Exportación"; flow:established,to_se
 
 - [`semana-1.csv`](semana-1.csv) (week 1): requests to `lotes` from October 4 to 10, 2027. It has all the ones with the word `exportar` in the request or in the response, and an encrypted one that is known from the server’s log. The columns are row number, day, UTC time, host, source address, port, request, response and case. `caso` says whether someone reviewed it and it was a problem: J1, J2 and J3. A dash means it was not. `cifrado` means encrypted. The days are `lun`, `mar`, `mié`, `jue`, `vie`, `sáb` and `dom`, Monday to Sunday.
 - [`semana-2.csv`](semana-2.csv) (week 2): the same, from the 11th to the 17th. **Do not open it until part 3.**
-- [`registros.txt`](registros.txt) (logs): what is usual for two hosts (B), the hosts (E), the calendar (K), Sunday’s alert (V), the requests (W) and connections (L) of `tablero`, the steps you can take (P) and who to call (C). Sections V to C are for part 4.
+- [`registros.txt`](registros.txt) (logs): what is usual for two hosts (B), the hosts (E), the calendar (K), Sunday’s alert (V), the requests (W) and connections (L) of `tablero`, the steps you can take (P) and who to call (C). Sections V to C are for part 4, which also uses E and K.
 
 All times are in UTC. `registros.txt` is in Spanish. This is what you need from it, up to Monday, October 18, at 07:30:
 

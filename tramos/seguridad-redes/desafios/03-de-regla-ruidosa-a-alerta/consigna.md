@@ -35,7 +35,7 @@ alert http any any -> 10.93.2.15 any (msg:"Exportación"; flow:established,to_se
 
 - [`semana-1.csv`](semana-1.csv): pedidos a `lotes` del 4 al 10 de octubre de 2027. Están todos los que tienen la palabra `exportar` en el pedido o en la respuesta, y uno cifrado que se supo por el registro del servidor. `caso` dice si alguien lo revisó y era un problema: J1, J2 y J3. Un guion quiere decir que no.
 - [`semana-2.csv`](semana-2.csv): lo mismo, del 11 al 17. **No lo abras hasta la parte 3.**
-- [`registros.txt`](registros.txt): lo habitual de dos equipos (B), los equipos (E), el calendario (K), el aviso del domingo (V), los pedidos (W) y las conexiones (L) de `tablero`, los pasos que podés dar (P) y a quién llamar (C). Las secciones V a C son para la parte 4.
+- [`registros.txt`](registros.txt): lo habitual de dos equipos (B), los equipos (E), el calendario (K), el aviso del domingo (V), los pedidos (W) y las conexiones (L) de `tablero`, los pasos que podés dar (P) y a quién llamar (C). Las secciones V a C son para la parte 4, que también usa E y K.
 
 Todas las horas están en UTC.
 
