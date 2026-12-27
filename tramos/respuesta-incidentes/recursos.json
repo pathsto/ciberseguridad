@@ -321,12 +321,12 @@
     },
     {
       "id": "fat-en",
-      "titulo": "Design of the FAT file system",
+      "titulo": "File Allocation Table",
       "autor": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Design_of_the_FAT_file_system",
+      "url": "https://en.wikipedia.org/wiki/File_Allocation_Table#Directory_entry",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: «Directory entry», con la tabla de los 32 bytes y el valor 0xE5. Permite leer una entrada a mano.",
+      "por_que": "Clase 9. Leído: «Directory entry», con la tabla de los 32 bytes y el valor 0xE5, y «Cluster values». Permite leer una entrada a mano.",
       "tipo": "documento",
       "revisado": null
     },
@@ -569,6 +569,39 @@
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
       "por_que": "Clases 11 y 12, para profundizar. Leído: «Learning Lessons from the Attack», con sus 16 puntos. Es la revisión pública de un incidente real, escrita por la organización que lo sufrió. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "xxd-man",
+      "titulo": "xxd(1)",
+      "autor": "Juergen Weigert",
+      "url": "https://manpages.debian.org/trixie/xxd/xxd.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: las opciones -s y -l, que muestran los bytes de un archivo desde un lugar. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sleuthkit-codigo",
+      "titulo": "tsk/fs/fatfs_meta.c, Sleuth Kit 4.12.1",
+      "autor": "Brian Carrier",
+      "url": "https://github.com/sleuthkit/sleuthkit/blob/sleuthkit-4.12.1/tsk/fs/fatfs_meta.c",
+      "licencia": "CPL-1.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: fatfs_make_data_runs, que elige los clusters de un archivo borrado: saltea los ocupados, y si el primero está ocupado devuelve ese solo. Es la versión de Debian 13. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "fstrim-man",
+      "titulo": "fstrim(8)",
+      "autor": "util-linux",
+      "url": "https://manpages.debian.org/trixie/util-linux/fstrim.8.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la descripción. Descarta los bloques que el sistema de archivos no usa, por ejemplo en una SSD. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     }

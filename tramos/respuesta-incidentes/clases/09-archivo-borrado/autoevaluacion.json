@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En el disquete de una escuela de música, `_OTAS.TXT` mide 1.000 bytes y empezaba en el cluster 40. Los clusters miden 512 bytes. El 40 está ocupado y el 41, libre. `icat` devuelve 512 bytes. ¿Qué anotás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se recuperó la primera mitad del archivo",
+        "Que esos bytes son de otro archivo, y que en el 41 puede quedar algo",
+        "Que del contenido no queda nada, porque el primer cluster está ocupado"
+      ],
+      "correcta": 1,
+      "explicacion": "Los bytes son de quien ocupa hoy el 40. El 41 está libre y puede tener la segunda parte: hay que mirarlo aparte. La primera opción toma por propio lo que devolvió el programa. La tercera se queda con lo que muestra `icat`, que se detiene en el primer cluster."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un teatro recuperan un archivo borrado de 3.000 bytes. No hay hash de antes. Se lee entero, y hacia la mitad pasa de una lista de vestuario a un menú. Sus clusters están libres. ¿Cuál es la mejor explicación?",
+      "tipo": "opcion",
+      "opciones": [
+        "El archivo tenía las dos cosas: si los clusters están libres, nadie escribió encima",
+        "El disco está fallando, y mezcla los archivos al leerlos",
+        "Pudo pisarlo en parte otro archivo, que también se borró"
+      ],
+      "correcta": 2,
+      "explicacion": "Que otro lo pisó en parte y después se borró. Los clusters de los dos quedan libres, y la cuenta de ocupados no lo muestra. Se prueba buscando otra entrada borrada que caiga en esos clusters. La primera opción es posible, y su motivo es falso: libre hoy no dice nada de ayer. De una falla no hay ninguna señal."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un correo decía que la planilla de sueldos se había borrado. En la imagen del disco aparece `_UELDOS.TXT`, con un contenido igual al de la copia de seguridad. La dueña pregunta si Julio, que usaba ese equipo, la leyó. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que estaba en ese disco, y que no se sabe si lo abrió",
+        "Que sí: para que esté en su equipo, tuvo que abrirlo",
+        "Que no: si lo hubiera leído, la entrada tendría su nombre"
+      ],
+      "correcta": 0,
+      "explicacion": "Que estaba guardado ahí. Recuperar un contenido prueba dónde estaba, y no quién lo miró. Un archivo puede llegar a un disco por una copia automática o por otra persona. La última opción también afirma de más: esa entrada no guarda nombres de personas, así que su ausencia no dice nada."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Darío saca de una imagen un archivo borrado que parece un programa. Quiere saber qué es. ¿Qué hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo corre un momento en su equipo, con la red desconectada",
+        "Calcula su hash y lo mira como texto, sin ejecutarlo",
+        "Lo deja donde está: si está borrado, ya no hace nada"
+      ],
+      "correcta": 1,
+      "explicacion": "Hash y texto. Un archivo recuperado puede funcionar igual que antes de borrarlo, y sin conexión también puede dañar el equipo. Dejarlo es seguro y no contesta nada. El hash permite además que otra persona compruebe que estudia el mismo archivo."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un refugio de animales tiene un disquete con clusters de 512 bytes. A la vista hay un solo archivo, `TURNOS.TXT`, en los clusters 7 y 8. Borrados: `_DOPTA.TXT`, de 2.300 bytes, desde el cluster 4; y `_ACUNAS.TXT`, de 700 bytes, desde el 12. Todo lo demás está libre. `icat` devuelve 2.300 bytes del primero y 700 del segundo, y los dos se leen bien. No hay hashes de antes, pero la veterinaria tiene en papel la lista de vacunas. El refugio pregunta si recuperó los dos archivos y quién los borró. Predecí qué clusters leyó `icat` para cada uno, escribí qué se puede afirmar de cada archivo y qué le contestás al refugio, y decí qué resultado te haría cambiar de idea.",
+      "respuesta_modelo": "`_DOPTA.TXT` ocupaba cinco clusters, del 4 al 8, si estaban seguidos. El 7 y el 8 son hoy de `TURNOS.TXT`. `icat` leyó 4, 5, 6, 9 y 10: mide lo justo, y los dos últimos no eran de ese archivo. `_ACUNAS.TXT` ocupaba el 12 y el 13, los dos libres, y es lo que leyó. Del primero se puede afirmar que existió, que medía 2.300 bytes y que puede quedar el comienzo, hasta 1.536 bytes. Del segundo, que existió, que medía 700 bytes y que puede estar completo: lo compruebo renglón por renglón con la lista en papel. Al refugio: el de adopciones no está completo, el de vacunas falta compararlo, y el disquete no dice quién los borró. Hay que buscar otra copia de las adopciones. Cambiaría de idea si el texto de los clusters 9 y 10 sigue la lista sin saltos, porque el archivo pudo estar en pedazos, o si las vacunas no coinciden con el papel.",
+      "explicacion": "Hay tres lugares donde es fácil caerse. Que los dos midan lo justo y se lean bien no los iguala: a uno le faltan dos clusters. «Libre» deja al segundo en «puede», y acá hay un papel para comprobarlo. Y quién los borró no sale de ninguna entrada. Si escribiste que el primero «está casi completo», contá: faltan 764 bytes de 2.300. Vale proponer otra prueba en lugar del papel, si es algo de afuera del disquete."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En una imagen de ext4, `informe.txt` tiene fecha de contenido de 2024 y de creación de ayer. Alguien dice que lo recuperaron de un borrado. ¿Qué muestran esas dos fechas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que estaba en ese disco en 2024 y ayer lo recuperaron",
+        "Que ayer le cambiaron el contenido",
+        "Que apareció en ese disco ayer, con una fecha más vieja"
+      ],
+      "correcta": 2,
+      "explicacion": "Que apareció ayer. La fecha de contenido puede viajar con el archivo o ponerse a mano. Las dos fechas van bien con una recuperación, y también con una copia que conserva fechas: no eligen entre las dos. Si le hubieran cambiado el contenido ayer, esa fecha sería de ayer, salvo que alguien la haya atrasado."
+    }
+  ]
+}

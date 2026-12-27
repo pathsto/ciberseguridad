@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una mutual copiaron todos los archivos de una computadora, carpeta por carpeta, a un disco externo. Después borraron la computadora para usarla de nuevo. Ahora buscan un documento que alguien había borrado antes de esa copia. ¿Dónde puede estar?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el disco externo, junto con todos los demás archivos",
+        "En esa copia no: así se copia solo lo que se ve",
+        "En el disco externo, si el hash de cada archivo coincide"
+      ],
+      "correcta": 1,
+      "explicacion": "En esa copia no está. Copiar por carpetas trae lo que se ve. Lo borrado viene en una imagen, que copia todos los bytes, también los del espacio libre. El hash dice si cada archivo copiado es igual al suyo, y no trae los que nadie copió. Hoy trabajás con una imagen, y por eso hay algo para buscar."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. La fecha de contenido de `turnos.txt` es del 4 de mayo a las 9:00. Rosa dice que lo cambió también el 2. ¿Qué dice esa fecha del cambio del 2?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: guarda solo el último cambio",
+        "Que no existió: habría otra fecha",
+        "Que Rosa se confundió de día"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. Cada archivo tiene una sola fecha de contenido, y el cambio del 4 pisó la anterior. Las otras dos opciones toman la falta de un rastro como prueba de que no pasó. Hoy vas a buscar una fecha que ni siquiera tiene un lugar donde guardarse."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una papelería restaura una copia de su base. `integrity_check` contesta `ok`. ¿Qué falta comprobar antes de usarla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que `integrity_check` conteste lo mismo otra vez",
+        "Nada: `ok` quiere decir que los datos son los correctos",
+        "Que sus datos coincidan con una lista impresa"
+      ],
+      "correcta": 2,
+      "explicacion": "Compararla con algo de afuera. `ok` dice que la base está bien armada, y un precio equivocado también cabe en una base bien armada. Repetir el control da la misma respuesta. Hoy pasa algo parecido: un archivo recuperado puede leerse bien y tener el tamaño justo sin ser el original."
+    }
+  ]
+}

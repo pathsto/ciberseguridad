@@ -1,0 +1,32 @@
+{
+  "original": "4de4c66817c7",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a cooperative they recover `_CTAS.TXT`. The hash matches the one written in an email from a month ago, sent with that same file. What can be written?",
+      "opciones": [
+        "That it is the same as the file in that email",
+        "That nobody opened the file during that month",
+        "That whoever received the email deleted it"
+      ],
+      "explicacion": "That it is the same as the one in the email. That is what a hash compares: two contents. It doesn't say who opened it or who deleted it. The other two options ask the hash for something it doesn't look at."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A club asks when its price list was deleted. The entry has creation, last write and last access. One of its clusters is used today by `RIFA.TXT`, created on 9 June and last written that same day. What do you answer?",
+      "opciones": [
+        "On 9 June: that day `RIFA.TXT` was created and took its place",
+        "The last access date: deleting is the last thing that was done to it",
+        "The day isn't known; if the clock was right, 9 June at the latest"
+      ],
+      "explicacion": "That there is no exact date, and how far it can be narrowed down. `RIFA.TXT` couldn't take that place while it belonged to the list. The first option turns a limit into a date: it may have been deleted a month earlier. The second gives the access date a job it doesn't do."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A notary's office asks for a document deleted a year ago on a computer with an SSD that is used every day. What do you tell them before starting?",
+      "opciones": [
+        "That it can be recovered: deleting doesn't wipe the content",
+        "That you can look at what is left, and that there may be nothing left",
+        "That it isn't worth looking: an SSD keeps no trace at all"
+      ],
+      "explicacion": "That you will look, without promising. A year of use overwrites a lot of free space, and an SSD can discard what is no longer in use. The first option turns a general rule into a promise. The third goes too far the other way: the name, a piece or a copy somewhere else may remain."
+    }
+  }
+}

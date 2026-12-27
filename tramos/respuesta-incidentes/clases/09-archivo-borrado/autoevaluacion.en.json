@@ -1,0 +1,55 @@
+{
+  "original": "7917bc50bbeb",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. On a music school's floppy disk, `_OTAS.TXT` is 1,000 bytes and started in cluster 40. Clusters are 512 bytes. 40 is in use and 41 is free. `icat` returns 512 bytes. What do you note?",
+      "opciones": [
+        "That the first half of the file was recovered",
+        "That those bytes belong to another file, and that something may remain in 41",
+        "That nothing of the content remains, because the first cluster is in use"
+      ],
+      "explicacion": "The bytes belong to whoever uses 40 today. 41 is free and may have the second part: it has to be looked at separately. The first option takes what the program returned as the file's own. The third settles for what `icat` shows, and it stops at the first cluster."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a theatre they recover a deleted file of 3,000 bytes. There is no hash from before. All of it can be read, and halfway through it goes from a costume list to a menu. Its clusters are free. What is the best explanation?",
+      "opciones": [
+        "The file had both things: if the clusters are free, nobody wrote over them",
+        "The disk is failing, and mixes files when it reads them",
+        "Another file, also deleted since, may have partly overwritten it"
+      ],
+      "explicacion": "That another one partly overwrote it and was deleted later. The clusters of both are left free, and counting the ones in use doesn't show it. You test it by looking for another deleted entry that falls on those clusters. The first option is possible, and its reason is false: free today says nothing about yesterday. There is no sign of a failure."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An email said that the payroll sheet had been deleted. In the image of the disk there is `_UELDOS.TXT`, with the same content as the backup. The owner asks whether Julio, who used that machine, read it. What do you answer?",
+      "opciones": [
+        "That it was on that disk, and it isn't known whether Julio opened it",
+        "Yes: for it to be on that machine, Julio must have opened it",
+        "No: if Julio had read it, the entry would have their name on it"
+      ],
+      "explicacion": "That it was stored there. Recovering content proves where it was, not who looked at it. A file can reach a disk through an automatic copy or through someone else. The last option also claims too much: that entry doesn't keep people's names, so their absence says nothing."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Darío takes out of an image a deleted file that looks like a program, and wants to know what it is. What should Darío do?",
+      "opciones": [
+        "Run it for a moment on their own machine, with the network off",
+        "Calculate its hash and look at it as text, without running it",
+        "Leave it where it is: if it is deleted, it no longer does anything"
+      ],
+      "explicacion": "Hash and text. A recovered file can work just as it did before it was deleted, and it can damage the machine offline too. Leaving it is safe and answers nothing. The hash also lets someone else check that they are studying the same file."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. An animal shelter has a floppy disk with 512-byte clusters. There is a single visible file, `TURNOS.TXT`, in clusters 7 and 8. Deleted: `_DOPTA.TXT`, of 2,300 bytes, from cluster 4; and `_ACUNAS.TXT`, of 700 bytes, from 12. Everything else is free. `icat` returns 2,300 bytes for the first and 700 for the second, and both read well. There are no hashes from before, but the vet has the list of vaccines on paper. The shelter asks whether it got both files back and who deleted them. Predict which clusters `icat` read for each one, write what can be claimed about each file and what you answer the shelter, and say which result would change your mind.",
+      "respuesta_modelo": "`_DOPTA.TXT` used five clusters, from 4 to 8, if they were in a row. 7 and 8 belong to `TURNOS.TXT` today. `icat` read 4, 5, 6, 9 and 10: the size is exact, and the last two didn't belong to that file. `_ACUNAS.TXT` used 12 and 13, both free, and that is what it read. About the first, I can claim that it existed, that it was 2,300 bytes and that the beginning may remain, up to 1,536 bytes. About the second, that it existed, that it was 700 bytes and that it may be complete: I check it line by line against the paper list. To the shelter: the adoptions file isn't complete, the vaccines one still has to be compared, and the floppy disk doesn't say who deleted them. Another copy of the adoptions has to be found. I would change my mind if the text in clusters 9 and 10 continues the list without jumps, because the file may have been in pieces, or if the vaccines don't match the paper.",
+      "explicacion": "There are three places where it is easy to slip. That both have the exact size and read well doesn't make them equal: one is missing two clusters. “Free” leaves the second at “may”, and here there is a paper to check it with. And who deleted them doesn't come out of any entry. If you wrote that the first “is almost complete”, count: 764 bytes out of 2,300 are missing. Proposing another test instead of the paper is fine, if it is something from outside the floppy disk."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. In an ext4 image, `informe.txt` has a content date from 2024 and a creation date from yesterday. Someone says it was recovered after being deleted. What do those two dates show?",
+      "opciones": [
+        "That it was on that disk in 2024 and was recovered yesterday",
+        "That its content was changed yesterday",
+        "That it appeared on that disk yesterday, with an older date"
+      ],
+      "explicacion": "That it appeared yesterday. The content date can travel with the file or be set by hand. The two dates fit a recovery, and they also fit a copy that keeps dates: they don't choose between the two. If its content had been changed yesterday, that date would be from yesterday, unless someone set it back."
+    }
+  }
+}
