@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Los gastos de siete días de una fábrica de sifones fueron 15, 14, 50, 15, 16, 14 y 15. El octavo día gastó 23. La regla avisa si pasa a la mediana por más de 6. ¿Qué hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "No avisa: el promedio es casi 20, y 23 no lo pasa por 6",
+        "Avisa: la mediana es 15, y 23 la pasa por 8",
+        "No avisa: esa semana hubo un día de 50"
+      ],
+      "correcta": 1,
+      "explicacion": "Avisa. Ordenados son 14, 14, 15, 15, 15, 16 y 50: el cuarto es 15. La cuenta del primero está bien hecha, y usa el promedio, que el día de 50 empujó hacia arriba. Un día raro no vuelve normales a los que vienen después."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un mercado de flores va a sumar máquinas la semana del Día de la Primavera, en la región `centro`. Sabe cuántas y cuánto cuestan. No quiere que el aviso moleste por eso. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Apagar los avisos de `maquinas` esa semana y prenderlos de nuevo cuando termine",
+        "Subir el margen de todos los servicios hasta que no suene",
+        "Anotar servicio, región, fechas y monto, y avisar lo que se salga"
+      ],
+      "correcta": 2,
+      "explicacion": "Anotar la suba esperada con su lugar, sus fechas y su monto. Los otros dos también callan lo que nadie esperaba: máquinas en otra región esa misma semana, o una suba en otro servicio. Una suba legítima no es motivo para dejar de mirar."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un taller de relojes, `maquinas` sube 25 créditos por día desde el 4 de mayo, en la región `sur`. Hay un renglón: «4 de mayo. Prendí dos máquinas chicas en sur». Cada una cuesta 5 por día. Todos los gastos varían uno o dos créditos. ¿Cómo queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Abierta: el renglón explica 10, y faltan unos 15",
+        "Cerrada: coinciden el servicio, la región y el día",
+        "Abierta: alguien prendió otras máquinas sin permiso"
+      ],
+      "correcta": 0,
+      "explicacion": "Abierta por lo que falta. El lugar y la fecha coinciden, y la cuenta no da: dos por 5 son 10. El segundo se queda con lo que coincide. El tercero dice de más: los 15 pueden ser máquinas ajenas, o una máquina más grande que alguien anotó mal. Se cuentan las máquinas prendidas y se mira quién creó cada una."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un programa de una discográfica le pide a un modelo que describa canciones. Quieren que nunca haga más de 2.000 llamadas por día, tampoco un domingo a la noche. ¿Qué lo logra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un presupuesto mensual con avisos al 50, 90 y 100 %",
+        "Una cuenta de llamadas por día en el programa, que para al llegar",
+        "Un aviso de gasto por servicio, con un margen chico"
+      ],
+      "correcta": 1,
+      "explicacion": "La cuenta en el programa: con 2.000 hechas, no hace la siguiente. Los otros dos avisan, y tarde: el gasto llega después de las llamadas, y alguien tiene que leer el aviso. Sirven igual, como segunda mirada. Y el tope frena a ese programa, no a otro que use la misma clave."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En la nube de un hipódromo hay un gasto en una región que nadie usa. El registro de auditoría muestra que esas máquinas las creó `role/cartelera`, el rol de un programa que publica horarios. Alguien dice: «Entonces fue quien escribió el programa». ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que fue quien escribió el programa, porque el rol es suyo",
+        "Nada: un registro de auditoría no dice quién hizo un cambio",
+        "Que se usó una credencial de ese rol, y falta saber quién la usó"
+      ],
+      "correcta": 2,
+      "explicacion": "Que se usó ese rol. El registro nombra una identidad, y una identidad no es una persona: la pudo usar el programa, quien lo escribió o alguien que se llevó la credencial. Sirve mucho: ya sabés qué credencial cortar y desde qué dirección se pidió. Es el criterio de la clase 7 de este tramo."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Una compañía de carruseles tiene en la nube la venta de fichas y un agente que contesta reclamos con un modelo. La regla es la de la clase: mediana de siete días y margen de 6. El total no avisó en todo el mes. Por servicio, `modelo` avisó del 10 al 13 y después se calló: pasó de 9 créditos por día a 21, y sigue en 21. El mismo día 10, `almacenamiento` bajó 11. El registro, que se escribe a mano, dice: «Día 9. Borré videos viejos» y «Día 10. Cambié el texto con el que el agente saluda». Cada 100 llamadas al modelo cuestan 1 crédito. Quien administra propone: «El aviso se calló solo, así que lo cerramos. Y ponemos un presupuesto para que no vuelva a pasar». Escribí: por qué no avisó el total y por qué se calló el aviso; si la suba está cerrada, con las tres condiciones; dos explicaciones y el dato que las separa; y qué cambiarías de la propuesta. Al final, decí algo que el gasto no te puede mostrar en este caso.",
+      "respuesta_modelo": "El total no avisó porque el modelo subió 12 y el almacenamiento bajó 11 el mismo día: la suma se movió 1. El aviso se calló el día 14 porque cuatro de los siete días anteriores ya eran de 21, y la mediana pasó a 21. El gasto sigue. La suba está abierta: el renglón del día 10 habla del agente y coincide la fecha, pero cambiar un saludo no dice por qué habría 1.200 llamadas más por día, así que la cuenta no se explica. Primera explicación: con el texto nuevo, el agente hace más llamadas por cada reclamo. Segunda: alguien usa la clave del modelo desde otro programa. Las separa comparar cuántos reclamos hubo, cuántas llamadas hizo el agente por cada uno y cuántas recibió el modelo con esa clave. No cerraría nada hasta tener ese dato. Un presupuesto común avisa y no corta: pondría un tope de llamadas por reclamo y otro por día en el programa del agente. Si la clave se usa desde otro lado, la cambiaría, porque ese tope no frena a otro programa. El gasto no muestra quién hizo las llamadas, ni qué decían, ni si alguien leyó datos de los reclamos.",
+      "explicacion": "Los errores más probables: leer el silencio como un arreglo; cerrar con el renglón del día 10 porque coincide la fecha, sin hacer la cuenta; dar por hecho que robaron la clave; y poner un presupuesto como si cortara. También vale otra segunda explicación, por ejemplo más reclamos que antes, si decís qué dato la separa de la primera."
+    }
+  ]
+}

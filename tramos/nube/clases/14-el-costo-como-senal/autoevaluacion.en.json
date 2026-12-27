@@ -1,0 +1,55 @@
+{
+  "original": "10ecbbf1bab2",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. Over seven days, a soda-siphon factory's costs were 15, 14, 50, 15, 16, 14 and 15. On the eighth day it cost 23. The rule alerts if it is above the median by more than 6. What does it do?",
+      "opciones": [
+        "It doesn't alert: the average is almost 20, and 23 isn't above it by 6",
+        "It alerts: the median is 15, and 23 is above it by 8",
+        "It doesn't alert: that week there was a day of 50"
+      ],
+      "explicacion": "It alerts. Sorted, they are 14, 14, 15, 15, 15, 16 and 50: the fourth is 15. The sum in the first one is right, and it uses the average, which the day of 50 pushed up. One odd day doesn't make the ones that follow normal."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A flower market is going to add machines in the week of Spring Day, in the region `centro` (centre). It knows how many and how much they cost. It doesn't want the alert to bother it because of that. What is best?",
+      "opciones": [
+        "Turn off the `maquinas` (machines) alerts that week and turn them on again when it ends",
+        "Raise the margin for every service until it doesn't go off",
+        "Note service, region, dates and amount, and alert on whatever goes beyond"
+      ],
+      "explicacion": "Note the expected rise with its place, its dates and its amount. The other two also silence what nobody expected: machines in another region that same week, or a rise in another service. A legitimate rise is no reason to stop looking."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a clock workshop, `maquinas` goes up by 25 credits a day from May 4, in the region `sur` (south). There is a line: “May 4. I turned on two small machines in sur”. Each one costs 5 a day. All the costs vary by one or two credits. How does it stand?",
+      "opciones": [
+        "Open: the line explains 10, and about 15 are missing",
+        "Closed: the service, the region and the day match",
+        "Open: someone turned on other machines without permission"
+      ],
+      "explicacion": "Open because of what is missing. The place and the date match, and the sum doesn't work out: two times 5 is 10. The second one settles for what matches. The third says too much: the 15 can be someone else's machines, or a larger machine that someone noted wrongly. You count the machines that are on and look at who created each one."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A record label's program asks a model to describe songs. They want it never to make more than 2,000 calls a day, not even on a Sunday night. What achieves that?",
+      "opciones": [
+        "A monthly budget with alerts at 50, 90 and 100%",
+        "A count of calls per day in the program, which stops when it gets there",
+        "A cost alert by service, with a small margin"
+      ],
+      "explicacion": "The count in the program: with 2,000 made, it doesn't make the next one. The other two alert, and late: the cost arrives after the calls, and someone has to read the alert. They are still useful, as a second look. And the cap stops that program, not another one that uses the same key."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In a racecourse's cloud there is a cost in a region nobody uses. The audit log shows that those machines were created by `role/cartelera` (listings), the role of a program that publishes timetables. Someone says: “Then it was whoever wrote the program”. What can be stated?",
+      "opciones": [
+        "That it was whoever wrote the program, because the role is theirs",
+        "Nothing: an audit log doesn't say who made a change",
+        "That a credential of that role was used, and who used it is still unknown"
+      ],
+      "explicacion": "That that role was used. The log names an identity, and an identity isn't a person: it could have been used by the program, by whoever wrote it or by someone who took the credential. It is very useful: you now know which credential to cut off and from which address the request was made. It is the criterion of class 7 of this stage."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, no help. A carousel company has in the cloud its token sales and an agent that answers complaints with a model. The rule is the one in the class: seven-day median and a margin of 6. The total didn't alert all month. By service, `modelo` (model) alerted from the 10th to the 13th and then went quiet: it went from 9 credits a day to 21, and is still at 21. On that same day 10, `almacenamiento` (storage) went down by 11. The log, which is written by hand, says: “Day 9. I deleted old videos” and “Day 10. I changed the text the agent greets with”. Every 100 calls to the model cost 1 credit. The person who administers it proposes: “The alert went quiet on its own, so we close it. And we set a budget so it doesn't happen again”. Write: why the total didn't alert and why the alert went quiet; whether the rise is closed, with the three conditions; two explanations and the data that separates them; and what you would change in the proposal. At the end, say something the cost can't show you in this case.",
+      "respuesta_modelo": "The total didn't alert because the model went up by 12 and storage went down by 11 on the same day: the sum moved by 1. The alert went quiet on day 14 because four of the previous seven days were already 21, and the median became 21. The cost goes on. The rise is open: the line for day 10 talks about the agent and the date matches, but changing a greeting doesn't say why there would be 1,200 more calls a day, so the sum isn't explained. First explanation: with the new text, the agent makes more calls for each complaint. Second: someone uses the model's key from another program. What separates them is comparing how many complaints there were, how many calls the agent made for each one and how many the model received with that key. I wouldn't close anything until I had that data. An ordinary budget alerts and doesn't cut off: I would set a cap on calls per complaint and another per day in the agent's program. If the key is used from somewhere else, I would change it, because that cap doesn't stop another program. The cost doesn't show who made the calls, or what they said, or whether someone read data from the complaints.",
+      "explicacion": "The most likely mistakes: reading the silence as a fix; closing it with the line for day 10 because the date matches, without doing the sum; taking for granted that the key was stolen; and setting a budget as if it cut off. Another second explanation is valid too, for example more complaints than before, if you say which data separates it from the first."
+    }
+  }
+}

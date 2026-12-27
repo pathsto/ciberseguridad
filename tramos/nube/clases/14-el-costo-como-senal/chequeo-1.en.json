@@ -1,0 +1,32 @@
+{
+  "original": "1573d7e81580",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Over seven days, a swimming pool's email cost 10, 11, 9, 60, 10, 11 and 10 credits. What is the median?",
+      "opciones": [
+        "60, the one in the middle of the list",
+        "A little over 17",
+        "10"
+      ],
+      "explicacion": "It is 10. Sorted, they are 9, 10, 10, 10, 11, 11 and 60, and the fourth is 10. The first is the most common mistake: taking the middle one without sorting first. The second is the average, 121 divided by 7, which doesn't look like any of the days."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A pottery school's machines used to cost 20 a day. From Monday they cost 40, every day. The alert compares with the median of the previous seven days, and it went off from Monday to Thursday. On Friday it didn't. What does that silence say?",
+      "opciones": [
+        "That for the rule 40 is already the usual",
+        "That the cost went back to 20",
+        "That someone found the cause and closed it"
+      ],
+      "explicacion": "That 40 is already the usual. On Friday, four of the previous seven days are 40, and the median is 40. The case says it costs 40 every day, so it didn't go back to 20. And the rule doesn't know whether anyone found anything out: it only compares numbers."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An alert says that a plant nursery's storage cost 25, with a median of 12. Nobody has looked at anything else. What can be written today?",
+      "opciones": [
+        "Someone got in and is storing files",
+        "The cost went beyond the usual, and the cause is missing",
+        "It is a billing mistake by the provider"
+      ],
+      "explicacion": "That it went beyond, and that the cause is missing. The alert compares one number with another. The other two are possible explanations, and there is still no data that separates them. Writing them as a fact makes people look afterwards only for what confirms them."
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "original": "fcf6c1f35bcb",
+  "titulo": "When the bill warns you: cost as a signal",
+  "saber_antes": [
+    "Know that in the cloud you pay for what you use, and that an audit log records who changed something. It is class 7 of this stage; what is used is recalled here.",
+    "Read a table of numbers and do short additions and multiplications.",
+    "Read an `if`, a `for` and a function in Python, and complete two or three lines.",
+    "You don't need to have seen a cloud bill or to know statistics."
+  ],
+  "entender": [
+    "Why a total that doesn't move can hide something new.",
+    "Why an alert that stops going off doesn't mean it was fixed.",
+    "What it takes to say where a cost comes from, and what no cost shows."
+  ],
+  "construir": {
+    "que": "A program in Python that alerts by service and by region, tested with a legitimate rise, the table of four rises with their evidence, and a cap that cuts off a toy agent.",
+    "comprobar": "The checker tests your program with costs you haven't seen, compares your four rises with the data and runs your agent with a task that never ends. To know whether your alert works, give it a cost in a new region: it has to go off on the first day. If it stays quiet, it is skipping what it doesn't know."
+  },
+  "objetivos": [
+    "Work out by hand the median of a week and mark the days that go beyond it.",
+    "Complete a program that alerts by service and by region, also when the cost is new.",
+    "Write two explanations for each rise, with the data that separates them, before looking for the cause.",
+    "Decide whether a rise is closed or open with a line, a place and a sum, and say what is missing.",
+    "Set a cap that cuts off in the program that spends, and say whom it doesn't stop."
+  ],
+  "bibliografia": {
+    "finops-anomalias": {
+      "para_que": "“Definition”: what an anomalous cost is, why to look at the parts and what to do with an expected rise. It is read in part 2 of the practice."
+    },
+    "google-presupuesto": {
+      "para_que": "The notice at the beginning and “Alert threshold rules”: what an alerts-only budget does and the delay in costs. Also part 2."
+    },
+    "attack-recursos": {
+      "para_que": "The description: which forms the use of other people's resources takes. Also part 2."
+    },
+    "aws-anomalias": {
+      "para_que": "How a provider describes its detector of odd costs, how long it can take and how much history it asks for with a new service."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It came out the same” (8 min)",
+      "texto": "Fictional case. The Red de Bibliotecas Populares Calafate, a network of community libraries, pays for what it uses in the cloud: machines, stored files and the queries of an assistant that answers with an AI model. Celia Brizuela, who coordinates, looks at the bill and says: “This week came out the same as the last one, so nothing odd happened”. Nahuel Ortiz, who looks after the systems, adds: “And besides, we set a budget of 3,000 a month, so if something shoots up, we are covered”. What can go wrong with each of the two statements? For each one, write what you would look at. Answer without looking anything up. Save your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Odd, compared with what? (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Does it go beyond? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What the total hides (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which part changed? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "From an alert to a cause (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Can it be closed? (6 min)"
+    },
+    "practica": {
+      "titulo": "Sixty days, four rises and a cap (200 min)"
+    },
+    "error": {
+      "titulo": "The ice rink's notes (18 min)",
+      "pista": "For each note, ask yourself which seven days go into the median, and who cuts off and who only alerts."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (15 min)"
+    }
+  }
+}
