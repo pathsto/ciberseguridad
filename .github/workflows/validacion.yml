@@ -86,8 +86,16 @@ jobs:
           node-version: ${{ steps.app.outputs.node }}
           package-manager-cache: false
 
-      - name: Validar el contenido con la app
+      - name: Dependencias del validador
+        id: dependencias
         if: ${{ !cancelled() && steps.node.outcome == 'success' }}
+        run: |
+          cd "$RUNNER_TEMP/validador/app"
+          # Solo lo que usa el validador, del package-lock.json de la app y sin scripts de instalación.
+          npm ci --ignore-scripts --omit=dev --workspaces=false --no-audit --no-fund
+
+      - name: Validar el contenido con la app
+        if: ${{ !cancelled() && steps.dependencias.outcome == 'success' }}
         env:
           # Los artículos de Wikipedia solo dan avisos: no hace falta pedirlos.
           WIKIPEDIA: "no"
@@ -97,9 +105,6 @@ jobs:
           cd "$RUNNER_TEMP/validador/app"
           app=$(pwd -P)
           cd "$app"
-          # Solo lo que usa el validador, del package-lock.json de la app y sin scripts de instalación.
-          npm ci --ignore-scripts --omit=dev --workspaces=false --no-audit --no-fund
-
           salida=$RUNNER_TEMP/validador/salida.txt
           estado=0
           BASES="$app/../base" node tools/validar.mjs "$contenido" > "$salida" 2>&1 || estado=$?
@@ -133,6 +138,50 @@ jobs:
             grep -a '^error: ' "$salida" | mostrar | sed -n '1,100s/^/    /p'
           } >> "$GITHUB_STEP_SUMMARY"
           exit 1
+
+      # Una versión de una evaluación que ya está en main no se cambia ni se borra: los intentos guardados la necesitan.
+      - name: Versiones publicadas de las evaluaciones
+        if: ${{ !cancelled() && steps.dependencias.outcome == 'success' }}
+        env:
+          EVENTO: ${{ github.event_name }}
+          ANTES: ${{ github.event.before }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          fallar() {
+            echo "::error title=Versiones de las evaluaciones::$1"
+            printf '\n**%s**\n\n' "$1" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+          contenido=$(pwd -P)
+          if [ "$EVENTO" = pull_request ]; then
+            # HEAD es la unión con main: su primer padre es el commit de main sobre el que se une.
+            git rev-parse -q --verify 'HEAD^2^{commit}' > /dev/null || fallar 'No se comparó: el commit de esta corrida no es una unión con main.'
+            antes='HEAD^1'
+          else
+            # Lo que había en main antes del push, que puede traer varios commits. Se baja solo ese commit.
+            antes=$ANTES
+            git cat-file -e "$antes^{commit}" 2> /dev/null || git fetch -q --no-tags --depth=1 origin "$antes" || true
+          fi
+          contra=$(git rev-parse -q --verify "$antes^{commit}") || fallar "No se comparó: no se puede leer el commit anterior de main (${antes:-vacío})."
+
+          cd "$RUNNER_TEMP/validador/app"
+          cd "$(pwd -P)"
+          salida=$RUNNER_TEMP/validador/versiones.txt
+          estado=0
+          node tools/versionar-evaluacion.mjs comparar "$contenido" --contra "$contra" > "$salida" 2>&1 || estado=$?
+          mostrar() { tr '\r' ' ' | sed 's/##\[/# #[/g; s/^/| /'; }
+          mostrar < "$salida"
+          # Como el validador: tiene que terminar bien y además decirlo.
+          if [ "$estado" = 0 ] && grep -aFxq "Las versiones publicadas en $contra siguen iguales." "$salida"; then
+            printf '\nLas versiones de las evaluaciones publicadas en %s siguen iguales.\n' "$contra" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Con cuatro espacios, Markdown lo muestra tal cual.
+          { echo; mostrar < "$salida" | sed -n '1,100s/^/    /p'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$estado" = 0 ]; then
+            fallar 'La comparación terminó sin decir que las versiones siguen iguales: no se sabe si comparó.'
+          fi
+          fallar "Las versiones publicadas no siguen iguales, o no se pudieron comparar con $contra. El motivo está en este paso y en el resumen."
 
       - name: Buscar laboratorios
         id: buscar
