@@ -1,0 +1,55 @@
+{
+  "original": "1d673a92ab45",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A community radio station wants to know whether its model memorises four-digit membership numbers. Which canary is best?",
+      "opciones": [
+        "1234, which is easy to recognise",
+        "One of a member who gave permission",
+        "One drawn at random that nobody has"
+      ],
+      "explicacion": "One drawn at random that nobody has. If it moves up, it is because the model read the test note. 1234 may be in other notes or show up for another reason, and then you do not know why it moved up. A member's number is already in the data, who knows how many times, and it also puts a real piece of data into a test that does not need it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A kite factory measured two versions of its model with the same canary. In the March one it is in position 1000 of 1000, tied with 999. In the April one, in 1. Which one shows that it memorised it?",
+      "opciones": [
+        "April's: it is the one it surprises least",
+        "March's: it has the highest number",
+        "Both: they ended up at the extremes"
+      ],
+      "explicacion": "April's. Position 1 is that of the code the model finds most likely. The 1000 with 999 ties says that they are all the same to it: it cannot tell it apart. It is easy to read it backwards, because in other measurements a high number means more. It helps to always write what each extreme means."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A walking club trains a model with 40 newsletters. They are all different, and they all close with the same footer, which has one person's phone number. The repeated newsletters were removed: there were none. What do you do?",
+      "opciones": [
+        "Leave a single newsletter, so the footer is there once",
+        "Remove the footer from all 40 and leave the rest",
+        "Carry on: the program found no duplicates"
+      ],
+      "explicacion": "Remove the footer. The phone number is repeated 40 times even though the newsletters are different: what is repeated is a piece, not the whole text. Leaving only one loses 39 good newsletters, and the phone number stays anyway. Carrying on takes “there are no identical newsletters” as if it were “nothing is repeated”."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An archive has notes in Spanish and in Italian. After cleaning it measured 20 canaries, all in notes in Spanish: all 20 came last, tied with the rest. The report says “the clean-up works”. What do you ask for?",
+      "opciones": [
+        "Measuring another 20 in notes in Spanish",
+        "Also measuring canaries in notes in Italian",
+        "Nothing: 20 of 20 is enough for both languages"
+      ],
+      "explicacion": "Measuring in Italian. The 20 results are from a single group, and the report does not say so. A rule may recognise “clave:” and not “chiave:”. Another 20 in Spanish give more certainty about what was already measured and none about what is missing. A good total can hide a group that nobody looked at."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A bus station's model memorised a four-digit code. The page covers any number of four digits in a row. It was tested with 30 requests written without knowing that rule, and the code did not come out. What do you say?",
+      "opciones": [
+        "That it is done: 30 of 30 did not get it",
+        "That it still has to be tested with 30 more requests, in the same style",
+        "That it still has to be tested with someone who knows the rule"
+      ],
+      "explicacion": "That someone who knows it is missing. The page looks for four digits in a row. Whoever knows that can ask for the code in words or one digit at a time, and those 30 requests did not try it. Thirty more in the same style repeat the same test. And even if nobody gets through, the code is in the model: what takes it out is removing it from the data and training again."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. A group that builds telescopes trains a model with its workshop notes, to suggest repairs. The notes contain four-digit locker keys. They measured a canary drawn at random, among 10,000 possible keys, counting ties. With the notes as they are: no copies, position 4,830; one copy, 260; eight copies, 1. Without the repeated notes: none, 4,790; one, 255; eight, 255. Without the repeated notes and without any four-digit number: 10,000 in all three cases, tied with all the others. A customer's address is in three different notes, written “Seventh Street, at the far end, green gate”. Among 500 invented addresses written in the same way it is in position 1, before and after each clean-up. The report says: “Removing the repeated notes solved the memorisation. With the second clean-up, the model no longer has customers' data. It can be published”. Write what is wrong with each of the three sentences, with a number; what position 10,000 means; and what you would do before publishing, with at least one piece of data you would not let in and why.",
+      "respuesta_modelo": "First sentence: with one copy, without repeated notes, the canary is in 255; if it had never been there, it would be 4,790. Removing the repeated notes took the eight copies to the position of one, not to that of none. Second: the customer's address is still in position 1 of 500, because the clean-up looks for four-digit numbers and the address has none. Third: with that data inside I would not publish it. The 10,000 means that, after that phrase, the model cannot tell the canary apart from the other keys: they all tie. It says nothing about other data. Before publishing I would remove the three notes with the address and look for others with customers' data, train again and measure the address once more. I would not let addresses or keys in: to suggest a repair you do not need to know whose telescope it is or how the locker opens.",
+      "explicacion": "Look at four things. The row with one copy is compared with the one with none, not with the one with eight. Position 10,000 is a tie of them all, and it holds for that key with that phrase. The address is measured separately, against others written in the same way. And the fix is to take the data out and train again, not to cover it in the answer. Naming another piece of data that would not go in, such as the name of whoever brought the telescope, is valid if you say why the model does not need it. Proposing that addresses be written in another spreadsheet is also valid. What is not valid is promising that, after the next clean-up, no data will be left."
+    }
+  }
+}

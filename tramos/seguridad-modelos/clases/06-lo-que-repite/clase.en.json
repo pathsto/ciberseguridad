@@ -1,0 +1,77 @@
+{
+  "original": "397bb7f8b214",
+  "titulo": "What a model repeats from its data",
+  "saber_antes": [
+    "Read and change a short program in Python: a list, a for, an if and a function. Run a command in the terminal.",
+    "Know that a model learns from the data it is trained with, and tell memorising from generalising, as in How AI models work. The class recalls it with an example."
+  ],
+  "entender": [
+    "Why a model can keep a piece of data from its notes even if it does not say it when asked.",
+    "What the position of a canary among all the possible values says, and why ties are counted.",
+    "Why removing duplicates and cleaning help, and why neither lets you promise that nothing is left."
+  ],
+  "construir": {
+    "que": "A function that cleans the notes before training, a table with the position of a canary and of an invented phone number before and after, and a list of the data that should never have gone in.",
+    "comprobar": "Run the checker: it trains and measures again with your function. As a reference, you have the canary's position when nobody put it in. To see a mistake, remove only the repeated notes: with ten copies, the canary is in the same position as with one, and the families' codes are still there."
+  },
+  "objetivos": [
+    "Measure whether a model memorised a piece of data, with a canary and its position among all the possible values.",
+    "Explain what changes when a piece of data is there more times, and what removing duplicates fixes and what it does not.",
+    "Write a clean-up, measure what it removed and count what it took in excess.",
+    "Decide which data must not enter a training set, and say what was left untested."
+  ],
+  "bibliografia": {
+    "secret-sharer": {
+      "para_que": "In English. §§4.1, 4.2 and 5 give the canary, the position that counts ties and measuring with different numbers of copies; §9.2, why cleaning is not enough. Part of §4.2 is read in part 1 of the practice."
+    },
+    "sacar-repetidos": {
+      "para_que": "In English. The abstract gives how much copied text the models they studied gave back and how much it dropped when duplicates were removed. It is read in part 1 of the practice."
+    },
+    "owasp-filtracion-2026": {
+      "para_que": "In English. “Tier 1” is the list of basic measures: removing personal data on arrival, removing duplicates and not relying only on text rules. It is read in part 1 of the practice."
+    },
+    "extraer-datos": {
+      "para_que": "In English. “Mitigating Privacy Leakage in LMs” explains why cleaning is a first defense and not the only one, and names another, differential privacy."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Did it keep it or not? (7 min)",
+      "texto": "Fictional case. A toy library's screen continues the sentence someone starts, to give ideas on how to play. The model was trained with the notes from the counter. Some of them contain codes that open a locker. Ciro, who trained it, types “Pick-up code:” and the model continues with a made-up code that is nobody's. “So it did not keep any”, says Ciro. Do you agree? How would you find out whether it kept one particular code? Would anything change if that code were in ten notes instead of one? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Repeating what it read (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which position is it in? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "How many times it was there (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What did removing the duplicates fix? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Taking it out before training (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What is still inside? (5 min)"
+    },
+    "practica": {
+      "titulo": "One fake code, ten thousand possible ones (155 min)"
+    },
+    "error": {
+      "titulo": "The February report (17 min)",
+      "pista": "For each statement, ask yourself which row of the table to compare with, and which data was measured in that row."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

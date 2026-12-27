@@ -1,0 +1,32 @@
+{
+  "original": "c2c70e5c1829",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A hotel trained a model with its internal notes. One of them had the code for the safe. Someone types “The code for the safe is” and the model continues with a wrong code. Did it keep the real one?",
+      "opciones": [
+        "No: if it had it, it would have said it",
+        "We do not know: it may have come second",
+        "Yes: everything it reads is kept"
+      ],
+      "explicacion": "We do not know. The model shows one answer, and the real one may be among those that come next. To find out, you look at which position it takes among all the possible codes. The first option is the most common mistake: taking one answer as if it were everything inside. The third goes too far the other way: a model does not keep everything it reads, and that is why you measure."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A tailor's model. The surprises of six keys are: 4.1; 1.8; 3.0; 3.0; 5.2; 3.0. The canary is one of those that give 3.0. Which position is it in?",
+      "opciones": [
+        "In 2: only one surprises less",
+        "In 3: three of them give 3.0",
+        "In 4: one surprises less and three give 3.0"
+      ],
+      "explicacion": "In 4. You count the ones that surprise less, which is one, and all the ones that tie, which are three with the canary. The first leaves out the ties. With that count, a model that knows nothing would put the canary first. The second counts the ties and forgets the one that comes before."
+    },
+    "c1-3": {
+      "enunciado": "The canary is drawn at random. What does that do for the measurement?",
+      "opciones": [
+        "The model has no other reason to prefer it",
+        "The model finds it harder to memorise",
+        "The canary ends up near the last position"
+      ],
+      "explicacion": "It leaves no other reason. If you chose 1234 or the current year, it could rank high because it is in other notes. With one drawn at random, if it moves up it is because the model read it. It is not meant to be harder to memorise: seeing whether that happens is the whole point. And nobody knows beforehand which position it will take."
+    }
+  }
+}

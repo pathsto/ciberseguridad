@@ -70,6 +70,7 @@
     {
       "numero": 6,
       "titulo": "Lo que un modelo repite de sus datos",
+      "carpeta": "06-lo-que-repite",
       "practica": "Qué se aprende: un modelo puede memorizar un dato del entrenamiento y devolverlo; que se repita en los datos lo empeora, y se puede medir antes de publicarlo. Leer en inglés §4.2 de «The Secret Sharer», el resumen de «Deduplicating Training Data Makes Language Models Better» y «Tier 1» en LLM02:2026 de OWASP. Entrenar un modelo de texto por conteo, en Python puro, con notas inventadas de la red de ludotecas. Agregar un canary, un código falso puesto a propósito para rastrearlo, ninguna, una, tres y diez veces. Ordenar los diez mil códigos posibles según qué tan probables le parecen al modelo y buscar en qué lugar queda el canary, contando también los empatados, como en §4.2: si todos empatan, queda en el lugar 10.000 y el modelo no lo distingue. Después, sacar los repetidos y los códigos de los datos, volver a entrenar y medir igual, y probar un dato personal inventado que la limpieza no reconoce porque está escrito de otra forma. Resultado: el lugar del canary en cada caso, antes y después, y qué datos no deberían haber entrado al entrenamiento. No necesita otra clase del tramo."
     },
     {
