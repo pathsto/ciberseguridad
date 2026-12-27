@@ -1,5 +1,5 @@
 ---
-original: 8c415e500ad9
+original: f1945090cfc9
 ---
 
 # Agent design and verification assessment
@@ -56,7 +56,7 @@ The checklist and the cases use **six criteria**, all of them **essential**. The
 2. **New case.** Solve a case from [`casos.md`](casos.md) without notes and keep what you wrote. Write down how confident you are in each answer (from 1 to 5) before comparing.
 3. **Check against evidence.** Read “To compare” and tick the [checklist](lista.md). A box counts only with your own sentence copied next to it. Then compare what you ticked with the confidence you had written down.
 4. **Variant, another day.** At least one day later, solve the variant of the same case and check again with a fresh checklist.
-5. **If something stayed at “not yet”.** Review the classes the checklist names and try the other case, the examiner, or a new case you ask your assistant for.
+5. **If something stayed at “not yet”.** Review the classes the checklist names and try the other case, the examiner, or a new case you ask your assistant for. If you're doing only the essential classes, start with B and B2: case A needs class 8, which is for going deeper.
 
 The examiner is there to practise more and to get follow-up questions, but it does not replace the checklist or decide anything.
 
