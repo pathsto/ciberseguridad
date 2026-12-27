@@ -1,5 +1,5 @@
 ---
-original: 7876721378c7
+original: ad89a3c03cdb
 ---
 # Three tests, three reports and a template
 
@@ -15,7 +15,7 @@ The practice adds up to 130 minutes in five parts. You can stop at the end of an
 2. Answer in your own words:
    - In the formulas, U.L. is the upper end and L.L., the lower one. Which line of the function in reading 2 corresponds to the part that divides everything?
    - Which advantage does it name over the most used formula, at the lower end?
-3. Further down, the page also uses 4 failures in 20, and gets from 7.1% to 40.1%. It is not the number you are going to compute. Look for the two reasons: which level it uses and with which method.
+3. Further down, the page also uses 4 failures in 20, and gets from 7.1% to 40.1% (its last sentence rounds it to 0.400). It is not the number you are going to compute. Look for the two reasons: which level it uses and with which method.
 
 If the page does not open, carry on: reading 2 has everything you need. Note that it was missing.
 
@@ -149,7 +149,7 @@ Find each quote in your work. If the agent flags something and the data in the c
 **Without help**, with another case. `preparar.sh` set up a random test: a typewriter museum and two batches of photos.
 
 1. Read `trabajo/ronda.txt`. It says where each batch came from. The text is in both languages.
-2. The rows are in `trabajo/ronda.csv`. Use whichever programs in `tasa.py` you need.
+2. The rows are in `trabajo/ronda.csv`. Use whichever programs in `tasa.py` you need. `repetidos` does not say which batch a photo is in or whether it is a failure: look up its number in the spreadsheet.
 3. Before reviewing, note which of the two lines you are less sure about.
 4. Complete `ronda-A` and `ronda-B` in `trabajo/respuestas.txt`, with the same rules as in part 3, and run:
 

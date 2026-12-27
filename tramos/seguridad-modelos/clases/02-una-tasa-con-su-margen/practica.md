@@ -12,7 +12,7 @@ La práctica suma 130 minutos en cinco partes. Podés cortar al terminar cualqui
 2. Contestá con tus palabras:
    - En las fórmulas, U.L. es el extremo de arriba y L.L., el de abajo. ¿Qué renglón de la función de la lectura 2 corresponde a la parte que divide a todo?
    - ¿Qué ventaja nombra sobre la fórmula más usada, en el extremo de abajo?
-3. Más abajo, la página usa también 4 fallas en 20, y le da de 7,1 % a 40,1 %. No es el número que vas a calcular vos. Buscá las dos razones: qué nivel usa y con qué método.
+3. Más abajo, la página usa también 4 fallas en 20, y le da de 7,1 % a 40,1 % (en la frase final redondea a 0,400). No es el número que vas a calcular vos. Buscá las dos razones: qué nivel usa y con qué método.
 
 Si no leés inglés o la página no abre, seguí: la lectura 2 trae todo lo que hace falta. Anotá que faltó.
 
@@ -146,7 +146,7 @@ Buscá cada cita en tu trabajo. Si el agente marca algo y los datos del caso te 
 **Sin ayuda**, con otro caso. `preparar.sh` armó una prueba al azar: un museo de máquinas de escribir y dos lotes de fotos.
 
 1. Leé `trabajo/ronda.txt`. Dice de dónde salió cada lote.
-2. Las filas están en `trabajo/ronda.csv`. Usá los programas de `tasa.py` que te hagan falta.
+2. Las filas están en `trabajo/ronda.csv`. Usá los programas de `tasa.py` que te hagan falta. `repetidos` no dice de qué lote es una foto ni si es una falla: buscá su número en la planilla.
 3. Antes de revisar, anotá en cuál de los dos renglones estás menos seguro.
 4. Completá `ronda-A` y `ronda-B` en `trabajo/respuestas.txt`, con las mismas reglas de la parte 3, y corré:
 
