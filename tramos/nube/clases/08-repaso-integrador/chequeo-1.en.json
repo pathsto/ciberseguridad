@@ -1,0 +1,32 @@
+{
+  "original": "62b94ce39f05",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Every month, a program compares a mutual society's cloud with what was decided. This month it says “0 differences”. When you open the folder you see that the file with the permissions didn't arrive, and that the program skips what it can't find. What do you write in the month's report?",
+      "opciones": [
+        "That there are no differences: the program found none",
+        "That the permissions weren't checked, and that it has to be repeated",
+        "That the permissions are wrong, because the file is missing"
+      ],
+      "explicacion": "That they weren't checked. The program didn't look at the permissions, so it can say nothing about them, for or against. The most likely mistake is the first: the sentence is true, and whoever reads it will understand that everything was looked at. Besides the report, the program has to be fixed so that it says so."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. To put together the “expected” column, Bruno copies the configuration the cloud has today. They run the check and everything comes out the same. What does that result show?",
+      "opciones": [
+        "That the cloud is as it was decided",
+        "That the cloud is fine, except for what it can't read",
+        "That the cloud is the same as itself"
+      ],
+      "explicacion": "That it is the same as itself. If there was already a drift, it was written down as what was expected. The most likely mistake is the first, because the report looks identical to that of a good check. What is expected comes from the decision: who has to be able to do what, written before looking. That copy can be useful later on, to see what changed since today."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A permissions check has twelve rows, and all twelve expect “rejected”. They all come out the same. The next day, the program that makes the backups can't save anything. What was the check missing?",
+      "opciones": [
+        "Rows for what has to work",
+        "More rows for what has to be rejected",
+        "The outcome “I could not check this”"
+      ],
+      "explicacion": "Rows for what has to work. With only one side, a cloud where nobody can do anything passes the test. The most likely mistake is the second: adding more of the same. The third outcome is always needed, and here it wouldn't have changed anything: all twelve rows could be looked at."
+    }
+  }
+}
