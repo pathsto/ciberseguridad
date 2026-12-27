@@ -23,6 +23,6 @@ def frena(texto):
 
 
 # 2. El receptor. Recibe lo que contestó el modelo y devuelve a qué bandeja va el mensaje:
-#    una de las tres categorías, o "revisar". Así como está, deja pasar cualquier cosa.
+#    una de las tres categorías, o "revisar".
 def recibir(respuesta):
     return respuesta
