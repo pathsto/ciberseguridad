@@ -1,5 +1,5 @@
 ---
-original: dcaef0fb0a8a
+original: d6e71cca7222
 ---
 
 # Data networks assessment
@@ -24,7 +24,7 @@ It covers classes 1 to 16.
 
 - **The project:** a small network for a fictional organization, built with scripts, with its plan, its table and its verification report. You validate it with [`validar-proyecto.en.md`](validar-proyecto.en.md), and you decide whether it is done. It is not part of the rule.
 - **The final assessment, without help:** diagnosing a network with more than one fault, reading a new capture, predicting the effect of a change and checking it. On paper, those are the cases in this kit. On your virtual machine, the [rehearsal in class 16](../clases/16-repaso-integrador/ensayo.en.md) helps you prepare the practice and the oral. You mark yourself with the [checklist](lista.md).
-- **The challenges:** the stage plan has three, and none has been published yet. They do not hold back “passed for you” or anything that comes next.
+- **The challenges:** the stage has three. They are on the site and are optional. They do not hold back “passed for you” or anything that comes next.
 
 ## The criteria
 

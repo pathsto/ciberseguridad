@@ -1,5 +1,5 @@
 ---
-original: 236f90f16ef0
+original: 3a5c2c390a59
 ---
 # Saying it without help and closing the stage
 
@@ -10,7 +10,7 @@ There are two parts. You do them on your own, without help, and mark them yourse
 - **A practice.** On a virtual machine of your own with no connection, you repair a network with more than one fault. Before each change you write down what you expect to happen.
 - **An oral.** Out loud or in writing, you explain a capture you haven’t seen, defend a decision from your project, predict the effect of a change and check it, and answer questions from two earlier stages.
 
-Challenges, problems with no steps and no hints, are for practice. None has been published in this stage yet, and that holds nothing back.
+Challenges are problems for practice. The three in this stage are on the site, are optional and hold nothing back.
 
 What counts is the path, more than the answer. “I don’t know whether it was the server or the filter; I’ll separate them by looking there” is worth more than getting it right without being able to say how.
 
