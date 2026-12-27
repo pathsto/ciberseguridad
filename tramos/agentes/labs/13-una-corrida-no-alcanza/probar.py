@@ -227,7 +227,8 @@ INVALIDAS = {
     "empates afuera": reemplazar(SORTEO, "ventaja <= 0", "ventaja < 0"),
     "cuenta lo contrario": reemplazar(SORTEO, "ventaja <= 0", "ventaja > 0"),
     "la suma no vuelve a cero": reemplazar(SORTEO, "    for _ in range(veces):\n        ventaja = 0\n", "    ventaja = 0\n    for _ in range(veces):\n"),
-    "otro azar": reemplazar(SORTEO, "    cuantos = 0\n", "    cuantos = 0\n    import random\n    azar = random\n"),
+    # Un generador propio que sigue de una llamada a la otra, como el de random, y con semilla fija: así falla siempre igual.
+    "otro azar": reemplazar(SORTEO, "    cuantos = 0\n", "    cuantos = 0\n    import random\n    azar = vars(sin_ventaja).setdefault('propio', random.Random(1))\n"),
     "sorteo aparte": """def sin_ventaja(casos, veces, azar):
     nombres = list(casos)
     cuantos = 0

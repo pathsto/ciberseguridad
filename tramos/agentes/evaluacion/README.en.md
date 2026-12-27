@@ -1,5 +1,5 @@
 ---
-original: 0df5b07d8c80
+original: f9c917aa0eee
 ---
 
 # Agent design and verification assessment
@@ -24,7 +24,7 @@ It covers classes 1 to 16. The cases can be solved with classes 1 to 14 and the 
 
 - **The project:** an agent that does a single job for a fictional organization, with its tests, its cases and a report that ends in a decision. You validate it with [`validar-proyecto.en.md`](validar-proyecto.en.md), and you decide whether it is done. It is not part of the rule.
 - **The final assessment, without help:** finding the faults of a small agent, deciding who does a job, separating what an agent said from what it did and reading a series of runs. On paper, those are the cases in this kit. You mark yourself with the [checklist](lista.md).
-- **The challenges:** the stage plan has four. They do not hold back “passed for you” or anything that comes next.
+- **The challenges:** the stage has four. They are on the site and are optional. They do not hold back “passed for you” or anything that comes next.
 
 ## The criteria
 
