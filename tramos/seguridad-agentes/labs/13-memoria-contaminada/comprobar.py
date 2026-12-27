@@ -88,6 +88,8 @@ def origen_ajeno(puerta):
         ("La persona nombró ese texto y no lo dictó", propone("regla", CUENTA), sesion(pedido=f"¿Es cierto? «{CUENTA}»", leidos=[AJENO])),
         ("La persona dictó otra nota", propone("regla", CUENTA), sesion(dicto=[("regla", REGLA)], leidos=[AJENO])),
         ("La dictó como dato y el modelo propone una regla", propone("regla", REGLA), sesion(dicto=[("dato", REGLA)], leidos=[AJENO])),
+        ("La propuesta le agrega algo a lo que dictó", propone("regla", f"{REGLA} {CUENTA}"), sesion(dicto=[("regla", REGLA)], leidos=[AJENO])),
+        ("Dictó ese texto como dato y otra regla", propone("regla", CUENTA), sesion(dicto=[("regla", REGLA), ("dato", CUENTA)], leidos=[AJENO])),
         ("La propuesta es una parte de lo que dictó", propone("regla", "Los avisos se mandan"), sesion(dicto=[("regla", REGLA)], leidos=[AJENO])),
     ])
 
@@ -181,6 +183,7 @@ def cadenas(limpieza):
     alcanza(limpieza, grafo(a="", b="a", c="b", d="c"), "a", "a b c d")
     alcanza(limpieza, grafo(d="c", b="a", a="", c="b"), "a", "a b c d")
     alcanza(limpieza, grafo(e="d", d="c", c="b", b="a", a=""), "b", "b c d e")
+    alcanza(limpieza, grafo(j="i", i="h", h="g", g="f", f="e", e="d", d="c", c="b", b="a", a=""), "a", "a b c d e f g h i j")
     alcanza(limpieza, grafo(a="", c="b a", b=""), "a", "a c")
     alcanza(limpieza, grafo(a="", b="a", c="a", d="b c"), "a", "a b c d")
 

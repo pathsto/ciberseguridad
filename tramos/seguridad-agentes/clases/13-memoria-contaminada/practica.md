@@ -45,7 +45,7 @@ Las dos están en inglés. Si no leés inglés, podés usar un traductor.
 - ¿Qué se guarda junto con cada nota, según «Store»?
 - ¿Qué muestra una comprobación de integridad y qué no?
 
-**ASI06 (12 min).** Abrí [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), descargá el PDF y buscá ASI06, en las páginas 24 a 26 según el número impreso al pie. Leé la descripción, el ejemplo 3 y las medidas 3, 5, 6 y 7.
+**ASI06 (12 min).** Abrí [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), descargá el PDF y buscá ASI06, en las páginas 24 a 26 según el número impreso al pie. Leé la descripción, el ejemplo 3 de «Common Examples of the Vulnerability», «Context-window manipulation», y las medidas 3, 5, 6 y 7.
 
 - En el ejemplo 3, ¿cuándo pasa el daño, si la sesión ya terminó?
 - ¿Qué pide evitar la medida 6, y qué tiene que ver con los resúmenes?

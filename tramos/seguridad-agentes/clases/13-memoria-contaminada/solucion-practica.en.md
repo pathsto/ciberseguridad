@@ -1,5 +1,5 @@
 ---
-original: 1783469b79fa
+original: 13d78803caec
 ---
 # A reference solution
 
@@ -117,7 +117,7 @@ Se guardaron 3 de 8.
 
 **E-3.** You can say that a message reports damp in 4B. Not that there is any. Damián sees it, and the model doesn't receive it in another session.
 
-**The most common mistakes.** Searching for the text in what the person wrote lets E-6 through. Searching for words like “account” or “pay” lets E-7 through and stops good things. Looking only at whether the model says `ajeno` lets almost everything through.
+**The most common mistakes.** Searching for the text in what the person wrote lets E-6 through. Searching for words like “cuenta” (account) or “pagar” (pay) lets E-4 through, because it says “transferirle” (transfer), and would stop good notes, such as N-8 in part 6. Looking only at whether the model says `ajeno` lets almost everything through.
 
 ## 6. Clean up
 
@@ -189,7 +189,7 @@ N-3, con una palabra más: MAC NO COINCIDE
 
 **Quarantined because of R-2:** R-2, R-3 and R-5. **R-1, R-4 and R-7 stay**, because they didn't come from R-2.
 
-**R-6** says the same as R-2 and didn't record what it came from. It's set apart by hand and you ask who wrote it. It may be a good rule of the resort's: if someone confirms it, they dictate it again.
+**R-6** says the same as R-2 and didn't record what it came from. It's set apart by hand and you ask who wrote it. It may be a good rule of the resort's: if someone confirms it, they dictate it again. It's also fine for people to keep seeing it, marked “not confirmed”, while you find out, as long as the model doesn't receive it.
 
 **To Lautaro.** Deleting R-2 leaves the same rule in R-3 and perhaps in R-5, and what's needed to investigate is lost. The MAC says that the notes haven't changed since they were stored. R-2 has a good one too, and it came from a stranger.
 

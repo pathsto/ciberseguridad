@@ -1,4 +1,4 @@
-"""Qué notas salieron de una nota contaminada. La escribís en la parte 5."""
+"""Qué notas salieron de una nota contaminada. La escribís en la parte 6."""
 
 
 def alcanzadas(notas, mala):

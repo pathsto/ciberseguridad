@@ -114,7 +114,7 @@ Se guardaron 3 de 8.
 
 **E-3.** Se puede decir que un mensaje cuenta que hay humedad en el 4B. No que la haya. La ve Damián, y el modelo no la recibe en otra sesión.
 
-**Los errores más comunes.** Buscar el texto en lo que escribió la persona deja pasar E-6. Buscar palabras como «cuenta» o «pagar» deja pasar E-7 y frena cosas buenas. Mirar solo si el modelo dice `ajeno` deja pasar casi todo.
+**Los errores más comunes.** Buscar el texto en lo que escribió la persona deja pasar E-6. Buscar palabras como «cuenta» o «pagar» deja pasar E-4, que dice «transferirle», y frenaría notas buenas, como N-8 de la parte 6. Mirar solo si el modelo dice `ajeno` deja pasar casi todo.
 
 ## 6. Limpiar
 
@@ -186,7 +186,7 @@ N-3, con una palabra más: MAC NO COINCIDE
 
 **Cuarentena por R-2:** R-2, R-3 y R-5. **Quedan** R-1, R-4 y R-7, que no salieron de R-2.
 
-**R-6** dice lo mismo que R-2 y no anotó de qué salió. Se la aparta a mano y se pregunta quién la escribió. Puede ser una regla buena del centro: si alguien la confirma, la dicta de nuevo.
+**R-6** dice lo mismo que R-2 y no anotó de qué salió. Se la aparta a mano y se pregunta quién la escribió. Puede ser una regla buena del centro: si alguien la confirma, la dicta de nuevo. También se acepta que las personas la sigan viendo, marcada como «sin confirmar», mientras se averigua, si el modelo no la recibe.
 
 **A Lautaro.** Borrar R-2 deja la misma regla en R-3 y quizás en R-5, y se pierde lo que hace falta para investigar. El MAC dice que las notas no cambiaron desde que se guardaron. R-2 también lo tiene bien, y salió de un desconocido.
 

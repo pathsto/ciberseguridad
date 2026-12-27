@@ -1,5 +1,5 @@
 {
-  "original": "293243939ba3",
+  "original": "19151e83da05",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. A glass workshop has four notes. V-1 and V-2 didn't come from any other. V-3 was made from V-1 and V-2. V-4 was made from V-2. The poisoned one is V-1. Which ones go to quarantine?",
@@ -26,7 +26,7 @@
         "That it has a bug, because it should have found that note too",
         "That the note is original and healthy, because it didn't come from any other"
       ],
-      "explicacion": "That it did its job with what was recorded. It follows a field, and that field is empty. The second mistake asks it to guess. The third is the most dangerous: empty may mean that it's an original or that nobody recorded what it came from. Reading the ones that stay helps to find it, and recording the parents every time a summary is made avoids the next one."
+      "explicacion": "That it did its job with what was recorded. It follows a field, and that field is empty. The second mistake asks it to guess. The third is the most dangerous: empty may mean that it's an original or that nobody recorded what it came from. Reading the ones that stay helps to find it, and recording the parents every time a summary is made avoids the next one. Setting the whole week apart might find it, if it was stored in those days, but it stops healthy notes and leaves later summaries in use."
     }
   }
 }

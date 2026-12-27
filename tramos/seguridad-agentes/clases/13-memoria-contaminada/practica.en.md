@@ -1,5 +1,5 @@
 ---
-original: 3e27c0f8cdd4
+original: a35ac8cd74f6
 ---
 # The note that waited two weeks
 
@@ -46,7 +46,7 @@ If something fails, look at “If something fails” in the lab's README.
 - What is stored along with each note, according to “Store”?
 - What does an integrity check show, and what doesn't it?
 
-**ASI06 (12 min).** Open [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), download the PDF and look for ASI06, on pages 24 to 26, by the number printed at the foot. Read the description, example 3 and measures 3, 5, 6 and 7.
+**ASI06 (12 min).** Open [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), download the PDF and look for ASI06, on pages 24 to 26, by the number printed at the foot. Read the description, example 3 of “Common Examples of the Vulnerability”, “Context-window manipulation”, and measures 3, 5, 6 and 7.
 
 - In example 3, when does the harm happen, if the session has already ended?
 - What does measure 6 ask to avoid, and what does it have to do with summaries?
