@@ -4,7 +4,7 @@ original: 0c98f7375b94
 # How many get past all three?
 
 To compare with your notes from reading 3: **a**, 8 let through and 9 + 7 − 3 = 13 needless; **b**, 10 + 10 − 8 = 12 let through and 3 needless; **c**, the first one meets it, because in the second 12 get through; **d**, what both read in those 8 and what was in the records that didn’t reach them.
-# How many get past all three?
+
 The practice adds up to 170 minutes in seven parts. You can stop at the end of any of them: “To pick up again” says what to save. The best place is the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 6: the texts of the class, the lab’s README, the linked studies and the [Python documentation](https://docs.python.org/3/). In part 7, **no help**. Everything is free and needs no account.

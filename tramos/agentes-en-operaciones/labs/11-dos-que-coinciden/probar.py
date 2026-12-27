@@ -143,6 +143,24 @@ def por_separado(casos, revisores):
         parte *= len(dejan_pasar(casos, [r])) / n
     return n * parte
 ''',
+        "con fracciones": '''from fractions import Fraction
+
+
+def dejan_pasar(casos, revisores):
+    return [c["id"] for c in casos if c["problema"] == "si" and all(c[r] == "cerrar" for r in revisores)]
+
+
+def de_mas(casos, revisores):
+    return [c["id"] for c in casos if c["problema"] == "no" and any(c[r] == "escalar" for r in revisores)]
+
+
+def por_separado(casos, revisores):
+    n = sum(c["problema"] == "si" for c in casos)
+    esperados = Fraction(n)
+    for r in revisores:
+        esperados *= Fraction(len(dejan_pasar(casos, [r])), n)
+    return esperados
+''',
         "con conjuntos": '''def dejan_pasar(casos, revisores):
     quedan = {c["id"] for c in casos if c["problema"] == "si"}
     for r in revisores:

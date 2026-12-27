@@ -1,5 +1,5 @@
 ---
-original: 1c9cadcf07a6
+original: f0896d158ebf
 ---
 # Solution: how many get past all three
 
@@ -9,7 +9,7 @@ Your words, your prediction and your criterion can be different. The counts have
 
 - **The 60%** is calculated on the questions both models got wrong: “models agree 60% of the time when both models err”. It doesn’t say they’re wrong on 60% of the questions.
 - **The most accurate models** have very similar errors to each other, also with another architecture and another company: “even with distinct architectures and providers”.
-- **26 attacks** got past all five: “26 attacks are missed by all five configurations”. The union “is not a deployable ensemble”: to choose the right answer on each alert you’d need to know beforehand whether it was an attack. It would also add up everyone’s needless escalations.
+- **26 attacks** got past all five: “26 attacks are missed by all five configurations”. The union “is not a deployable ensemble”: §5.4 presents it as an upper limit on what they could find between them, and saying that is enough. Appendix D.4 adds the reason: to choose the right answer on each alert you’d need to know beforehand whether it was an attack. Escalating whenever any of them does is possible, but it adds up everyone’s needless escalations.
 - **Both can be true** because they measure other tasks in another way. One looks at whether two models choose the same wrong answer among several; the other, at which attacks got past several configurations. Neither is about the reviewers at the hot springs.
 
 ## 2. The calculation
@@ -79,7 +79,7 @@ Yours can be different: it’s fine if `revisar.py` says “All good”. The mos
 
 ## 5. The cause
 
-**What they read.** In all 14, the summary shows 0, 1 or 2 failures, a known machine and the usual place. There’s nothing to suspect. There are 124 cases with no problem that don’t have any of those three signs either. With that summary, finding the 14 meant escalating many of those too.
+**What they read.** In all 14, the summary shows 0, 1 or 2 failures, a known machine and the usual place. The time may catch your eye: 5 of the 14 came in between midnight and 6 a.m. If that would have made you escalate one, it’s reasonable. But 48 of the 200 cases with no problem also came in at those hours: the time alone doesn’t separate them. There are 124 cases with no problem that don’t have many failures, a new machine or another place either. With that summary, finding the 14 meant escalating many of those too.
 
 **What was missing.** The original records have one more field, `reenvío` (forwarding), and in all 14 it says yes.
 
@@ -116,7 +116,7 @@ r1 + regla                   2            2.0          41
 > Those 3 are left uncovered, and whatever isn’t in the records either.
 > I change if more than 5 get through in another investigated batch, or if the needless ones don’t fit in ten hours.
 
-Another criterion gives something else, and that’s fine too. No more than 30 fit in ten hours. With “at most 2 let through and at most 30 needless” none is added: the rule gets to 2, and its 41 needless ones are 13 h 40 min. If those hours had been found before counting, it could be chosen. With “at most 15 and at most 19” you get `r4`, and you have to be able to explain why 15 are accepted. What isn’t fine is changing the criterion after seeing the table.
+Another criterion gives something else, and that’s fine too. No more than 30 fit in ten hours. With “at most 2 let through and at most 30 needless” none is added: the rule gets to 2, and its 41 needless ones are 13 h 40 min. If those hours had been found before counting, it could be chosen. With “at most 15 and at most 19” you get `r4`, and you have to be able to explain why 15 are accepted. If two meet it, as with “at most 15 and at most 30”, choose one and say why: `registros` lets 12 fewer through than `r4` and escalates one more. What isn’t fine is changing the criterion after seeing the table.
 
 You can also add the forwarding to the summary and count again. These data don’t say what that would give.
 
@@ -134,5 +134,5 @@ You can also add the forwarding to the summary and count again. These data don�
 - **They add L.** It meets both lines. M is left out by the first: 5 get through and 3 were accepted.
 - **M adds little** because the five that get past it are among K’s ten. It finds 5 of those 10; L finds 8. Alone it’s better, and here it isn’t being chosen alone: K stays.
 - **The corrected sentence:** “On these 50 problems, K and L let through together what the calculation with independent failures would give: there’s no sign of them failing together. It doesn’t prove it will always be so”. They use the same model, so it’s worth counting again.
-- **The test:** give M the door records instead of the spreadsheet, without changing the model, and count how many it shares with K. The other way round is fine too: keep the spreadsheet and change only the model. That both read the spreadsheet is a suspicion, not the proven cause.
+- **The test:** give M the door records instead of the spreadsheet, without changing the model, and count how many it shares with K. If you kept the spreadsheet and changed only the model, you also changed a single thing, but that tests the model: if they still fail together, the spreadsheet remains a suspicion and still has to be tested. That both read the spreadsheet is a suspicion, not the proven cause.
 - **If both were needed,** K and L would let 10 + 10 − 2 = 18 through and escalate 2 needlessly: N-12 and N-23.

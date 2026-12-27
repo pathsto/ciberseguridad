@@ -62,7 +62,7 @@ def principal():
         return salio
 
     def numero(valor):
-        texto = f"{valor:.1f}"
+        texto = f"{float(valor):.1f}"
         return texto if en else texto.replace(".", ",")
 
     con = [c for c in casos if c["problema"] == "si"]
