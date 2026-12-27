@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un museo cortan a un agente a las 10:20. Después, el registro dice: 10:20 termina P-3, del agente; 10:21 empieza P-5, del agente, que estaba en la cola; 10:24 el programa levanta B-1, que venció; 10:26 empieza P-6, de Rita, que trabaja ahí. ¿Cuánto da la cuenta que decide si el corte frenó?",
+      "tipo": "opcion",
+      "opciones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "correcta": 0,
+      "explicacion": "Da 1: P-5. P-3 había empezado antes, así que va al inventario de lo que quedó. B-1 lo levantó el programa y P-6 es de una persona. El error más probable es contar 2, por sumar todos los «empieza» sin mirar quién lo pidió."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un acuario prueban un corte a las 15:00 y la cuenta da cero. A esa hora la cola estaba vacía. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el corte frena también la cola, porque nada salió de ella",
+        "Que el corte no sirve, porque se probó una sola vez",
+        "Que falta probarlo con pedidos esperando en la cola"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta probarlo con pedidos en la cola. Si no había ninguno, tampoco habría salido nada sin ese corte. El error más probable es el primero: toma por un éxito algo que no se puso a prueba. El segundo se pasa: una prueba sola no muestra que el corte falle."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una pista de patinaje, para frenar a un agente apagan todo el sistema que ejecuta las acciones. El mismo sistema levanta los bloqueos cuando vencen. ¿Qué problema trae?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los pedidos del agente empiezan igual, porque ya estaban en la cola",
+        "Las cuentas bloqueadas siguen así después de su vencimiento",
+        "El registro no sirve para contar, porque no tiene renglones nuevos"
+      ],
+      "correcta": 1,
+      "explicacion": "Los bloqueos ya no se levantan solos. El error más probable es el primero: con el programa apagado, nadie saca nada de la cola. Que no haya renglones nuevos es justo lo que se esperaba ver de los agentes. Si no hay otra manera de frenarlos, se apaga, y alguien levanta a mano lo que vence."
+    }
+  ]
+}

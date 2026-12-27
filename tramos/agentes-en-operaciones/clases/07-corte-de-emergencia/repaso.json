@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una florería, un agente termina una tarea y escribe: «Listo, le mandé el aviso a reparto». En el registro del programa que ejecuta sus pedidos dice, para ese aviso: `permitido: false`. No hay otro intento. ¿Qué concluís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el aviso salió y el registro anotó mal el permiso",
+        "Que el aviso no salió, diga lo que diga el mensaje",
+        "Que hay que preguntarle al agente cuál de los dos vale"
+      ],
+      "correcta": 1,
+      "explicacion": "No salió. Como en la clase 10 de Diseño y verificación de agentes, el mensaje final lo escribe el modelo y puede contar algo que no pasó; el registro lo escribe el programa que ejecuta. El error más probable es el tercero: el agente volvería a contestar con lo mismo que ya creía. Hoy vas a contar en el registro, no en lo que cuenta el agente."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una biblioteca, un programa le pide a otro sistema que bloquee un carné. Pasan cinco segundos, no llega respuesta y el programa deja de esperar. ¿Qué se sabe del bloqueo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no se hizo, porque no hubo respuesta",
+        "Que se hizo, porque el pedido salió",
+        "Que no se sabe, y hay que mirarlo en el otro sistema"
+      ],
+      "correcta": 2,
+      "explicacion": "No se sabe. Como en la clase 8 de Diseño y verificación de agentes, un timeout cuenta que el programa dejó de esperar, no qué pasó del otro lado. El error más probable es el primero, y lleva a pedirlo otra vez. Hoy va a aparecer algo parecido: una acción que empezó y de la que nadie confirmó el final."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un hotel, Marta deja una nota para quien sigue el turno: «Hubo un problema con una cuenta. Ya casi está. Cualquier cosa me llaman». ¿Cuál es la mejor manera de saber si la nota sirve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Contestar solo con ella qué se sabe, qué falta y qué se hace primero",
+        "Comprobar que sea corta y que no tenga palabras técnicas",
+        "Preguntarle a Marta si le parece que quedó completa"
+      ],
+      "correcta": 0,
+      "explicacion": "Tratar de contestar solo con la nota. Como en la clase 14 de Detección y operaciones de seguridad, una nota puede parecerle completa a quien la escribió y no servirle a quien la recibe. Ese es el error más probable, el tercero: Marta sabe lo que falta y no nota que no lo escribió. Hoy vas a dejar una nota sobre lo que quedó de tres agentes."
+    }
+  ]
+}

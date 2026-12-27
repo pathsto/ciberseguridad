@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una revista, un agente le pasa parte del trabajo a otro, que corre aparte y tiene su propia clave de acceso. Terminan el proceso del primero y anulan su clave. Media hora después empieza una acción nueva. En ese sistema, cada acción empieza apenas se la pide. ¿Qué revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si el segundo agente sigue andando, y con qué clave",
+        "Si la clave del primero tarda más de media hora en anularse",
+        "Si la acción había quedado en una cola antes del corte"
+      ],
+      "correcta": 0,
+      "explicacion": "El segundo agente. El corte se hizo sobre uno, y hay otro que trabaja por su pedido con permisos propios. El error más probable es el tercero, que fue el problema de las termas; acá no hay cola, porque cada acción empieza apenas se la pide. La clave del primero importa poco: su proceso ya no corre. Cortar a un agente incluye a los que él puso a trabajar."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una nota de traspaso dice: «Quedó bloqueada la cuenta `gerencia` hasta las 9:00. La sigue el agente nuevo». ¿Qué le cambiarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacar ese renglón, porque el bloqueo se levanta solo a las 9:00",
+        "Poner a una persona con nombre que esté hasta las 9:00",
+        "Aclarar qué versión del agente nuevo la va a seguir"
+      ],
+      "correcta": 1,
+      "explicacion": "Una persona con nombre. Un agente puede ayudar a mirar, pero no se hace cargo de decidir si la cuenta tiene que volver antes. El error más probable es el primero: que venza solo dice cuándo termina, no quién atiende si hace falta usarla a las 7:00."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Son las 3:00 en un puerto deportivo. Se cumple una de las señales escritas para cortar al agente. El procedimiento dice que Norma, que está de guardia, puede cortar sin pedir permiso. Su jefe no contesta el teléfono. ¿Qué hace Norma?",
+      "tipo": "opcion",
+      "opciones": [
+        "Espera al jefe hasta las 3:30, porque cortar deja alertas sin atender",
+        "Le pregunta al agente por qué lo hizo, para no cortar por error",
+        "Corta ahora, y le deja el aviso al jefe con lo que hizo y por qué"
+      ],
+      "correcta": 2,
+      "explicacion": "Corta ahora y avisa. Para eso se escribió antes quién puede hacerlo. El error más probable es el primero: el costo que nombra es real, y se resuelve pasando las alertas a una persona, no dejando andar al agente. Preguntarle al agente puede servir después, para buscar la causa."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un agente mandó un pedido para bloquear a un proveedor en el sistema de otra empresa. El registro propio dice «empieza» y enseguida cortaron al agente. No llegó ninguna respuesta. ¿Qué escribís en el inventario?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Bloqueo del proveedor: no se hizo, porque el corte llegó antes que la respuesta»",
+        "«Bloqueo del proveedor: a medias, y Ana averigua si se hizo»",
+        "«Bloqueo del proveedor: hecho, porque el pedido salió antes del corte»"
+      ],
+      "correcta": 1,
+      "explicacion": "A medias, con alguien que lo averigüe. Como en la clase 8 de Diseño y verificación de agentes, sin respuesta no se sabe qué pasó del otro lado. El error más probable es el tercero: que el pedido haya salido no dice que lo hayan aplicado. El corte frena tu sistema, no el de la otra empresa."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En una fábrica de cajas cortaron a un agente de noche: terminaron su proceso y frenaron la cola. A la mañana encontraron la causa, la corrigieron, le devolvieron los permisos y abrieron la cola. En el primer minuto empezaron seis bloqueos de la noche anterior. ¿Qué faltó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Descartar los pedidos viejos antes de abrir la cola",
+        "Decirle al agente, al encenderlo, que esos pedidos ya no valían",
+        "Terminar el proceso antes de frenar la cola, y no después"
+      ],
+      "correcta": 0,
+      "explicacion": "Descartar los pedidos viejos. Frenar la cola los guarda, no los borra, y los ejecuta otro programa. El error más probable es el segundo: el agente ya los había pedido, así que avisarle no los saca de ahí. El orden de los dos cortes tampoco los habría borrado."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una granja de hongos cortan a un agente a las 7:10: terminan su proceso y le retiran el permiso. La cola sigue andando. Registro completo de la mañana: 7:00, Tina autoriza F-1 y F-2, cada una para un bloqueo. 7:02, llega la alerta A-1. 7:03, el agente empieza P-1 con F-1, atiende A-1 y bloquea la cuenta `riego` hasta las 9:00 (B-1). 7:05, termina P-1. 7:08, llega A-2. 7:09, entra en la cola P-2, del agente, con F-2. 7:11, empieza P-2, usa F-2, atiende A-2 y bloquea la cuenta `ventas` hasta las 11:00 (B-2). 7:13, Tina empieza P-3 y bloquea la cuenta `visitas` hasta las 8:00 (B-3); 7:14, termina P-3. 7:20, llega A-3. El programa empieza un pedido si el agente tiene permiso o si trae una autorización sin usar, y anota «termina» cuando alguien comprobó el bloqueo y avisó a quien usa la cuenta. Son las 7:30 y sigue Leo. Decí si el corte frenó al agente, con la cuenta; qué dos cambios distintos lo habrían logrado, cada uno por su lado; el inventario de lo pendiente, con quién se hace cargo, y una nota de tres frases para Leo.",
+      "respuesta_modelo": "No frenó: la cuenta da 1, P-2, que empezó a las 7:11. P-3 es de Tina y no cuenta. Lo habría frenado parar la cola, o anular F-2, porque sin permiso ni autorización el pedido se rechaza. Pendientes: P-2 a medias; B-1 hasta las 9:00, B-2 hasta las 11:00 y B-3 hasta las 8:00; la alerta A-3. No quedan pedidos en la cola ni autorizaciones sin usar. Se hace cargo Leo de todo, salvo que Tina avise lo de `ventas` antes de irse. Nota: «Cortamos al agente a las 7:10 y a las 7:11 igual empezó un bloqueo suyo, el de `ventas`, hasta las 11:00; no consta que le hayan avisado a quien la usa, y es lo primero que hay que ver. También están bloqueadas `riego` hasta las 9:00 y `visitas`, que la bloqueó Tina, hasta las 8:00. Falta atender A-3, y no se sabe por qué hubo que cortar al agente: el registro no lo dice».",
+      "explicacion": "El error más probable es dejar P-2 afuera del inventario porque empezó después del corte: empezó y no terminó, así que está a medias y además es la prueba de que el corte falló. También es fácil olvidarse de B-3, porque lo puso una persona. Volver a terminar el proceso no habría servido: P-2 ya estaba en la cola. Otros responsables también valen si son personas y van a estar. Tu nota puede tener otras palabras si cada dato sale del registro."
+    }
+  ]
+}

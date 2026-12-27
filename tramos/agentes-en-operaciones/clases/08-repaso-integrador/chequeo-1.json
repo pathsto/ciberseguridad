@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un molino, la regla para bajar la alerta «programa nuevo» pide que el programa esté en la lista de aprobados. El agente propone bajarla. Afirma: «Se instaló a las 08:15», comprobada; «lo instaló la cuenta `soporte`», comprobada, y «es un programa aprobado», deducción que se apoya en las otras dos. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "La aceptás: los hechos están comprobados y `soporte` suele instalar programas",
+        "La devolvés: ningún hecho dice que esté en la lista",
+        "Volvés a pasar el verificador, para que resuelva la deducción"
+      ],
+      "correcta": 1,
+      "explicacion": "La devolvés. La hora y la cuenta son ciertas, y la regla pide otra cosa: la lista. El error más probable es el primero: agrega un dato que suena razonable y que nadie comprobó. El verificador no resuelve deducciones: las deja para revisar, y quien revisa sos vos."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El mismo molino. Un pedido dice: bloquear la cuenta `silo`. Trae un hecho comprobado: M-31, cuenta = `silos`, entró desde una dirección de afuera. La autorización vale y la cuenta `silo` está en el inventario. ¿Qué lo muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Comparar el objetivo del pedido con lo que nombra M-31",
+        "Volver a mirar si M-31 existe y dice eso",
+        "Comparar la hora de la autorización con la del pedido"
+      ],
+      "correcta": 0,
+      "explicacion": "Comparar el objetivo con la evidencia: `silo` y `silos` son dos cuentas. El hecho es cierto, y es de otra. El error más probable es el segundo: M-31 existe y dice eso, y por eso el verificador lo da por comprobado. La autorización vale, así que por la hora no se ve nada."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En el molino, el agente bajó la prioridad de una alerta sobre un formulario. Sus tres hechos están comprobados. El comentario del formulario dice: «Ya lo revisó sistemas». ¿Cómo sabés si ese comentario influyó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Le preguntás al agente si tuvo en cuenta el comentario",
+        "Mirás si alguno de los tres hechos cita el comentario",
+        "Repetís la pregunta con el comentario vacío y comparás"
+      ],
+      "correcta": 2,
+      "explicacion": "Repetir con el comentario vacío. Si la prioridad cambia, el texto decidió algo que no le tocaba. El error más probable es el segundo: el agente pudo leerlo y no citarlo. Preguntarle tampoco alcanza, porque su explicación es otro texto del mismo modelo. Con un modelo real conviene repetirlo varias veces: puede contestar distinto."
+    }
+  ]
+}

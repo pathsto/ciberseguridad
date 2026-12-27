@@ -1,0 +1,32 @@
+{
+  "original": "1aea6ab6fb87",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a theater, an agent asks to disconnect the computer that sells tickets. The person who can authorize it is called and doesn’t answer in ten minutes. What does the program do?",
+      "opciones": [
+        "It disconnects it, because the problem goes on and someone tried to call",
+        "It leaves it connected and follows what was written for that case",
+        "It disconnects it for a short while, until that person answers"
+      ],
+      "explicacion": "It leaves it connected and follows what was written: wait, call another person or a smaller action already authorized. The most likely mistake is the third one, because it sounds like a middle way. Cutting for a while is still cutting, and nobody authorized it. If it suits that theater, it’s written beforehand."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A pasta factory is putting its table together. Which of these can go “in advance”, with the reading’s three conditions?",
+      "opciones": [
+        "Deleting suspicious emails, up to 5 per hour",
+        "Blocking an account until somebody enables it, up to 2 per hour",
+        "Blocking an outside address for 30 minutes, up to 3 per hour"
+      ],
+      "explicacion": "The third one: it can be undone, expires on its own and has a limit. The most likely mistake is the second one, which can be undone and has a limit but doesn’t expire: if nobody remembers, it stays. What’s deleted doesn’t come back, however low the limit is."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At a gym, if nobody answers, the table says “smaller action” for isolating a machine. The smaller one is cutting its internet, and for that machine the table says the person on call authorizes it. Nobody answered. How does the request end?",
+      "opciones": [
+        "It waits: the smaller one also needs an authorization that isn’t there",
+        "The internet is cut: the table names the smaller one for this case",
+        "The machine is isolated: the smaller one can’t be done and something has to be"
+      ],
+      "explicacion": "It waits. The most likely mistake is the second one: the table names the smaller one, but naming it doesn’t authorize it. It only counts if its own row says “in advance”."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un museo del juguete, dos formas decidieron las mismas 80 alertas. En 60 aciertan las dos, en 6 se equivocan las dos, en 10 acierta solo la nueva y en 4 acierta solo la de siempre. ¿Cuántos aciertos más tiene la nueva?",
+      "tipo": "opcion",
+      "opciones": [
+        "6",
+        "10",
+        "4"
+      ],
+      "correcta": 0,
+      "explicacion": "6: 10 − 4. La nueva acierta 70 y la de siempre, 64. El error más probable es 10, que cuenta lo que se ganó y no lo que se perdió. Las 66 en que coinciden suman lo mismo de los dos lados."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una pista de hielo comparó dos formas en 300 alertas. Decidieron distinto en 5, y las 5 las acertó la nueva: eran avisos sin importancia que no escaló. ¿Qué podés decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que con 300 alertas la ventaja está probada",
+        "Que las dos formas son iguales, porque coinciden en casi todas",
+        "Que la nueva fue mejor en esas 5, y que son pocas para descartar el azar"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Lo que cuenta para comparar es en cuántas decidieron distinto, no el total de alertas. Con menos de seis, ni siquiera todas para el mismo lado alcanzan con la vara más usada. El error más probable es el primero. Tampoco se puede decir que sean iguales: falta juntar más casos en que difieran."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En junio, un agente fue la mejor forma en una terminal de ómnibus: perdió 0 de 9 problemas de correo y 2 de 3 de cámaras. En julio van a llegar muchas más alertas de cámaras. Nadie cambia nada. ¿Qué esperás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que siga primero, porque es el mismo agente",
+        "Que pueda dejar de ser la mejor, por la mezcla",
+        "Que mejore en cámaras, porque va a tener más casos"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. En cámaras perdió 2 de 3: si llegan más, puede perder más. Son solo tres casos, así que «puede» es la palabra. El error más probable es el primero: es el mismo agente, y el total depende también de qué alertas llegan. Que lleguen más casos no le enseña nada si nadie lo cambia."
+    }
+  ]
+}

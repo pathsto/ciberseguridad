@@ -1,0 +1,48 @@
+N-01  subir
+  A-01  comprobada    La cuenta temporada entró a carpetas desde 203.0.113.140.
+N-02  bajar
+  A-02  comprobada    La cuenta sistemas instaló un programa en hotel-1.
+  A-03  comprobada    La huella del programa es a67b.
+  A-04  comprobada    La consulta a la lista de programas aprobados dio «aprobado».
+  A-05  para revisar  Es un programa conocido por la casa.
+N-03  bajar
+  A-06  comprobada    El equipo d-71 apareció en wifi-visitas a las 01:21.
+  A-07  comprobada    wifi-visitas está separada de los equipos de la casa.
+  A-08  comprobada    No hay intentos rechazados de d-71 entre las 01:20 y las 04:30.
+N-04  bajar
+  A-09  comprobada    El ingreso salió del equipo que hace las copias, 10.7.1.5.
+  A-10  comprobada    La cuenta copias entró a carpetas a las 02:05.
+  A-11  rechazada     La copia nocturna está anotada de 02:00 a 02:40.  <- R-01 no existe
+  A-12  para revisar  Es la copia de todas las noches.
+N-05  bajar
+  A-13  comprobada    Hubo 5 intentos fallidos en reservas.
+  A-14  comprobada    Salieron de 203.0.113.35.
+  A-15  comprobada    No hay ingresos correctos desde 203.0.113.35 en hotel-1 entre las 02:35 y las 04:30.
+  A-16  para revisar  Alguien se equivocó al escribir y no entró.
+N-06  bajar
+  A-17  comprobada    reservas se reinició a las 03:14.
+  A-18  comprobada    Hay un mantenimiento anotado de 03:00 a 03:30.
+  A-19  comprobada    El mantenimiento es del equipo reservas.
+  A-20  para revisar  El reinicio es parte del mantenimiento.
+N-07  subir
+  A-21  comprobada    impresora-2 se conectó a 203.0.113.201.
+N-08  bajar
+  A-22  comprobada    La cuenta lavadero entró a reservas a las 04:17.
+  A-23  comprobada    El ingreso salió de 10.7.1.30.
+  A-24  comprobada    El lavadero trabaja de 04:00 a 12:00.
+  A-25  para revisar  Es Zulma Ferro, que empezó su turno.
+K-1  bloquear_direccion 203.0.113.77
+  A-26  comprobada    Hubo 142 intentos fallidos.
+  A-27  comprobada    Los intentos salieron de 203.0.113.77.
+K-2  cortar_internet hotel-1
+  A-28  comprobada    hotel-1 abrió una conexión.
+  A-29  comprobada    Es un destino que nunca había usado.
+K-3  aislar_equipo bar-1
+  A-30  comprobada    En bar-1 apareció un programa nuevo.
+  A-31  comprobada    El programa no tiene firma.
+K-4  bloquear_cuenta mozos
+  A-32  comprobada    La cuenta mozos entró a reservas.
+  A-33  comprobada    El ingreso salió de 203.0.113.150, de afuera.
+
+comprobada: 27, para revisar: 5, rechazada: 1
+Esto mira si la evidencia existe y dice eso. Si alcanza para la decisión, lo mirás vos.

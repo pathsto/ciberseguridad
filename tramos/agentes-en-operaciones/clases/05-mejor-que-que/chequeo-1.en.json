@@ -1,0 +1,32 @@
+{
+  "original": "47788a687447",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A herbarium gets 100 security warnings a month and almost always 4 are a real problem. A new program “is right 95% of the time”. What does that number tell you?",
+      "opciones": [
+        "That it finds almost all the problems",
+        "Very little: closing all 100 without looking is right 96% of the time",
+        "That it misses 5 problems a month"
+      ],
+      "explicacion": "The second. Closing everything gets the 96 harmless ones right and misses the 4 problems. With 95 right, the program may have found all four or none. The most likely mistake is the first: the percentage lumps the problems together with the harmless alerts, which are many more. The third can’t be, because there are 4."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A theater had 60 alerts, and 6 were a problem. One way of working found 5 and escalated 7 needlessly. How many did it get right?",
+      "opciones": [
+        "52",
+        "53",
+        "48"
+      ],
+      "explicacion": "52: 5 problems found and 47 of the 54 without a problem rightly closed. You also get it by subtracting the mistakes: 60 − 1 missed − 7 needless. The most likely mistake is 53, which only subtracts the needless ones and forgets the missed problem. Closing everything would get 54 right, and would find zero."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A plant nursery wrote before counting: “up to 2 missed, none from the cash register, up to 15 needless”. One way missed 1, which was from the cash register, and escalated 6 needlessly. It was the one with the most right decisions. What do they note?",
+      "opciones": [
+        "That it meets the criterion, because it missed fewer than they accepted",
+        "That they change the second line, because it was a single case",
+        "That it doesn’t meet the criterion, because of the second line"
+      ],
+      "explicacion": "The third. All three lines are required together. The most likely mistake is the first, which looks at the total and not at what type it was. If they think the second line was badly thought out, they change it for the next comparison and say so; changing it now is choosing the rule by looking at who won."
+    }
+  }
+}

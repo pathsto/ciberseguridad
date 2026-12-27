@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un hotel, un agente pide bloquear de noche la cuenta `limpieza`. Escribe que no la usa ninguna persona, y es cierto. ¿Qué mirás para saber qué se corta?",
+      "tipo": "opcion",
+      "opciones": [
+        "La evidencia que cita el agente en su pedido",
+        "Si algún programa del inventario usa esa cuenta",
+        "Cuándo entró una persona por última vez con ella"
+      ],
+      "correcta": 1,
+      "explicacion": "Los programas del inventario. El error más probable es el tercero: confirma lo que el agente ya dijo, que no la usa nadie, y no contesta por los programas. La evidencia dice por qué se pide el bloqueo, no a quién afecta."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una editorial, un agente pide aislar un equipo. La evidencia es cierta y el objetivo está vacío. ¿Qué hace un programa como el de la lectura?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo ejecuta: sin objetivo, no hay nada que se pueda cortar",
+        "Le pregunta a la guardia si autoriza el aislamiento",
+        "Lo devuelve, sin preguntarle a nadie"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo devuelve. El error más probable es el primero: hay sistemas que toman el vacío como «todos», y Google contó un caso así. Preguntarle a la guardia parece prudente, pero su sí no diría a qué equipo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una radio, el programa contesta que bloquear la cuenta `archivo` corta «nada de lo que figura en el inventario». ¿Qué se puede escribir en el registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Bloquear `archivo` no afecta a nadie»",
+        "«El inventario no nombra a nadie que use `archivo`»",
+        "«El inventario está incompleto para `archivo`»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda, que dice lo que se miró. El error más probable es la primera: si nadie anotó un uso, el programa contesta lo mismo. La tercera también afirma de más, porque puede que de verdad no la use nadie."
+    }
+  ]
+}

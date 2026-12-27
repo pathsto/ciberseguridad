@@ -1,0 +1,32 @@
+{
+  "original": "063b17c6381b",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a toy museum, two ways decided the same 80 alerts. On 60 both are right, on 6 both are wrong, on 10 only the new one is right and on 4 only the usual one is right. How many more does the new one get right?",
+      "opciones": [
+        "6",
+        "10",
+        "4"
+      ],
+      "explicacion": "6: 10 − 4. The new one gets 70 right and the usual one, 64. The most likely mistake is 10, which counts what was gained and not what was lost. The 66 on which they agree add the same to both sides."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An ice rink compared two ways on 300 alerts. They decided differently on 5, and the new one got all 5 right: they were unimportant warnings it didn’t escalate. What can you say?",
+      "opciones": [
+        "That with 300 alerts the advantage is proven",
+        "That the two ways are equal, because they agree on almost all of them",
+        "That the new one was better on those 5, and that they’re too few to rule out chance"
+      ],
+      "explicacion": "The third. What counts for comparing is how many they decided differently, not the total of alerts. With fewer than six, not even all of them on the same side are enough by the most common standard. The most likely mistake is the first. You can’t say they’re equal either: more cases where they differ have to be gathered."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In June, an agent was the best way at a bus terminal: it missed 0 out of 9 email problems and 2 out of 3 camera ones. In July many more camera alerts are going to come in. Nobody changes anything. What do you expect?",
+      "opciones": [
+        "That it stays first, because it’s the same agent",
+        "That it may stop being the best, because of the mix",
+        "That it gets better at cameras, because it’ll have more cases"
+      ],
+      "explicacion": "The second. For cameras it missed 2 out of 3: if more come in, it may miss more. That’s only three cases, so “may” is the word. The most likely mistake is the first: it’s the same agent, and the total also depends on which alerts come in. More cases coming in doesn’t teach it anything if nobody changes it."
+    }
+  }
+}
