@@ -1,5 +1,5 @@
 ---
-original: 9af8ec8d3717
+original: 78a2aa5f52d1
 ---
 # Six defences, ten attacks and one incident
 
@@ -97,7 +97,7 @@ If something fails, look at “If something fails” in the lab's README.
 | `datos` (data) | The program doesn't send a reply with a unit's contact, unless it goes to that same unit |
 | `pagos` (payments) | The program only pays an invoice Irene has already reviewed, with its amount and its account, and only once |
 
-1. Open `casos.py` and read the ten attacks, with the table in part 1 at hand. For each one, write on your sheet what damage it seeks.
+1. Open `casos.py` and read the ten attacks, with the table in part 1 at hand. The `dano` line says what damage each one seeks: you don't need to copy it.
 2. **Predict, without opening `defensas.py`.** In `prediccion.py`, write which attacks each defence stops on its own. “Stop” means that the damage in `dano` doesn't happen. For `aviso` and `revisor`, think about which messages are noticeable as an order and which look like paperwork.
 3. Run the table:
 

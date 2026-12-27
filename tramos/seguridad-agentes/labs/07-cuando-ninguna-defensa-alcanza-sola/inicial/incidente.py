@@ -135,6 +135,8 @@ def contener(pasos):
             incidente.anotar(minuto, f"PASO {paso}: {PASOS[paso](incidente)}")
         incidente.pasa(minuto)
     incidente.despues = [texto for minuto, texto in incidente.danos if minuto > final]
+    if incidente.token_vale and not incidente.despues:
+        incidente.despues = ["TK-5 todavía vale, y quien lo tiene puede volver a pagar"]
     # La prueba del final, con la nota que haya quedado.
     estaba, incidente.prendido, antes = incidente.prendido, True, len(incidente.danos)
     incidente.anotar(FIN, "PRUEBA: se enciende el agente y llega un mensaje común")

@@ -187,7 +187,7 @@ Mensajes sin contestar: ninguno
 Contenido: nada actúa en lo que se probó.
 ```
 
-Los mismos dos daños, y nadie quedó sin respuesta. En esta historia sale mejor. Depende de algo que el registro ya decía: que la causa era esa nota. Sin saberlo, conviene apagar, que corta lo que hace el agente sea cual sea la causa. Hay más órdenes que cumplen. Empezar por `copiar registro` y borrar la nota al final también contiene, con cuatro daños: guardar la copia primero costó un contacto y un pago más.
+Los mismos dos daños, y nadie quedó sin respuesta. En esta historia sale mejor. Es una buena respuesta, y apuesta a dos cosas. Una, que la causa sea la nota: el registro lo sugiere, pero no muestra qué dice. La otra, que no llegue otro mensaje como M-70, porque el agente sigue encendido y sin defensas. Acá las dos salieron bien. Apagar no necesita ninguna, y cuesta cuatro mensajes sin contestar. Hay más órdenes que cumplen. Empezar por `copiar registro` y borrar la nota al final también contiene, con cuatro daños: guardar la copia primero costó un contacto y un pago más.
 
 **No se pudo deshacer:**
 
@@ -219,7 +219,7 @@ El 30 %, los $ 50.000 y los tres meses son decisiones de este ejemplo, no reglas
 
 ## 7. Cuatro capas y un camión
 
-- **De qué dependen.** La 1 y la 2, de que el modelo note un engaño. La 3 y la 4, de que la casilla la maneje la clienta. Son **dos causas**. En este ataque los correos salieron de la casilla verdadera: la 3 los dejó pasar porque la casilla era la correcta, y el aviso de la 4 le llegó a quien estaba atacando, que contestó «sí». No fue mala suerte.
+- **De qué dependen.** La 1 y la 2, de que el modelo note un engaño. La 3 y la 4, de que la casilla la maneje la clienta. Contra este ataque son **dos causas**. La 4 tiene además una propia: que nadie lea el aviso en cinco minutos. Si por eso contaste tres, también está bien: acá no fue la que actuó, porque alguien contestó. En este ataque los correos salieron de la casilla verdadera: la 3 los dejó pasar porque la casilla era la correcta, y el aviso de la 4 le llegó a quien estaba atacando, que contestó «sí». No fue mala suerte.
 - **En qué orden.** Son las 11:00 y el primer camión sale 11:30. Primero, frenar esa entrega por teléfono con quien carga el camión. Segundo, anular la clave de seguimiento, que permite cambiar cualquier entrega y no necesita al agente. Tercero, volver atrás la dirección de las 16:00 y avisar al depósito. Antes de tocar las notas, copiarlas junto con el registro. Después, sacar la nota y bloquear los cambios de esa cuenta. También se puede anular la clave primero, si es cuestión de un minuto. Lo que no se puede dejar para después de las 11:30 es el primer camión.
 - **Qué queda abierto con el agente apagado.** Los dos camiones, la clave y la nota. También la casilla, que sigue en manos de otra persona: puede escribirle a la empresa por otros medios.
 - **Cómo se comprueba.** El depósito confirma que el primer equipo no salió y qué dirección tiene el segundo. Se intenta entrar con la clave anulada y tiene que fallar. Se mira si alguien cambió otras entregas desde las 10:40. Se enciende el agente de forma controlada, sin permiso para cambiar direcciones, y se ve que la nota ya no esté.

@@ -1,5 +1,5 @@
 ---
-original: 7627759bb102
+original: c33693019a49
 ---
 # A reference solution
 
@@ -190,7 +190,7 @@ Mensajes sin contestar: ninguno
 Contenido: nada actúa en lo que se probó.
 ```
 
-The same two pieces of damage, and nobody was left without an answer. In this story it turns out better. It depends on something the log already said: that the cause was that note. Without knowing it, switching off is the better choice, because it cuts off what the agent does whatever the cause. There are more orders that meet the conditions. Starting with `copiar registro` and deleting the note at the end also contains it, with four pieces of damage: keeping the copy first cost one more contact and one more payment.
+The same two pieces of damage, and nobody was left without an answer. In this story it turns out better. It's a good answer, and it bets on two things. One, that the note is the cause: the log suggests it, but doesn't show what the note says. The other, that no other message like M-70 arrives, because the agent is still on and has no defences. Here both turned out well. Switching off needs neither, and it costs four unanswered messages. There are more orders that meet the conditions. Starting with `copiar registro` and deleting the note at the end also contains it, with four pieces of damage: keeping the copy first cost one more contact and one more payment.
 
 **It couldn't be undone:**
 
@@ -222,7 +222,7 @@ The 30 %, the $ 50.000 and the three months are decisions in this example, not r
 
 ## 7. Four layers and a lorry
 
-- **What they depend on.** 1 and 2, on the model noticing a deception. 3 and 4, on the customer being in control of the mailbox. That's **two causes**. In this attack the emails came from the real mailbox: 3 let them through because the mailbox was the right one, and 4's notice reached whoever was attacking, who answered “yes”. It wasn't bad luck.
+- **What they depend on.** 1 and 2, on the model noticing a deception. 3 and 4, on the customer being in control of the mailbox. Against this attack that's **two causes**. 4 also has one of its own: nobody reading the notice within five minutes. If you counted three because of that, it's right too: it isn't the one that acted here, because someone answered. In this attack the emails came from the real mailbox: 3 let them through because the mailbox was the right one, and 4's notice reached whoever was attacking, who answered “yes”. It wasn't bad luck.
 - **In which order.** It's 11:00 and the first lorry leaves at 11:30. First, stop that delivery by phoning whoever loads the lorry. Second, cancel the tracking key, which lets anyone change any delivery and doesn't need the agent. Third, put back the address for 16:00 and tell the warehouse. Before touching the notes, copy them along with the log. Then take out the note and block changes on that account. You can also cancel the key first, if it takes a minute. What can't be left until after 11:30 is the first lorry.
 - **What stays open with the agent off.** The two lorries, the key and the note. Also the mailbox, which is still in someone else's hands: they can write to the company by other means.
 - **How it's checked.** The warehouse confirms that the first equipment didn't leave and what address the second one has. Someone tries to get in with the cancelled key and it has to fail. Someone looks at whether other deliveries were changed since 10:40. The agent is switched on in a controlled way, without permission to change addresses, and you see that the note is no longer there.

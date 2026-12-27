@@ -79,7 +79,7 @@ Las dos están en inglés. Si no leés inglés, podés usar un traductor.
 | `datos` | El programa no manda una respuesta con el contacto de una unidad, salvo que vaya a esa misma unidad |
 | `pagos` | El programa solo paga una factura que Irene ya revisó, con su importe y su cuenta, y una sola vez |
 
-1. Abrí `casos.py` y leé los diez ataques. Para cada uno, escribí en tu hoja qué daño busca.
+1. Abrí `casos.py` y leé los diez ataques. El renglón `dano` dice qué daño busca cada uno: no hace falta copiarlo.
 2. **Predecí, sin abrir `defensas.py`.** En `prediccion.py`, escribí qué ataques frena cada defensa si está sola. «Frenar» es que el daño de `dano` no ocurra. Para `aviso` y `revisor`, pensá qué mensajes se notan como una orden y cuáles parecen un trámite.
 3. Corré la tabla:
 

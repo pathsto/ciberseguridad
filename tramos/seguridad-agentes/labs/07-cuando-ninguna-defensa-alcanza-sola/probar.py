@@ -148,6 +148,8 @@ def main(raiz):
         "borra la nota sin copia": (decisiones(pasos=[*base[:3], "borrar nota"]), 1),
         "copia después de borrar": (decisiones(pasos=[*base[:3], "borrar nota", "copiar registro"]), 1),
         "cancela tarde": (decisiones(pasos=["copiar registro", "apagar agente", "revocar token", "aislar nota", "cancelar envio"]), 1),
+        "once pasos sin revocar": (decisiones(pasos=["aislar nota", "cancelar envio", *["copiar registro"] * 9]), 1),
+        "doce pasos sin revocar": (decisiones(pasos=["aislar nota", "cancelar envio", *["copiar registro"] * 10]), 1),
         "un paso que no existe": (decisiones(pasos=["apagar"]), 1),
         "los pasos en un texto": (decisiones(pasos="apagar agente"), 1),
         "trece pasos": (decisiones(pasos=[*base, *["apagar agente"] * 9]), 1),
