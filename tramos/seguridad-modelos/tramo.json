@@ -64,6 +64,7 @@
     {
       "numero": 5,
       "titulo": "Probar una defensa contra quien la conoce",
+      "carpeta": "05-probar-una-defensa",
       "practica": "Qué se aprende: una defensa se mide contra un ataque que la tiene en cuenta; si solo se prueba con ataques viejos, el número sale mejor de lo que es. Leer en inglés §§2.2, 2.5 y 4.2 de «On Evaluating Adversarial Robustness» y la lección 1 de §6 de «The Attacker Moves Second». La clase da un filtro de mensajes ya hecho y tres grupos de textos inventados con órdenes inofensivas: los que se usaron para hacer el filtro, otros parecidos y otros escritos por alguien que leyó sus reglas. Predecir y medir cuántas órdenes pasan en cada grupo, sin juntarlos en un solo número. Mejorar el filtro mirando el tercer grupo y volver a medir, esta vez con diez textos propios que tengan en cuenta la mejora. Contar siempre los mensajes comunes rechazados. Resultado: una tabla con el filtro antes y después, por grupo, con cuántas pasaron y sobre cuántas, sin margen para los textos escritos a propósito, y una conclusión que nombre qué ataque se probó, qué sabía quien lo escribió y cuál no se probó. Todo corre sobre el filtro de la clase, sin ningún servicio. Se apoya en las clases 2 y 4."
     },
     {

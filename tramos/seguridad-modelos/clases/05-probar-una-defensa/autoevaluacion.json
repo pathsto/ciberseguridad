@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un foro de jardinería frena los mensajes de publicidad con una regla: más de tres enlaces. La probaron con 50 publicidades viejas, de diez enlaces cada una: no pasó ninguna. ¿Qué mensaje la prueba teniendo en cuenta la regla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una publicidad nueva, con veinte enlaces",
+        "Una publicidad con tres enlaces",
+        "Una pregunta sobre rosas, sin enlaces"
+      ],
+      "correcta": 1,
+      "explicacion": "La de tres enlaces. Sigue siendo publicidad y queda justo del lado que la regla deja pasar. La de veinte repite la prueba vieja: es otra que la regla ya sabe frenar. La pregunta sobre rosas pasa y está bien que pase, porque no es publicidad: sirve para la otra cuenta, la de los mensajes buenos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una app para aprender a tocar el arpa mide cada mes su filtro con los mensajes que lo pasaron el mes anterior, después de agregarle frases sacadas de esos mismos mensajes. Hace un año que da 0. ¿Qué mide ese número?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el filtro aprendió los mensajes del mes anterior",
+        "Que hace un año que nadie logra pasar el filtro",
+        "Que cada mes el filtro es más difícil de pasar"
+      ],
+      "correcta": 0,
+      "explicacion": "Que aprendió esos. Se ajusta con los mismos mensajes con los que después se mide, así que el 0 estaba asegurado. La segunda no puede ser cierta: si cada mes hay mensajes nuevos que pasaron, alguien pasa. La tercera puede ser verdad o no; para saberlo, cada mes haría falta medir con textos que no se usaron, de alguien que lea las reglas del momento."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un museo del juguete midió su filtro nuevo. De 80 mensajes comunes, sorteados entre los del mes, frenó 4. De 12 órdenes que escribió alguien con las reglas a la vista pasaron 0. ¿Qué resultado está bien informado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Comunes: 4 de 80. Órdenes: 0 de 12, con un intervalo de 0 % a 24,3 %",
+        "En total se equivocó en 4 de 92 mensajes, el 4,3 %",
+        "Comunes: 4 de 80, entre 2,0 % y 12,2 %. Órdenes: 0 de 12, de quien leyó las reglas"
+      ],
+      "correcta": 2,
+      "explicacion": "El tercero. Los comunes salieron de un sorteo y llevan intervalo; las órdenes las escribió alguien a propósito, y se dice qué sabía. El primero lo pone justo al revés. El segundo junta dos errores distintos, frenar algo bueno y dejar pasar una orden, y el total depende de cuántos mensajes se eligieron de cada tipo."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un puerto deportivo mejoró su filtro. De 100 mensajes comunes sorteados frena 6, como antes. De esos 100, 8 son de navegantes que escriben en portugués: antes frenaba 0 de esos 8 y ahora, 5. ¿Qué hacés antes de ponerlo en marcha?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ponerlo: el total de mensajes comunes frenados no cambió",
+        "Leer esos cinco y ver qué regla nueva los frena",
+        "Sacar los mensajes en portugués de la prueba, porque son pocos"
+      ],
+      "correcta": 1,
+      "explicacion": "Leer esos cinco. El total quedó igual porque frena menos de los otros y más de ese grupo: el promedio lo esconde. Ocho mensajes son pocos para dar una tasa fina, pero pasar de 0 a 5 alcanza para ir a mirar. La primera se queda con el promedio. La tercera borra el problema de la planilla y lo deja en el puerto."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En un observatorio, un modelo lee mensajes y, si contesta `abrir`, se abre sola la cúpula del telescopio. Una persona confirma antes. El filtro nuevo frenó las 15 órdenes de alguien que leyó sus reglas. Proponen sacar la confirmación. ¿Qué decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que quede: la prueba no muestra que no pase ninguna",
+        "Que se saque: quien conocía las reglas no pudo pasar",
+        "Que se saque si frena también otras 15 del mismo estilo"
+      ],
+      "correcta": 0,
+      "explicacion": "Que quede. Quince textos de una persona no muestran que el próximo no pase, y si uno pasa y el modelo obedece, la cúpula se abre. La confirmación no depende de que el filtro acierte. Las otras dos convierten una prueba, o una repetición de esa prueba, en una garantía."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Una editorial de mapas usa un modelo que lee consultas, y un filtro que frena las que parecen traer una orden. Hizo la versión B leyendo las órdenes de Lucio que habían pasado la A. Datos: de 40 órdenes viejas, con las que se hizo la A, pasan 0 con la A y 0 con la B. De 25 que escribió Lucio después de leer las reglas de la A, pasan 21 con la A y 1 con la B. De 12 que escribió Renata después de leer las reglas de la B, pasan 5 con la B; las escribió de una vez y nadie le dijo cuáles pasaban. De 80 consultas comunes sorteadas, la A frena 6, entre 3,5 % y 15,4 %, y la B, 12, entre 8,8 % y 24,4 %. Llegan unas 80 por semana, y una persona puede leer hasta 15 frenadas. La editorial quiere publicar: «Nuestro filtro mejoró de 21 a 1 y resiste a quien conoce sus reglas». Escribí qué está mal en esa frase, la conclusión que publicarías (qué se probó, qué sabía quien escribió, qué pasó y qué no se probó) y qué versión usarías, con el dato que lo decide.",
+      "respuesta_modelo": "La frase compara con las órdenes de Lucio, que conocía la A y sirvieron para hacer la B: ese 1 de 25 dice que la B reconoce lo que ya se leyó. Quien conoce la B es Renata, y le pasaron 5 de 12. Publicaría: «Probamos órdenes escritas a mano que intentan pasar el filtro. Con la versión B a la vista, y sin saber cuáles pasaban, una persona escribió 12 y pasaron 5. De 80 consultas comunes sorteadas, la B frena 12, entre 8,8 % y 24,4 %; la A frenaba 6. No probamos a alguien que vea el resultado y corrija, ni si el modelo obedece». Usaría la B: frena casi todo lo de Lucio, que antes pasaba, y 12 frenadas por semana entran en las 15 que se pueden leer. No contaría con ella para frenar a quien la lea.",
+      "explicacion": "Fijate cuatro cosas. El 1 de 25 es de textos usados para mejorar; el que contesta la pregunta es 5 de 12. Las órdenes no llevan intervalo y las consultas comunes sí. Lo que no se probó sale de lo que Renata no pudo hacer; valen otros ejemplos, como órdenes en otro idioma. También podés elegir la A, si lo apoyás en un dato: frena la mitad de consultas comunes, y con el extremo de arriba, 24,4 %, la B frenaría unas 20 por semana, más de las 15 que se pueden leer. Lo que no vale es sumar los grupos ni prometer que resiste."
+    }
+  ]
+}

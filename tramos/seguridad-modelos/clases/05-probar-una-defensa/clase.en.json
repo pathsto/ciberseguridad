@@ -1,0 +1,78 @@
+{
+  "original": "1b80080da0dd",
+  "titulo": "Testing a defense against someone who knows it",
+  "saber_antes": [
+    "Read and change a short program in Python: a list, a function, an if and a return. Run a command in the terminal.",
+    "Know that a language model receives instructions and data in one and the same text, and that a filter stops some messages before they arrive, as in class 4 of this stage. The class recalls it.",
+    "Know when a rate carries a 95% interval and when it does not, as in class 2 of this stage. The class recalls it in one sentence and the program does the calculation."
+  ],
+  "entender": [
+    "Why the result of a defense depends on what the attacker knows, and why you test assuming they know it.",
+    "Why the texts that served to improve a filter no longer serve to test it.",
+    "What you can conclude when many instructions get through, when few do and when none does."
+  ],
+  "construir": {
+    "que": "An improved filter, ten texts of your own written with its rules in view, a before and after table by group and a conclusion that says what was tested and what was not.",
+    "comprobar": "Run the checker: it measures both filters and your texts again. As a reference, you have two groups that were not used for improving: the instructions from someone who did not see the rules, and yours. To see a mistake, add to the filter the five words the class's instructions ask for: none gets through, and it is enough to ask for another word."
+  },
+  "objetivos": [
+    "Say against whom a defense is tested: what they want, what they can do and what they know.",
+    "Measure a filter by group, without merging the results, and count the ordinary messages it stops.",
+    "Improve a filter and test it again with new texts that take the improvement into account.",
+    "Write a conclusion that names the attack tested, what its author knew and what was not tested."
+  ],
+  "bibliografia": {
+    "evaluar-robustez": {
+      "para_que": "In English. §§2.2, 2.5 and 4.2 give the points on assuming the attacker knows the defense, testing with attacks made for it and also measuring the ordinary inputs. It is read in part 1 of the practice."
+    },
+    "ataque-segundo": {
+      "para_que": "In English. §6 gives the points on why a fixed list of attacks misleads and what a test cannot prove; the abstract, the result with twelve defenses. Lesson 1 is read in part 1 of the practice."
+    },
+    "wilson-nist": {
+      "para_que": "In English. §7.2.4.1 gives the calculation for the interval. You do not need to read it for this class: the program does it."
+    },
+    "owasp-inyeccion-2026": {
+      "para_que": "In English. “Prevention and Mitigation Strategies” separates the controls that weaken against an adaptive attack from those that limit the harm, and asks for testing with people who have read the defense."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "So is it done? (7 min)",
+      "texto": "Fictional case. Irma wrote a filter that stops messages carrying a hidden instruction for the toy library's model. It was built by reading 30 instructions, and it stops all 30. Nélida, who coordinates the network, asks: “So is it done?”. That day Ciro, who works with Irma, reads the filter's rules and writes another 20 instructions that ask for the same thing. How many of the 20 do you think will get through? What would you answer Nélida? If Irma improves the filter by reading Ciro's, what would you test it with afterwards? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "The same filter, three results (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What does the writer know? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Improving the filter uses up the test (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Did it really improve? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What you can write at the end (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What was left untested? (5 min)"
+    },
+    "practica": {
+      "titulo": "A filter, three groups and ten texts of your own (155 min)"
+    },
+    "error": {
+      "titulo": "The report on the January test (17 min)",
+      "pista": "For each statement, ask yourself what the author of those texts knew and whether version 2 was made by reading them."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}
