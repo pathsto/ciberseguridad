@@ -1,0 +1,55 @@
+{
+  "original": "42416bd58429",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A plant nursery tested its model with 20 plants drawn at random and it failed 1. “Bad luck”, they said, and without touching anything they drew another 20: it failed none. They reported “0 failures in 20”. What should the report say?",
+      "opciones": [
+        "1 failure in 40 plants",
+        "0 in 20, because the last test is the one that counts",
+        "1 in 20, because the first test is the one that counts"
+      ],
+      "explicacion": "1 in 40: the model is the same and both tests are good, so both are counted. The interval goes from 0.4% to 12.9%. Keeping the one that came out best erases a failure that existed. The third is more cautious, but it also throws away 20 valid cases."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A candle factory buys a model if it can show, with the 95% interval, that it fails less than 2%. Suppose it never fails in the test. How many cases drawn at random are enough? The calculation for the upper end is 3.84 divided by (cases + 3.84).",
+      "opciones": [
+        "50",
+        "100",
+        "200"
+      ],
+      "explicacion": "200: 3.84 divided by 203.84 gives 1.9%. With 100 it goes up to 3.7% and with 50, up to 7.1%. The most likely mistake is thinking “100 cases with no failures is less than 1%”. It is worth doing this calculation before testing: it tells you whether the test can answer the question."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A model counts birds in photos. It was tested with 60 photos drawn at random from the daytime ones: it failed 6. They want to use it at night. Someone proposes drawing 1000 more daytime photos, to narrow the margin. What does that change for use at night?",
+      "opciones": [
+        "A lot: with more than a thousand cases the margin almost disappears",
+        "Nothing: the interval is still about the daytime photos",
+        "A little: it also narrows the margin for the night, though less"
+      ],
+      "explicacion": "Nothing. More daytime photos narrow the interval for the daytime photos. To talk about the night you have to draw photos taken at night. The first mistake is common: believing that with many cases the margin covers any use. It covers the chance of the draw, not a change of conditions."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A model reads cooking recipes, typed and handwritten. In March it failed 4 of 80 typed and 8 of 20 handwritten: 12 of 100. In April it failed 1 of 20 typed and 32 of 80 handwritten: 33 of 100. What does this data say?",
+      "opciones": [
+        "That in April the model got worse, from 12% to 33%",
+        "That the model fails about a quarter, putting the two months together",
+        "That in April more handwritten recipes arrived, which always failed more"
+      ],
+      "explicacion": "That the mix changed. Typed, it failed 5% in both months, and handwritten, 40%. What went up was the number of handwritten recipes. The first mistake looks only at the total. The second makes another total, which does not describe either group."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In October, a model failed 5 of 200 cases drawn at random. In November, someone replaced its file in the folder with another, and nobody knows which. What is the October result worth today?",
+      "opciones": [
+        "The same: with 200 cases the margin is small",
+        "It holds for the file that was tested, not for the one in use",
+        "It holds, but the November margin has to be added to it"
+      ],
+      "explicacion": "It holds for the October file. It is a threat to the storage stage: someone changed the model without touching the data or the questions. The first mistake trusts the margin, which does not measure that. The third invents a calculation that does not exist. A result has to say which file was tested, and before using it you have to check that it is that one."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Without help. A radio station uses a model that says whether a listener's message is “suitable” or “not suitable”. It tested it in May with two batches. First: 50 rows of messages drawn at random from May's, with 2 failures; a review shows that 11 rows are the same message, copied by mistake when putting the spreadsheet together, and that the model answered it correctly. Second: 15 messages that the presenter wrote so that the model gets them wrong; they had read the list of words the model looks at. It failed 9. The calculations are already done: 2 of 50 gives from 1.1% to 13.5%; 2 of 40, from 1.4% to 16.5%; 9 of 15, from 35.7% to 80.2%; 11 of 65, from 9.7% to 27.8%. Write the complete result and one thing it does not say.",
+      "respuesta_modelo": "The radio station's messages model, tested in May. Failure: saying “suitable” of one that is not, or the other way round. Messages drawn at random from May's: 2 failures in 40 distinct ones, 5%; 95% interval, from 1.4% to 16.5%. Messages written so that it fails: 9 of 15, with no interval; they were written by the presenter, who knew the list of words. It does not say how it would do with messages from another month, or how many would get through of those someone else writes.",
+      "explicacion": "Check three things. The 11 rows are one case: 50 minus 10 copies gives 40, not 39. The two batches go separately: 11 of 65 describes neither. And the second has no interval, even though the calculation is done. Other words are fine, and so is another thing it does not say if it is true; for example, which of the two kinds of failure was more common."
+    }
+  }
+}

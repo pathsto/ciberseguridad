@@ -1,0 +1,32 @@
+{
+  "original": "112d9527f7bf",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A workshop tested its model with 50 recordings drawn at random and it failed none. The calculation for the upper end is 3.84 divided by (cases + 3.84). Can it announce that it fails less than 5%?",
+      "opciones": [
+        "Yes: it failed 0%, which is less than 5%",
+        "No: the interval goes up to 7.1%",
+        "No: with no failures an interval cannot be computed"
+      ],
+      "explicacion": "It cannot: 3.84 divided by 53.84 gives 0.071. The interval goes from 0% to 7.1%, so a model that fails 6% is also compatible with the test. The first mistake confuses what happened in 50 cases with the rate. The third is not so: with zero failures the calculation gets shorter, and the upper end still comes out."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A model failed 2 of 20. Another test, with 80 cases, gave the same rate: 8 failures. What happens to the interval?",
+      "opciones": [
+        "It is just as wide, because the rate did not change",
+        "It is a quarter as wide, because there are four times as many cases",
+        "It is about half as wide"
+      ],
+      "explicacion": "About half: it goes from 2.8% to 30.1% to 5.2% to 18.5%. That is, from some 27 points to some 13. The second mistake is the most common: expecting that narrowing the margin is cheap. For it to be half as wide you need about four times as many cases."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A model did not fail in 20 cases drawn at random. Which of these true rates is left outside the 95% interval?",
+      "opciones": [
+        "25%",
+        "12%",
+        "5%"
+      ],
+      "explicacion": "25%. With 0 in 20, the interval goes up to 3.84 divided by 23.84: 16.1%. The other two are inside. The most likely mistake is choosing 12%, because it seems a lot for a model that did not fail. A model like that gives zero failures in 20 cases about 8 times out of 100."
+    }
+  }
+}
