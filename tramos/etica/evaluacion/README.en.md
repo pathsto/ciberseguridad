@@ -1,5 +1,5 @@
 ---
-original: d9e4ad400c56
+original: e68dd7e3444f
 ---
 
 # Ethics, society and work assessment
@@ -26,7 +26,7 @@ It covers classes 1 to 14. Class 15 brings them together and adds no new topic, 
 
 - **The project:** the file of a decision about an agent, with its made-up fact sheet and its verification report. You validate it with [`validar-proyecto.en.md`](validar-proyecto.en.md), and you decide whether it is done. It is not part of the rule.
 - **The final assessment, without help:** saying who a system affects, comparing options, deciding with reasons, setting limits, saying who answers for it, correcting with a new fact, explaining what you would refuse to do and answering questions from two earlier stages. Those are the cases in this kit; you choose the questions from other stages. You mark yourself with the [checklist](lista.md).
-- **The challenges:** the stage plan has four. They are not part of the rule and do not hold back anything that comes next.
+- **The challenges:** the stage has four. They are on the site and are optional. They are not part of the rule and do not hold back anything that comes next.
 
 ## The criteria
 
