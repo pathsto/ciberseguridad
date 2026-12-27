@@ -226,6 +226,9 @@ cambiado("fichas", "fichas.csv", "1 nacimiento; 3 contenido", "1 nacimiento; 2 a
 # 8. La bitácora: la entrada 1 no se toca, y hacen falta la corrección y la pregunta.
 cambiado("bitacora", "bitacora.csv", "Alguien creó contactos.csv", "Figura creado contactos.csv", dice="queda como estaba")
 cambiado("bitacora", "bitacora.csv", "2027-10-05T16:30:12Z,2027-10-06T12:20", "2027-10-05T15:30:12Z,2027-10-06T12:20", dice="queda como estaba")
+cambiado("bitacora", "bitacora.csv", "12:20:00Z,ivan", "12:20:00Z,marta", dice="queda como estaba")
+cambiado("bitacora", "bitacora.csv", "ficha 4", "x", dice="queda como estaba")
+cambiado("bitacora", "bitacora.csv", "2027-10-06T12:20:00Z", "2027-10-06T12:25:00Z", dice="queda como estaba")
 cambiado("bitacora", "bitacora.csv", "12:00Z,1\n", "12:00Z,\n", dice="con un 1 en corrige")
 cambiado("bitacora", "bitacora.csv", "ivan,pregunta", "ivan,hecho", dice="falta una entrada pregunta")
 cambiado("bitacora", "bitacora.csv", "2027-10-06T12:40:00Z", "2027-10-04T12:40:00Z", dice="antes de que pasara")

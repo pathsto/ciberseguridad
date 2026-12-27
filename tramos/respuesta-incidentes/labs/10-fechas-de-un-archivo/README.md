@@ -63,4 +63,4 @@ Al terminar podés borrar `trabajo/`.
 
 ## Mantenimiento
 
-`bash probar.sh` corre con un usuario común, en menos de un minuto. Hace las diez pruebas, corre los comandos de las partes 3 y 4 de la práctica, aplica cada historia de las fichas con reglas escritas aparte y prueba entregas válidas y equivocadas. En el CI, que usa Ubuntu 24.04, exige que el disco sea ext4 con `relatime` y que la tabla publicada sea la que da ese sistema.
+`bash probar.sh` corre con un usuario común, en alrededor de un minuto. Hace las diez pruebas, corre los comandos de las partes 3 y 4 de la práctica, aplica cada historia de las fichas con reglas escritas aparte y prueba entregas válidas y equivocadas. En el CI, que usa Ubuntu 24.04, exige que el disco sea ext4 con `relatime` y que la tabla publicada sea la que da ese sistema.

@@ -1,5 +1,5 @@
 ---
-original: 5568997589fe
+original: dc6d0abfe8c8
 ---
 # Solution: six files and several stories
 

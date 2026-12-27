@@ -155,7 +155,8 @@ def bitacora():
     corrige = pregunta = False
     filas = filas_csv("bitacora.csv", COLUMNAS_BITACORA)
     primera = filas[0] if filas else {}
-    if primera.get("numero") != "1" or simple(primera["que"]) not in {simple(e.split(",")[5]) for e in ENTRADA} or hora(primera["hora_hecho"]) != hora("2027-10-05T16:30:12Z") or primera["corrige"]:
+    if primera.get("numero") != "1" or simple(primera["que"]) not in {simple(e.split(",")[5]) for e in ENTRADA} or hora(primera["hora_hecho"]) != hora("2027-10-05T16:30:12Z") or hora(primera["hora_anotado"]) != hora("2027-10-06T12:20:00Z") \
+            or primera["corrige"] or [simple(primera[c]) for c in ("quien", "tipo", "motivo", "evidencia")] not in [[simple(e.split(",")[i]) for i in (3, 4, 6, 7)] for e in ENTRADA]:
         falla(t("bitácora: la entrada 1 queda como estaba. Se corrige con otra", "log: entry 1 stays as it was. It is corrected with another one"))
     for i, fila in enumerate(filas, 1):
         hecho, anotado, tipo = hora(fila["hora_hecho"]), hora(fila["hora_anotado"]), TIPOS.get(simple(fila["tipo"]))

@@ -1,5 +1,5 @@
 ---
-original: 8fa726f78a57
+original: 52e8637067c4
 ---
 # A file's dates
 
@@ -66,4 +66,4 @@ When you finish you can delete `trabajo/`.
 
 ## Maintenance
 
-`bash probar.sh` runs with a regular user, in under a minute. It does the ten tests, runs the commands from parts 3 and 4 of the practice, applies each story on the cards with rules written separately and tries valid and wrong submissions. In CI, which uses Ubuntu 24.04, it requires the disk to be ext4 with `relatime` and the published table to be the one that system gives.
+`bash probar.sh` runs with a regular user, in about a minute. It does the ten tests, runs the commands from parts 3 and 4 of the practice, applies each story on the cards with rules written separately and tries valid and wrong submissions. In CI, which uses Ubuntu 24.04, it requires the disk to be ext4 with `relatime` and the published table to be the one that system gives.

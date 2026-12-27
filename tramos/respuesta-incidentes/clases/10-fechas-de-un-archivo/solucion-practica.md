@@ -65,7 +65,7 @@ Si en la 1, la 2, la 5 o la 6 elegiste otro dato, vale si da distinto según la 
 **Dos explicaciones:**
 
 - el reloj de `guiones` estaba adelantado ese día. Si es eso, por lo menos ese tiempo;
-- el archivo que se mandó era otro, con el mismo nombre. Después se reemplazó, por ejemplo al guardarlo con un editor o al copiar uno encima borrando el anterior.
+- el archivo que se mandó era otro, con el mismo nombre. Después se reemplazó, por ejemplo al guardarlo con un editor, o al borrar el anterior y copiar otro en su lugar.
 
 **Para separarlas:** buscar en el registro de `guiones` si el reloj se corrigió, y cuánto. Otra: comparar la hora de otros archivos de ese día que también se mandaron a `archivo`. Si todos están corridos lo mismo, fue el reloj. Comparar el contenido de los dos `contactos.csv` ayuda menos: un editor puede guardar uno nuevo sin cambiar nada.
 

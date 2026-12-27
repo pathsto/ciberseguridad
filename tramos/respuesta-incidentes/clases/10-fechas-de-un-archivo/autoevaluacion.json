@@ -22,7 +22,7 @@
         "Esta mañana lo copiaron con `cp`, sin opciones"
       ],
       "correcta": 0,
-      "explicacion": "El `.tar`: conserva la fecha de contenido que traía, aunque sea absurda, y deja las otras tres nuevas. Escribirlo o copiarlo con `cp` habría puesto un contenido de esta mañana. También cerraría que alguien haya puesto la fecha con `touch -m`. Una fecha imposible no es un disco roto: casi siempre viene de otro lado."
+      "explicacion": "El `.tar`: conserva la fecha de contenido que traía, aunque sea absurda, y deja las otras tres nuevas. Escribirlo o copiarlo con `cp` habría puesto un contenido de esta mañana. También cerraría que alguien haya puesto la fecha con `touch -m`. Una fecha imposible no es un disco roto: puede venir de otro lado."
     },
     {
       "id": "final-3",
