@@ -46,6 +46,7 @@
     {
       "numero": 2,
       "titulo": "Una tasa con su margen",
+      "carpeta": "02-una-tasa-con-su-margen",
       "practica": "Qué se aprende: informar con qué frecuencia falla un modelo o una defensa: cuántas fallas, sobre cuántos casos, en qué condiciones y con qué margen. Leer en inglés §7.2.4.1 del manual de estadística de NIST/SEMATECH, solo el método de Wilson. La clase explica desde cero qué es un intervalo del 95 % y da la fórmula en una función de Python de pocas líneas; quien hizo la clase 13 de Probabilidad compara el resultado con el remuestreo. Con resultados guardados, calcular el intervalo de 4 fallas en 20 intentos, de 0 en 20 y de 0 en 300, y ver que «no falló ninguna vez» en 20 intentos es compatible con una tasa de más del 10 %. Aclarar qué no cubre el margen: vale para casos parecidos tomados al azar, no para textos que alguien escribe a propósito para pasar una defensa. Ahí se informa cuántos pasaron, sobre cuántos y qué sabía quien los escribió. Después, revisar tres informes ficticios: uno no dice el denominador, otro junta dos tipos de ataque en un solo número y otro cuenta como casos distintos veinte copias del mismo. Resultado: los tres intervalos y los informes reescritos con lo que sus datos permiten decir, más una plantilla de resultado para usar en el resto del tramo. No necesita otra clase del tramo."
     },
     {

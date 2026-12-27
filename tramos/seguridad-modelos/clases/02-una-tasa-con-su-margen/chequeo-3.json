@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un filtro frenó los 30 mensajes tramposos que llegaron el año pasado. Mañana, alguien que leyó las reglas del filtro escribe otros diez para esquivarlo. ¿Cuántos van a pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Casi ninguno, porque ya frenó 30 de 30",
+        "Uno, más o menos: con 30 casos queda algo de margen",
+        "No se sabe: esos 30 no buscaban esquivarlo"
+      ],
+      "correcta": 2,
+      "explicacion": "No se sabe, y podrían pasar los diez. Los 30 del año pasado se escribieron sin conocer las reglas; estos se eligen mirándolas. El primer error confía en un resultado contra textos viejos. El segundo es más fino: usa el margen, pero el margen vale para casos sorteados entre los del mismo tipo, y estos no salen de un sorteo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una tienda probó un modelo de lenguaje que sortea sus palabras. Le hizo 40 veces la misma pregunta sobre cambios y contestó mal 2. En el informe pone «falla el 5 % de las preguntas». ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Decir que falla 2 de 40 veces con esa pregunta",
+        "Decir que es un solo caso, y que las 40 respuestas no sirven",
+        "Dejarlo así: son 40 respuestas distintas"
+      ],
+      "correcta": 0,
+      "explicacion": "Decir que es con esa pregunta. Las 40 respuestas miden algo: cuánto falla ahí. El error más probable es el tercero: hay 40 respuestas, pero una sola pregunta, y no dice nada de las demás. El segundo se pasa para el otro lado: sería así con un modelo que contesta siempre lo mismo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En el taller de campanas, la versión nueva falló 3 de 30 grabaciones sorteadas y 8 de 10 que preparó quien afina, sabiendo qué escucha el modelo. ¿Qué se informa?",
+      "tipo": "opcion",
+      "opciones": [
+        "11 de 40, con un solo intervalo",
+        "3 de 30 con intervalo, y 8 de 10 sin intervalo",
+        "3 de 30 y 8 de 10, cada una con su intervalo"
+      ],
+      "correcta": 1,
+      "explicacion": "3 de 30, con su intervalo de 3,5 % a 25,6 %; y 8 de 10 sin intervalo, diciendo qué sabía quien las preparó. La primera junta dos cosas distintas. La tercera separa bien y se equivoca en lo último: las 10 se eligieron para engañar al modelo, y no hay sorteo que medir."
+    }
+  ]
+}

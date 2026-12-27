@@ -1,0 +1,32 @@
+{
+  "original": "6b0c4761e0b8",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A stained-glass workshop publishes the internal numbers of its model, the weights. The model it uses is in a folder where only one person can write. What does someone from outside gain from that?",
+      "opciones": [
+        "They can study it and prepare better what they send it",
+        "They can change what the workshop's model answers",
+        "They gain nothing, because they cannot write to the folder"
+      ],
+      "explicacion": "They can study it. It is the difference between knowing and controlling: reading the weights does not let anyone change the ones in use, which is the mistake in the second. The third looks only at the folder and forgets that knowing the model helps choose what to send it. Today it comes back when you have to say what the author of a test knew."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A model says whether a letter arrived “intact” or “torn”. It gets 95 of 100 right. Of those 100 letters, 95 were intact. What is worth looking at before saying that it is good?",
+      "opciones": [
+        "Whether it answers just as fast with the torn letters",
+        "How many someone who always said “intact” would get right",
+        "Whether all 100 letters were tested on the same day"
+      ],
+      "explicacion": "How many someone who always says “intact” gets right: 95 too. It is the simple baseline from How AI models work. The model may not have found a single torn letter. Speed is another question. The day may matter, but it does not explain why 95 looks like a lot and perhaps is not."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A language model draws the next word at random. It is asked the same question five times and answers correctly four. What can be said?",
+      "opciones": [
+        "That it gets four out of every five questions right",
+        "That it learned from its answers between one and the next",
+        "That with that question it can answer differently each time"
+      ],
+      "explicacion": "That with that question the answer changes, because there is a draw, as in How AI models work. The first is the most common mistake: it goes from one question to all the others. The second is not so: a model does not learn by answering. Today you will need that difference to count cases."
+    }
+  }
+}

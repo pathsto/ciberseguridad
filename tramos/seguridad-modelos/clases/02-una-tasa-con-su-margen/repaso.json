@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un taller de vitrales publica los números internos de su modelo, los pesos. El modelo que usa está en una carpeta donde escribe una sola persona. ¿Qué gana con eso alguien de afuera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Puede estudiarlo y preparar mejor lo que le manda",
+        "Puede cambiar lo que contesta el modelo del taller",
+        "No gana nada, porque no puede escribir en la carpeta"
+      ],
+      "correcta": 0,
+      "explicacion": "Puede estudiarlo. Es la diferencia entre saber y controlar: leer los pesos no permite cambiar los que están en uso, que es el error de la segunda. La tercera mira solo la carpeta y olvida que conocer el modelo ayuda a elegir qué mandarle. Hoy vuelve cuando haya que decir qué sabía quien escribió una prueba."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un modelo dice si una carta llegó «sana» o «rota». Acierta 95 de 100. De esas 100 cartas, 95 estaban sanas. ¿Qué conviene mirar antes de decir que es bueno?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si contesta igual de rápido con las cartas rotas",
+        "Cuánto acertaría alguien que dijera siempre «sana»",
+        "Si las 100 cartas se probaron todas el mismo día"
+      ],
+      "correcta": 1,
+      "explicacion": "Cuánto acierta quien dice siempre «sana»: también 95. Es la referencia simple de Cómo funcionan los modelos de IA. El modelo podría no haber encontrado ninguna carta rota. La rapidez es otra pregunta. El día puede importar, pero no explica por qué 95 parece mucho y tal vez no lo sea."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un modelo de lenguaje sortea la próxima palabra. Le hacen la misma pregunta cinco veces y contesta bien cuatro. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que acierta cuatro de cada cinco preguntas",
+        "Que aprendió de sus respuestas entre una y otra",
+        "Que con esa pregunta puede contestar distinto cada vez"
+      ],
+      "correcta": 2,
+      "explicacion": "Que con esa pregunta la respuesta cambia, porque hay un sorteo, como en Cómo funcionan los modelos de IA. La primera es el error más común: pasa de una pregunta a todas las demás. La segunda no: un modelo no aprende por contestar. Hoy vas a necesitar esa diferencia para contar casos."
+    }
+  ]
+}
