@@ -1,0 +1,32 @@
+{
+  "original": "e4e08cc7b068",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a flashlight factory, on a peak day they reviewed 100 proposals in 30 seconds each, instead of 3 minutes. They found 2 wrong ones. On other days they find 15 in every 100. What do you have to do before saying the agent got more right that day?",
+      "opciones": [
+        "Review again, with 3 minutes, a part chosen at random",
+        "Add up the minutes saved that day",
+        "Ask the agent which ones it was less sure about"
+      ],
+      "explicacion": "The first. There are two explanations: that the agent got more right or that fewer mistakes are seen in 30 seconds. Looking again with the usual time tells them apart. The most likely mistake is the second: redoing fewer brings the minutes down in both cases. How sure the agent says it is is one more answer of its own."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A backpack factory is sent 200 false requests through the website’s form. Which of these orders **can’t** be changed by what’s written in the form?",
+      "opciones": [
+        "First the ones the agent sums up as most serious",
+        "First the ones that say “urgent” or “down”",
+        "First the ones from the most important machine in the inventory"
+      ],
+      "explicacion": "The third: the organization set the importance. The most likely mistake is the first, because it looks as if the agent decides; but the summary comes from reading that text, and the text can push it. The third isn’t perfect either: the attacker can send the noise to another machine. What they can’t do is change how much it matters."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a magnet factory, the agent reached the spending cap with 80 alerts still to go. What can’t be missing from the screen so that none of those 80 is lost?",
+      "opciones": [
+        "How much was spent and how long until next month",
+        "That those 80 have no proposal and which ones they are",
+        "The result of every one the agent did get to look at"
+      ],
+      "explicacion": "The second. An alert with no proposal can be mistaken for one with nothing to report, and nobody opens it. The most likely mistake is the third: a tidy list of what was looked at hides what’s missing. The spending helps you decide whether to raise the cap, and doesn’t say which alerts were left."
+    }
+  }
+}

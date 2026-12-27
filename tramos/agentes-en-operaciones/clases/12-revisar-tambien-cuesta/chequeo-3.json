@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una fábrica de linternas, un día de pico revisaron 100 propuestas en 30 segundos cada una, en lugar de 3 minutos. Encontraron 2 malas. Los demás días encuentran 15 de cada 100. ¿Qué hay que hacer antes de decir que el agente acertó más ese día?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a revisar, con 3 minutos, una parte elegida al azar",
+        "Sumar los minutos que se ahorraron ese día",
+        "Preguntarle al agente en cuáles estaba menos seguro"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Hay dos explicaciones: que el agente acertara más o que en 30 segundos se vean menos errores. Volver a mirar con el tiempo de siempre las separa. El error más probable es el segundo: rehacer menos baja los minutos en los dos casos. Lo seguro que diga estar el agente es otra respuesta suya."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. A una fábrica de mochilas le mandan 200 pedidos falsos por el formulario de la página. ¿Cuál de estos órdenes **no** se puede cambiar con lo que se escribe en el formulario?",
+      "tipo": "opcion",
+      "opciones": [
+        "Primero los que el agente resume como más graves",
+        "Primero los que dicen «urgente» o «caída»",
+        "Primero los del equipo más importante del inventario"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera: la importancia la puso la organización. El error más probable es el primero, porque parece que decide el agente; pero el resumen sale de leer ese texto, y el texto puede empujarlo. La tercera tampoco es perfecta: quien ataca puede mandar el ruido a otro equipo. Lo que no puede es cambiar cuánto importa."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En una fábrica de imanes, el agente llegó al tope de gasto con 80 alertas por delante. ¿Qué no puede faltar en la pantalla para que ninguna de esas 80 se pierda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuánto se gastó y cuánto falta para el mes que viene",
+        "Que esas 80 no tienen propuesta y cuáles son",
+        "El resultado de todas las que el agente llegó a mirar"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Una alerta sin propuesta se puede confundir con una sin novedad, y nadie la abre. El error más probable es el tercero: una lista prolija de lo que sí se miró esconde lo que falta. El gasto sirve para decidir si se sube el tope, y no dice qué alertas quedaron."
+    }
+  ]
+}

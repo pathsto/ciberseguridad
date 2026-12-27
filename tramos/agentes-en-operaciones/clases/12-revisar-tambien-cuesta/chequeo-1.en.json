@@ -1,0 +1,32 @@
+{
+  "original": "fc476d6ef03a",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a blinds factory, solving a warning by hand takes 9 minutes. An agent works at night and in the morning there’s a proposal for each one. Checking each proposal takes 2 minutes. Which figure is missing to know how many minutes are saved per warning?",
+      "opciones": [
+        "How long the agent takes to write each proposal",
+        "How many proposals have to be redone by hand",
+        "How many warnings arrive in a day"
+      ],
+      "explicacion": "The second. The 2 minutes are paid on all of them, and the 9 are paid again on the ones that are wrong. If that were almost all of them, nothing would be saved. The most likely mistake is the first: nobody is waiting while the agent works at night. How many arrive is needed to know whether they fit in the shift, which is another question."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a padlock factory, the shift has 300 minutes. By hand, each alert takes 12. With an agent, reviewing takes 3 and one in four is redone. How many fit with the agent?",
+      "opciones": [
+        "100",
+        "20",
+        "50"
+      ],
+      "explicacion": "50: 3 + 12 ÷ 4 = 6 minutes, and 300 ÷ 6 = 50. The most likely mistake is 100, which divides by the 3 for reviewing and forgets the redoing. 20 comes from charging all of them the 15 minutes, when only one in four takes that."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a parasol factory, each alert takes 8 minutes by hand. With an agent, reviewing takes 5 and one in two is redone. They want to use it **only to save time**. Is it worth it?",
+      "opciones": [
+        "No: with the agent each one takes 9 minutes",
+        "Yes: reviewing takes 5 minutes instead of 8",
+        "Yes: half already come out right untouched"
+      ],
+      "explicacion": "No: 5 + 8 ÷ 2 = 9, more than by hand. The most likely mistake is the second, which compares reviewing with doing. The third counts the half that comes out right, and that half had to be reviewed too. It could be useful for another reason, such as seeing something that’s missed by hand, but that’s measured separately."
+    }
+  }
+}

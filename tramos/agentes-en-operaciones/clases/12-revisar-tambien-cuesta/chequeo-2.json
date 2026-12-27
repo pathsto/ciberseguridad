@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una fábrica de boyas, el turno tiene 360 minutos y llegan 90 alertas. A mano, cada una lleva 10 minutos. Con el agente se rehace una de cada cinco. ¿Hasta cuánto puede llevar revisar cada propuesta para que entren todas?",
+      "tipo": "opcion",
+      "opciones": [
+        "8 minutos",
+        "4 minutos",
+        "2 minutos"
+      ],
+      "correcta": 2,
+      "explicacion": "2 minutos: hay 360 ÷ 90 = 4 para cada una, y rehacer se lleva 10 ÷ 5 = 2. El error más probable es 4, que usa todo el tiempo para revisar. 8 es hasta donde el agente no lleva más que a mano, 10 − 2: dice si conviene, no si entran las 90."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una fábrica de molduras entran 100 alertas por turno. Llegan 95 por día en promedio: hay días de 70 y días de 130. Lo que no entra queda en espera. ¿Qué hay que esperar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no quede ninguna en espera, porque el promedio entra",
+        "Que algunos días queden en espera, aunque el promedio entre",
+        "Que la cola crezca todos los días, porque hay días de 130"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. En un día de 130 quedan 30 por lo menos, y el lugar que sobró el día de 70 no se guardó. El error más probable es el primero: el promedio no trabaja ningún día. El tercero exagera: en los días de 70 la cola baja, porque entran más de las que llegan."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. La planilla de un trapiche dice: esperaban 20, entraron 80, atendidas 70, cerradas sin mirar 0, quedan 18. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que faltan 12, y la planilla no dice qué pasó con ellas",
+        "Que se cerraron 12 sin mirar y no las anotaron",
+        "Que está bien: quedan menos de las que esperaban"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: 20 + 80 = 100, y 70 + 0 + 18 = 88. El error más probable es el segundo, que elige una explicación sin nada que la sostenga: también pudieron contar mal o perderlas. El tercero mira que la cola bajó y no suma. Que la cuenta no cierre dice que hay que buscar, y no qué se va a encontrar."
+    }
+  ]
+}

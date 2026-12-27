@@ -1,0 +1,74 @@
+{
+  "original": "efba45f7a35f",
+  "titulo": "Reviewing costs too: how many alerts fit in a shift",
+  "saber_antes": [
+    "Divide, multiply and read a table. The calculations are explained with a worked case.",
+    "Order an alert queue with a written criterion, as in class 10 of Detection and security operations. The class recalls it.",
+    "Complete a short Python function with `for`, `if` and lists. There’s a way to do it without running anything.",
+    "You don’t need to have done another class of this stage."
+  ],
+  "entender": [
+    "Why an agent can save time on each alert and still leave a queue that grows.",
+    "Why reviewing faster can improve the numbers and make the control worse.",
+    "Why what doesn’t fit in a shift has to stay in plain view, and in an order that doesn’t depend on what the attacker writes."
+  ],
+  "construir": {
+    "que": "Three calculations and a rule in Python: how long each alert takes with an agent, how long reviewing it can take, which days don’t balance and in what order a peak day is handled. With them, the table for a shift, its two limits and the written rule for the day when not everything fits.",
+    "comprobar": "Run `python3 revisar.py en`: it tests your calculations with numbers that aren’t the case’s, and that your rule is fixed. Then run `python3 correr.py en`: with the agent 150 alerts have to fit and the 120 of an ordinary day have to take 384 minutes. If in `no_cierran` you don’t add the ones closed without looking, `revisar.py` has to flag a failure."
+  },
+  "objetivos": [
+    "Work out how long each alert takes with an agent, counting the review and what’s redone, and how many fit in a shift.",
+    "Find the two limits: how long reviewing can take and how many alerts can arrive.",
+    "Check every day that the alerts waiting and the ones that came in equal the ones handled, the ones closed without looking and the ones left.",
+    "Compare three ways out for a peak day and write an ordering rule that doesn’t depend on what the sender of the alert writes.",
+    "Choose a spending cap and decide what’s seen when it’s reached."
+  ],
+  "bibliografia": {
+    "alert-bench": {
+      "para_que": "§5.2. It’s the first reading of the practice: spending more tokens didn’t come with better decisions, and the authors say why that doesn’t prove a cause."
+    },
+    "owasp-agentes": {
+      "para_que": "The introduction and “Do's and Don'ts”. It’s the second reading: it asks for limits on tokens, cost, retries and tool chains."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Does she have time to spare? (7 min)",
+      "texto": "Fictional case. At a hot springs resort, one person handles the security alerts. They have eight hours and 120 arrive. By hand they can’t keep up. Since this month, an agent, a program where a language model chooses the steps, leaves a proposal for each one overnight: they review it, and if it’s wrong they redo it. The report says: “Each alert takes half the time”. Is that figure enough to say they have time to spare? What else would you want to know? One day 300 arrive and there are twenty minutes left until the end of the shift: what do you do with the ones left, and what do you tell whoever comes next? Answer without looking anything up. Also note what data would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What each alert takes with an agent (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "How long does each one take? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Two limits and a count that balances (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "How far does it hold? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "The day too many arrive (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What do you do with what doesn’t fit? (5 min)"
+    },
+    "practica": {
+      "titulo": "How many fit in a shift? (180 min)"
+    },
+    "error": {
+      "titulo": "The report for management (18 min)",
+      "pista": "For each sentence, ask what the figure is about: one alert or a whole shift? What was seen or what was proved?"
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}
