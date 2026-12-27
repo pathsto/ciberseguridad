@@ -1,0 +1,32 @@
+{
+  "original": "f102ae4c71ed",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a print shop, the hashes of a disk and of its copy match. Someone concludes that nobody touched that disk before copying it. What do you answer?",
+      "opciones": [
+        "That it is so, because a single different byte would change the hash",
+        "That to state it the copy's hash has to be computed again, to see whether it is still the same",
+        "That the hashes compare the disk and the copy, and say nothing about what came before"
+      ],
+      "explicacion": "That they talk about something else. The hash compares two contents at the moment it is computed. An altered disk and its copy match too. The first option is true in its second half: that is why it convinces. Repeating the copy's hash shows that the copy hasn't changed since then. What happened before has to be looked for inside the disk, and that is what you are going to do today."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a bowls club, the account `cantina` is used by five people. The log says that account came in at 3:20 from an internet address nobody recognises. What can be noted as a fact?",
+      "opciones": [
+        "That someone came in with `cantina` at 3:20, from that address",
+        "That one of the five people came in, because the password is needed",
+        "That someone from outside the club came in, because nobody recognises the address"
+      ],
+      "explicacion": "The account, the time and the address. Who used it is a deduction. It could be one of the five from a new place, or someone who got hold of the password. The other two options choose a story, and with that line the other one can't be ruled out."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A library has the image of the disk of a machine that has already been switched off. Which of these questions can't be answered with that image, even if it is well made?",
+      "opciones": [
+        "Which files were in the members' folder when it was switched off",
+        "Which network connections were open right before it was switched off",
+        "Which scheduled tasks the machine had configured, and at what time they ran"
+      ],
+      "explicacion": "The connections. They lived in memory and went when it was switched off, unless some program noted them down. The files and the configured tasks are on the disk. Before studying an image it is worth knowing which questions have already been left out."
+    }
+  }
+}

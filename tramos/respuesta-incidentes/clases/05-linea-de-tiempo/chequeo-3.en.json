@@ -1,0 +1,32 @@
+{
+  "original": "db13ada578f8",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In a club's image, 900 files changed at 4:10Z. You have to choose ten lines for the director. What do you do first with those 900?",
+      "opciones": [
+        "Look for that minute in the package log, to see whether something explains them",
+        "Put them first: so much change at once is the clearest sign",
+        "Take them out, so they don't cover up the rest: such a big change is always an update"
+      ],
+      "explicacion": "Look for what explains them. If the package log names an update in that minute, one line sums up the 900. If it doesn't appear, they are still unexplained and you have to look further. The other two options decide by the quantity, one in each direction."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At a takeaway there was a session of the account `caja` (till) from 22:00Z to 22:40Z, from an address nobody recognises. A file owned by `caja` was created at 22:15Z. What goes in “what is deduced”?",
+      "opciones": [
+        "Whoever came in created it, because the file's owner is `caja` and the time falls in the session",
+        "Nothing, because a date never says who",
+        "Whoever came in could have created it: the session was open and the owner matches"
+      ],
+      "explicacion": "“Could”. The two sources point the same way, and it is worth writing down. It isn't certain: a scheduled task, or another person with the same account, also leaves a file owned by `caja`. Writing nothing loses a useful deduction. It is fine if it says what it rests on."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. The owner of an optician's asks whether the customer list was taken. In the image, the file is there. No log on that disk notes what goes out over the network. What do you answer?",
+      "opciones": [
+        "That it wasn't: the image has no traces of it having gone out",
+        "That with this disk it isn't known, and which log could say it",
+        "That it was, because whoever gets into a machine takes what they find"
+      ],
+      "explicacion": "That it isn't known, and where to look: for example, the log of the device that shares out the internet connection. Finding no traces only says something if the source would have kept them, and this one doesn't. The first option reassures without a reason. The last one assumes an intention nobody saw."
+    }
+  }
+}

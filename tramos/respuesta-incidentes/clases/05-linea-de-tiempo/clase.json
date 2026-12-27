@@ -1,0 +1,183 @@
+{
+  "id": "respuesta-incidentes/05",
+  "titulo": "La línea de tiempo de un equipo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Usar una terminal: entrar en una carpeta, correr un comando y guardar su salida en un archivo.",
+    "Saber qué son un archivo, una carpeta, un permiso y el dueño de un archivo.",
+    "Editar un archivo de texto con columnas separadas por comas.",
+    "No hace falta haber hecho otra clase de este tramo. Qué es un hash, qué es UTC y por qué se trabaja sobre una copia está explicado acá."
+  ],
+  "entender": [
+    "Qué registra cada una de las cuatro fechas de un archivo, y por qué ninguna cuenta la historia completa.",
+    "Por qué las horas de varias fuentes no se pueden ordenar hasta pasarlas al mismo huso.",
+    "Qué diferencia hay entre un hecho, lo que se deduce de él y lo que ese disco no puede decir."
+  ],
+  "construir": {
+    "que": "Una línea de tiempo de diez renglones, sacada de la imagen de un equipo, con la hora en UTC, la fuente, la cita, lo que se deduce y lo que falta. Y la ficha de un archivo sospechoso, lista para quien lo estudie.",
+    "comprobar": "Un programa busca cada cita en la imagen y compara las horas y el orden. Lo que deducís lo comparás vos con la solución. Si alguna deducción tuya nombra a una persona, o usa la fecha de 2025 como la hora de un hecho, volvé a mirar en qué te apoyaste. Al final, el hash de la imagen tiene que ser el del comienzo."
+  },
+  "objetivos": [
+    "Decir qué fecha de un archivo cambia con cada acción, y qué cambio anterior dejó de verse.",
+    "Sacar las fechas de una imagen, ordenarlas en UTC y unirlas con tres registros, uno de ellos en hora local.",
+    "Reducir cientos de renglones a diez que otra persona pueda comprobar.",
+    "Separar un cambio grande con explicación de otro que todavía no la tiene.",
+    "Entregar un archivo sospechoso con su hash y su ficha, sin ejecutarlo.",
+    "Reconocer una pregunta que ese disco no puede contestar, y decir qué fuente haría falta."
+  ],
+  "minutos": 290,
+  "bibliografia": [
+    {
+      "ref": "fls-man",
+      "grupo": "base",
+      "para_que": "En inglés, la descripción y las opciones `-m` y `-r`. Cómo se sacan las fechas de una imagen. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "mactime-man",
+      "grupo": "base",
+      "para_que": "En inglés, las opciones `-b`, `-d`, `-y` y `-z`. Cómo se ordenan esas fechas, y en qué huso salen. También la parte 1."
+    },
+    {
+      "ref": "debian-comprometida-es",
+      "grupo": "base",
+      "para_que": "En español, los §§14.7.5 y 14.7.6. Dónde mirar y cómo se unen las piezas. El ejemplo es un ataque real de 2004. Algunas partes siguen en inglés."
+    },
+    {
+      "ref": "inode-man",
+      "grupo": "base",
+      "para_que": "En inglés, la parte de las fechas («Timestamps»). Qué registra cada una y qué la cambia."
+    },
+    {
+      "ref": "icat-man",
+      "grupo": "base",
+      "para_que": "En inglés, la descripción. Saca un archivo de la imagen por su número de inodo."
+    },
+    {
+      "ref": "mount-man",
+      "grupo": "base",
+      "para_que": "En inglés, la opción `relatime`. Por qué muchas lecturas no quedan anotadas."
+    },
+    {
+      "ref": "touch-man",
+      "grupo": "base",
+      "para_que": "En inglés, la opción `-d`. Qué fechas se pueden poner a mano."
+    },
+    {
+      "ref": "bash-man",
+      "grupo": "base",
+      "para_que": "En inglés, la parte del historial («HISTORY») y `HISTTIMEFORMAT`. Cuándo se escribe el archivo y cuándo guarda la hora."
+    },
+    {
+      "ref": "dpkg-man",
+      "grupo": "base",
+      "para_que": "En inglés, la opción `--log`. Qué escribe `dpkg` en cada renglón de su registro."
+    },
+    {
+      "ref": "dpkg-codigo",
+      "grupo": "base",
+      "para_que": "En inglés, la función `log_message`. De ahí sale que la hora del registro es la local. No hace falta leerlo para hacer la clase."
+    },
+    {
+      "ref": "mke2fs-man",
+      "grupo": "profundizar",
+      "para_que": "En inglés, la opción `-d`. El primer paso para armar la imagen: crearla desde una carpeta."
+    },
+    {
+      "ref": "debugfs-man",
+      "grupo": "profundizar",
+      "para_que": "En inglés, las opciones `-w`, `-R` y `-f`, y `set_inode_field`. El segundo paso: poner la fecha de metadatos."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Los precios de la ferretería (8 min)",
+      "texto": "Caso ficticio. El lunes a la mañana, en una ferretería, la lista de precios de la computadora del mostrador tiene tres precios mal. El archivo dice que se modificó por última vez el domingo a las 23:40, con el local cerrado. Nélida, la dueña, quiere saber qué pasó. ¿Qué te dice esa hora y qué no te dice? ¿En qué otros lugares de esa computadora buscarías? ¿Cómo ordenarías lo que encuentres? ¿Qué te haría desconfiar de una fecha? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Cuatro fechas, y ninguna historia (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué dice cada fecha (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Los registros completan (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Tres renglones, tres límites (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Diez renglones que se puedan defender (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué va en el informe (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "La madrugada de la cabina (175 min)",
+      "archivo": "practica.md",
+      "lab": "labs/05-linea-de-tiempo",
+      "verifica": "labs/05-linea-de-tiempo/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe para Marta (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación que se apoya en una fecha, preguntate cuál de las cuatro es, si se puede poner a mano y si guarda una vez o todas. Después buscá otra fuente que hable de lo mismo."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+$ mkdir trabajo/carpeta
+$ echo hola > trabajo/carpeta/nota.txt
+$ touch -d "2025-03-10 12:00 UTC" trabajo/carpeta/nota.txt
+$ /usr/sbin/mke2fs -q -t ext4 -d trabajo/carpeta trabajo/chica.img 8M
+$ python3 leer.py fls trabajo/chica.img | grep nota
+0|/nota.txt|13|r/rrw-rw-r--|1000|1000|5|1741608000|1741608000|1798346288|1798346288
+$ date -u -d "2025-03-10 12:00" +%s
+1741608000
+$ /usr/sbin/debugfs -w -R "set_inode_field /nota.txt ctime @1741608000" trabajo/chica.img
+debugfs 1.47.2 (1-Jan-2025)
+$ python3 leer.py fls trabajo/chica.img | grep nota
+0|/nota.txt|13|r/rrw-rw-r--|1000|1000|5|1741608000|1741608000|1741608000|1798346288

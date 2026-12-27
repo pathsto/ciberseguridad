@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una escuela de danza hubo una sesión sospechosa de 3:05Z a 3:20Z del 14 de septiembre de 2027. De `inscripciones.txt` se sabe: contenido y creación, noviembre de 2026; metadatos, 2027-09-14T03:12:09Z. El historial, sin horas, dice `chmod 666 inscripciones.txt`, que deja escribir a cualquiera. ¿Qué va en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie tocó ese archivo en la sesión: su contenido y su creación son de 2026",
+        "Que a las 03:12:09Z cambiaron sus metadatos, y que pudo ser ese `chmod`",
+        "Que a las 03:12:09Z alguien cambió las inscripciones"
+      ],
+      "correcta": 1,
+      "explicacion": "Los metadatos, y la deducción con «pudo». `chmod` mueve justo esa fecha y deja la de contenido como estaba. La primera opción se olvida de la fecha de metadatos. La tercera confunde metadatos con contenido. Falta algo: con permisos abiertos, otra cuenta pudo escribir después, y entonces la fecha de contenido habría cambiado o alguien la habría vuelto atrás."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un equipo de Bogotá está cinco horas detrás de UTC. Ingresos: `2027-10-05T23:50:10-05:00`, entra `deposito`. Paquetes: `2027-10-05 23:58:00`, se actualiza `lector`. Fechas: `2027-10-06T04:52:30Z`, se crea `nota.txt`. ¿En qué orden pasaron?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ingreso, creación de `nota.txt`, actualización",
+        "Ingreso, actualización, creación de `nota.txt`",
+        "Creación de `nota.txt`, ingreso, actualización"
+      ],
+      "correcta": 0,
+      "explicacion": "En UTC son 04:50:10, 04:52:30 y 04:58:00, las tres del 6 de octubre. La segunda opción sale de leer las horas como están: el archivo parece del día siguiente. Al sumar cinco horas también cambia la fecha, y ahí es fácil perderse."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un archivo municipal, 2.400 documentos tienen la misma fecha de metadatos, dentro de un minuto. Las de contenido son de años distintos y las de creación, de cuando se cargó cada uno. `dpkg.log` está completo y no dice nada de ese minuto. ¿Qué conviene anotar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que fue una actualización: es lo único que cambia tantos archivos juntos",
+        "Que alguien entró y alteró los documentos, porque son muchos en un minuto y ningún paquete lo explica",
+        "Que cambió algo de los metadatos, sin explicación todavía, y buscar un cambio de permisos o de dueño"
+      ],
+      "correcta": 2,
+      "explicacion": "Que está sin explicar, y qué buscar. Una orden que cambia permisos o dueño a toda una carpeta deja exactamente eso. Los paquetes no son lo único que toca muchos archivos, así que descartarlos no lleva a un ataque. Y el contenido no muestra cambios: «alteró los documentos» dice más de lo que hay."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. El `auth.log` de una fábrica de pastas empieza el 3 de agosto a las 6:00Z. En la imagen, un archivo que nadie reconoce se creó ese día a las 2:10Z. Buscás ingresos entre las 2:00Z y las 2:20Z y no hay ninguno. ¿Qué anotás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie entró a esa hora, así que lo creó una tarea programada",
+        "Que ese registro no llega hasta esa hora, y falta saber si hay uno anterior",
+        "Que alguien borró los renglones de esa madrugada, porque el archivo prueba que hubo un ingreso"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no hay datos de esa hora. El registro empieza casi cuatro horas después: que no aparezca un ingreso no dice nada. Muchos equipos guardan lo más viejo en otro archivo, como `auth.log.1`. Que lo hayan borrado es posible, y hoy nada lo muestra: un archivo también puede crearlo una tarea."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Una panadería de Montevideo, tres horas detrás de UTC, encontró cambiada su receta más vendida. La imagen está bien copiada y tiene esto. Ingresos: `2027-03-09T21:14:02-03:00`, entra `horno` desde 198.51.100.61, una dirección que nadie reconoce; `2027-03-09T21:31:40-03:00`, sale. Paquetes: `2027-03-09 05:00:12`, se actualiza `balanza`. Fechas de `receta.txt`: creación, 2027-03-10T00:19:25Z; contenido, 2025-07-01T15:00:00Z; metadatos, 2027-03-10T00:19:25Z. Historial de `horno`, sin horas: `rm receta.txt` y, en el renglón siguiente, `cp -p /media/usb/receta.txt receta.txt`. Escribí la línea de tiempo en UTC, con cuatro renglones o más y la fuente de cada uno. Después, qué le contestás a la dueña, qué no se puede saber y qué resultado te haría cambiar de idea.",
+      "respuesta_modelo": "2027-03-09T08:00:12Z, se actualiza `balanza`, según el registro de paquetes, que está en hora local. 2027-03-10T00:14:02Z, entra `horno` desde 198.51.100.61, según el de ingresos. 2027-03-10T00:19:25Z, aparece en este disco el `receta.txt` de hoy: creación y metadatos. Sin hora, `rm receta.txt` y `cp -p` desde un pendrive, según el historial; los pongo junto al anterior porque juntos explican las tres fechas: sin el `rm`, la creación seguiría siendo la del archivo viejo. 2027-03-10T00:31:40Z, sale `horno`. A la dueña: el archivo de hoy apareció durante esa sesión, y su contenido puede ser de 2025, porque `cp -p` conserva la fecha del original. No fue la actualización, que terminó más de quince horas antes. No se sabe quién usó `horno`, qué decía la receta anterior ni quién conectó el pendrive: si la sesión era a distancia, alguien tuvo que ponerlo en el equipo antes o en ese momento. Cambiaría de idea si alguien de la panadería dice que entró desde otra casa a esa hora, o si una copia de seguridad muestra que la receta ya era esa.",
+      "explicacion": "Hay tres lugares donde es fácil caerse. Las horas del 9 a la noche son del 10 en UTC. La fecha de contenido de 2025 no pone al archivo en este disco en 2025. Y el historial no tiene hora: unirlo con las 00:19:25Z es una deducción, y se escribe así. Vale otro orden para el renglón sin hora si decís en qué te apoyás. No vale afirmar quién fue, ni que la receta se escribió esa noche."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Recibís un archivo sospechoso con su ficha. Dice de qué imagen salió, en qué carpeta estaba y su hash. Calculás el hash del archivo y no coincide con el de la ficha. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedir que lo saquen otra vez de la imagen, y anotar los dos hashes",
+        "Seguir, y corregir el hash de la ficha con el que te dio",
+        "Ejecutarlo en un equipo aparte, para ver si es el que describe la ficha"
+      ],
+      "correcta": 0,
+      "explicacion": "Volver a la imagen. El archivo que tenés no es el que se describió: pudo cortarse al copiarlo, pudo ser otro o pudo cambiar. La imagen sigue siendo la fuente, y sacarlo de nuevo lleva un minuto. Corregir la ficha esconde el problema. Ejecutarlo es peligroso y además no contesta la pregunta."
+    }
+  ]
+}

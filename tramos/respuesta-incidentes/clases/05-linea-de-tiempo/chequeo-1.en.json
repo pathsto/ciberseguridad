@@ -1,0 +1,32 @@
+{
+  "original": "669cbd2552b7",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A file that has existed for a year was edited on Monday and again on Wednesday. On Thursday you look at its dates on that disk. What do they tell you about Monday's edit?",
+      "opciones": [
+        "The time, because each edit adds a date to the file",
+        "Nothing: the content date is Wednesday's",
+        "The time, because it is kept as the creation date"
+      ],
+      "explicacion": "Nothing. There is only one content date, and each change overwrites the previous one. The first option imagines that the file carries a list, like a log. The creation date is no use either: it is from when the file appeared on that disk, a year ago. Monday's edit may be in a log, in a backup or nowhere."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a vet's, `turnos.txt` (appointments) has a content date and a creation date from March 2026. The metadata date is from today, 10:15. What could have happened at 10:15?",
+      "opciones": [
+        "Someone changed its name or its permissions",
+        "Someone read it without changing anything",
+        "Someone copied over it, and it is a new file"
+      ],
+      "explicacion": "The name, the permissions, the owner or some date: that moves the metadata date and leaves the content one alone. Reading may move the access date, not this one. A new file would have been created today. The most common mistake is reading the `c` as “created”."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. On an estate agent's disk there is a file with a content date from 2023 and a creation date from yesterday. What can be stated?",
+      "opciones": [
+        "That it has been on that disk since 2023, and that yesterday someone opened it and changed its permissions",
+        "That someone faked the date to hide it",
+        "That it appeared on this disk yesterday, and the 2023 date came with it or was given to it"
+      ],
+      "explicacion": "That it appeared yesterday. The content date can travel with the file: it happens when copying it with its dates kept or when installing a package. It can also be set by hand. The second option is possible, and the dates alone aren't enough to say it: another source is needed, such as the history."
+    }
+  }
+}

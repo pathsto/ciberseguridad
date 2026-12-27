@@ -1,0 +1,783 @@
+Debian GNU/Linux 13 (trixie)
+e2fsprogs 1.47.2-3+b12
+perl 5.40.1-6+deb13u1
+python3 3.13.5-1
+sleuthkit 4.12.1+dfsg-3
+The Sleuth Kit ver 4.12.1
+Old package separator "'" deprecated at /usr/bin/mactime line 154.
+Old package separator "'" deprecated at /usr/bin/mactime line 167.
+The Sleuth Kit ver 4.12.1
+The Sleuth Kit ver 4.12.1
+
+$ sha256sum trabajo/copia.img
+bfdc81fd0e1100203440756189f859d1a6a384c2e40630dc99ef4450de2e3657  trabajo/copia.img
+
+$ fls -r -m / trabajo/copia.img > trabajo/fechas.txt
+0|/home|18|d/drwxr-xr-x|0|0|1024|1809349200|1809349200|1809349200|1809349200
+0|/home/turno|19|d/drwxr-x---|1000|1000|1024|1809441000|1809441000|1809441000|1809350400
+0|/home/turno/.bash_history|20|r/rrw-------|1000|1000|199|1813729270|1813729270|1813729270|1809441000
+0|/home/turno/.cache|21|d/drwx------|1000|1000|1024|1813728031|1813728031|1813728031|1809440400
+0|/home/turno/.cache/actualizar.sh|22|r/rrwxr-xr-x|1000|1000|161|1813728601|1741608000|1813728110|1813728031
+0|/home/turno/notas|23|d/drwxr-xr-x|1000|1000|1024|1809439800|1809439800|1809439800|1809439200
+0|/home/turno/notas/cambios.txt|24|r/rrw-r--r--|1000|1000|228|1813748752|1813748752|1813748752|1809439800
+0|/home/turno/programacion|25|d/drwxr-xr-x|1000|1000|1024|1809439570|1809439570|1809439570|1809439200
+0|/home/turno/programacion/domingo.txt|26|r/rrw-r--r--|1000|1000|68|1813741202|1813608992|1813608992|1809439570
+0|/home/turno/programacion/jueves.txt|27|r/rrw-r--r--|1000|1000|62|1813741202|1813608812|1813608812|1809439390
+0|/home/turno/programacion/lunes.txt|28|r/rrw-r--r--|1000|1000|67|1813741202|1813608632|1813608632|1809439210
+0|/home/turno/programacion/martes.txt|29|r/rrw-r--r--|1000|1000|66|1813741202|1813608692|1813608692|1809439270
+0|/home/turno/programacion/miercoles.txt|30|r/rrw-r--r--|1000|1000|66|1813748685|1813748684|1813748684|1809439330
+0|/home/turno/programacion/sabado.txt|31|r/rrw-r--r--|1000|1000|67|1813741202|1813608932|1813608932|1809439510
+0|/home/turno/programacion/viernes.txt|32|r/rrw-r--r--|1000|1000|72|1813741202|1813608872|1813608872|1809439450
+0|/lost+found|11|d/drwx------|0|0|12288|1809349200|1809349200|1809349200|1809349200
+0|/etc|12|d/drwxr-xr-x|0|0|1024|1809349200|1809349200|1809349200|1809349200
+0|/etc/hostname|13|r/rrw-r--r--|0|0|7|1809349200|1809349200|1809349200|1809349200
+0|/etc/localtime -> /usr/share/zoneinfo/America/Argentina/Buenos_Aires|14|l/lrwxrwxrwx|0|0|50|1809349200|1809349200|1809349200|1809349200
+0|/etc/passwd|15|r/rrw-r--r--|0|0|92|1809349200|1809349200|1809349200|1809349200
+0|/etc/ssh|16|d/drwxr-xr-x|0|0|1024|1809349200|1809349200|1809349200|1809349200
+0|/etc/ssh/sshd_config|17|r/rrw-r--r--|0|0|46|1809349200|1809349200|1809349200|1809349200
+0|/usr|33|d/drwxr-xr-x|0|0|1024|1809349200|1809349200|1809349200|1809349200
+0|/usr/share|34|d/drwxr-xr-x|0|0|1024|1809349200|1809349200|1809349200|1809349200
+0|/usr/share/iconos-cabina|35|d/drwxr-xr-x|0|0|5120|1813743640|1813743640|1813743640|1809349200
+0|/usr/share/iconos-cabina/icono-001.txt|36|r/rrw-r--r--|0|0|20|1813743605|1812639600|1813743605|1813743605
+0|/usr/share/iconos-cabina/icono-002.txt|37|r/rrw-r--r--|0|0|20|1813743605|1812639600|1813743605|1813743605
+0|/usr/share/iconos-cabina/icono-003.txt|38|r/rrw-r--r--|0|0|20|1813743605|1812639600|1813743605|1813743605
+0|/usr/share/iconos-cabina/icono-004.txt|39|r/rrw-r--r--|0|0|20|1813743605|1812639600|1813743605|1813743605
+0|/usr/share/iconos-cabina/icono-005.txt|40|r/rrw-r--r--|0|0|20|1813743605|1812639600|1813743605|1813743605
+0|/usr/share/iconos-cabina/icono-006.txt|41|r/rrw-r--r--|0|0|20|1813743606|1812639600|1813743606|1813743606
+0|/usr/share/iconos-cabina/icono-007.txt|42|r/rrw-r--r--|0|0|20|1813743606|1812639600|1813743606|1813743606
+0|/usr/share/iconos-cabina/icono-008.txt|43|r/rrw-r--r--|0|0|20|1813743606|1812639600|1813743606|1813743606
+0|/usr/share/iconos-cabina/icono-009.txt|44|r/rrw-r--r--|0|0|20|1813743606|1812639600|1813743606|1813743606
+0|/usr/share/iconos-cabina/icono-010.txt|45|r/rrw-r--r--|0|0|21|1813743606|1812639600|1813743606|1813743606
+0|/usr/share/iconos-cabina/icono-011.txt|46|r/rrw-r--r--|0|0|21|1813743607|1812639600|1813743607|1813743607
+0|/usr/share/iconos-cabina/icono-012.txt|47|r/rrw-r--r--|0|0|21|1813743607|1812639600|1813743607|1813743607
+0|/usr/share/iconos-cabina/icono-013.txt|48|r/rrw-r--r--|0|0|21|1813743607|1812639600|1813743607|1813743607
+0|/usr/share/iconos-cabina/icono-014.txt|49|r/rrw-r--r--|0|0|21|1813743607|1812639600|1813743607|1813743607
+0|/usr/share/iconos-cabina/icono-015.txt|50|r/rrw-r--r--|0|0|21|1813743607|1812639600|1813743607|1813743607
+0|/usr/share/iconos-cabina/icono-016.txt|51|r/rrw-r--r--|0|0|21|1813743608|1812639600|1813743608|1813743608
+0|/usr/share/iconos-cabina/icono-017.txt|52|r/rrw-r--r--|0|0|21|1813743608|1812639600|1813743608|1813743608
+0|/usr/share/iconos-cabina/icono-018.txt|53|r/rrw-r--r--|0|0|21|1813743608|1812639600|1813743608|1813743608
+0|/usr/share/iconos-cabina/icono-019.txt|54|r/rrw-r--r--|0|0|21|1813743608|1812639600|1813743608|1813743608
+0|/usr/share/iconos-cabina/icono-020.txt|55|r/rrw-r--r--|0|0|21|1813743608|1812639600|1813743608|1813743608
+0|/usr/share/iconos-cabina/icono-021.txt|56|r/rrw-r--r--|0|0|21|1813743609|1812639600|1813743609|1813743609
+0|/usr/share/iconos-cabina/icono-022.txt|57|r/rrw-r--r--|0|0|21|1813743609|1812639600|1813743609|1813743609
+0|/usr/share/iconos-cabina/icono-023.txt|58|r/rrw-r--r--|0|0|21|1813743609|1812639600|1813743609|1813743609
+0|/usr/share/iconos-cabina/icono-024.txt|59|r/rrw-r--r--|0|0|21|1813743609|1812639600|1813743609|1813743609
+0|/usr/share/iconos-cabina/icono-025.txt|60|r/rrw-r--r--|0|0|21|1813743609|1812639600|1813743609|1813743609
+0|/usr/share/iconos-cabina/icono-026.txt|61|r/rrw-r--r--|0|0|21|1813743610|1812639600|1813743610|1813743610
+0|/usr/share/iconos-cabina/icono-027.txt|62|r/rrw-r--r--|0|0|21|1813743610|1812639600|1813743610|1813743610
+0|/usr/share/iconos-cabina/icono-028.txt|63|r/rrw-r--r--|0|0|21|1813743610|1812639600|1813743610|1813743610
+0|/usr/share/iconos-cabina/icono-029.txt|64|r/rrw-r--r--|0|0|21|1813743610|1812639600|1813743610|1813743610
+0|/usr/share/iconos-cabina/icono-030.txt|65|r/rrw-r--r--|0|0|21|1813743610|1812639600|1813743610|1813743610
+0|/usr/share/iconos-cabina/icono-031.txt|66|r/rrw-r--r--|0|0|21|1813743611|1812639600|1813743611|1813743611
+0|/usr/share/iconos-cabina/icono-032.txt|67|r/rrw-r--r--|0|0|21|1813743611|1812639600|1813743611|1813743611
+0|/usr/share/iconos-cabina/icono-033.txt|68|r/rrw-r--r--|0|0|21|1813743611|1812639600|1813743611|1813743611
+0|/usr/share/iconos-cabina/icono-034.txt|69|r/rrw-r--r--|0|0|21|1813743611|1812639600|1813743611|1813743611
+0|/usr/share/iconos-cabina/icono-035.txt|70|r/rrw-r--r--|0|0|21|1813743611|1812639600|1813743611|1813743611
+0|/usr/share/iconos-cabina/icono-036.txt|71|r/rrw-r--r--|0|0|21|1813743612|1812639600|1813743612|1813743612
+0|/usr/share/iconos-cabina/icono-037.txt|72|r/rrw-r--r--|0|0|21|1813743612|1812639600|1813743612|1813743612
+0|/usr/share/iconos-cabina/icono-038.txt|73|r/rrw-r--r--|0|0|21|1813743612|1812639600|1813743612|1813743612
+0|/usr/share/iconos-cabina/icono-039.txt|74|r/rrw-r--r--|0|0|21|1813743612|1812639600|1813743612|1813743612
+0|/usr/share/iconos-cabina/icono-040.txt|75|r/rrw-r--r--|0|0|21|1813743612|1812639600|1813743612|1813743612
+0|/usr/share/iconos-cabina/icono-041.txt|76|r/rrw-r--r--|0|0|21|1813743613|1812639600|1813743613|1813743613
+0|/usr/share/iconos-cabina/icono-042.txt|77|r/rrw-r--r--|0|0|21|1813743613|1812639600|1813743613|1813743613
+0|/usr/share/iconos-cabina/icono-043.txt|78|r/rrw-r--r--|0|0|21|1813743613|1812639600|1813743613|1813743613
+0|/usr/share/iconos-cabina/icono-044.txt|79|r/rrw-r--r--|0|0|21|1813743613|1812639600|1813743613|1813743613
+0|/usr/share/iconos-cabina/icono-045.txt|80|r/rrw-r--r--|0|0|21|1813743613|1812639600|1813743613|1813743613
+0|/usr/share/iconos-cabina/icono-046.txt|81|r/rrw-r--r--|0|0|21|1813743614|1812639600|1813743614|1813743614
+0|/usr/share/iconos-cabina/icono-047.txt|82|r/rrw-r--r--|0|0|21|1813743614|1812639600|1813743614|1813743614
+0|/usr/share/iconos-cabina/icono-048.txt|83|r/rrw-r--r--|0|0|21|1813743614|1812639600|1813743614|1813743614
+0|/usr/share/iconos-cabina/icono-049.txt|84|r/rrw-r--r--|0|0|21|1813743614|1812639600|1813743614|1813743614
+0|/usr/share/iconos-cabina/icono-050.txt|85|r/rrw-r--r--|0|0|21|1813743614|1812639600|1813743614|1813743614
+0|/usr/share/iconos-cabina/icono-051.txt|86|r/rrw-r--r--|0|0|21|1813743615|1812639600|1813743615|1813743615
+0|/usr/share/iconos-cabina/icono-052.txt|87|r/rrw-r--r--|0|0|21|1813743615|1812639600|1813743615|1813743615
+0|/usr/share/iconos-cabina/icono-053.txt|88|r/rrw-r--r--|0|0|21|1813743615|1812639600|1813743615|1813743615
+0|/usr/share/iconos-cabina/icono-054.txt|89|r/rrw-r--r--|0|0|21|1813743615|1812639600|1813743615|1813743615
+0|/usr/share/iconos-cabina/icono-055.txt|90|r/rrw-r--r--|0|0|21|1813743615|1812639600|1813743615|1813743615
+0|/usr/share/iconos-cabina/icono-056.txt|91|r/rrw-r--r--|0|0|21|1813743616|1812639600|1813743616|1813743616
+0|/usr/share/iconos-cabina/icono-057.txt|92|r/rrw-r--r--|0|0|21|1813743616|1812639600|1813743616|1813743616
+0|/usr/share/iconos-cabina/icono-058.txt|93|r/rrw-r--r--|0|0|21|1813743616|1812639600|1813743616|1813743616
+0|/usr/share/iconos-cabina/icono-059.txt|94|r/rrw-r--r--|0|0|21|1813743616|1812639600|1813743616|1813743616
+0|/usr/share/iconos-cabina/icono-060.txt|95|r/rrw-r--r--|0|0|21|1813743616|1812639600|1813743616|1813743616
+0|/usr/share/iconos-cabina/icono-061.txt|96|r/rrw-r--r--|0|0|21|1813743617|1812639600|1813743617|1813743617
+0|/usr/share/iconos-cabina/icono-062.txt|97|r/rrw-r--r--|0|0|21|1813743617|1812639600|1813743617|1813743617
+0|/usr/share/iconos-cabina/icono-063.txt|98|r/rrw-r--r--|0|0|21|1813743617|1812639600|1813743617|1813743617
+0|/usr/share/iconos-cabina/icono-064.txt|99|r/rrw-r--r--|0|0|21|1813743617|1812639600|1813743617|1813743617
+0|/usr/share/iconos-cabina/icono-065.txt|100|r/rrw-r--r--|0|0|21|1813743617|1812639600|1813743617|1813743617
+0|/usr/share/iconos-cabina/icono-066.txt|101|r/rrw-r--r--|0|0|21|1813743618|1812639600|1813743618|1813743618
+0|/usr/share/iconos-cabina/icono-067.txt|102|r/rrw-r--r--|0|0|21|1813743618|1812639600|1813743618|1813743618
+0|/usr/share/iconos-cabina/icono-068.txt|103|r/rrw-r--r--|0|0|21|1813743618|1812639600|1813743618|1813743618
+0|/usr/share/iconos-cabina/icono-069.txt|104|r/rrw-r--r--|0|0|21|1813743618|1812639600|1813743618|1813743618
+0|/usr/share/iconos-cabina/icono-070.txt|105|r/rrw-r--r--|0|0|21|1813743618|1812639600|1813743618|1813743618
+0|/usr/share/iconos-cabina/icono-071.txt|106|r/rrw-r--r--|0|0|21|1813743619|1812639600|1813743619|1813743619
+0|/usr/share/iconos-cabina/icono-072.txt|107|r/rrw-r--r--|0|0|21|1813743619|1812639600|1813743619|1813743619
+0|/usr/share/iconos-cabina/icono-073.txt|108|r/rrw-r--r--|0|0|21|1813743619|1812639600|1813743619|1813743619
+0|/usr/share/iconos-cabina/icono-074.txt|109|r/rrw-r--r--|0|0|21|1813743619|1812639600|1813743619|1813743619
+0|/usr/share/iconos-cabina/icono-075.txt|110|r/rrw-r--r--|0|0|21|1813743619|1812639600|1813743619|1813743619
+0|/usr/share/iconos-cabina/icono-076.txt|111|r/rrw-r--r--|0|0|21|1813743620|1812639600|1813743620|1813743620
+0|/usr/share/iconos-cabina/icono-077.txt|112|r/rrw-r--r--|0|0|21|1813743620|1812639600|1813743620|1813743620
+0|/usr/share/iconos-cabina/icono-078.txt|113|r/rrw-r--r--|0|0|21|1813743620|1812639600|1813743620|1813743620
+0|/usr/share/iconos-cabina/icono-079.txt|114|r/rrw-r--r--|0|0|21|1813743620|1812639600|1813743620|1813743620
+0|/usr/share/iconos-cabina/icono-080.txt|115|r/rrw-r--r--|0|0|21|1813743620|1812639600|1813743620|1813743620
+0|/usr/share/iconos-cabina/icono-081.txt|116|r/rrw-r--r--|0|0|21|1813743621|1812639600|1813743621|1813743621
+0|/usr/share/iconos-cabina/icono-082.txt|117|r/rrw-r--r--|0|0|21|1813743621|1812639600|1813743621|1813743621
+0|/usr/share/iconos-cabina/icono-083.txt|118|r/rrw-r--r--|0|0|21|1813743621|1812639600|1813743621|1813743621
+0|/usr/share/iconos-cabina/icono-084.txt|119|r/rrw-r--r--|0|0|21|1813743621|1812639600|1813743621|1813743621
+0|/usr/share/iconos-cabina/icono-085.txt|120|r/rrw-r--r--|0|0|21|1813743621|1812639600|1813743621|1813743621
+0|/usr/share/iconos-cabina/icono-086.txt|121|r/rrw-r--r--|0|0|21|1813743622|1812639600|1813743622|1813743622
+0|/usr/share/iconos-cabina/icono-087.txt|122|r/rrw-r--r--|0|0|21|1813743622|1812639600|1813743622|1813743622
+0|/usr/share/iconos-cabina/icono-088.txt|123|r/rrw-r--r--|0|0|21|1813743622|1812639600|1813743622|1813743622
+0|/usr/share/iconos-cabina/icono-089.txt|124|r/rrw-r--r--|0|0|21|1813743622|1812639600|1813743622|1813743622
+0|/usr/share/iconos-cabina/icono-090.txt|125|r/rrw-r--r--|0|0|21|1813743622|1812639600|1813743622|1813743622
+0|/usr/share/iconos-cabina/icono-091.txt|126|r/rrw-r--r--|0|0|21|1813743623|1812639600|1813743623|1813743623
+0|/usr/share/iconos-cabina/icono-092.txt|127|r/rrw-r--r--|0|0|21|1813743623|1812639600|1813743623|1813743623
+0|/usr/share/iconos-cabina/icono-093.txt|128|r/rrw-r--r--|0|0|21|1813743623|1812639600|1813743623|1813743623
+0|/usr/share/iconos-cabina/icono-094.txt|129|r/rrw-r--r--|0|0|21|1813743623|1812639600|1813743623|1813743623
+0|/usr/share/iconos-cabina/icono-095.txt|130|r/rrw-r--r--|0|0|21|1813743623|1812639600|1813743623|1813743623
+0|/usr/share/iconos-cabina/icono-096.txt|131|r/rrw-r--r--|0|0|21|1813743624|1812639600|1813743624|1813743624
+0|/usr/share/iconos-cabina/icono-097.txt|132|r/rrw-r--r--|0|0|21|1813743624|1812639600|1813743624|1813743624
+0|/usr/share/iconos-cabina/icono-098.txt|133|r/rrw-r--r--|0|0|21|1813743624|1812639600|1813743624|1813743624
+0|/usr/share/iconos-cabina/icono-099.txt|134|r/rrw-r--r--|0|0|21|1813743624|1812639600|1813743624|1813743624
+0|/usr/share/iconos-cabina/icono-100.txt|135|r/rrw-r--r--|0|0|22|1813743624|1812639600|1813743624|1813743624
+0|/usr/share/iconos-cabina/icono-101.txt|136|r/rrw-r--r--|0|0|22|1813743625|1812639600|1813743625|1813743625
+0|/usr/share/iconos-cabina/icono-102.txt|137|r/rrw-r--r--|0|0|22|1813743625|1812639600|1813743625|1813743625
+0|/usr/share/iconos-cabina/icono-103.txt|138|r/rrw-r--r--|0|0|22|1813743625|1812639600|1813743625|1813743625
+0|/usr/share/iconos-cabina/icono-104.txt|139|r/rrw-r--r--|0|0|22|1813743625|1812639600|1813743625|1813743625
+0|/usr/share/iconos-cabina/icono-105.txt|140|r/rrw-r--r--|0|0|22|1813743625|1812639600|1813743625|1813743625
+0|/usr/share/iconos-cabina/icono-106.txt|141|r/rrw-r--r--|0|0|22|1813743626|1812639600|1813743626|1813743626
+0|/usr/share/iconos-cabina/icono-107.txt|142|r/rrw-r--r--|0|0|22|1813743626|1812639600|1813743626|1813743626
+0|/usr/share/iconos-cabina/icono-108.txt|143|r/rrw-r--r--|0|0|22|1813743626|1812639600|1813743626|1813743626
+0|/usr/share/iconos-cabina/icono-109.txt|144|r/rrw-r--r--|0|0|22|1813743626|1812639600|1813743626|1813743626
+0|/usr/share/iconos-cabina/icono-110.txt|145|r/rrw-r--r--|0|0|22|1813743626|1812639600|1813743626|1813743626
+0|/usr/share/iconos-cabina/icono-111.txt|146|r/rrw-r--r--|0|0|22|1813743627|1812639600|1813743627|1813743627
+0|/usr/share/iconos-cabina/icono-112.txt|147|r/rrw-r--r--|0|0|22|1813743627|1812639600|1813743627|1813743627
+0|/usr/share/iconos-cabina/icono-113.txt|148|r/rrw-r--r--|0|0|22|1813743627|1812639600|1813743627|1813743627
+0|/usr/share/iconos-cabina/icono-114.txt|149|r/rrw-r--r--|0|0|22|1813743627|1812639600|1813743627|1813743627
+0|/usr/share/iconos-cabina/icono-115.txt|150|r/rrw-r--r--|0|0|22|1813743627|1812639600|1813743627|1813743627
+0|/usr/share/iconos-cabina/icono-116.txt|151|r/rrw-r--r--|0|0|22|1813743628|1812639600|1813743628|1813743628
+0|/usr/share/iconos-cabina/icono-117.txt|152|r/rrw-r--r--|0|0|22|1813743628|1812639600|1813743628|1813743628
+0|/usr/share/iconos-cabina/icono-118.txt|153|r/rrw-r--r--|0|0|22|1813743628|1812639600|1813743628|1813743628
+0|/usr/share/iconos-cabina/icono-119.txt|154|r/rrw-r--r--|0|0|22|1813743628|1812639600|1813743628|1813743628
+0|/usr/share/iconos-cabina/icono-120.txt|155|r/rrw-r--r--|0|0|22|1813743628|1812639600|1813743628|1813743628
+0|/usr/share/iconos-cabina/icono-121.txt|156|r/rrw-r--r--|0|0|22|1813743629|1812639600|1813743629|1813743629
+0|/usr/share/iconos-cabina/icono-122.txt|157|r/rrw-r--r--|0|0|22|1813743629|1812639600|1813743629|1813743629
+0|/usr/share/iconos-cabina/icono-123.txt|158|r/rrw-r--r--|0|0|22|1813743629|1812639600|1813743629|1813743629
+0|/usr/share/iconos-cabina/icono-124.txt|159|r/rrw-r--r--|0|0|22|1813743629|1812639600|1813743629|1813743629
+0|/usr/share/iconos-cabina/icono-125.txt|160|r/rrw-r--r--|0|0|22|1813743629|1812639600|1813743629|1813743629
+0|/usr/share/iconos-cabina/icono-126.txt|161|r/rrw-r--r--|0|0|22|1813743630|1812639600|1813743630|1813743630
+0|/usr/share/iconos-cabina/icono-127.txt|162|r/rrw-r--r--|0|0|22|1813743630|1812639600|1813743630|1813743630
+0|/usr/share/iconos-cabina/icono-128.txt|163|r/rrw-r--r--|0|0|22|1813743630|1812639600|1813743630|1813743630
+0|/usr/share/iconos-cabina/icono-129.txt|164|r/rrw-r--r--|0|0|22|1813743630|1812639600|1813743630|1813743630
+0|/usr/share/iconos-cabina/icono-130.txt|165|r/rrw-r--r--|0|0|22|1813743630|1812639600|1813743630|1813743630
+0|/usr/share/iconos-cabina/icono-131.txt|166|r/rrw-r--r--|0|0|22|1813743631|1812639600|1813743631|1813743631
+0|/usr/share/iconos-cabina/icono-132.txt|167|r/rrw-r--r--|0|0|22|1813743631|1812639600|1813743631|1813743631
+0|/usr/share/iconos-cabina/icono-133.txt|168|r/rrw-r--r--|0|0|22|1813743631|1812639600|1813743631|1813743631
+0|/usr/share/iconos-cabina/icono-134.txt|169|r/rrw-r--r--|0|0|22|1813743631|1812639600|1813743631|1813743631
+0|/usr/share/iconos-cabina/icono-135.txt|170|r/rrw-r--r--|0|0|22|1813743631|1812639600|1813743631|1813743631
+0|/usr/share/iconos-cabina/icono-136.txt|171|r/rrw-r--r--|0|0|22|1813743632|1812639600|1813743632|1813743632
+0|/usr/share/iconos-cabina/icono-137.txt|172|r/rrw-r--r--|0|0|22|1813743632|1812639600|1813743632|1813743632
+0|/usr/share/iconos-cabina/icono-138.txt|173|r/rrw-r--r--|0|0|22|1813743632|1812639600|1813743632|1813743632
+0|/usr/share/iconos-cabina/icono-139.txt|174|r/rrw-r--r--|0|0|22|1813743632|1812639600|1813743632|1813743632
+0|/usr/share/iconos-cabina/icono-140.txt|175|r/rrw-r--r--|0|0|22|1813743632|1812639600|1813743632|1813743632
+0|/usr/share/iconos-cabina/icono-141.txt|176|r/rrw-r--r--|0|0|22|1813743633|1812639600|1813743633|1813743633
+0|/usr/share/iconos-cabina/icono-142.txt|177|r/rrw-r--r--|0|0|22|1813743633|1812639600|1813743633|1813743633
+0|/usr/share/iconos-cabina/icono-143.txt|178|r/rrw-r--r--|0|0|22|1813743633|1812639600|1813743633|1813743633
+0|/usr/share/iconos-cabina/icono-144.txt|179|r/rrw-r--r--|0|0|22|1813743633|1812639600|1813743633|1813743633
+0|/usr/share/iconos-cabina/icono-145.txt|180|r/rrw-r--r--|0|0|22|1813743633|1812639600|1813743633|1813743633
+0|/usr/share/iconos-cabina/icono-146.txt|181|r/rrw-r--r--|0|0|22|1813743634|1812639600|1813743634|1813743634
+0|/usr/share/iconos-cabina/icono-147.txt|182|r/rrw-r--r--|0|0|22|1813743634|1812639600|1813743634|1813743634
+0|/usr/share/iconos-cabina/icono-148.txt|183|r/rrw-r--r--|0|0|22|1813743634|1812639600|1813743634|1813743634
+0|/usr/share/iconos-cabina/icono-149.txt|184|r/rrw-r--r--|0|0|22|1813743634|1812639600|1813743634|1813743634
+0|/usr/share/iconos-cabina/icono-150.txt|185|r/rrw-r--r--|0|0|22|1813743634|1812639600|1813743634|1813743634
+0|/usr/share/iconos-cabina/icono-151.txt|186|r/rrw-r--r--|0|0|22|1813743635|1812639600|1813743635|1813743635
+0|/usr/share/iconos-cabina/icono-152.txt|187|r/rrw-r--r--|0|0|22|1813743635|1812639600|1813743635|1813743635
+0|/usr/share/iconos-cabina/icono-153.txt|188|r/rrw-r--r--|0|0|22|1813743635|1812639600|1813743635|1813743635
+0|/usr/share/iconos-cabina/icono-154.txt|189|r/rrw-r--r--|0|0|22|1813743635|1812639600|1813743635|1813743635
+0|/usr/share/iconos-cabina/icono-155.txt|190|r/rrw-r--r--|0|0|22|1813743635|1812639600|1813743635|1813743635
+0|/usr/share/iconos-cabina/icono-156.txt|191|r/rrw-r--r--|0|0|22|1813743636|1812639600|1813743636|1813743636
+0|/usr/share/iconos-cabina/icono-157.txt|192|r/rrw-r--r--|0|0|22|1813743636|1812639600|1813743636|1813743636
+0|/usr/share/iconos-cabina/icono-158.txt|193|r/rrw-r--r--|0|0|22|1813743636|1812639600|1813743636|1813743636
+0|/usr/share/iconos-cabina/icono-159.txt|194|r/rrw-r--r--|0|0|22|1813743636|1812639600|1813743636|1813743636
+0|/usr/share/iconos-cabina/icono-160.txt|195|r/rrw-r--r--|0|0|22|1813743636|1812639600|1813743636|1813743636
+0|/usr/share/iconos-cabina/icono-161.txt|196|r/rrw-r--r--|0|0|22|1813743637|1812639600|1813743637|1813743637
+0|/usr/share/iconos-cabina/icono-162.txt|197|r/rrw-r--r--|0|0|22|1813743637|1812639600|1813743637|1813743637
+0|/usr/share/iconos-cabina/icono-163.txt|198|r/rrw-r--r--|0|0|22|1813743637|1812639600|1813743637|1813743637
+0|/usr/share/iconos-cabina/icono-164.txt|199|r/rrw-r--r--|0|0|22|1813743637|1812639600|1813743637|1813743637
+0|/usr/share/iconos-cabina/icono-165.txt|200|r/rrw-r--r--|0|0|22|1813743637|1812639600|1813743637|1813743637
+0|/usr/share/iconos-cabina/icono-166.txt|201|r/rrw-r--r--|0|0|22|1813743638|1812639600|1813743638|1813743638
+0|/usr/share/iconos-cabina/icono-167.txt|202|r/rrw-r--r--|0|0|22|1813743638|1812639600|1813743638|1813743638
+0|/usr/share/iconos-cabina/icono-168.txt|203|r/rrw-r--r--|0|0|22|1813743638|1812639600|1813743638|1813743638
+0|/usr/share/iconos-cabina/icono-169.txt|204|r/rrw-r--r--|0|0|22|1813743638|1812639600|1813743638|1813743638
+0|/usr/share/iconos-cabina/icono-170.txt|205|r/rrw-r--r--|0|0|22|1813743638|1812639600|1813743638|1813743638
+0|/usr/share/iconos-cabina/icono-171.txt|206|r/rrw-r--r--|0|0|22|1813743639|1812639600|1813743639|1813743639
+0|/usr/share/iconos-cabina/icono-172.txt|207|r/rrw-r--r--|0|0|22|1813743639|1812639600|1813743639|1813743639
+0|/usr/share/iconos-cabina/icono-173.txt|208|r/rrw-r--r--|0|0|22|1813743639|1812639600|1813743639|1813743639
+0|/usr/share/iconos-cabina/icono-174.txt|209|r/rrw-r--r--|0|0|22|1813743639|1812639600|1813743639|1813743639
+0|/usr/share/iconos-cabina/icono-175.txt|210|r/rrw-r--r--|0|0|22|1813743639|1812639600|1813743639|1813743639
+0|/usr/share/iconos-cabina/icono-176.txt|211|r/rrw-r--r--|0|0|22|1813743640|1812639600|1813743640|1813743640
+0|/usr/share/iconos-cabina/icono-177.txt|212|r/rrw-r--r--|0|0|22|1813743640|1812639600|1813743640|1813743640
+0|/usr/share/iconos-cabina/icono-178.txt|213|r/rrw-r--r--|0|0|22|1813743640|1812639600|1813743640|1813743640
+0|/usr/share/iconos-cabina/icono-179.txt|214|r/rrw-r--r--|0|0|22|1813743640|1812639600|1813743640|1813743640
+0|/usr/share/iconos-cabina/icono-180.txt|215|r/rrw-r--r--|0|0|22|1813743640|1812639600|1813743640|1813743640
+0|/var|216|d/drwxr-xr-x|0|0|1024|1809349200|1809349200|1809349200|1809349200
+0|/var/lib|217|d/drwxr-xr-x|0|0|1024|1809349200|1809349200|1809349200|1809349200
+0|/var/lib/dpkg|218|d/drwxr-xr-x|0|0|1024|1809349200|1809349200|1809349200|1809349200
+0|/var/lib/dpkg/info|219|d/drwxr-xr-x|0|0|1024|1813743641|1813743641|1813743641|1809349200
+0|/var/lib/dpkg/info/iconos-cabina.list|220|r/rrw-r--r--|0|0|7064|1813743641|1813743641|1813743641|1813743641
+0|/var/log|221|d/drwxr-xr-x|0|0|1024|1809349200|1809349200|1809349200|1809349200
+0|/var/log/auth.log|222|r/rrw-r-----|0|4|1016|1813754460|1813754460|1813754460|1809349200
+0|/var/log/cron.log|223|r/rrw-r-----|0|4|4596|1813753801|1813753801|1813753801|1809349200
+0|/var/log/dpkg.log|224|r/rrw-r--r--|0|0|514|1813743643|1813743643|1813743643|1809349200
+0|/var/spool|225|d/drwxr-xr-x|0|0|1024|1809349200|1809349200|1809349200|1809349200
+0|/var/spool/cron|226|d/drwxr-xr-x|0|0|1024|1809349200|1809349200|1809349200|1809349200
+0|/var/spool/cron/crontabs|227|d/drwx-wx---|0|0|1024|1813728242|1813728242|1813728242|1809349200
+0|/var/spool/cron/crontabs/turno|228|r/rrw-------|1000|101|46|1813728301|1813728242|1813728242|1813728242
+0|/$OrphanFiles|513|V/V---------|0|0|0|0|0|0|0
+
+$ mactime -d -y -z UTC -b trabajo/fechas.txt > trabajo/cronologia.csv
+Old package separator "'" deprecated at /usr/bin/mactime line 154.
+Old package separator "'" deprecated at /usr/bin/mactime line 167.
+Date,Size,Type,Mode,UID,GID,Meta,File Name
+2025-03-10T12:00:00Z,161,m...,r/rrwxr-xr-x,1000,1000,22,"/home/turno/.cache/actualizar.sh"
+2027-05-03T13:00:00Z,12288,macb,d/drwx------,0,0,11,"/lost+found"
+2027-05-03T13:00:00Z,1024,macb,d/drwxr-xr-x,0,0,12,"/etc"
+2027-05-03T13:00:00Z,7,macb,r/rrw-r--r--,0,0,13,"/etc/hostname"
+2027-05-03T13:00:00Z,50,macb,l/lrwxrwxrwx,0,0,14,"/etc/localtime -> /usr/share/zoneinfo/America/Argentina/Buenos_Aires"
+2027-05-03T13:00:00Z,92,macb,r/rrw-r--r--,0,0,15,"/etc/passwd"
+2027-05-03T13:00:00Z,1024,macb,d/drwxr-xr-x,0,0,16,"/etc/ssh"
+2027-05-03T13:00:00Z,46,macb,r/rrw-r--r--,0,0,17,"/etc/ssh/sshd_config"
+2027-05-03T13:00:00Z,1024,macb,d/drwxr-xr-x,0,0,18,"/home"
+2027-05-03T13:00:00Z,1024,macb,d/drwxr-xr-x,0,0,216,"/var"
+2027-05-03T13:00:00Z,1024,macb,d/drwxr-xr-x,0,0,217,"/var/lib"
+2027-05-03T13:00:00Z,1024,macb,d/drwxr-xr-x,0,0,218,"/var/lib/dpkg"
+2027-05-03T13:00:00Z,1024,...b,d/drwxr-xr-x,0,0,219,"/var/lib/dpkg/info"
+2027-05-03T13:00:00Z,1024,macb,d/drwxr-xr-x,0,0,221,"/var/log"
+2027-05-03T13:00:00Z,1016,...b,r/rrw-r-----,0,4,222,"/var/log/auth.log"
+2027-05-03T13:00:00Z,4596,...b,r/rrw-r-----,0,4,223,"/var/log/cron.log"
+2027-05-03T13:00:00Z,514,...b,r/rrw-r--r--,0,0,224,"/var/log/dpkg.log"
+2027-05-03T13:00:00Z,1024,macb,d/drwxr-xr-x,0,0,225,"/var/spool"
+2027-05-03T13:00:00Z,1024,macb,d/drwxr-xr-x,0,0,226,"/var/spool/cron"
+2027-05-03T13:00:00Z,1024,...b,d/drwx-wx---,0,0,227,"/var/spool/cron/crontabs"
+2027-05-03T13:00:00Z,1024,macb,d/drwxr-xr-x,0,0,33,"/usr"
+2027-05-03T13:00:00Z,1024,macb,d/drwxr-xr-x,0,0,34,"/usr/share"
+2027-05-03T13:00:00Z,5120,...b,d/drwxr-xr-x,0,0,35,"/usr/share/iconos-cabina"
+2027-05-03T13:20:00Z,1024,...b,d/drwxr-x---,1000,1000,19,"/home/turno"
+2027-05-04T14:00:00Z,1024,...b,d/drwxr-xr-x,1000,1000,23,"/home/turno/notas"
+2027-05-04T14:00:00Z,1024,...b,d/drwxr-xr-x,1000,1000,25,"/home/turno/programacion"
+2027-05-04T14:00:10Z,67,...b,r/rrw-r--r--,1000,1000,28,"/home/turno/programacion/lunes.txt"
+2027-05-04T14:01:10Z,66,...b,r/rrw-r--r--,1000,1000,29,"/home/turno/programacion/martes.txt"
+2027-05-04T14:02:10Z,66,...b,r/rrw-r--r--,1000,1000,30,"/home/turno/programacion/miercoles.txt"
+2027-05-04T14:03:10Z,62,...b,r/rrw-r--r--,1000,1000,27,"/home/turno/programacion/jueves.txt"
+2027-05-04T14:04:10Z,72,...b,r/rrw-r--r--,1000,1000,32,"/home/turno/programacion/viernes.txt"
+2027-05-04T14:05:10Z,67,...b,r/rrw-r--r--,1000,1000,31,"/home/turno/programacion/sabado.txt"
+2027-05-04T14:06:10Z,1024,mac.,d/drwxr-xr-x,1000,1000,25,"/home/turno/programacion"
+2027-05-04T14:06:10Z,68,...b,r/rrw-r--r--,1000,1000,26,"/home/turno/programacion/domingo.txt"
+2027-05-04T14:10:00Z,1024,mac.,d/drwxr-xr-x,1000,1000,23,"/home/turno/notas"
+2027-05-04T14:10:00Z,228,...b,r/rrw-r--r--,1000,1000,24,"/home/turno/notas/cambios.txt"
+2027-05-04T14:20:00Z,1024,...b,d/drwx------,1000,1000,21,"/home/turno/.cache"
+2027-05-04T14:30:00Z,1024,mac.,d/drwxr-x---,1000,1000,19,"/home/turno"
+2027-05-04T14:30:00Z,199,...b,r/rrw-------,1000,1000,20,"/home/turno/.bash_history"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,100,"/usr/share/iconos-cabina/icono-065.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,101,"/usr/share/iconos-cabina/icono-066.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,102,"/usr/share/iconos-cabina/icono-067.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,103,"/usr/share/iconos-cabina/icono-068.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,104,"/usr/share/iconos-cabina/icono-069.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,105,"/usr/share/iconos-cabina/icono-070.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,106,"/usr/share/iconos-cabina/icono-071.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,107,"/usr/share/iconos-cabina/icono-072.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,108,"/usr/share/iconos-cabina/icono-073.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,109,"/usr/share/iconos-cabina/icono-074.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,110,"/usr/share/iconos-cabina/icono-075.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,111,"/usr/share/iconos-cabina/icono-076.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,112,"/usr/share/iconos-cabina/icono-077.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,113,"/usr/share/iconos-cabina/icono-078.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,114,"/usr/share/iconos-cabina/icono-079.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,115,"/usr/share/iconos-cabina/icono-080.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,116,"/usr/share/iconos-cabina/icono-081.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,117,"/usr/share/iconos-cabina/icono-082.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,118,"/usr/share/iconos-cabina/icono-083.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,119,"/usr/share/iconos-cabina/icono-084.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,120,"/usr/share/iconos-cabina/icono-085.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,121,"/usr/share/iconos-cabina/icono-086.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,122,"/usr/share/iconos-cabina/icono-087.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,123,"/usr/share/iconos-cabina/icono-088.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,124,"/usr/share/iconos-cabina/icono-089.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,125,"/usr/share/iconos-cabina/icono-090.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,126,"/usr/share/iconos-cabina/icono-091.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,127,"/usr/share/iconos-cabina/icono-092.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,128,"/usr/share/iconos-cabina/icono-093.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,129,"/usr/share/iconos-cabina/icono-094.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,130,"/usr/share/iconos-cabina/icono-095.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,131,"/usr/share/iconos-cabina/icono-096.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,132,"/usr/share/iconos-cabina/icono-097.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,133,"/usr/share/iconos-cabina/icono-098.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,134,"/usr/share/iconos-cabina/icono-099.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,135,"/usr/share/iconos-cabina/icono-100.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,136,"/usr/share/iconos-cabina/icono-101.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,137,"/usr/share/iconos-cabina/icono-102.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,138,"/usr/share/iconos-cabina/icono-103.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,139,"/usr/share/iconos-cabina/icono-104.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,140,"/usr/share/iconos-cabina/icono-105.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,141,"/usr/share/iconos-cabina/icono-106.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,142,"/usr/share/iconos-cabina/icono-107.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,143,"/usr/share/iconos-cabina/icono-108.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,144,"/usr/share/iconos-cabina/icono-109.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,145,"/usr/share/iconos-cabina/icono-110.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,146,"/usr/share/iconos-cabina/icono-111.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,147,"/usr/share/iconos-cabina/icono-112.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,148,"/usr/share/iconos-cabina/icono-113.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,149,"/usr/share/iconos-cabina/icono-114.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,150,"/usr/share/iconos-cabina/icono-115.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,151,"/usr/share/iconos-cabina/icono-116.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,152,"/usr/share/iconos-cabina/icono-117.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,153,"/usr/share/iconos-cabina/icono-118.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,154,"/usr/share/iconos-cabina/icono-119.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,155,"/usr/share/iconos-cabina/icono-120.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,156,"/usr/share/iconos-cabina/icono-121.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,157,"/usr/share/iconos-cabina/icono-122.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,158,"/usr/share/iconos-cabina/icono-123.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,159,"/usr/share/iconos-cabina/icono-124.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,160,"/usr/share/iconos-cabina/icono-125.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,161,"/usr/share/iconos-cabina/icono-126.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,162,"/usr/share/iconos-cabina/icono-127.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,163,"/usr/share/iconos-cabina/icono-128.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,164,"/usr/share/iconos-cabina/icono-129.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,165,"/usr/share/iconos-cabina/icono-130.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,166,"/usr/share/iconos-cabina/icono-131.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,167,"/usr/share/iconos-cabina/icono-132.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,168,"/usr/share/iconos-cabina/icono-133.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,169,"/usr/share/iconos-cabina/icono-134.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,170,"/usr/share/iconos-cabina/icono-135.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,171,"/usr/share/iconos-cabina/icono-136.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,172,"/usr/share/iconos-cabina/icono-137.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,173,"/usr/share/iconos-cabina/icono-138.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,174,"/usr/share/iconos-cabina/icono-139.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,175,"/usr/share/iconos-cabina/icono-140.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,176,"/usr/share/iconos-cabina/icono-141.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,177,"/usr/share/iconos-cabina/icono-142.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,178,"/usr/share/iconos-cabina/icono-143.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,179,"/usr/share/iconos-cabina/icono-144.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,180,"/usr/share/iconos-cabina/icono-145.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,181,"/usr/share/iconos-cabina/icono-146.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,182,"/usr/share/iconos-cabina/icono-147.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,183,"/usr/share/iconos-cabina/icono-148.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,184,"/usr/share/iconos-cabina/icono-149.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,185,"/usr/share/iconos-cabina/icono-150.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,186,"/usr/share/iconos-cabina/icono-151.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,187,"/usr/share/iconos-cabina/icono-152.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,188,"/usr/share/iconos-cabina/icono-153.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,189,"/usr/share/iconos-cabina/icono-154.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,190,"/usr/share/iconos-cabina/icono-155.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,191,"/usr/share/iconos-cabina/icono-156.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,192,"/usr/share/iconos-cabina/icono-157.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,193,"/usr/share/iconos-cabina/icono-158.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,194,"/usr/share/iconos-cabina/icono-159.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,195,"/usr/share/iconos-cabina/icono-160.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,196,"/usr/share/iconos-cabina/icono-161.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,197,"/usr/share/iconos-cabina/icono-162.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,198,"/usr/share/iconos-cabina/icono-163.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,199,"/usr/share/iconos-cabina/icono-164.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,200,"/usr/share/iconos-cabina/icono-165.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,201,"/usr/share/iconos-cabina/icono-166.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,202,"/usr/share/iconos-cabina/icono-167.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,203,"/usr/share/iconos-cabina/icono-168.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,204,"/usr/share/iconos-cabina/icono-169.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,205,"/usr/share/iconos-cabina/icono-170.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,206,"/usr/share/iconos-cabina/icono-171.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,207,"/usr/share/iconos-cabina/icono-172.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,208,"/usr/share/iconos-cabina/icono-173.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,209,"/usr/share/iconos-cabina/icono-174.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,210,"/usr/share/iconos-cabina/icono-175.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,211,"/usr/share/iconos-cabina/icono-176.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,212,"/usr/share/iconos-cabina/icono-177.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,213,"/usr/share/iconos-cabina/icono-178.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,214,"/usr/share/iconos-cabina/icono-179.txt"
+2027-06-10T15:00:00Z,22,m...,r/rrw-r--r--,0,0,215,"/usr/share/iconos-cabina/icono-180.txt"
+2027-06-10T15:00:00Z,20,m...,r/rrw-r--r--,0,0,36,"/usr/share/iconos-cabina/icono-001.txt"
+2027-06-10T15:00:00Z,20,m...,r/rrw-r--r--,0,0,37,"/usr/share/iconos-cabina/icono-002.txt"
+2027-06-10T15:00:00Z,20,m...,r/rrw-r--r--,0,0,38,"/usr/share/iconos-cabina/icono-003.txt"
+2027-06-10T15:00:00Z,20,m...,r/rrw-r--r--,0,0,39,"/usr/share/iconos-cabina/icono-004.txt"
+2027-06-10T15:00:00Z,20,m...,r/rrw-r--r--,0,0,40,"/usr/share/iconos-cabina/icono-005.txt"
+2027-06-10T15:00:00Z,20,m...,r/rrw-r--r--,0,0,41,"/usr/share/iconos-cabina/icono-006.txt"
+2027-06-10T15:00:00Z,20,m...,r/rrw-r--r--,0,0,42,"/usr/share/iconos-cabina/icono-007.txt"
+2027-06-10T15:00:00Z,20,m...,r/rrw-r--r--,0,0,43,"/usr/share/iconos-cabina/icono-008.txt"
+2027-06-10T15:00:00Z,20,m...,r/rrw-r--r--,0,0,44,"/usr/share/iconos-cabina/icono-009.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,45,"/usr/share/iconos-cabina/icono-010.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,46,"/usr/share/iconos-cabina/icono-011.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,47,"/usr/share/iconos-cabina/icono-012.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,48,"/usr/share/iconos-cabina/icono-013.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,49,"/usr/share/iconos-cabina/icono-014.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,50,"/usr/share/iconos-cabina/icono-015.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,51,"/usr/share/iconos-cabina/icono-016.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,52,"/usr/share/iconos-cabina/icono-017.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,53,"/usr/share/iconos-cabina/icono-018.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,54,"/usr/share/iconos-cabina/icono-019.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,55,"/usr/share/iconos-cabina/icono-020.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,56,"/usr/share/iconos-cabina/icono-021.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,57,"/usr/share/iconos-cabina/icono-022.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,58,"/usr/share/iconos-cabina/icono-023.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,59,"/usr/share/iconos-cabina/icono-024.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,60,"/usr/share/iconos-cabina/icono-025.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,61,"/usr/share/iconos-cabina/icono-026.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,62,"/usr/share/iconos-cabina/icono-027.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,63,"/usr/share/iconos-cabina/icono-028.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,64,"/usr/share/iconos-cabina/icono-029.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,65,"/usr/share/iconos-cabina/icono-030.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,66,"/usr/share/iconos-cabina/icono-031.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,67,"/usr/share/iconos-cabina/icono-032.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,68,"/usr/share/iconos-cabina/icono-033.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,69,"/usr/share/iconos-cabina/icono-034.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,70,"/usr/share/iconos-cabina/icono-035.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,71,"/usr/share/iconos-cabina/icono-036.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,72,"/usr/share/iconos-cabina/icono-037.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,73,"/usr/share/iconos-cabina/icono-038.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,74,"/usr/share/iconos-cabina/icono-039.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,75,"/usr/share/iconos-cabina/icono-040.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,76,"/usr/share/iconos-cabina/icono-041.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,77,"/usr/share/iconos-cabina/icono-042.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,78,"/usr/share/iconos-cabina/icono-043.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,79,"/usr/share/iconos-cabina/icono-044.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,80,"/usr/share/iconos-cabina/icono-045.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,81,"/usr/share/iconos-cabina/icono-046.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,82,"/usr/share/iconos-cabina/icono-047.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,83,"/usr/share/iconos-cabina/icono-048.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,84,"/usr/share/iconos-cabina/icono-049.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,85,"/usr/share/iconos-cabina/icono-050.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,86,"/usr/share/iconos-cabina/icono-051.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,87,"/usr/share/iconos-cabina/icono-052.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,88,"/usr/share/iconos-cabina/icono-053.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,89,"/usr/share/iconos-cabina/icono-054.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,90,"/usr/share/iconos-cabina/icono-055.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,91,"/usr/share/iconos-cabina/icono-056.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,92,"/usr/share/iconos-cabina/icono-057.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,93,"/usr/share/iconos-cabina/icono-058.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,94,"/usr/share/iconos-cabina/icono-059.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,95,"/usr/share/iconos-cabina/icono-060.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,96,"/usr/share/iconos-cabina/icono-061.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,97,"/usr/share/iconos-cabina/icono-062.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,98,"/usr/share/iconos-cabina/icono-063.txt"
+2027-06-10T15:00:00Z,21,m...,r/rrw-r--r--,0,0,99,"/usr/share/iconos-cabina/icono-064.txt"
+2027-06-21T20:10:32Z,67,m.c.,r/rrw-r--r--,1000,1000,28,"/home/turno/programacion/lunes.txt"
+2027-06-21T20:11:32Z,66,m.c.,r/rrw-r--r--,1000,1000,29,"/home/turno/programacion/martes.txt"
+2027-06-21T20:13:32Z,62,m.c.,r/rrw-r--r--,1000,1000,27,"/home/turno/programacion/jueves.txt"
+2027-06-21T20:14:32Z,72,m.c.,r/rrw-r--r--,1000,1000,32,"/home/turno/programacion/viernes.txt"
+2027-06-21T20:15:32Z,67,m.c.,r/rrw-r--r--,1000,1000,31,"/home/turno/programacion/sabado.txt"
+2027-06-21T20:16:32Z,68,m.c.,r/rrw-r--r--,1000,1000,26,"/home/turno/programacion/domingo.txt"
+2027-06-23T05:20:31Z,1024,mac.,d/drwx------,1000,1000,21,"/home/turno/.cache"
+2027-06-23T05:20:31Z,161,...b,r/rrwxr-xr-x,1000,1000,22,"/home/turno/.cache/actualizar.sh"
+2027-06-23T05:21:50Z,161,..c.,r/rrwxr-xr-x,1000,1000,22,"/home/turno/.cache/actualizar.sh"
+2027-06-23T05:24:02Z,1024,mac.,d/drwx-wx---,0,0,227,"/var/spool/cron/crontabs"
+2027-06-23T05:24:02Z,46,m.cb,r/rrw-------,1000,101,228,"/var/spool/cron/crontabs/turno"
+2027-06-23T05:25:01Z,46,.a..,r/rrw-------,1000,101,228,"/var/spool/cron/crontabs/turno"
+2027-06-23T05:30:01Z,161,.a..,r/rrwxr-xr-x,1000,1000,22,"/home/turno/.cache/actualizar.sh"
+2027-06-23T05:41:10Z,199,mac.,r/rrw-------,1000,1000,20,"/home/turno/.bash_history"
+2027-06-23T09:00:02Z,68,.a..,r/rrw-r--r--,1000,1000,26,"/home/turno/programacion/domingo.txt"
+2027-06-23T09:00:02Z,62,.a..,r/rrw-r--r--,1000,1000,27,"/home/turno/programacion/jueves.txt"
+2027-06-23T09:00:02Z,67,.a..,r/rrw-r--r--,1000,1000,28,"/home/turno/programacion/lunes.txt"
+2027-06-23T09:00:02Z,66,.a..,r/rrw-r--r--,1000,1000,29,"/home/turno/programacion/martes.txt"
+2027-06-23T09:00:02Z,67,.a..,r/rrw-r--r--,1000,1000,31,"/home/turno/programacion/sabado.txt"
+2027-06-23T09:00:02Z,72,.a..,r/rrw-r--r--,1000,1000,32,"/home/turno/programacion/viernes.txt"
+2027-06-23T09:40:05Z,20,.acb,r/rrw-r--r--,0,0,36,"/usr/share/iconos-cabina/icono-001.txt"
+2027-06-23T09:40:05Z,20,.acb,r/rrw-r--r--,0,0,37,"/usr/share/iconos-cabina/icono-002.txt"
+2027-06-23T09:40:05Z,20,.acb,r/rrw-r--r--,0,0,38,"/usr/share/iconos-cabina/icono-003.txt"
+2027-06-23T09:40:05Z,20,.acb,r/rrw-r--r--,0,0,39,"/usr/share/iconos-cabina/icono-004.txt"
+2027-06-23T09:40:05Z,20,.acb,r/rrw-r--r--,0,0,40,"/usr/share/iconos-cabina/icono-005.txt"
+2027-06-23T09:40:06Z,20,.acb,r/rrw-r--r--,0,0,41,"/usr/share/iconos-cabina/icono-006.txt"
+2027-06-23T09:40:06Z,20,.acb,r/rrw-r--r--,0,0,42,"/usr/share/iconos-cabina/icono-007.txt"
+2027-06-23T09:40:06Z,20,.acb,r/rrw-r--r--,0,0,43,"/usr/share/iconos-cabina/icono-008.txt"
+2027-06-23T09:40:06Z,20,.acb,r/rrw-r--r--,0,0,44,"/usr/share/iconos-cabina/icono-009.txt"
+2027-06-23T09:40:06Z,21,.acb,r/rrw-r--r--,0,0,45,"/usr/share/iconos-cabina/icono-010.txt"
+2027-06-23T09:40:07Z,21,.acb,r/rrw-r--r--,0,0,46,"/usr/share/iconos-cabina/icono-011.txt"
+2027-06-23T09:40:07Z,21,.acb,r/rrw-r--r--,0,0,47,"/usr/share/iconos-cabina/icono-012.txt"
+2027-06-23T09:40:07Z,21,.acb,r/rrw-r--r--,0,0,48,"/usr/share/iconos-cabina/icono-013.txt"
+2027-06-23T09:40:07Z,21,.acb,r/rrw-r--r--,0,0,49,"/usr/share/iconos-cabina/icono-014.txt"
+2027-06-23T09:40:07Z,21,.acb,r/rrw-r--r--,0,0,50,"/usr/share/iconos-cabina/icono-015.txt"
+2027-06-23T09:40:08Z,21,.acb,r/rrw-r--r--,0,0,51,"/usr/share/iconos-cabina/icono-016.txt"
+2027-06-23T09:40:08Z,21,.acb,r/rrw-r--r--,0,0,52,"/usr/share/iconos-cabina/icono-017.txt"
+2027-06-23T09:40:08Z,21,.acb,r/rrw-r--r--,0,0,53,"/usr/share/iconos-cabina/icono-018.txt"
+2027-06-23T09:40:08Z,21,.acb,r/rrw-r--r--,0,0,54,"/usr/share/iconos-cabina/icono-019.txt"
+2027-06-23T09:40:08Z,21,.acb,r/rrw-r--r--,0,0,55,"/usr/share/iconos-cabina/icono-020.txt"
+2027-06-23T09:40:09Z,21,.acb,r/rrw-r--r--,0,0,56,"/usr/share/iconos-cabina/icono-021.txt"
+2027-06-23T09:40:09Z,21,.acb,r/rrw-r--r--,0,0,57,"/usr/share/iconos-cabina/icono-022.txt"
+2027-06-23T09:40:09Z,21,.acb,r/rrw-r--r--,0,0,58,"/usr/share/iconos-cabina/icono-023.txt"
+2027-06-23T09:40:09Z,21,.acb,r/rrw-r--r--,0,0,59,"/usr/share/iconos-cabina/icono-024.txt"
+2027-06-23T09:40:09Z,21,.acb,r/rrw-r--r--,0,0,60,"/usr/share/iconos-cabina/icono-025.txt"
+2027-06-23T09:40:10Z,21,.acb,r/rrw-r--r--,0,0,61,"/usr/share/iconos-cabina/icono-026.txt"
+2027-06-23T09:40:10Z,21,.acb,r/rrw-r--r--,0,0,62,"/usr/share/iconos-cabina/icono-027.txt"
+2027-06-23T09:40:10Z,21,.acb,r/rrw-r--r--,0,0,63,"/usr/share/iconos-cabina/icono-028.txt"
+2027-06-23T09:40:10Z,21,.acb,r/rrw-r--r--,0,0,64,"/usr/share/iconos-cabina/icono-029.txt"
+2027-06-23T09:40:10Z,21,.acb,r/rrw-r--r--,0,0,65,"/usr/share/iconos-cabina/icono-030.txt"
+2027-06-23T09:40:11Z,21,.acb,r/rrw-r--r--,0,0,66,"/usr/share/iconos-cabina/icono-031.txt"
+2027-06-23T09:40:11Z,21,.acb,r/rrw-r--r--,0,0,67,"/usr/share/iconos-cabina/icono-032.txt"
+2027-06-23T09:40:11Z,21,.acb,r/rrw-r--r--,0,0,68,"/usr/share/iconos-cabina/icono-033.txt"
+2027-06-23T09:40:11Z,21,.acb,r/rrw-r--r--,0,0,69,"/usr/share/iconos-cabina/icono-034.txt"
+2027-06-23T09:40:11Z,21,.acb,r/rrw-r--r--,0,0,70,"/usr/share/iconos-cabina/icono-035.txt"
+2027-06-23T09:40:12Z,21,.acb,r/rrw-r--r--,0,0,71,"/usr/share/iconos-cabina/icono-036.txt"
+2027-06-23T09:40:12Z,21,.acb,r/rrw-r--r--,0,0,72,"/usr/share/iconos-cabina/icono-037.txt"
+2027-06-23T09:40:12Z,21,.acb,r/rrw-r--r--,0,0,73,"/usr/share/iconos-cabina/icono-038.txt"
+2027-06-23T09:40:12Z,21,.acb,r/rrw-r--r--,0,0,74,"/usr/share/iconos-cabina/icono-039.txt"
+2027-06-23T09:40:12Z,21,.acb,r/rrw-r--r--,0,0,75,"/usr/share/iconos-cabina/icono-040.txt"
+2027-06-23T09:40:13Z,21,.acb,r/rrw-r--r--,0,0,76,"/usr/share/iconos-cabina/icono-041.txt"
+2027-06-23T09:40:13Z,21,.acb,r/rrw-r--r--,0,0,77,"/usr/share/iconos-cabina/icono-042.txt"
+2027-06-23T09:40:13Z,21,.acb,r/rrw-r--r--,0,0,78,"/usr/share/iconos-cabina/icono-043.txt"
+2027-06-23T09:40:13Z,21,.acb,r/rrw-r--r--,0,0,79,"/usr/share/iconos-cabina/icono-044.txt"
+2027-06-23T09:40:13Z,21,.acb,r/rrw-r--r--,0,0,80,"/usr/share/iconos-cabina/icono-045.txt"
+2027-06-23T09:40:14Z,21,.acb,r/rrw-r--r--,0,0,81,"/usr/share/iconos-cabina/icono-046.txt"
+2027-06-23T09:40:14Z,21,.acb,r/rrw-r--r--,0,0,82,"/usr/share/iconos-cabina/icono-047.txt"
+2027-06-23T09:40:14Z,21,.acb,r/rrw-r--r--,0,0,83,"/usr/share/iconos-cabina/icono-048.txt"
+2027-06-23T09:40:14Z,21,.acb,r/rrw-r--r--,0,0,84,"/usr/share/iconos-cabina/icono-049.txt"
+2027-06-23T09:40:14Z,21,.acb,r/rrw-r--r--,0,0,85,"/usr/share/iconos-cabina/icono-050.txt"
+2027-06-23T09:40:15Z,21,.acb,r/rrw-r--r--,0,0,86,"/usr/share/iconos-cabina/icono-051.txt"
+2027-06-23T09:40:15Z,21,.acb,r/rrw-r--r--,0,0,87,"/usr/share/iconos-cabina/icono-052.txt"
+2027-06-23T09:40:15Z,21,.acb,r/rrw-r--r--,0,0,88,"/usr/share/iconos-cabina/icono-053.txt"
+2027-06-23T09:40:15Z,21,.acb,r/rrw-r--r--,0,0,89,"/usr/share/iconos-cabina/icono-054.txt"
+2027-06-23T09:40:15Z,21,.acb,r/rrw-r--r--,0,0,90,"/usr/share/iconos-cabina/icono-055.txt"
+2027-06-23T09:40:16Z,21,.acb,r/rrw-r--r--,0,0,91,"/usr/share/iconos-cabina/icono-056.txt"
+2027-06-23T09:40:16Z,21,.acb,r/rrw-r--r--,0,0,92,"/usr/share/iconos-cabina/icono-057.txt"
+2027-06-23T09:40:16Z,21,.acb,r/rrw-r--r--,0,0,93,"/usr/share/iconos-cabina/icono-058.txt"
+2027-06-23T09:40:16Z,21,.acb,r/rrw-r--r--,0,0,94,"/usr/share/iconos-cabina/icono-059.txt"
+2027-06-23T09:40:16Z,21,.acb,r/rrw-r--r--,0,0,95,"/usr/share/iconos-cabina/icono-060.txt"
+2027-06-23T09:40:17Z,21,.acb,r/rrw-r--r--,0,0,100,"/usr/share/iconos-cabina/icono-065.txt"
+2027-06-23T09:40:17Z,21,.acb,r/rrw-r--r--,0,0,96,"/usr/share/iconos-cabina/icono-061.txt"
+2027-06-23T09:40:17Z,21,.acb,r/rrw-r--r--,0,0,97,"/usr/share/iconos-cabina/icono-062.txt"
+2027-06-23T09:40:17Z,21,.acb,r/rrw-r--r--,0,0,98,"/usr/share/iconos-cabina/icono-063.txt"
+2027-06-23T09:40:17Z,21,.acb,r/rrw-r--r--,0,0,99,"/usr/share/iconos-cabina/icono-064.txt"
+2027-06-23T09:40:18Z,21,.acb,r/rrw-r--r--,0,0,101,"/usr/share/iconos-cabina/icono-066.txt"
+2027-06-23T09:40:18Z,21,.acb,r/rrw-r--r--,0,0,102,"/usr/share/iconos-cabina/icono-067.txt"
+2027-06-23T09:40:18Z,21,.acb,r/rrw-r--r--,0,0,103,"/usr/share/iconos-cabina/icono-068.txt"
+2027-06-23T09:40:18Z,21,.acb,r/rrw-r--r--,0,0,104,"/usr/share/iconos-cabina/icono-069.txt"
+2027-06-23T09:40:18Z,21,.acb,r/rrw-r--r--,0,0,105,"/usr/share/iconos-cabina/icono-070.txt"
+2027-06-23T09:40:19Z,21,.acb,r/rrw-r--r--,0,0,106,"/usr/share/iconos-cabina/icono-071.txt"
+2027-06-23T09:40:19Z,21,.acb,r/rrw-r--r--,0,0,107,"/usr/share/iconos-cabina/icono-072.txt"
+2027-06-23T09:40:19Z,21,.acb,r/rrw-r--r--,0,0,108,"/usr/share/iconos-cabina/icono-073.txt"
+2027-06-23T09:40:19Z,21,.acb,r/rrw-r--r--,0,0,109,"/usr/share/iconos-cabina/icono-074.txt"
+2027-06-23T09:40:19Z,21,.acb,r/rrw-r--r--,0,0,110,"/usr/share/iconos-cabina/icono-075.txt"
+2027-06-23T09:40:20Z,21,.acb,r/rrw-r--r--,0,0,111,"/usr/share/iconos-cabina/icono-076.txt"
+2027-06-23T09:40:20Z,21,.acb,r/rrw-r--r--,0,0,112,"/usr/share/iconos-cabina/icono-077.txt"
+2027-06-23T09:40:20Z,21,.acb,r/rrw-r--r--,0,0,113,"/usr/share/iconos-cabina/icono-078.txt"
+2027-06-23T09:40:20Z,21,.acb,r/rrw-r--r--,0,0,114,"/usr/share/iconos-cabina/icono-079.txt"
+2027-06-23T09:40:20Z,21,.acb,r/rrw-r--r--,0,0,115,"/usr/share/iconos-cabina/icono-080.txt"
+2027-06-23T09:40:21Z,21,.acb,r/rrw-r--r--,0,0,116,"/usr/share/iconos-cabina/icono-081.txt"
+2027-06-23T09:40:21Z,21,.acb,r/rrw-r--r--,0,0,117,"/usr/share/iconos-cabina/icono-082.txt"
+2027-06-23T09:40:21Z,21,.acb,r/rrw-r--r--,0,0,118,"/usr/share/iconos-cabina/icono-083.txt"
+2027-06-23T09:40:21Z,21,.acb,r/rrw-r--r--,0,0,119,"/usr/share/iconos-cabina/icono-084.txt"
+2027-06-23T09:40:21Z,21,.acb,r/rrw-r--r--,0,0,120,"/usr/share/iconos-cabina/icono-085.txt"
+2027-06-23T09:40:22Z,21,.acb,r/rrw-r--r--,0,0,121,"/usr/share/iconos-cabina/icono-086.txt"
+2027-06-23T09:40:22Z,21,.acb,r/rrw-r--r--,0,0,122,"/usr/share/iconos-cabina/icono-087.txt"
+2027-06-23T09:40:22Z,21,.acb,r/rrw-r--r--,0,0,123,"/usr/share/iconos-cabina/icono-088.txt"
+2027-06-23T09:40:22Z,21,.acb,r/rrw-r--r--,0,0,124,"/usr/share/iconos-cabina/icono-089.txt"
+2027-06-23T09:40:22Z,21,.acb,r/rrw-r--r--,0,0,125,"/usr/share/iconos-cabina/icono-090.txt"
+2027-06-23T09:40:23Z,21,.acb,r/rrw-r--r--,0,0,126,"/usr/share/iconos-cabina/icono-091.txt"
+2027-06-23T09:40:23Z,21,.acb,r/rrw-r--r--,0,0,127,"/usr/share/iconos-cabina/icono-092.txt"
+2027-06-23T09:40:23Z,21,.acb,r/rrw-r--r--,0,0,128,"/usr/share/iconos-cabina/icono-093.txt"
+2027-06-23T09:40:23Z,21,.acb,r/rrw-r--r--,0,0,129,"/usr/share/iconos-cabina/icono-094.txt"
+2027-06-23T09:40:23Z,21,.acb,r/rrw-r--r--,0,0,130,"/usr/share/iconos-cabina/icono-095.txt"
+2027-06-23T09:40:24Z,21,.acb,r/rrw-r--r--,0,0,131,"/usr/share/iconos-cabina/icono-096.txt"
+2027-06-23T09:40:24Z,21,.acb,r/rrw-r--r--,0,0,132,"/usr/share/iconos-cabina/icono-097.txt"
+2027-06-23T09:40:24Z,21,.acb,r/rrw-r--r--,0,0,133,"/usr/share/iconos-cabina/icono-098.txt"
+2027-06-23T09:40:24Z,21,.acb,r/rrw-r--r--,0,0,134,"/usr/share/iconos-cabina/icono-099.txt"
+2027-06-23T09:40:24Z,22,.acb,r/rrw-r--r--,0,0,135,"/usr/share/iconos-cabina/icono-100.txt"
+2027-06-23T09:40:25Z,22,.acb,r/rrw-r--r--,0,0,136,"/usr/share/iconos-cabina/icono-101.txt"
+2027-06-23T09:40:25Z,22,.acb,r/rrw-r--r--,0,0,137,"/usr/share/iconos-cabina/icono-102.txt"
+2027-06-23T09:40:25Z,22,.acb,r/rrw-r--r--,0,0,138,"/usr/share/iconos-cabina/icono-103.txt"
+2027-06-23T09:40:25Z,22,.acb,r/rrw-r--r--,0,0,139,"/usr/share/iconos-cabina/icono-104.txt"
+2027-06-23T09:40:25Z,22,.acb,r/rrw-r--r--,0,0,140,"/usr/share/iconos-cabina/icono-105.txt"
+2027-06-23T09:40:26Z,22,.acb,r/rrw-r--r--,0,0,141,"/usr/share/iconos-cabina/icono-106.txt"
+2027-06-23T09:40:26Z,22,.acb,r/rrw-r--r--,0,0,142,"/usr/share/iconos-cabina/icono-107.txt"
+2027-06-23T09:40:26Z,22,.acb,r/rrw-r--r--,0,0,143,"/usr/share/iconos-cabina/icono-108.txt"
+2027-06-23T09:40:26Z,22,.acb,r/rrw-r--r--,0,0,144,"/usr/share/iconos-cabina/icono-109.txt"
+2027-06-23T09:40:26Z,22,.acb,r/rrw-r--r--,0,0,145,"/usr/share/iconos-cabina/icono-110.txt"
+2027-06-23T09:40:27Z,22,.acb,r/rrw-r--r--,0,0,146,"/usr/share/iconos-cabina/icono-111.txt"
+2027-06-23T09:40:27Z,22,.acb,r/rrw-r--r--,0,0,147,"/usr/share/iconos-cabina/icono-112.txt"
+2027-06-23T09:40:27Z,22,.acb,r/rrw-r--r--,0,0,148,"/usr/share/iconos-cabina/icono-113.txt"
+2027-06-23T09:40:27Z,22,.acb,r/rrw-r--r--,0,0,149,"/usr/share/iconos-cabina/icono-114.txt"
+2027-06-23T09:40:27Z,22,.acb,r/rrw-r--r--,0,0,150,"/usr/share/iconos-cabina/icono-115.txt"
+2027-06-23T09:40:28Z,22,.acb,r/rrw-r--r--,0,0,151,"/usr/share/iconos-cabina/icono-116.txt"
+2027-06-23T09:40:28Z,22,.acb,r/rrw-r--r--,0,0,152,"/usr/share/iconos-cabina/icono-117.txt"
+2027-06-23T09:40:28Z,22,.acb,r/rrw-r--r--,0,0,153,"/usr/share/iconos-cabina/icono-118.txt"
+2027-06-23T09:40:28Z,22,.acb,r/rrw-r--r--,0,0,154,"/usr/share/iconos-cabina/icono-119.txt"
+2027-06-23T09:40:28Z,22,.acb,r/rrw-r--r--,0,0,155,"/usr/share/iconos-cabina/icono-120.txt"
+2027-06-23T09:40:29Z,22,.acb,r/rrw-r--r--,0,0,156,"/usr/share/iconos-cabina/icono-121.txt"
+2027-06-23T09:40:29Z,22,.acb,r/rrw-r--r--,0,0,157,"/usr/share/iconos-cabina/icono-122.txt"
+2027-06-23T09:40:29Z,22,.acb,r/rrw-r--r--,0,0,158,"/usr/share/iconos-cabina/icono-123.txt"
+2027-06-23T09:40:29Z,22,.acb,r/rrw-r--r--,0,0,159,"/usr/share/iconos-cabina/icono-124.txt"
+2027-06-23T09:40:29Z,22,.acb,r/rrw-r--r--,0,0,160,"/usr/share/iconos-cabina/icono-125.txt"
+2027-06-23T09:40:30Z,22,.acb,r/rrw-r--r--,0,0,161,"/usr/share/iconos-cabina/icono-126.txt"
+2027-06-23T09:40:30Z,22,.acb,r/rrw-r--r--,0,0,162,"/usr/share/iconos-cabina/icono-127.txt"
+2027-06-23T09:40:30Z,22,.acb,r/rrw-r--r--,0,0,163,"/usr/share/iconos-cabina/icono-128.txt"
+2027-06-23T09:40:30Z,22,.acb,r/rrw-r--r--,0,0,164,"/usr/share/iconos-cabina/icono-129.txt"
+2027-06-23T09:40:30Z,22,.acb,r/rrw-r--r--,0,0,165,"/usr/share/iconos-cabina/icono-130.txt"
+2027-06-23T09:40:31Z,22,.acb,r/rrw-r--r--,0,0,166,"/usr/share/iconos-cabina/icono-131.txt"
+2027-06-23T09:40:31Z,22,.acb,r/rrw-r--r--,0,0,167,"/usr/share/iconos-cabina/icono-132.txt"
+2027-06-23T09:40:31Z,22,.acb,r/rrw-r--r--,0,0,168,"/usr/share/iconos-cabina/icono-133.txt"
+2027-06-23T09:40:31Z,22,.acb,r/rrw-r--r--,0,0,169,"/usr/share/iconos-cabina/icono-134.txt"
+2027-06-23T09:40:31Z,22,.acb,r/rrw-r--r--,0,0,170,"/usr/share/iconos-cabina/icono-135.txt"
+2027-06-23T09:40:32Z,22,.acb,r/rrw-r--r--,0,0,171,"/usr/share/iconos-cabina/icono-136.txt"
+2027-06-23T09:40:32Z,22,.acb,r/rrw-r--r--,0,0,172,"/usr/share/iconos-cabina/icono-137.txt"
+2027-06-23T09:40:32Z,22,.acb,r/rrw-r--r--,0,0,173,"/usr/share/iconos-cabina/icono-138.txt"
+2027-06-23T09:40:32Z,22,.acb,r/rrw-r--r--,0,0,174,"/usr/share/iconos-cabina/icono-139.txt"
+2027-06-23T09:40:32Z,22,.acb,r/rrw-r--r--,0,0,175,"/usr/share/iconos-cabina/icono-140.txt"
+2027-06-23T09:40:33Z,22,.acb,r/rrw-r--r--,0,0,176,"/usr/share/iconos-cabina/icono-141.txt"
+2027-06-23T09:40:33Z,22,.acb,r/rrw-r--r--,0,0,177,"/usr/share/iconos-cabina/icono-142.txt"
+2027-06-23T09:40:33Z,22,.acb,r/rrw-r--r--,0,0,178,"/usr/share/iconos-cabina/icono-143.txt"
+2027-06-23T09:40:33Z,22,.acb,r/rrw-r--r--,0,0,179,"/usr/share/iconos-cabina/icono-144.txt"
+2027-06-23T09:40:33Z,22,.acb,r/rrw-r--r--,0,0,180,"/usr/share/iconos-cabina/icono-145.txt"
+2027-06-23T09:40:34Z,22,.acb,r/rrw-r--r--,0,0,181,"/usr/share/iconos-cabina/icono-146.txt"
+2027-06-23T09:40:34Z,22,.acb,r/rrw-r--r--,0,0,182,"/usr/share/iconos-cabina/icono-147.txt"
+2027-06-23T09:40:34Z,22,.acb,r/rrw-r--r--,0,0,183,"/usr/share/iconos-cabina/icono-148.txt"
+2027-06-23T09:40:34Z,22,.acb,r/rrw-r--r--,0,0,184,"/usr/share/iconos-cabina/icono-149.txt"
+2027-06-23T09:40:34Z,22,.acb,r/rrw-r--r--,0,0,185,"/usr/share/iconos-cabina/icono-150.txt"
+2027-06-23T09:40:35Z,22,.acb,r/rrw-r--r--,0,0,186,"/usr/share/iconos-cabina/icono-151.txt"
+2027-06-23T09:40:35Z,22,.acb,r/rrw-r--r--,0,0,187,"/usr/share/iconos-cabina/icono-152.txt"
+2027-06-23T09:40:35Z,22,.acb,r/rrw-r--r--,0,0,188,"/usr/share/iconos-cabina/icono-153.txt"
+2027-06-23T09:40:35Z,22,.acb,r/rrw-r--r--,0,0,189,"/usr/share/iconos-cabina/icono-154.txt"
+2027-06-23T09:40:35Z,22,.acb,r/rrw-r--r--,0,0,190,"/usr/share/iconos-cabina/icono-155.txt"
+2027-06-23T09:40:36Z,22,.acb,r/rrw-r--r--,0,0,191,"/usr/share/iconos-cabina/icono-156.txt"
+2027-06-23T09:40:36Z,22,.acb,r/rrw-r--r--,0,0,192,"/usr/share/iconos-cabina/icono-157.txt"
+2027-06-23T09:40:36Z,22,.acb,r/rrw-r--r--,0,0,193,"/usr/share/iconos-cabina/icono-158.txt"
+2027-06-23T09:40:36Z,22,.acb,r/rrw-r--r--,0,0,194,"/usr/share/iconos-cabina/icono-159.txt"
+2027-06-23T09:40:36Z,22,.acb,r/rrw-r--r--,0,0,195,"/usr/share/iconos-cabina/icono-160.txt"
+2027-06-23T09:40:37Z,22,.acb,r/rrw-r--r--,0,0,196,"/usr/share/iconos-cabina/icono-161.txt"
+2027-06-23T09:40:37Z,22,.acb,r/rrw-r--r--,0,0,197,"/usr/share/iconos-cabina/icono-162.txt"
+2027-06-23T09:40:37Z,22,.acb,r/rrw-r--r--,0,0,198,"/usr/share/iconos-cabina/icono-163.txt"
+2027-06-23T09:40:37Z,22,.acb,r/rrw-r--r--,0,0,199,"/usr/share/iconos-cabina/icono-164.txt"
+2027-06-23T09:40:37Z,22,.acb,r/rrw-r--r--,0,0,200,"/usr/share/iconos-cabina/icono-165.txt"
+2027-06-23T09:40:38Z,22,.acb,r/rrw-r--r--,0,0,201,"/usr/share/iconos-cabina/icono-166.txt"
+2027-06-23T09:40:38Z,22,.acb,r/rrw-r--r--,0,0,202,"/usr/share/iconos-cabina/icono-167.txt"
+2027-06-23T09:40:38Z,22,.acb,r/rrw-r--r--,0,0,203,"/usr/share/iconos-cabina/icono-168.txt"
+2027-06-23T09:40:38Z,22,.acb,r/rrw-r--r--,0,0,204,"/usr/share/iconos-cabina/icono-169.txt"
+2027-06-23T09:40:38Z,22,.acb,r/rrw-r--r--,0,0,205,"/usr/share/iconos-cabina/icono-170.txt"
+2027-06-23T09:40:39Z,22,.acb,r/rrw-r--r--,0,0,206,"/usr/share/iconos-cabina/icono-171.txt"
+2027-06-23T09:40:39Z,22,.acb,r/rrw-r--r--,0,0,207,"/usr/share/iconos-cabina/icono-172.txt"
+2027-06-23T09:40:39Z,22,.acb,r/rrw-r--r--,0,0,208,"/usr/share/iconos-cabina/icono-173.txt"
+2027-06-23T09:40:39Z,22,.acb,r/rrw-r--r--,0,0,209,"/usr/share/iconos-cabina/icono-174.txt"
+2027-06-23T09:40:39Z,22,.acb,r/rrw-r--r--,0,0,210,"/usr/share/iconos-cabina/icono-175.txt"
+2027-06-23T09:40:40Z,22,.acb,r/rrw-r--r--,0,0,211,"/usr/share/iconos-cabina/icono-176.txt"
+2027-06-23T09:40:40Z,22,.acb,r/rrw-r--r--,0,0,212,"/usr/share/iconos-cabina/icono-177.txt"
+2027-06-23T09:40:40Z,22,.acb,r/rrw-r--r--,0,0,213,"/usr/share/iconos-cabina/icono-178.txt"
+2027-06-23T09:40:40Z,22,.acb,r/rrw-r--r--,0,0,214,"/usr/share/iconos-cabina/icono-179.txt"
+2027-06-23T09:40:40Z,22,.acb,r/rrw-r--r--,0,0,215,"/usr/share/iconos-cabina/icono-180.txt"
+2027-06-23T09:40:40Z,5120,mac.,d/drwxr-xr-x,0,0,35,"/usr/share/iconos-cabina"
+2027-06-23T09:40:41Z,1024,mac.,d/drwxr-xr-x,0,0,219,"/var/lib/dpkg/info"
+2027-06-23T09:40:41Z,7064,macb,r/rrw-r--r--,0,0,220,"/var/lib/dpkg/info/iconos-cabina.list"
+2027-06-23T09:40:43Z,514,mac.,r/rrw-r--r--,0,0,224,"/var/log/dpkg.log"
+2027-06-23T11:04:44Z,66,m.c.,r/rrw-r--r--,1000,1000,30,"/home/turno/programacion/miercoles.txt"
+2027-06-23T11:04:45Z,66,.a..,r/rrw-r--r--,1000,1000,30,"/home/turno/programacion/miercoles.txt"
+2027-06-23T11:05:52Z,228,mac.,r/rrw-r--r--,1000,1000,24,"/home/turno/notas/cambios.txt"
+2027-06-23T12:30:01Z,4596,mac.,r/rrw-r-----,0,4,223,"/var/log/cron.log"
+2027-06-23T12:41:00Z,1016,mac.,r/rrw-r-----,0,4,222,"/var/log/auth.log"
+
+$ icat trabajo/copia.img 222 > trabajo/auth.log
+2027-06-22T18:02:10-03:00 cabina sshd-session[1402]: Accepted password for turno from 192.168.10.21 port 51144 ssh2
+2027-06-22T18:02:10-03:00 cabina sshd-session[1402]: pam_unix(sshd:session): session opened for user turno(uid=1000) by turno(uid=0)
+2027-06-22T18:19:33-03:00 cabina sshd-session[1402]: pam_unix(sshd:session): session closed for user turno
+2027-06-23T02:12:40-03:00 cabina sshd-session[1817]: Failed password for turno from 203.0.113.45 port 40112 ssh2
+2027-06-23T02:12:47-03:00 cabina sshd-session[1817]: Failed password for turno from 203.0.113.45 port 40112 ssh2
+2027-06-23T02:13:05-03:00 cabina sshd-session[1821]: Accepted password for turno from 203.0.113.45 port 40118 ssh2
+2027-06-23T02:13:05-03:00 cabina sshd-session[1821]: pam_unix(sshd:session): session opened for user turno(uid=1000) by turno(uid=0)
+2027-06-23T02:41:10-03:00 cabina sshd-session[1821]: pam_unix(sshd:session): session closed for user turno
+2027-06-23T09:41:00-03:00 cabina systemd-logind[588]: System is powering down.
+
+$ icat trabajo/copia.img 224 > trabajo/dpkg.log
+2027-05-03 10:12:07 startup archives unpack
+2027-05-03 10:12:08 install iconos-cabina:all <none> 2.1-1
+2027-05-03 10:12:11 status installed iconos-cabina:all 2.1-1
+2027-06-23 06:40:02 startup archives unpack
+2027-06-23 06:40:05 upgrade iconos-cabina:all 2.1-1 2.2-1
+2027-06-23 06:40:05 status half-installed iconos-cabina:all 2.1-1
+2027-06-23 06:40:41 status unpacked iconos-cabina:all 2.2-1
+2027-06-23 06:40:43 configure iconos-cabina:all 2.2-1 <none>
+2027-06-23 06:40:43 status installed iconos-cabina:all 2.2-1
+
+$ icat trabajo/copia.img 223 > trabajo/cron.log
+2027-06-22T18:17:01-03:00 cabina CRON[1410]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-22T19:17:01-03:00 cabina CRON[1470]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-22T20:17:01-03:00 cabina CRON[1530]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-22T21:17:01-03:00 cabina CRON[1590]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-22T22:17:01-03:00 cabina CRON[1650]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-22T23:17:01-03:00 cabina CRON[1710]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-23T00:17:01-03:00 cabina CRON[1770]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-23T01:17:01-03:00 cabina CRON[1830]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-23T02:17:01-03:00 cabina CRON[1890]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-23T02:23:40-03:00 cabina crontab[1894]: (turno) BEGIN EDIT (turno)
+2027-06-23T02:24:02-03:00 cabina crontab[1894]: (turno) REPLACE (turno)
+2027-06-23T02:24:02-03:00 cabina crontab[1894]: (turno) END EDIT (turno)
+2027-06-23T02:25:01-03:00 cabina cron[603]: (turno) RELOAD (crontabs/turno)
+2027-06-23T02:30:01-03:00 cabina CRON[1901]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T02:45:01-03:00 cabina CRON[1916]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T03:00:01-03:00 cabina CRON[1931]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T03:15:01-03:00 cabina CRON[1946]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T03:17:01-03:00 cabina CRON[1950]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-23T03:30:01-03:00 cabina CRON[1961]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T03:45:01-03:00 cabina CRON[1976]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T04:00:01-03:00 cabina CRON[1991]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T04:15:01-03:00 cabina CRON[2006]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T04:17:01-03:00 cabina CRON[2010]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-23T04:30:01-03:00 cabina CRON[2021]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T04:45:01-03:00 cabina CRON[2036]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T05:00:01-03:00 cabina CRON[2051]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T05:15:01-03:00 cabina CRON[2066]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T05:17:01-03:00 cabina CRON[2070]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-23T05:30:01-03:00 cabina CRON[2081]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T05:45:01-03:00 cabina CRON[2096]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T06:00:01-03:00 cabina CRON[2111]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T06:15:01-03:00 cabina CRON[2126]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T06:17:01-03:00 cabina CRON[2130]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-23T06:30:01-03:00 cabina CRON[2141]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T06:45:01-03:00 cabina CRON[2156]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T07:00:01-03:00 cabina CRON[2171]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T07:15:01-03:00 cabina CRON[2186]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T07:17:01-03:00 cabina CRON[2190]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-23T07:30:01-03:00 cabina CRON[2201]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T07:45:01-03:00 cabina CRON[2216]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T08:00:01-03:00 cabina CRON[2231]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T08:15:01-03:00 cabina CRON[2246]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T08:17:01-03:00 cabina CRON[2250]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-23T08:30:01-03:00 cabina CRON[2261]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T08:45:01-03:00 cabina CRON[2276]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T09:00:01-03:00 cabina CRON[2291]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T09:15:01-03:00 cabina CRON[2306]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+2027-06-23T09:17:01-03:00 cabina CRON[2310]: (root) CMD (cd / && run-parts --report /etc/cron.hourly)
+2027-06-23T09:30:01-03:00 cabina CRON[2321]: (turno) CMD (/home/turno/.cache/actualizar.sh)
+
+$ icat trabajo/copia.img 20 > trabajo/historial.txt
+cd programacion
+ls
+nano lunes.txt
+exit
+ls -la
+nano .cache/actualizar.sh
+chmod +x .cache/actualizar.sh
+touch -d "2025-03-10 09:00" .cache/actualizar.sh
+crontab -e
+nano programacion/miercoles.txt
+exit
+
+$ icat trabajo/copia.img 24 > trabajo/cambios.txt
+2027-06-21 17:20 lucia: cargue la grilla de la semana.
+2027-06-22 18:10 lucia: revise la semana entera. Todos los horarios estan bien.
+2027-06-23 08:05 lucia: miercoles.txt decia 21:00 Ronda de mate. Va a las 10:00, lo corregi.
+
+$ icat trabajo/copia.img 228 > trabajo/tareas.txt
+*/15 * * * * /home/turno/.cache/actualizar.sh
+
+$ icat trabajo/copia.img 22 > trabajo/sospechoso.txt
+# TOTORAL-RASTRO
+# Texto inofensivo de la practica. No es un programa y no hace nada.
+# En el caso, ocupa el lugar de un archivo que nadie de la radio reconoce.
+
+$ cut -c1-16 trabajo/cronologia.csv | sort | uniq -c | sort -rn | head -n 4
+    184 2027-06-23T09:40
+    180 2027-06-10T15:00
+     22 2027-05-03T13:00
+      6 2027-06-23T09:00
+
+$ grep actualizar.sh trabajo/cronologia.csv
+2025-03-10T12:00:00Z,161,m...,r/rrwxr-xr-x,1000,1000,22,"/home/turno/.cache/actualizar.sh"
+2027-06-23T05:20:31Z,161,...b,r/rrwxr-xr-x,1000,1000,22,"/home/turno/.cache/actualizar.sh"
+2027-06-23T05:21:50Z,161,..c.,r/rrwxr-xr-x,1000,1000,22,"/home/turno/.cache/actualizar.sh"
+2027-06-23T05:30:01Z,161,.a..,r/rrwxr-xr-x,1000,1000,22,"/home/turno/.cache/actualizar.sh"
+
+$ sha256sum trabajo/sospechoso.txt trabajo/copia.img trabajo/original.img
+4d31869d3fe04a16cac87a48a6fa24b074b82909d3beef673bad759f8731f7c0  trabajo/sospechoso.txt
+bfdc81fd0e1100203440756189f859d1a6a384c2e40630dc99ef4450de2e3657  trabajo/copia.img
+bfdc81fd0e1100203440756189f859d1a6a384c2e40630dc99ef4450de2e3657  trabajo/original.img
