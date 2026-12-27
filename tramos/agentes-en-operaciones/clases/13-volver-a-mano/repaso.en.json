@@ -1,0 +1,32 @@
+{
+  "original": "0b6286fc13eb",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A broom factory wants its agent to stop sending emails on its own and only propose them. What guarantees it?",
+      "opciones": [
+        "Writing in its instructions that it must never send without permission",
+        "The program keeping each request and not sending it until someone accepts it",
+        "Asking it to explain the reason before sending each email"
+      ],
+      "explicacion": "The second. As in class 6 of Agent design and verification, the permission is set by the program and doesn’t depend on what the model decides. The most likely mistake is the first: an instruction may not be followed, and the email goes out anyway. A written reason doesn’t stop anything either. Today you’ll change an agent’s permissions according to what it shows."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a mosaic workshop, 25 of the 250 warnings an agent closed are drawn at random. A person reviews them and all 25 were closed correctly. What can be said about the other 225?",
+      "opciones": [
+        "That they were closed correctly too",
+        "That about 25 were closed wrongly",
+        "That some may have been closed wrongly"
+      ],
+      "explicacion": "The third. As in class 4 of this stage, a sample with no mistakes lowers the suspicion and doesn’t bring it to zero: if only a few were closed wrongly, they may not come up. The most likely mistake is the first. The second makes up a number the sample doesn’t give. Today you’ll use one sample a week to find out that something has changed."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An agent at a costume house answered “it’s nothing” to all 100 warnings of the month. In 95 nothing was wrong, and in 5 there was a problem. The report says: “It got 95% right”. What’s left out?",
+      "opciones": [
+        "That it found none of the five problems",
+        "That with more warnings the percentage would be higher",
+        "That the missing 5% is normal for any agent"
+      ],
+      "explicacion": "The first. As in class 5 of this stage, always giving the same answer gets a lot right when almost nothing is a problem. The most likely mistake is the third, which takes as normal exactly what had to be found. Today you’ll compare answers one by one, without relying on a number the agent itself gives."
+    }
+  }
+}

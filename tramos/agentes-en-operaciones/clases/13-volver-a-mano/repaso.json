@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una fábrica de escobas quiere que su agente deje de mandar correos por su cuenta y solo los proponga. ¿Qué lo asegura?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribir en sus instrucciones que nunca mande sin permiso",
+        "Que el programa guarde cada pedido y no lo mande hasta que alguien lo acepte",
+        "Pedirle que explique el motivo antes de mandar cada correo"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Como en la clase 6 de Diseño y verificación de agentes, el permiso lo pone el programa y no depende de lo que decida el modelo. El error más probable es el primero: una instrucción puede no cumplirse, y el correo sale igual. El motivo escrito tampoco frena nada. Hoy vas a cambiarle permisos a un agente según lo que muestre."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un taller de mosaicos se sortean 25 de los 250 avisos que cerró un agente. Una persona los revisa y los 25 estaban bien cerrados. ¿Qué se puede decir de los otros 225?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que también están bien cerrados",
+        "Que alrededor de 25 están mal cerrados",
+        "Que puede haber alguno mal cerrado"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Como en la clase 4 de este tramo, una muestra sin errores baja la sospecha y no la lleva a cero: si hay pocos mal cerrados, pueden no salir. El error más probable es el primero. El segundo inventa un número que la muestra no da. Hoy vas a usar una muestra por semana para enterarte de que algo cambió."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un agente de una casa de disfraces contestó «no es nada» a los 100 avisos del mes. En 95 no pasaba nada, y en 5 había un problema. El informe dice: «Acertó el 95 %». ¿Qué falta decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no encontró ninguno de los cinco problemas",
+        "Que con más avisos el porcentaje sería más alto",
+        "Que el 5 % que falta es normal en cualquier agente"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Como en la clase 5 de este tramo, contestar siempre lo mismo acierta mucho cuando casi nada es un problema. El error más probable es el tercero, que da por normal justo lo que había que encontrar. Hoy vas a comparar respuestas una por una, sin fiarte de un número que dé el propio agente."
+    }
+  ]
+}

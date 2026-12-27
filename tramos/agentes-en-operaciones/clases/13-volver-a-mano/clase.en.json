@@ -1,0 +1,83 @@
+{
+  "original": "8dc79d343a03",
+  "titulo": "When to go back to doing it by hand",
+  "saber_antes": [
+    "Know that an agent’s permissions are set by the program and not by the model, as in class 6 of Agent design and verification. The class recalls it.",
+    "Know that a sample with no mistakes doesn’t prove there are none, as in class 4 of this stage. The class explains it again.",
+    "Complete a short Python function with `if`, `for` and lists. There’s a way to do it without running anything.",
+    "You don’t need to have done another class of this stage."
+  ],
+  "entender": [
+    "Why the confidence an agent states doesn’t warn you that it has started to fail.",
+    "Why the thresholds are written before looking, and why returning asks for more than not being bad.",
+    "Why you have to rehearse by hand while the agent is working well."
+  ],
+  "construir": {
+    "que": "Three thresholds per task and a Python function that applies them week by week: when permissions are taken away from the agent, when it leaves the task and what it has to show to return. With them, the decision for each week and a plan for carrying on by hand.",
+    "comprobar": "Run `python3 revisar.py en`: it tests your function with nineteen cases, several exactly at the threshold. Then apply the same thresholds to eight weeks where nothing happened, with `python3 correr.py en tranquilas`: if they trip, they warn too much. If your function goes up two steps at once, `revisar.py` has to flag a failure."
+  },
+  "objetivos": [
+    "Write, before looking at the data, when permissions are taken away from an agent, when it leaves a task and what it has to show to return.",
+    "Use a sample drawn at random and resolved without seeing the answer to notice that an agent has started to fail.",
+    "Count the decisions there were between the failure and the warning, and choose which to review.",
+    "Decide separately about each task that the same agent does.",
+    "Put together a plan for carrying on by hand, with a timed drill."
+  ],
+  "bibliografia": {
+    "guia-agentes-asd": {
+      "para_que": "“Progressive deployment”. It’s the first reading of the practice: giving autonomy little by little and knowing when to go back. Reading 1 also uses “Monitoring and auditing”."
+    },
+    "sre-guardia": {
+      "para_que": "“A Treacherous Enemy: Operational Underload”. It’s the second reading: what happens when someone spends a long time away from the systems."
+    },
+    "budzyn-colonoscopia": {
+      "para_que": "The abstract. It found less detection without AI after starting to use it. It isn’t about security."
+    },
+    "pedersen-colonoscopia": {
+      "para_que": "The abstract. It found no significant change after the AI was removed. It’s compared with Budzyń’s."
+    },
+    "sre-automatizacion": {
+      "para_que": "“Reliability Is the Fundamental Feature”: what happens to whoever runs a system when almost everything is automatic."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "If it stopped working well (7 min)",
+      "texto": "Fictional case. For three months, an agent has been giving a priority to the alerts at a hot springs resort, and nobody looks again at the ones left at the bottom. It worked well in the trial. Suppose that next week it starts getting things wrong, without giving any error. How would you find out, and when? What would have to happen for you to take the task away from it? And to give it back? If it had to be done by hand tomorrow, who could do it? Answer without looking anything up. Also note what data would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Which signal to watch, and who sees it (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "How would you find out? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Three thresholds, written beforehand (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Did it trip or not? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Who does it on Monday (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What’s stopped and what’s reviewed? (5 min)"
+    },
+    "practica": {
+      "titulo": "Eight weeks, one at a time (180 min)"
+    },
+    "error": {
+      "titulo": "The note for the log (18 min)",
+      "pista": "For each sentence, ask what the sample saw and what it didn’t, and on what date each thing happened."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

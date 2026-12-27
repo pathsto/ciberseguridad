@@ -1,0 +1,150 @@
+{
+  "id": "agentes-en-operaciones/13",
+  "titulo": "Cuándo volver a hacerlo a mano",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Saber que los permisos de un agente los pone el programa y no el modelo, como en la clase 6 de Diseño y verificación de agentes. La clase lo recuerda.",
+    "Saber que una muestra sin errores no prueba que no los haya, como en la clase 4 de este tramo. La clase lo explica de nuevo.",
+    "Completar una función corta de Python con `if`, `for` y listas. Hay una vía sin correr nada.",
+    "No hace falta haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué la seguridad que declara un agente no avisa que empezó a fallar.",
+    "Por qué los umbrales se escriben antes de mirar, y por qué volver pide más que no estar mal.",
+    "Por qué hay que ensayar a mano mientras el agente anda bien."
+  ],
+  "construir": {
+    "que": "Tres umbrales por tarea y una función en Python que los aplica semana a semana: cuándo se le quitan permisos al agente, cuándo deja la tarea y qué tiene que mostrar para volver. Con ellos, la decisión de cada semana y un plan para seguir a mano.",
+    "comprobar": "Corré `python3 revisar.py`: prueba tu función con diecinueve casos, varios justo en el umbral. Después aplicá los mismos umbrales a ocho semanas donde no pasó nada, con `python3 correr.py tranquilas`: si saltan, avisan de más. Si tu función sube dos escalones de una vez, `revisar.py` tiene que marcar una falla."
+  },
+  "objetivos": [
+    "Escribir, antes de mirar los datos, cuándo se le quitan permisos a un agente, cuándo deja una tarea y qué tiene que mostrar para volver.",
+    "Usar una muestra sorteada y resuelta sin ver la respuesta para notar que un agente empezó a fallar.",
+    "Contar las decisiones que hubo entre la falla y el aviso, y elegir cuáles revisar.",
+    "Decidir por separado sobre cada tarea que hace un mismo agente.",
+    "Armar un plan para seguir a mano, con un ensayo medido."
+  ],
+  "requiere": [
+    "agentes/06"
+  ],
+  "minutos": 289,
+  "bibliografia": [
+    {
+      "ref": "guia-agentes-asd",
+      "grupo": "base",
+      "para_que": "En inglés, «Progressive deployment». Es la primera lectura de la práctica: dar autonomía de a poco y saber cuándo retroceder. La lectura 1 usa además «Monitoring and auditing»."
+    },
+    {
+      "ref": "sre-guardia",
+      "grupo": "base",
+      "para_que": "En inglés, «A Treacherous Enemy: Operational Underload». Es la segunda lectura: qué pasa cuando alguien está mucho tiempo lejos de los sistemas."
+    },
+    {
+      "ref": "budzyn-colonoscopia",
+      "grupo": "base",
+      "para_que": "En inglés, el resumen. Encontró menos detección sin IA después de empezar a usarla. No es de seguridad."
+    },
+    {
+      "ref": "pedersen-colonoscopia",
+      "grupo": "base",
+      "para_que": "En inglés, el resumen. No encontró un cambio significativo después de sacar la IA. Se compara con el de Budzyń."
+    },
+    {
+      "ref": "sre-automatizacion",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «Reliability Is the Fundamental Feature»: qué pasa con quien opera un sistema cuando casi todo es automático."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Si dejara de andar bien (7 min)",
+      "texto": "Caso ficticio. Desde hace tres meses, un agente les pone prioridad a las alertas de un complejo de aguas termales, y nadie vuelve a mirar las que quedan abajo. Anduvo bien en la prueba. Suponé que la semana que viene empieza a equivocarse, sin dar ningún error. ¿Cómo te enterarías, y cuándo? ¿Qué tendría que pasar para que le sacaras la tarea? ¿Y para devolvérsela? Si mañana hubiera que hacerlo a mano, ¿quién podría? Contestá sin buscar nada. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Qué señal mirar, y quién la ve (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Cómo te enterarías? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Tres umbrales, escritos antes (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Saltó o no saltó? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Quién lo hace el lunes (9 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué se frena y qué se revisa? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Ocho semanas, de a una (180 min)",
+      "archivo": "practica.md",
+      "lab": "labs/13-volver-a-mano",
+      "verifica": "labs/13-volver-a-mano/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La nota para el cuaderno (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada frase, preguntá qué vio la muestra y qué no, y en qué fecha pasó cada cosa."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
