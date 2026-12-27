@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un circo, dos reglas de entrada hablan del puerto 22 de `boleteria`, que tiene dirección pública y ruta a internet. Una, con prioridad 300, permite desde `0.0.0.0/0`. La otra, con prioridad 800, rechaza desde `192.0.2.44/32`. Las reglas funcionan como las de la lectura. ¿Entra alguien desde `192.0.2.44`?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: la que lo nombra es más específica",
+        "No: si dos se cruzan, gana la que rechaza",
+        "Sí: decide la de número más chico"
+      ],
+      "correcta": 2,
+      "explicacion": "Entra. 300 es más chico que 800, y la otra no llega a decidir. El error más probable es el segundo, que vale solo cuando empatan en prioridad. El primero se parece a cómo se elige una ruta; con las reglas no cuenta."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un estudio de grabación, una regla dice: a la base llega la identidad `mezcla`. Otra persona, que puede crear máquinas y ponerles esa identidad, crea una en otra subred. Hay rutas entre todas, y ninguna otra regla habla de la base. La salida está permitida. ¿Llega la máquina nueva a la base?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí, y nadie tuvo que tocar la regla",
+        "No: su dirección no figura en la regla",
+        "No, hasta que alguien la sume a la regla"
+      ],
+      "correcta": 0,
+      "explicacion": "Llega. La regla nombra la identidad, y la máquina nueva la tiene. El error más probable es el segundo: buscar una dirección donde no la hay. Para cuidar la base también hay que decidir quién puede poner esa identidad, y eso se escribe en la política de acceso."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Te pasan las reglas de una red de otro proveedor. Ninguna habla de la salida de `taller`. ¿Puede `taller` empezar una conexión hacia afuera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: lo que no se prohíbe está permitido",
+        "Falta saber qué hace ese proveedor por defecto",
+        "No: lo que no se permite está rechazado"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta un dato. Sin una regla vale lo de por defecto, y eso cambia según el proveedor y la configuración. El error más probable es el primero, porque en Google la salida se permite. Es cierto ahí, y acá no te dijeron dónde estás."
+    }
+  ]
+}

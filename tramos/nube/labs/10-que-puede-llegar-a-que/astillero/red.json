@@ -1,0 +1,33 @@
+{
+  "por_defecto": {"entrada": "rechazar", "salida": "rechazar"},
+  "subredes": [
+    {"nombre": "oficina", "rango": "10.30.1.0/24"},
+    {"nombre": "galpon", "rango": "10.30.2.0/24"}
+  ],
+  "maquinas": [
+    {"nombre": "planos", "direccion": "10.30.1.10", "publica": "198.51.100.50", "subred": "oficina", "identidad": "planos", "grupos": []},
+    {"nombre": "medidas", "direccion": "10.30.2.11", "publica": "198.51.100.51", "subred": "galpon", "identidad": "medidas", "grupos": []},
+    {"nombre": "archivo", "direccion": "10.30.2.12", "publica": null, "subred": "galpon", "identidad": "archivo", "grupos": []}
+  ],
+  "rutas": [
+    {"destino": "10.30.0.0/16", "sale_por": "red", "subredes": ["oficina", "galpon"]},
+    {"destino": "0.0.0.0/0", "sale_por": "internet", "subredes": ["oficina"]}
+  ],
+  "reglas": [
+    {"id": "a-1", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "identidad:planos", "otra_punta": "0.0.0.0/0", "puertos": [443], "nota": "los planos, para quien los compra"},
+    {"id": "a-2", "sentido": "salida", "prioridad": 1000, "accion": "permitir", "aplica_a": "identidad:planos", "otra_punta": "10.30.2.0/24", "puertos": [8443], "nota": "guardar planos en el archivo"},
+    {"id": "a-3", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "identidad:archivo", "otra_punta": "identidad:planos", "puertos": [8443], "nota": "guardar planos en el archivo"},
+    {"id": "a-4", "sentido": "entrada", "prioridad": 700, "accion": "rechazar", "aplica_a": "todas", "otra_punta": "10.30.1.0/24", "puertos": "todos", "nota": "nada de la oficina entra a otra máquina"},
+    {"id": "a-5", "sentido": "salida", "prioridad": 1000, "accion": "permitir", "aplica_a": "todas", "otra_punta": "10.30.0.0/16", "puertos": [22], "nota": "administración entre máquinas"},
+    {"id": "a-6", "sentido": "entrada", "prioridad": 700, "accion": "permitir", "aplica_a": "todas", "otra_punta": "10.30.2.0/24", "puertos": [22], "nota": "administración desde el galpón"},
+    {"id": "a-7", "sentido": "entrada", "prioridad": 700, "accion": "rechazar", "aplica_a": "identidad:planos", "otra_punta": "10.30.2.12/32", "puertos": [22], "nota": "el archivo no administra los planos"}
+  ],
+  "conexiones": [
+    {"id": "x-1", "desde": "192.0.2.77", "hacia": "planos", "puerto": 443},
+    {"id": "x-2", "desde": "planos", "hacia": "archivo", "puerto": 8443},
+    {"id": "x-3", "desde": "planos", "hacia": "192.0.2.200", "puerto": 443},
+    {"id": "x-4", "desde": "192.0.2.77", "hacia": "medidas", "puerto": 443},
+    {"id": "x-5", "desde": "archivo", "hacia": "planos", "puerto": 22},
+    {"id": "x-6", "desde": "medidas", "hacia": "planos", "puerto": 22}
+  ]
+}

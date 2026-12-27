@@ -1,0 +1,32 @@
+{
+  "original": "e2598945cc07",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A filter writes two ranges: `10.60.2.0/24` and `0.0.0.0/0`. Which of them is the address `10.60.2.15` in?",
+      "opciones": [
+        "Only the first: the second is the internet",
+        "Both",
+        "Neither: it has to be written with `/32`"
+      ],
+      "explicacion": "Both. `10.60.2.0/24` is the ones that start with `10.60.2.`, and `0.0.0.0/0` is any address, private ones included. The most likely mistake is reading `0.0.0.0/0` as “the internet”. A rule that rejects from `0.0.0.0/0` also rejects your own machines."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A stateful filter lets a computer start connections to a server, and doesn't let the server start them to the computer. The computer asks for a page. Does the reply arrive?",
+      "opciones": [
+        "Yes: it is part of a connection the filter let start",
+        "No: it comes from the server, and that is rejected",
+        "Only if a rule for replies is added"
+      ],
+      "explicacion": "Yes. The filter remembers the connection it let start and lets the replies through. The most likely mistake is the second: looking at where each packet comes from and not at who started."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An approved request authorized opening a bucket until 31 May. On 4 June, the check finds it open. What is the right thing to do?",
+      "opciones": [
+        "Leave it: the request is approved",
+        "Change what is expected to “open”, and note the request",
+        "Close it, and ask again if it is still needed"
+      ],
+      "explicacion": "Close it. The request has expired, so today it authorizes nothing. The most likely mistake is the first: seeing that it is approved and not looking at until when. Something temporary that nobody removes is one of the most common ways for things to stay open."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una organización guarda planillas en el almacenamiento de archivos de un proveedor de nube. Por error, cualquiera las puede abrir con un enlace, sin cuenta. Alguien propone cerrar todos los puertos de las máquinas de la organización. ¿Qué pasa con las planillas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejan de verse desde afuera",
+        "Dejan de verse, salvo para quien ya tenía el enlace",
+        "Se siguen viendo igual"
+      ],
+      "correcta": 2,
+      "explicacion": "Se siguen viendo. Están en un servicio del proveedor, y quien las abre le pide el archivo al proveedor, no a una máquina de la organización. El error más probable es el primero: imaginar que todo lo propio está detrás de la misma puerta. Se arregla en la política del depósito."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un molino, cualquiera de internet llega al puerto 22 de `balanza`. Esa máquina corre con una identidad que puede borrar todos los depósitos, y solo tendría que leer uno. Alguien cierra el puerto y da el tema por terminado. ¿Qué queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un permiso más ancho de lo que hace falta",
+        "Nada: sin entrada, la identidad no se puede usar",
+        "El puerto, abierto para las conexiones nuevas"
+      ],
+      "correcta": 0,
+      "explicacion": "El permiso. Un error del programa de `balanza`, o alguien que llegue por otro lado, sigue pudiendo borrar todo. El error más probable es el segundo: tratar el puerto como la única manera de usar esa identidad. Eran dos excesos, y cada uno se arregla en su lugar."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En el caso de la cantera, la base no tiene dirección pública y cada noche se guarda una copia en un depósito. ¿Qué falta mirar para decir que los datos no se leen desde internet?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si la subred de la base tiene ruta a internet",
+        "La política del depósito de las copias",
+        "Si la base cambió de dirección privada"
+      ],
+      "correcta": 1,
+      "explicacion": "La política del depósito. La copia tiene los mismos datos y está del otro lado de la API. El error más probable es el primero, que sigue mirando la base: sin dirección pública, desde afuera no se llega, tenga o no esa ruta. Una red cerrada no dice nada de las copias que salieron de ella."
+    }
+  ]
+}
