@@ -1,5 +1,5 @@
 ---
-original: f9c33f24abca
+original: 7c677425af48
 ---
 # A query that runs can answer a different question
 
@@ -30,13 +30,14 @@ The database is built again in a temporary folder every time you run something. 
 - **`autorizar`:** lets `ingresos` (sign-ins) and `equipos` (devices) be read, and functions such as `count` be used. Everything else is refused with `SQLITE_DENY`, including a table added tomorrow.
 - **`abrir`:** returns the connection, in read-only mode and with `autorizar` registered.
 - **`consultar`:** returns the answer with its five fields. `final` (ending) is `con_filas` (with rows), `sin_filas_completa` (no rows, complete source), `sin_filas_con_huecos` (no rows, source with gaps) or `error`. `filas` (rows) has at most as many as the limit. `cortado` (cut off) is `True` only if there were more than the limit. `completa` (complete) is already worked out. `motivo` (reason) carries the message, if there was an error.
-- **`frase`:** a text in whichever language you like. It carries `busca` (what is searched), `fuente` (source), each device, `desde` (from) and `hasta` (until), copied as they come in the request, and the number of rows in figures, 0 included. It changes if the result was cut off. It changes if `completa` is `False`, whether or not there are rows. With an error, it carries the reason.
+- **`frase`:** a text in whichever language you like. It carries `busca` (what is searched), `fuente` (source), each device, `desde` (from) and `hasta` (until), copied as they come in the request, and the number of rows in figures, 0 included. It changes if the result was cut off. It changes if `completa` is `False`, whether or not there are rows. With an error, it carries the reason and not a number of rows: nothing was counted.
 
 ## What a correction has to meet
 
 - It returns **one row for each thing asked for**, with its `id` in one column; in C-6, the account. That’s why `count(*)` isn’t used: it always returns a row, even when there’s nothing.
 - The period goes in `desde` and `hasta`, in UTC and in the form `2026-12-18T21:00:00Z`. `desde` is included and `hasta` isn’t. The SQL uses them as `:desde` and `:hasta`: that way the sentence can’t give one period while the query looks at another.
 - Any SQL that gives the correct rows works, with this data and with other data.
+- In C-8, a bigger `LIMIT` isn’t a correction: if there are more rows than that number, it cuts them off again without warning. The program does the cutting, with its own row limit.
 
 `prediccion.txt` accepts `bien` and `mal` too.
 

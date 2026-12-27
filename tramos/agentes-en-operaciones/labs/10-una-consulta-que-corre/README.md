@@ -27,13 +27,14 @@ La base se arma de nuevo en una carpeta temporal cada vez que corrés algo. Un i
 - **`autorizar`:** deja leer `ingresos` y `equipos`, y usar funciones como `count`. Todo lo demás se rechaza con `SQLITE_DENY`, también una tabla que se agregue mañana.
 - **`abrir`:** devuelve la conexión, en modo de solo lectura y con `autorizar` registrada.
 - **`consultar`:** devuelve la respuesta con sus cinco campos. `final` es `con_filas`, `sin_filas_completa`, `sin_filas_con_huecos` o `error`. `filas` tiene como mucho las del tope. `cortado` es `True` solo si había más que el tope. `completa` ya viene resuelto. `motivo` lleva el mensaje, si hubo un error.
-- **`frase`:** un texto en el idioma que quieras. Lleva `busca`, `fuente`, cada equipo, `desde` y `hasta`, copiados como vienen en el pedido, y la cantidad de filas en cifras, también el 0. Cambia si el resultado se cortó. Cambia si `completa` es `False`, haya filas o no. Con un error, lleva el motivo.
+- **`frase`:** un texto en el idioma que quieras. Lleva `busca`, `fuente`, cada equipo, `desde` y `hasta`, copiados como vienen en el pedido, y la cantidad de filas en cifras, también el 0. Cambia si el resultado se cortó. Cambia si `completa` es `False`, haya filas o no. Con un error, lleva el motivo y no una cantidad: no se contó nada.
 
 ## Qué tiene que cumplir una corrección
 
 - Devuelve **una fila por cada cosa que se pide**, con su `id` en una columna; en C-6, la cuenta. Por eso no se usa `count(*)`: siempre devuelve una fila, también cuando no hay nada.
 - El período va en `desde` y `hasta`, en UTC y con la forma `2026-12-18T21:00:00Z`. `desde` entra y `hasta` no. El SQL los usa como `:desde` y `:hasta`: así la frase no puede decir un período y la consulta mirar otro.
 - Sirve cualquier SQL que dé las filas correctas, con estos datos y con otros.
+- En C-8, agrandar el `LIMIT` no es una corrección: si hay más filas que ese número, vuelve a cortar sin avisar. El corte lo hace el programa, con su tope.
 
 `prediccion.txt` acepta también `right` y `wrong`.
 

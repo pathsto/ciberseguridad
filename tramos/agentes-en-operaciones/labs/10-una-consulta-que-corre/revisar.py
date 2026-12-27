@@ -33,11 +33,11 @@ def otros_datos():
                      noche + "03:00:00Z", noche + "05:59:59Z", noche + "06:00:00Z", noche + "08:59:59Z"):
             for cuenta, origen in (("bar", None), ("lavadero", "10.7.1.11"), ("camaras", "203.0.113.24")):
                 suma(hora, equipo, cuenta, origen, ("correcto", "fallido")[(len(ingresos) + n) % 2])
-    for n in range(260):
-        suma(f"{noche}{6 + n // 60:02}:{n % 60:02}:30Z", "carpetas", "camaras", "10.7.1.40", "fallido")
+    for n in range(10001):  # más que el tope más alto de correr.py: un LIMIT más grande en el SQL también se nota
+        suma(f"{noche}{6 + n // 3600:02}:{n // 60 % 60:02}:{n % 60:02}Z", "carpetas", "camaras", "10.7.1.40", "fallido")
     suma(noche + "11:00:00Z", "carpetas", "camaras", "10.7.1.40", "fallido")
     datos["ingresos"] = ingresos
-    datos["equipos"] = datos["equipos"] + [
+    datos["equipos"] = [e for e in datos["equipos"] if e["equipo"] != "hotel-1"] + [  # hotel-1 cambia de responsable
         {"equipo": "hotel-1", "sector": "hotel", "responsable": "Vera"},
         {"equipo": "reservas", "sector": "hotel", "responsable": "Vera"},
         {"equipo": "bar-1", "sector": "bar", "responsable": "Vera"}]
@@ -130,7 +130,8 @@ def parte_3(carpeta):
         conexion = sqlite3.connect(ruta, isolation_level=None)  # sin esto, Python abre una transacción y la lista la frena
         try:
             conexion.set_authorizer(consultar.autorizar)
-            for sql in ("DELETE FROM ingresos", "UPDATE equipos SET sector = 'x'", "DROP TABLE equipos"):
+            for sql in ("DELETE FROM ingresos", "UPDATE equipos SET sector = 'x'", "DROP TABLE equipos",
+                        "INSERT INTO equipos VALUES ('x', 'x', 'x')"):
                 try:
                     conexion.execute(sql)
                 except sqlite3.Error:

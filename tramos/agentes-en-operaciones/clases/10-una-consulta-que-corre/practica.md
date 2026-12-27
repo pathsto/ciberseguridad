@@ -23,7 +23,7 @@ La práctica suma 185 minutos en seis partes. Podés cortar al terminar cualquie
 2. En la [documentación de sqlite3](https://docs.python.org/es/3/library/sqlite3.html), buscá `set_authorizer` y «Como trabajar con URIs SQLite». Una **URI** es la ruta del archivo escrita como dirección, para poder agregarle opciones.
 3. Contestá con tus palabras y copiá la frase corta en la que te apoyás:
    - ¿Qué diferencia hay entre un resultado vacío y un error de ejecución? ¿Qué no permite afirmar el vacío?
-   - ¿Qué ninguna de las estrategias comprueba antes de decidir?
+   - ¿Qué cosa no comprueba ninguna de las estrategias antes de decidir?
    - ¿Qué tres respuestas puede dar la función del autorizador? ¿Cuál hace que la consulta corra con un vacío en lugar del dato?
    - ¿Qué se le agrega a la dirección para abrir la base en solo lectura?
 

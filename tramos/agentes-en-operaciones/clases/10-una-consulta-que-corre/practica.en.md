@@ -1,5 +1,5 @@
 ---
-original: d7b02d61dec8
+original: 22f97875d152
 ---
 # Eight queries about the sign-ins at the hot springs
 

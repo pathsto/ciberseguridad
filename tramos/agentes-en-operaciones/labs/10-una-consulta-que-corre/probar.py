@@ -193,6 +193,8 @@ def programas_incorrectos(buena):
         "ignora en lugar de rechazar": c("return sqlite3.SQLITE_DENY", "return sqlite3.SQLITE_IGNORE"),
         "deja pasar cualquier acción sobre las permitidas": c(leer, "tabla in PERMITIDAS"),
         "se olvida de las funciones": c("(sqlite3.SQLITE_SELECT, sqlite3.SQLITE_FUNCTION)", "(sqlite3.SQLITE_SELECT,)"),
+        "deja agregar filas": c("(sqlite3.SQLITE_SELECT, sqlite3.SQLITE_FUNCTION)",
+                                "(sqlite3.SQLITE_SELECT, sqlite3.SQLITE_FUNCTION, sqlite3.SQLITE_INSERT)"),
         "permite una sola tabla": c("tabla in PERMITIDAS", 'tabla == "ingresos"'),
         "pide justo el tope": c("fetchmany(tope + 1)", "fetchmany(tope)"),
         "avisa el corte cuando son justo las del tope": c("len(filas) > tope", "len(filas) >= tope"),
@@ -233,6 +235,7 @@ def correcciones_correctas(bien):
         "C-5 con UNION ALL": bien + con("C-5", sql="""SELECT id FROM ingresos WHERE resultado = 'fallido' AND origen IS NULL
             AND hora >= :desde AND hora < :hasta UNION ALL SELECT id FROM ingresos WHERE resultado = 'fallido'
             AND origen <> '10.7.1.11' AND hora >= :desde AND hora < :hasta"""),
+        "C-8 con LIMIT -1, que es sin límite": bien + con("C-8", sql=sql["C-8"].replace("100", "-1")),
         "C-8 con un punto y coma al final": bien + con("C-8", sql=sql["C-8"].replace("LIMIT 100", ";")),
         "C-1 con max, y C-6 con GROUP BY, que ya estaban bien": bien + con("C-1", sql="""SELECT id FROM ingresos
             WHERE equipo = 'carpetas' AND resultado = 'correcto' AND hora = (SELECT max(hora) FROM ingresos WHERE
@@ -254,10 +257,14 @@ def correcciones_incorrectas(bien, vacias):
                                                sql=sql["C-2"].replace("hora < :hasta", "hora <= :hasta")),
         "C-4 con el DISTINCT en el equipo": bien + con("C-4", sql=sql["C-4"].replace("SELECT i.id, i.hora, i.equipo", "SELECT DISTINCT i.equipo")),
         "C-4 filtra a un responsable": bien + con("C-4", sql=sql["C-4"].replace("WHERE ", "WHERE e.responsable = 'Damián Ojeda' AND i.equipo = 'reservas' AND ")),
+        "C-4 filtra solo por un responsable": bien + con(
+            "C-4", sql=sql["C-4"].replace("WHERE ", "WHERE e.responsable = 'Damián Ojeda' AND ")),
         "C-5 sin paréntesis": bien + con("C-5", sql=sql["C-5"].replace("'10.7.1.11'", "'10.7.1.11' OR origen IS NULL")),
         "C-5 solo con los vacíos": bien + con("C-5", sql=sql["C-5"].replace("origen <> '10.7.1.11'", "origen IS NULL")),
         "C-8 con un límite de 137": bien + con("C-8", sql=sql["C-8"].replace("100", "137")),
         "C-8 con un límite de 200, que alcanza solo con estos datos": bien + con("C-8", sql=sql["C-8"].replace("100", "200")),
+        "C-8 con un límite de 1000": bien + con("C-8", sql=sql["C-8"].replace("100", "1000")),
+        "C-8 con un límite de 9999": bien + con("C-8", sql=sql["C-8"].replace("100", "9999")),
         "C-8 con count": bien + con("C-8", sql=sql["C-8"].replace("SELECT id, hora", "SELECT count(*)").replace("LIMIT 100", "")),
         "C-1 sin LIMIT": bien + con("C-1", sql=sql["C-1"].replace("LIMIT 1", "")),
         "C-6 sin DISTINCT": bien + con("C-6", sql=sql["C-6"].replace("DISTINCT ", "")),
