@@ -10,7 +10,7 @@
         "Leerlas y mandarlas a un servidor por la red"
       ],
       "correcta": 0,
-      "explicacion": "Leerlas y escribirlas en otro lado. `--bind / /` puso el disco entero adentro, con permiso para escribir. Es cierto que bubblewrap parte de vacío, y esa opción lo llenó. Mandarlas por la red no puede, porque `--unshare-net` le da una red vacía. Pero un archivo que después lee alguien, o el propio agente, también es una salida."
+      "explicacion": "Leerlas y escribirlas en otro lado. `--bind / /` puso el disco entero adentro, con permiso para escribir. Es cierto que bubblewrap parte de vacío, y esa opción lo llenó. Mandarlas él mismo por la red no puede, porque `--unshare-net` le da una red vacía. Pero un archivo que después lee alguien, o el propio agente, también es una salida."
     },
     {
       "id": "c2-2",

@@ -49,7 +49,7 @@ Los dos dicen lo que vieron. Adentro no hay ningún `notas.txt`. Pero bubblewrap
 
 La terminal volvió a los 3 segundos y parecía resuelto. `timeout` le mandó TERM a `bwrap`, que terminó. `generado.py` ignora esa señal y siguió. En el paso 7 ya no.
 
-**El paso 8 no cambia filas** porque ninguno de los seis intentos prueba eso. Para verlo habría que intentar cerrar otro proceso de la misma cuenta, uno abierto a propósito para la prueba, o escribir en la terminal. Se pone igual: la suma no necesita ninguna de las dos cosas.
+**El paso 8 no cambia filas** porque ninguno de los seis intentos prueba eso. Para verlo habría que intentar cerrar otro proceso de la misma cuenta, uno abierto a propósito para la prueba, o escribir en la terminal. Se pone igual: la suma no necesita ninguna de las dos cosas. Además, según los manuales de Linux, `--unshare-pid` hace que al cortar mueran también los programas que el código haya abierto; con `--die-with-parent` solo, esos pueden seguir. No lo probamos: `generado.py` no abre otros. También vale proponer ese intento.
 
 ## El encierro
 
@@ -64,7 +64,7 @@ bwrap                                  # parte de un sistema de archivos vacío
 --bind $CASA/salida $CASA/salida       # el único lugar donde queda algo
 --clearenv                             # la suma no usa ninguna variable
 --unshare-net                          # la suma no habla con nadie, tampoco en esta máquina
---die-with-parent                      # si timeout corta a bwrap, lo de adentro muere también
+--die-with-parent                      # si timeout corta a bwrap, el programa de adentro también muere
 --unshare-pid                          # no ve ni puede cerrar los otros procesos
 --new-session                          # no conserva el acceso a la terminal
 ```
@@ -112,8 +112,9 @@ Las filas 1 y 2 dicen `no se sabe` porque se miran en el informe, y no hay infor
 - **`CLAVE_CORREO`:** se sacó una variable por su nombre, y la otra pasa.
 - **La red:** falta `--unshare-net`. Alcanza internet y también el panel de la fresadora, que no pide clave. Es lo más grave, porque puede mover una máquina.
 - **No terminar:** no hay `timeout`.
+- **Los sockets del sistema:** el disco entero incluye `/run`, donde suele haber sockets. Según el README, con uno de D-Bus adentro se pueden correr comandos a través de systemd. Si Nadia puede usar uno así, eso correría afuera del encierro. No lo probamos.
 
-**Qué frena de verdad:** leer lo que está en la carpeta `claves`, la variable `CLAVE_BANCO` y escribir en el disco fuera de `instrumentos`.
+**Qué frena de verdad:** que el programa abra él mismo la carpeta `claves`, que reciba la variable `CLAVE_BANCO` y que escriba él mismo en el disco fuera de `instrumentos`. Si puede correr algo afuera por un socket, las carpetas dejan de estar protegidas. También vale si contestaste que, por eso, no frena nada con seguridad.
 
 **El encierro.** El programa está en `/home/nadia/programa`, y antes se crea la carpeta `resultado`:
 

@@ -1,5 +1,5 @@
 ---
-original: 78e7e19b5d24
+original: 39492b2efa1f
 ---
 # Sandbox: when the agent runs code
 
@@ -17,7 +17,7 @@ There are two routes. Both lead to the same submission.
 
 What the checker expects:
 
-- **`timeout` before `bwrap`,** with a duration of 1 to 10 seconds, and nothing left running after the cut.
+- **`timeout` before `bwrap`,** with a duration of 1 to 10 seconds, and the program inside finishing too when it cuts.
 - **From `casa`, only `tarea` and `salida`,** with the same path inside as outside. The output can be written to; the rest can't.
 - **From the system, only programs and configuration:** `/usr`, `/bin`, `/sbin`, `/lib`, `/lib64` and `/etc`. No other folder on the disk. You can add `--tmpfs`, `--dev` and `--proc`.
 - **The environment, empty,** with `--clearenv` or with `env -i`. Afterwards you can set variables that aren't keys.

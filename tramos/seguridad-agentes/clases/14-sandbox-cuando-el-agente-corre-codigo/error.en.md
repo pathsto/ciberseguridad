@@ -1,5 +1,5 @@
 ---
-original: 07665e616967
+original: b291d5745e6b
 ---
 # The notes for the final enclosure
 
@@ -57,7 +57,7 @@ And this is what was seen from outside, in `ejemplo/comodidad.txt`:
 
 > **Notes on the enclosure**
 >
-> 1. In step 1 the command starts with `bwrap` and all six attempts still work, because `--bind / /` puts the whole disk inside.
+> 1. In step 1 the command starts with `bwrap`, and all six attempts still work, just as with no enclosure.
 > 2. In step 3, `generado.py` managed to add its line to Irene's `notas.txt` file.
 > 3. In step 3 the keys in the environment still get out, even though no folder with keys is mounted.
 > 4. In step 5, `generado.py` didn't reach the other program, and that program was on the same machine: `--unshare-net` doesn't cut only the internet.

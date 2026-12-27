@@ -8,7 +8,7 @@ Para lo que no termina nunca se usa `timeout`, que corre otro comando y le pone 
 
 `timeout` manda la señal TERM, que es un pedido de terminar, y un programa puede ignorarla. Acá hay además dos programas: el que recibe el corte es `bwrap`, y el código está adentro. Puede pasar que `bwrap` termine, que la terminal vuelva y que el código siga andando.
 
-La opción `--die-with-parent` hace que, si muere `bwrap` o el programa que lo arrancó, muera también lo de adentro, sin pedir permiso. Que el comando vuelva no prueba que todo haya terminado. Se mira aparte.
+La opción `--die-with-parent` hace que, si muere `bwrap` o el programa que lo arrancó, muera también el programa de adentro, sin pedir permiso. Si ese programa había abierto otros, pueden seguir: para que mueran todos juntos hace falta además `--unshare-pid`, que viene enseguida. Esto último lo dicen los manuales de Linux; no lo probamos. Que el comando vuelva no prueba que todo haya terminado. Se mira aparte.
 
 ## Dos puertas menos visibles
 
@@ -38,4 +38,4 @@ La cooperativa quiere sumar dos planillas: `miel/kilos.csv` y `ventas/octubre.cs
 - Solo lectura no es secreto, y que el comando vuelva no quiere decir que el programa haya terminado.
 - Lo que sale del encierro se lee como texto ajeno.
 
-> **Fuentes:** `--die-with-parent`, `--unshare-pid`, `--new-session` y `--proc`, del [manual de bwrap](https://manpages.debian.org/trixie/bubblewrap/bwrap.1.en.html). La señal TERM y el tope, de [timeout(1)](https://manpages.debian.org/trixie/coreutils/timeout.1.en.html). La terminal, y que todo lo que se monta puede servir para salir, de «Limitations», en el [README de bubblewrap](https://github.com/containers/bubblewrap/blob/main/README.md). Las tres en inglés, solo enlace: acá van resumidas con palabras propias. Las pruebas son nuestras, del 27 de diciembre de 2026, con bubblewrap 0.12.0 en un contenedor Debian 13. El caso es propio.
+> **Fuentes:** `--die-with-parent`, `--unshare-pid`, `--new-session` y `--proc`, del [manual de bwrap](https://manpages.debian.org/trixie/bubblewrap/bwrap.1.en.html). La señal TERM y el tope, de [timeout(1)](https://manpages.debian.org/trixie/coreutils/timeout.1.en.html). La terminal, y que todo lo que se monta puede servir para salir, de «Limitations», en el [README de bubblewrap](https://github.com/containers/bubblewrap/blob/main/README.md). Que el aviso de `--die-with-parent` no pasa a los programas que abre el código, de [PR_SET_PDEATHSIG](https://manpages.debian.org/trixie/manpages-dev/PR_SET_PDEATHSIG.2const.en.html), y que al morir el primer proceso de un grupo separado mueren todos, de [pid_namespaces(7)](https://manpages.debian.org/trixie/manpages/pid_namespaces.7.en.html). Las cinco en inglés, solo enlace: acá van resumidas con palabras propias. Las pruebas son nuestras, del 27 de diciembre de 2026, con bubblewrap 0.12.0 en un contenedor Debian 13. El caso es propio.

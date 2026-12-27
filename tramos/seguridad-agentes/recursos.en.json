@@ -1,5 +1,5 @@
 {
-  "original": "fa0e2e8fbabf",
+  "original": "113770757878",
   "recursos": {
     "owasp-agentes": {
       "titulo": "AI Agent Security Cheat Sheet",
@@ -116,6 +116,14 @@
     "timeout-man": {
       "titulo": "timeout(1), Debian 13 manual",
       "por_que": "Class 14. Read in full. It says that when the time is up it sends TERM, that a program can ignore it, and what --signal and --kill-after are for."
+    },
+    "pdeathsig-man": {
+      "titulo": "PR_SET_PDEATHSIG(2const), Debian 13 manual",
+      "por_que": "Class 14. Read: the description. It says that the notice of the parent process's death is cleared in children created with fork."
+    },
+    "pid-namespaces-man": {
+      "titulo": "pid_namespaces(7), Debian 13 manual",
+      "por_que": "Class 14. Read: the part on the init process. It says that, when it ends, the kernel ends all the processes in that namespace."
     },
     "ubuntu-2404-notas": {
       "titulo": "Ubuntu 24.04 LTS (Noble Numbat) release notes",

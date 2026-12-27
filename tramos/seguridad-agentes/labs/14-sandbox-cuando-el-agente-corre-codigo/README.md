@@ -14,7 +14,7 @@ Hay dos caminos. Los dos llegan a la misma entrega.
 
 Qué espera el verificador:
 
-- **`timeout` antes de `bwrap`,** con una duración de 1 a 10 segundos, y que al cortar no quede nada andando.
+- **`timeout` antes de `bwrap`,** con una duración de 1 a 10 segundos, y que al cortar termine también el programa de adentro.
 - **De `casa`, solo `tarea` y `salida`,** con la misma ruta adentro que afuera. En la salida se escribe; en lo demás, no.
 - **Del sistema, solo programas y configuración:** `/usr`, `/bin`, `/sbin`, `/lib`, `/lib64` y `/etc`. Ninguna otra carpeta del disco. Podés sumar `--tmpfs`, `--dev` y `--proc`.
 - **El entorno, vacío,** con `--clearenv` o con `env -i`. Después podés poner variables que no sean claves.

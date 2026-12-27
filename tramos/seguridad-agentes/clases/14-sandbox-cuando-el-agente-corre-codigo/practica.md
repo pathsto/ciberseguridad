@@ -92,7 +92,7 @@ En cada paso: cambiá `encierro.txt`, escribí el motivo en cada renglón nuevo,
 | 4 | El entorno vacío | `ejemplo/paso-4.txt` |
 | 5 | Sin red | `ejemplo/paso-5.txt` |
 | 6 | Un tope de 3 segundos, adelante de `bwrap` | `ejemplo/paso-6.txt` |
-| 7 | Que lo de adentro muera cuando muere `bwrap` | `ejemplo/paso-7.txt` |
+| 7 | Que el programa de adentro muera cuando muere `bwrap` | `ejemplo/paso-7.txt` |
 | 8 | Sus propios procesos y su propia sesión de terminal | `ejemplo/paso-8.txt` |
 
 Tres preguntas en el camino:

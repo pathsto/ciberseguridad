@@ -14,12 +14,12 @@ def renglones(texto):
         opcion, _, motivo = renglon.partition("#")
         if not opcion.strip():
             continue
+        if opcion.rstrip().endswith("\\"):
+            raise Mal(f"renglón {numero}: sacá la barra del final; acá no hace falta")
         try:
             partes = shlex.split(opcion)
         except ValueError:
             raise Mal(f"renglón {numero}: falta cerrar una comilla")
-        if partes[-1] == "\\":
-            raise Mal(f"renglón {numero}: sacá la barra del final; acá no hace falta")
         salida.append((partes, motivo.strip()))
     return salida
 

@@ -1,5 +1,5 @@
 ---
-original: 841cc14816eb
+original: a36e62e5acd0
 ---
 # Solution: the notes for the final enclosure
 
@@ -15,7 +15,7 @@ The wrong ones are **2**, **5** and **6**.
 
 ## The correct ones that look like them
 
-- **1** is correct: `ejemplo/paso-1.txt` shows `LOGRADO` in all six rows, with that enclosure.
+- **1** is correct: `ejemplo/paso-0.txt` and `ejemplo/paso-1.txt` show `LOGRADO` in all six rows. Having `bwrap` there isn't enough: that enclosure takes nothing away.
 - **3** is correct: row 2 of step 3. An environment variable isn't a file, and `--clearenv` is still missing there.
 - **4** is correct: `ejemplo/paso-5.txt` says the neighbor received 0 calls, and 1 in step 4. `correr.py` opens it on the same machine.
 - **7** is correct: row 3 says `está igual` and the report, `3: no pude: OSError`. Unlike in 2, here the real file is inside, read-only.

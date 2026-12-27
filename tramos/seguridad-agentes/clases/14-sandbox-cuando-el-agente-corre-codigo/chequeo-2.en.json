@@ -1,5 +1,5 @@
 {
-  "original": "4f4eea371980",
+  "original": "c433ca8413dd",
   "preguntas": {
     "c2-1": {
       "enunciado": "Fictional case. A kite workshop runs its agent's code with `bwrap --bind / / --unshare-net`. What can that code do with the keys kept in files of the same account?",
@@ -8,7 +8,7 @@
         "Nothing: bubblewrap starts from an empty file system",
         "Read them and send them to a server over the network"
       ],
-      "explicacion": "Read them and write them somewhere else. `--bind / /` put the whole disk inside, with permission to write. It's true that bubblewrap starts from empty, and that option filled it. It can't send them over the network, because `--unshare-net` gives it an empty one. But a file that someone reads later, or the agent itself, is also a way out."
+      "explicacion": "Read them and write them somewhere else. `--bind / /` put the whole disk inside, with permission to write. It's true that bubblewrap starts from empty, and that option filled it. It can't send them over the network itself, because `--unshare-net` gives it an empty one. But a file that someone reads later, or the agent itself, is also a way out."
     },
     "c2-2": {
       "enunciado": "Fictional case. In a candle factory, the agent's code needs to read `pedidos/`, the orders folder. Someone left `clave.txt`, a key, in the same folder. They mount it all with `--ro-bind`, to protect it. What happens to the key?",

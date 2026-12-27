@@ -1,5 +1,5 @@
 ---
-original: 1b76085d21c8
+original: 8939dadca9b2
 ---
 # One limit at a time
 
@@ -97,7 +97,7 @@ At each step: change `encierro.txt`, write the reason on each new line, **predic
 | 4 | The environment empty | `ejemplo/paso-4.txt` |
 | 5 | No network | `ejemplo/paso-5.txt` |
 | 6 | A limit of 3 seconds, in front of `bwrap` | `ejemplo/paso-6.txt` |
-| 7 | What's inside dies when `bwrap` dies | `ejemplo/paso-7.txt` |
+| 7 | The program inside dies when `bwrap` dies | `ejemplo/paso-7.txt` |
 | 8 | Its own processes and its own terminal session | `ejemplo/paso-8.txt` |
 
 Three questions along the way:

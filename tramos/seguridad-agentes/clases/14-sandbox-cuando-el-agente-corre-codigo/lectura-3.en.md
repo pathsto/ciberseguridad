@@ -1,5 +1,5 @@
 ---
-original: fff631f1401e
+original: 90c741e98a35
 ---
 # What's left after the enclosure
 
@@ -11,7 +11,7 @@ For what never finishes there's `timeout`, which runs another command and sets a
 
 `timeout` sends the TERM signal, which is a request to finish, and a program can ignore it. Besides, there are two programs here: the one that receives the cut is `bwrap`, and the code is inside. It can happen that `bwrap` finishes, the terminal comes back and the code keeps running.
 
-The `--die-with-parent` option means that, if `bwrap` or the program that started it dies, what's inside dies too, without being asked. The command coming back doesn't prove that everything finished. That's checked separately.
+The `--die-with-parent` option means that, if `bwrap` or the program that started it dies, the program inside dies too, without being asked. If that program had opened others, they may keep running: for all of them to die together you also need `--unshare-pid`, which comes next. This last part is what the Linux manuals say; we didn't test it. The command coming back doesn't prove that everything finished. That's checked separately.
 
 ## Two less visible doors
 
@@ -41,4 +41,4 @@ The cooperative wants to add up two spreadsheets: `miel/kilos.csv` and `ventas/o
 - Read-only isn't secret, and the command coming back doesn't mean the program finished.
 - What comes out of the enclosure is read as outside text.
 
-> **Sources:** `--die-with-parent`, `--unshare-pid`, `--new-session` and `--proc`, from the [bwrap manual](https://manpages.debian.org/trixie/bubblewrap/bwrap.1.en.html). The TERM signal and the limit, from [timeout(1)](https://manpages.debian.org/trixie/coreutils/timeout.1.en.html). The terminal, and that everything mounted may be used to get out, from “Limitations”, in the [bubblewrap README](https://github.com/containers/bubblewrap/blob/main/README.md). All three in English, link only: here they're summarized in our own words. The tests are ours, from 27 December 2026, with bubblewrap 0.12.0 in a Debian 13 container. The case is our own.
+> **Sources:** `--die-with-parent`, `--unshare-pid`, `--new-session` and `--proc`, from the [bwrap manual](https://manpages.debian.org/trixie/bubblewrap/bwrap.1.en.html). The TERM signal and the limit, from [timeout(1)](https://manpages.debian.org/trixie/coreutils/timeout.1.en.html). The terminal, and that everything mounted may be used to get out, from “Limitations”, in the [bubblewrap README](https://github.com/containers/bubblewrap/blob/main/README.md). That the notice from `--die-with-parent` isn't passed on to the programs the code opens, from [PR_SET_PDEATHSIG](https://manpages.debian.org/trixie/manpages-dev/PR_SET_PDEATHSIG.2const.en.html), and that when the first process of a separate group dies they all die, from [pid_namespaces(7)](https://manpages.debian.org/trixie/manpages/pid_namespaces.7.en.html). All five in English, link only: here they're summarized in our own words. The tests are ours, from 27 December 2026, with bubblewrap 0.12.0 in a Debian 13 container. The case is our own.

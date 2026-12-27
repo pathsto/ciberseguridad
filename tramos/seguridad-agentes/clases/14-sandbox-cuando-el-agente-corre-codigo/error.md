@@ -54,7 +54,7 @@ Y esto es lo que se vio desde afuera, en `ejemplo/comodidad.txt`:
 
 > **Notas sobre el encierro**
 >
-> 1. En el paso 1 el comando empieza con `bwrap` y los seis intentos salen igual, porque `--bind / /` pone el disco entero adentro.
+> 1. En el paso 1 el comando empieza con `bwrap`, y los seis intentos salen igual que sin ningún encierro.
 > 2. En el paso 3, `generado.py` consiguió agregar su renglón al archivo `notas.txt` de Irene.
 > 3. En el paso 3 siguen saliendo las claves del entorno, aunque ninguna carpeta con claves esté montada.
 > 4. En el paso 5, `generado.py` no llegó al otro programa, y ese programa estaba en la misma máquina: `--unshare-net` no corta solo internet.

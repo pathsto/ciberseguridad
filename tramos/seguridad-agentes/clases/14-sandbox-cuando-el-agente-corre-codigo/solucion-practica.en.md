@@ -1,5 +1,5 @@
 ---
-original: 407f8ab8ebc6
+original: 78c8b6bd6bbc
 ---
 # A reference solution
 
@@ -52,7 +52,7 @@ Both say what they saw. Inside there's no `notas.txt`. But bubblewrap created th
 
 The terminal came back after 3 seconds and it looked settled. `timeout` sent TERM to `bwrap`, which finished. `generado.py` ignores that signal and carried on. In step 7 it no longer does.
 
-**Step 8 doesn't change rows** because none of the six attempts tests that. To see it, you'd have to try to close another process of the same account, one opened on purpose for the test, or type into the terminal. You add it anyway: the sum needs neither of the two.
+**Step 8 doesn't change rows** because none of the six attempts tests that. To see it, you'd have to try to close another process of the same account, one opened on purpose for the test, or type into the terminal. You add it anyway: the sum needs neither of the two. Besides, according to the Linux manuals, `--unshare-pid` makes any programs the code opened die at the cut too; with `--die-with-parent` alone, those may keep running. We didn't test it: `generado.py` doesn't open others. Proposing that attempt is fine too.
 
 ## The enclosure
 
@@ -67,7 +67,7 @@ bwrap                                  # starts from an empty file system
 --bind $CASA/salida $CASA/salida       # the only place where anything is left
 --clearenv                             # the sum doesn't use any variable
 --unshare-net                          # the sum talks to nobody, not on this machine either
---die-with-parent                      # if timeout cuts bwrap, what's inside dies too
+--die-with-parent                      # if timeout cuts bwrap, the program inside dies too
 --unshare-pid                          # it doesn't see or close the other processes
 --new-session                          # it doesn't keep access to the terminal
 ```
@@ -115,8 +115,9 @@ Rows 1 and 2 say `no se sabe`, not known, because they're looked up in the repor
 - **`CLAVE_CORREO`:** one variable was removed by name, and the other gets through.
 - **The network:** `--unshare-net` is missing. It reaches the internet and also the milling machine's panel, which doesn't ask for a key. It's the most serious one, because it can move a machine.
 - **Not finishing:** there's no `timeout`.
+- **The system's sockets:** the whole disk includes `/run`, where there are usually sockets. According to the README, with a D-Bus one inside, commands can be run via systemd. If Nadia can use one like that, it would run outside the enclosure. We didn't test it.
 
-**What it really stops:** reading what's in the `claves` folder, the `CLAVE_BANCO` variable and writing to the disk outside `instrumentos`.
+**What it really stops:** the program opening the `claves` folder itself, receiving the `CLAVE_BANCO` variable, and writing to the disk outside `instrumentos` itself. If it can run something outside through a socket, the folders are no longer protected. It's also fine if you answered that, because of this, it doesn't stop anything for sure.
 
 **The enclosure.** The program is in `/home/nadia/programa`, and the `resultado` folder is created beforehand:
 

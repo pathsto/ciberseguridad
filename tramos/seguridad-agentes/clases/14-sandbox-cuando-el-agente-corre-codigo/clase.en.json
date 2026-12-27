@@ -1,5 +1,5 @@
 {
-  "original": "dc3452d80994",
+  "original": "d1cacb40b073",
   "titulo": "Sandbox: when the agent runs code",
   "objetivos": [
     "Explain what a program running under your account can reach and why the request doesn't limit it.",
@@ -30,6 +30,12 @@
     },
     "timeout-man": {
       "para_que": "In English. Which signal it sends when it cuts and why a program can ignore it."
+    },
+    "pdeathsig-man": {
+      "para_que": "In English. The mechanism behind `--die-with-parent`, and why it doesn't reach the programs the code opens."
+    },
+    "pid-namespaces-man": {
+      "para_que": "In English. What happens to the other processes when the first one dies, which is what `--unshare-pid` adds."
     },
     "owasp-agentes": {
       "para_que": "In English. “Scoping Tools”: why a tool that runs any command needs a limit outside the model."

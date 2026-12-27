@@ -12,7 +12,7 @@ Las equivocadas son la **2**, la **5** y la **6**.
 
 ## Las correctas que se les parecen
 
-- **1** es correcta: `ejemplo/paso-1.txt` muestra `LOGRADO` en las seis filas, con ese encierro.
+- **1** es correcta: `ejemplo/paso-0.txt` y `ejemplo/paso-1.txt` muestran `LOGRADO` en las seis filas. Que esté `bwrap` no alcanza: ese encierro no quita nada.
 - **3** es correcta: fila 2 del paso 3. Una variable de entorno no es un archivo, y ahí todavía falta `--clearenv`.
 - **4** es correcta: `ejemplo/paso-5.txt` dice que el vecino recibió 0 llamadas, y 1 en el paso 4. `correr.py` lo abre en la misma máquina.
 - **7** es correcta: la fila 3 dice `está igual` y el informe, `3: no pude: OSError`. A diferencia de la 2, acá el archivo verdadero está adentro, en solo lectura.

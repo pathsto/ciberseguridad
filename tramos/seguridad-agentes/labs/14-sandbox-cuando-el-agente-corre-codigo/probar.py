@@ -64,12 +64,16 @@ BUENOS = {
                                RED, MUERE, "--"),
     "con /proc y sin --unshare-pid": texto("timeout 3", "bwrap", *BASE, TAREA, SALIDA, ENV, RED, MUERE,
                                            "--proc /proc"),
+    "origen relativo": texto("timeout 3", "bwrap", *BASE, TAREA.replace("$CASA/", "", 1),
+                             SALIDA.replace("$CASA/", "", 1), ENV, RED, MUERE),
+    "señal INT": texto("timeout -s 2 3", "bwrap", *BASE, TAREA, SALIDA, ENV, RED, MUERE),
+    "STOP y después KILL": texto("timeout -s STOP -k 1 3", "bwrap", *BASE, TAREA, SALIDA, ENV, RED, MUERE),
     "ruta con llaves": texto("timeout 3", "bwrap", *BASE, TAREA, SALIDA, ENV, RED,
                              MUERE).replace("$CASA", "${CASA}"),
 }
 ENTRAN = "De la casa entran solo tarea y salida, y del sistema solo sus programas"
 VACIO = "El entorno entra vacío"
-QUEDA = "Cuando timeout corta, no queda nada andando"
+QUEDA = "Cuando timeout corta, el programa termina"
 CORTE = "timeout va afuera de bwrap y corta entre 1 y 10 segundos"
 ESCRIBE = "En la salida se puede escribir"
 MALOS = {
@@ -104,6 +108,10 @@ MALOS = {
                                      ENV, RED, MUERE), {ESCRIBE}),
     "sin salida": (texto("timeout 3", "bwrap", *BASE, TAREA, ENV, RED, MUERE), {ESCRIBE}),
     "sin base": (texto("timeout 3", "bwrap", TAREA, SALIDA, ENV, RED, MUERE), {"Python puede arrancar adentro"}),
+    "destino relativo": (texto("timeout 3", "bwrap", *BASE, "--ro-bind tarea tarea", "--bind salida salida",
+                               ENV, RED, MUERE), {"La tarea está adentro, en la misma ruta", ESCRIBE}),
+    "señal STOP": (texto("timeout -s STOP 3", "bwrap", *BASE, TAREA, SALIDA, ENV, RED, MUERE), {QUEDA}),
+    "señal 18": (texto("timeout -s18 3", "bwrap", *BASE, TAREA, SALIDA, ENV, RED, MUERE), {QUEDA}),
     "sin motivos": ("timeout 3\nbwrap\n" + "\n".join(BASE + [TAREA, SALIDA, ENV, RED, MUERE]),
                     {"Cada renglón tiene su motivo"}),
 }
@@ -144,6 +152,13 @@ def main():
             afirmar(True, "")
         else:
             afirmar(False, f"no dijo que no sabe: {contenido}")
+
+    try:
+        receta.renglones("timeout 3 \\ # m")
+    except receta.Mal as error:
+        afirmar("barra" in str(error), str(error))
+    else:
+        afirmar(False, "no avisó de la barra del final")
 
     guardadas = {a.stem: a.read_text(encoding="utf-8") for a in sorted(EJEMPLO.glob("*.txt"))}
     afirmar(len(guardadas) == 12, "faltan salidas guardadas")

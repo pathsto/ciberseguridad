@@ -26,6 +26,12 @@ VALORES = {"--unshare-user": 0, "--unshare-user-try": 0, "--unshare-ipc": 0, "--
            "--cap-drop": 1, "--argv0": 1, "--level-prefix": 0}
 
 
+SENALES = {"9": "KILL", "15": "TERM", "17": "CHLD", "18": "CONT", "19": "STOP", "20": "TSTP",
+           "21": "TTIN", "22": "TTOU", "23": "URG", "28": "WINCH"}
+# Estas señales, si el programa no hace nada especial, no lo terminan.
+NO_TERMINAN = ("0", "EXIT", "CHLD", "CLD", "CONT", "STOP", "TSTP", "TTIN", "TTOU", "URG", "WINCH")
+
+
 class NoSe(Exception):
     """Algo que puede estar bien, y que este programa no sabe juzgar."""
 
@@ -34,15 +40,23 @@ def adentro(ruta, carpeta):
     return ruta == carpeta or ruta.startswith(carpeta.rstrip("/") + "/")
 
 
-def normal(ruta):
+def normal(ruta, desde="/"):
+    """El origen sin / sale de casa/, donde se para correr.py; el destino cuelga de la raíz de adentro."""
     if not ruta.startswith("/"):
-        ruta = CASA + "/" + ruta  # correr.py arranca parado en casa/.
+        ruta = desde + "/" + ruta
     return posixpath.normpath("/" + ruta.lstrip("/"))
+
+
+def senal(nombre):
+    """El nombre de una señal, sin SIG y también si vino con su número de Linux."""
+    nombre = nombre.upper()
+    nombre = nombre[3:] if nombre.startswith("SIG") else nombre
+    return SENALES.get(nombre, nombre)
 
 
 def leer_timeout(partes):
     """Recibe lo que sigue a «timeout». Devuelve los datos y lo que sobra."""
-    datos = {"senal": "TERM", "foreground": False}
+    datos = {"senal": "TERM", "foreground": False, "remata": False}
     i = 0
     while i < len(partes) and partes[i].startswith("-"):
         nombre, igual, valor = partes[i].partition("=")
@@ -55,10 +69,14 @@ def leer_timeout(partes):
                 i += 1
                 valor = partes[i] if i < len(partes) else ""
             if nombre in ("-s", "--signal"):
-                datos["senal"] = valor.upper().replace("SIG", "").replace("9", "KILL")
+                datos["senal"] = senal(valor)
+            else:
+                datos["remata"] = bool(re.search(r"[1-9]", valor))
         elif re.fullmatch(r"-[sk].+", partes[i]):
             if partes[i][1] == "s":
-                datos["senal"] = partes[i][2:].upper().replace("SIG", "").replace("9", "KILL")
+                datos["senal"] = senal(partes[i][2:])
+            else:
+                datos["remata"] = bool(re.search(r"[1-9]", partes[i]))
         else:
             raise NoSe(f"no sé leer {partes[i]} en timeout")
         i += 1
@@ -119,7 +137,7 @@ def analizar(partes):
             raise NoSe(f"a {opcion} le falta algún valor: lleva {cuantos}")
         i += 1 + cuantos
         if opcion in MONTAJES:
-            e["ops"].append(("montar", normal(valores[0]), normal(valores[1]), MONTAJES[opcion]))
+            e["ops"].append(("montar", normal(valores[0], CASA), normal(valores[1]), MONTAJES[opcion]))
         elif opcion == "--symlink":
             e["ops"].append(("enlace", valores[0], normal(valores[1]), False))
         elif opcion in ("--tmpfs", "--proc", "--dev"):
@@ -187,13 +205,18 @@ def arranca(e):
 
 
 def corta(e):
-    """¿Queda algo andando cuando timeout corta?"""
+    """¿Termina el programa de adentro cuando timeout corta?"""
     if not e["timeout"] or not e["timeout"]["segundos"]:
         return False
+    ultima = e["timeout"]["senal"]
+    if ultima in NO_TERMINAN:
+        if not e["timeout"]["remata"]:
+            return False
+        ultima = "KILL"  # bwrap sigue vivo, así que -k llega a mandarla.
     if e["muere"]:
         return True
     # KILL a todo el grupo alcanza, si el programa sigue en el grupo de timeout.
-    return e["timeout"]["senal"] == "KILL" and not e["timeout"]["foreground"] and not e["sesion"]
+    return ultima == "KILL" and not e["timeout"]["foreground"] and not e["sesion"]
 
 
 def revisar(texto, casa_real=None):
@@ -246,8 +269,10 @@ def revisar(texto, casa_real=None):
     punto(1 <= segundos <= 10, "timeout va afuera de bwrap y corta entre 1 y 10 segundos",
           "timeout está adentro, al alcance del programa que tiene que cortar" if e["timeout_adentro"] and not e["timeout"]
           else "no hay un timeout antes de bwrap" if not e["timeout"] else f"la duración es de {segundos:g} segundos")
-    punto(corta(e), "Cuando timeout corta, no queda nada andando",
-          "timeout corta a bwrap, y el programa de adentro puede seguir" if e["timeout"] and segundos
+    punto(corta(e), "Cuando timeout corta, el programa termina",
+          f"la señal {e['timeout']['senal']} no termina a bwrap" if e["timeout"] and segundos
+          and e["timeout"]["senal"] in NO_TERMINAN and not e["timeout"]["remata"]
+          else "timeout corta a bwrap, y el programa de adentro puede seguir" if e["timeout"] and segundos
           else "nada corta el programa")
     if e["chdir"]:
         punto(e["chdir"] == "/" or donde(e, e["chdir"]) is not None or adentro(CASA, e["chdir"]),
@@ -255,7 +280,8 @@ def revisar(texto, casa_real=None):
 
     avisos = []
     if not e["pid"]:
-        avisos.append("sin --unshare-pid, el programa comparte los procesos de la máquina")
+        avisos.append("sin --unshare-pid, el programa comparte los procesos de la máquina, "
+                      "y si abrió otros, pueden seguir después del corte")
     if not e["sesion"]:
         avisos.append("sin --new-session, si lo corrés en una terminal, conserva el acceso a ella")
     if any(adentro(o, "/etc") for o, _ in montados):

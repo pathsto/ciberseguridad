@@ -42,6 +42,16 @@
       "para_que": "En inglés. Qué señal manda al cortar y por qué un programa puede ignorarla."
     },
     {
+      "ref": "pdeathsig-man",
+      "grupo": "base",
+      "para_que": "En inglés. El mecanismo de `--die-with-parent`, y por qué no alcanza a los programas que abre el código."
+    },
+    {
+      "ref": "pid-namespaces-man",
+      "grupo": "base",
+      "para_que": "En inglés. Qué les pasa a los demás procesos cuando muere el primero, que es lo que suma `--unshare-pid`."
+    },
+    {
       "ref": "owasp-agentes",
       "grupo": "base",
       "para_que": "En inglés. «Scoping Tools»: por qué una herramienta que corre cualquier comando necesita un límite afuera del modelo."
