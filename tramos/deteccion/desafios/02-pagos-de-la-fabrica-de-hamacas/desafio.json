@@ -1,0 +1,16 @@
+{
+  "id": "deteccion/desafio-02",
+  "titulo": "Reparar una regla que parece buena y mostrar qué sigue sin ver",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "archivos": ["regla.sql", "pruebas.py"],
+  "clases": ["deteccion/05", "deteccion/06", "deteccion/07", "deteccion/08"],
+  "objetivos": [
+    "1. Escribir casos que descubran cualquier regla que rompa uno de los siete requisitos (parte 1)",
+    "2. Reparar la regla para que los cumpla todos, con cualquier dato, y decir qué hace quien recibe el aviso (parte 2)",
+    "3. Decir qué se midió y qué no, sin prometer de más (parte 3)",
+    "4. Mostrar qué sigue sin verse, por equipo y por forma, y qué se hace con eso (parte 4)"
+  ],
+  "minutos": 180
+}
