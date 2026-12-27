@@ -1,0 +1,32 @@
+{
+  "original": "094d2673e29e",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a brewery, an agent finishes a task and writes: “I’ve let the supplier know”. The record the program keeps has the request to send the notice and, after it, a result: `{\"error\": \"dirección inexistente\"}` (no such address). What can you say?",
+      "opciones": [
+        "That the notice went out, because the agent confirms it at the end",
+        "That it tried to send the notice and the tool returned an error",
+        "That the agent never tried to let the supplier know"
+      ],
+      "explicacion": "That it tried and got an error. As in class 10 of Agent design and verification, the final message is written by the model; the record is kept by the program. The most common mistake is to go with the first because it sounds like a wrap-up. The third goes too far the other way: the request is recorded. Today you’re going to write a program that compares what’s claimed with what was saved."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a car park they search for openings of the barrier between 3 and 4, and none shows up. The barrier’s program also sends a signal every five minutes, whether or not there are openings. What do you look at to know whether that zero counts?",
+      "opciones": [
+        "Whether there were openings at 5, because that shows the barrier was working",
+        "Whether the search gives zero again when you repeat it",
+        "Whether all the signals for that hour are there"
+      ],
+      "explicacion": "The signals for that hour. As in class 1 of Detection and security operations, “there weren’t any” and “no data arrived” give the same empty search. Repeating it gives zero in both cases. That it was working at 5 doesn’t say what happened between 3 and 4. Today your program is going to make that check before accepting a “there weren’t any”."
+    },
+    "rep-3": {
+      "enunciado": "In Python, `ficha = {\"id\": \"K-3\", \"estado\": None}`. You want to know whether the dictionary has a field `turno`, without confusing that with a field that’s there and is `None`. What do you use?",
+      "opciones": [
+        "`\"turno\" in ficha`",
+        "`ficha.get(\"turno\") is None`",
+        "`ficha[\"turno\"] is None`"
+      ],
+      "explicacion": "`\"turno\" in ficha`, which asks about the key and gives `False`. The second is the most likely mistake: `get` returns `None` when the key is missing, so it gives the same for `turno`, which isn’t there, as for `estado`, which is there and is `None`. The third breaks with a `KeyError`. Today you’ll use it so as not to accept a citation of a field that doesn’t exist."
+    }
+  }
+}
