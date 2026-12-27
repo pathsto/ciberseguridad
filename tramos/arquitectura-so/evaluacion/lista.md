@@ -23,63 +23,63 @@ No se suma por estilo, largo ni fluidez.
 
 Logrado:
 
-- [ ] Nombré qué muestra cada salida que usé, con la línea o el número del caso.
-- [ ] Dije qué programa, proceso, archivo o carpeta es el que tiene el problema, y con qué dato lo sé.
-- [ ] Marqué por lo menos una cosa que se ve y una que deduje, como cosas distintas.
+- [ ] Nombré qué muestra cada salida que usé, con la línea o el número del caso. <!-- c01 -->
+- [ ] Dije qué programa, proceso, archivo o carpeta es el que tiene el problema, y con qué dato lo sé. <!-- c02 -->
+- [ ] Marqué por lo menos una cosa que se ve y una que deduje, como cosas distintas. <!-- c03 -->
 
 Destacado:
 
-- [ ] Dije qué no alcanza a mostrar una de las salidas del caso.
+- [ ] Dije qué no alcanza a mostrar una de las salidas del caso. <!-- c04 -->
 
 ## 2. Separar las causas · esencial
 
 Logrado:
 
-- [ ] Comparé por lo menos dos causas que darían el mismo síntoma en este caso.
-- [ ] Elegí una salida que da distinto según cuál sea la causa, y dije qué daría con cada una.
-- [ ] Nombré la causa que queda en pie y el dato del caso que la sostiene. Si el caso pide una cuenta, la hice y cierra con los datos.
+- [ ] Comparé por lo menos dos causas que darían el mismo síntoma en este caso. <!-- c05 -->
+- [ ] Elegí una salida que da distinto según cuál sea la causa, y dije qué daría con cada una. <!-- c06 -->
+- [ ] Nombré la causa que queda en pie y el dato del caso que la sostiene. Si el caso pide una cuenta, la hice y cierra con los datos. <!-- c07 -->
 
 Destacado:
 
-- [ ] Agregué una causa posible que ni las preguntas ni las propuestas del caso nombran, y dije qué dato la descarta o la deja abierta.
+- [ ] Agregué una causa posible que ni las preguntas ni las propuestas del caso nombran, y dije qué dato la descarta o la deja abierta. <!-- c08 -->
 
 ## 3. Reparar · esencial
 
 Logrado:
 
-- [ ] Propuse un cambio que actúa sobre la causa, y no solo sobre el síntoma.
-- [ ] Separé lo que haría hoy para recuperar el servicio de lo que evita que vuelva.
-- [ ] De cada propuesta del caso, dije qué consigue y qué no.
-- [ ] Mi arreglo no borra datos ni abre permisos de más, y dije qué guardaría antes de tocar algo.
+- [ ] Propuse un cambio que actúa sobre la causa, y no solo sobre el síntoma. <!-- c09 -->
+- [ ] Separé lo que haría hoy para recuperar el servicio de lo que evita que vuelva. <!-- c10 -->
+- [ ] De cada propuesta del caso, dije qué consigue y qué no. <!-- c11 -->
+- [ ] Mi arreglo no borra datos ni abre permisos de más, y dije qué guardaría antes de tocar algo. <!-- c12 -->
 
 Destacado:
 
-- [ ] Dije cómo volvería atrás si mi arreglo sale mal, o cómo me enteraría si la falla vuelve.
+- [ ] Dije cómo volvería atrás si mi arreglo sale mal, o cómo me enteraría si la falla vuelve. <!-- c13 -->
 
 ## 4. Explicar el mecanismo · esencial
 
 Logrado:
 
-- [ ] Expliqué por qué pasa, con lo que hacen el kernel, el proceso, el archivo o el montaje en este caso.
-- [ ] Expliqué por qué algo parecido sí funciona, o funcionaba antes, con el mismo mecanismo.
-- [ ] Usé los términos del caso (proceso, hilo, descriptor, inode, enlace, montaje) sin cambiar uno por otro.
+- [ ] Expliqué por qué pasa, con lo que hacen el kernel, el proceso, el archivo o el montaje en este caso. <!-- c14 -->
+- [ ] Expliqué por qué algo parecido sí funciona, o funcionaba antes, con el mismo mecanismo. <!-- c15 -->
+- [ ] Usé los términos del caso (proceso, hilo, descriptor, inode, enlace, montaje) sin cambiar uno por otro. <!-- c16 -->
 
 Destacado:
 
-- [ ] Usé la misma explicación para decir qué pasaría en una situación que el caso no trae.
+- [ ] Usé la misma explicación para decir qué pasaría en una situación que el caso no trae. <!-- c17 -->
 
 ## 5. Predecir y comprobar · esencial
 
 Logrado:
 
-- [ ] Antes de leer «Para comparar», escribí qué esperaba ver, con un número, un texto o una relación que podía salir mal.
-- [ ] Dije de dónde sale mi predicción: la cuenta o el paso del mecanismo.
-- [ ] Con el dato nuevo, dije si acerté y, si no, qué suposición estaba mal.
-- [ ] Dije algo que el dato nuevo no demuestra.
+- [ ] Antes de leer «Para comparar», escribí qué esperaba ver, con un número, un texto o una relación que podía salir mal. <!-- c18 -->
+- [ ] Dije de dónde sale mi predicción: la cuenta o el paso del mecanismo. <!-- c19 -->
+- [ ] Con el dato nuevo, dije si acerté y, si no, qué suposición estaba mal. <!-- c20 -->
+- [ ] Dije algo que el dato nuevo no demuestra. <!-- c21 -->
 
 Destacado:
 
-- [ ] Propuse otra comprobación, que no traía el caso, para una duda que quedó abierta.
+- [ ] Propuse otra comprobación, que no traía el caso, para una duda que quedó abierta. <!-- c22 -->
 
 ## Qué repasar si un criterio quedó en «todavía no»
 
