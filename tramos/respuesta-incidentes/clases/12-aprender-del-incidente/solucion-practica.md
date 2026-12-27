@@ -86,10 +86,10 @@ P8,5,El mensaje hubiera salido el 31 de octubre y no hubiera hecho falta esperar
 ```
 
 - **P1 y P7 no cambian ninguno.** La P7 suena más seria que la P1, y puede ser una buena idea por otro motivo. En este caso nadie usó esa contraseña.
-- **En la P2 también vale el 2.** El cartel del pedido 13 hubiera dicho que restaba una remera. El 4 es donde la diferencia importaba.
+- **En la P2 también valen el 2 y el 3.** El cartel del pedido 13 hubiera dicho que restaba una remera. Y el del 14, que el pedido venía de un correo de afuera: el renglón 3 se hubiera sabido el 31 de octubre, y no el 20 de noviembre. El 4 es donde la diferencia importaba.
 - **P5 cambia lo que se sabe, y no una espera.** Nadie miraba ese registro: el aviso llegó por teléfono. También vale el 16.
 - **P4 y P6 cambian el mismo renglón.** La P6 alcanza para que las direcciones dejen de cambiar sin cerrar la tienda. La P4 sirve para los casos en que pausar al agente no alcanza.
-- **Más adelante cambian otros.** Si en la P3 pusiste el 12, o en la P4 el 17, es cierto; el primero es el 11 y el 14.
+- **Más adelante cambian otros.** Si en la P3 pusiste el 12, o en la P4 el 17, es cierto; el primero es el 11 y el 14. En la P8 cambian todos los que siguen al 5, si Iván lee el mensaje y actúa.
 
 ## 6. Tres cambios
 

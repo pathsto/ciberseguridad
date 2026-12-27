@@ -138,7 +138,7 @@ Cada alerta trae `importancia`, de 1 a 3, según el inventario (3 es la más alt
    ¿Cuáles quedan en espera? Si las reales fueran N-07 y N-08, ¿qué pasa con cada una?
 2. Escribí tu regla en una frase, y qué deja para el final.
 3. Pasala a la función `regla`. Devuelve un valor, y **va primero la alerta que tiene el valor más chico**. Para que lo más alto vaya primero, poné un menos adelante. Para desempatar, devolvé varios valores entre paréntesis: se compara el primero y, si empatan, el siguiente. Por ejemplo, `return (alerta["equipo"], alerta["hora"])` ordena por el nombre del equipo, que no es una buena razón, y después por la hora. No puede usar `texto`.
-4. Corré `python3 revisar.py` hasta que diga «Todo bien». Acepta cualquier regla fija que no dependa del texto; no dice si te conviene.
+4. Corré `python3 revisar.py` hasta que diga «Todo bien». Acepta cualquier regla fija que no lea `texto`; no dice si te conviene.
 5. **Predecí** cuántas de las cuatro alertas reales del día 2 se atienden ese día. Después corré:
 
    ```sh

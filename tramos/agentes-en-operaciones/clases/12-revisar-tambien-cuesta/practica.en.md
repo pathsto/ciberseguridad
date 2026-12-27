@@ -1,5 +1,5 @@
 ---
-original: 07b52da80d82
+original: 09d1a09a3124
 ---
 # How many fit in a shift?
 
@@ -143,7 +143,7 @@ Each alert comes with `importancia` (importance), from 1 to 3, according to the 
    `correo` is email, `caja` is the cash desk and `recepcion` is reception. Which ones are left waiting? If the real ones were N-07 and N-08, what happens to each?
 2. Write your rule in one sentence, and what it leaves for last.
 3. Turn it into the function `regla`. It returns a value, and **the alert with the smallest value goes first**. For the highest to go first, put a minus sign in front. To break ties, return several values in parentheses: the first is compared and, if they tie, the next one. For example, `return (alerta["equipo"], alerta["hora"])` orders by the machine’s name, which isn’t a good reason, and then by time. It can’t use `texto`.
-4. Run `python3 revisar.py en` until it says “All good”. It accepts any fixed rule that doesn’t depend on the text; it doesn’t say whether it suits you.
+4. Run `python3 revisar.py en` until it says “All good”. It accepts any fixed rule that doesn’t read `texto`; it doesn’t say whether it suits you.
 5. **Predict** how many of the four real alerts of day 2 are handled that day. Then run:
 
    ```sh

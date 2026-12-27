@@ -117,7 +117,7 @@ Nahuel cuenta: «Un día no podía entrar a administrar desde la biblioteca. Pus
    python3 revisar.py reglas
    ```
 
-   Hay más de una corrección buena. El revisor mira qué llega y qué no, no cómo la escribiste.
+   Hay más de una corrección buena. El verificador mira qué llega y qué no, no cómo la escribiste.
 4. ¿Cuáles de las doce cambiaron? Escribí también qué habría que hacer con las conexiones de administración que ya estaban abiertas.
 
 **Para retomar:** guardá `trabajo/`.

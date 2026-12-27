@@ -27,7 +27,7 @@ PISTAS = {"comienzo": ("la primera hora en que la aplicación pudo leer o cambia
           "declaracion": ("cuando alguien dijo que era un incidente y lo dirigió", "when someone said it was an incident and led it"),
           "freno": ("cuando las direcciones dejaron de cambiar", "when the addresses stopped changing"), "vuelta": ("cuando la tienda volvió a vender", "when the shop was selling again")}
 # Por propuesta: los renglones donde se ve primero, y los de más adelante, que también cambian. Vacío: no cambia ninguno.
-CAMBIAN = {"P1": ((), ()), "P2": ((2, 4), (5,)), "P3": ((11,), (12, 13)), "P4": ((14,), (15, 17, 18)), "P5": ((6, 16), ()), "P6": ((14,), (15, 17, 18)), "P7": ((), ()), "P8": ((5,), tuple(range(6, 20)))}
+CAMBIAN = {"P1": ((), ()), "P2": ((2, 3, 4), tuple(range(5, 20))), "P3": ((11,), tuple(range(12, 20))), "P4": ((14,), (15, 17, 18, 19)), "P5": ((6, 16), ()), "P6": ((14,), (15, 17, 18, 19)), "P7": ((), ()), "P8": ((5,), tuple(range(6, 20)))}
 PISTA_P = {"P1": ("¿qué se ve distinto en ese renglón, si la pantalla muestra lo mismo?", "what looks different in that row, if the screen shows the same thing?"),
            "P2": ("buscá dónde se usó esa pantalla con el pedido de la aplicación", "look for where that screen was used with the app's request"),
            "P3": ("buscá dónde hizo falta un teléfono", "look for where a phone number was needed"),

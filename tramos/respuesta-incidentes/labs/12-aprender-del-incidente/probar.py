@@ -174,7 +174,7 @@ def formas():
         con_cambio("fallas", "fallas.csv", "no está,Nadie figura para pausar a asistente-tienda", f"no está,{a}", no_dice=["mirá   "])
 
     # Cada propuesta con cada renglón: valen solo los que cambian, y ninguno no vale para las que cambian algo.
-    valen = {"P1": set(), "P2": {2, 4, 5}, "P3": {11, 12, 13}, "P4": {14, 15, 17, 18}, "P5": {6, 16}, "P6": {14, 15, 17, 18}, "P7": set(), "P8": set(range(5, 20))}
+    valen = {"P1": set(), "P2": set(range(2, 20)), "P3": set(range(11, 20)), "P4": {14, 15, 17, 18, 19}, "P5": {6, 16}, "P6": {14, 15, 17, 18, 19}, "P7": set(), "P8": set(range(5, 20))}
     publicadas = {f["propuesta"]: f for f in csv.DictReader(io.StringIO((copia / "solucion/pasadas.csv").read_text(encoding="utf-8")))}
     for p, renglones in valen.items():
         for r in ["ninguno", *range(1, 20)]:

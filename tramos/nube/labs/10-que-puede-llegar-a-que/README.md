@@ -44,11 +44,11 @@ Al final de `correr` y de `probar` podés preguntar «¿y si…?» sin cambiar n
 
 Las tablas se separan con coma o con punto y coma. Si un texto lleva comas, va entre comillas dobles.
 
-- **`predicciones.csv` y `astillero.csv`:** `resultado` lleva `llega`, `falta dirección pública`, `falta ruta` o `falta permiso`. `regla` lleva la que decide, como `r-3`, o `ninguna`. Si tu predicción no coincide, no la cambies: con algo escrito en `explicacion`, el revisor la da por explicada.
+- **`predicciones.csv` y `astillero.csv`:** `resultado` lleva `llega`, `falta dirección pública`, `falta ruta` o `falta permiso`. `regla` lleva la que decide, como `r-3`, o `ninguna`. Si tu predicción no coincide, no la cambies: con algo escrito en `explicacion`, el verificador la da por explicada.
 - **`casos.csv`:** `resuelve` lleva `red`, `política` o `las dos`, y `porque` no puede quedar vacío. Acá sí tiene que coincidir.
 - **`reglas.json`:** podés borrar, cambiar o sumar reglas, con los mismos campos. `sentido` es `entrada` o `salida`; `accion`, `permitir` o `rechazar`; `prioridad`, un número de 0 a 65535. `aplica_a` y `otra_punta` llevan `todas`, `grupo:X`, `identidad:X` o un rango. `puertos` es `"todos"` o una lista, como `[22]`.
 
-El revisor no lee `porque` ni `explicacion`: mira que no estén vacíos donde hacen falta, y eso lo comparás vos con la solución.
+El verificador no lee `porque` ni `explicacion`: mira que no estén vacíos donde hacen falta, y eso lo comparás vos con la solución.
 
 ## Qué hace, y qué no
 

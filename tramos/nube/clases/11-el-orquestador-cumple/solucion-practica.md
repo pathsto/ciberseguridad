@@ -176,7 +176,7 @@ Nuestro filtro es un recorte. El de Kubernetes mira más campos, y en `runAsNonR
 **Mañana, en este orden:**
 
 1. **El archivo**, con la imagen 5. Es un renglón, y hasta que se cambie, cualquier reemplazo vuelve a mostrar teléfonos. Las copias que corren ya tienen la 5.
-2. **`prensa` a otro espacio**, con la misma tarea y sin `clave-cobros` al lado. Se saca su atadura de `funciones`.
+2. **`prensa` a otro espacio**, con la misma tarea y sin `clave-cobros` al lado. Se saca su atadura de `funciones`. Y en el espacio nuevo se exige el perfil Restricted completo: el filtro de cuatro campos deja pasar una carpeta de la máquina.
 3. **Cambiar `clave-cobros`** por una nueva.
 
 Empezar por `prensa` también se defiende: una clave de cobros vale mucho, y las copias hoy están bien. Lo que no se sostiene es dejar alguno de los dos para otro mes.

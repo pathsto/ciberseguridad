@@ -1,5 +1,5 @@
 ---
-original: f5aac36590af
+original: deb71cb12440
 ---
 # Solution: the folder that didn't work that day
 
@@ -89,10 +89,10 @@ P8,5,The message would have gone out on 31 October and there would have been no 
 ```
 
 - **P1 and P7 don't change any.** P7 sounds more serious than P1, and it may be a good idea for another reason. In this case nobody used that password.
-- **For P2, row 2 is valid too.** The notice for request 13 would have said it took one T-shirt off the stock. Row 4 is where the difference mattered.
+- **For P2, rows 2 and 3 are valid too.** The notice for request 13 would have said it took one T-shirt off the stock. And the one for request 14, that it came from an email from outside: row 3 would have been known on 31 October, not on 20 November. Row 4 is where the difference mattered.
 - **P5 changes what is known, and not a wait.** Nobody was looking at that log: the report came by phone. Row 16 is valid too.
 - **P4 and P6 change the same row.** P6 is enough for the addresses to stop changing without shutting the shop. P4 is for the cases where pausing the agent isn't enough.
-- **Others change further down.** If you put 12 for P3, or 17 for P4, it is true; the first ones are 11 and 14.
+- **Others change further down.** If you put 12 for P3, or 17 for P4, it is true; the first ones are 11 and 14. For P8, all the rows after 5 change, if Iván reads the message and acts on it.
 
 ## 6. Three changes
 

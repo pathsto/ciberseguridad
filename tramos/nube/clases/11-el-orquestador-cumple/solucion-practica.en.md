@@ -1,5 +1,5 @@
 ---
-original: bb495e5623a5
+original: 81768e1b4b77
 ---
 # Solution: three copies, five accounts and six files
 
@@ -179,7 +179,7 @@ Our filter is cut down. The Kubernetes one looks at more fields, and in `runAsNo
 **Tomorrow, in this order:**
 
 1. **The file**, with image 5. It is one line, and until it is changed, any replacement shows phone numbers again. The running copies already have 5.
-2. **`prensa` to another namespace**, with the same task and without `clave-cobros` next to it. Its binding in `funciones` is removed.
+2. **`prensa` to another namespace**, with the same task and without `clave-cobros` next to it. Its binding in `funciones` is removed. And the new namespace demands the full Restricted profile: the four-field filter lets a folder of the machine through.
 3. **Change `clave-cobros`** for a new one.
 
 Starting with `prensa` can also be defended: a payments key is worth a lot, and the copies are fine today. What doesn't hold is leaving either of the two for another month.

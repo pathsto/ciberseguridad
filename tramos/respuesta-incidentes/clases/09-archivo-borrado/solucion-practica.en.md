@@ -1,5 +1,5 @@
 ---
-original: 41e9464b5b96
+original: 1bab7013cdec
 ---
 # Solution: the studio's floppy disk
 
@@ -94,7 +94,7 @@ This part is done.
 
   What follows is the beginning of entry 5. It reads straight on, and that is the danger.
 - **5** is the same as the original.
-- **6** is 512 bytes, and its entry says 1,344. It is a piece of `GRILLA.TXT` (the programme schedule), from Thursday morning on. There isn't a single letter of the agreement (`CONVENIO`). Nor was a remnant left in the part of its last cluster that `GRILLA.TXT` didn't fill: `xxd -s 24922 -l 166 trabajo/copia.img` shows only zeros.
+- **6** is 512 bytes, and its entry says 1,344. It is a piece of `GRILLA.TXT` (the programme schedule), from Thursday morning on. There isn't a single letter of the agreement (`CONVENIO`). Nor was a remnant left in the part of its last cluster that `GRILLA.TXT` didn't fill: `xxd -s 24922 -l 166 trabajo/copia.img` shows only zeros. None could be left: the agreement had 320 bytes in that cluster, if it was in clusters in a row, and `GRILLA.TXT` takes up 346.
 - **`istat` for 4** shows sectors 36 to 39, 42 and 43: clusters 5 to 8, 11 and 12. It isn't where the file was. It is what `icat` reads today: it skips 9 and 10, which are in use, and makes up the size with 11 and 12, which belonged to entry 5.
 
 Clusters 5 to 8 have the first 2,048 bytes of the list: 55 whole members and one cut off.

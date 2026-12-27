@@ -91,7 +91,7 @@ Esta parte está.
 
   Lo que sigue es el comienzo de la entrada 5. Se lee de corrido, y ese es el peligro.
 - **El 5** es igual al original.
-- **El 6** mide 512 bytes, y su entrada dice 1.344. Es un pedazo de `GRILLA.TXT`, desde el jueves a la mañana. Del convenio no hay ni una letra. Tampoco quedó un resto en lo que `GRILLA.TXT` no llenó de su último cluster: con `xxd -s 24922 -l 166 trabajo/copia.img` se ven solo ceros.
+- **El 6** mide 512 bytes, y su entrada dice 1.344. Es un pedazo de `GRILLA.TXT`, desde el jueves a la mañana. Del convenio no hay ni una letra. Tampoco quedó un resto en lo que `GRILLA.TXT` no llenó de su último cluster: con `xxd -s 24922 -l 166 trabajo/copia.img` se ven solo ceros. No podía quedar: del convenio había 320 bytes en ese cluster, si estaba en clusters seguidos, y `GRILLA.TXT` ocupa 346.
 - **`istat` de la 4** muestra los sectores 36 a 39, 42 y 43: los clusters 5 a 8, 11 y 12. No es dónde estaba el archivo. Es lo que `icat` lee hoy: saltea el 9 y el 10, que están ocupados, y completa con el 11 y el 12, que eran de la entrada 5.
 
 Los clusters 5 a 8 tienen los primeros 2.048 bytes de la lista: 55 socios enteros y uno cortado.
