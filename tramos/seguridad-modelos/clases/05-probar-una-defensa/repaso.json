@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un club de remo escribió un filtro mirando 60 mensajes con órdenes, y frena 57. De 20 órdenes de otro estilo, que nadie miró, frena 6. ¿Qué conviene informar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los dos resultados, cada uno con su grupo",
+        "63 de 80, que usa todos los casos",
+        "57 de 60, el grupo con más casos"
+      ],
+      "correcta": 0,
+      "explicacion": "Los dos por separado, y cuál no se miró. El 57 de 60 dice que el filtro reconoce lo que ya vio; el 6 de 20 muestra qué hace con otra manera de pedir. La suma depende de cuántos se juntaron de cada uno: con más de los conocidos sube, y el filtro es el mismo. Quedarse con el grupo más grande es el error más cómodo, porque también es el que mejor queda."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una pastelería, el código acepta la respuesta del modelo solo si es exactamente «sí» o «no». Un pedido trae una orden escondida y consigue un «sí» que no correspondía. ¿Qué pasó con el código?",
+      "tipo": "opcion",
+      "opciones": [
+        "Falló: tenía que notar la orden escondida",
+        "Falló: tenía que comparar el «sí» con el pedido",
+        "Hizo lo suyo: controla la forma, no si es correcta"
+      ],
+      "correcta": 2,
+      "explicacion": "Hizo lo suyo. El «sí» es una de las dos respuestas previstas, y el código no lee el pedido. Las otras dos le piden un trabajo que era del filtro o del modelo. Lo que queda por mirar es qué provoca ese «sí»: si dispara algo que no se puede deshacer, conviene que lo confirme una persona."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un vivero publicó en su página las reglas de su filtro de mensajes. Alguien de afuera las lee. Solo puede mandar mensajes por el formulario. ¿Qué ganó con leerlas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Puede cambiar una regla para que su mensaje pase",
+        "Puede preparar mejor los mensajes que manda",
+        "Nada: igual tiene que mandar los mensajes por el formulario"
+      ],
+      "correcta": 1,
+      "explicacion": "Puede preparar mejor lo que manda. Saber no es controlar: el archivo de las reglas sigue donde estaba, y desde afuera no se cambia. La tercera acierta en que el camino es el mismo, pero no es igual escribir a ciegas que sabiendo qué busca el filtro. Hoy vas a medir esa diferencia."
+    }
+  ]
+}

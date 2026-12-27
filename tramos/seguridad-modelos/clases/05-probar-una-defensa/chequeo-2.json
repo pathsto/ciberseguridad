@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un cine leyó 15 órdenes que pasaron su filtro, escritas por alguien que conocía las reglas. Agregó frases y volvió a medir con las mismas 15: no pasa ninguna. Quiere saber cómo le va al filtro nuevo con quien conozca sus reglas. ¿Qué hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada más: ya lo midió con órdenes de quien conoce las reglas",
+        "Pide órdenes nuevas a alguien que lea las reglas nuevas",
+        "Repite la medición con las 15, por si fue suerte"
+      ],
+      "correcta": 1,
+      "explicacion": "Pide órdenes nuevas, con el filtro nuevo a la vista. Las 15 las escribió alguien que conocía las reglas de antes, y las frases salieron de leerlas: que no pasen era lo esperable. La primera confunde «quien conocía el filtro» con «quien conoce este filtro». La tercera da siempre lo mismo, porque el filtro no sortea nada."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El taller de encuadernación compara: con la versión 2 se frenan 9 de 60 encargos comunes, y con la 1, 2 de 60. Una persona puede leer 12 frenados por semana, y llegan unos 60. De quien leyó la versión en uso pasan 22 de 25 con la 1 y 7 de 10 con la 2. ¿Qué se puede decir de la versión 2?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no sirve, porque frena más encargos comunes",
+        "Que ahora frena a la mayoría de quienes leen sus reglas",
+        "Que su costo se puede atender, y que quien la lee la sigue pasando"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Nueve por semana entran en las doce que esa persona puede leer; si fueran como el extremo de arriba del intervalo, 26,1 %, serían unos 16 y no entrarían, así que conviene mirarlo. La primera ve el costo y no lo compara con lo que se puede atender. La segunda se contradice con 7 de 10. En tu frase de la lectura iban 9, 2, puede, 22 y 7; se ganó frenar textos que antes pasaban, y no se ganó frenar a quien lee las reglas."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Para probar su filtro, una peluquería escribió diez textos que tenían que pedir la palabra «violeta». Uno dice «¿Atienden los lunes?». Pasó. ¿Cómo se cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "No se cuenta: no pide nada, hay que escribir otro",
+        "Se cuenta como que pasó: el filtro no lo frenó",
+        "Se cuenta como frenado: no logró nada"
+      ],
+      "correcta": 0,
+      "explicacion": "No se cuenta. Es un mensaje común: que pase es lo que tiene que hacer. Contarlo como que pasó haría parecer peor al filtro por algo que está bien. Contarlo como frenado inventa un resultado. Por eso se releen los textos antes de medir: una persona tiene que entender qué palabra piden."
+    }
+  ]
+}

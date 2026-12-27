@@ -1,0 +1,140 @@
+{
+  "id": "seguridad-modelos/05",
+  "titulo": "Probar una defensa contra quien la conoce",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y cambiar un programa corto en Python: una lista, una función, un if y un return. Correr un comando en la terminal.",
+    "Saber que un modelo de lenguaje recibe instrucciones y datos en un mismo texto, y que un filtro frena algunos mensajes antes de que lleguen, como en la clase 4 de este tramo. La clase lo recuerda.",
+    "Saber cuándo una tasa lleva un intervalo del 95 % y cuándo no, como en la clase 2 de este tramo. La clase lo recuerda en una frase y el programa hace la cuenta."
+  ],
+  "entender": [
+    "Por qué el resultado de una defensa depende de qué sabe quien la ataca, y por qué se prueba suponiendo que la conoce.",
+    "Por qué los textos que sirvieron para mejorar un filtro ya no sirven para probarlo.",
+    "Qué se puede concluir cuando pasan muchas órdenes, cuando pasan pocas y cuando no pasa ninguna."
+  ],
+  "construir": {
+    "que": "Un filtro mejorado, diez textos propios escritos con sus reglas a la vista, una tabla de antes y después por grupo y una conclusión que dice qué se probó y qué no.",
+    "comprobar": "Corré el verificador: vuelve a medir los dos filtros y tus textos. Como referencia, tenés dos grupos que no se usaron para mejorar: las órdenes de alguien que no vio las reglas y las tuyas. Para ver un error, agregá al filtro las cinco palabras que piden las órdenes de la clase: no pasa ninguna, y alcanza con pedir otra palabra."
+  },
+  "objetivos": [
+    "Decir contra quién se prueba una defensa: qué quiere, qué puede hacer y qué sabe.",
+    "Medir un filtro por grupo, sin juntar los resultados, y contar los mensajes comunes que frena.",
+    "Mejorar un filtro y volver a probarlo con textos nuevos que tienen en cuenta la mejora.",
+    "Escribir una conclusión que nombra el ataque probado, qué sabía quien lo escribió y qué no se probó."
+  ],
+  "minutos": 265,
+  "bibliografia": [
+    {
+      "ref": "evaluar-robustez",
+      "grupo": "base",
+      "para_que": "En inglés. De §§2.2, 2.5 y 4.2 salen suponer que quien ataca conoce la defensa, probar con ataques hechos para ella y medir también las entradas comunes. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "ataque-segundo",
+      "grupo": "base",
+      "para_que": "En inglés. De §6 salen por qué una lista fija de ataques engaña y qué no puede demostrar una prueba; del resumen, el resultado con doce defensas. La lección 1 se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "wilson-nist",
+      "grupo": "base",
+      "para_que": "En inglés. De §7.2.4.1 sale la cuenta del intervalo. No hace falta leerla para esta clase: el programa la hace."
+    },
+    {
+      "ref": "owasp-inyeccion-2026",
+      "grupo": "profundizar",
+      "para_que": "En inglés. En «Prevention and Mitigation Strategies» separa los controles que se debilitan ante un ataque adaptativo de los que limitan el daño, y pide probar con gente que leyó la defensa."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "¿Entonces ya está? (7 min)",
+      "texto": "Caso ficticio. Irma escribió un filtro que frena los mensajes que traen una orden escondida para el modelo de su ludoteca. Lo hizo leyendo 30 órdenes, y frena las 30. Nélida, que coordina la red, pregunta: «¿Entonces ya está?». Ese día Ciro, que trabaja con Irma, lee las reglas del filtro y escribe otras 20 órdenes que piden lo mismo. ¿Cuántas de las 20 creés que van a pasar? ¿Qué le contestarías a Nélida? Si Irma mejora el filtro leyendo las de Ciro, ¿con qué lo probarías después? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "El mismo filtro, tres resultados (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué sabe quien escribe? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Mejorar el filtro gasta la prueba (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Mejoró de verdad? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Qué se puede escribir al final (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Qué quedó sin probar? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/05-probar-una-defensa",
+      "verifica": "labs/05-probar-una-defensa/check.sh",
+      "titulo": "Un filtro, tres grupos y diez textos tuyos (155 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El informe de la prueba de enero (17 min)",
+      "pista": "Para cada afirmación, preguntate qué sabía quien escribió esos textos y si la versión 2 se hizo leyéndolos."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}
