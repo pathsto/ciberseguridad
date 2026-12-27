@@ -1,0 +1,32 @@
+{
+  "original": "982d4de6f1fe",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At an astronomy club, the cloud audit log records changes, and reads are turned off. Someone looks for who read the members' list on Tuesday and finds nothing. What can they write?",
+      "opciones": [
+        "That nobody read it on Tuesday",
+        "That it can't be known with that log",
+        "That someone read it and erased their trail"
+      ],
+      "explicacion": "That it can't be known. That log doesn't record reads, so it was going to be empty whatever had happened. The most likely mistake is the first one: taking a silence for a “no”. It is from class 7 of this stage, and today you will read another silence."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. The program that publishes a cinema's listings turns on machines in the cloud. Its task needs one small machine in a single region. Today it can turn on any kind, in all of them. Which change trims the permission without stopping the task?",
+      "opciones": [
+        "Let it turn on only small machines, and only in that region",
+        "Take away the permission to turn on, and leave the one to look",
+        "Leave it as it is, and ask it to use a single region"
+      ],
+      "explicacion": "Limit what and where. The task goes on, and if someone uses that credential they can't turn on large machines in another region. The second one stops the task. The third is a request, not a limit. It is from class 3 of this stage: you test what has to work and what doesn't."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. The key used by a print shop's program was left published on the internet. The cloud provider looks after its buildings and its machines. Whose job is it to revoke that key?",
+      "opciones": [
+        "The provider's, because the key belongs to its cloud",
+        "Nobody's, if it hasn't been used yet",
+        "The print shop's, which decides who gets in"
+      ],
+      "explicacion": "The print shop's. Who gets in and with which key is on the side of whoever hires the service, in any service. Its not having been used doesn't make it safe. A provider can warn or block something, and that doesn't replace this job. It is from class 1 of this stage. Whatever another person spends with that key shows up in the same account."
+    }
+  }
+}

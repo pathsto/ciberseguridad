@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un acuario, el correo sube 8 créditos el jueves. El único renglón cerca dice: «Miércoles. Pregunté cuánto costaría mandar el boletín a todas las escuelas». ¿Cómo queda la suba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cerrada: habla del mismo servicio y de un día antes",
+        "Abierta: nadie anotó que se haya mandado",
+        "Cerrada, si 8 créditos es lo que costaba el boletín"
+      ],
+      "correcta": 1,
+      "explicacion": "Abierta. El renglón dice que se preguntó un precio, no que se mandó algo. El tercero es el más tentador: que la cuenta dé hace más creíble la explicación, y sigue faltando que alguien lo haya hecho. Se busca la lista de envíos del jueves: a quién, con qué texto y con qué clave."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El gasto del modelo de un agente sube al triple. Hay dos explicaciones: más gente hizo consultas, o alguien copió la clave y la usa desde otro programa. ¿Qué dato las separa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuántos créditos por día subió el gasto del modelo, y desde qué fecha",
+        "Si el gasto de otros servicios también cambió",
+        "Cuántas consultas atendió el agente, y cuántas llamadas recibió el modelo"
+      ],
+      "correcta": 2,
+      "explicacion": "Comparar las consultas con las llamadas. Si hubo tres veces más consultas, la primera explicación se sostiene. Si las consultas son las de siempre y las llamadas se triplicaron, hay llamadas que no salen de ahí. El monto sale igual con las dos. Lo de otros servicios puede cambiar por cualquier motivo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En una nube, el gasto de cada día llega al día siguiente a las 14:00. Un programa empieza a gastar de más el sábado a las 10:00. ¿Cuánto lleva gastando, como mínimo, cuando suena el primer aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "28 horas",
+        "4 horas",
+        "24 horas"
+      ],
+      "correcta": 0,
+      "explicacion": "28 horas: de las 10:00 del sábado a las 14:00 del domingo. El segundo cuenta solo la diferencia de hora y olvida el día entero. Por eso un aviso de gasto no sirve para frenar algo rápido: eso lo hace un tope en el programa que gasta."
+    }
+  ]
+}
