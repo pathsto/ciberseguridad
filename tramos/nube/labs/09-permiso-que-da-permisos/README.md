@@ -51,7 +51,7 @@ Se separan con coma o con punto y coma. Si un texto lleva comas, va entre comill
 
 Lee `Effect`, `Principal`, `Action` y `Resource` con `*` y `?`, y las condiciones `StringEquals`, `StringLike`, `StringNotEquals`, `ArnEquals` y `ArnLike`, dentro de una sola cuenta. Ante otra cosa contesta «no lo puedo evaluar» y dice en qué línea.
 
-Busca **cinco pasos**: tomar un rol, abrir su confianza, crear una clave de otra identidad, crear una máquina con un rol, y escribir permisos. En una cuenta real hay más: otros servicios que también reciben un rol, grupos, políticas compartidas, contraseñas de la consola, o entrar a una máquina que ya está andando. Tampoco lee políticas de los depósitos; en este caso no tienen. Y sigue a una identidad por vez: no ve lo que harían dos personas de acuerdo.
+Busca **cinco pasos**: tomar un rol, abrir su confianza, crear una clave de otra identidad, crear una máquina con un rol, y escribir permisos. En una cuenta real hay más: otros servicios que también reciben un rol, grupos, políticas compartidas, contraseñas de la consola, o entrar a una máquina que ya está andando. Tampoco lee políticas de los depósitos; en este caso no tienen. Y sigue a una identidad por vez: no ve lo que harían dos personas de acuerdo. Da por hecho que cada rol que confía en EC2 ya está en un *instance profile*, el envoltorio con el que AWS se lo pone a una máquina; la consola lo crea sola.
 
 Por eso «no» quiere decir «no llega con estos cinco pasos». Es para estudiar: no lo uses para decidir sobre una cuenta real.
 

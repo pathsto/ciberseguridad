@@ -1,5 +1,5 @@
 ---
-original: e0764661918d
+original: b7b558d8a75d
 ---
 # Drawing, walking and cutting (165 min)
 
@@ -62,7 +62,7 @@ The buckets have no policy of their own, and these are all the identities in the
    | --- | --- |
    | `from`, `to` | The identities, such as `user/teo`. In **write**, `to` takes `any permission` |
    | `step` | `take`, `open`, `key`, `machine` or `write` |
-   | `lines` | The `Sid` that allows it, which is the line's name. In **take** it is the trust policy's. In **machine** there are two, those of whoever creates it |
+   | `lines` | The `Sid` that allows it, which is the line's name. In **take** it is the trust policy's. In **machine** there are two, those of whoever creates it, separated by a space: `LineOne LineTwo` |
 
    **Write** goes in only if the identity can change its own permissions. You don't need to copy Nahuel's.
 4. **Before checking**, look at the drawing and complete `trabajo/llega.csv`: for each identity, does it reach the loans? `reaches` takes `directly`, `by steps` or `no`. If it is by steps, `path` takes the identities in order, such as `user/a > role/b`. `mantenimiento` isn't on the list because nobody starts there.
@@ -82,7 +82,7 @@ Ten identities fit on a sheet. An account can have hundreds, and there you walk 
 
 | Gap | Function | What it has to do |
 | --- | --- | --- |
-| 1 | `puede_maquina(nube, quien, rol)` | Return `True` only if the three things of the **machine** step are met |
+| 1 | `puede_maquina(nube, quien, rol)` | Return `True` if the three things of the **machine** step are met, and `False` if any is missing |
 | 2 | `recorrer(nube, inicio)` | Inside the `for`: if `hacia` isn't in `caminos`, store its steps and add it to `pendientes` |
 | 3 | `camino_a(nube, inicio, accion, recurso)` | Look at each identity reached. If one can make that request, return its steps. If none can, let it go on to the `return` that is already there |
 

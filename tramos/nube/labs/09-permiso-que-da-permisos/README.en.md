@@ -1,5 +1,5 @@
 ---
-original: 8675aceda653
+original: 77d5bc263710
 ---
 # Who can get this far?
 
@@ -54,7 +54,7 @@ They are separated with commas or semicolons. If a text has commas, it goes in d
 
 It reads `Effect`, `Principal`, `Action` and `Resource` with `*` and `?`, and the conditions `StringEquals`, `StringLike`, `StringNotEquals`, `ArnEquals` and `ArnLike`, within a single account. For anything else it answers “I can't evaluate this” and says on which line.
 
-It looks for **five steps**: taking a role, opening its trust policy, creating a key for another identity, creating a machine with a role, and writing permissions. In a real account there are more: other services that also receive a role, groups, shared policies, console passwords, or getting into a machine that is already running. It doesn't read bucket policies either; in this case there are none. And it follows one identity at a time: it doesn't see what two people could do by agreement.
+It looks for **five steps**: taking a role, opening its trust policy, creating a key for another identity, creating a machine with a role, and writing permissions. In a real account there are more: other services that also receive a role, groups, shared policies, console passwords, or getting into a machine that is already running. It doesn't read bucket policies either; in this case there are none. And it follows one identity at a time: it doesn't see what two people could do by agreement. It assumes that every role that trusts EC2 is already in an *instance profile*, the wrapper AWS uses to attach it to a machine; the console creates it for you.
 
 That is why “no” means “it doesn't get there with these five steps”. It is for studying: don't use it to decide about a real account.
 

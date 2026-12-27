@@ -61,7 +61,7 @@ Los depósitos no tienen política propia, y estas son todas las identidades de 
    | --- | --- |
    | `desde`, `hacia` | Las identidades, como `user/teo`. En **escribir**, `hacia` lleva `cualquier permiso` |
    | `paso` | `tomar`, `abrir`, `clave`, `maquina` o `escribir` |
-   | `lineas` | El `Sid` que lo permite, que es el nombre de la línea. En **tomar** es el de la confianza. En **maquina** van dos, los de quien la crea |
+   | `lineas` | El `Sid` que lo permite, que es el nombre de la línea. En **tomar** es el de la confianza. En **maquina** van dos, los de quien la crea, separados con un espacio: `LineaUno LineaDos` |
 
    **Escribir** va solo si la identidad puede cambiar sus propios permisos. La de Nahuel no hace falta pasarla.
 4. **Antes de revisar**, mirá el dibujo y completá `trabajo/llega.csv`: para cada identidad, ¿llega a los préstamos? En `llega` va `directo`, `por pasos` o `no`. Si es por pasos, en `camino` van las identidades en orden, como `user/a > role/b`. `mantenimiento` no está en la lista porque nadie empieza ahí.
@@ -81,7 +81,7 @@ Diez identidades entran en una hoja. Una cuenta puede tener cientos, y ahí se r
 
 | Hueco | Función | Qué tiene que hacer |
 | --- | --- | --- |
-| 1 | `puede_maquina(nube, quien, rol)` | Devolver `True` solo si se cumplen las tres cosas del paso **maquina** |
+| 1 | `puede_maquina(nube, quien, rol)` | Devolver `True` si se cumplen las tres cosas del paso **maquina**, y `False` si falta alguna |
 | 2 | `recorrer(nube, inicio)` | Adentro del `for`: si `hacia` no está en `caminos`, guardar sus pasos y sumarla a `pendientes` |
 | 3 | `camino_a(nube, inicio, accion, recurso)` | Mirar cada identidad alcanzada. Si una puede hacer ese pedido, devolver sus pasos. Si ninguna puede, dejar que siga hasta el `return` que ya está |
 
