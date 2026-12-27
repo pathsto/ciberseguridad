@@ -1,0 +1,32 @@
+{
+  "original": "dd189460bd8c",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A school library's program can touch every file. They want to leave it only what it needs. The log for the last month says it read two folders. What should they use to decide which permissions it keeps?",
+      "opciones": [
+        "The month's log: what it didn't use is unnecessary",
+        "A year's log, which shows more cases",
+        "Its written task, including what it rarely does"
+      ],
+      "explicacion": "The written task. The log counts what happened, not what is needed. A year shows more, and has the same two problems: something used only in an emergency may be missing, and something used by mistake may be there. The log is useful for asking the task questions."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The task of «etiquetas» (labels) is to print the prices in `productos/`, and nothing else. The log shows it read `sueldos/` (salaries) three times this month. What do you do with that permission?",
+      "opciones": [
+        "Leave it, because if it uses it, it needs it",
+        "Remove it, and find out why it asked for it",
+        "Leave it for reading only, which changes nothing"
+      ],
+      "explicacion": "Remove it and find out. The task doesn't mention the salaries. Using it doesn't justify it: it may be a mistake or something worse. Finding out matters, because if the task was incomplete it is corrected there, and then the permission is given. Leaving it “for reading only” leaves the salaries in the program's sight."
+    },
+    "c1-3": {
+      "enunciado": "A policy has two rules, in this order. The first allows reading everything in `actas/` (minutes). The second, a `Deny`, forbids any action on `actas/reservadas/` (confidential). A request arrives to read `actas/reservadas/mayo.pdf`. What happens?",
+      "opciones": [
+        "It is rejected, because the matching prohibition wins",
+        "It is allowed, because the first rule matches and comes first",
+        "It is allowed, because reading doesn't change the file"
+      ],
+      "explicacion": "It is rejected. Both rules reach the request, and a `Deny` that matches always wins. The most likely mistake is to read the rules from top to bottom and stop at the first one. The order doesn't decide."
+    }
+  }
+}

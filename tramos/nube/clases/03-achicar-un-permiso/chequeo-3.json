@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un teatro achicó el permiso de un programa. Su tabla tiene ocho filas, todas de «permitido», y las ocho dan bien. ¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la política nueva da solo lo necesario",
+        "Que el programa puede hacer esas ocho cosas",
+        "Que la política nueva es más chica que la anterior"
+      ],
+      "correcta": 1,
+      "explicacion": "Que puede hacer esas ocho cosas. Un permiso para todo también pasa esas filas. El error más probable es el primero: «todo bien» suena a que no sobra nada, y para eso hacen falta filas de «rechazado»."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un programa puede leer `recetas/*`. Su tabla tiene dos filas de «rechazado»: leer `clientes/ana.csv` y pedir la lista del depósito. En una copia, cambian la acción de esa regla a `s3:*`. ¿La tabla lo nota?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: `s3:*` permite todo, así que fallan las dos",
+        "Sí: falla la de la lista, que es otra acción",
+        "No: falta una fila con otra acción sobre `recetas/`"
+      ],
+      "correcta": 2,
+      "explicacion": "No lo nota. El recurso sigue siendo `recetas/*`. `clientes/` está en otro lugar, y la lista se pide sobre el depósito. Lo que se abrió es borrar, guardar y cambiar permisos en `recetas/`. Hace falta una fila como «borrar `recetas/pan.pdf`»."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una semana después de achicar un permiso, falla el informe mensual de un programa: «no hay permiso» para guardar en `informes/`. La tarea escrita dice que lo guarda. ¿Qué lo arregla sin reabrir lo demás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sumar esa acción sobre `informes/`, y su fila en la tabla",
+        "Volver a la política anterior y dejarla",
+        "Permitir `s3:*` sobre todo el depósito hasta fin de mes"
+      ],
+      "correcta": 0,
+      "explicacion": "Sumar esa acción sobre ese recurso. La tarea lo pide y la tabla no lo tenía: por eso nadie lo vio antes, y la fila nueva evita que se repita. Volver atrás también hace andar el informe, y reabre todo. Lo «hasta fin de mes» suele quedarse."
+    }
+  ]
+}

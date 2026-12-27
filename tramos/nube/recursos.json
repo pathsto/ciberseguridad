@@ -122,6 +122,39 @@
       "revisado": null
     },
     {
+      "id": "aws-s3-condiciones",
+      "titulo": "Bucket policy examples using condition keys",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/amazon-s3-policy-keys.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: «Example 2: Getting a list of objects in a bucket with a specific prefix». Muestra la condición sobre s3:prefix. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-s3-guardar",
+      "titulo": "Amazon S3 API Reference: PutObject",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/API_PutObject.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: la descripción. Dice que guardar puede pisar un archivo y qué defensas hay, como conservar versiones. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-generar-politica",
+      "titulo": "IAM Access Analyzer policy generation",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 3. Leído: «How policy generation works» y «Things to know about generating policies». Muestra qué ve y qué no ve una política armada con el registro. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "google-federacion",
       "titulo": "Best practices for using Workload Identity Federation",
       "autor": "Google Cloud",

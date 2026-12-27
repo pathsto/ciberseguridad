@@ -1,0 +1,32 @@
+{
+  "original": "8c45eb4fc4f6",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a print shop's computer there is this `sudo` rule: `vera ALL=(root) /usr/bin/cat /var/log/*`. Whoever wrote it says: “They can only read the logs”. Is that so?",
+      "opciones": [
+        "Yes: the asterisk ends where the folder ends",
+        "No: `cat` can also write to those files",
+        "No: the asterisk also accepts another path after a space"
+      ],
+      "explicacion": "No. In `sudo` arguments, `*` accepts any text, also spaces and slashes, so another file on the computer can be added. `cat` only reads, and that is enough to show what it shouldn't. It is the criterion from System security and identity 5. Today you'll see a similar wildcard in the cloud, and which character stops it."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a club, a service has to read `turnos` (bookings) and can't read `cuotas` (fees). They cut down its permission and test just one thing: that `cuotas` is rejected. What may have gone wrong without their noticing?",
+      "opciones": [
+        "That `turnos` is now rejected too",
+        "That `cuotas` can be read",
+        "Nothing: they tested what mattered"
+      ],
+      "explicacion": "That `turnos` is rejected. An empty permission also rejects `cuotas`, and the service stops working. The most likely mistake is to think that in security only what is blocked counts. Both sides are needed, as in System security and identity 14. Today you'll write them in a table."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A publishing house keeps its files in a cloud provider's storage. One of its programs can delete everything. Whose task is it to cut down that permission?",
+      "opciones": [
+        "The provider's, because the storage is theirs",
+        "The publishing house's, because it knows what the program needs",
+        "Nobody's: the provider recovers what is deleted"
+      ],
+      "explicacion": "The publishing house's. The provider maintains the equipment and offers the permissions, but doesn't know what that program is for. The customer decides who can do what. The third option takes for granted something that would have to be read in the contract."
+    }
+  }
+}

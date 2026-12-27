@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un comedor le da a un agente los permisos `s3:Get*` y `s3:List*` sobre todo su almacenamiento. Tiene que contestar qué hay hoy en el menú, que está en `menu/`. Dicen: «No puede escribir, así que está limitado a su tarea». ¿Qué está mal?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: sin escribir ni borrar, está limitado a su tarea",
+        "Puede leer archivos que su tarea no nombra",
+        "Puede cambiar el menú con alguna acción que empieza con `Get`"
+      ],
+      "correcta": 1,
+      "explicacion": "Puede leer todo lo demás: las fichas médicas de quienes comen ahí, si están guardadas. La tarea limita dos cosas, la acción **y** el lugar, y acá se miró solo la primera. No escribir evita que cambie algo, pero no que lo muestre."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. La ficha de «carteles» dice todo lo que hace: lee `diseños/` y guarda en `listos/`. Hoy también puede borrar en `listos/`, y en seis meses no lo usó. ¿Qué hacés con ese permiso, y por qué?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacarlo, porque la ficha no lo pide",
+        "Dejarlo, porque puede hacer falta una vez al año",
+        "Esperar a tener un año de registro para decidir"
+      ],
+      "correcta": 0,
+      "explicacion": "Sacarlo, porque la ficha describe toda la tarea y no borra. El cero no es el motivo: con el mismo cero, si la ficha dijera «en diciembre borra los carteles del año», habría que dejarlo. Más registro no contesta la pregunta que ya contesta la ficha."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un estudio le permite a un programa leer `planos/*`. Al lado hay una carpeta `planos-reservados/`. Alguien, apurado, deja la regla en `planos*`. ¿Qué fila de la tabla lo nota?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leer `planos/casa-7.pdf`, permitido",
+        "Borrar `planos/casa-7.pdf`, rechazado",
+        "Leer `planos-reservados/banco.pdf`, rechazado"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera: es el vecino que empieza igual, y pasa de rechazado a permitido. Las otras dos dan lo mismo antes y después. Borrar parece la más grave, pero la acción de la regla no cambió: cambió hasta dónde llega."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un archivo histórico, «respaldo» tiene una política justa: guarda y baja copias de `respaldo/`. Suman un agente que ordena esas copias y, para no crear otra identidad, usa la de «respaldo». La tabla da bien. ¿Qué problema queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno: la política es chica y la tabla da bien",
+        "Que falta una fila en la tabla para el agente",
+        "Que el registro no permite saber cuál de los dos hizo cada pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "El registro anota la identidad, y los dos usan la misma. Si falta una copia, no se sabe quién la pisó. Tampoco se le puede dar menos a uno sin quitárselo al otro. Una fila más no lo arregla, porque la tabla prueba a la identidad y no a quien la usa. Es el criterio de Seguridad de sistemas e identidad 14: cada uno con la suya."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una política usa `NotAction`, un campo que tu evaluador no conoce. En la fila «leer los sueldos, rechazado» contesta «no lo puedo evaluar». ¿Qué anotás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se rechaza: no dijo «permitido»",
+        "Que esa fila quedó sin comprobar",
+        "Que la política está mal escrita"
+      ],
+      "correcta": 1,
+      "explicacion": "Sin comprobar. El evaluador dice que no sabe, y eso no es un «no». El error más probable es tomarlo como un rechazo: en la nube, ese pedido puede estar permitido. La política tampoco tiene por qué estar mal: el campo existe y el evaluador es de estudio. Falta probarlo con otra herramienta, o escribir la regla con acciones con nombre."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Una escuela de música tiene el depósito `escuela-musica`. El programa «partituras» puede hacer cualquier cosa ahí. Su ficha dice todo lo que hace: «Cada lunes pide la lista de `nuevas/` y lee lo que hay. Guarda cada partitura convertida en `convertidas/`. No borra». Al lado de `nuevas/` está `nuevas-inscripciones/`, con datos de estudiantes. El registro de una semana, de martes a viernes, no tiene ningún pedido. Escribí la tabla, con tres filas permitidas y tres rechazadas, y las reglas: acción, recurso y condición si hace falta. Después elegí una abertura y decí qué fila la nota. Al final, decí qué te mostraría que tu política está mal.",
+      "respuesta_modelo": "Permitidas: pedir la lista con prefijo `nuevas/`; leer `nuevas/vals.pdf`; guardar `convertidas/vals.pdf`. Rechazadas: leer `nuevas-inscripciones/ana.csv`; pedir la lista sin prefijo; borrar `nuevas/vals.pdf`. Reglas: `s3:ListBucket` sobre `escuela-musica`, con `s3:prefix` igual a `nuevas/`; `s3:GetObject` sobre `escuela-musica/nuevas/*`; `s3:PutObject` sobre `escuela-musica/convertidas/*`. Abertura: el recurso de leer pasa a `nuevas*`. La nota la fila de `nuevas-inscripciones/`. Estaría mal si una fila permitida se rechaza, si una rechazada pasa, o si el lunes el programa falla por un permiso que la ficha pide. El registro vacío no cambia nada: el programa trabaja los lunes, y esos días no hay ninguno.",
+      "explicacion": "El error más probable es usar el registro vacío para sacar permisos. Otros tres: olvidar la barra en `nuevas/*`; poner `nuevas/*` como recurso de la lista, que se pide sobre el depósito; y permitir leer en `convertidas/`, donde la ficha solo guarda. Otra tabla también vale si cada fila sale de la ficha, y si la fila que elegiste cambia de resultado con tu abertura. Fijate en eso: borrar `nuevas/vals.pdf` no nota un `nuevas*`."
+    }
+  ]
+}

@@ -1,0 +1,163 @@
+{
+  "id": "nube/03",
+  "titulo": "Achicar un permiso sin cortar el trabajo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Probar los dos lados de un permiso, lo que tiene que poder y lo que no, como en Seguridad de sistemas e identidad.",
+    "Copiar un archivo, cambiarlo con un editor de texto y correr en la terminal un programa de Python que ya está hecho.",
+    "Reconocer un JSON: llaves, corchetes, comillas y comas. La práctica trae ejemplos para copiar.",
+    "No hace falta haber hecho otra clase de este tramo: la lectura recuerda cómo se decide un pedido. Tampoco haber usado un servicio de nube."
+  ],
+  "entender": [
+    "Por qué un registro de uso no alcanza para decidir un permiso: calla lo que pasa pocas veces y anota también los errores.",
+    "Hasta dónde llega un comodín, y por qué pedir una lista necesita una condición.",
+    "Por qué una tabla de pruebas se prueba rompiendo la política a propósito."
+  ],
+  "construir": {
+    "que": "Dos políticas ajustadas a su tarea, una para un programa de copias y otra para un agente, con una tabla de pedidos para cada una y la lista de lo que falla si alguien vuelve a poner un comodín.",
+    "comprobar": "Corré cada tabla con la política nueva y con la anterior. Con la anterior tiene que fallar al menos una fila de las rechazadas: si da todo bien, la tabla solo prueba lo que se permite. El verificador le manda además pedidos que no están en tu tabla."
+  },
+  "objetivos": [
+    "Escribir, a partir de una tarea, la tabla de lo que un programa tiene que poder y lo que no.",
+    "Decidir con la tarea escrita, y no con el conteo, qué hacer con un permiso que no se usó y con uno que se usó por error.",
+    "Escribir una política con acciones con nombre, recursos con prefijo y una condición donde haga falta.",
+    "Volver a abrir la política a propósito y comprobar que falla al menos una fila de las rechazadas.",
+    "Decir qué no muestra una tabla que da todo bien."
+  ],
+  "requiere": [],
+  "minutos": 282,
+  "bibliografia": [
+    {
+      "ref": "aws-practicas",
+      "grupo": "base",
+      "para_que": "En inglés, «Apply least-privilege permissions»: dar solo lo que la tarea necesita. Se lee en la parte 2 de la práctica."
+    },
+    {
+      "ref": "aws-recurso",
+      "grupo": "base",
+      "para_que": "En inglés, «Using wildcards in resource ARNs»: hasta dónde llega un comodín. También la parte 2."
+    },
+    {
+      "ref": "aws-denegacion",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo y «Deny evaluation»: todo empieza rechazado y una prohibición que coincide gana."
+    },
+    {
+      "ref": "aws-condiciones",
+      "grupo": "base",
+      "para_que": "En inglés, el aviso del comienzo: qué pasa con una condición cuando el pedido no trae el dato."
+    },
+    {
+      "ref": "aws-s3-condiciones",
+      "grupo": "base",
+      "para_que": "En inglés, el ejemplo de la lista con un prefijo: la misma condición que usa la práctica."
+    },
+    {
+      "ref": "aws-s3-guardar",
+      "grupo": "base",
+      "para_que": "En inglés, la descripción de PutObject: por qué guardar alcanza para pisar un archivo, y qué defensas hay."
+    },
+    {
+      "ref": "aws-generar-politica",
+      "grupo": "base",
+      "para_que": "En inglés, «How policy generation works» y «Things to know»: qué ve y qué no ve una política armada con el registro."
+    },
+    {
+      "ref": "aws-una-cuenta",
+      "grupo": "profundizar",
+      "para_que": "En inglés, el ejemplo de Carlos: qué pasa cuando deciden juntas la política de la identidad y la del recurso, que esta clase deja afuera."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Dejemos solo lo que usó» (8 min)",
+      "texto": "Caso ficticio. En la Red de Bibliotecas Populares Calafate, el programa «copias» guarda cada noche una copia de seguridad en la nube. Tiene permiso para todo: leer, guardar y borrar cualquier archivo. Nahuel Ortiz, que se ocupa de los sistemas, quiere achicarlo y propone: «Miremos qué usó en los últimos treinta días y dejemos solo eso». ¿Qué puede salir mal? Escribí tres pedidos que tienen que seguir andando y tres que se tienen que rechazar. ¿Qué mirarías además del registro? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "La tarea manda, no el conteo (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Va o no va? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Tres recortes: acción, recurso y condición (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Hasta dónde llega (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Una tabla que se pueda perder (7 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿La tabla lo nota? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Dos permisos, dos tablas (175 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/03-achicar-un-permiso",
+      "verifica": "labs/03-achicar-un-permiso/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "Las notas sobre las miniaturas (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá la regla y la fila que nombra, y leelas letra por letra: qué acción, sobre qué lugar. Después preguntate qué pedido no está en la tabla."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

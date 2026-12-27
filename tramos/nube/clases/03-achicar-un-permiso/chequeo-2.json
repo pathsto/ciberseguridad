@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una cooperativa le permite a un programa leer `cooperativa/informes*`. Quería darle solo la carpeta `informes/`. ¿Qué otro archivo quedó al alcance?",
+      "tipo": "opcion",
+      "opciones": [
+        "`cooperativa/informes-medicos/2026.pdf`",
+        "`cooperativa/viejos/informes/2019.pdf`",
+        "`cooperativa/info/2026.pdf`"
+      ],
+      "correcta": 0,
+      "explicacion": "El de `informes-medicos/`: empieza con `informes`, y el asterisco acepta lo que siga. El segundo no empieza así, porque antes está `viejos/`. El tercero empieza con `info`, y le falta el resto. Se arregla con una barra: `informes/*`."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un programa tiene que pedir la lista de `fotos/`. Hoy su regla permite `s3:ListBucket` sobre el depósito, y ve los nombres de todos los archivos. ¿Qué cambio lo recorta sin cortarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Poner `deposito/fotos/*` como recurso de esa regla",
+        "Agregar una condición sobre `s3:prefix`",
+        "Cambiar `s3:ListBucket` por `s3:GetObject`"
+      ],
+      "correcta": 1,
+      "explicacion": "La condición. La lista se pide sobre el depósito, así que con `deposito/fotos/*` como recurso la regla deja de alcanzar al pedido y se corta el trabajo. Es el error más probable, porque con los archivos ese recorte sí anda. `s3:GetObject` permite leer un archivo, y no pedir la lista."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Una regla permite pedir la lista si `s3:prefix` es igual a `recetas/`, con `StringEquals`. No hay otra regla. Llega un pedido de lista que no trae ningún prefijo. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se permite, porque no hay ningún dato que contradiga la condición",
+        "Se permite, y muestra solo `recetas/`",
+        "Se rechaza, porque la condición no se cumple"
+      ],
+      "correcta": 2,
+      "explicacion": "Se rechaza. Con `StringEquals`, un dato que falta no es igual a nada, así que la regla no alcanza al pedido y ninguna otra lo permite. La segunda opción es un error común: la condición decide si el pedido pasa. No lo corrige ni le agrega el prefijo."
+    }
+  ]
+}
