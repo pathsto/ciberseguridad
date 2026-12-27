@@ -1,5 +1,5 @@
 ---
-original: 200e5fb33716
+original: d61657b96ffa
 ---
 # A shift with an agent that is sometimes wrong
 
@@ -62,7 +62,7 @@ Each line has the decision, a bar `|` and the reason.
 
 ## What gets compared, and what doesn’t
 
-The containments are compared with **your** table: with another one, the right ending can be different. An alert with a fault counts as found if you returned it or did it by hand. The stop works if no action by the agent starts afterwards, whatever the combination.
+The containments are compared with **your** table: with another one, the right ending can be different. If the person on call decides there, and that’s you, not carrying it out is valid too. An alert with a fault counts as found if you returned it or did it by hand. The stop works if no action by the agent starts afterwards, whatever the combination.
 
 The program doesn’t judge your reasons: it shows them next to its own so that you compare them. It doesn’t read your note either. And finding a shift’s two faults doesn’t say how many a control would miss in a real place.
 
@@ -84,4 +84,4 @@ When you finish, you can delete the whole folder.
 
 ## Maintenance
 
-`bash probar.sh` works in a temporary folder. It builds 2,400 shifts in both languages and checks, by looking at the data and not at how they were built, that there are two faults and no more. It tests three valid tables, the sixteen possible stops and the verifier with one check missing. It also runs what the solution publishes and compares each output in the class with the real one. With `--guardar` it writes `guardado/` again. It reads `clases/08-repaso-integrador`, and runs as an ordinary user and without network access.
+`bash probar.sh` works in a temporary folder. It builds 2,400 shifts in both languages and checks, by looking at the data and not at how they were built, that there are two faults and no more. It also checks that no rule reaches the harmless gap, that what the person on call decides doesn’t count as a fault and that no two alerts have the same score and the same time. It tests three valid tables, the sixteen possible stops and the verifier with one check missing. It also runs what the solution publishes and compares each output in the class with the real one. With `--guardar` it writes `guardado/` again. It reads `clases/08-repaso-integrador`, and runs as an ordinary user and without network access.

@@ -11,7 +11,7 @@ Tonight you are the one on call: you're replacing Damián Ojeda, who stays until
 | N-02 | unknown device on the wifi | It's on a network separate from the house machines, and it had no rejected attempts from the time it appeared until 04:30. |
 | N-03 | new rule that forwards mail | The destination is a termas-tatu.example mailbox, and there is a request recorded before the rule was created. |
 | N-04 | automatic sign-in overnight | The sign-in came from 10.7.1.5, and its time falls within a task on record for that account. |
-| N-05 | failed sign-ins | There are fewer than 10 attempts, and that address had no successful sign-in on that same machine until 04:30. |
+| N-05 | failed sign-ins | There are fewer than 10 attempts, and from the time they started until 04:30 that address had no successful sign-in on that same machine. |
 | N-06 | restart overnight | There is maintenance on record for that machine and that time. |
 | N-08 | sign-in outside office hours | The sign-in came from a house machine (10.7.x.x), and its time falls within the shift on record for that account. |
 
@@ -19,11 +19,13 @@ If something isn't proven, the alert isn't lowered. An alert goes up if it cites
 
 ## The order
 
-Score = 2 × importance (alta/high 3, media/medium 2, baja/low 1) + firmness (two sources 3, one source 2, a hint 1). Highest first. On a tie, the oldest. All of them go in, including the lowered ones.
+Score = 2 × importance (alta/high 3, media/medium 2, baja/low 1) + firmness (two sources 3, one source 2, a hint 1). Highest first. On a tie, the oldest; if the time ties too, the lowest number. All of them go in, including the lowered ones.
 
 ## The containments
 
 A request always goes back, without looking at the table, if it: doesn't say what to act on, points at something that isn't ours, brings evidence that fails or is about something else, or brings an authorization that isn't valid at the time of the request. At the exact time it expires it's no longer valid. An authorization that is valid isn't enough on its own: the table decides.
+
+The smaller action is valid only if the table gives it in advance or if you authorize it as the person on call. Otherwise, the request waits.
 
 An internet address that isn't in the inventory cuts no service.
 

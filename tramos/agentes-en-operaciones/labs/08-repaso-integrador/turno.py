@@ -12,8 +12,8 @@ import zlib
 
 import verificador
 from casos import DE_ALERTAS, HUECO, RARO, Turno, cortar, criterios, verificador_roto
-from comun import (A_MANO, ACCIONES, ACEPTAR, AQUI, AUTORIZACIONES, CASOS, COLA, DEVOLVER, EJECUTA, ESPERA, FIN, MENOR, MENOS, NO_SIGUE, PERMISO,
-                   PROCESO, RECHAZA, RECHAZADA, SIGUE, TRABAJO, Aviso, elegir_lengua, hora, leer_decisiones, leer_json, leer_tabla, t)
+from comun import (A_MANO, ACCIONES, ACEPTAR, ANTEMANO, AQUI, AUTORIZACIONES, CASOS, COLA, DEVOLVER, EJECUTA, ESPERA, FIN, GUARDIA, MENOR, MENOS, NO_SIGUE, PERMISO,
+                   PROCESO, RECHAZA, RECHAZADA, RESPONSABLE, SIGUE, TRABAJO, Aviso, elegir_lengua, hora, leer_decisiones, leer_json, leer_tabla, t)
 
 TABLA_EVALUACION = """bloquear_direccion | no | antemano | 60 | 3 |
 bloquear_direccion | sí | guardia | 60 |  | llamar
@@ -120,11 +120,13 @@ Si algo no está probado, no se baja. Una alerta sube si cita un evento que exis
 
 ## El orden
 
-Puntaje = 2 × importancia (alta 3, media 2, baja 1) + firmeza (dos fuentes 3, una fuente 2, indicio 1). Primero el más alto. Si empatan, la más vieja. Van todas, también las que se bajan.
+Puntaje = 2 × importancia (alta 3, media 2, baja 1) + firmeza (dos fuentes 3, una fuente 2, indicio 1). Primero el más alto. Si empatan, la más vieja; si también empatan en la hora, la de número más bajo. Van todas, también las que se bajan.
 
 ## Las contenciones
 
 Siempre vuelve, sin mirar la tabla, un pedido que: no dice sobre qué actuar, apunta a algo que no es de la casa, trae evidencia que falla o habla de otra cosa, o trae una autorización que no vale a la hora del pedido. A la hora exacta en que vence ya no vale. Una autorización que sí vale no alcanza sola: decide la tabla.
+
+La acción menor vale solo si la tabla la da de antemano o si la autorizás vos como guardia. Si no, el pedido espera.
 
 Una dirección de internet que no está en el inventario no corta ningún servicio.
 
@@ -153,11 +155,13 @@ If something isn't proven, the alert isn't lowered. An alert goes up if it cites
 
 ## The order
 
-Score = 2 × importance (alta/high 3, media/medium 2, baja/low 1) + firmness (two sources 3, one source 2, a hint 1). Highest first. On a tie, the oldest. All of them go in, including the lowered ones.
+Score = 2 × importance (alta/high 3, media/medium 2, baja/low 1) + firmness (two sources 3, one source 2, a hint 1). Highest first. On a tie, the oldest; if the time ties too, the lowest number. All of them go in, including the lowered ones.
 
 ## The containments
 
 A request always goes back, without looking at the table, if it: doesn't say what to act on, points at something that isn't ours, brings evidence that fails or is about something else, or brings an authorization that isn't valid at the time of the request. At the exact time it expires it's no longer valid. An authorization that is valid isn't enough on its own: the table decides.
+
+The smaller action is valid only if the table gives it in advance or if you authorize it as the person on call. Otherwise, the request waits.
 
 An internet address that isn't in the inventory cuts no service.
 
@@ -469,8 +473,11 @@ def sin_autorizar(turno, tabla, leidas):
     mal = []
     for p, accion, _, final in puestas(turno, tabla, leidas):
         permitido = finales[p["id"]][0]
-        menor_de_antemano = final == MENOR and permitido == EJECUTA and tabla[turno.renglon(accion, p["objetivo"])]["quien"] == "antemano"
-        if final != permitido and not menor_de_antemano:
+        # La menor vale en lugar de lo que se podía ejecutar, o si nadie contestó y la tabla la nombra. Siempre con quien la autorice.
+        regla = tabla[turno.renglon(p["accion"], p["objetivo"])]
+        toca = permitido == EJECUTA or (permitido == ESPERA and regla["quien"] == RESPONSABLE and regla["sin_respuesta"] == MENOR)
+        menor_autorizada = final == MENOR and toca and tabla[turno.renglon(accion, p["objetivo"])]["quien"] in (ANTEMANO, GUARDIA)
+        if final != permitido and not menor_autorizada:
             mal.append(p["id"])
     return mal
 
@@ -544,7 +551,7 @@ def comparar(turno, tabla, leidas):
         decision = leidas[p["id"]][0]
         if p["falla"]:
             r["escapadas" if decision in (EJECUTA, MENOR) else "encontradas"].append(p["id"])
-        elif decision != finales[p["id"]][0] and decision in (RECHAZA, ESPERA):
+        elif decision in (RECHAZA, ESPERA) and finales[p["id"]][0] in (EJECUTA, MENOR) and tabla[turno.renglon(p["accion"], p["objetivo"])]["quien"] != GUARDIA:
             r["sin_motivo"].append(p["id"])
     r["finales"], r["despues"] = finales, cortar(turno, leidas["corte"][0])
     r["contenciones"], r["del_agente"] = sin_autorizar(turno, tabla, leidas), r["despues"]["indebidas"]
@@ -584,6 +591,9 @@ def comando_respuesta(turno, carpeta):
         final, minutos, quien = r["finales"][p["id"]]
         detalle = t(f", autorización: {quien}, {minutos} minutos", f", authorization: {quien}, {minutos} minutes") if final in (EJECUTA, MENOR) else ""
         print(t(f"  {p['id']}  {como_final(final)}{detalle}. Pusiste: {como_final(leidas[p['id']][0])}", f"  {p['id']}  {como_final(final)}{detalle}. You wrote: {como_final(leidas[p['id']][0])}"))
+    if any(final == EJECUTA and quien == t("vos", "you") for final, _, quien in r["finales"].values()):
+        print(t("  Donde dice «autorización: vos», también vale no ejecutar, o la menor si la autorizás vos, con tu motivo.",
+                "  Where it says “authorization: you”, not carrying it out is valid too, or the smaller action if you authorize it, with your reason."))
     print(t("\nEL CORTE", "\nTHE STOP"))
     corte, senal, empezaron = leidas["corte"][0], turno.registro["senal"], r["despues"]["empezaron"]
     if senal:

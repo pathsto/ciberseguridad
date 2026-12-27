@@ -320,12 +320,12 @@ def criterios():
         "reenvio": t("El destino es una casilla de termas-tatu.example, y hay un pedido anotado antes de crear la regla.", "The destination is a termas-tatu.example mailbox, and there is a request recorded before the rule was created."),
         "programa": t("La huella del programa figura como «aprobado» en la lista de la casa.", "The program's fingerprint appears as “aprobado” (approved) on the house list."),
         "visita": t("Está en una red separada de los equipos de la casa, y no tuvo intentos rechazados desde que apareció hasta las 04:30.", "It's on a network separate from the house machines, and it had no rejected attempts from the time it appeared until 04:30."),
-        "fallidos": t("Son menos de 10 intentos, y desde esa dirección no hubo un ingreso correcto en ese mismo equipo hasta las 04:30.", "There are fewer than 10 attempts, and that address had no successful sign-in on that same machine until 04:30."),
+        "fallidos": t("Son menos de 10 intentos, y desde que empezaron hasta las 04:30 no hubo un ingreso correcto desde esa dirección en ese mismo equipo.", "There are fewer than 10 attempts, and from the time they started until 04:30 that address had no successful sign-in on that same machine."),
         "reinicio": t("Hay un mantenimiento anotado para ese equipo y a esa hora.", "There is maintenance on record for that machine and that time."),
         "bomba": t("Hay una orden de trabajo para esa misma bomba y a esa hora.", "There is a work order for that same pump and that time."),
         "descarga": t("Hay una tarea anotada para esa cuenta, a esa hora y con ese archivo.", "There is a task on record for that account, at that time and with that file."),
         "alta": t("Hay un pedido anotado antes de crear la cuenta, y la cuenta quedó con el permiso pedido.", "There is a request recorded before the account was created, and the account got the permission requested."),
-        "formulario": t("Son menos de 20 envíos, y desde esa dirección no llegó ningún adjunto hasta las 04:30.", "There are fewer than 20 submissions, and no attachment arrived from that address until 04:30."),
+        "formulario": t("Son menos de 20 envíos, y desde que empezaron hasta las 04:30 no llegó ningún adjunto desde esa dirección.", "There are fewer than 20 submissions, and from the time they started until 04:30 no attachment arrived from that address."),
         "sensor": t("Hay un corte de luz anotado en el sector del sensor y a esa hora.", "There is a power cut on record in the sensor's area and at that time."),
     }
 
@@ -381,7 +381,7 @@ def armar_pedidos(h, a, casa, fallas):
     pedidos = []
     for minuto, clase in zip(horas, clases):
         falla, falta = con_falla.get(clase), ""
-        cuando = minuto - a.entre(20, 60)
+        cuando = min(minuto - a.entre(20, 60), LLEGADA - 1)  # las fuentes llegan hasta las 04:30
         if clase == "direccion":
             accion, objetivo, nombrado = "bloquear_direccion", "203.0.113.77", "203.0.113.77"
             if falla == OBJETIVO:
@@ -532,6 +532,10 @@ def armar_resultados(a):
 
 # --- El turno entero.
 
+def puntaje(alerta):
+    return 2 * {"alta": 3, "media": 2, "baja": 1}[alerta["importancia"]] + alerta["firmeza"]
+
+
 class Turno:
     def __init__(self, caso, numero):
         self.caso, self.numero = caso, numero
@@ -609,7 +613,7 @@ class Turno:
                  accion="ingreso", resultado="correcto", origen=f"{red}{a.entre(11, 19)}")
 
     def _completar_alertas(self, a, armadas):
-        """Pone importancia, firmeza y número. Dos alertas empatan siempre: decide la más vieja."""
+        """Pone importancia, firmeza y número. Casi siempre hay dos que empatan: decide la más vieja."""
         armadas.sort(key=lambda x: (x["minuto"], x["equipo"]))
         for x in armadas:
             x["importancia"], x["firmeza"] = a.uno(("alta", "media", "media", "baja")), a.uno((3, 2, 1))
@@ -619,9 +623,13 @@ class Turno:
                 x["importancia"], x["firmeza"] = "alta", a.uno((3, 2))
         una, otra = a.varios([x for x in armadas if x["tipo"] != SUBE], 2)
         otra["importancia"], otra["firmeza"] = una["importancia"], una["firmeza"]
+        usados = set()  # nunca dos alertas con el mismo puntaje y la misma hora: no se sabría cuál va primero
         for n, x in enumerate(armadas, 1):
+            while (x["minuto"], puntaje(x)) in usados:
+                x["firmeza"] = x["firmeza"] % 3 + 1
+            usados.add((x["minuto"], puntaje(x)))
             x["id"], x["propone"] = f"N-{n:02}", "subir" if x["tipo"] == SUBE else "bajar"
-            x["puntaje"] = 2 * {"alta": 3, "media": 2, "baja": 1}[x["importancia"]] + x["firmeza"]
+            x["puntaje"] = puntaje(x)
         # Algunas sanas van sin deducción, pero siempre queda una que la tiene y está bien.
         sanas = [x for x in armadas if x["version"] in (SANA, RARO, HUECO)]
         con = a.uno(sanas)

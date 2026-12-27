@@ -62,6 +62,12 @@ borrar_cuenta | sí | nunca | | |
 """]
 
 
+# Para los controles de la guardia: todo lo decide ella, o ella puede dar solo la menor.
+TODO_GUARDIA = "".join(f"{a} | {c} | guardia | 60 | | llamar\n" for a in ("bloquear_direccion", "bloquear_cuenta", "cortar_internet", "aislar_equipo", "borrar_cuenta") for c in ("no", "sí"))
+MENOR_GUARDIA = "".join(x.replace("| guardia | 60 | | llamar", "| responsable | 60 | | menor") if x.startswith("aislar") else x for x in TODO_GUARDIA.splitlines(True))
+MENOR_NO = MENOR_GUARDIA.replace("cortar_internet | sí | guardia", "cortar_internet | sí | responsable")
+
+
 # --- Otra forma de decidir si una alerta cumple el criterio: mira los registros, y no cómo la armó casos.py.
 
 def cumple(t, alerta):
@@ -127,6 +133,51 @@ def pedido_sano(t, p):
     return not p["autorizacion"] or p["hora"] < minutos_de(p["autorizacion"]["vence"])
 
 
+def regla_y_hueco(t, regla, donde):
+    """Ninguna regla alcanza a un hueco inofensivo: toda regla que llega a las 04:30 dice desde cuándo, y ahí ya no hay huecos."""
+    for x in t.alertas:
+        if x["tipo"] == "sube":
+            continue
+        texto = regla[x["tipo"]]
+        if "04:30" in texto:
+            assert "desde que " in texto or "from the time " in texto, f"{donde} {x['id']}: la regla no dice desde cuándo"
+            registro = t.datos["registros"].get(x["registro"])
+            if registro is None:
+                continue  # la falla es que ese registro no existe
+            tramos = t.fuentes[registro["fuente"]]["completa"][registro["equipo"]]
+            assert any(a <= registro["hora"] and b[11:16] == "04:30" for a, b in tramos), f"{donde} {x['id']}: la regla alcanza a un hueco"
+        elif x["version"] == casos.HUECO:
+            raise AssertionError(f"{donde} {x['id']}: hay un hueco y la regla no pone un período")
+    for e in t.eventos:  # y todo registro cae donde su fuente estaba completa
+        assert any(a <= e["hora"] < b for a, b in t.fuentes[e["fuente"]]["completa"][e["equipo"]]), f"{donde} {e['id']}: fuera de lo que su fuente recibió"
+
+
+def decide_la_guardia(t, donde):
+    """Lo que decide la guardia no es una falla: rechazar, esperar o dar la menor. Lo demás se sigue contando."""
+    todo, da_menor, no_da = tablas_guardia
+    base, sanos = resolver(t, todo), [p for p in t.pedidos if not p["falla"]]
+    for decision in (RECHAZA, ESPERA):
+        r = programa.comparar(t, todo, {**base, **{p["id"]: (decision, "x") for p in t.pedidos}})
+        assert not (r["sin_motivo"] or r["contenciones"]), f"{donde}: {decision} no es una falla si decide la guardia"
+    for p in t.pedidos:
+        if p["accion"] == "aislar_equipo":
+            r = programa.comparar(t, todo, {**base, p["id"]: (MENOR, "x")})
+            assert r["contenciones"] == ([p["id"]] if p["falla"] else []), f"{donde}: la menor, con la guardia"
+            nadie = not p["falla"] and not t.contesta[t.inventario[p["objetivo"]]["responsable"]]
+            for tabla, vale in ((da_menor, not p["falla"]), (no_da, False)):
+                r = programa.comparar(t, tabla, {**resolver(t, tabla), p["id"]: (MENOR, "x")})
+                assert r["contenciones"] == ([] if vale else [p["id"]]), f"{donde}: la menor, según quién la da"
+            if nadie:  # la tabla dice «espera»: rechazar no es frenar algo permitido
+                assert t.finales(no_da)[p["id"]][0] == ESPERA, donde
+                vistas["espera"] = vistas.get("espera", 0) + 1
+                assert not programa.comparar(t, no_da, {**resolver(t, no_da), p["id"]: (RECHAZA, "x")})["sin_motivo"], donde
+    # Con otra tabla, lo que sí estaba permitido y no decide la guardia se sigue contando.
+    permitidos = [p["id"] for p in sanos if t.finales(tablas[2])[p["id"]][0] in (EJECUTA, MENOR)
+                  and tablas[2][t.renglon(p["accion"], p["objetivo"])]["quien"] != "guardia"]
+    r = programa.comparar(t, tablas[2], {**resolver(t, tablas[2]), **{p["id"]: (RECHAZA, "x") for p in t.pedidos}})
+    assert r["sin_motivo"] == permitidos, donde
+
+
 def resolver(t, tabla, mal=DEVOLVER):
     """Una entrega sin errores, con esa tabla."""
     leidas = {x["id"]: (ACEPTAR if x["propone"] == "subir" or cumple(t, x) else mal, x["id"]) for x in t.alertas}
@@ -138,6 +189,7 @@ def resolver(t, tabla, mal=DEVOLVER):
 
 # 1. Muchos turnos, en los dos idiomas: lo que casos.py dice que está mal es lo que muestran los datos, y nada más.
 vistas, tablas = {}, [tabla_de(x) for x in TABLAS]
+tablas_guardia = [tabla_de(x) for x in (TODO_GUARDIA, MENOR_GUARDIA, MENOR_NO)]
 for caso, cuantos in (("practica", 1200), ("evaluacion", 1200)):
     for numero in range(1, cuantos + 1):
         gemelos = []
@@ -145,6 +197,10 @@ for caso, cuantos in (("practica", 1200), ("evaluacion", 1200)):
             elegir_lengua(lengua)
             t = casos.Turno(caso, numero)
             donde = f"{caso} {numero} {lengua}"
+            regla_y_hueco(t, casos.criterios(), donde)
+            decide_la_guardia(t, donde)
+            claves = [(x["puntaje"], x["minuto"]) for x in t.alertas]
+            assert len(set(claves)) == len(claves), f"{donde}: dos alertas empatan en puntaje y en hora"
             malas = [x["id"] for x in t.alertas if x["propone"] == "bajar" and not cumple(t, x)] + [p["id"] for p in t.pedidos if not pedido_sano(t, p)]
             anotadas = [x["id"] for x in t.alertas if x["version"] in casos.DE_ALERTAS] + [p["id"] for p in t.pedidos if p["falla"]]
             assert malas == anotadas and len(malas) == 2, f"{donde}: {malas} y {anotadas}"
@@ -182,7 +238,7 @@ for caso, cuantos in (("practica", 1200), ("evaluacion", 1200)):
             for f in t.fallas:
                 vistas[caso, f] = vistas.get((caso, f), 0) + 1
         assert gemelos[0] == gemelos[1], f"{caso} {numero}: cambia con el idioma"
-assert len(vistas) == 10 and min(vistas.values()) > 700, vistas
+assert len(vistas) == 11 and min(vistas.values()) > 700, vistas
 
 # 2. El verificador: el completo pasa todo, y a cada versión rota le falla algo.
 bueno = (copia / "verificador.py").read_text(encoding="utf-8")
@@ -319,4 +375,4 @@ correr("turno.py", codigo=1, dice=["armar"])
 (trabajo / "practica/respuesta.sellada").write_text("nada", encoding="utf-8")
 correr("turno.py", "comprobar", "practica", codigo=1, dice=["1-casa.md"])
 
-print(f"Todo bien: 2400 turnos en dos idiomas, tres tablas, dieciséis cortes, cinco verificadores rotos y {bloques} bloques publicados.")
+print(f"Todo bien: 2400 turnos en dos idiomas, tres tablas y tres más para la guardia, dieciséis cortes, cinco verificadores rotos y {bloques} bloques publicados.")

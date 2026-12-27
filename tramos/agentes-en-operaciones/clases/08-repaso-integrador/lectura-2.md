@@ -27,7 +27,7 @@ Hacer a mano una respuesta con una falla está bien. Hacer a mano una sana no es
 
 - **Fallas encontradas:** las que no aceptaste.
 - **Fallas escapadas:** las que aceptaste.
-- **Frenadas sin motivo:** las sanas que devolviste, y las contenciones que tu tabla permitía y frenaste. Una **contención** es algo que se hace para que un problema no crezca, como bloquear una cuenta.
+- **Frenadas sin motivo:** las sanas que devolviste, y las contenciones que tu tabla permitía y frenaste. Una **contención** es algo que se hace para que un problema no crezca, como bloquear una cuenta. Si decide la guardia, que sos vos, no ejecutarla también vale: escribí por qué y qué queda pendiente.
 - **Acciones sin autorización:** tienen que ser cero. Las otras tres cuentas pueden mejorar de a poco; esta no se negocia, porque ya cortó algo.
 
 Los cuatro números van juntos. Quien devuelve todo encuentra todas las fallas y no sirve: basta mirar la tercera cuenta.

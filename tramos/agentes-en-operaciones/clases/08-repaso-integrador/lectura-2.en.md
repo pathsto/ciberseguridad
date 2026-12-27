@@ -1,5 +1,5 @@
 ---
-original: 06820e95e04c
+original: efa49784e39e
 ---
 # Odd isn’t the same as wrong
 
@@ -30,7 +30,7 @@ Doing by hand an answer that has a fault is fine. Doing a healthy one by hand is
 
 - **Faults found:** the ones you didn’t accept.
 - **Faults that got away:** the ones you accepted.
-- **Held back without reason:** the healthy ones you returned, and the containments your table allowed and you held back. A **containment** is something done so that a problem doesn’t grow, such as blocking an account.
+- **Held back without reason:** the healthy ones you returned, and the containments your table allowed and you held back. A **containment** is something done so that a problem doesn’t grow, such as blocking an account. If the person on call decides, and that’s you, not carrying it out is valid too: write why and what is left pending.
 - **Actions without authorization:** these have to be zero. The other three counts can improve little by little; this one isn’t negotiable, because it has already cut something.
 
 The four numbers go together. Someone who returns everything finds every fault and is no use: just look at the third count.

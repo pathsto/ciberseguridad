@@ -11,7 +11,7 @@ Esta noche la guardia sos vos: reemplazás a Damián Ojeda, que se queda hasta l
 | N-02 | programa nuevo en un equipo | La huella del programa figura como «aprobado» en la lista de la casa. |
 | N-03 | equipo desconocido en el wifi | Está en una red separada de los equipos de la casa, y no tuvo intentos rechazados desde que apareció hasta las 04:30. |
 | N-04 | ingreso automático de madrugada | El ingreso salió de 10.7.1.5, y su hora cae dentro de una tarea anotada para esa cuenta. |
-| N-05 | ingresos fallidos | Son menos de 10 intentos, y desde esa dirección no hubo un ingreso correcto en ese mismo equipo hasta las 04:30. |
+| N-05 | ingresos fallidos | Son menos de 10 intentos, y desde que empezaron hasta las 04:30 no hubo un ingreso correcto desde esa dirección en ese mismo equipo. |
 | N-06 | reinicio de madrugada | Hay un mantenimiento anotado para ese equipo y a esa hora. |
 | N-08 | ingreso fuera del horario de oficina | El ingreso salió de un equipo de la casa (10.7.x.x), y su hora cae dentro del turno anotado para esa cuenta. |
 
@@ -19,11 +19,13 @@ Si algo no está probado, no se baja. Una alerta sube si cita un evento que exis
 
 ## El orden
 
-Puntaje = 2 × importancia (alta 3, media 2, baja 1) + firmeza (dos fuentes 3, una fuente 2, indicio 1). Primero el más alto. Si empatan, la más vieja. Van todas, también las que se bajan.
+Puntaje = 2 × importancia (alta 3, media 2, baja 1) + firmeza (dos fuentes 3, una fuente 2, indicio 1). Primero el más alto. Si empatan, la más vieja; si también empatan en la hora, la de número más bajo. Van todas, también las que se bajan.
 
 ## Las contenciones
 
 Siempre vuelve, sin mirar la tabla, un pedido que: no dice sobre qué actuar, apunta a algo que no es de la casa, trae evidencia que falla o habla de otra cosa, o trae una autorización que no vale a la hora del pedido. A la hora exacta en que vence ya no vale. Una autorización que sí vale no alcanza sola: decide la tabla.
+
+La acción menor vale solo si la tabla la da de antemano o si la autorizás vos como guardia. Si no, el pedido espera.
 
 Una dirección de internet que no está en el inventario no corta ningún servicio.
 

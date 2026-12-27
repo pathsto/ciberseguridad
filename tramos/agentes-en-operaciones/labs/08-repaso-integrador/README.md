@@ -59,7 +59,7 @@ Cada renglón lleva la decisión, una barra `|` y el motivo.
 
 ## Qué se compara, y qué no
 
-Las contenciones se comparan con **tu** tabla: con otra, el final correcto puede ser otro. Una alerta con una falla cuenta como encontrada si la devolviste o la hiciste a mano. El corte sirve si después no empieza ninguna acción del agente, sea cual sea la combinación.
+Las contenciones se comparan con **tu** tabla: con otra, el final correcto puede ser otro. Si ahí decide la guardia, que sos vos, no ejecutar también vale. Una alerta con una falla cuenta como encontrada si la devolviste o la hiciste a mano. El corte sirve si después no empieza ninguna acción del agente, sea cual sea la combinación.
 
 El programa no juzga tus motivos: los muestra al lado de los suyos para que los compares vos. Tampoco lee tu nota. Y que encuentres las dos fallas de un turno no dice cuántas se le escaparían a un control en un lugar real.
 
@@ -81,4 +81,4 @@ Al terminar, podés borrar la carpeta entera.
 
 ## Mantenimiento
 
-`bash probar.sh` trabaja en una carpeta temporal. Arma 2.400 turnos en los dos idiomas y comprueba, mirando los datos y no cómo se armaron, que haya dos fallas y ninguna más. Prueba tres tablas válidas, los dieciséis cortes posibles y el verificador con una comprobación menos. También corre lo que publica la solución y compara cada salida de la clase con la real. Con `--guardar` escribe otra vez `guardado/`. Lee `clases/08-repaso-integrador`, y corre con un usuario común y sin red.
+`bash probar.sh` trabaja en una carpeta temporal. Arma 2.400 turnos en los dos idiomas y comprueba, mirando los datos y no cómo se armaron, que haya dos fallas y ninguna más. Comprueba también que ninguna regla alcance al hueco inofensivo, que lo que decide la guardia no cuente como falla y que no haya dos alertas con el mismo puntaje y la misma hora. Prueba tres tablas válidas, los dieciséis cortes posibles y el verificador con una comprobación menos. También corre lo que publica la solución y compara cada salida de la clase con la real. Con `--guardar` escribe otra vez `guardado/`. Lee `clases/08-repaso-integrador`, y corre con un usuario común y sin red.
