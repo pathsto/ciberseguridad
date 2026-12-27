@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una editorial compara dos versiones de un modelo que dice de qué género es un manuscrito. Las probó con los mismos 200. Versión A: novela 118 de 120, poesía 38 de 40, teatro 20 de 40. Versión B: novela 108 de 120, poesía 35 de 40, teatro 33 de 40. Las dos aciertan 176 de 200. Desde marzo, la editorial va a recibir casi solo teatro. ¿Cuál conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "La A, porque gana en dos de los tres géneros",
+        "La B, porque con teatro acierta mucho más",
+        "Da lo mismo, porque aciertan la misma cantidad"
+      ],
+      "correcta": 1,
+      "explicacion": "La B: 33 de 40 contra 20 de 40 en lo que va a llegar. La A falla la mitad del teatro. La primera cuenta en cuántos grupos gana y no cuál importa. La tercera es el error de hoy: el mismo total puede salir de fallas muy distintas. Y ese total depende de la mezcla de la prueba, que en marzo va a ser otra."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Tres oficinas de objetos perdidos etiquetan avisos como «valioso» o «común». En la del aeropuerto, los paraguas «valioso» son 60; en las otras dos, 4 y 6. Alguien lee los 60: en todos, quien escribe cuenta que el paraguas es una pieza antigua de una muestra que viajaba esa semana. La regla de las oficinas dice que una pieza de colección es «valioso». ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los aparto: es la celda más distinta de la tabla",
+        "Les cambio la etiqueta a «común», como en las otras oficinas",
+        "Los dejo, y anoto cuántos se leyeron y qué decían"
+      ],
+      "correcta": 2,
+      "explicacion": "Los dejo: se leyeron todos y la etiqueta sigue la regla. La celda es rara porque esa semana pasó algo raro. La primera confunde la pista con la prueba y borraría lo que el modelo sabe de esos paraguas. La segunda es peor: pone etiquetas falsas para que la tabla quede pareja. Anotarlo evita que el mes que viene alguien empiece de cero."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Desde el último entrenamiento, el modelo de una veterinaria manda a «sin apuro» casi todas las consultas por conejos. El archivo que está en uso coincide con el hash que quien lo entrenó mandó por teléfono al terminar. ¿Qué queda sin descartar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las consultas por conejos tuvieran mal la etiqueta en los datos",
+        "Que alguien haya reemplazado el archivo después del entrenamiento",
+        "Nada: si el archivo es el original, el modelo está bien"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el problema venga de los datos. El hash, conseguido por otro camino, muestra que el archivo es el que salió del entrenamiento; eso descarta la segunda. No dice nada sobre lo que el modelo aprendió: un archivo original puede haber aprendido mal. La tercera confunde íntegro con correcto. Hay que mirar las etiquetas de conejos, por fuente."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Después de revisar los datos, el modelo de un acuario acierta 389 de 400 avisos. En el grupo «medusas» acierta 12 de 12; con 0 fallas en 12, el intervalo de las fallas va de 0 % a 24,2 %. Antes de la revisión había acertado 3 de 12. ¿Qué se puede decir de las medusas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo ya no falla con las medusas, porque acertó las 12",
+        "Que mejoró mucho, y con 12 casos no se sabe cuánto falla todavía",
+        "Nada, porque con un grupo de 12 casos no se puede medir ninguna cosa"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo segundo. De 3 a 12 aciertos sobre los mismos 12 avisos hay un cambio grande. Pero 0 fallas en 12 es compatible con fallar más de uno de cada cinco. La primera lee cero fallas como cero riesgo. La tercera tira información: un grupo chico da un margen ancho, no un margen infinito. Si las medusas importan, hay que juntar más casos."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una red de huertas compara cada mes las etiquetas de sus tres sedes, y publicó en su página que hace esa comparación. Alguien quiere que el modelo falle con los tomates y puede editar las tres planillas. Cambia la misma cantidad de etiquetas de tomate en cada una. ¿Qué pasa con la revisión?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo encuentra igual: para la tabla importa cuántas etiquetas se cambiaron en total",
+        "No lo encuentra, y ninguna otra mirada podría encontrarlo",
+        "Comparar sedes puede no mostrarlo; leer filas y medir los tomates, sí podrían"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo tercero. Si las tres cambian parejo, ninguna se distingue de las otras. Leer una muestra de cada grupo o medir los tomates con etiquetas de otro origen todavía puede mostrarlo. La primera olvida que la tabla busca diferencias entre sedes. La segunda se rinde antes de tiempo. Quien conoce una defensa elige cómo esquivarla: por eso conviene no depender de una sola."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Un club de astronomía entrena un modelo con avistajes que sus tres puestos etiquetan como «meteoro» o «avión». La regla dice que una luz que parpadea es un avión. La tabla cuenta «meteoro / avión». Noches sin luna: Loma 40 / 20, Dique 38 / 22, Faro 41 / 19. Noches con luna: Loma 10 / 30, Dique 12 / 28, Faro 45 / 5. De los 45 «meteoro» con luna de Faro se sortearon 20: en 18, la descripción dice que la luz parpadeaba. Faro es el único puesto que manda avistajes desde el mar: son 9, se leyeron todos y están bien. Los tres puestos usan una misma cuenta. Alguien propone sacar todo lo de Faro. Escribí qué apartarías y con qué motivo, qué dejarías y por qué, qué medirías después de entrenar de nuevo, y una cosa que estos datos no dicen.",
+      "respuesta_modelo": "Aparto los 45 «meteoro» de noches con luna de Faro, en un archivo aparte, con el motivo «de 20 leídos, 18 dicen que la luz parpadeaba, y la regla dice avión». Dejo el resto de Faro: sin luna se parece a los otros puestos, y los 9 avistajes desde el mar están bien y no los manda nadie más. Después de entrenar, mido con los mismos casos de antes, etiquetados por otra persona, el total y cada grupo: con luna, sin luna y desde el mar, con cuántos casos y su margen. Los datos no dicen quién puso esas etiquetas ni si fue a propósito: los tres puestos usan la misma cuenta.",
+      "explicacion": "Fijate cuatro cosas. Se aparta la celda, no el puesto: sacar todo lo de Faro dejaría al modelo sin los avistajes desde el mar. El motivo dice qué se leyó. Se mide cada grupo, porque el total podría no mostrar el problema ni el arreglo. Y no se acusa a nadie. También vale leer los 25 que faltan y apartar solo los que parpadean: es mejor si hay tiempo. Vale otra cosa que los datos no dicen, si es cierta; por ejemplo, si hay etiquetas mal puestas en celdas que nadie leyó."
+    }
+  ]
+}

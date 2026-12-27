@@ -1,0 +1,32 @@
+{
+  "original": "e9c49bf1d64c",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A post office uses a model that sorts letters of five types. It used to get 97 of every 100 right. It was trained with new data and now it gets 93 of every 100 right, in a test with letters of all five types. What does that drop say, on its own?",
+      "opciones": [
+        "That it fails a little more with every type of letter",
+        "That the drop is small and harms nobody in particular",
+        "That it may fail a little on everything or a lot on a single type"
+      ],
+      "explicacion": "That it may be either: the total does not tell them apart. If one of the five types is 5% of the test, the model may have stopped recognising it almost completely. The first two fill in what is missing with the most reassuring option. You have to look at the hits for each type."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A town archive tests its model with 400 papers; 20 are old minutes. It used to get all 20 minutes right. Now it gets all 20 wrong, and everything else stays the same. How much does overall accuracy drop?",
+      "opciones": [
+        "5 points",
+        "20 points",
+        "Almost nothing: less than one point"
+      ],
+      "explicacion": "5 points: 20 papers out of 400. That is the group's share of the test. The second mistake takes the number of minutes as if it were a percentage. The third is right that the total hides it, but does not do the calculation. A group that is completely destroyed may cost only 5 points."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Someone changed labels in a folder of photos. A model was trained with 80% of that folder and tested with the remaining 20%. It gets 96% right. What does that number say?",
+      "opciones": [
+        "That the model tells the photos apart well",
+        "That it agrees with the folder's labels, right or wrong",
+        "That there are hardly any wrong labels in the folder"
+      ],
+      "explicacion": "That it agrees with those labels. If the wrong ones follow a pattern, the model learns it and the test takes it as good. The first assumes that the test knows the truth. The third is subtler: agreement shows that the labels are consistent with each other, not that they are correct. The test's labels have to come from somewhere else."
+    }
+  }
+}

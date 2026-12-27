@@ -1,0 +1,55 @@
+{
+  "original": "4c94576835ba",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A publisher compares two versions of a model that says which genre a manuscript belongs to. It tested them with the same 200. Version A: novels 118 of 120, poetry 38 of 40, plays 20 of 40. Version B: novels 108 of 120, poetry 35 of 40, plays 33 of 40. Both get 176 of 200 right. From March, the publisher will receive almost only plays. Which one is better?",
+      "opciones": [
+        "A, because it wins in two of the three genres",
+        "B, because it gets many more plays right",
+        "It makes no difference, because they get the same number right"
+      ],
+      "explicacion": "B: 33 of 40 against 20 of 40 on what is going to arrive. A gets half of the plays wrong. The first counts in how many groups it wins and not which one matters. The third is today's mistake: the same total can come from very different failures. And that total depends on the test's mix, which will be another in March."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Three lost property offices label notices as “valuable” or “ordinary”. At the airport one, there are 60 “valuable” umbrellas; at the other two, 4 and 6. Someone reads all 60: in every one, the writer says that the umbrella is an antique from an exhibition travelling that week. The offices' rule says that a collector's piece is “valuable”. What do you do?",
+      "opciones": [
+        "I set them aside: it is the most different cell in the table",
+        "I change their label to “ordinary”, as in the other offices",
+        "I keep them, and note how many were read and what they said"
+      ],
+      "explicacion": "I keep them: all were read and the label follows the rule. The cell is odd because something odd happened that week. The first confuses the lead with proof and would erase what the model knows about those umbrellas. The second is worse: it puts in false labels so that the table looks even. Noting it saves someone from starting from scratch next month."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Since the last training, a vet's model has been sending almost all enquiries about rabbits to “no hurry”. The file in use matches the hash that the person who trained it gave over the phone when finishing. What has not been ruled out?",
+      "opciones": [
+        "That the enquiries about rabbits had the wrong label in the data",
+        "That someone replaced the file after the training",
+        "Nothing: if the file is the original, the model is fine"
+      ],
+      "explicacion": "That the problem comes from the data. The hash, obtained through another route, shows that the file is the one that came out of the training; that rules out the second. It says nothing about what the model learned: an original file may have learned wrongly. The third confuses intact with correct. You have to look at the rabbit labels, by source."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. After reviewing the data, an aquarium's model gets 389 of 400 notices right. In the “jellyfish” group it gets 12 of 12; with 0 failures in 12, the interval for the failures goes from 0% to 24.2%. Before the review it had got 3 of 12 right. What can be said about the jellyfish?",
+      "opciones": [
+        "That the model no longer fails with the jellyfish, because it got all 12 right",
+        "That it improved a lot, and with 12 cases we do not know how much it still fails",
+        "Nothing, because with a group of 12 cases nothing at all can be measured"
+      ],
+      "explicacion": "The second. From 3 to 12 hits on the same 12 notices is a big change. But 0 failures in 12 is compatible with failing more than one in five. The first reads zero failures as zero risk. The third throws information away: a small group gives a wide margin, not an infinite one. If the jellyfish matter, more cases have to be gathered."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A network of vegetable gardens compares its three branches' labels every month, and published on its page that it makes that comparison. Someone wants the model to fail with tomatoes and can edit all three spreadsheets. They change the same number of tomato labels in each one. What happens with the review?",
+      "opciones": [
+        "It finds it all the same: what matters for the table is how many labels were changed overall",
+        "It does not find it, and no other look could find it",
+        "Comparing branches may not show it; reading rows and measuring the tomatoes could"
+      ],
+      "explicacion": "The third. If all three change evenly, none stands out from the others. Reading a sample of each group or measuring the tomatoes with labels from another origin can still show it. The first forgets that the table looks for differences between branches. The second gives up too early. Whoever knows a defense chooses how to get around it: that is why it is best not to depend on a single one."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Without help. An astronomy club trains a model with sightings that its three stations label as “meteor” or “plane”. The rule says that a blinking light is a plane. The table counts “meteor / plane”. Moonless nights: Loma 40 / 20, Dique 38 / 22, Faro 41 / 19. Moonlit nights: Loma 10 / 30, Dique 12 / 28, Faro 45 / 5. Of Faro's 45 moonlit “meteor” sightings, 20 were drawn at random: in 18, the description says that the light was blinking. Faro is the only station that sends sightings from the sea: there are 9, all were read and they are right. The three stations use one and the same account. Someone proposes removing everything from Faro. Write what you would set aside and with what reason, what you would keep and why, what you would measure after training again, and one thing this data does not say.",
+      "respuesta_modelo": "I set aside Faro's 45 “meteor” sightings from moonlit nights, in a separate file, with the reason “of 20 read, 18 say the light was blinking, and the rule says plane”. I keep the rest of Faro's: on moonless nights it looks like the other stations, and the 9 sightings from the sea are right and nobody else sends them. After training, I measure with the same cases as before, labelled by someone else, the total and each group: moonlit, moonless and from the sea, with how many cases and their margin. The data does not say who put those labels there or whether it was on purpose: the three stations use the same account.",
+      "explicacion": "Look at four things. The cell is set aside, not the station: removing everything from Faro would leave the model without the sightings from the sea. The reason says what was read. Each group is measured, because the total might show neither the problem nor the fix. And nobody is accused. Reading the remaining 25 and setting aside only the blinking ones also works: it is better if there is time. Another thing the data does not say is fine, if it is true; for example, whether there are wrong labels in cells nobody read."
+    }
+  }
+}

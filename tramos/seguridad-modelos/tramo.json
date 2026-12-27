@@ -52,6 +52,7 @@
     {
       "numero": 3,
       "titulo": "Datos envenenados: el promedio esconde un grupo",
+      "carpeta": "03-datos-envenenados",
       "practica": "Qué se aprende: quien puede meter datos envenenados (data poisoning) en el entrenamiento puede cambiar lo que aprende el modelo, y la exactitud total puede moverse poco mientras un grupo entero queda mal. Leer en inglés §§2.3.1 y 2.3.2 de NIST AI 100-2 E2025 y, en español, §4.3.1 de la Guía 11 de la AESIA. Con un clasificador de mensajes en Python puro, que la clase da hecho, y mensajes inventados que llegan de tres fuentes, entrenar una versión con los datos limpios y otra con una fuente que trae mal etiquetados los pedidos de sala. Comparar la exactitud total con la de cada grupo. Después, escribir la revisión que se hace antes de entrenar: etiquetas y grupos por fuente, repetidos y una muestra leída a mano. Decidir qué apartar sin borrar los casos raros que son legítimos, guardar lo apartado con su motivo y volver a entrenar. Resultado: una tabla con las tres versiones, total y por grupo, con denominador y margen, y cuántos mensajes buenos apartó la revisión. Se apoya en la clase 2 para los márgenes."
     },
     {

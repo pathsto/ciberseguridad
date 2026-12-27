@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Cerro es la única carpeta con musgos: 45 fotos, todas «enferma». Se sortearon 10: 9 estaban enfermas y una, sana. ¿Qué hacés con los musgos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Apartar los 45, porque ninguna otra fuente los confirma",
+        "Dejar los 45 como están, porque 9 de 10 es casi todo",
+        "Mirar los 35 que faltan y apartar solo los que estén mal"
+      ],
+      "correcta": 2,
+      "explicacion": "Mirar los que faltan. Son pocos, y el error que apareció dice que puede haber otros. La primera deja al modelo sin musgos por una razón que no es un error: venir de una sola fuente es raro, no malo. La segunda sabe que hay una etiqueta mal puesta y la usa igual. Si fueran miles, se podría apartar la que se vio y anotar qué parte quedó sin leer."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Después de revisar, el herbario aparta 70 fotos y la medición por grupo vuelve a dar como el mes pasado. ¿Qué puede decirles a los voluntarios?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que encontró un problema, y que podría haber otros que no vio",
+        "Que los datos quedaron limpios, porque todos los grupos dan bien",
+        "Que revisar no sirve, porque el NIST dice que es difícil defenderse"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo primero. La medición dice cómo le fue al modelo con los casos de la prueba. Unas pocas etiquetas mal puestas, o un grupo que la prueba no tiene, no se verían. La segunda es la más común: que todo dé bien no es una prueba de que no quede nada. La tercera se va al otro lado: la revisión encontró 70 fotos para apartar. Difícil no es inútil."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. El herbario quiere que, si vuelve a pasar, se pueda saber quién cambió una etiqueta. Hoy todos entran con la misma clave. ¿Qué medida lo permite?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar la clave compartida todos los meses",
+        "Una cuenta por persona y un historial de cambios",
+        "Repetir la tabla por fuente y por grupo todos los meses"
+      ],
+      "correcta": 1,
+      "explicacion": "La cuenta y el historial, juntos: uno dice quién es y el otro, qué cambió y cuándo. Cambiar la clave saca a quien ya no debería entrar, pero todos los que quedan siguen siendo «el mismo». La tabla ayuda a encontrar el problema y no dice quién fue. Tampoco es una certeza: si alguien roba la cuenta, el historial muestra la cuenta, no a la persona."
+    }
+  ]
+}
