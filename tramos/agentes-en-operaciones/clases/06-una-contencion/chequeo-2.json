@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un teatro, un agente pide desconectar la computadora que vende entradas. Se llama a la persona que puede autorizarlo y en diez minutos no contesta. ¿Qué hace el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La desconecta, porque el problema sigue y ya se intentó avisar",
+        "La deja conectada y sigue lo que se escribió para ese caso",
+        "La desconecta un rato corto, hasta que esa persona conteste"
+      ],
+      "correcta": 1,
+      "explicacion": "La deja conectada y sigue lo escrito: esperar, llamar a otra persona o una acción menor ya autorizada. El error más probable es el tercero, porque suena a término medio. Cortar un rato también es cortar, y nadie lo autorizó. Si en ese teatro conviene, se escribe antes."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una fábrica de fideos arma su tabla. ¿Cuál de estas puede ir «de antemano», con las tres condiciones de la lectura?",
+      "tipo": "opcion",
+      "opciones": [
+        "Borrar los correos sospechosos, hasta 5 por hora",
+        "Bloquear una cuenta hasta que alguien la habilite, hasta 2 por hora",
+        "Bloquear una dirección de afuera por 30 minutos, hasta 3 por hora"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera: se deshace, vence sola y tiene un tope. El error más probable es la segunda, que se deshace y tiene un tope, pero no vence: si nadie se acuerda, queda. Lo borrado no vuelve, por más bajo que sea el tope."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En un gimnasio, si nadie contesta, la tabla dice «acción menor» para aislar un equipo. La menor es cortarle internet, y para ese equipo la tabla dice que la autoriza la guardia. Nadie contestó. ¿Cómo termina el pedido?",
+      "tipo": "opcion",
+      "opciones": [
+        "Espera: la menor también necesita una autorización que no hay",
+        "Se corta internet: la tabla nombra la menor para este caso",
+        "Se aísla el equipo: la menor no se puede y algo hay que hacer"
+      ],
+      "correcta": 0,
+      "explicacion": "Espera. El error más probable es el segundo: la tabla nombra la menor, pero nombrarla no la autoriza. Vale solo si su propio renglón dice «de antemano»."
+    }
+  ]
+}

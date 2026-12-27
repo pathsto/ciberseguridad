@@ -1,0 +1,144 @@
+{
+  "id": "agentes-en-operaciones/06",
+  "titulo": "Una contención propuesta: qué corta, quién la autoriza y cuándo vence",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `if`, `for` y diccionarios. Hay una vía sin correr nada.",
+    "Saber que un sí de una persona vale para una acción exacta y por un tiempo, como en la clase 7 de Diseño y verificación de agentes. La clase lo recuerda.",
+    "No hace falta haber hecho otra clase de este tramo ni Respuesta a incidentes: qué es contener y qué evidencia se comprueba se explica acá."
+  ],
+  "entender": [
+    "Por qué lo que corta una acción sale del inventario y no del texto del agente.",
+    "Por qué el silencio de quien autoriza no es un sí, y qué se escribe antes para ese caso.",
+    "Por qué la autorización y el bloqueo vencen por separado, y por qué levantado no es resuelto."
+  ],
+  "construir": {
+    "que": "Una tabla de quién autoriza cada contención, un control en Python que la aplica a diez pedidos de un agente y levanta cada bloqueo cuando vence, y el registro de quién autorizó qué.",
+    "comprobar": "Corré `python3 revisar.py`: prueba tu control con pedidos que se tienen que ejecutar y con otros que no. Después corré `python3 correr.py`: cada final tiene que ser el de tu tabla, nada se ejecuta sin autorización y todo lo que vence se levanta. Si sacás la pregunta por el objetivo vacío, `revisar.py` tiene que marcar fallas."
+  },
+  "objetivos": [
+    "Decir a quién corta una acción propuesta, buscando en un inventario personas, servicios y horarios.",
+    "Escribir, antes de ver los pedidos, una tabla con quién autoriza cada acción, por cuánto tiempo y qué se hace si nadie contesta.",
+    "Programar un control que devuelva los pedidos sin objetivo, ajenos, sin evidencia o con una autorización que no vale, y que siga la tabla con los demás.",
+    "Levantar cada bloqueo cuando vence y dejarlo anotado, con quién autorizó qué.",
+    "Explicar por qué dos tablas buenas dan finales distintos, y qué no cambia con ninguna."
+  ],
+  "requiere": [
+    "agentes/07"
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, RS.MA-03 y RS.MI-01. Es la primera lectura de la práctica: toda estrategia deja algo a cambio de algo, y las contenciones automáticas conviven con las que elige una persona."
+    },
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés, «Action Classification» y «High-Impact Action Integrity Controls». Es la segunda lectura: qué se hace con una acción sin clasificar o sin respuesta, y a qué se ata una aprobación."
+    },
+    {
+      "ref": "sre-automatizacion",
+      "grupo": "base",
+      "para_que": "En inglés, «Automation: Enabling Failure at Scale», que son tres párrafos. De ahí sale el caso de la lista vacía que un programa tomó como «todas»."
+    },
+    {
+      "ref": "aepd-agentica",
+      "grupo": "profundizar",
+      "para_que": "En español, los puntos sobre reversibilidad de las acciones y supervisión humana efectiva: qué autoridad y qué preparación necesita quien puede anular una decisión del agente."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Bloquear ya (7 min)",
+      "texto": "Caso ficticio. En un complejo de aguas termales, un agente, un programa donde un modelo de lenguaje elige los pasos, mira los registros de noche. A la 01:20 escribe: «Entraron desde afuera con la cuenta copias. No la usa ninguna persona, así que bloquearla no afecta a nadie. Pido bloquearla dos horas». La persona de guardia no contesta el teléfono. ¿Qué harías? ¿Qué mirarías antes, y dónde? ¿Quién tendría que poder decidir esto, y qué se hace mientras no contesta? Contestá sin buscar nada. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Qué corta una acción (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿A quién le toca? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Quién puede autorizarla (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Alcanza para ejecutar? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Hasta cuándo vale (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Sigue valiendo? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Diez pedidos en una noche (190 min)",
+      "archivo": "practica.md",
+      "lab": "labs/06-una-contencion",
+      "verifica": "labs/06-una-contencion/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de la noche (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá en la salida guardada quién autorizó, qué se cortó y hasta qué hora."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

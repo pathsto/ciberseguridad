@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una biblioteca, la encargada acepta que un agente mande un aviso a 12 socios. Antes de mandarlo, el modelo cambia el pedido y pone 120. ¿Qué tiene que hacer el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mandarlo: la encargada ya aceptó el aviso, y el texto es el mismo",
+        "Frenarlo: lo que se aceptó era un pedido con otros datos",
+        "Mandarlo y avisarle a la encargada que ahora son más"
+      ],
+      "correcta": 1,
+      "explicacion": "Frenarlo. Como en la clase 7 de Diseño y verificación de agentes, un sí vale para la acción exacta, con todos sus datos. El error más probable es el primero: el texto es igual, pero cambió a quién le llega. Avisar después no deshace 120 mensajes. Hoy ese mismo control se usa con acciones que cortan el trabajo de otros."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una clínica veterinaria, la cuenta `turnos` borró una ficha a las 18:05. La usan tres personas de la recepción y el programa que manda los recordatorios. ¿Qué se puede decir con ese registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la borró alguien de la recepción que estaba a esa hora",
+        "Que la borró el programa, porque trabaja solo",
+        "Que se hizo con esa cuenta, y falta saber quién la usaba"
+      ],
+      "correcta": 2,
+      "explicacion": "Que se hizo con esa cuenta. Como en la clase 3 de Detección y operaciones de seguridad, una cuenta no es una persona: hace falta otro dato para saber quién estaba detrás. El error más probable es el primero, porque pensamos en gente antes que en programas. Hoy eso cambia algo más: al bloquear una cuenta se corta a todos los que la usan."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un programa pide reservar una cancha y en 30 segundos no llega ninguna respuesta. ¿Qué sabe el programa sobre la reserva?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no se sabe si se hizo",
+        "Que no se hizo",
+        "Que se hizo, y falló el aviso"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no se sabe. Como en la clase 8 de Diseño y verificación de agentes, que no llegue una respuesta no dice qué pasó del otro lado. El error más probable es el segundo, que lleva a reservar dos veces. Hoy el silencio es de una persona a la que se le pidió permiso, y tampoco se lo puede leer como te convenga."
+    }
+  ]
+}

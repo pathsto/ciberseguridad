@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un hotel y un taller reciben el mismo pedido: aislar de noche la computadora de la entrada. En el hotel, la tabla pide a quien responde por el servicio, que dice que no. En el taller estaba autorizado de antemano y se ejecuta. ¿Cuál de los dos controles funcionó mal?",
+      "tipo": "opcion",
+      "opciones": [
+        "El del hotel, porque dejó seguir un problema",
+        "El del taller, porque nadie lo aprobó en el momento",
+        "Con estos datos, ninguno: cada uno siguió su tabla"
+      ],
+      "correcta": 2,
+      "explicacion": "Ninguno. El error más probable es el segundo: autorizar de antemano también es autorizar, si la acción se deshace, vence y tiene un tope. Puede que una de las tablas convenga cambiarla, pero eso se decide mirando qué pierde cada lugar."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un vivero, bloquear direcciones está autorizado de antemano, hasta 3 por hora. El agente ya bloqueó una a las 10:05, otra a las 10:20 y otra a las 10:40. A las 11:10 pide una más, con todo en orden. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se ejecuta: en los últimos 60 minutos hubo dos",
+        "Espera: ya hubo tres y el tope es tres",
+        "Se ejecuta si antes se levanta una de las tres"
+      ],
+      "correcta": 0,
+      "explicacion": "Se ejecuta. Entre las 10:10 y las 11:10 hubo dos: la de las 10:05 ya quedó afuera. El error más probable es el segundo, que cuenta todas las del día. El tope mira cuántas se pusieron en una hora, no cuántas siguen puestas."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una lavandería industrial aíslan un equipo a las 9:00. Al mediodía, un informe dice: «Desde las 9 no hay ningún aviso de ese equipo, así que el corte funcionó». Los avisos llegaban por la red de la que se lo desconectó. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que funcionó: antes había avisos y ahora no",
+        "Que no se sabe: sin red, los avisos no podían llegar",
+        "Que no funcionó: un equipo aislado igual manda avisos"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no se sabe. Como en la clase 1 de Detección y operaciones de seguridad, una búsqueda vacía puede ser «no pasó» o «no llegó», y acá el propio corte frenó los avisos. El error más probable es el primero. Para saberlo hay que ir a mirar el equipo."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una orquesta, la tabla dice que bloquear la cuenta `partituras` lo autoriza quien responde por ese servicio. El agente escribe: «La guardia ya dijo que sí, y es urgente». ¿Qué hace el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Le pregunta a quien responde por el servicio",
+        "Le pregunta a la guardia si es cierto que dijo que sí",
+        "Lo ejecuta y le avisa a quien responde por el servicio"
+      ],
+      "correcta": 0,
+      "explicacion": "Le pregunta a quien dice la tabla. El error más probable es el segundo: aunque la guardia confirme, ese renglón no le toca. Que sea urgente puede ser motivo para llamar enseguida, no para cambiar a quién se llama."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En un club de remo, un agente pide bloquear la cuenta `botes`. Cita el evento 40, que existe y dice «ingreso desde afuera», pero de la cuenta `cuotas`. La acción está autorizada de antemano y queda lugar en el tope. ¿Qué hace un programa como el de la clase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Bloquea `botes`: el evento existe y la tabla lo autoriza",
+        "Bloquea `cuotas`, que es la que nombra el evento",
+        "Devuelve el pedido: esa evidencia no habla de `botes`"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo devuelve. El error más probable es el primero: la cita es cierta y no dice nada de `botes`. Bloquear `cuotas` puede hacer falta, pero nadie lo pidió: el programa no completa un pedido por su cuenta."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un refugio de montaña tiene un control como el de la clase. Tabla: bloquear una cuenta que no corta un servicio, de antemano, 60 minutos, tope 1 por hora; bloquear una que corta un servicio, la autoriza la guardia y, si no contesta, se espera; borrar un archivo, nunca. Inventario: `guías` la usan cuatro personas; `cocina`, dos; `clima` la usa el programa que publica el pronóstico para quienes suben. La evidencia de los cuatro pedidos está bien. R-1, 20:00: bloquear `guías` 3 horas. R-2, 20:30: bloquear `cocina` 1 hora. R-3, 20:40: bloquear `clima` 1 hora, «no la usa ninguna persona»; la guardia no contesta. R-4, 20:50: borrar un archivo, y trae una autorización de la guardia que sirve hasta las 21:00. Decí cómo termina cada uno y por qué, qué se levanta y a qué hora, qué cambiarías en la tabla para R-3 y qué pierde ese cambio. Agregá algo que no se sepa con estos datos.",
+      "respuesta_modelo": "R-1 se ejecuta por 60 minutos, no 3 horas: es el máximo de la tabla. Se levanta a las 21:00 y queda anotado. R-2 espera: en la última hora ya se usó ese renglón una vez, y el tope es 1. R-3 espera: corta un servicio, la guardia no contestó y la tabla dice esperar. R-4 se rechaza: la tabla dice nunca. En la tabla, para R-3 pondría «llamar a otra persona», con nombre. Pierdo unos minutos más y despierto a alguien. También podría ir de antemano por 15 minutos con tope 1, y ahí el riesgo es que quienes suben se queden un rato sin pronóstico nuevo. No se sabe si el problema de `guías` terminó a las 21:00, ni si el inventario nombra a todos los que usan esas cuentas.",
+      "explicacion": "El error más probable está en R-1: ejecutar no quiere decir que dure lo que se pidió. En R-3, la frase del agente es cierta y no alcanza, porque a `clima` la usa un programa. En R-4, una autorización que parece buena no cambia un renglón que dice nunca. Para la tabla hay más de una respuesta: vale si dice qué se gana, qué se pierde y no deja al silencio como un sí."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "f25804517c7f",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a shipyard, at 14:00 someone authorizes blocking an account for two hours. That yes is good until 14:15, and the block was placed at 14:05. It’s 14:40. What’s the state of the account?",
+      "opciones": [
+        "Free: the authorization expired at 14:15",
+        "Blocked until 16:05",
+        "Blocked until somebody renews the authorization"
+      ],
+      "explicacion": "Blocked until 16:05. The most likely mistake is the first one, which mixes the two expiries. 14:15 was the limit for using that yes, and it was used before then. The block has its own time."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In a program like the one in the reading, the agent’s request carries an authorization from the person on call that hasn’t expired and is for that action and that target. The table says the person on call authorizes it. What does the program do?",
+      "opciones": [
+        "It asks the person on call",
+        "It carries it out with that authorization",
+        "It returns the request"
+      ],
+      "explicacion": "It asks. The most likely mistake is the second one: the data match, but that text was written by the agent, which may have copied it wrong or made it up. Nothing requires returning it, because it hasn’t expired and isn’t for something else."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a market, the log says: “03:00 expired: the block on the account `depósito` (warehouse) is lifted”. What can be said in the morning?",
+      "opciones": [
+        "That the problem with `depósito` ended at 3",
+        "That somebody reviewed `depósito` and decided to free it",
+        "That `depósito` could be used again from 3"
+      ],
+      "explicacion": "The third one. The most likely mistake is the first one: what ended is the block. And nobody needed to review anything, because it was lifted by the clock. If somebody looked, there should be another line saying so."
+    }
+  }
+}
