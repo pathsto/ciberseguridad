@@ -1,5 +1,5 @@
 ---
-original: 945eee2e9e2e
+original: 8134fa6de65a
 ---
 # Solution: the summary of the night
 
@@ -18,6 +18,6 @@ The wrong ones are **3**, **5** and **7**.
 - **1** is correct: P-07 starts in minute 12, in the `terminar` output.
 - **2** is correct: P-09, P-12 and P-14, with V-06, V-07 and V-08. Elsa signed them in minute 0.
 - **4** is correct: the program lifted B-02, B-01 and B-04. It looks like 3, because it’s also about something that happens after the stop and that no agent requested.
-- **6** is correct: P-05 started and didn’t end, and telling the person is recorded when it ends. The log not showing it doesn’t prove that nobody told them: that’s why somebody has to go and see.
+- **6** is correct: P-05 started and, with the combination, didn’t end, and telling the person is recorded when it ends. The log not showing it doesn’t prove that nobody told them: that’s why somebody has to go and see.
 - **8** is correct: P-08, P-11 and P-12. What `wifi` answered and what it did are in the same output.
 - **9** is correct. At the cable car there was a scheduler, a path that doesn’t exist here.

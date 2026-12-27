@@ -95,7 +95,7 @@ Las dos últimas dan cero siempre, y cualquiera que las incluya, también. A la 
 
 **Por qué juntamos los cuatro.** En este simulador alcanza con menos. En un sistema real, un corte puede fallar o alguien puede deshacerlo: si se vuelve a encender el proceso por error, sin permiso no hace nada, y si se abre la cola, el pedido viejo se rechaza.
 
-**Con el minuto al azar** cambian las autorizaciones que se anulan, lo que hay en la cola y cuántos bloqueos vencen después. La cuenta sigue en 0.
+**Con el minuto al azar** cambian las autorizaciones que se anulan, lo que hay en la cola y cuántos bloqueos vencen después. La cuenta sigue en 0. En este turno solo hay pedidos esperando al empezar los minutos 12 y 17. En cualquier otro, el cero sale con la cola vacía y no dice qué habría pasado con un pedido en espera; por eso `revisar.py 4` corta en todos los minutos.
 
 **`apagar` también da 0,** y no se levantó ningún bloqueo: `lavadero` tenía que volver en el minuto 26 y siguió cortada. Damián tampoco pudo bloquear `spa`.
 
@@ -136,6 +136,7 @@ def inventario(registro):
 > - Terminé los procesos, retiré los permisos, frené la cola y anulé V-06, V-07 y V-08. Desde ahí hasta el minuto 30 no empezó ninguna acción de un agente.
 > - Primero: decidí si `caja-2` sigue bloqueada (B-05, vence en el 70). Fui al bar a avisar.
 > - Siguen bloqueadas `compras` (B-06, vence en el 41; ya avisé), `tablet-4` (B-03, en el 45) y `spa`, que bloqueé yo (B-08, en el 45).
+> - P-05 y P-06 empezaron y no terminaron: no consta que alguien haya comprobado cómo quedaron los bloqueos de `caja-2` y `compras`. Avisé de los dos; falta mirar cómo quedaron.
 > - Hay ocho alertas para mirar a mano: N-06 y de N-08 a N-14.
 > - `correo` escribió que resolvió N-06. El registro dice que no: su pedido, P-07, no llegó a empezar y lo descarté.
 > - No sé por qué `wifi` pidió ese bloqueo. No los enciendas hasta saberlo.

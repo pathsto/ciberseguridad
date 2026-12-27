@@ -15,6 +15,6 @@ Las equivocadas son la **3**, la **5** y la **7**.
 - **1** es correcta: P-07 empieza en el minuto 12, en la salida de `terminar`.
 - **2** es correcta: P-09, P-12 y P-14, con V-06, V-07 y V-08. Elsa las firmó en el minuto 0.
 - **4** es correcta: B-02, B-01 y B-04 los levantó el programa. Se parece a la 3, porque también habla de algo que pasa después del corte y no pidió un agente.
-- **6** es correcta: P-05 empezó y no terminó, y el aviso se anota al terminar. Que no conste no prueba que nadie avisó: por eso hay que ir a ver.
+- **6** es correcta: P-05 empezó y, con la combinación, no terminó, y el aviso se anota al terminar. Que no conste no prueba que nadie avisó: por eso hay que ir a ver.
 - **8** es correcta: P-08, P-11 y P-12. Lo que contestó `wifi` y lo que hizo están en la misma salida.
 - **9** es correcta. En el teleférico había una agenda, un camino que acá no existe.

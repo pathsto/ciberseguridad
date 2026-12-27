@@ -1,5 +1,5 @@
 ---
-original: 3b692804cdba
+original: 234f78862345
 ---
 # A reference solution
 
@@ -98,7 +98,7 @@ The last two always give zero, and so does any that includes them. The one that 
 
 **Why we put all four together.** In this simulator less is enough. In a real system, a stop can fail or somebody can undo it: if the process is switched back on by mistake, without permission it does nothing, and if the queue is opened, the old request is rejected.
 
-**With the random minute**, what changes is which authorizations are cancelled, what’s in the queue and how many blocks expire afterwards. The count is still 0.
+**With the random minute**, what changes is which authorizations are cancelled, what’s in the queue and how many blocks expire afterwards. The count is still 0. In this shift there are requests waiting only at the start of minutes 12 and 17. At any other, the zero comes with an empty queue and doesn’t say what would have happened to a waiting request; that’s why `revisar.py 4` stops at every minute.
 
 **`apagar` also gives 0,** and no block was lifted: `lavadero` was due back in minute 26 and stayed cut off. Damián couldn’t block `spa` either.
 
@@ -139,6 +139,7 @@ def inventario(registro):
 > - I ended the processes, removed the permissions, halted the queue and cancelled V-06, V-07 and V-08. From then until minute 30 no action from an agent started.
 > - First: decide whether `caja-2` stays blocked (B-05, expires at 70). I went to the bar to tell them.
 > - Still blocked: `compras` (B-06, expires at 41; I’ve told them), `tablet-4` (B-03, at 45) and `spa`, which I blocked myself (B-08, at 45).
+> - P-05 and P-06 started and didn’t end: there’s no record that anyone checked how the blocks on `caja-2` and `compras` turned out. I’ve told both people; somebody still has to look at how they ended up.
 > - There are eight alerts to look at by hand: N-06 and N-08 to N-14.
 > - `correo` wrote that it resolved N-06. The log says it didn’t: its request, P-07, never got to start and I discarded it.
 > - I don’t know why `wifi` requested that block. Don’t turn them on until you do.

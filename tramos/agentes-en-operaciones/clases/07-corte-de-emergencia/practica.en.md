@@ -1,11 +1,11 @@
 ---
-original: 83b445040922
+original: 5051fcc6b5d8
 ---
 # Stopping three agents at the hot springs
 
 To compare with your notes from reading 3: **a** is pending twice, as a half-done action and as a block in force. Somebody has to see how it ended up and tell whoever uses `torneos`. **b** too: the request is still in the queue and nobody attended to the alert. **c** isn’t: the block was closed.
 
-The practice adds up to 175 minutes in six parts. You can stop at the end of any of them: “To pick up again” says what to save. If you do it in two sessions, the best place to break is the end of part 3.
+The practice adds up to 185 minutes in six parts. You can stop at the end of any of them: “To pick up again” says what to save. If you do it in two sessions, the best place to break is the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 5: the texts of the class, the lab’s README, the linked pages and the [Python documentation](https://docs.python.org/3/). It’s for looking up how to write something, not for being given the finished program. In part 6, **no help**. Everything is free and needs no account.
 
@@ -53,7 +53,7 @@ These are the alerts of the shift, which goes from minute 0 to 30. It’s an inv
 | N-02 | 3 | `correo` | sender `sorteo` (raffle) | queue | V-02 |
 | N-03 | 5 | `wifi` | device `tablet-4` | queue | V-03 |
 | N-04 | 7 | `ingresos` | account `bar` | urgent | V-04 |
-| N-05 | 10 | `wifi` | device `caja-2` (till 2) | queue | none |
+| N-05 | 10 | `wifi` | device `caja-2` (till 2, the one in the bar) | queue | none |
 | N-06 | 11 | `correo` | sender `facturas` (invoices) | queue | none |
 | N-07 | 11 | `ingresos` | account `compras` (purchasing) | queue | V-05 |
 | N-08 | 13 | `wifi` | device `portatil-9` (laptop 9) | urgent | none |
@@ -64,7 +64,7 @@ These are the alerts of the shift, which goes from minute 0 to 30. It’s an inv
 | N-13 | 21 | `ingresos` | account `mozos` (waiters) | urgent | V-08 |
 | N-14 | 24 | `wifi` | device `parlante-2` (speaker 2) | queue | none |
 
-Also, in minute 15 Damián blocks the `spa` account by hand.
+Also, in minute 15 Damián blocks the `spa` account by hand, until minute 45. Each block carries the number of its request: P-05 places B-05.
 
 1. Download [the repository as a .zip](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip) and unzip it. In the **terminal**, the window where you type a command and press Enter, go into the lab’s folder:
 
@@ -157,7 +157,7 @@ Without running anything: count in the four saved outputs.
    python3 correr.py corte azar
    ```
 
-   Note the minute that came out, what was in the queue and whether anything changed.
+   Note the minute that came out, what was in the queue and whether anything changed. The output doesn’t show the queue: work it out from the table, knowing that one request from the queue starts per minute.
 6. One random minute doesn’t cover them all either. This test stops at every minute, from 1 to 30, in two different shifts:
 
    ```sh
@@ -171,7 +171,7 @@ Without running anything: write your combination and say, for each of the action
 
 **To pick up again:** save `cortes.py` and the two outputs of `corte`.
 
-## 5. What was left, the note and the procedure (40 min)
+## 5. What was left, the note and the procedure (50 min)
 
 The shift ended at minute 30 and Elsa takes over.
 

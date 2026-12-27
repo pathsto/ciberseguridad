@@ -2,7 +2,7 @@
 
 Para comparar con tus notas de la lectura 3: **a** está pendiente dos veces, como acción a medias y como bloqueo vigente. Hay que ver cómo quedó y avisarle a quien usa `torneos`. **b** también: el pedido sigue en la cola y nadie atendió la alerta. **c** no: el bloqueo se cerró.
 
-La práctica suma 175 minutos en seis partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
+La práctica suma 185 minutos en seis partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 5: los textos de la clase, el README del laboratorio, las páginas enlazadas y la [documentación de Python](https://docs.python.org/es/3/). Sirve para buscar cómo se escribe algo, no para que te den el programa hecho. En la parte 6, **sin ayuda**. Todo es gratis y sin cuenta.
 
@@ -50,7 +50,7 @@ Estas son las alertas del turno, que va del minuto 0 al 30. Es una noche inventa
 | N-02 | 3 | `correo` | remitente `sorteo` | cola | V-02 |
 | N-03 | 5 | `wifi` | equipo `tablet-4` | cola | V-03 |
 | N-04 | 7 | `ingresos` | cuenta `bar` | urgente | V-04 |
-| N-05 | 10 | `wifi` | equipo `caja-2` | cola | ninguna |
+| N-05 | 10 | `wifi` | equipo `caja-2`, la del bar | cola | ninguna |
 | N-06 | 11 | `correo` | remitente `facturas` | cola | ninguna |
 | N-07 | 11 | `ingresos` | cuenta `compras` | cola | V-05 |
 | N-08 | 13 | `wifi` | equipo `portatil-9` | urgente | ninguna |
@@ -61,7 +61,7 @@ Estas son las alertas del turno, que va del minuto 0 al 30. Es una noche inventa
 | N-13 | 21 | `ingresos` | cuenta `mozos` | urgente | V-08 |
 | N-14 | 24 | `wifi` | equipo `parlante-2` | cola | ninguna |
 
-Además, en el minuto 15 Damián bloquea a mano la cuenta `spa`.
+Además, en el minuto 15 Damián bloquea a mano la cuenta `spa`, hasta el minuto 45. Cada bloqueo lleva el número de su pedido: P-05 pone B-05.
 
 1. Descargá [el repositorio en un .zip](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip) y descomprimilo. En la **terminal**, la ventana donde escribís un comando y apretás Enter, entrá en la carpeta del laboratorio:
 
@@ -154,7 +154,7 @@ Sin correr nada: contá en las cuatro salidas guardadas.
    python3 correr.py corte azar
    ```
 
-   Anotá el minuto que salió, qué había en la cola y si algo cambió.
+   Anotá el minuto que salió, qué había en la cola y si algo cambió. La salida no muestra la cola: sacala de la tabla, sabiendo que de la cola empieza un pedido por minuto.
 6. Un minuto al azar tampoco los cubre todos. Esta prueba corta en cada minuto, del 1 al 30, en dos turnos distintos:
 
    ```sh
@@ -168,7 +168,7 @@ Sin correr nada: escribí tu combinación y decí, para cada una de las acciones
 
 **Para retomar:** guardá `cortes.py` y las dos salidas de `corte`.
 
-## 5. Lo que quedó, la nota y el procedimiento (40 min)
+## 5. Lo que quedó, la nota y el procedimiento (50 min)
 
 El turno terminó en el minuto 30 y Elsa toma la posta.
 
