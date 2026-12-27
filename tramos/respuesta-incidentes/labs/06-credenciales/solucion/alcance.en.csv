@@ -1,0 +1,13 @@
+credential,exposed,route
+ssh-ivan,yes,edicion
+contrasena-lucia,yes,edicion
+sesion-lucia,yes,edicion
+clave-copias,yes,edicion
+token-servicio,yes,edicion > ssh-ivan > servidor/ivan
+token-agente,yes,edicion > ssh-ivan > servidor/ivan
+contrasena-ivan,no,It is on notebook-ivan and none of the six opens that machine
+sesion-ivan,no,It is on notebook-ivan and none of the six opens that machine
+contrasena-marta,no,It is on paper
+ssh-marta,no,It is only on notebook-marta
+clave-socios,no,On servidor only root reads it. With ssh-ivan you go in as ivan and without sudo
+token-pruebas,no,It is on notebook-ivan and none of the six opens that machine

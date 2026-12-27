@@ -1,0 +1,9 @@
+numero,hora_hecho,hora_anotado,quien,tipo,que,motivo,evidencia,corrige
+1,2027-07-08T13:55:00Z,2027-07-08T13:56:00Z,marta,decision,"Cambiar seis credenciales, desde notebook-ivan. Primero ssh-ivan. Revisar a las 15:10","Cuatro estaban en edicion y con ssh-ivan se leen los dos tokens. No consta que se hayan usado, y se tratan igual como expuestas",inventario.csv,
+2,2027-07-08T14:00:00Z,2027-07-08T14:01:00Z,ivan,accion,Anular ssh-ivan,Con ella se podían leer los tokens nuevos. Mientras tanto uso el teclado de servidor,p01,
+3,2027-07-08T14:10:00Z,2027-07-08T14:11:00Z,ivan,accion,Cambiar contrasena-lucia y cerrar sesion-lucia,"En ese orden, para que nadie abra otra sesión con la vieja",p02 a p03,
+4,2027-07-08T14:25:00Z,2027-07-08T14:26:00Z,ivan,accion,"Cambiar token-servicio: crear, entregar y anular",El servicio no paró,p04 a p06,
+5,2027-07-08T14:40:00Z,2027-07-08T14:41:00Z,ivan,accion,"Cambiar token-agente: crear, entregar y anular",El agente no paró,p07 a p09,
+6,2027-07-08T14:55:00Z,2027-07-08T14:56:00Z,ivan,accion,"Cambiar clave-copias: crear, entregar y anular",Antes de la copia de esta noche,p10 a p12,
+7,2027-07-08T15:10:00Z,2027-07-08T15:11:00Z,ivan,hecho,Ninguna de las seis abre nada para quien entró,,prueba de acceso de las 15:10,
+8,2027-07-08T15:11:00Z,2027-07-08T15:12:00Z,ivan,pregunta,¿Alguien usó alguna de las seis antes de las 14:55?,,,

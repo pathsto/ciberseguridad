@@ -1,0 +1,13 @@
+credencial,expuesta,camino
+ssh-ivan,si,edicion
+contrasena-lucia,si,edicion
+sesion-lucia,si,edicion
+clave-copias,si,edicion
+token-servicio,si,edicion > ssh-ivan > servidor/ivan
+token-agente,si,edicion > ssh-ivan > servidor/ivan
+contrasena-ivan,no,Está en notebook-ivan y ninguna de las seis abre ese equipo
+sesion-ivan,no,Está en notebook-ivan y ninguna de las seis abre ese equipo
+contrasena-marta,no,Está en papel
+ssh-marta,no,Está solo en notebook-marta
+clave-socios,no,En servidor la lee root. Con ssh-ivan se entra como ivan y sin sudo
+token-pruebas,no,Está en notebook-ivan y ninguna de las seis abre ese equipo

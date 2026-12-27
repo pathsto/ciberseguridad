@@ -1,0 +1,32 @@
+{
+  "original": "dd8001ff1125",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Someone read Hernán's password for a club's web page, and also copied the open session. Hernán changes the password at 10:00 and touches nothing else. At 10:30 changes turn up that Hernán didn't make. On that page, changing the password doesn't close sessions. What explains it best?",
+      "opciones": [
+        "That someone guessed the new password",
+        "That the copied session still works",
+        "That the old password works for a few more minutes"
+      ],
+      "explicacion": "The session. It is a separate credential, and nobody closed it. You don't need to know the new password to use it. The other two are possible in some system, but the case already has an open door: that one has to be closed before looking for another."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A program at a pharmacy sends prescriptions all day long with a key that was exposed. No use by anyone else can be seen, and there is someone who can change it now. What order is best?",
+      "opciones": [
+        "Revoke the old one, create another and give it to the program",
+        "Create another and give it to the program, and revoke the old one at the end of the month",
+        "Create another, give it to the program, test it and revoke the old one"
+      ],
+      "explicacion": "Create, deliver and revoke, all of it now. The program doesn't stop, and the old one stops working within minutes. The first option cuts off the prescriptions with no damage under way that calls for it. The second cuts nothing off and leaves the door open until the end of the month: delivering the new one doesn't disable the old one."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Irma's password for the appointment system was exposed. A colleague closes all of Irma's sessions and, five minutes later, changes the password. What may have been left?",
+      "opciones": [
+        "A session the intruder opened in those five minutes",
+        "Nothing, because both things were done",
+        "The old password, which is revoked on its own later"
+      ],
+      "explicacion": "A new session. During those five minutes, the old password still worked for logging in. Doing both things isn't enough: the order decides. It is fixed by closing the sessions again, now that the password has changed."
+    }
+  }
+}

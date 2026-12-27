@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Entraron a la computadora `caja` de una librería. Ahí se leía la contraseña del programa de ventas. La misma contraseña abre la cuenta del banco de la librería, y nadie la había guardado en `caja` para eso. ¿Qué se cambia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo la del programa de ventas, que era la que estaba guardada",
+        "La del programa de ventas, y la del banco si aparece un movimiento raro",
+        "Las dos: con lo que se leyó se puede entrar en los dos lados"
+      ],
+      "correcta": 2,
+      "explicacion": "Las dos. Quien entró tiene el texto de la contraseña, y el banco acepta ese texto. Lo que cuenta es qué puertas abre, no para qué la guardaron. Esperar un movimiento raro es esperar el daño. Por esto conviene una distinta en cada lugar."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Iris va a cambiar las claves de un equipo comprometido que todavía está en la red. Es el que tiene los programas instalados, y promete ser rápida: dos minutos en total. ¿Qué cambia que tarde dos minutos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: quien está en ese equipo lee cada clave al crearla",
+        "Mucho: en dos minutos no hay tiempo de copiarlas",
+        "Algo: alcanza con que después lo aísle"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. Leer una clave que se está escribiendo no lleva tiempo. Y aislar después no trae de vuelta lo que ya se copió. Se hace desde otro equipo que no estuvo comprometido, aunque haya que instalar algo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un hostel están expuestas `ssh-recepcion`, que abre el servidor, y `token-reservas`, que se guarda en ese servidor y lo puede leer esa cuenta. Este es el plan: 1) crear el token nuevo; 2) entregarlo; 3) anular el viejo; 4) anular `ssh-recepcion`. Al final, ¿qué puede usar quien entró?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: las dos viejas están anuladas",
+        "El token nuevo, que pudo leer entre el paso 2 y el 4",
+        "`ssh-recepcion`, hasta que se entregue otra"
+      ],
+      "correcta": 1,
+      "explicacion": "El token nuevo. En el paso 2 se guardó en un servidor donde quien entró todavía podía leer. Que las dos viejas estén anuladas es cierto, y por eso el plan parece completo. Alcanza con mover el paso 4 al principio. Para arreglarlo ahora: crear otro token, entregarlo y anular ese."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un agente de una agencia de viajes manda ofertas con un token que quedó expuesto. No hay envíos raros. Quien autoriza los cortes dejó escrito: «Al agente lo pueden parar sin preguntarme, y se anota». Olga anula el token a las 11:00 y entrega el nuevo a las 11:20. Nada quedó abierto y Olga no anotó nada. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: tenía permiso, y todo quedó cerrado",
+        "Deshacer el cambio y repetirlo sin corte",
+        "Anotar el corte: desde cuándo, hasta cuándo y por qué"
+      ],
+      "correcta": 2,
+      "explicacion": "Anotarlo. El permiso le evitó preguntar, no escribir. Sin esa entrada, quien vea veinte minutos sin envíos puede creer que fue parte del ataque. Además se podía evitar: sin daño en curso, se creaba y se entregaba el nuevo antes de anular. Repetirlo ahora no arregla nada."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Sin ayuda. En un centro cultural entraron a la computadora `sala`, que ya está aislada. Ahí se leían `ssh-luces`, que abre el servidor `escenario` con la cuenta `luces`, y `contrasena-entradas`, la de Mora para el programa de entradas, donde tiene sesiones abiertas. En `escenario`, la cuenta `luces` puede leer `token-entradas`, con el que un programa vende por la página todo el día. En `escenario` también está `clave-sueldos`, que lee solo `root`; `luces` no usa `sudo`. No se ve ningún uso raro. Mora trabaja desde una notebook limpia y puede usar el teclado de `escenario`. Escribí qué está expuesto y por dónde, el orden de los cambios, cuántos minutos para la venta si cada paso lleva cinco y qué no se sabe. Después, qué dato te haría cortar la venta.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Expuestas: `ssh-luces` y `contrasena-entradas`, por `sala`; `token-entradas`, por `sala > ssh-luces > escenario/luces`. `clave-sueldos` no: la lee solo `root`. Desde la notebook limpia: anulo `ssh-luces`; cambio `contrasena-entradas`; cierro todas las sesiones de Mora; creo el token nuevo, lo entrego y anulo el viejo; al final, creo y entrego otra `ssh-luces`. La venta para 0 minutos. Pruebo que ninguna de las viejas abra, que la venta funcione y que `clave-sueldos` siga igual. No se sabe si alguien usó alguna: que no se vea no lo descarta. Cortaría la venta si apareciera un daño en curso con ese token que no se pueda deshacer, como entradas cobradas a otra cuenta: ahí anulo primero el token, y anoto el corte.",
+      "explicacion": "El error más probable es entregar el token nuevo antes de anular `ssh-luces`: quien entró lo leería en `escenario`. El otro es cambiar la contraseña y olvidar las sesiones, o cerrarlas antes. Tu orden puede ser distinto si cumple esas dos cosas. Si anulaste el token primero, la venta para de cinco a quince minutos o más, según tu orden, y sin un daño a la vista tenés que poder decir qué ganabas. Si cambiaste también `clave-sueldos`, preguntate con qué cuenta se la leería."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En una radio de barrio cortaron la salida a la red de un equipo a las 9:00, porque un programa mandaba archivos afuera. Ahí se leía la clave de la nube donde están esos mismos archivos. Son las 9:10, el equipo no manda nada más y la nube muestra una descarga en curso, hecha con esa clave desde otra dirección. ¿Qué lo explica, y qué sigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "El corte falló: hay que apagar el equipo",
+        "La clave ya se había copiado: hay que anularla en la nube",
+        "La descarga es de antes del corte: hay que esperar que termine"
+      ],
+      "correcta": 1,
+      "explicacion": "Copiaron la clave, y ahora la usan desde otro lado. El corte funcionó para lo que salía de ese equipo, y no toca lo que ya se habían llevado. Apagar tampoco: la descarga no pasa por ahí. Como sigue y no se repara, se anula ya, aunque algo de la radio pare, y se anota. Son dos caminos distintos: el del equipo y el de la credencial."
+    }
+  ]
+}

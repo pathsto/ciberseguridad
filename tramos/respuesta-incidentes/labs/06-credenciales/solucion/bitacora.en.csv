@@ -1,0 +1,9 @@
+numero,hora_hecho,hora_anotado,quien,tipo,que,motivo,evidencia,corrige
+1,2027-07-08T13:55:00Z,2027-07-08T13:56:00Z,marta,decision,"Change six credentials, from notebook-ivan. ssh-ivan first. Review at 15:10","Four were on edicion and with ssh-ivan the two tokens can be read. Nothing shows they were used, and they are treated as exposed all the same",inventario.csv,
+2,2027-07-08T14:00:00Z,2027-07-08T14:01:00Z,ivan,accion,Revoke ssh-ivan,The new tokens could have been read with it. Meanwhile I use servidor's own keyboard,p01,
+3,2027-07-08T14:10:00Z,2027-07-08T14:11:00Z,ivan,accion,Change contrasena-lucia and close sesion-lucia,"In that order, so that nobody opens another session with the old one",p02 to p03,
+4,2027-07-08T14:25:00Z,2027-07-08T14:26:00Z,ivan,accion,"Change token-servicio: create, deliver and revoke",The service didn't stop,p04 to p06,
+5,2027-07-08T14:40:00Z,2027-07-08T14:41:00Z,ivan,accion,"Change token-agente: create, deliver and revoke",The agent didn't stop,p07 to p09,
+6,2027-07-08T14:55:00Z,2027-07-08T14:56:00Z,ivan,accion,"Change clave-copias: create, deliver and revoke",Before tonight's backup,p10 to p12,
+7,2027-07-08T15:10:00Z,2027-07-08T15:11:00Z,ivan,hecho,None of the six opens anything for the intruder,,access test at 15:10,
+8,2027-07-08T15:11:00Z,2027-07-08T15:12:00Z,ivan,pregunta,Did anyone use any of the six before 14:55?,,,

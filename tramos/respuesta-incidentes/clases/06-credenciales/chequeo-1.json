@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Alguien entró a la computadora de una oficina. Ahí estaba guardada la clave con la que un programa manda los avisos a los clientes. El registro de avisos no muestra ningún envío raro. ¿Qué hacés con esa clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "Espero a que aparezca un envío raro: si no, no hay motivo",
+        "La cambio: quien entró la pudo leer",
+        "La borro de esa computadora y el programa sigue con la misma"
+      ],
+      "correcta": 1,
+      "explicacion": "La cambio. Lo que cuenta es que se pudo leer. Copiarla lleva un segundo y muchas veces no queda anotado, así que un registro limpio no dice que nadie la tenga. Esperar el envío raro es esperar el daño. Borrarla de ahí no cambia nada para quien ya la copió: el sistema de avisos la sigue aceptando."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una biblioteca entraron a la computadora `mostrador`. Ahí se leía `ssh-prestamos`, que abre el servidor `estante` con la cuenta `prestamos`. En `estante` hay dos claves: `clave-correo`, que puede leer la cuenta `prestamos`, y `clave-pagos`, que lee solo `root`. `prestamos` no puede usar `sudo`. ¿Cuáles están expuestas?",
+      "tipo": "opcion",
+      "opciones": [
+        "`ssh-prestamos` y `clave-correo`",
+        "Las tres, porque `estante` quedó alcanzado",
+        "Solo `ssh-prestamos`, que era la que estaba en `mostrador`"
+      ],
+      "correcta": 0,
+      "explicacion": "Esas dos. `ssh-prestamos` se leía en el equipo, y con ella se llega a leer `clave-correo`. La segunda opción cuenta el servidor entero: se entra con una cuenta, y se lee lo que esa cuenta puede. La tercera se queda en el primer paso, que es el olvido más común."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una clave se subió por error a un repositorio de Git. Rocío la sacó del archivo y guardó el cambio. Dice que ya está. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiarle el nombre al archivo, para que nadie lo encuentre",
+        "Nada: la versión de hoy ya no la tiene",
+        "Anularla donde se usa: sigue en la historia y sigue sirviendo"
+      ],
+      "correcta": 2,
+      "explicacion": "Anularla. Git guarda las versiones anteriores, y ahí la clave se lee entera. Aunque la historia se limpiara, alguien pudo copiarla antes. Lo que la desactiva es que la puerta deje de aceptarla. La segunda opción mira el archivo y no la puerta."
+    }
+  ]
+}
