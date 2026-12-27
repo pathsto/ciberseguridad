@@ -1,0 +1,77 @@
+{
+  "original": "cfcb00e312ef",
+  "titulo": "Emergency stop: halting it and knowing what was left behind",
+  "saber_antes": [
+    "Read and complete a short Python function with `for`, `if` and lists. There’s a way to do it without running anything.",
+    "Know that a model requests an action and another program carries it out, and that the log is written by that program, as in classes 8 and 10 of Agent design and verification. The class recalls it.",
+    "Write a handover note that separates what is known from what isn’t, as in class 14 of Detection and security operations.",
+    "You don’t need to have done another class of this stage."
+  ],
+  "entender": [
+    "Why ending an agent’s process can still let actions it had already requested start.",
+    "Why a stop that gave zero once can fail at another moment.",
+    "Why you look for what was left in the system’s log and not in what the agent says."
+  ],
+  "construir": {
+    "que": "An emergency stop in Python for three simulated agents, with the count that shows whether it worked, the inventory of what was left, the note for whoever carries on with the shift and the one-page procedure.",
+    "comprobar": "Run `python3 revisar.py`: it stops at every minute of two different shifts, and no action from an agent may start afterwards. If your stop only ends the processes, it has to fail at minute 12, because there’s a request in the queue."
+  },
+  "objetivos": [
+    "Predict what can still start after asking an agent to stop, ending its process, removing its permission or halting the queue.",
+    "Count in the system’s log the actions from an agent that started after the stop, without mixing them up with a person’s or with the blocks that expire.",
+    "Combine stops until the count comes to zero and check it at another moment, chosen at random.",
+    "Put together the inventory of what was left open, with a person in charge of each thing, and a note that can be used without asking.",
+    "Write which signs make a stop mandatory, who can do it without asking permission and what is checked before turning it back on."
+  ],
+  "bibliografia": {
+    "ncsc-riesgo-agentes": {
+      "para_que": "“Emergency shutdown: maintain the ability to ‘pull the plug’”. It’s the first reading of the practice, two paragraphs long: why stopping may take more than halting the processes."
+    },
+    "owasp-top10-agentes": {
+      "para_que": "Measures 4 and 7 of ASI10, Rogue Agents. It’s the second reading: how an agent is stopped and what is verified before it comes back. The PDF is downloaded from that page."
+    },
+    "guia-agentes-asd": {
+      "para_que": "“Resilience” and “Oversight mechanisms”. What is prepared beforehand so that a stop is needed less: being able to go back to a known version, and a person being able to interrupt a task."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "They closed it and it carried on (7 min)",
+      "texto": "Fictional case. At a hot springs resort, an agent, a program where a language model chooses the steps, blocks accounts and devices when it sees something odd. One night it blocks the bar’s till, and nobody had authorized it. Whoever is on shift closes the agent’s program. A minute later another account gets blocked. What could have happened? What would you do so that nothing else starts, and how would you check it? What would you leave written for the person who carries on with the shift? Answer without looking anything up. Also note what data would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Stopping the agent isn’t stopping its actions (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What carries on afterwards? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Checking that it stopped (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Did it stop? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Taking charge of what was left (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What is left pending? (5 min)"
+    },
+    "practica": {
+      "titulo": "Stopping three agents at the hot springs (175 min)"
+    },
+    "error": {
+      "titulo": "The summary of the night (18 min)",
+      "pista": "For each statement, find the line that supports it and ask yourself who wrote it and who requested that action."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

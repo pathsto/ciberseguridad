@@ -1,0 +1,142 @@
+{
+  "id": "agentes-en-operaciones/07",
+  "titulo": "Corte de emergencia: frenar y saber qué quedó",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `for`, `if` y listas. Hay una vía sin correr nada.",
+    "Saber que un modelo pide una acción y otro programa la ejecuta, y que el registro lo escribe ese programa, como en las clases 8 y 10 de Diseño y verificación de agentes. La clase lo recuerda.",
+    "Escribir una nota de traspaso que separe lo que se sabe de lo que no, como en la clase 14 de Detección y operaciones de seguridad.",
+    "No hace falta haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué terminar el proceso de un agente puede dejar que empiecen acciones que ya había pedido.",
+    "Por qué un corte que dio cero una vez puede fallar en otro momento.",
+    "Por qué lo que quedó se busca en el registro del sistema y no en lo que cuenta el agente."
+  ],
+  "construir": {
+    "que": "Un corte de emergencia en Python para tres agentes simulados, con la cuenta que muestra si frenó, el inventario de lo que quedó, la nota para quien sigue el turno y el procedimiento de una página.",
+    "comprobar": "Corré `python3 revisar.py`: corta en cada minuto de dos turnos distintos, y ninguna acción de un agente tiene que empezar después. Si tu corte solo termina los procesos, tiene que fallar en el minuto 12, porque hay un pedido en la cola."
+  },
+  "objetivos": [
+    "Predecir qué puede empezar todavía después de pedirle a un agente que pare, terminar su proceso, retirarle el permiso o frenar la cola.",
+    "Contar en el registro del sistema las acciones de un agente que empezaron después del corte, sin mezclarlas con las de una persona ni con los bloqueos que vencen.",
+    "Combinar cortes hasta que la cuenta dé cero y comprobarlo en otro momento, elegido al azar.",
+    "Armar el inventario de lo que quedó abierto, con una persona a cargo de cada cosa, y una nota que se pueda usar sin preguntar.",
+    "Escribir qué señales obligan a cortar, quién puede hacerlo sin pedir permiso y qué se comprueba antes de volver a encender."
+  ],
+  "requiere": [
+    "agentes/08",
+    "agentes/10",
+    "deteccion/14"
+  ],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "ncsc-riesgo-agentes",
+      "grupo": "base",
+      "para_que": "En inglés, «Emergency shutdown: maintain the ability to ‘pull the plug’». Es la primera lectura de la práctica, de dos párrafos: por qué frenar puede pedir más que parar los procesos."
+    },
+    {
+      "ref": "owasp-top10-agentes",
+      "grupo": "base",
+      "para_que": "En inglés, las medidas 4 y 7 de ASI10, Rogue Agents. Es la segunda lectura: cómo se frena a un agente y qué se verifica antes de que vuelva. El PDF se descarga desde esa página."
+    },
+    {
+      "ref": "guia-agentes-asd",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «Resilience» y «Oversight mechanisms». Qué se prepara antes para que un corte haga menos falta: poder volver a una versión conocida, y que una persona pueda interrumpir una tarea."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Lo cerraron y siguió (7 min)",
+      "texto": "Caso ficticio. En un complejo de aguas termales, un agente, un programa donde un modelo de lenguaje elige los pasos, bloquea cuentas y equipos cuando ve algo raro. Una noche bloquea la caja del bar, y nadie lo había autorizado. Quien está de turno cierra el programa del agente. Un minuto después queda bloqueada otra cuenta. ¿Qué pudo pasar? ¿Qué harías para que no empiece nada más, y cómo lo comprobarías? ¿Qué le dejarías escrito a la persona que sigue el turno? Contestá sin buscar nada. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Frenar al agente no es frenar sus acciones (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué sigue después? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Comprobar que frenó (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Frenó? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Hacerse cargo de lo que quedó (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué queda pendiente? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Cortar a tres agentes en las termas (175 min)",
+      "archivo": "practica.md",
+      "lab": "labs/07-corte-de-emergencia",
+      "verifica": "labs/07-corte-de-emergencia/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen de la noche (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá el renglón que la sostiene y preguntate quién lo escribió y quién pidió esa acción."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
