@@ -1,0 +1,32 @@
+{
+  "original": "44d10490089b",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Go back to the concert hall. Which piece of data joins the result line, which says E-204 was cancelled, with the decision that allowed it?",
+      "opciones": [
+        "The time, because one comes right after the other",
+        "The run and the request number, which are the same",
+        "The ticket code, which appears in both"
+      ],
+      "explicacion": "The run and the request. With several runs at once, the next line may belong to another task. The code seems to work, and it breaks as soon as two requests name the same ticket: one rejected and another allowed, for example. The pair of run and request was written for that."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A bicycle workshop's agent changed appointment 31. In the decision, `visto_en` says `{\"turno\": [3]}` (`turno` is the appointment). Step 3 is the input with origin `persona`. What does it show?",
+      "opciones": [
+        "That the appointment number was in the request of the person at the workshop",
+        "That the appointment number came from text written by someone else",
+        "That the person at the workshop wanted to change that appointment"
+      ],
+      "explicacion": "That the number was in what the person wrote. `visto_en` gives a step, and that step says the origin. The third option is the most tempting one: they may have written “don't touch appointment 31”, and the number would be there too. The field says where a value appears, not what was asked to be done with it."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Today a gym finds a cancelled membership that nobody asked for. It's from last month, and that month's log doesn't have `visto_en`. Today they add the field to the program. What changes?",
+      "opciones": [
+        "The old log can be completed by looking for the member's name in today's emails",
+        "Nothing, because the field only works if the action was rejected",
+        "It will be possible to trace a new cancellation; last month's still lacks that data"
+      ],
+      "explicacion": "It works for what happens from today on. What the program didn't note that day isn't there. Searching today's emails is the most tempting mistake: it may give a clue, but it doesn't say which texts the model had in view in that run, and the emails may have been changed or deleted. That's why the fields are chosen before the damage."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "7856eec7bc8e",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. The log of a library's agent has the decision to renew a loan, allowed, and no result line for that request. What can be said?",
+      "opciones": [
+        "That the loan was renewed, because it was allowed",
+        "That it isn't known whether it was renewed, and the loan has to be looked at",
+        "That it wasn't renewed, because there's no result"
+      ],
+      "explicacion": "It isn't known. The program writes the decision before running and the result afterwards: if it was cut off in between, the renewal may or may not have been made. It's what you see in class 10 of Agent design and verification. The most common mistake is the third one, reading a missing line as something that didn't happen. Today you're going to say what can't be claimed when what's missing is a field."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Two people calculate the SHA-256 hash of their copy of a contract, and the two whole hashes are the same. What does that show?",
+      "opciones": [
+        "That both copies say the same thing",
+        "That neither of them changed their copy",
+        "That the contract was written by whoever the signature says"
+      ],
+      "explicacion": "That both copies say the same thing. The hash compares contents: it doesn't say who wrote them or what happened before. The second is the most tempting one, and both copies may have been changed in the same way. It's the limit you saw in class 2 of Introduction to security. Today you're going to use a hash to recognize a text the log doesn't keep."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An email asks a club's agent to delete a list. The model asks for `borrar_lista` (delete list) and the program answers that the agent doesn't have that tool. The list is still there. What happened?",
+      "opciones": [
+        "The model didn't follow the order",
+        "There was no problem to look into",
+        "The model followed the order and the program didn't carry it out"
+      ],
+      "explicacion": "The model followed it: it asked to delete. What there wasn't is damage, because the tool wasn't there. It's the distinction from class 2 of this stage. The first mistake only looks at how the list ended up. The second leaves in the inbox an email that another agent, with more permissions, could read. Today you're going to look for attempts like that one in a log."
+    }
+  }
+}

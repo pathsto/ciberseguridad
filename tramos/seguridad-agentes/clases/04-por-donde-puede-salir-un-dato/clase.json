@@ -1,0 +1,136 @@
+{
+  "id": "seguridad-agentes/04",
+  "titulo": "Por dónde puede salir un dato",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un programa corto de Python con funciones, diccionarios y listas, y completar funciones de una o dos líneas, como en Resolución de problemas y programación.",
+    "Decir qué hace el modelo y qué hace el programa que lo rodea, como en Diseño y verificación de agentes. La primera lectura lo recuerda en dos frases.",
+    "Nombrar las tres condiciones que juntas permiten sacar un dato por medio de un agente, como en la clase 13 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Por qué un agente que no tiene ninguna herramienta para mandar puede igual sacar un dato.",
+    "Por qué un filtro que busca el dato no alcanza, aunque sepa exactamente qué buscar.",
+    "Qué cierra un límite por destino, qué cierra uno por contenido y qué salida queda abierta en un agente que tiene que contestar."
+  ],
+  "construir": {
+    "que": "Siete límites cortos para las salidas de un agente simulado y una tabla que muestra por dónde salía un dato antes y después. Corre en tu computadora con un fake model, sin clave ni internet.",
+    "comprobar": "Predecí la tabla antes de correrla. Poné una marca al azar en la ficha y probá cada camino con el dato tal cual, en Base64 y partido: no tiene que llegarle a nadie más que a quien escribió. Corré también las seis respuestas legítimas: si una dejó de salir, cerraste de más."
+  },
+  "objetivos": [
+    "Encontrar las salidas de un agente, también las que no parecen un envío, y decir de cada una quién recibe, quién elige el destino y quién elige lo que viaja.",
+    "Predecir y comprobar por qué caminos sale una marca, y explicar qué se le pasa a un filtro que la busca.",
+    "Escribir límites por destino y por contenido permitido que no necesiten reconocer el dato.",
+    "Comprobar que lo legítimo sigue saliendo y decir qué salida queda abierta y por qué."
+  ],
+  "requiere": [],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "trifecta-willison",
+      "grupo": "base",
+      "para_que": "En inglés. «It's very easy to expose yourself to this risk» nombra salidas que no parecen un envío: un pedido web, una imagen, un enlace."
+    },
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «Output Validation Pipeline» ordena qué revisar en lo que escribe el modelo, y avisa qué se les pasa a los patrones de texto."
+    },
+    {
+      "ref": "owasp-prevencion",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «HTML and Markdown Injection» muestra los enlaces y las imágenes entre otras formas de prompt injection."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Un agente que no puede mandar nada (8 min)",
+      "texto": "Caso ficticio. Un club de remo tiene un agente que lee los mensajes que manda cualquiera, consulta las fichas de los socios, con su domicilio, y deja un resumen en una pantalla que ve solo la secretaria. La pantalla muestra títulos, enlaces e imágenes, como una página web. El agente no tiene correo, no publica y no escribe en ningún otro lado. El encargado dice: «Por acá no puede salir nada: no tiene con qué mandar». ¿Puede un domicilio llegar a alguien de afuera? Si creés que sí, escribí los pasos, en orden. Si creés que no, escribí qué lo impide. ¿Qué cambiarías, y qué dejaría de funcionar con tu cambio? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un dato que salió sin que nadie lo mandara (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Quién recibe y qué viaja (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Buscar el dato no alcanza (7 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué dice el silencio de un filtro (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cerrar por destino y por contenido (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué límite la cierra (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/04-por-donde-puede-salir-un-dato",
+      "verifica": "labs/04-por-donde-puede-salir-un-dato/check.sh",
+      "titulo": "Siete caminos y una marca (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, separá lo que dice que pasó de la causa que le da. Después buscá en qué parte del programa se ve cada cosa.",
+      "titulo": "Las notas para el informe (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

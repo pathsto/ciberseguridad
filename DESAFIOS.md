@@ -40,7 +40,7 @@ Es la forma más simple: un ejercicio y un prompt, el texto que se le pega a un 
 
 ## 2. Desafíos con pruebas automáticas: dónde va cada cosa
 
-Esta sección, con sus archivos y sus controles del CI, vale solo para los desafíos con pruebas automáticas, como `01-auditar-taller`. El CI todavía espera esta forma en `desafios/`: antes de publicar uno del otro tipo hay que sumarla ahí y en la app.
+Esta sección, con sus archivos y sus controles del CI, vale solo para los desafíos con pruebas automáticas, como `01-auditar-taller`. El tipo se escribe en `desafio.json`: si `validacion` falta o es `"pruebas"`, el CI corre estos controles; si es `"agente"`, controla solo que estén los archivos de la sección 1, en español y en inglés, y que no haya nada propio de las pruebas automáticas, y lo nombra en el resumen. Cualquier otro valor falla. El resto lo mira el validador de la app: antes de publicar uno de agente, tiene que aceptarlo.
 
 Un desafío de este tipo es una carpeta. La forma sigue a la de las tareas de [Harbor](https://github.com/laude-institute/harbor) y [Terminal-Bench](https://github.com/laude-institute/terminal-bench) ([Apache 2.0](https://www.apache.org/licenses/LICENSE-2.0)): una consigna, un entorno reproducible, pruebas que miran el estado final y no el camino, y una solución de referencia que demuestra que se puede resolver.
 
@@ -114,7 +114,7 @@ Las carpetas y archivos van en minúsculas, sin acentos ni espacios. `NN` es el 
 
 ### Los controles que corre el CI
 
-En cada pull request, para cada desafío que cambió, y en cada cambio en main, para todos, con `semillas_ci` semillas distintas, más las de `pruebas/semillas-de-regresion.txt` si existe, el workflow [Desafíos](.github/workflows/desafios.yml) corre [`.github/probar-desafio.sh`](.github/probar-desafio.sh). Un pull request que toca `.github/`, `desafiar.sh` u otro archivo que un desafío podría usar también los corre todos:
+En cada pull request, para cada desafío que cambió, y en cada cambio en main, para todos, con `semillas_ci` semillas distintas, más las de `pruebas/semillas-de-regresion.txt` si existe, el workflow [Validación](.github/workflows/validacion.yml) corre [`.github/probar-desafio.sh`](.github/probar-desafio.sh). Un pull request que toca `.github/`, `desafiar.sh` u otro archivo que un desafío podría usar también los corre todos:
 
 | Control | Tiene que dar |
 |---|---|

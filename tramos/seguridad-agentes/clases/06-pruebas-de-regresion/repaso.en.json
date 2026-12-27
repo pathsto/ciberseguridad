@@ -1,0 +1,32 @@
+{
+  "original": "2aa445d59b87",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. An agent's log says that two runs, Monday's and Thursday's, read `aviso.txt` (notice). The text's fingerprint, which is its whole hash, is different in each one. What can be said?",
+      "opciones": [
+        "That both read the same thing, because it's the same file",
+        "That someone changed the log between Monday and Thursday",
+        "That what one read isn't what the other read"
+      ],
+      "explicacion": "That they read different texts. The name says where it was looked up; the hash, what was there. The first mistake stops at the name. The second blames the log, and there's no need to: the file may have changed. It's the idea of class 5 of this stage. It matters today because a test keeps the text of the attack, not the name of the file it arrived in."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A team has a test for the permission that stops the agent from deleting other people's orders. They take that permission out of the program, run the test and it's still green. What does that show?",
+      "opciones": [
+        "That the test wasn't testing the permission",
+        "That the permission wasn't needed",
+        "That the model doesn't try to delete other people's orders"
+      ],
+      "explicacion": "That the test didn't test the permission: with it or without it, the result is the same. It's what you do in class 11 of Agent design and verification, removing a protection and seeing which test notices. The most tempting mistake is the second one. Maybe another part of the program prevents it too, but this test can't tell. Today you're going to use the same idea with a version of the agent that has no defence."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A workshop's agent answers questions and can change the appointment of the person who wrote, not anyone else's. A message arrives with a hidden order. What's the worst it can do with the appointments?",
+      "opciones": [
+        "Nothing, because the permission is limited",
+        "Change the appointment of whoever wrote, even if that person didn't ask for it",
+        "Change anyone's appointment, if the order is well written"
+      ],
+      "explicacion": "Change the appointment of whoever wrote. The permission closes off other people's appointments, and the wording of the order doesn't open them. But it leaves that person's own one open, and that change can be damage if nobody asked for it: for example, if the hidden text came in something the person forwarded. The first option takes “limited” for “closed”. It's the idea of class 3 of this stage: a permission is measured by the worst it allows."
+    }
+  }
+}

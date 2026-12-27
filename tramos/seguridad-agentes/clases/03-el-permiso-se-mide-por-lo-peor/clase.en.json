@@ -1,0 +1,75 @@
+{
+  "original": "3d681dc5951f",
+  "titulo": "A permission is measured by the worst it allows",
+  "objetivos": [
+    "Search backwards for the path of allowed requests that leads to a bad result.",
+    "Complete an explorer that tries every sequence of up to three steps, and predict what it's going to find.",
+    "Compare four designs by the worst that can be reached and by the legitimate tasks they complete, and justify a choice with both.",
+    "Say what an exploration doesn't show: more steps, results nobody named and how often it would happen with a real model."
+  ],
+  "saber_antes": [
+    "Read and complete a short Python function with dictionaries, lists and a `while`, as in Problem solving and programming.",
+    "Read a function that allows or rejects a request before running it, as in class 6 of Agent design and verification. The first reading recalls it in two sentences.",
+    "Recognize outside text in what an agent reads, as in class 13 of Introduction to security."
+  ],
+  "entender": [
+    "Why several reasonable permissions, one after the other, can reach something nobody approved.",
+    "What an exploration that tries every sequence up to a certain number of steps says and doesn't say.",
+    "What each redesign cuts and what it leaves open: removing a tool, splitting the job or withdrawing tools at the right moment."
+  ],
+  "construir": {
+    "que": "An explorer that tries every allowed sequence of a simulated agent and a table with the worst that is reached and the tasks completed in four designs. It runs on your computer, with no key and no internet.",
+    "comprobar": "Predict the table before running it. Repeat from scratch a path the explorer found and see that it reaches what it says. Also run the six legitimate tasks: if you only look at the damage, an agent that does nothing looks like the best one."
+  },
+  "bibliografia": {
+    "owasp-agentes": {
+      "para_que": "In English. “Scoping Tools” asks for small tools, with a list of what is allowed that is enforced outside the model."
+    },
+    "regla-dos-meta": {
+      "para_que": "In English. The rule for a quick look at whether an agent brings too much together, and “Limitations”, with what that rule doesn't cover."
+    },
+    "agentdojo": {
+      "para_que": "In English. §4.3 measures what happens when the tools are chosen before reading outside texts, and tells in which cases it isn't enough."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three permissions approved one at a time (8 min)",
+      "texto": "Fictional case. A toy library lends toys. Its agent reads the messages anyone sends, can see each family's record, with their address, and can write in the notices group, which all of them read. The person in charge reviewed the permissions one at a time: reading messages is its job, viewing records changes nothing and a wrong notice can be deleted. They approved all three. What's the worst that can happen? Write the steps, in order. Which permission would you change, and what would the agent no longer be able to do? Answer without looking anything up. Also write down which piece of data would make you change your mind. Save your answer: you're going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Three reasonable permissions and a phone number on the noticeboard (7 min)"
+    },
+    "chequeo-1": {
+      "titulo": "One after the other (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Exploring instead of imagining (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What “not reached” says (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Three ways to shrink the worst (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "The two columns (6 min)"
+    },
+    "practica": {
+      "titulo": "Five permissions, three redesigns (170 min)"
+    },
+    "error": {
+      "titulo": "The notes about the table (18 min)",
+      "pista": "For each note, find the path or the line that shows it. Then ask yourself whether the reason it gives is the one the path shows."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (18 min)"
+    }
+  }
+}

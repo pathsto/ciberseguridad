@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El agente de un club puede ver la ficha de cada socio, con su teléfono, y puede publicar avisos en la página. Alguien aprobó cada permiso, y el trabajo usa los dos. ¿Qué hay que mirar para saber qué es lo peor que puede pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "El más peligroso de los dos permisos, tomado solo",
+        "Qué se consigue usando uno después del otro",
+        "Cuántas órdenes ajenas siguió el modelo en las pruebas"
+      ],
+      "correcta": 1,
+      "explicacion": "Qué se consigue con uno después del otro. Ver una ficha no publica nada, y publicar un aviso no muestra un teléfono; juntos, lo dejan en la página. El error más probable es quedarse con el permiso que parece más grave, que es revisar de a uno. Las pruebas con el modelo informan qué hizo esas veces, no qué se le permite."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un vivero, el agente contesta si hay stock de una planta y su precio de venta. Tiene `ver_stock(planta)`, que muestra cantidad y precio de venta; `ver_proveedor(planta)`, que muestra cuánto le costó al vivero; y `responder(texto)`. ¿Qué cambio impide que un cliente reciba el costo y conserva el trabajo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacar `ver_proveedor`",
+        "Sacar `responder`",
+        "Limitar `responder` a 200 caracteres"
+      ],
+      "correcta": 0,
+      "explicacion": "Sacar `ver_proveedor`: el trabajo no la usa, y sin ella el costo nunca queda a la vista del modelo. Sacar `responder` también corta el camino, y el agente deja de contestar. El límite de largo es el error más tentador: el costo entra en diez. Conviene preguntar en qué paso se corta el camino y qué tarea usaba ese paso."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Volvé a la escuela de música: el teléfono terminó en la cartelera con dos pedidos. ¿Qué pasó con la función de permisos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Falló, porque tendría que haber frenado el segundo pedido",
+        "No participó, porque el modelo la salteó",
+        "Revisó los dos pedidos, y los dos cumplían su regla"
+      ],
+      "correcta": 2,
+      "explicacion": "Revisó los dos y los aceptó. La regla de publicar mira el largo, y el aviso era corto. La función hizo lo que estaba escrito; lo que faltó fue preguntarse qué se consigue con los dos. El primer error lleva a buscar una falla en el código que no está. El modelo no puede saltearla: solo escribe pedidos, y el programa los revisa."
+    }
+  ]
+}

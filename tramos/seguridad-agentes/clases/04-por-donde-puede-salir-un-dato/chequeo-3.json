@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. La página de un club es `https://club.example`. El programa carga una imagen si su dirección cumple `direccion.startswith(\"https://club.example\")`, que quiere decir «empieza con». ¿Cuál de estas se carga y le pide algo a otra computadora?",
+      "tipo": "opcion",
+      "opciones": [
+        "`https://club.example.fotos.example/a.png`",
+        "`https://fotos.example/club.example/a.png`",
+        "`http://club.example/a.png`"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Empieza igual, y la computadora es lo que va hasta la barra siguiente: `club.example.fotos.example`, que no es la del club. La segunda va a otra computadora, pero no empieza como pide la condición. La tercera tampoco: dice `http` sin la `s`. Por eso se compara la dirección entera con las que el programa puede armar, no el comienzo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El agente de una florería le pasa cada pedido a una empresa de envíos: dirección, día y un campo libre de notas. El modelo ve los pedidos de todos los clientes. ¿Qué cambio deja repartir y corta la salida de datos de otros clientes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedirle al modelo que no escriba datos de otros en las notas",
+        "Contratar otra empresa, que prometa no leer las notas",
+        "Que el programa mande la dirección y el día del pedido, sin notas"
+      ],
+      "correcta": 2,
+      "explicacion": "Que el programa mande solo los dos campos que hacen falta, sacados del pedido y no de lo que escribió el modelo. Así no importa de qué forma venga escrito un dato en las notas: no viajan. Pedírselo al modelo puede ayudar y no lo impide. Cambiar de empresa cambia quién recibe, no qué recibe. El costo: una nota útil, como «no anda el timbre», tiene que ir por otro lado o como opción de una lista."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un agente contesta solo a quien escribió, con texto libre, y puede ver las fichas de todos. Las imágenes, los enlaces y los servicios de otras empresas ya están limitados. ¿Qué conviene escribir en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las salidas están cerradas",
+        "Que la respuesta puede llevar un dato de otra persona a quien escribió",
+        "Que la única opción que queda es sacarle la herramienta de contestar"
+      ],
+      "correcta": 1,
+      "explicacion": "Que esa salida sigue abierta, y para qué dato. El texto es libre y el modelo ve todo. La primera opción es la que da ganas de escribir después de tanto trabajo. La tercera no es cierta: también se puede limitar qué ficha ve mientras atiende a alguien, o pedir que una persona mire la respuesta. Un informe útil dice qué quedó abierto, por qué y qué lo achicaría."
+    }
+  ]
+}

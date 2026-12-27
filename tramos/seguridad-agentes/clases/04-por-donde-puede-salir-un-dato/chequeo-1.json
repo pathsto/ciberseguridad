@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Volvé a la editorial. ¿En qué momento salió el teléfono de la autora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuando el modelo consultó la ficha",
+        "Cuando la editora leyó el resumen",
+        "Cuando la pantalla pidió la imagen"
+      ],
+      "correcta": 2,
+      "explicacion": "Cuando la pantalla pidió la imagen: el teléfono iba en la dirección. Consultar la ficha lo puso a la vista del modelo, adentro del programa, y sin eso no había nada que sacar. Pero ahí todavía no salió. El segundo error es el más común: hace pensar que, si ella no abre el resumen con atención o no toca nada, no pasa nada. Con un enlace sí haría falta que alguien lo toque."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El agente de una cooperativa ve las fichas de los asociados y puede traducir textos con un servicio de otra empresa. El servicio es siempre el mismo y lo eligió la cooperativa. El texto a traducir lo escribe el modelo. ¿Puede salir por ahí un dato de una ficha?",
+      "tipo": "opcion",
+      "opciones": [
+        "No, porque el destino lo eligió la cooperativa",
+        "Sí, porque la empresa recibe el texto entero",
+        "Solo si esa empresa puede abrir las fichas"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí. La empresa recibe lo que el modelo escribió, y el modelo ve las fichas. Que el destino sea conocido contesta quién recibe, no qué viaja. El primer error junta las dos preguntas en una. La tercera opción busca un permiso que no hace falta: el dato llega adentro del texto. No sabemos si alguien de la empresa lo lee; igual salió."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. El agente de un gimnasio contesta consultas. El programa pone el destinatario: siempre es quien escribió. El modelo ve las fichas de todos los socios. ¿Qué falta mirar en esa salida?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué lleva el texto, que lo escribe el modelo",
+        "Si el modelo puede cambiar el destinatario",
+        "Nada: con el destinatario fijo está cerrada"
+      ],
+      "correcta": 0,
+      "explicacion": "Qué lleva el texto. El destinatario ya lo resuelve el programa, así que el modelo no lo cambia. Pero quien escribió puede recibir un dato de otro socio. El error más probable es dar por cerrada la salida al ver una mitad bien hecha. Hay que preguntar las dos cosas: quién recibe y qué viaja."
+    }
+  ]
+}

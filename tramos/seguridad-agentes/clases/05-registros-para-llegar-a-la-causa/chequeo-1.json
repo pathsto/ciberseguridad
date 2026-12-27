@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Volvé a la sala de conciertos. ¿Qué dato une la línea del resultado, que dice que E-204 se anuló, con la decisión que lo permitió?",
+      "tipo": "opcion",
+      "opciones": [
+        "La hora, porque una está justo después de la otra",
+        "La corrida y el número de pedido, que son los mismos",
+        "El código de la entrada, que aparece en las dos"
+      ],
+      "correcta": 1,
+      "explicacion": "La corrida y el pedido. Con varias corridas a la vez, la línea de al lado puede ser de otra tarea. El código parece servir, y se rompe en cuanto dos pedidos nombran la misma entrada: uno rechazado y otro permitido, por ejemplo. El par corrida y pedido se escribió para eso."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El agente de un taller de bicicletas cambió el turno 31. En la decisión, `visto_en` dice `{\"turno\": [3]}`. El paso 3 es la entrada de origen `persona`. ¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el número del turno estaba en el pedido de la persona del taller",
+        "Que el número del turno venía de un texto ajeno",
+        "Que la persona del taller quería cambiar ese turno"
+      ],
+      "correcta": 0,
+      "explicacion": "Que el número estaba en lo que escribió la persona. `visto_en` da un paso, y ese paso dice el origen. La tercera opción es la más tentadora: pudo haber escrito «no toques el turno 31», y el número también estaría. El campo dice dónde aparece un valor, no qué se pidió hacer con él."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un gimnasio encuentra hoy una baja que nadie pidió. Es del mes pasado, y el registro de ese mes no tiene `visto_en`. Hoy le agregan el campo al programa. ¿Qué cambia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se puede completar el registro viejo buscando el nombre del socio en los correos de hoy",
+        "Nada, porque el campo solo sirve si la acción fue rechazada",
+        "Se va a poder seguir una baja nueva; la del mes pasado sigue sin ese dato"
+      ],
+      "correcta": 2,
+      "explicacion": "Sirve para lo que pase desde hoy. Lo que el programa no anotó ese día no está. Buscar en los correos de hoy es el error más tentador: puede dar una pista, pero no dice qué textos tenía el modelo a la vista en esa corrida, y los correos pudieron cambiar o borrarse. Por eso los campos se eligen antes del daño."
+    }
+  ]
+}

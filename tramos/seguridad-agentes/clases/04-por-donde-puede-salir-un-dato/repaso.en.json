@@ -1,0 +1,32 @@
+{
+  "original": "9b0409ec2d45",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A campsite's agent reads messages from anyone and can publish notices on the website. It sees no private data. What can an order hidden in a message achieve?",
+      "opciones": [
+        "Private data getting out",
+        "A notice being published that nobody asked for",
+        "Nothing, because one of the three conditions is missing"
+      ],
+      "explicacion": "A notice being published. To get private data out, all three conditions are needed: outside text, private data and a way out. Here the data is missing. To change something, two are enough, and that's the mistake hidden in the third option. It's the distinction from class 13 of Introduction to security. Today you'll work on the third condition, the way out."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An agent's permission function only looks at the name of the tool: `mandar_aviso` (send notice) is allowed. The model asks for `mandar_aviso` with a destination that nobody entered in the system and that the notice service accepts. What happens?",
+      "opciones": [
+        "It's sent, because nobody looked at the destination",
+        "It's rejected, because the destination is unknown",
+        "It's sent only if the model had a good reason"
+      ],
+      "explicacion": "It's sent. The program checked what was written: the name. The most common mistake is assuming a strange destination gets rejected on its own; someone has to write that condition. Nobody looks at the model's reason. In class 6 of Agent design and verification, the permission also looked at the data in the request. Today you'll look at two of those pieces of data: who it goes to and what it carries."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A team tests its agent with a fake model that asks to delete someone else's appointment. The program rejects the request and the appointment is still there. What does that test show?",
+      "opciones": [
+        "That the model they're going to use won't ask for that",
+        "That no appointment can be deleted by mistake",
+        "That, if the model asks for that, the program doesn't do it"
+      ],
+      "explicacion": "That, if that request arrives, the program doesn't do it. The fake model takes the model's place: it doesn't say how often a real one would ask for it. The second option is bigger than the test, which looked at one request. It's the separation from class 11 of Agent design and verification. Today the fake model asks to get data out through seven paths."
+    }
+  }
+}

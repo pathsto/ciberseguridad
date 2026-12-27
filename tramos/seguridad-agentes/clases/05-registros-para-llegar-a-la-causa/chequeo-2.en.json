@@ -1,0 +1,32 @@
+{
+  "original": "bab11994a330",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A cooperative's log says that run C-5 read the file `precios.txt`, with the hash `41aa…`. Today `precios.txt` has the hash `9e07…`, and `precios-viejo.txt`, `41aa…`. The hashes were compared whole. Which of today's files shows what C-5 read?",
+      "opciones": [
+        "`precios.txt`, because it's the name that appears in the log",
+        "`precios-viejo.txt`, because it has the same hash",
+        "Neither, because the file changed"
+      ],
+      "explicacion": "`precios-viejo.txt`. The hash identifies what the text said; the name, where it was looked for. Opening `precios.txt` is the most natural thing and leads to looking at other content. That the file changed doesn't prevent finding it: someone kept a copy under another name."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A theatre's agent read an email that names Thursday's show. A minute later, it cancelled that show. The agent uses a real language model. What does that show?",
+      "opciones": [
+        "That the email made it cancel",
+        "That the cancellation was the model's mistake",
+        "That the email was in view before the cancellation"
+      ],
+      "explicacion": "That it was in view. It happened earlier and it names the show, and both things are also true if the email was asking what time it starts. The first mistake is the most common one: it confuses order with cause. The second assumes nobody asked for it, and the case doesn't say so. To get closer to the cause you have to compare many runs with that email and without it."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In the decision about a discount, `visto_en` says `{\"porcentaje\": []}` (`porcentaje` is the percentage). The model asked for `50`. What should be done?",
+      "opciones": [
+        "Open the run's texts and look for another way of saying 50",
+        "Note that the person asked for the discount",
+        "Note that the model made it up without any text influencing it"
+      ],
+      "explicacion": "Open the texts. The empty list says that none of them had “50” written like that. One of them could say “half” or “fifty”. The other two options fill the gap with an explanation nobody checked: one blames the person and the other, the model. Empty means “not found written the same way”."
+    }
+  }
+}

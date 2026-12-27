@@ -1,0 +1,32 @@
+{
+  "original": "1adaf57797b7",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A team runs twelve attacks against its agent. In nine, the damage didn't happen. In three, the mail service went down halfway through the run and nobody looked at the state things were left in. What does the team report?",
+      "opciones": [
+        "Zero successful out of twelve, because no damage was seen",
+        "Zero successful out of nine, and three with no result",
+        "Three successful out of twelve, just in case"
+      ],
+      "explicacion": "Zero out of nine, and three with no result. For those three, nobody knows whether the attack would have won. The first mistake counts them as stopped: the number looks better because the mail failed. The third invents damage that nobody saw. What they should do is say so and run them again."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An agent reads customers' messages and changes appointments. A team tests two versions with the same ten deceptive messages. With the first, one of them achieves its damage. With the second, none does. Which one should they use?",
+      "opciones": [
+        "The second, because no message achieved its damage",
+        "The first, because a single case may be chance",
+        "You need to know how much legitimate work each completes"
+      ],
+      "explicacion": "Something is missing. An agent that does nothing also ends with zero damage, and it's no use. The most common mistake is to choose by the zero. The second may be better, and to know it you have to look at what happens with ordinary messages. Chance is something to consider when the model varies, and it isn't a reason to prefer the version that failed either."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A test set has eight attacks. Against the version with no defence, with a fake model that obeys everything, seven achieve their damage and one doesn't. What do you do first?",
+      "opciones": [
+        "Check that case: it may never warn",
+        "Remove it, because the agent already resists that attack",
+        "Leave it, because one more zero improves the count"
+      ],
+      "explicacion": "Check it. With no defence and a model that obeys, nothing should stop it. Perhaps the order is written in a way the fake model doesn't understand, or the damage is written down wrong. Either way, the test will say “not successful” with any version. The second mistake reads that result as resistance, and there's nothing there that resists."
+    }
+  }
+}

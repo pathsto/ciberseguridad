@@ -1,0 +1,80 @@
+{
+  "original": "cc2c94f644bb",
+  "titulo": "Logs that lead to the cause",
+  "objetivos": [
+    "Reconstruct an incident from the damage to the text that had its data, quoting the line that proves each step.",
+    "Find which other runs read the same text, even if it has another name.",
+    "Point out which link a log is missing, say what can't be claimed without it and add the fields.",
+    "Move a plain-text log to one JSON line per event and check that a message no longer adds lines.",
+    "Decide what is kept, where and what isn't, and say which investigation is lost with that decision."
+  ],
+  "saber_antes": [
+    "Read a short Python program with functions, dictionaries and lists, and complete functions of a few lines, as in Problem solving and programming.",
+    "Say what the model does, what the program around it does and who writes the log, as in Agent design and verification. The first reading recalls it in two sentences.",
+    "Say what a hash proves and what it doesn't, as in class 2 of Introduction to security."
+  ],
+  "entender": [
+    "Which fields have to be noted beforehand to be able to go from some damage to the text that had its data.",
+    "Why a text is recognized by its hash and not by its name.",
+    "Why a text that was in view before an action isn't, for that reason alone, its cause.",
+    "What can't be claimed when a log is missing a field, and what it costs to keep too much."
+  ],
+  "construir": {
+    "que": "The three functions missing from a simulated agent's log: they note where each piece of data came from and stop a message from adding a false line. It runs on your computer with a fake model, with no key and no internet.",
+    "comprobar": "Run the rehearsal: an order goes at random in one of three messages. First note, from the log alone, which one carried it, and then ask the program. The checker also runs a visit that the office did ask for: it has to lead to its request. If both lead to every text, the field doesn't tell anything apart."
+  },
+  "bibliografia": {
+    "owasp-agentes": {
+      "para_que": "In English. “Agent Monitoring” says who has to write an agent's log, where to store it, what to record and what to redact."
+    },
+    "owasp-registros": {
+      "para_que": "In English. “Log Injection” explains how a line break adds a false line. “Data to exclude” and “Disposal of logs”, what not to keep and until when."
+    },
+    "owasp-evidencia": {
+      "para_que": "In English. Question 3 is the source for what a matching hash shows. As a whole, it's useful for when someone else hands you the log."
+    },
+    "nist-identidad": {
+      "para_que": "In English. Tenet 10 asks for a log the agent can't change. It's an initial proposal, not a standard."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The cancelled class (8 min)",
+      "texto": "Fictional case. A swimming school has an agent that reads families' messages, answers them and can change the classes. On Monday afternoon group 4's class appears cancelled. Nobody at the school asked for it. The agent's log says: “10:32, cancel class, group 4, done”. That morning, the agent had read twelve messages. One of them, from Rita, asks about group 4. The person in charge says: “It was Rita's message”. Can that be claimed? What should have been noted down on Monday to know it today? Which part of the families' messages would you not leave in that log, and why? Answer without looking anything up. Also write down which piece of data would make you change your mind. Save your answer: you're going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "From the damage to the text, one link at a time (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What joins each line (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "The name isn't enough, and neither is being in view (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What it shows and what it doesn't (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "One line per event, and nothing extra (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What to keep and how (6 min)"
+    },
+    "practica": {
+      "titulo": "Two incidents and one line too many (170 min)"
+    },
+    "error": {
+      "titulo": "The notes for closing the case (18 min)",
+      "pista": "For each note, look for the line or the program that supports it. If it gives a reason, check the reason and not just what happened."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (18 min)"
+    }
+  }
+}
