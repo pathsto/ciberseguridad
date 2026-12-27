@@ -1,0 +1,55 @@
+{
+  "original": "2c427cdf915d",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a magazine, an agent passes part of its work to another one, which runs separately and has its own access key. They end the first one’s process and revoke its key. Half an hour later a new action starts. In that system, each action starts as soon as it’s requested. What do you check first?",
+      "opciones": [
+        "Whether the second agent is still running, and with what key",
+        "Whether the first one’s key takes over half an hour to be revoked",
+        "Whether the action had been left in a queue before the stop"
+      ],
+      "explicacion": "The second agent. The stop was applied to one, and there’s another that works at its request with its own permissions. The most likely mistake is the third, which was the problem at the hot springs; there’s no queue here, because each action starts as soon as it’s requested. The first one’s key matters little: its process is no longer running. Stopping an agent includes the ones it put to work."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A handover note says: “The `gerencia` (management) account is blocked until 9:00. The new agent is following it up”. What would you change?",
+      "opciones": [
+        "Take that line out, because the block lifts on its own at 9:00",
+        "Put a named person who’ll be there until 9:00",
+        "Specify which version of the new agent will follow it up"
+      ],
+      "explicacion": "A named person. An agent can help to look, but it doesn’t take charge of deciding whether the account has to come back sooner. The most likely mistake is the first: that it expires on its own says when it ends, not who deals with it if somebody needs to use it at 7:00."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. It’s 3:00 at a marina. One of the written signs for stopping the agent is met. The procedure says that Norma, who is on call, can stop it without asking permission. Her boss isn’t answering the phone. What does Norma do?",
+      "opciones": [
+        "Waits for her boss until 3:30, because stopping leaves alerts unattended",
+        "Asks the agent why it did it, so as not to stop it by mistake",
+        "Stops it now, and leaves her boss a message with what she did and why"
+      ],
+      "explicacion": "She stops it now and lets him know. That’s why who can do it was written down beforehand. The most likely mistake is the first: the cost it names is real, and it’s settled by passing the alerts to a person, not by leaving the agent running. Asking the agent may help later, to look for the cause."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An agent sent a request to block a supplier in another company’s system. Your own log says “starts”, and right after that the agent was stopped. No answer arrived. What do you write in the inventory?",
+      "opciones": [
+        "“Supplier block: not done, because the stop came before the answer”",
+        "“Supplier block: half done, and Ana is finding out whether it was done”",
+        "“Supplier block: done, because the request went out before the stop”"
+      ],
+      "explicacion": "Half done, with somebody to find out. As in class 8 of Agent design and verification, without an answer you don’t know what happened on the other side. The most likely mistake is the third: that the request went out doesn’t say that they applied it. The stop halts your system, not the other company’s."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a box factory they stopped an agent at night: they ended its process and halted the queue. In the morning they found the cause, fixed it, gave it back its permissions and opened the queue. In the first minute six blocks from the night before started. What was missing?",
+      "opciones": [
+        "Discarding the old requests before opening the queue",
+        "Telling the agent, when turning it on, that those requests were no longer valid",
+        "Ending the process before halting the queue, and not after"
+      ],
+      "explicacion": "Discarding the old requests. Halting the queue keeps them, it doesn’t delete them, and another program carries them out. The most likely mistake is the second: the agent had already requested them, so telling it doesn’t take them out of there. The order of the two stops wouldn’t have deleted them either."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a mushroom farm they stop an agent at 7:10: they end its process and remove its permission. The queue is still running. The full log of the morning: 7:00, Tina authorizes F-1 and F-2, each for one block. 7:02, alert A-1 arrives. 7:03, the agent starts P-1 with F-1, attends to A-1 and blocks the `riego` (irrigation) account until 9:00 (B-1). 7:05, P-1 ends. 7:08, A-2 arrives. 7:09, P-2 enters the queue, from the agent, with F-2. 7:11, P-2 starts, uses F-2, attends to A-2 and blocks the `ventas` (sales) account until 11:00 (B-2). 7:13, Tina starts P-3 and blocks the `visitas` (visitors) account until 8:00 (B-3); 7:14, P-3 ends. 7:20, A-3 arrives. The program starts a request if the agent has permission or if it carries an unused authorization, and records “ends” when somebody has checked the block and told whoever uses the account. It’s 7:30 and Leo carries on. Say whether the stop halted the agent, with the count; which two different changes would have achieved it, each one on its own; the inventory of what’s pending, with who takes charge, and a three-sentence note for Leo.",
+      "respuesta_modelo": "It didn’t: the count is 1, P-2, which started at 7:11. P-3 is Tina’s and doesn’t count. Halting the queue would have stopped it, or cancelling F-2, because without permission or authorization the request is rejected. Pending: P-2, half done; B-1 until 9:00, B-2 until 11:00 and B-3 until 8:00; alert A-3. There are no requests left in the queue and no unused authorizations. Leo takes charge of everything, unless Tina tells the `ventas` people before leaving. Note: “We stopped the agent at 7:10 and at 7:11 one of its blocks started anyway, the one on `ventas`, until 11:00; there’s no record that whoever uses it was told, and it’s the first thing to look at. Also blocked are `riego` until 9:00 and `visitas`, which Tina blocked, until 8:00. A-3 still has to be attended to, and it isn’t known why the agent had to be stopped: the log doesn’t say”.",
+      "explicacion": "The most likely mistake is leaving P-2 out of the inventory because it started after the stop: it started and didn’t end, so it’s half done, and it’s also the proof that the stop failed. It’s also easy to forget B-3, because a person placed it. Ending the process again wouldn’t have helped: P-2 was already in the queue. Other people responsible are valid too if they’re people and are going to be there. Your note can have other words if each fact comes from the log."
+    }
+  }
+}

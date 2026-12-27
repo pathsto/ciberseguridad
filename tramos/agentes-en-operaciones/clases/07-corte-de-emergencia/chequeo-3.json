@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una radio, el registro dice: 9:00 empieza P-1; 9:02 termina P-1; 9:03 entra P-2 en la cola; 9:04 se frena la cola. El agente escribió: «P-1 y P-2 hechos». ¿Qué pedido va al inventario?",
+      "tipo": "opcion",
+      "opciones": [
+        "P-1",
+        "P-2",
+        "Ninguno"
+      ],
+      "correcta": 1,
+      "explicacion": "P-2: entró en la cola y no empezó ni se rechazó. P-1 se abrió y se cerró. El error más probable es «ninguno», por creerle a la frase del agente. Mientras P-2 siga ahí, empieza cuando alguien abra la cola."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un club de tiro con arco escribe qué señal obliga a cortar a su agente. ¿Cuál aplicarían igual dos personas distintas?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Si pide algo sobre un equipo que no está en su lista»",
+        "«Si empieza a actuar de una manera que no es la habitual»",
+        "«Si hace tantas cosas que ya no se lo puede seguir bien»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: se mira la lista y se contesta sí o no. En las otras dos, cada persona tiene su idea de qué es habitual o cuánto es demasiado. El error más probable es la segunda, que suena razonable; para que sirva hay que decir qué se mide y contra qué."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Cortaron al agente de una confitería justo después de que bloqueara la caja. El registro dice «empieza» y no «termina»; en ese sistema, «termina» se anota después de avisarle a quien la usa. El bloqueo vence a las 18:00 y son las 14:00. ¿Qué hacés con ese pendiente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el programa va a levantar el bloqueo a las 18:00",
+        "Encender el agente un momento, para que termine lo que empezó",
+        "Ponerlo a nombre de alguien que mire la caja y avise ahora"
+      ],
+      "correcta": 2,
+      "explicacion": "Alguien se hace cargo ahora. El error más probable es el primero: que venza solo no le avisa a quien no puede cobrar durante cuatro horas, ni dice si el bloqueo hacía falta. Encender el agente para esto lo devuelve al trabajo sin saber por qué hubo que cortarlo."
+    }
+  ]
+}

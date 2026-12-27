@@ -1,0 +1,32 @@
+{
+  "original": "9a9a2ee23d09",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a radio station, the log says: 9:00 P-1 starts; 9:02 P-1 ends; 9:03 P-2 enters the queue; 9:04 the queue is halted. The agent wrote: “P-1 and P-2 done”. Which request goes into the inventory?",
+      "opciones": [
+        "P-1",
+        "P-2",
+        "Neither"
+      ],
+      "explicacion": "P-2: it entered the queue and neither started nor was rejected. P-1 was opened and closed. The most likely mistake is “neither”, from believing the agent’s sentence. As long as P-2 is still there, it starts when somebody opens the queue."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An archery club writes down which sign makes it mandatory to stop its agent. Which one would two different people apply the same way?",
+      "opciones": [
+        "“If it requests something about a device that isn’t on its list”",
+        "“If it starts acting in a way that isn’t the usual one”",
+        "“If it does so many things that it can’t be followed properly”"
+      ],
+      "explicacion": "The first: you look at the list and answer yes or no. In the other two, each person has their own idea of what’s usual or how much is too much. The most likely mistake is the second, which sounds reasonable; to make it work you have to say what is measured and against what."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A sweet shop’s agent was stopped right after it blocked the till. The log says “starts” and not “ends”; in that system, “ends” is recorded after telling the person who uses it. The block expires at 18:00 and it’s 14:00. What do you do with that pending item?",
+      "opciones": [
+        "Nothing: the program is going to lift the block at 18:00",
+        "Turn the agent on for a moment, so that it finishes its part",
+        "Have a named person look at the till and tell them now"
+      ],
+      "explicacion": "Somebody takes charge now. The most likely mistake is the first: the fact that it expires on its own doesn’t tell the person who can’t take payments for four hours, or say whether the block was needed. Turning the agent on for this puts it back to work without knowing why it had to be stopped."
+    }
+  }
+}
