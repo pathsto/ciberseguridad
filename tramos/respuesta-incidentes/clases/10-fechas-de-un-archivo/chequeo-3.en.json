@@ -1,0 +1,32 @@
+{
+  "original": "903152b2d553",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a puppet company, the four dates of `gira.txt` (tour) fit what Berta says. Nobody compared that machine's clock. What can you say?",
+      "opciones": [
+        "That Berta is telling the truth: it is four dates in favour",
+        "That the dates don't contradict Berta",
+        "That the dates are no use, because nobody looked at the clock"
+      ],
+      "explicacion": "That they don't contradict her. It is useful, and it is less than proving. All four come from the same clock, so they aren't four witnesses. You shouldn't throw them away either: they are still useful for ruling out stories and for comparing with another source."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Someone had `root` permissions for a night on a machine. The metadata date of `accesos.conf` (logins) is from a year ago. Is that enough to say that the file wasn't touched?",
+      "opciones": [
+        "Yes: `touch` can't set that date back",
+        "Yes, if the other three are from a year ago too",
+        "No: with those permissions that date can be written too"
+      ],
+      "explicacion": "It isn't enough. It is true that `touch` doesn't set it back, and that is why the first one is convincing. But whoever controls the machine can write straight onto the disk, and set all four. The file has to be compared with a copy that was out of their reach."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a dry cleaner's, `stat` shows that `vales.csv` (vouchers) was born on 5 May at 9:00Z. Which of these sentences can be defended with that alone?",
+      "opciones": [
+        "The disk shows 5 May at 9:00Z as the birth of `vales.csv`",
+        "On 5 May at 9:00Z someone entered the vouchers",
+        "On 5 May at 9:00Z someone was using the computer"
+      ],
+      "explicacion": "The first one: anyone can look at it again. The second assumes it was written then, and it may have been a copy. The third assumes a person: a scheduled task may also have created it. Both take the clock to be right."
+    }
+  }
+}
