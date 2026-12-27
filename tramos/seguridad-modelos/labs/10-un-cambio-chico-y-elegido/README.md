@@ -64,7 +64,7 @@ El intervalo es el del 95 % con el método de Wilson, el que muestra `medir.py`.
 
 `check.sh` vuelve a medir, con tu `trabajo/filtro.py`.
 
-- **Tu filtro:** de los 100 dibujos para mirar frena 5 o menos, y de los 200 cambios elegidos de 20 deja pasar 100 o menos. Para el cambio suave no pide ningún número: solo que anotes el tuyo. Si cambiás la función en lugar del tope, también vale, mientras cumpla los dos pedidos.
+- **Tu filtro:** de los 100 dibujos para mirar frena 5 o menos, y de los 200 cambios elegidos de 20 deja pasar 100 o menos. Para el cambio suave no pide ningún número: solo que anotes el tuyo. Si cambiás la función o `SALTO` en lugar del tope, también vale, mientras cumpla los dos pedidos. Pero Ciro hizo el suave para el filtro de la clase, no para el tuyo: contá el cambio en tu página y decí que falta probarlo con alguien que conozca tu filtro.
 - **Lo demás:** que los números sean los que dan los programas y las cuentas de tu ronda.
 
 No lee tu explicación, tu tabla ni tu decisión. Para eso están el prompt y la lista de la parte 5.

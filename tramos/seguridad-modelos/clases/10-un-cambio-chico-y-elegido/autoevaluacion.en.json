@@ -1,5 +1,5 @@
 {
-  "original": "2eed1aa98533",
+  "original": "e4e926f3da36",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A pennant shop has a model that reads the colour in a photo. With random noise of up to 10 per point it got 58 of 60 photos drawn at random right, with an interval of 88.6% to 99.1%. Which line goes in its model card?",
@@ -29,7 +29,7 @@
       "explicacion": "With B. The model is the same; what changes is who controls the input. In B, any customer can send a prepared file. A dirty camera gives unintended errors, which are measured differently. The third looks only at the rate and forgets to ask who can cause the failure. That does not make A invulnerable: it too would do well to have someone look."
     },
     "final-4": {
-      "enunciado": "Fictional case. A kaleidoscope club checks every morning that the model's SHA-256 is the published one, and it always matches. Someone says: “Then nobody can fool it with a changed photo”. What do you answer?",
+      "enunciado": "Fictional case. A kaleidoscope club checks every morning that the model's SHA-256, a hash computed from the file's bytes, is the published one, and it always matches. Someone says: “Then nobody can fool it with a changed photo”. What do you answer?",
       "opciones": [
         "They are right: if the model has not changed, neither have its answers",
         "The hash has to be checked before each photo, not every morning",

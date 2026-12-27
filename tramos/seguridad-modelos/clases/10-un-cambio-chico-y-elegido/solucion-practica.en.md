@@ -1,5 +1,5 @@
 ---
-original: 59ad2a72fa73
+original: 611fbcad8783
 ---
 # Solution: the same drawing, moved on purpose
 
@@ -72,7 +72,7 @@ puntaje nuevo: -45043 + 5834 = -39209, cruz
 - **The line that cancels.** “Lo que restan” (what they subtract). At random, 24478 add and 18644 subtract: 5834 is left. In the chosen one none subtracts, and 52803 is left.
 - **The estimate.** 45043 ÷ 2886 = 15.6. With whole sizes, 16.
 - **The real size: 17.** With 16 the score stays at −2178, still a cross; with 17, at 310, a circle. The calculation assumes that every point moves by 16. Many are close to 0, and if they have to go down they cannot: `mover` leaves them at 0. That is why it falls a little short.
-- **One possible explanation:** “The model multiplies each point by a number and adds everything up. If I move a single point by 17, out of 100, almost nothing happens. But if I move all 256, each one the way that brings the sum closer to a circle, they all push together: my cross had −45043 and they added 45353. With a coin, some push one way and others the other, and almost everything cancels”.
+- **One possible explanation:** “The model multiplies each point by a number and adds everything up. If I move a single point by 17, out of 100, almost nothing happens. But if I move all 256, each one the way that brings the sum closer to a circle, they all push together: my cross had −45043 and they added 45353. With a coin, some push one way and others the other, and a good part cancels”.
 
 ## Part 4
 

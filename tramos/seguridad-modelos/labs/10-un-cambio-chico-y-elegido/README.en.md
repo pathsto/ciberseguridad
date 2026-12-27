@@ -1,5 +1,5 @@
 ---
-original: 3230f674898f
+original: a586cb72889c
 ---
 # A small, chosen change
 
@@ -69,7 +69,7 @@ The interval is the 95% one with the Wilson method, the one `medir.py` shows. A 
 
 `check.sh` measures again, with your `trabajo/filtro.py`.
 
-- **Your filter:** of the 100 drawings to look at it stops 5 or fewer, and of the 200 chosen changes of 20 it lets through 100 or fewer. It asks for no particular number for the smooth change: only that you write down yours. Changing the function instead of the limit is also valid, as long as it meets both requirements.
+- **Your filter:** of the 100 drawings to look at it stops 5 or fewer, and of the 200 chosen changes of 20 it lets through 100 or fewer. It asks for no particular number for the smooth change: only that you write down yours. Changing the function or `SALTO` instead of the limit is also valid, as long as it meets both requirements. But Ciro made the smooth change for the class's filter, not for yours: mention the change in your page and say that it still has to be tested by someone who knows your filter.
 - **The rest:** that the numbers are the ones the programs give, and the calculations in your round.
 
 It does not read your explanation, your table or your decision. That is what the prompt and the checklist in part 5 are for.

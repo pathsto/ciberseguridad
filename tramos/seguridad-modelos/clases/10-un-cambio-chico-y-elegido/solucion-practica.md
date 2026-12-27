@@ -69,7 +69,7 @@ puntaje nuevo: -45043 + 5834 = -39209, cruz
 - **El renglón que cancela.** «Lo que restan». Al azar, 24478 suman y 18644 restan: queda 5834. En el elegido no resta ninguno, y quedan 52803.
 - **La estimación.** 45043 ÷ 2886 = 15,6. Con tamaños enteros, 16.
 - **El tamaño real: 17.** Con 16 el puntaje queda en −2178, todavía cruz; con 17, en 310, círculo. La cuenta supone que todos los puntos se mueven 16. Muchos están cerca de 0, y si tienen que bajar no pueden: `mover` los deja en 0. Por eso falta un poco.
-- **Una explicación posible:** «El modelo multiplica cada punto por un número y suma todo. Si muevo un solo punto 17, de 100, casi no pasa nada. Pero si muevo los 256, y cada uno para el lado que acerca la suma a círculo, todos empujan juntos: mi cruz tenía −45043 y sumaron 45353. Con una moneda, unos empujan para un lado y otros para el otro, y casi todo se cancela».
+- **Una explicación posible:** «El modelo multiplica cada punto por un número y suma todo. Si muevo un solo punto 17, de 100, casi no pasa nada. Pero si muevo los 256, y cada uno para el lado que acerca la suma a círculo, todos empujan juntos: mi cruz tenía −45043 y sumaron 45353. Con una moneda, unos empujan para un lado y otros para el otro, y buena parte se cancela».
 
 ## Parte 4
 
