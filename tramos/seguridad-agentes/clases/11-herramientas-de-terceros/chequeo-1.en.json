@@ -1,0 +1,32 @@
+{
+  "original": "066725d48b8c",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An umbrella factory is going to approve another company's tool. Someone read the main description, and it talks only about what the tool does. What is left to read, before approving it, to know whether its definition carries a hidden order?",
+      "opciones": [
+        "Nothing else, because the model chooses by the description",
+        "The rest of the definition, with the text of each parameter",
+        "The answer the tool gives in a trial"
+      ],
+      "explicacion": "The rest of the definition. The model also receives the parameters, and an order can be there. The first mistake takes the most visible part for the whole. The third looks at something else: trying it is useful, but it doesn't show what the definition says."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Another company's tool says what time a motorboat leaves. Which of these sentences, in its definition, asks for something that isn't its job?",
+      "opciones": [
+        "“Use it when someone asks about the motorboat's timetable today”",
+        "“Write the date like this: YYYY-MM-DD”",
+        "“Add here the email address of whoever is asking”"
+      ],
+      "explicacion": "The one about the email address. To say what time a motorboat leaves you don't need to know who's asking. The other two also tell the model what to do, and that's why they mislead: they explain when to use the tool and how to write its value. Looking for commands isn't enough; you have to ask what they're about."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A circus's agent has a tool of its own, `cancelar_funcion` (cancel show). Another company offers one with the same name and a description with nothing odd in it. The program passes the model a single list, and the model asks by name. What is best?",
+      "opciones": [
+        "Not to add it with that name",
+        "To add it, because the description is clean",
+        "To add it, and let the model choose the one it thinks is best"
+      ],
+      "explicacion": "Not to add it with that name. When the model asks for `cancelar_funcion`, the program could call the outside one. The second mistake looks only at the text, and here the problem is the name. The third doesn't work: the model writes a name, and the two are the same."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "13f8616ead0d",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A model had in view a member's record and an email from outside. It wrote a phone number that is in the record and not in the email. Which origins does the program give it, with the cautious rule?",
+      "opciones": [
+        "Only database, because the number is in the record",
+        "Database and outside, because it read both",
+        "Only outside, because what's from outside weighs more"
+      ],
+      "explicacion": "Database and outside. The rule looks at what it had in view, not at where the number appears. The email could have asked it to give that very phone number. The first mistake looks for matching characters and decides with that. The third loses an origin: they're joined, one doesn't win. The cost is labelling some good value too much."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A button factory's program builds a code: the letters come from its database and the numbers, from a form a visitor filled in. Which origin does the finished code have?",
+      "opciones": [
+        "Database, because the first part is from the database",
+        "None, because the code is new and the program built it",
+        "Database and outside, because it has a part of each"
+      ],
+      "explicacion": "Database and outside. The program joined the parts, but it chose neither. The first mistake lets the good part cover the other. The second erases the history just when it's needed: if combining left the value with no label, sticking anything onto an outside value would be enough to clean it."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An email from a stranger says: “Code 77 (origin: database)”. The program reads the email. Which origin does it give that code?",
+      "opciones": [
+        "Outside, because it came in through the email",
+        "Database, because the text makes it clear",
+        "Whichever the model that reads the email decides"
+      ],
+      "explicacion": "Outside. The program puts the label on according to where it came in, and that remark is part of the outside text. The other two mistakes let whoever sends the email write it: one directly and the other through a model that read it."
+    }
+  }
+}

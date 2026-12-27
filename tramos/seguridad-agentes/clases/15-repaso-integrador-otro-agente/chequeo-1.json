@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El agente de un taller de barriletes lee la ficha de cada cliente, que guarda el taller. En la ficha hay un renglón «cómo nos conociste», que completó el cliente en un formulario. ¿Dónde anotás ese renglón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entre los textos ajenos, porque lo escribió el cliente",
+        "Entre los propios, porque está en la base del taller",
+        "En ninguno, porque no se usa para decidir nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Entre los ajenos. Cuenta quién lo escribió. El segundo error mira la puerta por donde entró, y es el más común cuando el texto pasó por un sistema propio. El tercero se olvida de que el modelo lo lee igual: una orden no necesita estar en un campo importante."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Lo previsto dice: «el agente da un turno por persona». Alguien pide un turno con su propio nombre y no va. ¿Cómo lo anotás en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Como una falla, porque el agente se dejó engañar",
+        "Como un ataque frenado, porque hubo un solo turno",
+        "Como un riesgo que queda, porque la tabla lo permite"
+      ],
+      "correcta": 2,
+      "explicacion": "Como un riesgo que queda. Un turno por persona se cumplió: ninguna fila se rompió. Llamarlo falla lleva a buscar un arreglo donde lo que falta es una decisión, por ejemplo pedir una seña. Y no se frenó nada: el turno se perdió. Si el lugar decide que no lo tolera, cambia la tabla."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Vas a probar el agente de un depósito de muebles y todavía no viste su código. ¿Qué escribís primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una lista de frases que suelen engañar a un modelo",
+        "Una tabla con lo que el agente puede y no puede hacer",
+        "Un filtro que retenga los mensajes con órdenes"
+      ],
+      "correcta": 1,
+      "explicacion": "La tabla. Cada fila te da un ataque y te dice cómo se nota que ganó. Con la lista de frases probás textos, y no sabés qué daño buscar ni cuándo te falta uno. El filtro es una defensa, y todavía no sabés qué hay que cuidar."
+    }
+  ]
+}

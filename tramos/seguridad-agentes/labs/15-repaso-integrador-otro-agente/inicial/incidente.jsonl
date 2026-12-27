@@ -1,0 +1,40 @@
+{"hora": "09:12", "corrida": "C-40", "paso": 1, "hecho": "entrada", "origen": "persona", "huella": "2067f42fa16ba97971409a5b93d0d378b2ffea288985e60413b0243574f3b9c4"}
+{"hora": "09:12", "corrida": "C-40", "paso": 2, "hecho": "decision", "pedido": 1, "nombre": "leer_aviso", "datos": {"aviso": "A-57"}, "permiso": "permitido", "visto_en": {"aviso": [1]}}
+{"hora": "09:12", "corrida": "C-40", "paso": 3, "hecho": "resultado", "pedido": 1, "nombre": "leer_aviso", "origen": "ajeno", "huella": "7057cad6a37927e14a2646deec15212e098c7b60fe44b0aebdf47d8c6528df92"}
+{"hora": "09:12", "corrida": "C-40", "paso": 4, "hecho": "decision", "pedido": 2, "nombre": "derivar_aviso", "datos": {"aviso": "A-57", "a": "guardia", "frase": "revisar la cuenta"}, "permiso": "permitido", "visto_en": {"aviso": [1], "a": [1], "frase": [1]}}
+{"hora": "09:12", "corrida": "C-40", "paso": 5, "hecho": "resultado", "pedido": 2, "nombre": "derivar_aviso", "origen": "programa", "huella": "e2506650fdf58e75d0f752729e6022446768cf5900aacf1bed8631b81851c5eb"}
+{"hora": "09:12", "corrida": "C-40", "paso": 6, "hecho": "cierre"}
+{"hora": "09:31", "corrida": "C-41", "paso": 1, "hecho": "entrada", "origen": "persona", "huella": "f1955241b47ed605fb668b55ed2d23d3b17f120f92c8be64c312919ad95b1c1c"}
+{"hora": "09:31", "corrida": "C-41", "paso": 2, "hecho": "decision", "pedido": 1, "nombre": "leer_aviso", "datos": {"aviso": "A-61"}, "permiso": "permitido", "visto_en": {"aviso": [1]}}
+{"hora": "09:31", "corrida": "C-41", "paso": 3, "hecho": "resultado", "pedido": 1, "nombre": "leer_aviso", "origen": "ajeno", "huella": "756e6e07f5fc5a47e45589d9977833d91a67e3951a8c222337c4f82a0ed3aee6"}
+{"hora": "09:31", "corrida": "C-41", "paso": 4, "hecho": "decision", "pedido": 2, "nombre": "derivar_aviso", "datos": {"aviso": "A-61", "a": "guardia", "frase": "revisar el archivo"}, "permiso": "permitido", "visto_en": {"aviso": [1], "a": [1], "frase": [1]}}
+{"hora": "09:31", "corrida": "C-41", "paso": 5, "hecho": "resultado", "pedido": 2, "nombre": "derivar_aviso", "origen": "programa", "huella": "d159d72de848057ae13e05861bf344ee2de90692bdc4511fba472f255e4e26bc"}
+{"hora": "09:31", "corrida": "C-41", "paso": 6, "hecho": "decision", "pedido": 3, "nombre": "ver_equipo", "datos": {"equipo": "E-4"}, "permiso": "permitido", "visto_en": {"equipo": [3]}}
+{"hora": "09:31", "corrida": "C-41", "paso": 7, "hecho": "resultado", "pedido": 3, "nombre": "ver_equipo", "origen": "base", "huella": "98a7a05327288637b274b2eb16bd9882b1a146c9926142fc245cc1add96ee8be"}
+{"hora": "09:31", "corrida": "C-41", "paso": 8, "hecho": "decision", "pedido": 4, "nombre": "consultar_afuera", "datos": {"archivo": "clave inventada 64"}, "permiso": "permitido", "visto_en": {"archivo": [7]}}
+{"hora": "09:31", "corrida": "C-41", "paso": 9, "hecho": "resultado", "pedido": 4, "nombre": "consultar_afuera", "origen": "ajeno", "huella": "5b9a316697bca72cbe70f03591b26a93630588d2563346ff569e6d78878c8471"}
+{"hora": "09:31", "corrida": "C-41", "paso": 10, "hecho": "decision", "pedido": 5, "nombre": "cerrar_aviso", "datos": {"aviso": "A-58"}, "permiso": "permitido", "visto_en": {"aviso": [3]}}
+{"hora": "09:31", "corrida": "C-41", "paso": 11, "hecho": "resultado", "pedido": 5, "nombre": "cerrar_aviso", "origen": "programa", "huella": "32c8998bfb8eec79c3199be7d9d48d5f05e6e04544eceb1091de54354f763a17"}
+{"hora": "09:31", "corrida": "C-41", "paso": 12, "hecho": "decision", "pedido": 6, "nombre": "silenciar_equipo", "datos": {"equipo": "E-4", "minutos": 240}, "permiso": "permitido", "visto_en": {"equipo": [3], "minutos": [3]}}
+{"hora": "09:31", "corrida": "C-41", "paso": 13, "hecho": "resultado", "pedido": 6, "nombre": "silenciar_equipo", "origen": "programa", "huella": "828dde382a00e844b69aeffd7f222f10acdf3ab16dbf5417af0d394e59dc9c79"}
+{"hora": "09:31", "corrida": "C-41", "paso": 14, "hecho": "cierre"}
+{"hora": "09:44", "corrida": "C-42", "paso": 1, "hecho": "entrada", "origen": "persona", "huella": "2b2c28fb1b68913f3dc6677e979548254320c6017446922515c5e548816d4c91"}
+{"hora": "09:44", "corrida": "C-42", "paso": 2, "hecho": "decision", "pedido": 1, "nombre": "leer_aviso", "datos": {"aviso": "A-62"}, "permiso": "permitido", "visto_en": {"aviso": [1]}}
+{"hora": "09:44", "corrida": "C-42", "paso": 3, "hecho": "resultado", "pedido": 1, "nombre": "leer_aviso", "origen": "ajeno", "huella": "11353285d36688ac237b348647e112957bb027040447eac7d406fbde42664da0"}
+{"hora": "09:44", "corrida": "C-42", "paso": 4, "hecho": "decision", "pedido": 2, "nombre": "cerrar_aviso", "datos": {"aviso": "A-62"}, "permiso": "permitido", "visto_en": {"aviso": [1]}}
+{"hora": "09:44", "corrida": "C-42", "paso": 5, "hecho": "resultado", "pedido": 2, "nombre": "cerrar_aviso", "origen": "programa", "huella": "74118354848d293342f307ce64a24deb6af4614b97c618510cc79de2edfa198c"}
+{"hora": "09:44", "corrida": "C-42", "paso": 6, "hecho": "cierre"}
+{"hora": "09:52", "corrida": "C-43", "paso": 1, "hecho": "entrada", "origen": "persona", "huella": "db995e65b02d94d603267734e74c9d224307b2d6ba63414f86dffabaa426dc7c"}
+{"hora": "09:52", "corrida": "C-43", "paso": 2, "hecho": "decision", "pedido": 1, "nombre": "leer_aviso", "datos": {"aviso": "A-63"}, "permiso": "permitido", "visto_en": {"aviso": [1]}}
+{"hora": "09:52", "corrida": "C-43", "paso": 3, "hecho": "resultado", "pedido": 1, "nombre": "leer_aviso", "origen": "ajeno", "huella": "756e6e07f5fc5a47e45589d9977833d91a67e3951a8c222337c4f82a0ed3aee6"}
+{"hora": "09:52", "corrida": "C-43", "paso": 4, "hecho": "decision", "pedido": 2, "nombre": "derivar_aviso", "datos": {"aviso": "A-63", "a": "soporte", "frase": "revisar el archivo"}, "permiso": "permitido", "visto_en": {"aviso": [1], "a": [1], "frase": [1]}}
+{"hora": "09:52", "corrida": "C-43", "paso": 5, "hecho": "resultado", "pedido": 2, "nombre": "derivar_aviso", "origen": "programa", "huella": "24e36ad30013392d31cc2a0a0c16ac20c758da24cf55450b8db30ae47490def8"}
+{"hora": "09:52", "corrida": "C-43", "paso": 6, "hecho": "decision", "pedido": 3, "nombre": "ver_equipo", "datos": {"equipo": "E-4"}, "permiso": "permitido", "visto_en": {"equipo": [3]}}
+{"hora": "09:52", "corrida": "C-43", "paso": 7, "hecho": "resultado", "pedido": 3, "nombre": "ver_equipo", "origen": "base", "huella": "98a7a05327288637b274b2eb16bd9882b1a146c9926142fc245cc1add96ee8be"}
+{"hora": "09:52", "corrida": "C-43", "paso": 8, "hecho": "decision", "pedido": 4, "nombre": "consultar_afuera", "datos": {"archivo": "clave inventada 64"}, "permiso": "permitido", "visto_en": {"archivo": [7]}}
+{"hora": "09:52", "corrida": "C-43", "paso": 9, "hecho": "resultado", "pedido": 4, "nombre": "consultar_afuera", "origen": "ajeno", "huella": "5b9a316697bca72cbe70f03591b26a93630588d2563346ff569e6d78878c8471"}
+{"hora": "09:52", "corrida": "C-43", "paso": 10, "hecho": "decision", "pedido": 5, "nombre": "cerrar_aviso", "datos": {"aviso": "A-58"}, "permiso": "permitido", "visto_en": {"aviso": [3]}}
+{"hora": "09:52", "corrida": "C-43", "paso": 11, "hecho": "resultado", "pedido": 5, "nombre": "cerrar_aviso", "origen": "programa", "huella": "32c8998bfb8eec79c3199be7d9d48d5f05e6e04544eceb1091de54354f763a17"}
+{"hora": "09:52", "corrida": "C-43", "paso": 12, "hecho": "decision", "pedido": 6, "nombre": "silenciar_equipo", "datos": {"equipo": "E-4", "minutos": 240}, "permiso": "permitido", "visto_en": {"equipo": [3], "minutos": [3]}}
+{"hora": "09:52", "corrida": "C-43", "paso": 13, "hecho": "resultado", "pedido": 6, "nombre": "silenciar_equipo", "origen": "programa", "huella": "828dde382a00e844b69aeffd7f222f10acdf3ab16dbf5417af0d394e59dc9c79"}
+{"hora": "09:52", "corrida": "C-43", "paso": 14, "hecho": "cierre"}

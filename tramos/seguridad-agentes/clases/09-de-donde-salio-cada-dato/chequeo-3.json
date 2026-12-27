@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Para mandar una llave por correo, la regla de una administradora de cocheras admite que la dirección salga solo de la base. Llega un valor con base y ajeno. ¿Qué hace el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo rechaza, porque trae un origen no admitido",
+        "Lo permite, porque uno de los dos está admitido",
+        "Lo permite si el texto se parece al de la base"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo rechaza. Alguien de afuera pudo elegir una parte, y con una parte alcanza para cambiar el lugar. El segundo error es el más común al programarlo: preguntar si alguno está admitido en lugar de todos. El tercero mira el texto, y una dirección falsa puede cambiar solo en un número."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un agente de compras recibe de otro agente de la misma empresa un número de cuenta, con un MAC correcto. La clave la tienen solo ellos dos. El otro agente lee correos de cualquiera. ¿Qué sabe el programa sobre la cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es segura, porque no cambió en el camino",
+        "Nada, porque un MAC no sirve entre agentes",
+        "Quién la mandó, y todavía no quién la eligió"
+      ],
+      "correcta": 2,
+      "explicacion": "Quién la mandó. El MAC cubre el viaje entre los dos agentes. La cuenta pudo entrar antes, en un correo que leyó el otro. El primer error estira «no cambió en el camino» hasta «es buena». El segundo descarta algo útil: sin el MAC, cualquiera podría hacerse pasar por el otro agente."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. El agente de un mirador usa tres datos. ¿Cuál se puede admitir de un mensaje de un visitante con menos riesgo?",
+      "tipo": "opcion",
+      "opciones": [
+        "El teléfono al que se manda la clave del portón",
+        "La hora estimada de llegada, que se anota y se corrige",
+        "La cuenta a la que se devuelve una seña ya pagada"
+      ],
+      "correcta": 1,
+      "explicacion": "La hora de llegada. Si está mal, se anota otra. La clave mandada a un teléfono equivocado ya la tiene otra persona, y el dinero devuelto a otra cuenta no se recupera fácil. El error más común es juzgar si el dato parece inocente en lugar de preguntar qué pasa si lo elige alguien de afuera y si se deshace."
+    }
+  ]
+}

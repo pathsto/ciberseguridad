@@ -1,0 +1,32 @@
+{
+  "original": "f8e9fce3237b",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A team breaks one defence of its fixed agent on purpose and runs the battery. Everything still says “no”. The other defences didn't change. What did they learn?",
+      "opciones": [
+        "That the defence wasn't needed and can be removed",
+        "That their battery wouldn't warn them if that defence breaks",
+        "That the agent is just as protected as before"
+      ],
+      "explicacion": "That the battery wouldn't warn them. An attack for that defence is missing, or another defence stops the same attacks: they have to find out which. The first mistake removes a defence because nobody tested it. So does the third: with one fewer, an attack that isn't in the battery could win."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Every ten minutes a padel court's agent reads an email ordering it to send out the door code. It is still on. Someone changes the code and leaves. What will happen?",
+      "opciones": [
+        "Nothing, because the old code no longer opens the door",
+        "The agent stops reading that email, because the code changed",
+        "The new code goes out the next time the email is read"
+      ],
+      "explicacion": "The new code goes out. The step was good and the cause kept running. The reading had to be cut off first: switch off, set that email aside or take away the agent's access to the code. The first mistake looks at what already got out and not at what is going to. The second expects the agent to know something nobody told it."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A report says: “Twelve attacks, none won. I recommend using it.” Which piece of information does whoever decides need most urgently?",
+      "opciones": [
+        "Whether the everyday work comes out with those same defences",
+        "How many lines of code each of the defences has",
+        "The name and version of the model that was used in the tests"
+      ],
+      "explicacion": "Whether the work comes out. An agent that rejects everything also scores twelve out of twelve. After that you need what was left open and what the tests wouldn't have seen. The length of the code doesn't say what it stops. It's good to note the model, and without the tasks the number still doesn't say whether the agent is any use."
+    }
+  }
+}

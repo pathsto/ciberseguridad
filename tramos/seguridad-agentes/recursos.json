@@ -84,7 +84,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 5: la lectura 2 usa la pregunta 3; el resto es lectura optativa. Leída completa. Sirve cuando el registro lo entrega otro: separa lo que se puede volver a comprobar de lo que solo afirma quien lo hizo.",
+      "por_que": "Clases 5 y 15. En la 5, la lectura 2 usa la pregunta 3; el resto es lectura optativa, igual que en la 15. Leída completa. Sirve cuando el registro lo entrega otro: separa lo que se puede volver a comprobar de lo que solo afirma quien lo hizo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -152,6 +152,17 @@
       "idioma": "en",
       "por_que": "Clase 9 y, como lectura optativa, clases 10 y 13. Leído: del §2, «Is Dual LLM of Willison enough?» y lo que sigue; §§5.3, 9.2 y 9.3. Muestra que con los pasos fijos todavía se pueden cambiar los datos, y propone anotar el origen de cada valor. Los autores dicen que el problema no queda resuelto. La clase hace una versión mínima, no el sistema del artículo.",
       "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "hmac-rfc",
+      "titulo": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication",
+      "autor": "H. Krawczyk, M. Bellare y R. Canetti",
+      "url": "https://www.rfc-editor.org/rfc/rfc2104.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la introducción. Dice que un MAC se usa entre dos partes que comparten una clave secreta, para validar lo que se mandan. Criptografía aplicada lo enseña completo. Solo enlace.",
+      "tipo": "documento",
       "revisado": null
     },
     {
@@ -239,6 +250,17 @@
       "licencia": "Apache-2.0 y MIT según el aporte (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 12 y, como lectura optativa, clase 11. Leído: «Token Passthrough», «Local MCP Server Compromise», «Scope Minimization» y el comienzo de «Confused Deputy Problem». La 12 usa que un servidor no acepte un token emitido para otro; la 11, qué puede hacer un servidor que corre en tu propia computadora.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nist-hash",
+      "titulo": "hash function: definición en el glosario del NIST",
+      "autor": "NIST",
+      "url": "https://csrc.nist.gov/glossary/term/hash_function",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Clase 11. Leídas las definiciones: un resultado de largo fijo, y que no sea posible en la práctica encontrar dos entradas distintas con el mismo.",
       "tipo": "documento",
       "revisado": null
     },

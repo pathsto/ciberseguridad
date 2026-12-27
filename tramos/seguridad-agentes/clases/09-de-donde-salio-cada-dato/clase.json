@@ -1,0 +1,138 @@
+{
+  "id": "seguridad-agentes/09",
+  "titulo": "De dónde salió cada dato",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una clase corta de Python y completar una función con conjuntos, como en Resolución de problemas y programación. La práctica recuerda las dos operaciones que se usan.",
+    "Decir qué hace el modelo y qué hace el programa que lo rodea, como en Diseño y verificación de agentes. La primera lectura lo recuerda.",
+    "Decir qué prueba y qué no prueba un MAC, como en la clase 4 de Criptografía aplicada. La tercera lectura lo recuerda en dos frases."
+  ],
+  "entender": [
+    "Por qué un texto ajeno puede elegir a dónde va un pago aunque nadie cambie los pasos.",
+    "Qué origen tiene un valor que se armó con partes, o que escribió un modelo.",
+    "Por qué un mensaje auténtico de otro agente puede traer un dato ajeno.",
+    "Qué no dice el origen: si el dato es correcto y si hay que actuar."
+  ],
+  "construir": {
+    "que": "Una clase chica de Python que guarda cada valor con sus orígenes, una regla para los datos de tres herramientas y ocho pedidos decididos con ella. Corre en tu computadora con un fake model, sin clave ni internet.",
+    "comprobar": "Corré primero el pago sin mirar orígenes: con la factura cambiada, el dinero tiene que ir a la otra cuenta. Con tu regla, de los ocho pedidos pasan dos. Mirá en especial el que mezcla dos orígenes: si pasa, tu regla pregunta si alguno está admitido en lugar de todos. Si solo probás pedidos malos, una regla que rechaza todo también parece buena."
+  },
+  "objetivos": [
+    "Separar qué pasos hace un agente de quién eligió cada dato que usan.",
+    "Completar una clase de Python que guarda los orígenes de un valor y los une al combinar dos.",
+    "Escribir qué orígenes admite cada dato de cada herramienta y justificarlo por el daño y por si se deshace.",
+    "Decidir pedidos con origen mezclado, elegidos por una búsqueda o recibidos de otro agente con un MAC.",
+    "Escribir dos problemas que una regla de origen no nota."
+  ],
+  "requiere": [],
+  "minutos": 258,
+  "bibliografia": [
+    {
+      "ref": "camel",
+      "grupo": "base",
+      "para_que": "En inglés. El §2 muestra cómo cambiar los datos sin tocar el plan; el §5.3, cómo etiquetar cada valor; el §9.3, qué queda sin resolver."
+    },
+    {
+      "ref": "hmac-rfc",
+      "grupo": "base",
+      "para_que": "En inglés. La introducción dice para qué sirve un MAC entre dos partes que comparten una clave."
+    },
+    {
+      "ref": "patrones-agentes",
+      "grupo": "profundizar",
+      "para_que": "En inglés. En el §3.1, el patrón 2 fija el plan y avisa qué puede seguir alterando un texto ajeno."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un aserradero usa un agente para pagar facturas. El programa hace siempre los mismos tres pasos: lee la factura que llegó por correo, saca de ahí el número de cuenta y paga el importe que aprobó la dueña. Nada de lo que diga un correo puede agregar un paso ni cambiar el orden. Un día llega una factura verdadera a la que alguien le cambió una sola cosa en el camino: el número de cuenta. ¿Qué puede lograr quien la cambió? ¿Qué tendría que saber el programa sobre ese número antes de pagar, y de dónde lo sacaría? ¿Cambiaría algo si el número se lo pasa otro agente del aserradero, y se puede comprobar que lo mandó él? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Una factura y tres pasos (6 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "El plan no se movió y el dato sí (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Quién lo eligió (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Una etiqueta que viaja con el valor (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Cuando dos valores se juntan (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Una regla por dato (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué se admite y de dónde (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/09-de-donde-salio-cada-dato",
+      "verifica": "labs/09-de-donde-salio-cada-dato/check.sh",
+      "titulo": "Una cuenta, tres orígenes y ocho pedidos (150 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, separá tres cosas: qué dice el dato, qué origen trae y qué orígenes admite la regla.",
+      "titulo": "Las notas sobre los ocho pedidos (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (16 min)"
+    }
+  ]
+}
