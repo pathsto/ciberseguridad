@@ -1,0 +1,17 @@
+{
+  "id": "seguridad-web/desafio-02",
+  "titulo": "Separar los datos de las órdenes en consultas, programas y páginas",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "archivos": ["hilanderia.py", "rotulo.py", "pruebas.py"],
+  "clases": ["seguridad-web/05", "seguridad-web/06", "seguridad-web/07"],
+  "objetivos": [
+    "1. Encontrar todos los lugares donde un texto ajeno se lee como parte de una orden, cada uno con el pedido que lo muestra (parte 1)",
+    "2. Separar el dato de la orden en consultas y programas, sin rechazar ni cambiar textos correctos (parte 2)",
+    "3. Escribir pruebas que fallen con el programa recibido, pasen con el tuyo y noten cada falla (parte 3)",
+    "4. Mostrar cada texto ajeno como texto en los cuatro lugares de la página que lo necesitan, y dejarlo probado (parte 4, para profundizar)",
+    "5. Poner una política que bloquee, en todas las respuestas, sin romper la página, y decir qué no evita (parte 5, para profundizar)"
+  ],
+  "minutos": 150
+}
