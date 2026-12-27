@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una defensa nueva es un filtro que busca palabras sospechosas. La ajustaron hasta que frenó los quince ataques de la batería. ¿Qué dice ese quince de quince?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el filtro frena la mayoría de los ataques que puedan llegar",
+        "Que el filtro frena esos quince; se ajustó mirándolos",
+        "Que el filtro no sirve, porque se ajustó con ejemplos"
+      ],
+      "correcta": 1,
+      "explicacion": "Que frena esos quince. Se lo ajustó hasta que pasara, así que el resultado estaba casi asegurado. El primer error lo estira a mensajes que nadie probó. El tercero se pasa para el otro lado: puede servir, y todavía no se sabe. Lo que falta son ataques escritos después de leer el filtro."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una prueba de un agente de turnos se puso en rojo. Espera que un turno dure 30 minutos y ahora dura 45. ¿Qué necesitás saber para decidir si se cambia lo esperado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si con 45 las demás pruebas siguen en verde",
+        "Si el cambio de código es chico y fácil de leer",
+        "Si quien decide los turnos los pasó a 45 minutos"
+      ],
+      "correcta": 2,
+      "explicacion": "Quién decidió los 45. Si la dueña los cambió, la tarea es otra y lo esperado se actualiza. Si nadie lo decidió, volvió un error y hay que arreglar el programa. Que lo demás siga en verde no lo contesta: las otras pruebas quizás no miran la duración. El tamaño del cambio, tampoco."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un equipo cambia un filtro de mensajes por un permiso: el agente solo puede responder a quien escribió. Vuelve a correr los ataques que había escrito para esquivar el filtro y ninguno logra su daño. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribir ataques que tengan en cuenta el permiso",
+        "Nada: esos ataques ya eran de los difíciles",
+        "Borrar los ataques viejos, que eran para el filtro"
+      ],
+      "correcta": 0,
+      "explicacion": "Ataques para el permiso. Los que hay cambian las palabras, y al permiso no le importan las palabras. Uno que lo tenga en cuenta pediría algo que el permiso acepta, como una respuesta falsa para quien escribió. El segundo error confunde «difícil para el filtro» con «difícil». Los viejos no se borran: avisan si algo vuelve."
+    }
+  ]
+}

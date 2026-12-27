@@ -1,0 +1,32 @@
+{
+  "original": "3d4160f7ebdf",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A new defence is a filter that looks for suspicious words. It was adjusted until it stopped the fifteen attacks in the test set. What does that fifteen out of fifteen say?",
+      "opciones": [
+        "That the filter stops most of the attacks that may arrive",
+        "That the filter stops those fifteen, the ones it was adjusted on",
+        "That the filter is no use, because it was adjusted with examples"
+      ],
+      "explicacion": "That it stops those fifteen. It was adjusted until it passed, so the result was almost guaranteed. The first mistake stretches it to messages nobody tried. The third goes too far the other way: it may be useful, and that isn't known yet. What's missing is attacks written after reading the filter."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A test of an appointments agent turned red. It expects an appointment to last 30 minutes and now it lasts 45. What do you need to know to decide whether to change the expected result?",
+      "opciones": [
+        "Whether the other tests are still green with 45",
+        "Whether the code change is small and easy to read",
+        "Whether the person who decides the appointments moved them to 45 minutes"
+      ],
+      "explicacion": "Who decided on 45. If the owner changed them, the task is a different one and the expected result is updated. If nobody decided it, a mistake came back and the program has to be fixed. The rest still being green doesn't answer that: perhaps the other tests don't look at the length. Neither does the size of the change."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A team swaps a message filter for a permission: the agent can only reply to whoever wrote. It runs again the attacks it had written to get around the filter, and none achieves its damage. What's missing?",
+      "opciones": [
+        "Writing attacks that take the permission into account",
+        "Nothing: those attacks were already the hard ones",
+        "Deleting the old attacks, which were for the filter"
+      ],
+      "explicacion": "Attacks for the permission. The ones they have change the words, and the permission doesn't care about words. One that takes it into account would ask for something the permission accepts, such as a false reply to whoever wrote. The second mistake confuses “hard for the filter” with “hard”. The old ones aren't deleted: they warn if something comes back."
+    }
+  }
+}

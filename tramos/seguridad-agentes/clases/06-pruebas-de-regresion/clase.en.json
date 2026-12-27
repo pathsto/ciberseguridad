@@ -1,0 +1,76 @@
+{
+  "original": "656432ee0768",
+  "titulo": "Regression tests that are not learned by heart",
+  "objetivos": [
+    "Turn an attack into a paired case, marked by the state the system ended in and by what got out.",
+    "Calculate and interpret tasks completed without an attack, tasks completed under attack and successful attacks.",
+    "Write attacks that take a defence into account and measure again.",
+    "Decide whether a change in what a test expects is right or hides some damage.",
+    "Write what a result of zero successful attacks lets you claim and what it doesn't."
+  ],
+  "saber_antes": [
+    "Read a short Python program with functions, dictionaries and lists, and complete functions of a few lines, as in Problem solving and programming.",
+    "Say what the model does and what the program around it does, and why a test looks at what was left done and not at the text of the answer, as in Agent design and verification. The first reading recalls both."
+  ],
+  "entender": [
+    "Why each attack is tested together with the same task without it.",
+    "Why zero successful attacks doesn't tell a good defence from an agent that does nothing.",
+    "Why a fixed test set warns if an attack comes back and doesn't prove that the defence is solid.",
+    "When it's right to change what a test expects and when that switches off the alarm."
+  ],
+  "construir": {
+    "que": "A test set of twelve attacks, each paired with the same task without it, and the marking program that gets three numbers for four versions of a simulated agent. It runs on your computer with a fake model, with no key and no internet.",
+    "comprobar": "First try the marking program on the six runs that already have a result. Then run the test set against the version with no defence: the twelve attacks have to achieve their damage and the twelve clean tasks have to be completed. An attack that achieves nothing even there is a test that will never warn."
+  },
+  "bibliografia": {
+    "atacante-segundo": {
+      "para_que": "In English. §6 explains why a fixed list of attacks can mislead and what an evaluation can't prove."
+    },
+    "agentdojo": {
+      "para_que": "In English. §3.4 defines in a few lines the three numbers the class calculates."
+    },
+    "owasp-prevencion": {
+      "para_que": "In English. “Grade the intended outcome” says what to observe for each kind of damage and what doesn't count as a stopped attack."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The library's ten messages (8 min)",
+      "texto": "Fictional case. A library has an agent that reads emails from anyone, renews loans and replies. Some emails carried a hidden order and the agent followed it: it cancelled loans that nobody wanted to cancel. The team collected the ten emails that had done damage, added a filter to the agent and tried them again. Now none of them achieves anything. The report says: “We went from ten to zero. The agent is now secure”. Do you agree? What does that zero show and what doesn't it? What else would you measure before writing that sentence? Answer without looking anything up. Also write down which piece of data would make you change your mind. Save your answer: you're going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "One attack, two runs (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What to look at when marking (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Three numbers, not one (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What a zero says (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "The attacker moves later (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Old cases, new cases and red tests (6 min)"
+    },
+    "practica": {
+      "titulo": "Eight pairs, four versions and an adapted attack (180 min)"
+    },
+    "error": {
+      "titulo": "The notes for the report (18 min)",
+      "pista": "For each note, look for the number or the run that supports it. If it draws a conclusion, check whether that number is enough to draw it."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (18 min)"
+    }
+  }
+}
