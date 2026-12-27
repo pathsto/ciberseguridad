@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una agencia de turismo revisó el lunes la imagen `reservas:5` y anotó su digest. El viernes lanza un contenedor pidiendo `reservas:5`. ¿Qué hace falta para decir que lanzó la que revisó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la etiqueta siga siendo `reservas:5`",
+        "Que el digest del viernes sea el que anotó",
+        "Que las capas del viernes coincidan con su manifiesto"
+      ],
+      "correcta": 1,
+      "explicacion": "Que coincida el digest anotado. El error más probable es el tercero: esa cuenta muestra que las piezas del viernes son las del manifiesto del viernes, que puede ser otro. La etiqueta la elige quien publica y se puede mover entre un día y otro."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una productora de radio baja una imagen y vuelve a calcular los digests. La capa 2 da distinto de lo que dice el manifiesto. Las demás dan igual. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien cambió la capa a propósito",
+        "Que se movió la etiqueta",
+        "Que esa capa no es la que nombra el manifiesto"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo tercero, y alcanza para no usarla. El error más probable es el primero: puede ser, y también una descarga cortada o un disco que falla. El digest dice que los bytes son otros, no por qué. Mover la etiqueta no da este resultado: lleva a otro manifiesto, con sus propias capas."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. A una editorial le llega por correo una carpeta con una imagen, de una dirección que no conoce. Todos los digests coinciden. ¿Qué muestra eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las piezas son las que nombran ese índice y ese manifiesto",
+        "Que la imagen es la que publicó el proveedor",
+        "Que la imagen no trae nada peligroso"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que las piezas coinciden entre sí. El error más probable es el segundo: quien arma una carpeta falsa también calcula bien sus digests. Para saber si es la del proveedor hace falta el digest que publicó, recibido por otro lado. Y ningún digest dice si el contenido es bueno."
+    }
+  ]
+}

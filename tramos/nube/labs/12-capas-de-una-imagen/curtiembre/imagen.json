@@ -1,0 +1,38 @@
+{
+  "etiqueta": "pedidos:3",
+  "capas": [
+    {
+      "etc/version-base": "base-taller 2\n",
+      "srv/pedidos/leeme.txt": "Notas para quien instala. Preguntar por Irma en el depósito.\n",
+      "srv/pedidos/muestras/cuero-a.txt": "Vacuno, 2 mm\n",
+      "srv/pedidos/muestras-viejas.txt": "Lista de muestras de 2025.\n"
+    },
+    {
+      "srv/pedidos/app.py": "print('pedidos, versión 2')\n",
+      "srv/pedidos/banco.conf": "cuenta = curtiembre\nclave = inventada-banco-H3N6WD\n",
+      "srv/pedidos/muestras/cuero-b.txt": "Cabra, 1 mm\n"
+    },
+    {
+      "srv/pedidos/.wh.muestras": "",
+      "srv/pedidos/app.py": "print('pedidos, versión 3')\n",
+      "srv/pedidos/banco.conf": "cuenta = curtiembre\narchivo_de_clave = /run/secrets/banco\n"
+    },
+    {
+      "srv/pedidos/.wh.leeme.txt": "",
+      "srv/pedidos/muestras/cuero-c.txt": "Oveja, 1 mm\n"
+    }
+  ],
+  "config": {
+    "Env": ["PUERTO=9000", "CLAVE_ENVIOS=inventada-envios-P5Z2JB"],
+    "Cmd": ["python3", "/srv/pedidos/app.py"]
+  },
+  "history": [
+    {"created_by": "FROM base-taller:2"},
+    {"created_by": "COPY app.py banco.conf muestras /srv/pedidos/"},
+    {"created_by": "RUN /bin/sh -c rm -r /srv/pedidos/muestras && preparar-pedidos"},
+    {"created_by": "ENV PUERTO=9000", "empty_layer": true},
+    {"created_by": "ENV CLAVE_ENVIOS=inventada-envios-P5Z2JB", "empty_layer": true},
+    {"created_by": "RUN /bin/sh -c actualizar-muestras && rm /srv/pedidos/leeme.txt"},
+    {"created_by": "CMD [\"python3\", \"/srv/pedidos/app.py\"]", "empty_layer": true}
+  ]
+}

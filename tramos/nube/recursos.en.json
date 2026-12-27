@@ -1,5 +1,5 @@
 {
-  "original": "ec8d6738be47",
+  "original": "81466f46b885",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -327,7 +327,35 @@
     },
     "python-tarfile": {
       "titulo": "tarfile: Read and write tar archive files (Spanish edition)",
-      "por_que": "Class 12. Read: the examples section, in the Spanish edition. It shows how to list and read what is in a tar file. Link only."
+      "por_que": "Class 12. Read: the examples and the command-line interface, in the Spanish edition. It shows how to list and read what is in a tar file. Link only."
+    },
+    "oci-manifiesto": {
+      "titulo": "OCI Image Format v1.1.1: Image Manifest Specification",
+      "por_que": "Class 12. Read: “Image Manifest Property Descriptions”. It says that the manifest names the config and the layers by their digest, with the base first."
+    },
+    "oci-configuracion": {
+      "titulo": "OCI Image Format v1.1.1: Image Configuration",
+      "por_que": "Class 12. Read: “Properties” and the example. It lists what the config keeps: variables, start command, hashes of the layers and history."
+    },
+    "oci-carpeta": {
+      "titulo": "OCI Image Format v1.1.1: Image Layout Specification",
+      "por_que": "Class 12. Read: the page. It explains how an image is kept in a folder and how a tag is written in the index."
+    },
+    "docker-dockerfile": {
+      "titulo": "Dockerfile reference",
+      "por_que": "Class 12. Read: “ARG” and “RUN --mount=type=secret”. It warns that an argument shows in the image's history and that a mounted secret isn't kept in it. Link only."
+    },
+    "docker-practicas": {
+      "titulo": "Building best practices",
+      "por_que": "Class 12. Read: “Pin base image versions” and “Exclude with .dockerignore”. It says that a tag can be moved, what is gained and lost by pinning a digest, and how to leave files out. Link only."
+    },
+    "owasp-secretos": {
+      "titulo": "Secrets Management Cheat Sheet",
+      "por_que": "Class 12. Read: “Remediation”. It says what to do with an exposed key: revoke it right away, create another and remove it from where it was left."
+    },
+    "docker-guardar": {
+      "titulo": "docker image save",
+      "por_que": "Class 12, optional. Read: the page. It shows how to save an image of your own to a tar. Link only."
     },
     "opentofu-plan": {
       "titulo": "OpenTofu: Command: plan",

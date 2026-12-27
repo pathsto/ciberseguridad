@@ -1,0 +1,104 @@
+{
+  "original": "a5c468d4cf92",
+  "titulo": "What is inside an image: layers",
+  "saber_antes": [
+    "Know that a container is a process with its own view of the files, and that those files come from an image. The reading recalls it in one sentence.",
+    "Read a JSON file, and complete short Python functions: an `if`, a `for` over a dictionary and adding to a list.",
+    "Open a terminal, go into a folder and run a Python program.",
+    "You don't need to have Docker or to have done any other class of this stage."
+  ],
+  "entender": [
+    "Why a deleted file can still be whole in the image.",
+    "Why a tag can lead to another image tomorrow, and a digest can't.",
+    "Why rebuilding the image isn't enough if the key has already been published."
+  ],
+  "construir": {
+    "que": "The list of what each layer brings and of what is visible at the end; a Python program that applies the layers, calculates the digests and searches for a text in all of them; and a new image without the key anywhere.",
+    "comprobar": "The lab tests your program with twenty-five small cases, builds your Dockerfile, searches for the key in the layers and in the config and checks that the site is still whole. To know whether your program reads the markers properly, make it delete everything that starts the same: one of the image's files has to disappear. If nothing changes, it wasn't looking at it."
+  },
+  "objetivos": [
+    "Apply the layers of an image by hand, with their deletion markers, and say which layer each file comes from.",
+    "Find a key that isn't visible at the end, in a layer or in the config.",
+    "Complete a program that applies the layers, calculates each digest and searches for a text in all of them.",
+    "Decide what can be claimed with a tag, with a digest and with all the digests matching.",
+    "Correct a Dockerfile so that a key isn't left in the image, and say what is done with the one that is already out."
+  ],
+  "bibliografia": {
+    "oci-capas": {
+      "para_que": "“Applying Changesets” and “Whiteouts”: how a layer is applied and what each marker deletes. Read in part 1 of the practice."
+    },
+    "oci-descriptores": {
+      "para_que": "“Digests”: what a digest is and how it is checked. Also part 1."
+    },
+    "oci-manifiesto": {
+      "para_que": "“Image Manifest Property Descriptions”: the layers go in order, with the base first."
+    },
+    "oci-configuracion": {
+      "para_que": "“Properties”: the variables, the history and the list of the layers' hashes."
+    },
+    "oci-carpeta": {
+      "para_que": "The beginning and “index.json file”: how an image is kept in a folder and where the tag goes."
+    },
+    "docker-secretos": {
+      "para_que": "Up to and including “Secret mounts”: why an argument or a variable isn't suitable for a key, and how to mount it."
+    },
+    "docker-dockerfile": {
+      "para_que": "“ARG” and “RUN --mount=type=secret”: what shows in the history and what isn't kept."
+    },
+    "docker-practicas": {
+      "para_que": "“Pin base image versions” and “Exclude with .dockerignore”: what is gained and lost by pinning a digest, and how to leave files out."
+    },
+    "owasp-secretos": {
+      "para_que": "“Remediation”: revoking, creating another and deleting, when a key has been exposed."
+    },
+    "nist-contenedores": {
+      "para_que": "§§3.1.4 and 4.1.4: whoever has the image can read what it carries, and secrets go outside."
+    },
+    "python-tarfile": {
+      "para_que": "The examples and the command-line interface, in the Spanish edition: how to list and read a tar. Used in part 2."
+    },
+    "docker-guardar": {
+      "para_que": "After the class, if you have Docker: saving an image of your own to a tar in order to open it."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“I've already deleted it” (8 min)",
+      "texto": "Fictional case. The catalogue of the Red de Bibliotecas Populares Calafate, a network of community libraries, runs in a container. The image, the package that container comes from, is built in steps: first a base; then the site's files and a key are copied; then a program uses the key to download the catalogue, and the key is deleted; at the end a help text is copied. The image was published and other libraries downloaded it. Celia, who coordinates, asks whether the key went out with it. Nahuel, who looks after the systems, answers: “No. I deleted it in the next step. I started the container, looked for the file and it isn't there”. Is that test enough for you? What else would you look at, and where? If the key had gone out, what would you do first: build the image again, delete the published one or something else? Why? Answer without looking anything up. Keep your answer: you will go back over it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "A stack of tar files (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Visible or there? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "One name that moves and one that doesn't (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Is it the same image? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Which step each thing comes from (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Where was the key left? (5 min)"
+    },
+    "practica": {
+      "titulo": "Opening, finding and rebuilding (160 min)"
+    },
+    "error": {
+      "titulo": "The tannery's report (17 min)",
+      "pista": "For each statement, ask what it is about: what is visible at the end, a layer, the config or a name. Then see whether what it claims is about that same part or about the whole image."
+    },
+    "final": {
+      "titulo": "New cases (21 min)"
+    },
+    "entrega": {
+      "titulo": "A revised decision (15 min)"
+    }
+  }
+}
