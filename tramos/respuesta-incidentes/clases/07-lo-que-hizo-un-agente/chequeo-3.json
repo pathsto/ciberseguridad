@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En la memoria de un agente hay una nota que vino de un documento ajeno. Gastón la borra y el agente vuelve a trabajar bien. ¿Qué se perdió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: era texto que no servía",
+        "La prueba de qué decía y cuándo se guardó",
+        "El documento del que vino la nota"
+      ],
+      "correcta": 1,
+      "explicacion": "La prueba. Sin la nota no se puede mostrar qué lo empujó ni desde cuándo la tenía, y eso hace falta para saber en qué otras tareas influyó. Que el agente trabaje bien dice que salió de la memoria, y no que se la pueda tirar. El documento es otra cosa: puede seguir donde estaba."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un agente leyó un folleto a las 9:10. Su memoria tiene cuatro notas. ¿Cuál **no** hace falta revisar por ese folleto?",
+      "tipo": "opcion",
+      "opciones": [
+        "La que guardó el agente a las 9:12, con una oferta del folleto",
+        "La que guardó el agente a las 9:30, un resumen de la mañana",
+        "La que guardó el agente ayer, sobre los horarios"
+      ],
+      "correcta": 2,
+      "explicacion": "La del día anterior: se guardó antes de leer el folleto, así que no puede venir de ahí. El error más probable es dejar afuera el resumen de las 9:30 porque no nombra la oferta. Se escribió después, y puede decir lo mismo con otras palabras. Que la haya escrito el agente no alcanza para apartarla: importa cuándo y a partir de qué."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Apartaron la nota ajena, corrieron una tarea de prueba y el agente no repitió el error. ¿Qué se puede escribir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que en esa prueba, sin la nota, no lo repitió",
+        "Que ya no obedece órdenes que vengan en un documento",
+        "Que la nota era la única causa de lo que pasó"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo primero. La prueba tuvo una memoria, una tarea y una corrida. No le mostró ningún documento nuevo con una orden, así que no dice qué haría con uno. Tampoco descarta otras causas: faltaría mostrar que el error vuelve al poner la nota y pensar qué más cambió. Un resultado bueno se escribe del tamaño de lo que se probó."
+    }
+  ]
+}

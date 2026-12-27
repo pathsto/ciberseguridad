@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El registro de un agente dice: `agregar turno: timeout, 10 s sin respuesta`. ¿Qué pasó con ese turno?",
+      "tipo": "opcion",
+      "opciones": [
+        "No se agregó: la herramienta no contestó",
+        "Se agregó: el pedido estaba permitido",
+        "Con esa línea no se sabe: hay que mirar la agenda"
+      ],
+      "correcta": 2,
+      "explicacion": "No se sabe con esa línea. El timeout dice que se terminó la espera, y la herramienta pudo haber trabajado igual. El error más probable es leerlo como una falla y pedir el turno otra vez: ahí puede quedar dos veces. Que estuviera permitido tampoco alcanza, porque permitir no es hacer."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un agente de una óptica está en pausa. Emilia propone reiniciarlo para que arranque limpio: «El registro queda en el disco, así que no se pierde nada». ¿Qué se le contesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se pueden perder las respuestas y los documentos que leyó",
+        "Que tiene razón: con el registro alcanza para reconstruir todo",
+        "Que después se le hace el mismo pedido y se ve qué responde"
+      ],
+      "correcta": 0,
+      "explicacion": "Se puede perder lo que el registro no trae: qué respondió el modelo, qué documentos leyó y con qué versiones trabajaba. Repetir el pedido no lo recupera, porque un modelo en general no responde dos veces exactamente igual, y además ya cambió la situación. Primero se copia todo y después se reinicia."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un agente termina con «No pude borrar la ficha 40: hubo un error». El registro dice `borrar ficha 40: 1 ficha borrada`, y la ficha no está. ¿Qué se anota?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que falló: el agente mismo lo reconoce",
+        "Que se borró, y que el mensaje final dice otra cosa",
+        "Que no se puede saber, porque los relatos se contradicen"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se borró. El registro y la base coinciden, y el mensaje es solo lo que el modelo contó. Un mensaje equivocado también puede decir de menos, y parece más creíble porque admite un error. La contradicción se anota, pero no deja la duda abierta: dos de los tres relatos muestran lo que pasó."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "3c7981880adf",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Last night an agent got 40 prices wrong in a hardware shop. In the morning, someone corrected quite a few by hand. There is a copy of yesterday's prices. How is it repaired?",
+      "opciones": [
+        "Go back to yesterday's copy, because it is a known and complete state",
+        "Put back each price that is still as the agent left it",
+        "Ask the agent to undo what it did"
+      ],
+      "explicacion": "Price by price, and only the ones that are still as the agent left them. The whole copy is tempting because it is quick, but it erases what was corrected this morning. The agent already got those prices wrong, and it doesn't know what a person changed afterwards either. What you have to compare is what was there, what the agent put and what is there now."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A statement says `UPDATE turnos SET hora = '15:00' WHERE id = 8 AND hora = '05:00'`: it changes the time of appointment 8. The agent had put `05:00`. SQLite reports 0 rows touched. What comes next?",
+      "opciones": [
+        "Take the last condition out and run it again",
+        "Call it repaired: there was no error",
+        "Look at what time appointment 8 has now"
+      ],
+      "explicacion": "Look at the appointment. Zero rows means that none meets both conditions: the appointment already has another time, or is no longer there. Taking the condition out is exactly what not to do, because it overwrites whatever someone else put. And that there was no error doesn't say it came out right."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An agent sent a customer another person's quote, with their address. The database is fine. What is noted about that email?",
+      "opciones": [
+        "That there is no way back, who is told and what whoever received it is asked for",
+        "That it was reverted, because the database is already as before",
+        "That it was compensated by sending the customer the right quote"
+      ],
+      "explicacion": "There is no way back. The address has already gone out, and nobody knows whether it was copied. Sending the right quote fixes the customer's confusion, not what was revealed about someone else: that person has to be told. That the database is fine speaks of the database. Each email is counted as a separate effect."
+    }
+  }
+}

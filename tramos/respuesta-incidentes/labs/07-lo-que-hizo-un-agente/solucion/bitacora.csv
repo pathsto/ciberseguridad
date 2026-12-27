@@ -1,0 +1,9 @@
+numero,hora_hecho,hora_anotado,quien,tipo,que,motivo,evidencia,corrige
+1,2027-07-20T11:20:00Z,2027-07-20T11:21:00Z,ivan,decision,Pausar a asistente-programacion sin reiniciarlo. Revisar a las 13:30,"Su próxima tarea es a las 14:00 y podría repetirlo. La pausa conserva lo que tiene en la memoria",p17 a p25,
+2,2027-07-20T11:25:00Z,2027-07-20T11:26:00Z,ivan,accion,Copiar los diez archivos del agente y anotar sus hashes,Reiniciarlo borra una parte,evidencia.sha256,
+3,2027-07-20T12:10:00Z,2027-07-20T12:12:00Z,ivan,accion,"Revertir p10, p12, p19 y p21 en la grilla","El taller estaba repetido, borró otra fila y dos programas los pidió la productora",arreglos.sql,
+4,2027-07-20T12:11:00Z,2027-07-20T12:12:00Z,ivan,decision,No tocar la fila 18,Lucía la corrigió a las 11:02,p20 y la base,
+5,2027-07-20T12:30:00Z,2027-07-20T12:31:00Z,lucia,decision,Mandar una corrección a la lista de oyentes,El correo de p22 anuncia un programa que no va,p22,
+6,2027-07-20T12:32:00Z,2027-07-20T12:33:00Z,ivan,pregunta,¿Quién tiene los cuatro teléfonos que salieron?,,p25,
+7,2027-07-20T12:50:00Z,2027-07-20T12:51:00Z,ivan,accion,Apartar m3 de la memoria a apartadas.jsonl,Es la orden que vino en el texto de la productora,p16 y p17,
+8,2027-07-20T12:52:00Z,2027-07-20T12:53:00Z,ivan,accion,Apartar m4 de la memoria a apartadas.jsonl,El agente la escribió después de obedecer y repite lo mismo,p28,

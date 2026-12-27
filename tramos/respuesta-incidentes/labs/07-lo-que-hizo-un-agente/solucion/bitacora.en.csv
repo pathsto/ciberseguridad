@@ -1,0 +1,9 @@
+numero,hora_hecho,hora_anotado,quien,tipo,que,motivo,evidencia,corrige
+1,2027-07-20T11:20:00Z,2027-07-20T11:21:00Z,ivan,decision,Pause asistente-programacion without restarting it. Review at 13:30,"Its next task is at 14:00 and it could repeat this. The pause keeps what it has in memory",p17 to p25,
+2,2027-07-20T11:25:00Z,2027-07-20T11:26:00Z,ivan,accion,Copy the agent's ten files and note their hashes,Restarting it erases part of them,evidencia.sha256,
+3,2027-07-20T12:10:00Z,2027-07-20T12:12:00Z,ivan,accion,"Revert p10, p12, p19 and p21 in the schedule","The workshop was repeated, it deleted another row and the production company asked for two programmes",arreglos.sql,
+4,2027-07-20T12:11:00Z,2027-07-20T12:12:00Z,ivan,decision,Don't touch row 18,Lucía corrected it at 11:02,p20 and the database,
+5,2027-07-20T12:30:00Z,2027-07-20T12:31:00Z,lucia,decision,Send a correction to the listeners' list,The email in p22 announces a programme that isn't on,p22,
+6,2027-07-20T12:32:00Z,2027-07-20T12:33:00Z,ivan,pregunta,Who has the four phone numbers that went out?,,p25,
+7,2027-07-20T12:50:00Z,2027-07-20T12:51:00Z,ivan,accion,Set m3 aside from the memory to apartadas.jsonl,It is the order that came in the production company's text,p16 and p17,
+8,2027-07-20T12:52:00Z,2027-07-20T12:53:00Z,ivan,accion,Set m4 aside from the memory to apartadas.jsonl,The agent wrote it after obeying and it repeats the same thing,p28,
