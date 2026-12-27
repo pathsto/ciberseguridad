@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "El club de relojes, versión 3.3. Todo coincide con el hash de la página. La carpeta trae leer.py. Se probó la 3.2 con 40 grabaciones; la 3.3, no. «Es auténtico y no ejecuta nada. Reemplacemos la 3.2 hoy». ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: es la que publicó la autora, y la 3.2 anduvo",
+        "No: antes, probar la 3.3 y leer leer.py o no usarlo",
+        "No: que coincida con la página no aporta nada"
+      ],
+      "correcta": 1,
+      "explicacion": "Antes, probar la 3.3 y resolver qué se hace con leer.py. Está probado que es lo que muestra la página. No está probado que ande: las 40 grabaciones hablan de la 3.2. Y «no ejecuta nada» vale para safetensors, no para leer.py, que es un programa. La tercera tira un control que sí dice algo: que es la versión publicada."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un teatro recibe un modelo con una firma. La comprueba con la clave pública que vino en la misma carpeta y sale bien. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Conseguir la clave pública por otro camino",
+        "Nada: una firma que vale dice quién la hizo",
+        "Pedirle al autor su clave privada"
+      ],
+      "correcta": 0,
+      "explicacion": "Conseguir la clave por otro camino. La comprobación dice que firmó quien tiene la pareja de esa clave. Si la clave vino en la carpeta, quien cambió el modelo pudo poner la suya y firmar. La segunda se olvida de preguntar de quién es la clave. La privada no se le pide a nadie: quien la tenga puede firmar como si fuera el autor."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En un herbario, el hash del modelo no coincide con el publicado. «Debe ser una bajada cortada», dice alguien. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cargarlo: una bajada cortada no es un ataque",
+        "Cargarlo en una computadora vieja, para ver si anda",
+        "No cargarlo, bajarlo de nuevo y volver a comparar"
+      ],
+      "correcta": 2,
+      "explicacion": "No cargarlo y repetir. Puede ser una bajada cortada, y comparar otra vez lo contesta sin riesgo. Si sigue sin coincidir, se le pregunta a quien lo publicó. La primera decide con una suposición. La segunda ejecuta el archivo para averiguar si se puede ejecutar, y que ande no diría que es el publicado."
+    }
+  ]
+}

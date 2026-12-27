@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una emisora recibe voces.pkl de alguien que no conoce y quiere saber qué trae. ¿Con qué empezás?",
+      "tipo": "opcion",
+      "opciones": [
+        "python3 -m pickle voces.pkl, que muestra el contenido",
+        "Un programa propio que lo cargue y no lo use",
+        "python3 -m pickletools voces.pkl, que lista las instrucciones"
+      ],
+      "correcta": 2,
+      "explicacion": "Con pickletools, que lista las instrucciones sin seguirlas. Los nombres se parecen, y -m pickle muestra el contenido porque antes carga el archivo. Un programa propio que lo cargue hace lo mismo: no usar el resultado no deshace lo que corrió."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Dos sedes de un correo usan «el modelo de sobres, la última versión». Con las mismas cartas dan respuestas distintas, y ninguna carpeta fue alterada. ¿Qué habría que haber anotado?",
+      "tipo": "opcion",
+      "opciones": [
+        "La versión exacta y su hash",
+        "Quién bajó el modelo en cada sede",
+        "El tamaño de cada archivo"
+      ],
+      "correcta": 0,
+      "explicacion": "La versión y el hash. «La última» quiere decir cosas distintas según el día en que se bajó, y con esos dos datos se ve si las sedes tienen lo mismo. Quién lo bajó ayuda a preguntar, no a comparar. El tamaño no alcanza: dos versiones con otros pesos pueden medir igual."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un modelo en pickle trae una firma que vale. La clave pública se consiguió por teléfono con el autor. La lista de instrucciones tiene una llamada a una función que nadie reconoce. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cargarlo: la firma muestra que no ejecuta nada",
+        "No cargarlo todavía, y preguntarle al autor qué llama",
+        "Descartar la firma: un archivo con llamadas no se puede firmar"
+      ],
+      "correcta": 1,
+      "explicacion": "Preguntar antes. La firma dice quién lo firmó y que no cambió; no dice qué hace al cargarse. Se puede confiar en esa persona y cargarlo, pero sabiendo que se ejecuta algo suyo, y para eso conviene saber qué es o pedir otro formato. La primera le pide a la firma lo que muestra la lista. La tercera es falsa: se puede firmar cualquier archivo."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un modelo que separa semillas pasó todos los controles de ingreso. Después se probó con 20 semillas sorteadas y no falló ninguna. ¿Qué se puede escribir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Es el publicado y no falla",
+        "Es el publicado; en 20 semillas no falló, y son pocas para prometer",
+        "Que no falle prueba que el archivo no fue alterado"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Los controles dicen que es el publicado. La prueba dice que acertó 20 de 20, y con tan pocas un modelo que falla 1 de cada 10 también puede salir limpio: pasa unas 12 veces de cada 100. La primera convierte 20 aciertos en una promesa. La tercera mezcla dos preguntas: un archivo con un peso cambiado también puede acertar esas 20."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Quien publicó un modelo de recetas lo entrenó, sin darse cuenta, con una planilla mal etiquetada en un solo tipo de receta. Lo firmó y lo publicó. ¿Qué control de quien lo recibe puede mostrarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Probarlo con recetas propias y mirar cada tipo por separado",
+        "Comprobar la firma con una clave conseguida por otro camino",
+        "Mirar la cabecera del safetensors"
+      ],
+      "correcta": 0,
+      "explicacion": "Probarlo, tipo por tipo. El modelo ya salió así: la firma y el hash van a decir, con razón, que es el publicado. La cabecera muestra nombres y formas, no si los pesos se aprendieron con buenos datos. Y conviene mirar por tipo, porque un buen promedio puede esconder el grupo que falla."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Un club de cometas recibe un modelo que dice si el viento alcanza para volar. Pidió la versión 2.4. En la carpeta hay viento.pkl, escalas.txt, avisos.py y MANIFIESTO.txt. El manifiesto anota viento.pkl y escalas.txt, y los dos coinciden. El hash del manifiesto es el que muestra la página de la autora para la 2.4. La lista de viento.pkl tiene un STACK_GLOBAL que busca una función llamada preparar en un módulo llamado avisos, y un REDUCE. Nadie cargó nada. Alguien escribe: «El hash de la página coincide, así que la carpeta es la publicada. Los pesos no ejecutan nada. El modelo es bueno: carguémoslo». Escribí qué está mal en cada una de las tres frases, con un dato; qué pasaría al cargar viento.pkl desde esa carpeta, y qué harías antes de usarlo.",
+      "respuesta_modelo": "Primera frase: el hash dice que el manifiesto es el publicado. La carpeta no lo es, porque sobra avisos.py, que no está en el manifiesto. Segunda: viento.pkl no solo arma números. Trae la función preparar del módulo avisos y la llama. Tercera: nadie lo probó; que sea el publicado no dice que acierte. Al cargarlo, Python buscaría un módulo avisos, y podría encontrar el avisos.py que nadie anotó y correrlo. No lo cargaría. Bajaría la carpeta de nuevo y compararía otra vez. Le preguntaría a la autora, por un contacto que no venga en la carpeta, qué es avisos.py y si tiene los pesos en safetensors. Con la 2.4 completa y sin sobras, la probaría con días de viento que el club ya conoce, antes de usarla.",
+      "explicacion": "Fijate cuatro cosas. El hash del manifiesto y la comparación de los archivos son dos controles, y acá uno pasa y el otro no. Un archivo de más importa: en este caso puede ser justo el que el pickle llama. No se sabe si avisos.py es dañino, si la autora se olvidó de anotarlo o si lo puso otra persona, y no hace falta saberlo para no cargarlo. Y que sea la versión pedida no contesta si anda bien. Vale decir que Python podría encontrar otro módulo avisos, o ninguno y dar error: depende de desde dónde se corra. Vale también leer avisos.py sin correrlo, o pedir una firma. Lo que no vale es cargarlo para ver qué hace, ni borrar avisos.py y seguir como si nada."
+    }
+  ]
+}
