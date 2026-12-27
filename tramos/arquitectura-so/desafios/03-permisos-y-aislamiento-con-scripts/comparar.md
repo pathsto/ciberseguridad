@@ -128,7 +128,13 @@ La fila de `cuotas.txt` es un `Deny`: niega, no abre. La de `MURGA\fede` es de u
 
 **No lo ejecutamos.** Este script se siguió a mano con la documentación. Si lo corriste con `-File` y ves el warning y el código pero ningún objeto, no es una falla de tu script: el `exit` puede cortar la tabla antes de que aparezca. Correlo desde PowerShell abierto, como dice la consigna. Si aun así da otra cosa, creele a la corrida y fijate en qué línea se separan.
 
-**El objetivo 3 queda en «logrado»** si tu script da lo de la tabla, termina también con 2 cuando el listado no tiene filas, devuelve objetos y explicaste por qué no sale ninguna fila y por qué el código es 0.
+**Si tu script es distinto,** probalo o seguilo a mano con tres listados más, todos con la línea de los nombres de las columnas:
+
+- **Sin ninguna fila:** ningún objeto, y termina con 2.
+- **Solo con la primera fila,** la de `MURGA\zulma`: ningún objeto, y termina con 0.
+- **Esa misma fila, con `Everyone` en lugar de `MURGA\zulma`:** un objeto, y termina con 1. `FullControl` incluye todo.
+
+**El objetivo 3 queda en «logrado»** si tu script da lo de la tabla y lo de esos tres listados, devuelve objetos y explicaste por qué no sale ninguna fila y por qué el código es 0.
 
 ## 4. Cerrar y aislar
 

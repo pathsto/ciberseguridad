@@ -1,5 +1,5 @@
 ---
-original: 7187d0d51a1e
+original: b52a25c921ef
 ---
 
 Each part has the solution to that part: you can read one and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
@@ -78,7 +78,7 @@ exit 0
 
 - **A folder that is 777 itself:** it also comes out in an `open:` line, and the code is 1.
 - **A path with spaces:** it gives the same as that folder would with another name.
-- **Two arguments:** a message on the error output, and the code is 2.
+- **Two arguments:** a message on standard error, and the code is 2.
 
 Look at two things that slip by. With `find … | while read …`, the code you see is the one from `while`, and the variables the loop changes are lost when it ends. With `-type f`, you do not see open folders. And on macOS, `find` gives no warning if a folder has the `r` but not the `x`: there, this script can give 0 without having looked inside.
 
@@ -132,7 +132,13 @@ The `dues.txt` row is a `Deny`: it denies, it does not open. The `MURGA\fede` on
 
 **We did not run it.** This script was followed by hand with the documentation. If you ran it with `-File` and you see the warning and the code but no objects, that is not a fault in your script: the `exit` can cut off the table before it appears. Run it from an open PowerShell, as the challenge says. If it still gives something else, believe the run and look at which line they part ways.
 
-**Objective 3 is “achieved”** if your script gives what is in the table, also ends with 2 when the listing has no rows, returns objects and you explained why no row comes out and why the code is 0.
+**If your script is different,** try it or follow it by hand with three more listings, all with the line of column names:
+
+- **With no rows:** no objects, and the code is 2.
+- **Only with the first row,** the one for `MURGA\zulma`: no objects, and the code is 0.
+- **That same row, with `Everyone` instead of `MURGA\zulma`:** one object, and the code is 1. `FullControl` includes everything.
+
+**Objective 3 is “achieved”** if your script gives what is in the table and in those three listings, returns objects and you explained why no row comes out and why the code is 0.
 
 ## 4. Close and isolate
 
