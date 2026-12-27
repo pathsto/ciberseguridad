@@ -1,0 +1,32 @@
+{
+  "original": "5adb2c519fff",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A token arrives at a publishing house's page. The signature is good and it expires in ten minutes. It was issued by the sign-in service the publisher uses, but the audience is another page. What does the publisher do?",
+      "opciones": [
+        "Rejects it: it wasn't made for them",
+        "Accepts it: the signature and the issuer are right",
+        "Accepts it for ten minutes, and then asks for another"
+      ],
+      "explicacion": "It rejects it. A token is accepted if who issued it, for whom and until when are all right. One failing is enough. The most likely mistake is to stop at the signature, which only says who made it and that nobody changed it. It is the criterion from System security and identity 13. Today you'll see tokens where those three things are right, and one question is still missing."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a club, the key a service uses ended up in a repository many people can see. Someone deletes the file and saves the change. What is missing?",
+      "opciones": [
+        "Nothing: the key is no longer in the file",
+        "Making that key stop working",
+        "Asking people not to use it"
+      ],
+      "explicacion": "Making it stop working: placing a new one and withdrawing the previous one. The history keeps the old version of the file, and someone may have copied it before. Deleting changes where it can be seen, not whether it works. It is the criterion from System security and identity 10. Today you'll decide in which order it is done."
+    },
+    "rep-3": {
+      "enunciado": "In a rule, `*` replaces any number of characters. A program can read `actas*` (minutes). In the same place there are `actas/mayo.pdf`, `actas-reservadas/mayo.pdf` and `viejas-actas/mayo.pdf`. Which ones can it read?",
+      "opciones": [
+        "Only the first",
+        "All three, because they all say “actas”",
+        "The first and the second"
+      ],
+      "explicacion": "The first and the second: both start with `actas`, and what follows doesn't matter. The third starts with something else. The most likely mistake is to read the intention, “the minutes”, and not the letters. Today the same wildcard appears in the name of an organization."
+    }
+  }
+}

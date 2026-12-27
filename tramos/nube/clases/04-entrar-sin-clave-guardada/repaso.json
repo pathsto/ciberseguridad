@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. A la página de una editorial llega un token. La firma es buena y vence en diez minutos. Lo emitió el servicio de ingreso que usa la editorial, pero el destinatario es otra página. ¿Qué hace la editorial?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo rechaza: no se hizo para ella",
+        "Lo acepta: la firma y el emisor están bien",
+        "Lo acepta por diez minutos, y después pide otro"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo rechaza. Un token se acepta si son buenos quién lo emitió, para quién y hasta cuándo. Con uno que falle alcanza. El error más probable es quedarse en la firma, que solo dice quién lo hizo y que nadie lo cambió. Es el criterio de Seguridad de sistemas e identidad 13. Hoy vas a ver tokens donde las tres cosas están bien, y todavía falta una pregunta."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un club, la clave que usa un servicio quedó en un repositorio que ve mucha gente. Alguien borra el archivo y guarda el cambio. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: la clave ya no está en el archivo",
+        "Hacer que esa clave deje de servir",
+        "Pedirle a la gente que no la use"
+      ],
+      "correcta": 1,
+      "explicacion": "Que deje de servir: poner una nueva y retirar la anterior. El historial guarda la versión vieja del archivo, y alguien pudo copiarla antes. Borrar cambia dónde se ve, no si sirve. Es el criterio de Seguridad de sistemas e identidad 10. Hoy vas a decidir en qué orden se hace."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En una regla, `*` reemplaza cualquier cantidad de caracteres. Un programa puede leer `actas*`. En el mismo lugar hay `actas/mayo.pdf`, `actas-reservadas/mayo.pdf` y `viejas-actas/mayo.pdf`. ¿Cuáles puede leer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo la primera",
+        "Las tres, porque todas dicen «actas»",
+        "La primera y la segunda"
+      ],
+      "correcta": 2,
+      "explicacion": "La primera y la segunda: las dos empiezan con `actas`, y lo que sigue no importa. La tercera empieza con otra cosa. El error más probable es leer la intención, «las actas», y no las letras. Hoy el mismo comodín aparece en el nombre de una organización."
+    }
+  ]
+}

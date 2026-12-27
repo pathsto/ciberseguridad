@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. La condición de una biblioteca escolar pide solo que `repository_id` sea el de su repositorio. Llega el token de un pull request de ese repositorio, con firma, emisor, destinatario y vencimiento bien. ¿Entra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: viene de ese repositorio, y no se pide nada más",
+        "No: es un cambio que nadie aceptó todavía en ese repositorio",
+        "No: el identificador de un pull request es otro"
+      ],
+      "correcta": 0,
+      "explicacion": "Entra. Que nadie lo haya aceptado es un buen motivo para dejarlo afuera, pero la condición no lo pregunta. El identificador es del repositorio, y es el mismo. Falta pedir la rama, con `ref` o con `sub`."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Una condición pide, con `StringLike`, que `sub` sea como `repo:huerta-ejemplo/*`. ¿Cuál de estos queda afuera?",
+      "tipo": "opcion",
+      "opciones": [
+        "`repo:huerta-ejemplo/planos:pull_request`",
+        "`repo:huerta-ejemplo-dos/sitio:ref:refs/heads/main`",
+        "`repo:huerta-ejemplo/sitio:ref:refs/heads/prueba`"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Después de `huerta-ejemplo` la condición pide una barra, y ahí hay un guion: es otra organización. Las otras dos tienen la barra, y el comodín acepta cualquier repositorio, rama o pull request. La barra cuida de los vecinos, y no de lo que pasa adentro."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una murga cambió el nombre de su organización en GitHub en 2025. Su nube todavía acepta `sub` igual a `repo:murga-ejemplo/letras:ref:refs/heads/main`, con el nombre viejo. ¿Cuál es el riesgo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que entre cualquier rama del repositorio de la murga, y no solo `main`",
+        "Ninguno: con `StringEquals` solo entra la murga",
+        "Que otra cuenta tenga ahora ese nombre y ese mismo `sub`"
+      ],
+      "correcta": 2,
+      "explicacion": "El nombre quedó libre. `StringEquals` compara todo el texto, y por eso ninguna otra rama entra. Pero si otra cuenta armó el mismo texto, la condición no la distingue. Desde el 15 de julio de 2026, los repositorios nuevos traen identificadores en `sub` y ya no coinciden; los creados antes pueden coincidir. El arreglo es pedir los identificadores, o el formato nuevo completo."
+    }
+  ]
+}
