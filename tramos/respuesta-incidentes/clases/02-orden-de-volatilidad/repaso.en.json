@@ -1,0 +1,32 @@
+{
+  "original": "7ffdbcbb709c",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a print shop, the same program is open twice on the same computer. Someone closes one of the two windows and that process ends. What is left?",
+      "opciones": [
+        "The other process, and the program's file on the disk",
+        "Nothing: the two share a single process and end together",
+        "The program's file; the other process ends when the first one is missing"
+      ],
+      "explicacion": "The other one is left, and the file. As in class 4 of Architecture, the program is a file and each run is a separate process, with its own number. The most common mistake is to think that program and process are the same. Today the difference matters a lot: you will see what happens when the file is missing and the process goes on."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. During an incident at a publishing house, at 9:00 someone writes in the chat “switching that machine off now”. At 9:30 nobody has mentioned it again. What can be noted?",
+      "opciones": [
+        "That the machine was switched off at 9:00, and who did it",
+        "That it was announced at 9:00, and that it isn't known yet whether it was done",
+        "That the machine is still on, because nobody said it was finished"
+      ],
+      "explicacion": "The announcement and the question. “Switching it off now” says what someone means to do. The first option takes it as done; the third turns silence into data. If someone assumes a machine is off when it is still on, nobody will collect what could still be read."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A hotel's log says that the account `recepcion` logged in at 3:10. Four people use it. What does that line let you state?",
+      "opciones": [
+        "That one of the four logged in at 3:10",
+        "That someone from outside the hotel logged in, because of the time",
+        "That there was a login with that account at 3:10, according to that machine"
+      ],
+      "explicacion": "That the account was used. As in class 11 of Systems security, a log names accounts, not people: it could have been one of the four or someone who got hold of the password. The second option takes an odd hour as proof. Today something similar happens with dates: they say that a file was read, not who read it."
+    }
+  }
+}

@@ -1,0 +1,7 @@
+orden,hora,archivo,sha256,salida,comando
+1,2026-12-27T03:07:38Z,conexiones.txt,8d2ff9fbc45d14af8ab612f3d643270b3f482d5d7de471be1cac43e1f756626f,0,ss -tnp
+2,2026-12-27T03:07:40Z,procesos.txt,835e1b48c1230a121fd2eb8803269f87f7fcd9a903f9f07f323741f2d304448a,0,"TZ=UTC0 ps -eo pid,ppid,user,lstart,args"
+3,2026-12-27T03:07:42Z,programa-hash.txt,0efe6e9277b1a16283a3da207892508be70cf8eedc7fc3df7e1bd7c61e2fa945,0,sha256sum /proc/5/exe
+4,2026-12-27T03:07:44Z,nota.txt,f9492162d9cce82cc0987d23f121acc9dea105cd1d8ff91264cb2b4e7d078481,0,cat /tmp/totoral-nota.txt
+5,2026-12-27T03:07:46Z,hora.txt,05401aaef4e61d4d8318ffb48aef0e13adc3fa77529a4b197fa4b5c1ccd5e431,0,date -u +%FT%TZ
+6,2026-12-27T03:07:48Z,registro.txt,3340f01ef90e20183f6f2f5136ecd941391dd1cca4f89dca1c332a2605f6256c,0,journalctl -t totoral --utc -o short-iso --no-pager
