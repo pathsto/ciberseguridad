@@ -160,7 +160,7 @@ Ahora abrí el archivo y buscá cada sección. En la 1 aparecen tres datos que e
 5. Compará cada predicción con la salida y anotá las que cambiaste.
 6. Elegí una sección y escribí qué **no** muestra.
 
-**Optativo:** si ya tenés Docker, podés repetir los comandos de las secciones 1, 5 y 6. No hace falta para seguir. No repitas el del socket en una máquina que te importe.
+**Optativo:** si ya tenés Docker, podés repetir los dos primeros comandos de la sección 1, y los de las secciones 5 y 6. No hace falta para seguir. No repitas en tu computadora los que usan `--privileged`, `seccomp=unconfined`, el socket o `--network host`.
 
 **Para retomar:** las predicciones y lo observado.
 

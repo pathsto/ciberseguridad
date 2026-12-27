@@ -1,5 +1,5 @@
 ---
-original: 9f30cd7a883a
+original: cc8be8d3cb36
 ---
 # Solution: eight configurations, a site and an agent
 
@@ -33,7 +33,7 @@ It doesn't mean they are fine: the program looks at two things and still lacks s
 | --- | --- | --- | --- |
 | `boletin` | The account: `User` is missing | It is account 0 for the machine too. In the mounted folder it writes as root, and if a flaw lets it out, it comes out as root | `--user` with another account, one that can write in `/srv/radio/boletines` |
 | `panel` | The socket: `Binds` | The whole machine, through Docker | Remove the mount. A program on the machine writes the list to a file, and that is mounted with `:ro` |
-| `respaldo` | The account: `User` is `0:0`. A system folder: `Binds` | Reading and changing the machine's configuration and accounts | `:ro` on `/etc`, or better only the folder that is to be copied, and another account. Having a program on the machine make the copy, without a container, also works |
+| `respaldo` | The account: `User` is `0:0`. A system folder: `Binds` | Reading and changing the machine's configuration and accounts | `:ro` on `/etc`, or better only the folder that is to be copied, and another account. Having a program on the machine make the copy, without a container, also works. If files that only root can read have to be copied, staying as root with `:ro` also works, with the reason written down |
 | `medidor` | The network: `NetworkMode` is `host` | What listens on the machine, including what is only open from it | Remove `host`. It reads and writes in a folder: `none` is enough |
 | `etiquetas` | The account: `User` is `root`. The mode: `Privileged` | All the devices, all the capabilities and unfiltered calls: almost the same as a program on the machine | Remove `--privileged`, give only the printer with `--device`, and another account that can use it |
 | `reloj` | The account: `User` is `0`. A capability: `CapAdd` | Changing the time of the whole machine | Remove `SYS_TIME`: reading the time doesn't ask for it. Another account |

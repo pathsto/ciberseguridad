@@ -1,5 +1,5 @@
 ---
-original: 5a95a635144c
+original: dce6ac9ef5cb
 ---
 # Eight configurations, a site and an agent
 
@@ -164,7 +164,7 @@ Now open the file and look for each section. In section 1 there are three pieces
 5. Compare each prediction with the output and write down the ones you changed.
 6. Choose a section and write what it does **not** show.
 
-**Optional:** if you already have Docker, you can repeat the commands in sections 1, 5 and 6. You don't need it to go on. Don't repeat the socket one on a machine you care about.
+**Optional:** if you already have Docker, you can repeat the first two commands in section 1, and those in sections 5 and 6. You don't need it to go on. Don't repeat on your computer the ones that use `--privileged`, `seccomp=unconfined`, the socket or `--network host`.
 
 **To pick up again:** the predictions and what you observed.
 

@@ -6,11 +6,11 @@
       "tipo": "opcion",
       "opciones": [
         "Seguir con `--privileged`, y elegir otra cuenta",
-        "Que escuche en el 8080 y que Docker lo publique en el 80",
-        "Cambiarlo por `--network host`, que ya incluye el puerto 80"
+        "Que escuche en el 8080 y que Docker le pase lo que llega al 80 de la máquina",
+        "Cambiarlo por `--network host`, que ya incluye el puerto 80 de la máquina"
       ],
       "correcta": 1,
-      "explicacion": "Que escuche en un puerto alto. Publicar un puerto es decirle a Docker que lo que llega al 80 de la máquina pase al 8080 del contenedor, y no pide ningún poder adentro. El modo privilegiado daba todos los dispositivos y todas las capabilities por un número de puerto. `host` saca otro límite: la red. Sumar solo la capability de los puertos bajos también habría sido mejor que `--privileged`."
+      "explicacion": "Que escuche en un puerto alto. Pasarle al 8080 del contenedor lo que llega al 80 de la máquina se llama publicar un puerto. Lo hace Docker, y no pide ningún poder adentro. El modo privilegiado daba todos los dispositivos y todas las capabilities por un número de puerto. `host` saca otro límite: la red. Sumar solo la capability de los puertos bajos también habría sido mejor que `--privileged`."
     },
     {
       "id": "final-2",
@@ -64,7 +64,7 @@
       "id": "final-6",
       "tipo": "abierta",
       "enunciado": "Caso ficticio, sin ayuda. Una cooperativa de trabajo recibe planos por correo, de cualquiera. El programa «vista-previa» los abre y guarda una imagen de cada uno. Usa una biblioteca vieja que ya nadie mantiene. Se lanzó así: `User` vacío; `Binds` con `/srv/coop:/datos`, que tiene `planos/`, `vistas/` y `sueldos/`; `NetworkMode` en `bridge`, la red común de Docker, con salida a internet; `CapDrop` con `ALL`; `SecurityOpt` con `no-new-privileges`; `ReadonlyRootfs` verdadero; `Memory` de 512 MB, el doble de lo que usó. Escribí qué límites perdió, qué más tiene de más, qué queda al alcance, cómo lo dejarías y si alcanza con un contenedor. Al final, decí qué te haría cambiar de opinión.",
-      "respuesta_modelo": "Límite perdido: la cuenta, porque `User` está vacío y corre como root. De más: la carpeta entera, porque para su tarea necesita `planos/` y `vistas/`, y no `sueldos/`; y la salida a internet, que la tarea no nombra. Al alcance: un plano preparado para engañar a la biblioteca vieja puede leer y cambiar los sueldos, y mandarlos afuera. Lo dejaría con otra cuenta, `planos/` montada con `:ro`, `vistas/` con escritura, y sin red. No alcanza con un contenedor: abre archivos de cualquiera con una biblioteca sin arreglos, y una falla del kernel llegaría a la máquina donde están los sueldos. Lo pondría en una máquina virtual chica, con esos mismos recortes adentro. Cambiaría de opinión si los planos vinieran solo de la propia cooperativa y la biblioteca tuviera quien la mantenga.",
+      "respuesta_modelo": "Límite perdido: la cuenta, porque `User` está vacío y corre como root. De más: la carpeta entera, porque para su tarea necesita `planos/` y `vistas/`, y no `sueldos/`; y la salida a internet, que la tarea no nombra. Al alcance: un plano preparado para engañar a la biblioteca vieja puede llegar a los sueldos, leerlos o cambiarlos según los permisos de esos archivos, y mandarlos afuera. Lo dejaría con otra cuenta, `planos/` montada con `:ro`, `vistas/` con escritura, y sin red. No alcanza con un contenedor: abre archivos de cualquiera con una biblioteca sin arreglos, y una falla del kernel llegaría a la máquina donde están los sueldos. Lo pondría en una máquina virtual chica, con esos mismos recortes adentro. Cambiaría de opinión si los planos vinieran solo de la propia cooperativa y la biblioteca tuviera quien la mantenga.",
       "explicacion": "El error más probable es ver tantos recortes buenos y darlo por bien: `CapDrop`, solo lectura y el tope están, y los sueldos siguen montados. Otros dos: pasar a la máquina virtual y dejar la carpeta entera, y nombrar `bridge` como si fuera la red de la máquina. No lo es: lo que sobra es la salida a internet. También vale quedarse por ahora con el contenedor recortado, si escribís que aceptás el riesgo del kernel compartido y hasta cuándo."
     }
   ]

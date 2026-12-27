@@ -1,14 +1,14 @@
 {
-  "original": "0950ef2871ca",
+  "original": "d8d002dec6da",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A stationer's program runs with `--privileged`. The note says: “It's needed to listen on port 80”. Which change solves what it needs and removes the rest?",
       "opciones": [
         "Keep `--privileged`, and choose another account",
-        "Have it listen on 8080 and have Docker publish it on 80",
-        "Change it for `--network host`, which already includes port 80"
+        "Have it listen on 8080 and have Docker pass it what reaches the machine's port 80",
+        "Change it for `--network host`, which already includes the machine's port 80"
       ],
-      "explicacion": "Have it listen on a high port. Publishing a port is telling Docker that what reaches the machine's 80 should go to the container's 8080, and it doesn't ask for any power inside. Privileged mode was giving all the devices and all the capabilities for a port number. `host` removes another limit: the network. Adding only the capability for low ports would also have been better than `--privileged`."
+      "explicacion": "Have it listen on a high port. Passing what reaches the machine's 80 on to the container's 8080 is called publishing a port. Docker does it, and it doesn't ask for any power inside. Privileged mode was giving all the devices and all the capabilities for a port number. `host` removes another limit: the network. Adding only the capability for low ports would also have been better than `--privileged`."
     },
     "final-2": {
       "enunciado": "Fictional case. On a club's machine, a database listens on `127.0.0.1` and doesn't ask for a password, “because it can't be reached from outside”. Next to it is a container with another account, no capabilities, no mounts, with caps and with `NetworkMode` set to `host`. Does it reach the database?",
@@ -48,7 +48,7 @@
     },
     "final-6": {
       "enunciado": "Fictional case, no help. A workers' cooperative receives drawings by email, from anyone. The program «vista-previa» (preview) opens them and saves an image of each one. It uses an old library that nobody maintains any more. It was launched like this: `User` empty; `Binds` with `/srv/coop:/datos`, which has `planos/` (drawings), `vistas/` (previews) and `sueldos/` (wages); `NetworkMode` set to `bridge`, Docker's ordinary network, with a way out to the internet; `CapDrop` with `ALL`; `SecurityOpt` with `no-new-privileges`; `ReadonlyRootfs` true; `Memory` of 512 MB, twice what it used. Write which limits it lost, what else it has too much of, what comes within reach, how you would leave it and whether a container is enough. At the end, say what would make you change your mind.",
-      "respuesta_modelo": "Limit lost: the account, because `User` is empty and it runs as root. Too much: the whole folder, because for its task it needs `planos/` and `vistas/`, and not `sueldos/`; and the way out to the internet, which the task doesn't mention. Within reach: a drawing prepared to trick the old library can read and change the wages, and send them outside. I would leave it with another account, `planos/` mounted with `:ro`, `vistas/` with write access, and no network. A container isn't enough: it opens files from anyone with a library that gets no fixes, and a flaw in the kernel would reach the machine where the wages are. I would put it in a small virtual machine, with those same cuts inside. I would change my mind if the drawings came only from the cooperative itself and the library had someone maintaining it.",
+      "respuesta_modelo": "Limit lost: the account, because `User` is empty and it runs as root. Too much: the whole folder, because for its task it needs `planos/` and `vistas/`, and not `sueldos/`; and the way out to the internet, which the task doesn't mention. Within reach: a drawing prepared to trick the old library can get to the wages, read or change them depending on those files' permissions, and send them outside. I would leave it with another account, `planos/` mounted with `:ro`, `vistas/` with write access, and no network. A container isn't enough: it opens files from anyone with a library that gets no fixes, and a flaw in the kernel would reach the machine where the wages are. I would put it in a small virtual machine, with those same cuts inside. I would change my mind if the drawings came only from the cooperative itself and the library had someone maintaining it.",
       "explicacion": "The most likely mistake is to see so many good cuts and call it fine: `CapDrop`, read-only and the cap are there, and the wages are still mounted. Two others: moving to the virtual machine and leaving the whole folder, and naming `bridge` as if it were the machine's network. It isn't: what is too much is the way out to the internet. Staying for now with the trimmed container also counts, if you write that you accept the risk of the shared kernel and until when."
     }
   }
