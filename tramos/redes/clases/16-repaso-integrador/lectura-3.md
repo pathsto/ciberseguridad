@@ -7,7 +7,7 @@ Son dos partes. Las hacés por tu cuenta, sin ayuda, y te corregís vos:
 - **Una práctica.** En una máquina virtual propia y sin conexión, reparás una red con más de una falla. Antes de cada cambio escribís qué esperás que pase.
 - **Un oral.** En voz alta o por escrito, explicás una captura que no viste, defendés una decisión de tu proyecto, predecís el efecto de un cambio y lo comprobás, y contestás preguntas de dos tramos anteriores.
 
-Los desafíos, problemas sin pasos ni pistas, son para practicar. Todavía no hay ninguno publicado en este tramo, y eso no frena nada.
+Los desafíos son problemas para practicar. Los tres de este tramo están en el sitio, son optativos y no frenan nada.
 
 Lo que se mira es el camino, más que la respuesta. «No sé si fue el servidor o el filtro; lo separo mirando ahí» vale más que acertar sin poder decir cómo.
 

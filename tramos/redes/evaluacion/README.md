@@ -20,7 +20,7 @@ Cubre las clases 1 a 16.
 
 - **El proyecto:** una red chica para una organización ficticia, armada con scripts, con su plano, su tabla y su informe de verificación. Lo validás vos con [`validar-proyecto.md`](validar-proyecto.md), y vos decidís si está. No entra en la regla.
 - **La evaluación final, sin ayuda:** diagnosticar una red con más de una falla, leer una captura nueva, predecir el efecto de un cambio y comprobarlo. En papel, son los casos de este kit. En tu máquina virtual, el [ensayo de la clase 16](../clases/16-repaso-integrador/ensayo.md) ayuda a preparar la práctica y el oral. Te corregís con la [lista](lista.md).
-- **Los desafíos:** el plan del tramo tiene tres, y todavía no se publicó ninguno. No frenan «aprobado para vos» ni nada de lo que sigue.
+- **Los desafíos:** el tramo tiene tres. Están en el sitio y son optativos. No frenan «aprobado para vos» ni nada de lo que sigue.
 
 ## Los criterios
 
