@@ -27,8 +27,10 @@ RASTROS = {
 PALABRAS_MEDIDA = [
     ("apagar", r"apag|shut|switch(ing)? (it )?off|turn(ing)? (it )?off|power(ing)? (it )?(off|down)"),
     ("quitar", r"corriente|desench|power|unplug"),
-    ("pausar", r"paus|agente?\b"),
-    ("suspender", r"suspen|cuenta|account"),
+    ("pausar", r"paus"),
+    ("suspender", r"cuenta|account"),  # «la cuenta del agente» es la cuenta; «suspender al agente» es pausarlo
+    ("pausar", r"agente?\b"),
+    ("suspender", r"suspen"),
     ("aislar", r"aisl|isolat"),
     ("cortar", r"cort|salida|cut|outbound|block"),
 ]

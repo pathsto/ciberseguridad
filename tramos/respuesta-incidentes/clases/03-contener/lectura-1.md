@@ -27,7 +27,7 @@ Un **rastro** es algo que quedó de lo que pasó. Estos cinco no duran lo mismo:
 | Un archivo de `/tmp` | Memoria, en un Debian 13 nuevo | No |
 | El registro del sistema | Disco, si existe `/var/log/journal` | Sí |
 
-Con esta tabla ya sabés qué se lleva apagar. Pero una medida puede llevarse un rastro **sin apagar nada**: si cierra algo, deja de verse lo que se veía solo mientras estaba abierto.
+Con esta tabla ya sabés qué se lleva apagar. Pero una medida puede llevarse un rastro **sin apagar nada**: si cierra algo, deja de verse lo que se veía solo mientras estaba abierto. No siempre es en el momento. En Linux, una conexión cortada puede seguir unos minutos en la lista: mirala apenas cortes, sin contar con que esté.
 
 ## Apagar no es una sola cosa
 

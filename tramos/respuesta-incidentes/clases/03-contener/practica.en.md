@@ -1,5 +1,5 @@
 ---
-original: 7803a7609b7a
+original: 77b839b3b8bf
 ---
 # One hour, ten minutes at a time
 
@@ -89,11 +89,13 @@ Do the whole of case 1, and then case 2.
    ```
 
    Compare it with what you expected. Each turn has a code, such as `c1-t1`: case 1, turn 1. Each run is also saved in `trabajo/corridas.txt` (runs).
+
+   In the simulator, a connection that has been cut disappears from the list at once. Outside it, that isn't always so: in Linux it may stay for some minutes. Look at it right after cutting, without counting on it being there.
 5. If you want to change the plan, change it and run it again. Note what you decided differently and which output convinced you. Don't delete the first run.
 6. In `trabajo/bitacora.csv` (log), note the decisions of the plan you kept. These are the nine columns from the third reading:
    - **one `decision` entry for each measure**, with who authorises it in `quien` (who), the reason in `motivo`, the turn in `evidencia` (`c1-t1`) and, in `que` (what), the review time: `Review at 14:00`;
    - if you take no measure, a `decision` entry that says so, with the same things;
-   - if something was lost that your table didn't foresee, an entry that names that trace and its reason, and that cites the case in `evidencia`.
+   - if something was lost that your table didn't foresee, an entry of type `hecho` (fact) that names that trace and its reason, with the turn in which it was lost in `evidencia` (`c1-t1`).
 
    Use the simulator's times, which are already in UTC.
 7. **Predict** what the checker is going to say, and check:

@@ -136,8 +136,8 @@ def caso(numero):
         elif anotado:
             bien(t(f"{nombre}: se perdió, y la bitácora dice por qué", f"{nombre}: it was lost, and the log says why"))
         else:
-            falla(t(f"{nombre}: se perdió, no estaba en tu tabla de antes y ninguna entrada que cite este caso lo nombra con su motivo",
-                    f"{nombre}: it was lost, it wasn't in your earlier table and no entry that cites this case names it with a reason"))
+            falla(t(f"{nombre}: se perdió, no estaba en tu tabla de antes y ninguna entrada lo nombra con su motivo y cita un turno de este caso, como {codigo(numero, n)}",
+                    f"{nombre}: it was lost, it wasn't in your earlier table and no entry names it with a reason and cites a turn of this case, such as {codigo(numero, n)}"))
         if datos["repara"] is not False:
             mira(t(f"{nombre}: había tiempo de juntarlo. ¿Por qué no esperaste?", f"{nombre}: there was time to collect it. Why didn't you wait?"))
     # 3. Las medidas y su hora de revisión.

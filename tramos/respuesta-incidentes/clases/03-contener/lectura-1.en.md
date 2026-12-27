@@ -1,5 +1,5 @@
 ---
-original: ba626ece42aa
+original: 4faaee0a18a3
 ---
 # Six ways to stop it (8 min)
 
@@ -30,7 +30,7 @@ A **trace** is something left over from what happened. These five don't last equ
 | A file in `/tmp` | Memory, on a new Debian 13 | No |
 | The system log | Disk, if `/var/log/journal` exists | Yes |
 
-With this table you already know what switching off takes away. But a measure can take a trace away **without switching anything off**: if it closes something, you can no longer see what was visible only while it was open.
+With this table you already know what switching off takes away. But a measure can take a trace away **without switching anything off**: if it closes something, you can no longer see what was visible only while it was open. It isn't always immediate. In Linux, a connection that has been cut may stay on the list for some minutes: look at it right after cutting, without counting on it being there.
 
 ## Switching off isn't one single thing
 

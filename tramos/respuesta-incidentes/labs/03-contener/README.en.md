@@ -1,5 +1,5 @@
 ---
-original: 1727afec10f8
+original: a85c0c0883db
 ---
 # One hour of an incident, ten minutes at a time
 
@@ -44,7 +44,7 @@ python3 revisar.py
 - With the machine isolated or without outbound traffic you can go on collecting: someone is sitting at the keyboard. With the machine off, you can't.
 - Each case names only the traces that matter in it.
 
-**It is a simple version of reality.** In real life, noting the connections takes seconds and not ten minutes. A connection that has been cut may stay on the list for a while, until the program gives up; here it disappears at once. At the radio, pausing the agent keeps what it had in memory and suspending an account also closes its sessions. In other systems it may not be like that: you have to check beforehand.
+**It is a simple version of reality.** In real life, noting the connections takes seconds and not ten minutes. In Linux, a connection that has been cut may stay on the list for some minutes, until the system stops retrying; here it disappears at once. At the radio, pausing the agent keeps what it had in memory and suspending an account also closes its sessions. In other systems it may not be like that: you have to check beforehand.
 
 ## How each thing is written
 
@@ -55,7 +55,7 @@ python3 revisar.py
 ## What `revisar.py` checks
 
 - **The damage:** that it is stopped by the end of the hour. If it can't be repaired, that you didn't let turns go by without trying to stop it.
-- **What was lost:** that it was in your table from before you saw the cases, or that a log entry names it with its reason and cites that case.
+- **What was lost:** that it was in your table from before you saw the cases, or that a log entry names it with its reason and cites a turn of that case.
 - **Each measure:** a `decision` entry that cites its turn, with who authorises it, a reason and a later review time. If you took none, an entry that says so, with the same things.
 - **The reversed one:** the same steps in another order, and your explanation.
 

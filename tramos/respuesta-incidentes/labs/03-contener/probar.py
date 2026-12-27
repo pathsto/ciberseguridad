@@ -200,6 +200,28 @@ poner("planes.txt", "[case 1]\nexpect: x\ncollect connections\ncut outbound traf
 poner("bitacora.csv", entradas(1, ["-", "cortar"], revision="Review at 14:00"))
 correr("revisar.py", "caso", "1", codigo=1, dice=["that damage can't be repaired"])
 
+# Lo que se perdió sin estar previsto, escrito como pide la práctica; y la cuenta del agente, que no es el agente.
+PERDIDA = {"es": ("caso", "Iván,hecho,Se perdieron los procesos,el programa terminó solo", "juntar tmp", "Sin medidas. Revisar a las 14:00", "se perdió, y la bitácora dice por qué", "cita un turno de este caso, como c5-t3"),
+           "en": ("case", "Iván,hecho,The processes were lost,the program ended on its own", "collect tmp", "No measures. Review at 14:00", "it was lost, and the log says why", "cites a turn of this case, such as c5-t3")}
+CUENTA = {"es": (("suspender la cuenta del agente", "suspender avisos", "suspender la cuenta avisos del agente"), ("suspender al agente", "parar al agente", "pausar al agente"), "caso", "espero"),
+          "en": (("suspend the agent's account", "suspend avisos", "suspend the account of the agent"), ("suspend the agent", "stop the agent", "pause the agent"), "case", "expect")}
+for lengua in ("es", "en"):
+    de_nuevo(lengua)
+    palabra, hecho, junta, sin_medidas, bien_dicho, mal_dicho = PERDIDA[lengua]
+    poner("planes.txt", f"[{palabra} 5]\n{CUENTA[lengua][3]}: x\n{junta}\n")
+    correr("simular.py", "correr", "5")
+    decidido = entradas(5, ["-"], revision=sin_medidas, motivo="x")
+    for cita, codigo, dice in (("c5-t3", 0, bien_dicho), (f"{palabra} 5", 1, mal_dicho), ("c4-t3", 1, mal_dicho)):
+        poner("bitacora.csv", decidido + f"2,2027-06-18T12:30:00Z,2027-06-18T12:59:00Z,{hecho},{cita},\n")
+        correr("revisar.py", "caso", "5", codigo=codigo, dice=[dice], no_dice=[] if codigo else ["FALLA", "FAIL"])
+    de_la_cuenta, del_agente, palabra, espero = CUENTA[lengua]
+    for pasos, medida in ((de_la_cuenta, {"es": "suspender la cuenta", "en": "suspend the account"}[lengua]), (del_agente, {"es": "pausar al agente", "en": "pause the agent"}[lengua])):
+        for paso in pasos:
+            poner("planes.txt", f"[{palabra} 3]\n{espero}: x\n{paso}\n")
+            poner("bitacora.csv", entradas(3, ["cortar"], revision="Review at 23:00" if lengua == "en" else "Revisar a las 23:00", motivo="x"))
+            correr("simular.py", "correr", "3", dice=[f"c3-t1  18:00  {medida}"])
+            correr("revisar.py", "caso", "3", dice=[f"c3-t1, {medida}"], no_dice=["FALLA", "FAIL"])
+
 # 7. Avisos de lo mal escrito, sin detalle del programa.
 de_nuevo()
 for pasos, que in (("juntar procesos y tmp", "una cosa por turno"), ("juntar evidencia", "una cosa por turno"), ("rezar", "No entiendo este renglón"),

@@ -41,18 +41,18 @@ Los casos van del 1 al 5. El último comando revisa todo. Con Bash también sirv
 - Con el equipo aislado o sin salida se puede seguir juntando: hay alguien al lado del teclado. Con el equipo apagado, no.
 - Cada caso nombra solo los rastros que importan en él.
 
-**Es una versión simple de la realidad.** De verdad, anotar las conexiones lleva segundos y no diez minutos. Una conexión cortada puede seguir un rato en la lista, hasta que el programa abandona; acá desaparece en el momento. En la radio, pausar al agente conserva lo que tenía en la memoria y suspender una cuenta también cierra sus sesiones. En otros sistemas puede no ser así: hay que comprobarlo antes.
+**Es una versión simple de la realidad.** De verdad, anotar las conexiones lleva segundos y no diez minutos. En Linux, una conexión cortada puede seguir unos minutos en la lista, hasta que el sistema deja de reintentar; acá desaparece en el momento. En la radio, pausar al agente conserva lo que tenía en la memoria y suspender una cuenta también cierra sus sesiones. En otros sistemas puede no ser así: hay que comprobarlo antes.
 
 ## Cómo se escribe cada cosa
 
 - **`tabla.csv`:** un renglón por medida. En `que_se_pierde` van los nombres `conexiones`, `sesiones`, `procesos`, `tmp` y `registro`, separados por espacios, o `nada`. Lo demás es texto tuyo.
 - **`planes.txt`:** un renglón por turno. `cortar la salida`, `juntar procesos`, `volver cortar la salida` (para deshacerla) o `esperar`.
-- **`bitacora.csv`:** las nueve columnas de la bitácora, que explica la tercera lectura. En `evidencia` va el turno del simulador, como `c1-t1`: caso 1, turno 1.
+- **`bitacora.csv`:** las nueve columnas de la bitácora, que explica la tercera lectura. En `tipo` va `hecho`, `decision`, `accion` o `pregunta`. En `evidencia` va el turno del simulador, como `c1-t1`: caso 1, turno 1.
 
 ## Qué revisa `revisar.py`
 
 - **El daño:** que esté frenado al terminar la hora. Si no se puede reparar, que no hayas pasado turnos sin intentar frenarlo.
-- **Lo que se perdió:** que estuviera en tu tabla de antes de ver los casos, o que una entrada de la bitácora lo nombre con su motivo y cite ese caso.
+- **Lo que se perdió:** que estuviera en tu tabla de antes de ver los casos, o que una entrada de la bitácora lo nombre con su motivo y cite un turno de ese caso.
 - **Cada medida:** una entrada `decision` que cite su turno, con quién la autoriza, motivo y una hora de revisión posterior. Si no tomaste ninguna, una entrada que lo diga, con lo mismo.
 - **El invertido:** los mismos pasos en otro orden, y tu explicación.
 

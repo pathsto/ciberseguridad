@@ -1,5 +1,5 @@
 ---
-original: e55235bc91d5
+original: d6ab8e751415
 ---
 # Solution: one hour, ten minutes at a time
 
@@ -40,7 +40,7 @@ c1-t1  13:00  cut outbound traffic
     halted: publishing the schedule on the web page
 ```
 
-The cost is one question: what address the copy was going to. At this radio there is no other source, because the router doesn't keep connections. It is noted and you go on.
+The cost is one question: what address the copy was going to. At this radio there is no other source, because the router doesn't keep connections. It is noted and you go on. In the simulator the connection disappears at once; in Linux it may stay on the list for some minutes, and it is worth looking at it right after the cut.
 
 - **Suspending `ivan` doesn't stop it:** the program is already running and doesn't need the account.
 - **Isolating, shutting down cleanly and pulling the power are also valid.** Isolating also leaves Lucía without the schedule. The other two also take away the program and its list. With any of the three, the checker asks why cutting outbound traffic wasn't enough.
@@ -126,4 +126,4 @@ With case 2 something else happens: reversed, there are two fewer programme time
 
 ## The club in the third reading
 
-**Cut outbound traffic.** The list is going out over the internet and doesn't come back; the people taking payments use the club's network and go on working. **Whoever leads** decides, because more than 10 minutes have gone by, and notes that the treasurer didn't answer. The open connections are lost, and the address with them, unless another machine keeps them. The review can be in an hour: if the program is still there, the cut stays. Isolating also stops it, but leaves the three people without work.
+**Cut outbound traffic.** The list is going out over the internet and doesn't come back; the people taking payments use the club's network and go on working. **Whoever leads** decides, because more than 10 minutes have gone by, and notes that the treasurer didn't answer. The open connections may be lost, and the address with them, unless they are still on the list or another machine keeps them. The review can be in an hour: if the program is still there, the cut stays. Isolating also stops it, but leaves the three people without work.

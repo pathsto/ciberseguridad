@@ -37,7 +37,7 @@ c1-t1  13:00  cortar la salida
     parado: la publicación de la grilla en la página
 ```
 
-El costo es una pregunta: a qué dirección salía la copia. En esta radio no hay otra fuente, porque el router no guarda conexiones. Se anota y se sigue.
+El costo es una pregunta: a qué dirección salía la copia. En esta radio no hay otra fuente, porque el router no guarda conexiones. Se anota y se sigue. En el simulador la conexión desaparece en el momento; en Linux puede seguir unos minutos en la lista, y conviene mirarla apenas se corta.
 
 - **Suspender `ivan` no frena:** el programa ya está corriendo y no necesita la cuenta.
 - **También valen aislar, apagar en orden y quitar la corriente.** Aislar deja además a Lucía sin la grilla. Las otras dos se llevan también el programa y su lista. Con cualquiera de las tres, el verificador pregunta por qué no alcanzaba con cortar la salida.
@@ -121,4 +121,4 @@ Con el caso 2 pasa otra cosa: invertido, hay dos horarios menos cambiados y la d
 
 ## El club de la tercera lectura
 
-**Cortar la salida.** La lista sale por internet y no vuelve; quienes cobran usan la red del club y siguen trabajando. Lo decide **quien dirige**, porque pasaron más de 10 minutos, y anota que la tesorera no contestó. Se pierden las conexiones abiertas, y con ellas la dirección, salvo que otro equipo las guarde. La revisión puede ser dentro de una hora: si el programa sigue ahí, el corte sigue. Aislar también frena, pero deja sin trabajar a las tres personas.
+**Cortar la salida.** La lista sale por internet y no vuelve; quienes cobran usan la red del club y siguen trabajando. Lo decide **quien dirige**, porque pasaron más de 10 minutos, y anota que la tesorera no contestó. Se pueden perder las conexiones abiertas, y con ellas la dirección, salvo que todavía aparezcan en la lista o que otro equipo las guarde. La revisión puede ser dentro de una hora: si el programa sigue ahí, el corte sigue. Aislar también frena, pero deja sin trabajar a las tres personas.

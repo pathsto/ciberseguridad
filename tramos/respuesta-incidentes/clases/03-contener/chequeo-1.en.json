@@ -1,5 +1,5 @@
 {
-  "original": "907a1f686520",
+  "original": "f433fa943784",
   "preguntas": {
     "c1-1": {
       "enunciado": "Fictional case. At an accounting firm, someone logged in with the account `marina` and left a program running that copies files to the internet. The account is suspended and its sessions are closed. What happens to the copy?",
@@ -26,7 +26,7 @@
         "The connections it had open",
         "The programs that were running"
       ],
-      "explicacion": "The connections: without a network they close, and with them the list of who it was talking to. The programs stay in memory while the machine is on. “It wasn't switched off” is true, but it isn't enough: a measure also takes away whatever it closes."
+      "explicacion": "The connections: without a network they stop working and end up closing, and the list of who it was talking to goes with them. It isn't always immediate: it is worth looking at it right after the cut. The programs stay in memory while the machine is on. “It wasn't switched off” is true, but it isn't enough: a measure also takes away whatever it closes."
     }
   }
 }

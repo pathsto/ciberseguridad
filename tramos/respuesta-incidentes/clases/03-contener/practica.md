@@ -36,7 +36,7 @@ Si una página no abre, seguí con la otra y anotá cuál faltó.
    ```
 
    `preparar` crea `trabajo/`, con tres archivos para completar. En Windows, el comando puede ser `py` en lugar de `python3`; no lo probamos ahí.
-2. Abrí `trabajo/tabla.csv` con un editor de texto. Tiene un renglón por medida y las seis preguntas de la primera lectura. Pensá en un equipo de la radio: tiene programas corriendo, `/tmp` en memoria y el registro en el disco; Lucía lo usa por la red de la radio y publica cosas en internet. Si un texto lleva una coma, va entre comillas dobles.
+2. Abrí `trabajo/tabla.csv` con un editor de texto. Tiene un renglón por medida y las seis preguntas de la primera lectura. Pensá en un equipo de la radio: tiene programas corriendo, `/tmp` en memoria y el registro en el disco; Lucía lo usa por la red de la radio, y el equipo publica cosas en internet. Si un texto lleva una coma, va entre comillas dobles.
 3. En `que_se_pierde` usá estos nombres, separados por espacios, o escribí `nada`:
 
    | Nombre | Qué es |
@@ -86,11 +86,13 @@ Hacé el caso 1 entero, y después el 2.
    ```
 
    Compará con lo que esperabas. Cada turno tiene un código, como `c1-t1`: caso 1, turno 1. Cada corrida se guarda también en `trabajo/corridas.txt`.
+
+   En el simulador, una conexión cortada desaparece de la lista en el momento. Fuera de él no siempre es así: en Linux puede seguir unos minutos. Mirala apenas cortes, sin contar con que esté.
 5. Si querés cambiar el plan, cambialo y corré de nuevo. Anotá qué decidiste distinto y qué salida te convenció. No borres la primera corrida.
 6. En `trabajo/bitacora.csv`, anotá las decisiones del plan que quedó. Son las nueve columnas de la tercera lectura:
    - **una entrada `decision` por cada medida**, con quién la autoriza en `quien`, el motivo, el turno en `evidencia` (`c1-t1`) y, en `que`, la hora de revisión: `Revisar a las 14:00`;
    - si no tomás ninguna medida, una entrada `decision` que lo diga, con lo mismo;
-   - si se perdió algo que tu tabla no preveía, una entrada que nombre ese rastro y su motivo, y que cite el caso en `evidencia`.
+   - si se perdió algo que tu tabla no preveía, una entrada de tipo `hecho` que nombre ese rastro y su motivo, y que lleve en `evidencia` el turno en que se perdió (`c1-t1`).
 
    Usá las horas del simulador, que ya están en UTC.
 7. **Predecí** qué va a decir el verificador, y comprobá:
