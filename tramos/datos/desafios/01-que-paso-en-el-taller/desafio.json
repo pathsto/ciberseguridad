@@ -1,0 +1,15 @@
+{
+  "id": "datos/desafio-01",
+  "titulo": "Contestar con consultas qué pasó en una organización ficticia, sin perder ni repetir filas",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "archivos": ["datos.sql", "otros-datos.sql"],
+  "clases": ["datos/01", "datos/02", "datos/03", "datos/04", "datos/05"],
+  "objetivos": [
+    "1. Relacionar cada uso con su persona: las consultas 1 y 2 no pierden ni repiten ninguno, y cada uso cae en el grupo que corresponde",
+    "2. Resumir lo que se pide: las consultas 3 y 4 dan bien también con personas sin usos, nombres repetidos y minutos que faltan",
+    "3. Saber qué demuestra cada resultado: las cuentas de control cierran con el total de origen, y la conclusión de Fabio queda explicada, corregida y sin afirmar de más"
+  ],
+  "minutos": 120
+}

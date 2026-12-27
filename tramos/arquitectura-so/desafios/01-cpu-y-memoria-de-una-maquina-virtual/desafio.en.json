@@ -1,0 +1,11 @@
+{
+  "original": "11eb049b874d",
+  "titulo": "Explain how the virtual machine uses the CPU and memory",
+  "objetivos": [
+    "1. (to go deeper) Follow the CPU: your trace has all the rows, in order, with the accumulator, the memory and each branch",
+    "2. Take each address to real memory: it goes through both tables, and you say who steps in on each access and why",
+    "3. (to go deeper) Count the cache hits and misses exactly, and predict how many there are with 50 numbers, with the reason",
+    "4. (to go deeper) Fix the conflict and know why: the misses stop growing, the total is still right and the other two suggestions are answered",
+    "5. Split the CPU and the memory, showing the calculations: your split follows the rules and lets the host work, and you explain what is seen and who executes what inside"
+  ]
+}

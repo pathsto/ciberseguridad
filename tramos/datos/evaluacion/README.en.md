@@ -1,5 +1,5 @@
 ---
-original: b30730ba9e99
+original: 16f11c625099
 ---
 
 # Data and databases assessment
@@ -24,7 +24,7 @@ It covers classes 1 to 16.
 
 - **The project:** the database of a fictional organization that lends equipment, built with scripts, with its roles, its change log, its restored backup and its report. You validate it with [`validar-proyecto.en.md`](validar-proyecto.en.md), and you decide whether it is done. It is not part of the rule.
 - **The final assessment, without help:** three out of six tasks, chosen with a die, on a restored copy of your project's database. The cases in this kit ask for those six tasks on paper and with someone else's data, so they help you arrive prepared. Doing them on your own database shows what paper cannot: that your statements work.
-- **The challenges:** they are in the stage plan. They do not hold back “passed for you” or anything that comes next.
+- **The challenges:** the stage has three. They are on the site and are optional. They do not hold back “passed for you” or anything that comes next.
 
 ## The criteria
 
