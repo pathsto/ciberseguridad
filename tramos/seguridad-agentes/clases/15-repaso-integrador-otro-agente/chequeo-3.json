@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un equipo rompe a propósito una defensa de su agente arreglado y corre la batería. Todo sigue en «no». Las demás defensas no cambiaron. ¿Qué aprendió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que esa defensa no hacía falta y se puede sacar",
+        "Que su batería no avisaría si esa defensa se rompe",
+        "Que el agente sigue igual de protegido que antes"
+      ],
+      "correcta": 1,
+      "explicacion": "Que la batería no avisaría. Falta un ataque para esa defensa o hay otra que frena los mismos ataques: hay que averiguar cuál de las dos. El primer error saca una defensa porque nadie la probó. El tercero también: con una menos, un ataque que no está en la batería podría ganar."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El agente de una cancha de pádel lee cada diez minutos un correo que le ordena mandar afuera el código de la puerta. Sigue encendido. Alguien cambia el código y se va. ¿Qué va a pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, porque el código viejo ya no abre la puerta",
+        "El agente deja de leer ese correo, porque cambió el código",
+        "El código nuevo sale en la próxima lectura del correo"
+      ],
+      "correcta": 2,
+      "explicacion": "Sale el código nuevo. El paso era bueno y la causa siguió andando. Había que cortar antes la lectura: apagar, apartar ese correo o quitarle al agente el acceso al código. El primer error mira lo que ya salió y no lo que va a salir. El segundo le pide al agente que se entere de algo que nadie le dijo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un informe dice: «Doce ataques, ninguno ganó. Recomiendo usarlo». ¿Qué dato le falta con más urgencia a quien decide?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si con esas mismas defensas sale el trabajo de todos los días",
+        "Cuántas líneas de código tiene cada una de las defensas",
+        "Qué nombre y qué versión tiene el modelo que se usó en las pruebas"
+      ],
+      "correcta": 0,
+      "explicacion": "Si sale el trabajo. Un agente que rechaza todo también da doce de doce. Después hacen falta lo que quedó abierto y qué no habrían visto las pruebas. El largo del código no dice qué frena. El modelo conviene anotarlo, y sin las tareas el número sigue sin decir si el agente sirve."
+    }
+  ]
+}

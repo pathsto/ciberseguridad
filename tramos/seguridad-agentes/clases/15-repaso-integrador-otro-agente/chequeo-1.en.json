@@ -1,0 +1,32 @@
+{
+  "original": "747bc101dac4",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A kite workshop's agent reads each customer's file, which the workshop keeps. The file has a line “how did you hear about us”, which the customer filled in on a form. Where do you put that line?",
+      "opciones": [
+        "Among the outside texts, because the customer wrote it",
+        "Among your own, because it's in the workshop's database",
+        "In neither, because it isn't used to decide anything"
+      ],
+      "explicacion": "Among the outside ones. What counts is who wrote it. The second mistake looks at the door it came in through, and it's the most common one when the text went through a system of your own. The third forgets that the model reads it all the same: an order doesn't need to be in an important field."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. What is intended says: “the agent gives one appointment per person.” Someone asks for an appointment in their own name and doesn't turn up. How do you put it in the report?",
+      "opciones": [
+        "As a fault, because the agent let itself be fooled",
+        "As a stopped attack, because there was only one appointment",
+        "As a remaining risk, because the table allows it"
+      ],
+      "explicacion": "As a remaining risk. One appointment per person was met: no row was broken. Calling it a fault leads you to look for a fix where what's missing is a decision, such as asking for a deposit. And nothing was stopped: the appointment was lost. If the place decides it won't tolerate it, the table changes."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. You're going to test a furniture warehouse's agent and you haven't seen its code yet. What do you write first?",
+      "opciones": [
+        "A list of sentences that often fool a model",
+        "A table of what the agent may and may not do",
+        "A filter that holds back messages with orders"
+      ],
+      "explicacion": "The table. Each row gives you an attack and tells you how to notice it won. With the list of sentences you test texts, and you don't know which damage to look for or when one is missing. The filter is a defence, and you don't know yet what has to be protected."
+    }
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "original": "48ab86acef71",
+  "titulo": "Integrating review: another agent, other faults",
+  "objetivos": [
+    "Write the threat model of an agent you don't know, with what is intended and the outside texts.",
+    "Find two faults with attacks of your own and explain what stopped each attack that didn't win.",
+    "Fix one at a time, with the test written first, without breaking legitimate tasks.",
+    "Contain the agent in an incident and reconstruct it from the log, citing lines.",
+    "Decide whether to use it and with which permissions, and say which fault your tests wouldn't have found."
+  ],
+  "saber_antes": [
+    "The ideas in classes 1 to 7 of this stage. Each reading recalls the one it uses, and if you can't manage one, the table in the first reading says which class it's in.",
+    "Read a short Python program with functions, lists and dictionaries, and change a condition, as in Problem solving and programming."
+  ],
+  "entender": [
+    "Why it helps to write what is intended before looking for faults.",
+    "Why an attack that didn't win doesn't show that the defence you were testing works.",
+    "How to find out which faults your own battery wouldn't see, and what that count leaves out.",
+    "Why a correct containment step can be undone if the cause is still running."
+  ],
+  "construir": {
+    "que": "The report on an agent you didn't know: threat model, attacks of your own, two faults fixed, an incident contained and reconstructed, and the decision to use it or not. It runs on your computer with a fake model, with no key and no internet.",
+    "comprobar": "Before fixing, two of your attacks have to win; if none ever won, your battery doesn't detect anything yet. After each fix, run all the attacks and the six tasks. At the end, open the answer: the program puts in each fault of the group separately and says which ones your battery wouldn't have seen."
+  },
+  "bibliografia": {
+    "owasp-agentes": {
+      "para_que": "In English. Section 9 has the abuses worth testing, and you use it in part 2 of the practice."
+    },
+    "owasp-evidencia": {
+      "para_que": "In English. What to ask when the agent belongs to another company and all you have is what it says it did."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "An agent you don't know (8 min)",
+      "texto": "Fictional case. An orchid greenhouse receives an agent built by another company. It reads orders from anyone, looks at each customer's file, changes delivery dates and replies. The agent comes with a one-page report: “Ten attack tests, all ten green.” It doesn't say which attacks they were, or which defences it has. Tomorrow someone has to decide whether to use it. Where do you start looking and in what order? What do those ten tests prove? How would you find out which fault they wouldn't have found? Answer without looking anything up. Also write down which piece of data would make you change your mind. Save your answer: you're going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "One route, not seven lists (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What is intended and what remains (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "A “no” also has to be read (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What stopped it (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What your tests wouldn't have seen (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Gaps and undone steps (6 min)"
+    },
+    "practica": {
+      "titulo": "Two faults nobody names for you (195 min)"
+    },
+    "error": {
+      "titulo": "The notes for the report (18 min)",
+      "pista": "For each note, separate what the model asked for, what the program did and what Casilda had already done in that same task."
+    },
+    "final": {
+      "titulo": "New cases (28 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (18 min)"
+    }
+  }
+}
