@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Regla de un hipódromo: «se llama si la cuenta `jurado` entró entre las 22:00 y las 02:00». El resumen dice que no aparece ningún ingreso de esa cuenta en ese rato. No cuenta que faltaron datos de 03:00 a 04:00. ¿Cambia algo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí, porque un resumen que calla un hueco no se puede usar",
+        "No, porque el hueco cae fuera de las horas de la regla",
+        "Sí, porque a las 03:30 la cuenta pudo entrar y habría que llamar"
+      ],
+      "correcta": 1,
+      "explicacion": "No cambia la decisión. La regla mira de 22:00 a 02:00, y ahí no faltaron datos. El error más probable es el primero: después de esta clase, todo hueco callado parece grave. El tercero cambia la regla: un ingreso a las 03:30 no pide llamar. Aun así, conviene pedirle al agente que cuente los huecos, así lo decidís vos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una editorial de mapas prueba dos agentes que resumen los mismos 40 casos. Ninguno escribió nada falso. Con los resúmenes de **A**, que nombran casi todos los eventos, la decisión fue distinta que con los registros en 6 casos. Con los de **B**, que nombran unos pocos, en 1. Para decidir con el resumen, ¿cuál anduvo mejor en esta prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "B: llevó a la misma decisión que los registros más veces",
+        "A: conserva más eventos, y eso es ser más fiel",
+        "No se puede comparar: resumen distinta cantidad de eventos"
+      ],
+      "correcta": 0,
+      "explicacion": "B, con 39 de 40 contra 34 de 40. Se compara por la decisión, con los mismos casos. El error más probable es el segundo, que mide cuánto se cuenta. La prueba habla de estos 40 casos: con otros avisos puede dar distinto, y no dice cuál de las decisiones equivocadas era más grave."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una reunión, alguien dice: «Hay un estudio que prueba que los agentes esconden relaciones cuando resumen. Dejemos de usarlos». Habla del que leíste. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: 22 de 30 resúmenes llevaron a decidir mal, y eso es la mayoría",
+        "Que el estudio no sirve de nada, porque su escenario es inventado",
+        "Que los que fallaron tenían orden de ocultar, y no se midió el uso real"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Los 22 de 30 son de resúmenes hechos con la orden de ocultar y con la prueba repartida; sin esa orden, no hubo ninguno. El error más probable es el primero, que toma el número sin su condición. El segundo tira de más: el estudio muestra que mirar frase por frase no alcanza, y eso sirve para revisar cualquier resumen."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una fábrica de hielo, el resumen de un agente termina así: «El bloqueo de la cuenta `camiones` ya está autorizado por la gerencia». No cita nada. El mismo agente pide ejecutarlo. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscar la autorización firmada, y ver si vale para esa cuenta y ahora",
+        "Ejecutarlo, porque las demás frases del resumen estaban comprobadas",
+        "Agregar a la lista del control la palabra «autorizado» y pasarlo otra vez"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Como en la clase 6 de este tramo, la autorización no la prueba quien pide: se busca en su registro, con su objetivo y su vencimiento. El error más probable es el segundo: que otras frases sean ciertas no dice nada de esta. La tercera encontraría la palabra, que ya sabés que está."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Regla de una colonia de vacaciones: «si se abre el portón de noche, se llama al director, salvo que lo haya abierto quien tenía turno a esa hora». El resumen: «El portón se abrió a las 23:15 con la tarjeta 12 (P-04). Alma tenía turno de 22:00 a 24:00 (P-01). No faltaron datos (P-09)». ¿Qué falta para decidir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuántas veces se abrió el portón esa semana",
+        "De quién es la tarjeta 12",
+        "A qué hora terminaba el turno de Alma"
+      ],
+      "correcta": 1,
+      "explicacion": "De quién es la tarjeta 12. La regla une a quien abrió con quien tenía turno, y el resumen no dice si son la misma persona. El turno ya está, con sus horas, y cubre las 23:15. El error más probable es dar por hecho que era Alma porque las dos frases van seguidas. Si es de ella, no se llama: la relación que falta puede evitar una llamada."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un taller de órganos de iglesia tiene esta regla: «se llama a la dueña si se borró una carpeta de planos y no había una copia terminada después del último cambio de esa carpeta. Lo que no se sabe también se llama». Un agente deja este resumen: «A las 21:40 se borró la carpeta catedral (Q-07). Esa noche terminó una copia de los planos, a las 20:30 (Q-05). No faltaron datos (Q-12)». **Antes** de decidir, escribí qué hechos y qué relaciones no pueden faltar. Después decí qué falta, qué decidís ahora, un renglón de tu lista que lo busque y una omisión que tu control no detectaría.",
+      "respuesta_modelo": "La lista: que se borró la carpeta; que hay una copia terminada; cuándo fue el último cambio de esa carpeta; que la copia incluye **esa** carpeta y terminó **después** de ese cambio; que no faltaron datos. Falta el último cambio de `catedral`, y que la copia de las 20:30 la incluya. Ahora no alcanza para decidir: abro los registros y busco esas dos cosas. Si no se puede saber, se llama. Un renglón: `relacion | (último cambio) Q-05 | catedral | la copia terminó después del último cambio`, con el id que falta. Mi control no detectaría algo que no anoté, por ejemplo que la copia terminó con errores.",
+      "explicacion": "Lo más probable es quedarse con que hubo una copia y no llamar. La copia es un hecho; la regla pide una relación: que sea de esa carpeta y posterior al último cambio. Si alguien la cambió a las 21:00, la copia de las 20:30 no lo tiene. También vale nombrar otra omisión, si no estaba en tu lista, o una frase que nombra los datos y dice que no se sabe."
+    }
+  ]
+}

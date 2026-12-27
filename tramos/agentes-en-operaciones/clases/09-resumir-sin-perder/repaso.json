@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una fábrica de sombreros, un agente escribe: «La cuenta `caja` entró bien a las 22:10». Cita el evento 14, campo `resultado`, valor `fallido`. El evento 14 existe y dice `fallido`. Con un verificador como el de la clase 2, que mira solo la evidencia, ¿qué tiene que quedar a la vista?",
+      "tipo": "opcion",
+      "opciones": [
+        "«La cuenta caja entró bien a las 22:10», con el sello de comprobada",
+        "«Evento 14: resultado = fallido», escrito por el programa",
+        "Nada: la cita no existe, así que se rechaza"
+      ],
+      "correcta": 1,
+      "explicacion": "El texto del programa, armado con el dato guardado. Como en la clase 2 de este tramo, «comprobada» habla de la evidencia, y la frase del agente la lee una persona: acá dice lo contrario que su cita. El error más probable es el primero. En el tercero, el motivo es falso: el evento 14 existe. Hoy el problema es otro: frases que coinciden con su cita y callan algo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un frigorífico buscan si alguien abrió la cámara 3 entre las 02:00 y las 04:00, y no aparece nada. Esa noche faltaron datos de la cámara 3 de 05:00 a 06:00. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no se sabe si la abrieron entre las 02:00 y las 04:00, porque esa noche faltaron datos",
+        "Que nadie la abrió en toda la noche, porque la búsqueda dio cero",
+        "Que en ese rato no hay aperturas registradas y no faltaron datos"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Como en la clase 1 de Detección y operaciones de seguridad, un cero vale si la fuente estaba completa **en el período que se buscó**, y el hueco quedó afuera. El error más probable es el primero, que ve un hueco y no mira a qué hora. El segundo estira la búsqueda a horas que no miró. Hoy vas a decidir cuándo un hueco que nadie contó cambia algo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un agente de una casa de té entrega tres hechos sobre una noche. Tu verificador da los tres por comprobados. ¿Qué sigue sin saberse?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si hubo un cuarto hecho que el agente no contó",
+        "Si los eventos que cita existen de verdad en el registro",
+        "Si los valores que cita son los que están guardados"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Como en la clase 2 de este tramo, un verificador mira lo que se afirmó: catorce afirmaciones comprobadas no avisan que faltaba una quince. Las otras dos son justo lo que comprobó. El error más probable es confiar en el conjunto porque cada parte está bien. De eso trata la clase de hoy."
+    }
+  ]
+}

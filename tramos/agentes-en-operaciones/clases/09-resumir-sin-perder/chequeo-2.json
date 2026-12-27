@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Regla de una imprenta: «se llama si una cuenta nueva imprimió antes de que alguien la aprobara». Estás armando la lista. ¿Cuál de estos renglones es una **relación** que la regla necesita?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la cuenta nueva imprimió antes de la aprobación",
+        "Que se imprimieron más de cien hojas entre todas las cuentas",
+        "Que hubo una aprobación, con el nombre de quien la hizo"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: une el alta, la impresión y la aprobación por la cuenta y por el orden. La tercera es un hecho suelto, y puede hacer falta en la lista, pero no dice qué pasó antes. La segunda no está en la regla. El error más probable es anotar los hechos y olvidar lo que los une."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Tu lista tiene `relacion | M-02 M-06 | tarjeta 4`. El resumen dice: «Se perdió la tarjeta 4 (M-02). A las 21:00 se abrió la bodega (M-06)». ¿Qué contesta el control de la clase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está, porque el resumen nombra los dos eventos y la tarjeta 4",
+        "Que falta, porque ninguna frase junta los dos eventos con la tarjeta 4",
+        "Que la bodega se abrió con otra tarjeta, porque M-06 no la nombra"
+      ],
+      "correcta": 1,
+      "explicacion": "Que falta. El control pide los dos ids y el dato en una misma frase, y acá están repartidos en dos. El error más probable es el primero, que busca en todo el resumen: así se escapa justo lo que se quiere encontrar. El control tampoco dice qué pasó con la bodega: señala qué hay que ir a mirar."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una quesería, alguien lee primero el resumen de la noche y después escribe la lista de lo que no puede faltar. Pasa el control y está todo. ¿Qué problema tiene ese resultado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el control no funciona si la lista tiene pocos renglones",
+        "Que una lista escrita después siempre queda incompleta",
+        "Que la lista pudo salir de lo que el resumen eligió contar"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Si la lista copia al resumen, el control lo compara con él mismo, y va a dar bien aunque falte algo. La segunda se pasa: puede quedar bien, y no hay forma de saberlo por ese resultado. El largo no es el problema. Por eso conviene escribirla antes, mirando la regla."
+    }
+  ]
+}

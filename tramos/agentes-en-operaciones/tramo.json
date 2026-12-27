@@ -91,6 +91,7 @@
     {
       "numero": 9,
       "titulo": "Resumir sin perder el dato que cambia la decisión",
+      "carpeta": "09-resumir-sin-perder",
       "practica": "Qué se aprende: evaluar un resumen por la decisión que permite tomar. Todas sus frases pueden ser ciertas y faltar la que importa. Leer en inglés la introducción y el §4.4 de The AI Sedition Acts, un estudio con un escenario ficticio donde unos resúmenes conservan los hechos y pierden la relación entre ellos. Con seis casos inventados de doce eventos cada uno, y antes de abrir los resúmenes, escribir qué hechos y qué relaciones no pueden faltar para decidir si se escala. Después leer solo el resumen que devuelve un fake model y decidir; recién entonces abrir los eventos y decidir otra vez. En uno falta el ingreso correcto que vino después de los fallidos; en otro están los dos hechos, pero no dice que es la misma cuenta; otro calla que una fuente dejó de mandar datos; dos están bien, y uno de ellos es el más corto. Escribir un control que busque cada hecho y cada relación de tu lista por sus identificadores, y ver qué no detecta: si una relación no estaba en tu lista, tampoco la va a extrañar. Se comprueba con una lista de referencia que se abre al final y con la cuenta de decisiones que cambiaron entre el resumen y los eventos. Resultado: las seis decisiones de antes y después, el control y la plantilla de resumen que le pedirías al agente. Recuerda en dos frases la forma de una afirmación de la clase 2."
     },
     {

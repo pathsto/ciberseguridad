@@ -1,0 +1,32 @@
+{
+  "original": "c1b3207878f1",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a hat factory, an agent writes: “The `caja` account got in fine at 22:10”. It cites event 14, field `resultado` (result), value `fallido` (failed). Event 14 exists and says `fallido`. With a verifier like the one in class 2, which looks only at the evidence, what has to be shown?",
+      "opciones": [
+        "“The caja account got in fine at 22:10”, stamped as checked",
+        "“Event 14: resultado = fallido”, written by the program",
+        "Nothing: the citation doesn’t exist, so it’s rejected"
+      ],
+      "explicacion": "The program’s text, built from the saved data. As in class 2 of this stage, “checked” is about the evidence, and a person reads the agent’s sentence: here it says the opposite of its citation. The most likely mistake is the first. In the third, the reason is false: event 14 exists. Today’s problem is a different one: sentences that match their citation and leave something out."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a cold storage plant they look for whether anyone opened chamber 3 between 02:00 and 04:00, and nothing appears. That night data from chamber 3 was missing from 05:00 to 06:00. What can be said?",
+      "opciones": [
+        "That it isn’t known whether it was opened between 02:00 and 04:00, because data was missing that night",
+        "That nobody opened it all night, because the search gave zero",
+        "That between 02:00 and 04:00 there are no openings recorded, and no data was missing in that stretch"
+      ],
+      "explicacion": "The third. As in class 1 of Detection and security operations, a zero holds if the source was complete **in the period searched**, and the gap was outside it. The most likely mistake is the first, which sees a gap and doesn’t look at what time it was. The second stretches the search to hours it didn’t look at. Today you’ll decide when a gap nobody mentioned changes something."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An agent at a tea house submits three facts about one night. Your verifier marks all three as checked. What is still not known?",
+      "opciones": [
+        "Whether there was a fourth fact the agent didn’t mention",
+        "Whether the events it cites really exist in the record",
+        "Whether the values it cites are the ones saved"
+      ],
+      "explicacion": "The first. As in class 2 of this stage, a verifier looks at what was claimed: fourteen checked claims don’t warn that a fifteenth was missing. The other two are exactly what it checked. The most likely mistake is to trust the whole because each part is fine. That’s what today’s class is about."
+    }
+  }
+}

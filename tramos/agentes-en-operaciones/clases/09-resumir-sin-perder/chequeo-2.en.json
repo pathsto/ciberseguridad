@@ -1,0 +1,32 @@
+{
+  "original": "d6969161d749",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A print shop’s rule: “call if a new account printed before anyone approved it”. You’re building the list. Which of these lines is a **relationship** the rule needs?",
+      "opciones": [
+        "That the new account printed before the approval",
+        "That more than a hundred pages were printed by all the accounts together",
+        "That there was an approval, with the name of whoever gave it"
+      ],
+      "explicacion": "The first: it joins the new account, the printing and the approval by the account and by the order. The third is a separate fact, and it may be needed on the list, but it doesn’t say what happened first. The second isn’t in the rule. The most likely mistake is to write down the facts and forget what joins them."
+    },
+    "c2-2": {
+      "enunciado": "Your list has `relationship | M-02 M-06 | card 4`. The summary says: “Card 4 was lost (M-02). At 21:00 the cellar was opened (M-06)”. What does the class’s control answer?",
+      "opciones": [
+        "That it’s there, because the summary names both events and card 4",
+        "That it’s missing, because no sentence joins both events with card 4",
+        "That the cellar was opened with another card, because M-06 doesn’t name it"
+      ],
+      "explicacion": "That it’s missing. The control asks for both ids and the item in one single sentence, and here they’re spread over two. The most likely mistake is the first, which looks in the whole summary: that way exactly what you want to find gets away. Nor does the control say what happened with the cellar: it points to what you have to go and look at."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At a cheese dairy, someone first reads the night’s summary and then writes the list of what can’t be missing. They run the control and everything is there. What’s the problem with that result?",
+      "opciones": [
+        "That the control doesn’t work if the list has few lines",
+        "That a list written afterwards always ends up incomplete",
+        "That the list may have come from what the summary chose to tell"
+      ],
+      "explicacion": "The third. If the list copies the summary, the control compares it with itself, and it will come out fine even if something is missing. The second goes too far: it may be right, and there’s no way to know from that result. The length isn’t the problem. That’s why it’s better to write it before, looking at the rule."
+    }
+  }
+}
