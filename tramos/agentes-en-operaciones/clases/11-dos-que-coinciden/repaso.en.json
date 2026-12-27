@@ -1,0 +1,32 @@
+{
+  "original": "38cc7d10ca89",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Of 200 people who went through a plant fair, 50 bought something. Among the 40 who went with children, 10 bought. In those data, does going with children change the probability of having bought?",
+      "opciones": [
+        "No: it’s 1 in 4 either way",
+        "Yes: 10 of those who went with children bought, and 40 of the others",
+        "Yes: there are 10 people who meet both conditions"
+      ],
+      "explicacion": "It doesn’t: 50 out of 200 and 10 out of 40 are both 1 in 4. As in class 3 of Probability and statistics, in that table the two things are **independent**. The most likely mistake is the third: having cases in common says nothing, because with independence there are some too. The second compares amounts from groups of different sizes. Today you’ll compare the cases in common with the ones independence would give."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A chalk factory investigated 120 warnings, and 8 were a problem. A program had escalated 15, and 6 of those were a problem. How many problems did it let through and how many warnings did it escalate needlessly?",
+      "opciones": [
+        "It let 6 through and escalated 9 needlessly",
+        "It let 2 through and escalated 9 needlessly",
+        "It let 2 through and escalated 15 needlessly"
+      ],
+      "explicacion": "It let 8 − 6 = 2 through and escalated 15 − 6 = 9 needlessly. As in class 5 of this stage, they’re two different mistakes and are counted apart. The most likely mistake is the third, which takes everything escalated as “needless”. The first confuses the ones found with the ones that got through. Today you’ll count both mistakes with more than one reviewer."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a singing school, on days when the teacher is absent more students are absent too. What can be said from that?",
+      "opciones": [
+        "That the students are absent because the teacher is",
+        "That it’s chance, because nobody arranges it",
+        "That they’re absent together, and it remains to find out why"
+      ],
+      "explicacion": "The third. As in class 17 of Probability and statistics, two things happening together doesn’t say which is the cause: it can be a third one, such as rain. The most likely mistake is the first. The second rules out something worth looking at. Today you’ll find reviewers that fail together and look for what they share."
+    }
+  }
+}

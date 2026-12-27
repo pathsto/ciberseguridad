@@ -1,0 +1,32 @@
+{
+  "original": "29f96e712850",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a perfume shop, the same 12 problems get past two reviewers from different companies. In all 12, the text of the warning had reached them cut off. What best tests whether that’s the cause?",
+      "opciones": [
+        "Gathering more warnings with the text cut off and seeing that they’re problems too",
+        "Giving one of them the full text, changing nothing else, and counting again",
+        "Running the 12, with the text cut off, through a reviewer from a third company"
+      ],
+      "explicacion": "The second: it changes only what you suspect. If it now finds most of them, the suspicion holds. The most likely mistake is the third, which changes the model and leaves what you suspect the same. The first is about how many cut-off warnings are a problem, not about why they got past."
+    },
+    "c2-2": {
+      "enunciado": "Someone writes: “Models from different companies fail on different things, so two are enough”. Think of the two studies in the reading. What do you answer?",
+      "opciones": [
+        "That it’s true, as long as the two companies share nothing",
+        "That it’s false: the studies show that all models fail on the same things",
+        "That you have to measure it: being from another company doesn’t guarantee it, and they don’t always fail together either"
+      ],
+      "explicacion": "The third. One found similar errors between different companies too; the other, with one same model, many failures that didn’t coincide. The most likely mistake is the second, which goes to the other extreme. The first is still assuming instead of counting, and if both read the same thing they already share something."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A violin factory changed the second reviewer’s model and the records it reads at the same time. The problems that get past both fell from 9 to 2. What can be said?",
+      "opciones": [
+        "That they now share fewer failures, without knowing which of the two changes did it",
+        "That the cause was what the second reviewer read",
+        "That the cause was the second reviewer’s model"
+      ],
+      "explicacion": "The first. Two things changed and there’s a single result. The other two choose a cause with nothing to separate it from the other. The most likely mistake is keeping the one you already suspected. To find out you have to undo one of the changes and count again."
+    }
+  }
+}
