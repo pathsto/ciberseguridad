@@ -1,0 +1,10 @@
+[
+  {"id": "r-1", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "grupo:web", "otra_punta": "0.0.0.0/0", "puertos": [443], "nota": "el sitio, para todo el mundo"},
+  {"id": "r-2", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "identidad:base", "otra_punta": "identidad:sitio", "puertos": [5432], "nota": "el sitio consulta la base"},
+  {"id": "r-3", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "identidad:base", "otra_punta": "identidad:copias", "puertos": [5432], "nota": "la copia nocturna lee la base"},
+  {"id": "r-5", "sentido": "entrada", "prioridad": 900, "accion": "rechazar", "aplica_a": "todas", "otra_punta": "0.0.0.0/0", "puertos": [22], "nota": "administración cerrada"},
+  {"id": "r-6", "sentido": "entrada", "prioridad": 800, "accion": "permitir", "aplica_a": "todas", "otra_punta": "203.0.113.24/32", "puertos": [22], "nota": "administración desde la biblioteca"},
+  {"id": "r-7", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "identidad:sitio", "otra_punta": "10.20.3.0/24", "puertos": [8080], "nota": "el asistente consulta el catálogo"},
+  {"id": "r-8", "sentido": "salida", "prioridad": 900, "accion": "rechazar", "aplica_a": "identidad:base", "otra_punta": "0.0.0.0/0", "puertos": "todos", "nota": "la base no empieza conexiones"},
+  {"id": "r-9", "sentido": "salida", "prioridad": 900, "accion": "rechazar", "aplica_a": "identidad:asistente", "otra_punta": "10.20.2.0/24", "puertos": "todos", "nota": "el asistente no va a los datos"}
+]

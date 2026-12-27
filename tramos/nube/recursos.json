@@ -716,6 +716,50 @@
       "revisado": null
     },
     {
+      "id": "google-orden-firewall",
+      "titulo": "Firewall policy rule evaluation order",
+      "autor": "Google Cloud",
+      "url": "https://docs.cloud.google.com/firewall/docs/firewall-policies-rule-eval-order",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: el último paso, la acción implícita. Dice qué pasa en Google si ninguna regla aplica: a una máquina se le rechaza la entrada y se le permite la salida.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "google-vpc",
+      "titulo": "VPC networks",
+      "autor": "Google Cloud",
+      "url": "https://docs.cloud.google.com/vpc/docs/vpc",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: «Internet access requirements». Junta las tres cosas que necesita una máquina para salir a internet: ruta, regla y dirección pública, o un servicio que la reemplace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-grupos-seguridad",
+      "titulo": "Security group rules",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: las características del comienzo. Muestra que otro proveedor elige distinto: sus reglas solo permiten. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "google-filtro-deposito",
+      "titulo": "Bucket IP filtering",
+      "autor": "Google Cloud",
+      "url": "https://docs.cloud.google.com/storage/docs/ip-filtering-overview",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: el comienzo y «IP filtering configurations». Un depósito puede mirar desde qué dirección le piden, y eso se configura en el depósito.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "python-ipaddress",
       "titulo": "ipaddress: IPv4/IPv6 manipulation library (edición en español)",
       "autor": "Python Software Foundation",

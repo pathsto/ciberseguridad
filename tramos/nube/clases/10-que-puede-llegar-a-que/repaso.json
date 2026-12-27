@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un filtro escribe dos rangos: `10.60.2.0/24` y `0.0.0.0/0`. ¿En cuáles está la dirección `10.60.2.15`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo en el primero: el segundo es internet",
+        "En los dos",
+        "En ninguno: falta escribirla con `/32`"
+      ],
+      "correcta": 1,
+      "explicacion": "En los dos. `10.60.2.0/24` son las que empiezan con `10.60.2.`, y `0.0.0.0/0` es cualquier dirección, también las privadas. El error más probable es leer `0.0.0.0/0` como «internet». Una regla que rechaza desde `0.0.0.0/0` también rechaza a tus propias máquinas."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un filtro con estado deja que una computadora empiece conexiones hacia un servidor, y no deja que el servidor las empiece hacia ella. La computadora pide una página. ¿Llega la respuesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: es parte de una conexión que el filtro dejó empezar",
+        "No: viene del servidor, y eso está rechazado",
+        "Solo si se agrega una regla para las respuestas"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. El filtro recuerda la conexión que dejó empezar y deja pasar lo que le contesta. El error más probable es el segundo: mirar de dónde viene cada paquete y no quién empezó."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un pedido aprobado autorizaba a abrir un depósito hasta el 31 de mayo. El 4 de junio, la comprobación lo encuentra abierto. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarlo: el pedido está aprobado",
+        "Cambiar lo esperado a «abierto», y anotar el pedido",
+        "Cerrarlo, y pedirlo de nuevo si todavía hace falta"
+      ],
+      "correcta": 2,
+      "explicacion": "Cerrarlo. El pedido venció, así que hoy no autoriza nada. El error más probable es el primero: ver que está aprobado y no mirar hasta cuándo. Lo temporal que nadie retira es una de las maneras más comunes de que algo quede abierto."
+    }
+  ]
+}

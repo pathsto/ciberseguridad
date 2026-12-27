@@ -1,5 +1,5 @@
 {
-  "original": "57f207436e16",
+  "original": "cecc9bdac2c8",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -260,6 +260,22 @@
     "google-rutas": {
       "titulo": "Routes",
       "por_que": "Class 10. Read: the start. It defines what a route is in a cloud network."
+    },
+    "google-orden-firewall": {
+      "titulo": "Firewall policy rule evaluation order",
+      "por_que": "Class 10. Read: the last step, the implied action. It says what happens in Google if no rule applies: a machine has inbound traffic rejected and outbound traffic allowed."
+    },
+    "google-vpc": {
+      "titulo": "VPC networks",
+      "por_que": "Class 10. Read: “Internet access requirements”. It puts together the three things a machine needs to go out to the internet: a route, a rule and a public address, or a service that stands in for it."
+    },
+    "aws-grupos-seguridad": {
+      "titulo": "Security group rules",
+      "por_que": "Class 10. Read: the characteristics at the beginning. It shows that another provider chooses differently: its rules can only allow. Link only."
+    },
+    "google-filtro-deposito": {
+      "titulo": "Bucket IP filtering",
+      "por_que": "Class 10. Read: the start and “IP filtering configurations”. A bucket can look at which address asks, and that is configured on the bucket."
     },
     "python-ipaddress": {
       "titulo": "ipaddress: IPv4/IPv6 manipulation library (Spanish edition)",

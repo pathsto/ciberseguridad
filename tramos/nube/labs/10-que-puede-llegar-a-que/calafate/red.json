@@ -1,0 +1,44 @@
+{
+  "por_defecto": {"entrada": "rechazar", "salida": "permitir"},
+  "subredes": [
+    {"nombre": "publica", "rango": "10.20.1.0/24"},
+    {"nombre": "datos", "rango": "10.20.2.0/24"},
+    {"nombre": "interna", "rango": "10.20.3.0/24"}
+  ],
+  "maquinas": [
+    {"nombre": "sitio", "direccion": "10.20.1.10", "publica": "198.51.100.10", "subred": "publica", "identidad": "sitio", "grupos": ["web"]},
+    {"nombre": "sitio-nuevo", "direccion": "10.20.1.11", "publica": "198.51.100.11", "subred": "publica", "identidad": "sitio", "grupos": []},
+    {"nombre": "base", "direccion": "10.20.2.20", "publica": null, "subred": "datos", "identidad": "base", "grupos": []},
+    {"nombre": "copias", "direccion": "10.20.2.30", "publica": null, "subred": "datos", "identidad": "copias", "grupos": []},
+    {"nombre": "asistente", "direccion": "10.20.3.40", "publica": "198.51.100.12", "subred": "interna", "identidad": "asistente", "grupos": []}
+  ],
+  "rutas": [
+    {"destino": "10.20.0.0/16", "sale_por": "red", "subredes": ["publica", "datos", "interna"]},
+    {"destino": "0.0.0.0/0", "sale_por": "internet", "subredes": ["publica"]}
+  ],
+  "reglas": [
+    {"id": "r-1", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "grupo:web", "otra_punta": "0.0.0.0/0", "puertos": [443], "nota": "el sitio, para todo el mundo"},
+    {"id": "r-2", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "identidad:base", "otra_punta": "identidad:sitio", "puertos": [5432], "nota": "el sitio consulta la base"},
+    {"id": "r-3", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "identidad:base", "otra_punta": "identidad:copias", "puertos": [5432], "nota": "la copia nocturna lee la base"},
+    {"id": "r-4", "sentido": "entrada", "prioridad": 500, "accion": "permitir", "aplica_a": "grupo:web", "otra_punta": "0.0.0.0/0", "puertos": [22], "nota": "TEMPORAL, hasta el 9 de abril"},
+    {"id": "r-5", "sentido": "entrada", "prioridad": 900, "accion": "rechazar", "aplica_a": "todas", "otra_punta": "0.0.0.0/0", "puertos": [22], "nota": "administración cerrada"},
+    {"id": "r-6", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "todas", "otra_punta": "203.0.113.24/32", "puertos": [22], "nota": "administración desde la biblioteca"},
+    {"id": "r-7", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "identidad:sitio", "otra_punta": "10.20.3.0/24", "puertos": [8080], "nota": "el asistente consulta el catálogo"},
+    {"id": "r-8", "sentido": "salida", "prioridad": 900, "accion": "rechazar", "aplica_a": "identidad:base", "otra_punta": "0.0.0.0/0", "puertos": "todos", "nota": "la base no empieza conexiones"},
+    {"id": "r-9", "sentido": "salida", "prioridad": 900, "accion": "rechazar", "aplica_a": "identidad:asistente", "otra_punta": "10.20.2.0/24", "puertos": "todos", "nota": "el asistente no va a los datos"}
+  ],
+  "conexiones": [
+    {"id": "c-01", "desde": "192.0.2.77", "hacia": "base", "puerto": 5432},
+    {"id": "c-02", "desde": "192.0.2.77", "hacia": "sitio", "puerto": 443},
+    {"id": "c-03", "desde": "sitio", "hacia": "base", "puerto": 5432},
+    {"id": "c-04", "desde": "copias", "hacia": "192.0.2.200", "puerto": 443},
+    {"id": "c-05", "desde": "192.0.2.77", "hacia": "sitio", "puerto": 22},
+    {"id": "c-06", "desde": "192.0.2.77", "hacia": "sitio-nuevo", "puerto": 443},
+    {"id": "c-07", "desde": "sitio-nuevo", "hacia": "base", "puerto": 5432},
+    {"id": "c-08", "desde": "asistente", "hacia": "192.0.2.200", "puerto": 443},
+    {"id": "c-09", "desde": "203.0.113.24", "hacia": "sitio-nuevo", "puerto": 22},
+    {"id": "c-10", "desde": "base", "hacia": "sitio", "puerto": 443},
+    {"id": "c-11", "desde": "asistente", "hacia": "sitio", "puerto": 8080},
+    {"id": "c-12", "desde": "asistente", "hacia": "base", "puerto": 5432}
+  ]
+}
