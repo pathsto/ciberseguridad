@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una copia de la base de un club da `ok` en `integrity_check`. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien formada",
+        "Que sus datos son los de ese día",
+        "Que se hizo antes del ataque"
+      ],
+      "correcta": 0,
+      "explicacion": "Que está bien formada, y nada más. El control mira páginas, índices y filas. Una cuota cambiada de 5.000 a 50 es un número tan válido como el otro. Para saber si los datos son los que tienen que ser hay que compararlos con algo de afuera."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una casa de té tiene copias de las 6:00 de cuatro días. En la del jueves, el precio del té negro es el de la lista. En la del viernes es otro, y ninguna operación lo explica. La del sábado no abre. En la del domingo, ese precio volvió a ser el de la lista, y cambió el del té verde, también sin operación. ¿Desde cuál se restaura?",
+      "tipo": "opcion",
+      "opciones": [
+        "La del domingo: es la última, abre y el té negro está bien",
+        "La del viernes, y se corrige a mano el precio del té negro",
+        "La del jueves, y se carga lo legítimo que vino después"
+      ],
+      "correcta": 2,
+      "explicacion": "La del jueves: es la última anterior al primer dato alterado. En la del domingo alguien siguió cambiando cosas. Corregir a mano la del viernes arregla lo que viste, y no sabés qué otra cosa cambió. Lo que se hizo después del jueves se recupera del registro."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Se restaura una copia de las 6:00. En el registro hay una venta de las 5:40, con su pago confirmado. ¿Qué se hace con ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cargarla: está confirmada",
+        "Nada: ya está en la copia",
+        "Anotarla como dudosa"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada: la copia es posterior y ya la tiene. Cargarla otra vez la duplicaría, y el total daría de más. Que esté confirmada dice que existió, no que falte. Antes de cargar se mira la hora de la copia y, si está cerca, se busca la venta adentro."
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "original": "8d415a0353fc",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a hotel, an AI agent keeps notes between one task and the next. On 5 October it received an order hidden in an email, which stayed as a note. On the 7th it was set aside. On the 8th the machine breaks down and the agent's memory is restored from the backup of the 6th. What is going to happen?",
+      "opciones": [
+        "Nothing: that note had already been set aside",
+        "The agent may follow that order again",
+        "The agent starts without any notes"
+      ],
+      "explicacion": "It may follow it again: the backup is from the 6th, and the note was still there. Setting it aside on the 7th didn't change the earlier backups. The same happens with a key or a price. You choose a backup from before the 5th, or set the note aside again before resuming the agent."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. The hash of a database backup is the same as the one noted when it was made. In that backup, a fee is listed at 50 and should be 5,000. What explains both things?",
+      "opciones": [
+        "The hash was worked out wrongly",
+        "Someone changed the backup and then noted the hash",
+        "The fee was already changed when the backup was made"
+      ],
+      "explicacion": "The fee was already wrong. The matching hash says the backup hasn't changed since it was noted, not that its data was good. The second contradicts the case: the hash was noted when the backup was made. And if it had been worked out wrongly, it wouldn't match. They are two different questions: whether the backup changed, and whether what was backed up was right."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A print shop opens its reinstalled machine on Tuesday the 12th and watches it until Friday the 15th. On the machine there is a task that runs on the 1st of each month and nobody reviewed it. What does that watch say about the task?",
+      "opciones": [
+        "Nothing: it didn't run on those days",
+        "That it does nothing strange",
+        "That it isn't scheduled"
+      ],
+      "explicacion": "Nothing. Three quiet days speak about what ran on those three days. You have to read it before opening, and extend the watch until it runs once or note that it was left out. “Nothing happened” needs there to have been a chance for it to happen."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a distributor, someone got in with the `ventas` account, which can't use `sudo`. The logs were on that same machine and are empty from that night on: only `root` can delete them. The whole `ventas` folder was reviewed and is fine. What is best?",
+      "opciones": [
+        "Clean: `ventas` is an ordinary account and its folder has been looked at",
+        "Reinstall: there is a sign that they had more permissions",
+        "Leave it closed until it is known who it was"
+      ],
+      "explicacion": "Reinstall. The account used to get in isn't always the only one used. If only `root` can delete the logs and they are empty, you can't assume they stayed in `ventas`. The first option applies the rule well to a fact the case puts in doubt. Knowing who it was isn't needed to go back to work."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. No help. At a cooperative someone got into the machine `reparto` on 10 November at 22:00 with the key of a supplier that no longer works there. That key opens `root`. The reference is from June, and the key was already there. `diff` shows three changes: a `limpieza` task nobody asked for, a new line in `pedidos.conf` and a script that prints on another tray. The list of jobs says “Change the tray”. There are backups of the database from 5:00 on the 10th, 11th and 12th. In the one from the 11th, a delivery address is different and no operation explains it; all three give `ok`. In the log there is a confirmed order from the 10th at 15:00 and one from the 11th at 1:00 that nobody recognises or rules out. The log and the backups are out of the reach of `reparto`. Write what you do with the machine, with each change, with the entry point and with the data, and what has to be true to open. Then, which fact would make you choose another backup.",
+      "respuesta_modelo": "I reinstall `reparto`: they got in as `root`, and the programs weren't compared. I start from the June reference, add the change of tray, and neither the `limpieza` task nor the line in `pedidos.conf`, which nobody explains, goes in. I remove the supplier's key, which is in the reference too. I restore the backup from the 10th at 5:00, the last one before the first altered record, into a new database. I load the order from the 10th at 15:00. The one from the 11th at 1:00 stays doubtful, with what is missing to settle it. To open: the old key doesn't get in, tried from another machine; the people who work there get in; the addresses match the log. I go back if a value changes without its operation, and watch until a written date. I would choose another backup if an unexplained value turned up in the one from the 10th too: I would go to an older one.",
+      "explicacion": "The most likely mistake is taking the entry point as closed because `diff` doesn't show the key: it was there in June. The other is using the backup from the 12th because it gives `ok`. If you chose to clean, look at what permissions that key gave. If you loaded the 1:00 order, ask yourself who confirms it. If you set other conditions for opening, they are valid if they can be tested."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A fair reopens its system at 12:00. It wrote beforehand: “If a price changes without its operation, it is isolated and Berta is told”. At 13:00 a price changes, and there is no operation. It is just one, and people are buying. What do you do?",
+      "opciones": [
+        "Correct that price and keep watching",
+        "Wait for another case, to confirm",
+        "Isolate it and tell Berta"
+      ],
+      "explicacion": "Isolate it. The signal was written calmly, so as not to decide it with people waiting. A price that changes by itself means something is still inside or someone came back. Correcting it fixes the symptom and leaves the route. Waiting for another is waiting for more damage."
+    }
+  }
+}

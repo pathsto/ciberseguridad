@@ -1,5 +1,5 @@
 {
-  "original": "efd9c1272ddc",
+  "original": "039b5b4dcf30",
   "recursos": {
     "nist-incidentes": {
       "titulo": "SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
@@ -180,6 +180,22 @@
     "sqlite-pragma": {
       "titulo": "PRAGMA Statements: integrity_check",
       "por_que": "Class 8. Read: integrity_check. It checks that the database is well formed; it cannot know whether a price is the right one."
+    },
+    "diff-man": {
+      "titulo": "diff(1)",
+      "por_que": "Class 8. Read: the options -r, -q, -u and -N. They compare two folders and show which lines changed. Link only."
+    },
+    "sshd-man": {
+      "titulo": "sshd(8)",
+      "por_que": "Class 8. Read: “AUTHORIZED_KEYS FILE FORMAT”. It says which part of each line is the key and which is the comment, which decides nothing. Link only."
+    },
+    "cron-man": {
+      "titulo": "cron(8)",
+      "por_que": "Class 8. Read: the part about /etc/cron.d. It explains why leaving a file there is enough for something to run by itself. Link only."
+    },
+    "sudoers-man": {
+      "titulo": "sudoers(5)",
+      "por_que": "Class 8. Read: “PASSWD and NOPASSWD”. It helps to read a rule that allows sudo without asking for the password. Link only."
     },
     "guardia-culpa": {
       "titulo": "Postmortems: “Blameless”",

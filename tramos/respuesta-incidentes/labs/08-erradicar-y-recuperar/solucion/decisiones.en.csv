@@ -1,0 +1,15 @@
+number,decision,why
+101,already-there,It is from before 06:00 on the 14th
+102,already-there,It is from before 06:00 on the 14th
+103,already-there,It is from 05:50 on the 14th: it got into the backup by ten minutes
+104,load,There is a payment
+105,load,Lucía confirms it
+106,load,There is a payment
+107,doubtful,"Nobody confirms it or rules it out, and it is from when the foreign session was open"
+108,load,"It was charged at 600. The price was wrong, the sale happened"
+109,load,There is a payment
+110,do-not-load,"Lucía didn't do it, and it came from the foreign address"
+111,load,Lucía confirms it
+112,load,"It was charged at 1200. The price was wrong, the sale happened"
+113,load,There is a payment
+114,load,It isn't in any backup. There is a payment

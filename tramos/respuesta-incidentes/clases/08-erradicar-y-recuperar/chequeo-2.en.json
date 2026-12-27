@@ -1,0 +1,32 @@
+{
+  "original": "b1ad5045dfac",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a photo shop, the intruder had `root` permissions for ten minutes. A single foreign file was found and removed. The system programs weren't compared with anything. What is best?",
+      "opciones": [
+        "Clean: in ten minutes there is no time for much more",
+        "Reinstall: they could change parts nobody looked at",
+        "Clean, and reinstall if another file turns up"
+      ],
+      "explicacion": "Reinstall. You decide by what they could do, not by what was found or by the time: a change prepared beforehand takes seconds. Waiting for another file assumes you will see it, and with `root` they could also have touched the tools you look with."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A workshop reinstalls its server from the official media and updates it. Then it copies over the whole configuration folder the attacked server had. What may have happened?",
+      "opciones": [
+        "Nothing: the system is new and up to date",
+        "That the configuration doesn't work with the new version",
+        "That the ways in that were there have come back"
+      ],
+      "explicacion": "That they have come back. The keys that are accepted, the scheduled tasks and the `sudo` rules are configuration. The new system obeys them just like the old one. The version issue can happen, but it is a problem you see straight away; the other gives no warning. You start from a reference from before, and add what can be explained."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A machine's configuration was compared with its reference. The programs and the memory weren't looked at. Which sentence goes in the report?",
+      "opciones": [
+        "The configuration has no unexplained differences; the rest wasn't looked at",
+        "The machine is clean, with a partial review of its configuration",
+        "No more traces were found on the machine, so there are none"
+      ],
+      "explicacion": "The first: it says what was looked at, what came out and what was left out. “Is clean, with a partial review” joins two things that don't go together, and the reader keeps the first word. The third turns “I didn't find” into “there isn't”."
+    }
+  }
+}

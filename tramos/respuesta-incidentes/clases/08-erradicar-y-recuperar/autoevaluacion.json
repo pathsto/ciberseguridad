@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un hotel, un agente de IA guarda notas entre una tarea y otra. El 5 de octubre le llegó una orden escondida en un correo, y quedó como nota. El 7 la apartaron. El 8 se rompe el equipo y restauran la memoria del agente desde la copia del 6. ¿Qué va a pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: esa nota ya se había apartado",
+        "El agente puede volver a seguir esa orden",
+        "El agente empieza sin ninguna nota"
+      ],
+      "correcta": 1,
+      "explicacion": "Puede volver a seguirla: la copia es del 6, y ahí la nota todavía estaba. Apartarla el 7 no cambió las copias anteriores. Pasa lo mismo con una clave o un precio. Se elige una copia de antes del 5, o se aparta la nota otra vez antes de reanudarlo."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El hash de una copia de la base es igual al que se anotó cuando se hizo. En esa copia, una cuota figura a 50 y tendría que ser 5.000. ¿Qué explica las dos cosas?",
+      "tipo": "opcion",
+      "opciones": [
+        "El hash está mal calculado",
+        "Alguien cambió la copia y después anotó el hash",
+        "La cuota ya estaba cambiada cuando se hizo la copia"
+      ],
+      "correcta": 2,
+      "explicacion": "La cuota ya estaba mal. El hash igual dice que la copia no cambió desde que se anotó, no que sus datos fueran buenos. La segunda contradice el caso: el hash se anotó al hacer la copia. Y si estuviera mal calculado, no coincidiría. Son dos preguntas distintas: si la copia cambió, y si lo que se copió estaba bien."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una imprenta abre su equipo reinstalado un martes 12 y lo vigila hasta el viernes 15. En el equipo hay una tarea que corre el día 1 de cada mes y nadie la revisó. ¿Qué dice esa vigilancia sobre la tarea?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: en esos días no corrió",
+        "Que no hace nada raro",
+        "Que no está programada"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. Tres días tranquilos hablan de lo que corrió en esos tres días. Hay que leerla antes de abrir, y extender la vigilancia hasta que corra una vez o anotar que quedó afuera. «No pasó nada» necesita que haya tenido ocasión de pasar."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una distribuidora entraron con la cuenta `ventas`, que no puede usar `sudo`. Los registros estaban en ese mismo equipo y aparecen vacíos desde esa noche: solo `root` puede borrarlos. Revisaron la carpeta de `ventas` entera y está bien. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Limpiar: `ventas` es una cuenta común y su carpeta ya se miró",
+        "Reinstalar: hay una señal de que tuvo más permisos",
+        "Dejarlo cerrado hasta saber quién fue"
+      ],
+      "correcta": 1,
+      "explicacion": "Reinstalar. La cuenta por la que se entra no siempre es la única que se usa. Si los registros los puede borrar solo `root` y están vacíos, no se puede suponer que se quedó en `ventas`. La primera opción aplica bien la regla a un dato que el caso pone en duda. Saber quién fue no hace falta para volver a trabajar."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Sin ayuda. En una cooperativa entraron al equipo `reparto` el 10 de noviembre a las 22:00 con la clave de un proveedor que ya no trabaja ahí. Esa clave abre `root`. La referencia es de junio, y la clave ya estaba. `diff` muestra tres cambios: una tarea `limpieza` que nadie pidió, un renglón nuevo en `pedidos.conf` y un script que imprime en otra bandeja. La lista de trabajos dice «Cambiar la bandeja». Hay copias de la base de las 5:00 del 10, el 11 y el 12. En la del 11, una dirección de entrega es otra y ninguna operación lo explica; las tres dan `ok`. En el registro hay un pedido confirmado del 10 a las 15:00 y uno del 11 a la 1:00 que nadie reconoce ni descarta. El registro y las copias están fuera del alcance de `reparto`. Escribí qué hacés con el equipo, con cada cambio, con la entrada y con los datos, y qué tiene que cumplirse para abrir. Después, qué dato te haría elegir otra copia.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Reinstalo `reparto`: entraron como `root`, y los programas no se compararon. Parto de la referencia de junio, agrego el cambio de bandeja, y no van ni la tarea `limpieza` ni el renglón de `pedidos.conf`, que nadie explica. Saco la clave del proveedor, que está también en la referencia. Restauro la copia del 10 a las 5:00, la última anterior al primer dato alterado, en una base nueva. Cargo el pedido del 10 a las 15:00. El del 11 a la 1:00 queda como dudoso, con lo que falta para resolverlo. Para abrir: la clave vieja no entra, probado desde otro equipo; quienes trabajan ahí entran; las direcciones coinciden con el registro. Vuelvo atrás si un dato cambia sin su operación, y vigilo hasta una fecha escrita. Elegiría otra copia si apareciera un dato sin explicar también en la del 10: iría a una más vieja.",
+      "explicacion": "El error más probable es dar por cerrada la entrada porque `diff` no muestra la clave: estaba en junio. El otro es usar la copia del 12 porque da `ok`. Si elegiste limpiar, fijate qué permisos daba esa clave. Si cargaste el pedido de la 1:00, preguntate quién lo confirma. Si pusiste otras condiciones para abrir, valen si se pueden probar."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Una feria reabre su sistema a las 12:00. Escribió antes: «Si un precio cambia sin su operación, se aísla y se le avisa a Berta». A las 13:00 cambia un precio, y no hay ninguna operación. Es uno solo, y hay gente comprando. ¿Qué se hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Corregir ese precio y seguir mirando",
+        "Esperar otro caso, para confirmar",
+        "Aislar y avisarle a Berta"
+      ],
+      "correcta": 2,
+      "explicacion": "Aislar. La señal se escribió con calma, para no decidirla con gente esperando. Un precio que cambia solo quiere decir que algo sigue adentro o que alguien volvió. Corregirlo arregla el síntoma y deja el camino. Esperar otro es esperar más daño."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un estudio contable quedó expuesta la contraseña de Alma, que tenía el programa abierto en dos computadoras. Le cambiaron la contraseña y nadie tocó nada más. ¿Qué puede seguir abierto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: la contraseña vieja ya no sirve",
+        "Las sesiones que estaban abiertas",
+        "La contraseña vieja, por un rato"
+      ],
+      "correcta": 1,
+      "explicacion": "Las sesiones. Son una credencial aparte, y en muchos sistemas cambiar la contraseña no las cierra. La primera opción es cierta sobre la contraseña y se olvida de lo que ya se abrió con ella. Hoy, antes de abrir un equipo, vas a buscar todo lo que todavía deja pasar."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un agente cambió el precio de una entrada de 40 a 4. Una hora después, Irma lo puso en 45. Hay que deshacer lo que hizo el agente. ¿Qué se hace con ese precio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a 40, que era el valor anterior",
+        "Restaurar la copia de esa mañana",
+        "Dejar 45 y anotar que lo cambió Irma"
+      ],
+      "correcta": 2,
+      "explicacion": "Dejar 45. El valor del agente ya no está. Volver a 40, a mano o con la copia, borra el trabajo de Irma. La copia puede borrar además otras cosas. Hoy vas a tener que volver a una copia vieja, y por eso hay que cargar de nuevo lo legítimo que vino después."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un disco, la fecha de contenido de `aviso.sh` es de 2025, y la de metadatos, de ayer a las 3:10. Una nota dice que el archivo se instaló en 2025. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que algo de ese archivo cambió ayer a las 3:10",
+        "Que desde 2025 nadie lo tocó",
+        "Que ayer a las 3:10 le cambiaron el contenido"
+      ],
+      "correcta": 0,
+      "explicacion": "Que algo cambió ayer: los permisos, el nombre, el contenido o una fecha. No dice qué. La segunda opción le cree a la fecha de contenido, que se puede poner a mano. La tercera afirma de más. Para saber qué cambió hace falta comparar con una versión anterior, y eso empieza hoy."
+    }
+  ]
+}

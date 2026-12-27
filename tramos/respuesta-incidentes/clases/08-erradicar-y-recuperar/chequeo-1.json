@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Alguien entró a una computadora con una clave vieja que todavía funcionaba, y dejó un programa. En la oficina sacaron el programa y comprobaron que no queda nada agregado. ¿Qué falta antes de volver a conectarla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: ya no queda nada de lo que dejó",
+        "Mirarla una semana, por si aparece otro",
+        "Anular la clave vieja"
+      ],
+      "correcta": 2,
+      "explicacion": "Anular la clave. Lo que dejó y la entrada son dos cosas. La primera opción revisa bien lo agregado, y ese es el error más común: la clave no se agregó, estaba desde antes. Mirar una semana con la puerta abierta es esperar que vuelva."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una rotisería, la comparación muestra un cambio en `reporte.sh`: ahora corre a las 8 en lugar de a las 9, y le manda el reporte también a una dirección nueva. La lista de trabajos dice: «Adelantar el reporte a las 8». ¿Cómo lo anotás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un cambio explicado y otro que nadie explica",
+        "Explicado: el trabajo nombra ese reporte",
+        "Sin explicar: el archivo entero se vuelve atrás"
+      ],
+      "correcta": 0,
+      "explicacion": "Son dos cambios. El trabajo habla de la hora y no de la dirección. La segunda opción acepta el archivo entero porque su nombre está en la lista. La tercera saca lo ajeno y también pierde lo que alguien pidió. Se mira renglón por renglón."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Entraron a un equipo el martes. Matías busca los archivos con fecha de contenido posterior al lunes, encuentra uno y lo saca. Dice que con eso está. ¿Qué le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscar también los del lunes, por las dudas",
+        "Comparar el contenido con una copia de antes",
+        "Ponerle al archivo la fecha que tenía"
+      ],
+      "correcta": 1,
+      "explicacion": "Comparar el contenido. La fecha de contenido se puede poner a mano, así que un archivo cambiado el martes puede decir marzo. Ampliar la búsqueda un día usa el mismo dato que puede estar mal. La búsqueda por fecha sirve para empezar, no para terminar."
+    }
+  ]
+}

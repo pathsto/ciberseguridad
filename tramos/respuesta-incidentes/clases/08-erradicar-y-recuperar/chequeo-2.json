@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una casa de fotos, quien entró tuvo permisos de `root` durante diez minutos. Encontraron un solo archivo ajeno y lo sacaron. Los programas del sistema no se compararon con nada. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Limpiar: en diez minutos no hay tiempo de mucho más",
+        "Reinstalar: pudo cambiar partes que nadie miró",
+        "Limpiar, y reinstalar si aparece otro archivo"
+      ],
+      "correcta": 1,
+      "explicacion": "Reinstalar. Se decide por lo que pudo hacer, no por lo que se encontró ni por el tiempo: un cambio preparado de antes tarda segundos. Esperar otro archivo supone que se lo va a ver, y con `root` pudo tocar también las herramientas con las que se mira."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un taller reinstala su servidor desde el medio oficial y lo actualiza. Después le copia la carpeta de configuración que tenía el servidor atacado, entera. ¿Qué puede haber pasado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: el sistema es nuevo y está al día",
+        "Que la configuración no sirva con la versión nueva",
+        "Que hayan vuelto las formas de entrar que estaban ahí"
+      ],
+      "correcta": 2,
+      "explicacion": "Que hayan vuelto. Las claves que se aceptan, las tareas programadas y las reglas de `sudo` son configuración. El sistema nuevo las obedece igual que el viejo. Lo de la versión puede pasar, pero es un problema que se ve enseguida; el otro no avisa. Se parte de una referencia de antes, y se agrega lo que se puede explicar."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Se comparó la configuración de un equipo con su referencia. No se miraron los programas ni la memoria. ¿Qué frase va en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "La configuración no tiene diferencias sin explicar; lo demás no se miró",
+        "El equipo está limpio, con una revisión parcial de su configuración",
+        "No se encontraron más rastros en el equipo, así que no los hay"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: dice qué se miró, qué salió y qué quedó afuera. «Está limpio, con una revisión parcial» junta dos cosas que no van juntas, y quien lee se queda con la primera palabra. La tercera convierte «no encontré» en «no hay»."
+    }
+  ]
+}
