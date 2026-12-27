@@ -1,0 +1,14 @@
+Marta Quiroga (marta)     Runs the radio. Authorizes cutting things off.
+Iván Sosa (ivan)          Looks after the systems. Does what you ask for with “incidente.py actuar”.
+Lucía Ferreyra (lucia)    Deals with the public.
+Omar (omar)               Helps with payments.
+You                       You lead this incident. You keep the log and the case file.
+
+socios                    The machine with the fees panel. It is on.
+servidor                  Runs the service cobrar-cuotas, the nightly tasks and asistente-socios.
+asistente-socios          An AI agent. It reads the members' email, changes their reminders and answers.
+archivo                   Another machine. It saves a backup of the database every morning, at 06:00 UTC, and each
+                          operation from the panel as it happens. The other machines can't change what is already there.
+
+The log is kept on paper or on notebook-ivan, which is clean.
+The radio is on UTC−3. The messages in the deliveries are in UTC.
