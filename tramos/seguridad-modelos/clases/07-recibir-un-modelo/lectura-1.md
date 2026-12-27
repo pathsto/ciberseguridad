@@ -41,7 +41,7 @@ highest protocol among opcodes = 4
 No hace falta saberlas todas. Cada renglón tiene su lugar en el archivo, un código, un nombre y, a veces, un dato.
 
 - **`BINFLOAT`** es un número. **`SHORT_BINUNICODE`** es un texto. `EMPTY_DICT`, `EMPTY_LIST` y `APPENDS` arman diccionarios y listas. Hasta el renglón 42, solo se arman datos.
-- **`STACK_GLOBAL`** busca algo por su nombre, fuera del archivo. Usa los dos textos de arriba: el módulo `builtins`, que son las funciones que Python ya trae, y `len`, que cuenta letras. En archivos más viejos se llama `GLOBAL`.
+- **`STACK_GLOBAL`** busca algo por su nombre, fuera del archivo. Usa los dos textos de arriba: el módulo `builtins`, que son las funciones que Python ya trae, y `len`, que cuenta letras. En archivos más viejos se llama `GLOBAL`. Si el módulo todavía no estaba cargado, buscarlo corre su archivo. Por eso un `STACK_GLOBAL` sin `REDUCE` tampoco cuenta como «solo datos».
 - **`REDUCE`** llama a lo que se trajo, con lo que hay en el medio. Acá, `len('tictac')`.
 
 Esta llamada es inofensiva: da 6. Pero con las mismas dos instrucciones se puede llamar a otra función.
@@ -65,4 +65,4 @@ No hay lugar para una llamada. Eso habla **de ese archivo**. Si en la misma carp
 
 Tampoco habla de los números. El formato no revisa si son buenos.
 
-> **Fuentes:** la advertencia y que un pickle es un programa, en el comienzo de [pickle](https://docs.python.org/es/3/library/pickle.html); que `-m pickletools` no ejecuta el contenido, en [pickletools](https://docs.python.org/es/3/library/pickletools.html), de la Python Software Foundation. Las partes del archivo, en «Format» del [README de safetensors](https://github.com/safetensors/safetensors/blob/main/README.md), de Hugging Face, Apache-2.0. Que un archivo cortado puede ejecutar algo antes del error está en el escenario 6 de [LLM04:2026 Supply Chain](https://genai.owasp.org/llm2026/llm042026-supply-chain/), de OWASP, CC BY-SA 4.0. Todo contado con palabras propias. El club es inventado; la salida es real, de un archivo hecho para esta clase, con Python 3.14.
+> **Fuentes:** la advertencia, en el comienzo de [pickle](https://docs.python.org/es/3/library/pickle.html), y que un pickle es un programa, en «Pickle structure and opcodes» de la misma página; que `-m pickletools` no ejecuta el contenido, en [pickletools](https://docs.python.org/es/3/library/pickletools.html), de la Python Software Foundation. Las partes del archivo, en «Format» del [README de safetensors](https://github.com/safetensors/safetensors/blob/main/README.md), de Hugging Face, Apache-2.0. Que un archivo cortado puede ejecutar algo antes del error está en el escenario 6 de [LLM04:2026 Supply Chain](https://genai.owasp.org/llm2026/llm042026-supply-chain/), de OWASP, CC BY-SA 4.0. Todo contado con palabras propias. El club es inventado; la salida es real, de un archivo hecho para esta clase, con Python 3.14.

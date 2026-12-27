@@ -82,7 +82,9 @@ def clases(texto, opciones):
 
 
 def problema_numero(texto, bueno):
-    dados = [int(n) for n in re.findall(r"\d+", texto)]
+    # También vale la cuenta entera: «8 + 160 + 32 = 200» o «200 = 8 + 160 + 32».
+    lados = [[int(n) for n in re.findall(r"\d+", lado)] for lado in texto.split("=")]
+    dados = lados[0] if len(lados[0]) == 1 < len(lados[-1]) else lados[-1]
     return None if dados[:1] == [bueno] else "no coincide con el archivo" if dados else "va un número"
 
 
@@ -176,7 +178,9 @@ def problemas(parte, respuestas, destino, limpio):
         listas = [[n for n in anotado if n in hallado and anotado[n] != hallado[n]], [n for n in anotado if n not in hallado], [n for n in hallado if n not in anotado]]
         avisos[copia] = problema_copia(copia, dado(copia), listas)
     otras = {copia[-1] for copia in COPIAS if sha256(copias / copia / MANIFIESTO) != bueno}
-    avisos["otro-camino"] = None if set(re.findall(r"\d+", dado("otro-camino"))) == otras else "compará el hash del manifiesto de cada copia con el publicado"
+    # Los dígitos sueltos: si alguien copia también el hash, los de adentro no cuentan.
+    dadas = set(re.findall(r"(?<![0-9a-z])(?:copia|copy)?[ -]?(\d)(?![0-9a-z])", dado("otro-camino").lower()))
+    avisos["otro-camino"] = None if dadas == otras else "compará el hash del manifiesto de cada copia con el publicado"
     return avisos
 
 

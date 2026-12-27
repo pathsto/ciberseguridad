@@ -1,5 +1,5 @@
 ---
-original: 60241fd32de1
+original: 80a98577d5d2
 ---
 # Can the file run something?
 
@@ -44,7 +44,7 @@ highest protocol among opcodes = 4
 You do not need to know them all. Each line has its place in the file, a code, a name and, sometimes, a piece of data.
 
 - **`BINFLOAT`** is a number. **`SHORT_BINUNICODE`** is a text. `EMPTY_DICT`, `EMPTY_LIST` and `APPENDS` build dictionaries and lists. Up to line 42, only data is built.
-- **`STACK_GLOBAL`** looks for something by its name, outside the file. It uses the two texts above it: the module `builtins`, which is the functions Python already has, and `len`, which counts letters. In older files it is called `GLOBAL`.
+- **`STACK_GLOBAL`** looks for something by its name, outside the file. It uses the two texts above it: the module `builtins`, which is the functions Python already has, and `len`, which counts letters. In older files it is called `GLOBAL`. If the module was not loaded yet, looking it up runs its file. That is why a `STACK_GLOBAL` without a `REDUCE` does not count as “only data” either.
 - **`REDUCE`** calls what was brought, with what is in between. Here, `len('tictac')`.
 
 This call is harmless: it gives 6. But the same two instructions can call another function.
@@ -68,4 +68,4 @@ There is no place for a call. That is about **that file**. If a program, `leer.p
 
 It says nothing about the numbers either. The format does not check whether they are good.
 
-> **Sources:** the warning and that a pickle is a program, at the beginning of [pickle](https://docs.python.org/3/library/pickle.html); that `-m pickletools` does not run the content, in [pickletools](https://docs.python.org/3/library/pickletools.html), by the Python Software Foundation. The parts of the file, in “Format” in the [safetensors README](https://github.com/safetensors/safetensors/blob/main/README.md), by Hugging Face, Apache-2.0. That a broken file can run something before the error is in scenario 6 of [LLM04:2026 Supply Chain](https://genai.owasp.org/llm2026/llm042026-supply-chain/), by OWASP, CC BY-SA 4.0. All told in our own words. The club is invented; the output is real, from a file made for this class, with Python 3.14.
+> **Sources:** the warning, at the beginning of [pickle](https://docs.python.org/3/library/pickle.html), and that a pickle is a program, in “Pickle structure and opcodes” on the same page; that `-m pickletools` does not run the content, in [pickletools](https://docs.python.org/3/library/pickletools.html), by the Python Software Foundation. The parts of the file, in “Format” in the [safetensors README](https://github.com/safetensors/safetensors/blob/main/README.md), by Hugging Face, Apache-2.0. That a broken file can run something before the error is in scenario 6 of [LLM04:2026 Supply Chain](https://genai.owasp.org/llm2026/llm042026-supply-chain/), by OWASP, CC BY-SA 4.0. All told in our own words. The club is invented; the output is real, from a file made for this class, with Python 3.14.
