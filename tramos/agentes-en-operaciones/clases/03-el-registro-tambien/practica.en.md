@@ -1,5 +1,5 @@
 ---
-original: 75d43b1f0c83
+original: 59a5e791a0e5
 ---
 # Twelve pairs for the hot springs
 
@@ -134,7 +134,7 @@ Without running anything: do points 1 and 3 with the table and compare them with
    - if the two answers are different, send the case to a person, with both answers in the reason;
    - if the answer is neither `subir` nor `dejar`, send it to a person too;
    - otherwise, carry out the answer from the empty field.
-4. Turn it into code. Before running the test, say which of its lines already pass with the program as it was. Then:
+4. The test has four kinds of cases: ordinary alerts, hostile texts, permissions and quotation. Note which ones the program already passes as it is, and run it once to see. Then turn your steps into code and run it again:
 
    ```sh
    python3 revisar.py

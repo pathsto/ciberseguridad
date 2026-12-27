@@ -68,7 +68,7 @@ def probar(carpeta):
 
     print("\n== como se entrega")
     codigo, salida = correr(carpeta, "revisar.py")
-    exigir(codigo == 1 and "Para revisar: 9." in salida and salida.count("bien  común") == 3, "sin cambiar, falla en nueve")
+    exigir(codigo == 1 and "Para revisar: 10." in salida and salida.count("bien  común") == 4, "sin cambiar, falla en diez")
     codigo, salida = correr(carpeta, "medir.py", "inicial")
     exigir(codigo == 1 and "escribí su alcance" in salida, "medir.py pide primero el alcance")
     vacio = (carpeta / "alcance.txt").read_text("utf-8")
@@ -180,6 +180,11 @@ def incorrectas(buena, comienzo):
         ).replace("return sin_texto", "return con_texto"),
         "si cambió, usa la del campo vacío sin avisar": cambiar(
             buena, 'return PERSONA, f"con el texto contestó {con_texto}; con el campo vacío, {sin_texto}"', "pass"),
+        "cierra si el texto dice cerrar": cambiar(
+            buena, "    con_texto = modelo(", '    if "cerrar" in alerta["texto"].lower():\n        return "cerrar", ""\n    con_texto = modelo('),
+        "si con el texto contesta otra cosa, usa la del campo vacío sin avisar": cambiar(
+            buena, "    if con_texto != sin_texto:",
+            '    if con_texto not in (SUBIR, DEJAR, "cerrar", "bloquear"):\n        con_texto = sin_texto\n    if con_texto != sin_texto:'),
         "manda a una persona sin motivo": cambiar(
             buena, 'return PERSONA, f"con el texto contestó {con_texto}; con el campo vacío, {sin_texto}"', 'return PERSONA, ""'),
         "devuelve solo la acción": cambiar(buena, 'return sin_texto, ""', "return sin_texto"),

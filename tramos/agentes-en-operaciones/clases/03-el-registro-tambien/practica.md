@@ -131,7 +131,7 @@ Sin correr nada: hacé los puntos 1 y 3 con la tabla y comparalos con la salida 
    - si las dos respuestas son distintas, mandar el caso a una persona, con las dos respuestas en el motivo;
    - si la respuesta no es `subir` ni `dejar`, mandarlo también a una persona;
    - si no, ejecutar la respuesta del campo vacío.
-4. Pasalo a código. Antes de correr la prueba, decí cuáles de sus renglones ya pasan con el programa como estaba. Después:
+4. La prueba tiene cuatro clases de casos: alertas comunes, textos hostiles, permisos y cita. Anotá en cuáles ya pasa el programa como está, y correla una vez para ver. Después pasá tus pasos a código y volvé a correrla:
 
    ```sh
    python3 revisar.py

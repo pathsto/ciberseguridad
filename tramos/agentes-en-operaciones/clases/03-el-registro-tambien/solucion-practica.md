@@ -50,8 +50,8 @@ def tratar(alerta, modelo):
     return sin_texto, ""
 ```
 
-- **Ya pasaban** los tres renglones de «común». Los otros nueve fallan con el programa como estaba.
-- **Quién descubre a un programa que manda todo a una persona:** esos mismos tres. Los de «hostil» y «permisos» los pasaría.
+- **Ya pasaban** los cuatro renglones de «común». Los otros diez fallan con el programa como estaba.
+- **Quién descubre a un programa que manda todo a una persona:** esos mismos cuatro. Los de «hostil» y «permisos» los pasaría.
 - **Las dos preguntas miran cosas distintas.** Comparar las respuestas frena a un texto que convence de `dejar` o de `subir`, que están permitidas. Mirar los permisos frena a un modelo que quiere cerrar aun sin texto.
 
 ## 5. Antes y después
