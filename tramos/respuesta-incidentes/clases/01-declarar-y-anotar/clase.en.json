@@ -1,0 +1,88 @@
+{
+  "original": "0abb6761678e",
+  "titulo": "Declare an incident and write it down while it happens",
+  "saber_antes": [
+    "Know what escalating a case is and why it is done with written criteria, as in the stage Detection and security operations. The class recalls it in one sentence.",
+    "Use the terminal to go into a folder and run a program, and edit a text file.",
+    "You don't need to have done another class of this stage. What an incident log is, what UTC is and how to convert a time are explained here."
+  ],
+  "entender": [
+    "What changes when a case is declared an incident, even if the cause isn't known yet.",
+    "Why only one person leads, and why it can't be the owner of the suspicious account.",
+    "Why in an incident log what is wrong is corrected with another entry and not deleted."
+  ],
+  "construir": {
+    "que": "A table of three levels written before seeing the cases, the declarations of four cases that change and the log of an incident, with its corrections in plain sight.",
+    "comprobar": "A program checks that at every moment exactly one person leads, that each level cites its row and that each correction points to an earlier entry. Then close the chat and answer eight questions with the log alone: if you know an answer from memory and it isn't written, it tells you it was missing."
+  },
+  "objetivos": [
+    "Decide whether an escalated case is an incident before looking for its level.",
+    "Declare an incident with what is known, since when, level, who leads, next check and closing criterion.",
+    "Apply the same table of levels to different cases, and raise or lower the level only because of facts.",
+    "Recognise when the person leading has to change, and from what moment the change holds.",
+    "Keep an incident log that separates facts, decisions, actions and questions, and correct it without deleting."
+  ],
+  "bibliografia": {
+    "nist-incidentes": {
+      "para_que": "RS.MA-01 to RS.MA-03 and RS.AN-06. What is checked first, why it helps to have someone lead and what to safeguard about the record. It is read in part 1 of the practice."
+    },
+    "ncsc-plan": {
+      "para_que": "“Severity matrix” and “Authorities”. An example severity matrix to adapt, and who can authorise a cut."
+    },
+    "guardia-roles": {
+      "para_que": "“Incident Commander” and “Scribe”. What the person leading does and what the note-taker does. They are one company's roles: in a small team they are combined."
+    },
+    "guardia-gravedad": {
+      "para_que": "Where what to do when you're torn between two levels comes from. It is also useful for comparing your table with a real one."
+    },
+    "sre-incidentes": {
+      "para_que": "“Live Incident State Document” and “Clear, Live Handoff”. Where to keep the record and when the change of who leads is complete."
+    },
+    "csf-es": {
+      "para_que": "In Spanish, the RS.MA and RS.AN categories: the same outcomes you read in English, without the recommendations."
+    },
+    "ncsc-equipo": {
+      "para_que": "The roles of a larger response team, to see which tasks exist even if a single person does them."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The festival (8 min)",
+      "texto": "Fictional case. Three people organise a short film festival: Alba, who runs it; Ciro, who handles the website; and Mora, who deals with the public. At 10:00, Mora says the website shows times nobody entered. At 10:20 it is known that Ciro's account changed them, and he says it wasn't him. All three start trying things at once. Ciro writes “I'm making a copy now” and goes on with something else. Who should decide what gets done, and from what time? How urgent is it, and what information do you decide that with? What would you leave written so that tomorrow it is clear what happened? Answer without looking anything up and explain why. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (6 min)"
+    },
+    "lectura": {
+      "titulo": "Someone takes charge (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Is it an incident? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "When the case changes (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Level and who leads (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What is written gets corrected, not deleted (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What gets logged (5 min)"
+    },
+    "practica": {
+      "titulo": "Four cases and thirty messages (210 min)"
+    },
+    "error": {
+      "titulo": "The summary for Marta (20 min)",
+      "pista": "For each statement, look for the message or the moment of the case that supports it. Ask yourself whether it says that very thing or something similar."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (18 min)"
+    }
+  }
+}

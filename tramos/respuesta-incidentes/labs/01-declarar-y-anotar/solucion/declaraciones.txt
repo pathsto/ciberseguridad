@@ -1,0 +1,101 @@
+[caso 1, momento 1]
+se sabe: la página muestra un programa con una hora de diferencia; el resto está bien
+desde: 11:55, cuando avisó el oyente; no se sabe si es de antes
+estado: abierto
+nivel: bajo
+fila: bajo-1
+dirige: ivan
+proximo control: 13:10
+para cerrar: el horario corregido y saber quién o qué lo cambió
+
+[caso 2, momento 1]
+se sabe: la radio está en silencio; los archivos de emisión tienen otros nombres
+desde: 14:00
+estado: abierto
+nivel: alto
+fila: alto-1
+dirige: marta
+proximo control: 14:30
+para cerrar: la programación completa al aire y saber qué cambió los nombres
+
+[caso 3, momento 1]
+se sabe: hubo un corte de 10:00 a 10:12, anotado el día anterior y autorizado
+estado: no es incidente
+
+[caso 4, momento 1]
+se sabe: apareció una cuenta de administración, soporte2, que nadie reconoce
+desde: hoy, no se sabe a qué hora
+estado: abierto
+nivel: medio
+fila: medio-2
+dirige: ivan
+proximo control: 17:40
+para cerrar: saber quién la creó y qué hizo, y que no quede ningún acceso sin explicar
+
+[caso 1, momento 2]
+se sabe: el horario se cambió con la cuenta lucia desde una dirección desconocida; Lucía dice que no fue
+desde: 11:32
+estado: abierto
+nivel: medio
+fila: medio-2
+dirige: ivan
+proximo control: 13:30
+para cerrar: que nadie más pueda usar la cuenta lucia y saber todo lo que se hizo con ella
+
+[caso 2, momento 2]
+se sabe: al aire con música; los archivos están bien; les cambió el nombre el agente, que está en pausa
+desde: 14:00
+estado: abierto
+nivel: medio
+fila: medio-1
+dirige: marta
+proximo control: 15:35
+para cerrar: los programas grabados al aire y saber por qué el agente cambió los nombres
+
+[caso 3, momento 2]
+se sabe: un oyente oyó el corte a las 10:05, adentro del horario anotado
+estado: no es incidente
+
+[caso 4, momento 2]
+se sabe: soporte2 se creó con la cuenta ivan desde una dirección desconocida; Iván dice que no fue
+desde: 07:12
+estado: abierto
+nivel: medio
+fila: medio-2
+dirige: marta
+proximo control: 18:15
+para cerrar: que nadie más pueda usar ivan ni soporte2 y saber qué se hizo con las dos
+
+[caso 1, momento 3]
+se sabe: con la cuenta lucia se descargó la lista de oyentes, 212 personas con nombre y teléfono
+desde: 11:32; la descarga fue a las 11:40
+estado: abierto
+nivel: alto
+fila: alto-2
+dirige: marta
+proximo control: 14:00
+para cerrar: la cuenta recuperada, todo lo que se hizo con ella revisado y decidido qué se les dice a las 212 personas
+
+[caso 2, momento 3]
+se sabe: los programas grabados salen a su hora; el agente sigue en pausa
+desde: 14:00
+estado: abierto
+nivel: bajo
+fila: bajo-1
+dirige: marta
+proximo control: 20:00
+para cerrar: saber por qué el agente cambió los nombres y decidir en qué condiciones vuelve
+
+[caso 3, momento 3]
+se sabe: el cable se cambió, hubo un solo corte y no hay problemas desde entonces
+estado: no es incidente
+
+[caso 4, momento 3]
+se sabe: soporte2 suspendida y sesiones de ivan cerradas a las 18:05; no se sabe si alguien abrió la lista de oyentes antes de las 09:00
+desde: 07:12
+estado: abierto
+nivel: medio
+fila: medio-2
+dirige: marta
+proximo control: 19:40
+para cerrar: la clave de ivan cambiada, buscado en otra fuente qué pasó antes de las 09:00 y escrito lo que no se pueda saber
