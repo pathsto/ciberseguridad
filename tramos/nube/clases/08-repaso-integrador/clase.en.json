@@ -1,0 +1,77 @@
+{
+  "original": "e379bd15c431",
+  "titulo": "Review: a cloud you can check again",
+  "saber_antes": [
+    "Read a policy: who, what, on what and under which condition. It is class 2, and here it is used from the start.",
+    "The decisions from classes 1 to 7: who looks after what, permissions that are just enough, credentials that expire, closed files, a container's limits and the log. If you are missing one, the case has what was decided in writing.",
+    "Complete short Python functions: an `if`, a `for` over a dictionary and adding rows to a list.",
+    "Open a terminal, go into a folder and run a Python program."
+  ],
+  "entender": [
+    "Why a check has three outcomes and not two, and what happens if the third is missing.",
+    "Why a change can be fine, and why two changes that are fine separately can open something together.",
+    "What a check can't see even when it ends with no differences."
+  ],
+  "construir": {
+    "que": "A command that compares a cloud with what was decided and changes nothing; the report from before and the one from after; the list of changes you missed, with the reason; and a page with what stays in the provider's hands.",
+    "comprobar": "The lab tests your command with eighty clouds: with no changes, with some change or with a file missing; and checks that the corrected cloud meets what was decided even with the general block off. To know whether your command tells you when it couldn't look, run the case with `registro.json` taken out: it has to say “I could not check this” and not end well."
+  },
+  "objetivos": [
+    "Bring the decisions of several classes together in a check that can be repeated, with three results: same, different and I could not check this.",
+    "Decide whether a change stays or goes back, using the written request and what it breaks.",
+    "Find what is opened by the combination of two pieces that look fine separately.",
+    "Order the findings by what they leave within reach, fix them and run everything again.",
+    "Say what the check didn't see, and what has to be asked of the provider."
+  ],
+  "bibliografia": {
+    "owasp-iac": {
+      "para_que": "“Deploy” and “Runtime”: why what isn't recorded ends up drifting, and what to look at after applying a change. Read in part 1 of the practice."
+    },
+    "aws-publico": {
+      "para_que": "The paragraph that says that the general block doesn't change the policies or lists that were already there. It is the piece in reading 2."
+    },
+    "ms-responsabilidad": {
+      "para_que": "“Division of responsibility”, for the page in part 6: what stays with the provider."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It's all as we left it” (8 min)",
+      "texto": "Fictional case. On 1 March, the Red de Bibliotecas Populares Calafate, a network of community libraries, checked its whole cloud: permissions, credentials, files, the site's container and the log. Everything was as decided. Five weeks later, Celia Brizuela, who coordinates, asks whether it is still the same. Nahuel Ortiz, who looks after the systems, answers: “Yes, we've hardly touched anything. And what we touched, you approved”. What would you ask for in order to confirm it? Name three things you would compare, and with what. Can there be a problem even if every change is approved? What wouldn't you be able to know even by looking at everything? Answer without looking anything up. Keep your answer: you will go back over it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What was decided against what is there (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Same, different or couldn't be checked? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "A change isn't a fault (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Does it stay or go back? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Fix in order, and don't trust it too far (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What goes first and what wasn't seen? (5 min)"
+    },
+    "practica": {
+      "titulo": "Finding what moved (250 min)"
+    },
+    "error": {
+      "titulo": "The shelter's report (18 min)",
+      "pista": "For each statement, look for the line that supports it. If it is about a permission, look at the request's date. If it says something is fine, see whether it was looked at."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "A revised decision (15 min)"
+    }
+  }
+}

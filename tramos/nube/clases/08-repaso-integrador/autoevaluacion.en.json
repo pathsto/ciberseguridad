@@ -1,0 +1,56 @@
+{
+  "original": "edea15648f42",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A radio station checks its cloud. One policy uses `NotAction`, and its evaluator answers “I can't evaluate this”. The row expected “rejected”. To make the report shorter, someone proposes counting as “rejected” everything that isn't “allowed”. What would happen to that row?",
+      "opciones": [
+        "It would give “different”, and it would have to be looked into",
+        "It would still give “I could not check this”",
+        "It would give “same”, without anyone knowing whether it is true"
+      ],
+      "explicacion": "It would give “same”. What couldn't be read now counts as a rejection, and matches what was expected. The most likely mistake is the first: thinking that anything odd will always stand out. It only stands out in the rows that expect “allowed”. The policy may allow too much, and the report would say it is fine."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a gallery, the policy of the role `role/folletos` allows it to read, in every bucket, whatever has the tag `uso` set to `folleto` (leaflet). It was decided that it reads only the leaflets. Today, no file in another bucket has that tag. A request arrives: put it on a sales spreadsheet, so that it shows on an internal screen. What do you answer?",
+      "opciones": [
+        "That the policy has to be cut down to its bucket first",
+        "Yes: a tag describes the file, it doesn't give permissions",
+        "Yes, if the request has an end date"
+      ],
+      "explicacion": "The policy first. With the tag on, `role/folletos` starts reading the spreadsheet: those are the two pieces that come together. The most likely mistake is the second. A tag that appears in a condition decides who reads. The end date shortens the problem and doesn't avoid it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A choir finds four differences and fixes all four. To save time, it runs only those four rows again, and they come out the same. What may have gone unseen?",
+      "opciones": [
+        "Nothing: those were the ones that were wrong",
+        "That a fix changed another row",
+        "That the four change again tomorrow"
+      ],
+      "explicacion": "That a fix changed another row. A ban that is wider than necessary fixes its own row and cuts off work that was going fine. The most likely mistake is the first, because the rest was fine before: before the fix. The third is true of any check, a complete one too."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A publisher wants to know four things about its cloud storage. Which one does it have to ask the provider for, because it can't check it by looking at its configuration or by trying an access?",
+      "opciones": [
+        "Whether a manuscript can be opened without an account",
+        "Whether the log records reads of its contracts",
+        "Whether a disk that broke was destroyed",
+        "Whether the site's credential lasts one hour"
+      ],
+      "explicacion": "The one about the disk. It happens where the publisher can't go, and it will reach them as an answer, a contract or an auditor's report. The most likely mistake is the second option, because the provider keeps the logs. Whether they are recorded or not is an option of the account, and it can be tested: you read a file and look for that event."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. The program that puts together a union's newsletters can read, save and delete. In two months of the log there is no deletion. Someone proposes taking that permission away. What do you look at before deciding?",
+      "opciones": [
+        "Whether the program's written task includes deleting",
+        "Whether it deleted anything in the two months before",
+        "Whether there was any rejected deletion"
+      ],
+      "explicacion": "The task. It is from an earlier class: the log shows what was used, and there may be something that is done once a year. The most likely mistake is the second, which makes the count longer and doesn't change the question. If the task doesn't include deleting, the permission is taken away even if it was used."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. A chess club checks its cloud on 10 September. The command says: “Same: 30. Different: 3. Not checked: 1”. The different ones: (1) the general block is off; (2) the member spreadsheet reaches anyone; (3) the credential of `role/torneos` lasts 45 minutes and 60 were expected. Not checked: the container's limits, because the file is missing. In the policy of the members' bucket there is a line that allows `\"*\"` to read, and nobody knows when it is from. There are two requests, both approved and with no end date: T-5, “turn off the general block, to publish the games in another bucket”, and T-6, “let the credential of `role/torneos` last 45 minutes”. It was decided that nobody from outside reads the member spreadsheet. (a) For each different one, does it stay or go back? (b) How did the pieces come together in (2)? (c) In what order do you work, and why? (d) Someone turns the block on again and row (2) comes out the same. Is it fixed? (e) Write two sentences for the committee: one that holds up and one that doesn't, with what it is missing.",
+      "respuesta_modelo": "(a) (3) stays: T-6 is approved, says that and breaks nothing; what is expected is changed to 45. (2) goes back: no request authorises it. (1) has an approved request and, with the open line in place, breaks another decision. First that line is removed. Then the block can stay off, with what is expected updated, or be turned on again, letting whoever asked for it know. (b) The line that lets anyone read was already there, and the block was covering it. When it was turned off because of T-5, the line took effect. Whoever approved T-5 was looking at another bucket. (c) First the spreadsheet, because today anyone reaches people's data. Then, get the container's file, because it isn't known whether something is open there. Last, update the 45 minutes, which leaves nothing within reach. And run everything again. (d) No. It is covered. The line is still written, and the next person to turn the block off opens it again. It has to be removed. (e) This holds up: “On 10 September we found the member spreadsheet open to anyone and we closed it that day”. This doesn't: “Nobody read it”. What is missing is since when it was open and whether reads were being recorded during that time.",
+      "explicacion": "What people get wrong most is (d): the row comes out the same, and it looks like enough. To notice, you have to ask what it would give with the block off. In (a) it is easy to say that (1) is fine because it has a request, or that it is wrong because it opened something: the fourth question is missing, whether it breaks another decision. In (c), turning the block back on straight away as a cover, while the line is removed, is also a good answer. In (e), any sentence is fine that doesn't talk about the container as if it had been looked at."
+    }
+  }
+}
