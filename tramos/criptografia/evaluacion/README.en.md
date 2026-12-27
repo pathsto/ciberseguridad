@@ -1,5 +1,5 @@
 ---
-original: 00ec7779cf12
+original: 742a4f6b7255
 ---
 
 # Applied cryptography assessment
@@ -24,7 +24,7 @@ It covers classes 1 to 16.
 
 - **The project:** a backup channel for a fictional organization, with its design, its code, its test table and what it does not protect. You validate it with [`validar-proyecto.en.md`](validar-proyecto.en.md), and you decide whether it is done. It is not part of the rule.
 - **The final assessment, without help:** reading a short program with more than one fault, saying which promise each one breaks, writing before the fix the test that should fail, choosing tools for a new case, predicting what happens with a repeated nonce or an exposed key, and answering questions from two earlier stages. Those are the cases in this kit. You mark yourself: you run each test before and after the fix, compare with what you wrote and tick the [checklist](lista.md).
-- **The challenges:** the stage plan has four. They are not part of the rule and do not hold back anything that comes next.
+- **The challenges:** the stage has four. They are on the site and are optional. They are not part of the rule and do not hold back anything that comes next.
 
 ## The criteria
 
