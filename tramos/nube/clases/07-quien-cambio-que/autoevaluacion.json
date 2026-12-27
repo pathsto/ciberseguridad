@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En el registro de una orquesta, a las 20:14 figura `DeleteTrail`, que borra el registro, pedido por la sesión `soporte`. Trae `errorCode: AccessDenied`. A las 20:30 hay otros tres eventos. ¿Qué escribís en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que a las 20:14 se borró el registro",
+        "Que a las 20:14 se pidió borrarlo y se rechazó",
+        "Que después de las 20:14 no hay datos confiables"
+      ],
+      "correcta": 1,
+      "explicacion": "Se pidió y se rechazó. Lo dice `errorCode`, y los eventos de las 20:30 coinciden con eso. El error más probable es quedarse con el nombre del pedido. Igual vale la pena anotarlo: alguien quiso borrar el registro, y conviene preguntar por qué."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una editorial usa un proveedor que no anota lo que se abre sin cuenta. Encendió todas las lecturas que ofrece. Un manuscrito estuvo público un día y en el registro no hay ninguna lectura sin cuenta. ¿Qué cambia por haber encendido todo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada para esa pregunta: esas lecturas no se anotan nunca",
+        "Prueba que nadie de afuera lo leyó",
+        "Prueba que lo leyó solo gente de la editorial"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada para esa pregunta. Encender las lecturas sirve para las que ese proveedor anota, y las de alguien sin cuenta no están entre ellas. El error más probable es el segundo: «está todo encendido» suena a «se ve todo». Primero hay que saber qué deja afuera ese registro, y así funciona el de auditoría de Google."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Para encontrar cambios de política, Malena escribe una búsqueda y la prueba con un `PutBucketPolicy` que se cumplió. Aparece. ¿Cuál es la mejor prueba para sumar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Otro `PutBucketPolicy` cumplido, de otro depósito",
+        "Un `CreateBucket`, que crea un depósito",
+        "Un `PutBucketPolicy` rechazado"
+      ],
+      "correcta": 2,
+      "explicacion": "El rechazado. Comparte todo con el bueno menos el campo que decide: si la búsqueda mira solo el nombre, se nota. El error más probable es el segundo. Es un caso que no tiene que aparecer, y también lo dejaría afuera una búsqueda mal hecha, así que enseña poco. El primero repite el lado que ya probó."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un equipo guarda su registro con una retención de 90 días que nadie puede saltear. Alguien de sistemas concluye: «Listo, ya no nos pueden dejar sin registro». ¿Qué le falta mirar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se puede apagar, y desde ahí no se guarda nada",
+        "Que alguien con permiso puede borrar lo de ayer",
+        "Que la retención cambia lo que ya está escrito"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se puede apagar. La retención cuida lo guardado; lo que nunca se anotó no está en ningún lado. El error más probable es el segundo, que sería cierto con una retención que alguien pueda saltear, y esta no es así. Hace falta un aviso cuando alguien apaga el registro, que le llegue a otra persona."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un programa de una mutual tiene que leer `turnos` y no puede leer `diagnosticos`. En un mes de registro, con las lecturas de los dos encendidas, solo figuran lecturas de `turnos`. Alguien concluye que no tiene permiso sobre `diagnosticos`. ¿Está bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: si pudiera, en un mes lo habría usado",
+        "No: el registro muestra lo que se pidió, no lo que está permitido",
+        "Sí, porque las lecturas estaban encendidas"
+      ],
+      "correcta": 1,
+      "explicacion": "No. Que no haya usado un permiso no dice si lo tiene. El error más probable es el tercero: tener las lecturas encendidas permite decir que no figura ningún pedido, no que se habría rechazado. Es de clases anteriores: el permiso se comprueba leyendo la política y pidiendo lo que se tiene que rechazar."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Una radio recibe el registro de una mañana, de 8 a 13, en UTC. Tiene todos los pedidos de configuración; las lecturas de archivos no se anotan. Tres programas toman el rol `estudio` y cada uno pone su propio nombre como sesión. A las 9:02, `grilla` tomó el rol. A las 9:05, `assumed-role/estudio/grilla` pidió `PutBucketPolicy` sobre `radio-ejemplo-oyentes`, con una línea que abre todo a cualquiera; sin `errorCode`. A las 9:40, `user/ines` pidió `DeleteBucketPolicy` sobre el mismo depósito; `errorCode: AccessDenied`. A las 12:15, `user/ines` lo pidió otra vez; sin `errorCode`. A las 8 el depósito estaba cerrado. El bloqueo general está apagado y el depósito no tiene otras reglas. (a) ¿Entre qué horas estuvo abierto, y qué campos lo muestran? (b) Alguien dice: «`grilla` lo abrió porque Inés se lo pidió». Separá lo que se muestra de lo que no. (c) Alguien dice: «Inés recién intentó sacar esa política a las 12:15». ¿Qué veredicto le das? (d) ¿Se puede decir que nadie bajó la lista de oyentes? (e) ¿Qué dos cosas cambiarías para poder contestar la próxima vez, y qué costo tiene cada una?",
+      "respuesta_modelo": "(a) De las 9:05 a las 12:15. Lo muestran `eventTime`, `eventName` y `requestParameters` de los dos eventos, y que ninguno trae `errorCode`. El de las 9:40 no lo cerró: `errorCode` dice `AccessDenied`. (b) Que lo abrió la sesión `grilla` lo muestra `userIdentity.arn`, y el evento de las 9:02 dice que esa sesión la tomó el programa. Que Inés se lo haya pedido no se puede saber: ningún campo lo dice. (c) La contradice un campo: a las 9:40 Inés ya pidió borrar esa política y se lo rechazaron. (d) No. Las lecturas no se anotaban, así que el silencio no prueba nada. Tampoco se puede decir que alguien la bajó. (e) Encender las lecturas de ese depósito: cuesta por lo que se anota y guarda datos de quién leyó. Y hacer que el dato de quién pidió viaje con la sesión del programa, con la identidad de origen o con el número del pedido: hay que configurarlo, limitar qué valores se aceptan y cuidar el historial de pedidos.",
+      "explicacion": "Lo que más se falla es (a): contar el cierre a las 9:40, porque el pedido figura. En (c), quien busca solo los pedidos que se cumplieron no ve el primer intento, 35 minutos después de abrirse. Un pedido rechazado no cambia nada y también cuenta algo. Por qué no tenía permiso no se sabe. En (e) valen otras medidas si dicen qué pregunta contestan y qué cuestan, como un aviso cuando un depósito queda abierto: ese avisa antes, y no dice quién leyó."
+    }
+  ]
+}

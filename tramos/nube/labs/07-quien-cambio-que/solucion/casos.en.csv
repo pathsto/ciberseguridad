@@ -1,0 +1,6 @@
+search,event,predicted,why,explanation
+policy,r-06,appears,It changed the policy and has no errorCode,
+policy,r-10,doesn't appear,"It is the same request, rejected: it changed nothing",
+policy,r-15,doesn't appear,It read the policy and did not change it,
+switched off,r-01,appears,It left dataResources empty,
+switched off,r-08,doesn't appear,"It uses the same eventName, and turns the reads on",

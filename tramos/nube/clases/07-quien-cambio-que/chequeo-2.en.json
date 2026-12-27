@@ -1,0 +1,32 @@
+{
+  "original": "4cef72b41778",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a club, an agent changes permissions when someone asks it to by chat. In the log, the change appears with the session `agente-club`, and there is no `sourceIdentity`. They ask who at the club requested it. What do you answer?",
+      "opciones": [
+        "With this log it isn't known",
+        "Whoever administers the role the agent uses",
+        "Nobody: the agent acted on its own"
+      ],
+      "explicacion": "It isn't known with this log. It shows the agent, and nothing says who wrote to it, or even whether anyone did. The most likely mistake is the third: a missing name doesn't prove there was nobody. You would need the chat history, or for that information to travel with the session."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Two programs take the role `taller` and both use the session name `trabajo`. Both run on the same server, and each session lasts an hour. At 9:10 and at 9:12 each one took the role. At 9:30 a `trabajo` session deleted a file. `accessKeyId` is empty. Which one was it?",
+      "opciones": [
+        "The 9:12 one: it is the last to have taken the role",
+        "The 9:10 one: its session is the oldest",
+        "You can't decide between the two"
+      ],
+      "explicacion": "You can't. The role, the session name and the address are the same for both. The most likely mistake is the first: taking the role doesn't close the other one's session, and both still worked. With one session name per program it would be seen in the `arn`."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A team turns on `sourceIdentity` for its agent today. They want to know who asked for a change last week. Does it help them?",
+      "opciones": [
+        "Yes: the field is filled in on the saved events",
+        "No: it appears from the sessions opened with that information onwards",
+        "Yes, if the agent goes on using the same role"
+      ],
+      "explicacion": "No. The information is written when the role is taken and goes in that session's requests; it isn't added to what has already been recorded. The most likely mistake is believing that an improvement to the log also fixes the past. That is why it is best to decide it before you need it."
+    }
+  }
+}
