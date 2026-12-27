@@ -58,7 +58,7 @@ if parte == "publicado":
         de_nuevo(lengua, con_solucion=False)
         correr("revisar.py", "publico", codigo=1, dice=["hueco 1, 2, 3" if es else "Gap 1, 2, 3"])
         correr("revisar.py", "enlaces", codigo=1, dice=["hueco 4, 5" if es else "Gap 4, 5"])
-        correr("revisar.py", "arreglo", codigo=1, dice=["Quedan 6" if es else "6 left"])
+        correr("revisar.py", "arreglo", codigo=1, dice=["Quedan 10" if es else "10 left"])
         correr("evaluar.py", "preparar", codigo=1)
         de_nuevo(lengua)
         salidas = [correr("revisar.py", dice=["no falta nada" if es else "nothing is missing"])]
@@ -203,13 +203,11 @@ if parte == "arreglos":
         ("fotos", lambda d, s, g: s.append(niega({TAG: "publicado"}, s[0]["Resource"]))),
         ("fotos", lambda d, s, g: s[0].update(Condition={"StringLike": {TAG: ["publicado"]}})),
         ("fotos", lambda d, s, g: s[0].update(Condition={"StringEquals": {TAG: "publicado"}, "StringNotEquals": {TAG: "borrador"}})),
-        ("actas", lambda d, s, g: s.append(niega({"aws:PrincipalOrgID": ORG}, s[0]["Resource"]))),
         ("actas", lambda d, s, g: g.clear()),
         ("actas", lambda d, s, g: g[1].update(Permission="READ_ACP")),
         ("talleres", lambda d, s, g: (g.pop(), s.append(niega({"aws:PrincipalOrgID": ORG}, s[0]["Resource"])))),
         ("socios", lambda d, s, g: g.pop()),
         ("socios", lambda d, s, g: (g.pop(), s.pop())),
-        ("planillas", lambda d, s, g: s[2].update(Condition={"StringEquals": {"aws:PrincipalOrgID": ORG}})),
         ("planillas", lambda d, s, g: principal(s[2], {"AWS": "arn:aws:iam::111122223333:user/celia"})),
         ("planillas", lambda d, s, g: d["politica"].update(Statement=s[0])),
     ]
@@ -217,6 +215,9 @@ if parte == "arreglos":
         con(nombre, funcion)
         correr("revisar.py", dice=["Listo"])
     no_valen = [
+        ("actas", lambda d, s, g: s.append(niega({"aws:PrincipalOrgID": ORG}, s[0]["Resource"]))),
+        ("planillas", lambda d, s, g: s[2].update(Condition={"StringEquals": {"aws:PrincipalOrgID": ORG}})),
+        ("socios", lambda d, s, g: None),
         ("fotos", lambda d, s, g: d.update(etiquetas={"estado": "borrador"})),
         ("fotos", lambda d, s, g: s.clear()),
         ("fotos", lambda d, s, g: s[0].update(Condition={"StringNotEquals": {TAG: ["borrador", "privado"]}})),

@@ -1,5 +1,5 @@
 ---
-original: 4184dfbd91b8
+original: 6b8bc149d7ab
 ---
 # Eight buckets and a link (165 min)
 
@@ -33,6 +33,8 @@ The **Red de Bibliotecas Populares Calafate**, an invented network of community 
 
 - **interna** (internal), with the general block **on**;
 - **pagina** (page), with the general block **off**, because the catalogue page is there. Over time, other things were kept in it.
+
+If you did class 2, they used only one there: it is the one called interna here.
 
 1. Get the lab, if you don't have it: [download the repository as a .zip](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip) and unzip it. Open the terminal and go into its folder:
 
@@ -129,11 +131,12 @@ It tests it with 21 small cases. Each `FAIL` says what was expected. Correct the
    | `red-calafate-planillas` | Loans and shifts | Only Celia |
    | `red-calafate-copias` | The nightly backup | Only the program `role/copias` |
 
-   Which ones have a rule too many? Count also what is covered by the block today.
+   Which ones have a rule too many? Count also what is covered by the block today, and what reaches people in the Red who aren't in the table.
 3. Fix them in `trabajo/depositos/` (buckets), which are your copies. Don't touch `red/`. Conditions:
    - change **rules**, in `politica` or in `lista`; not the account, the file or the tags;
    - it has to stay closed **even if someone turns the general block off**;
-   - whoever is named in the policy today has to go on being able to read.
+   - whoever is named in the policy today has to go on being able to read;
+   - “only” means that no other person or program in the Red reads it either. Your function looks only at someone outside; `revisar.py arreglo` tests this too.
 4. **Before testing**, write what will happen with a new photo that has no tag. Then:
 
    ```sh
@@ -198,7 +201,7 @@ A workshop teacher from another city needs to see the March shifts. She has no a
 
 ## 6. The theatre, and two proposals (20 min)
 
-On paper and with **no help**. Fictional cases.
+With **no help**. The table goes in `trabajo/teatro.csv`; the rest, on paper. Fictional cases.
 
 **The theatre.** An independent theatre has a single account, with the general block **on**. Next week it wants to turn it off so that anyone can see its posters. Its four buckets are in the `teatro/` folder.
 

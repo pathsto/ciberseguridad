@@ -14,12 +14,12 @@ Para alguien de afuera cuentan las líneas donde `Principal` es `"*"`, que quier
 
 El depósito tiene además su propia lista. Ahí, `READ` deja ver los nombres de lo que hay adentro, no abrirlo.
 
-**3. El bloqueo general** (*Block Public Access*). Es un interruptor de la cuenta entera: mientras está prendido, lo que la política o la lista le abren al público no cuenta. En AWS son cuatro opciones; en esta clase, «prendido» quiere decir las cuatro.
+**3. El bloqueo general** (*Block Public Access*). Es un interruptor de la cuenta entera: mientras está prendido, lo que la política o la lista le abren al público no cuenta. En AWS son cuatro opciones; en esta clase, «prendido» quiere decir las cuatro. También se puede prender en un solo depósito. Acá usamos nada más el de la cuenta.
 
 ## En qué orden decidir
 
-1. ¿Algún `Deny` alcanza a quien pide? Entonces no le llega, aunque la lista lo abra.
-2. ¿Algo lo abre, en la política **o** en la lista? Con uno alcanza. Si nada lo abre, no le llega.
+1. ¿Algún `Deny` alcanza a quien pide? Entonces **está prohibido**: no le llega, aunque la lista lo abra.
+2. ¿Algo lo abre, en la política **o** en la lista? Con uno alcanza. Si nada lo abre, **no hay permiso**: no le llega.
 3. Si algo lo abre, ¿el bloqueo está prendido? Entonces hoy está tapado.
 
 ## Un caso resuelto

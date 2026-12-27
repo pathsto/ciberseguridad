@@ -114,16 +114,17 @@ def arreglo():
     print(t("Arreglo (trabajo/depositos/)", "Fix (trabajo/depositos/)"))
     antes = problemas
     afuera, coordina, celia, copias = None, "arn:aws:iam::444455556666:role/coordinacion", "arn:aws:iam::111122223333:user/celia", "arn:aws:iam::111122223333:role/copias"
+    otra = "arn:aws:iam::444455556666:role/voluntarios"
     nada, publicado, borrador = {}, {"estado": "publicado"}, {"estado": "borrador"}
     # Depósito, archivo (None: el del caso), etiquetas (None: las del caso), quién, si tiene que llegar.
     pruebas = [
         ("pagina", None, None, afuera, True), ("pagina", "nueva.html", nada, afuera, False),
         ("fotos", None, None, afuera, False), ("fotos", "feria/0461.jpg", publicado, afuera, True), ("fotos", "feria/0462.jpg", borrador, afuera, False), ("fotos", "feria/0463.jpg", nada, afuera, False),
-        ("actas", None, None, afuera, False), ("actas", None, None, coordina, True),
-        ("talleres", None, None, afuera, False), ("talleres", None, None, coordina, True),
-        ("socios", None, None, afuera, False), ("socios", None, None, coordina, True),
+        ("actas", None, None, afuera, False), ("actas", None, None, coordina, True), ("actas", None, None, otra, False),
+        ("talleres", None, None, afuera, False), ("talleres", None, None, coordina, True), ("talleres", None, None, otra, False),
+        ("socios", None, None, afuera, False), ("socios", None, None, coordina, True), ("socios", None, None, otra, False),
         ("boletin", None, None, afuera, False), ("boletin", None, None, coordina, True),
-        ("planillas", None, None, afuera, False), ("planillas", None, None, celia, True), ("planillas", "turnos/2027-03.csv", nada, afuera, False),
+        ("planillas", None, None, afuera, False), ("planillas", None, None, celia, True), ("planillas", None, None, copias, False), ("planillas", "turnos/2027-03.csv", nada, afuera, False),
         ("copias", None, None, afuera, False), ("copias", None, None, copias, True),
     ]
     rotos = set()

@@ -1,5 +1,5 @@
 ---
-original: dfa744bda5d1
+original: 4f711d91115c
 ---
 # Solution: eight buckets and a link
 
@@ -86,7 +86,7 @@ That shows it gets those cases right. It does **not** show that it decides like 
 
 ## 4. The fix
 
-There are **four** with a rule too many that opens today or would open without the block:
+There are **five** with a rule too many. Four open the file to someone outside, today or without the block. The fifth, `socios`, opens it to the whole Red:
 
 | Bucket | What to change |
 | --- | --- |
@@ -94,6 +94,7 @@ There are **four** with a rule too many that opens today or would open without t
 | `red-calafate-actas` | Remove the permission for `AuthenticatedUsers` from `lista` |
 | `red-calafate-talleres` | Remove the permission for `AllUsers` from `lista` |
 | `red-calafate-planillas` | Delete the line `PruebaDeLectura` |
+| `red-calafate-socios` | Remove the permission for `AllUsers` from `lista`. `AfueraNo` can stay |
 
 The condition for the photos ends up like this:
 
@@ -105,14 +106,14 @@ The condition for the photos ends up like this:
 }
 ```
 
-In `red-calafate-socios` the list also has a permission too many. Today `AfueraNo` stops it. If you removed it, that is fine: it is left with two defences instead of one. If you left it and wrote it down, that is valid too, because the instructions ask you to close what opens.
+In `red-calafate-socios`, `AfueraNo` stops whoever isn't in the organization. It doesn't reach someone in the Red, and the list gives `READ` to everyone: another person or program can read it, and it had to be only `role/coordinacion`. The function doesn't show it, because it answers for someone outside.
 
 ```text
 Fix (trabajo/depositos/)
-fine   the 19 requests give what the Red wants, also without the general block
+fine   the 23 requests give what the Red wants, also without the general block
 ```
 
-**Other ways that are valid.** Adding a `Deny` for what isn't published, or for whoever isn't in the organization, like `AfueraNo`. **What isn't enough:** giving the photo the tag `borrador`. It fixes that one, and the next one with no tag goes out all the same.
+**Other ways that are valid.** In `fotos`, adding a `Deny` for what isn't published. In `planillas`, leaving `PruebaDeLectura` only for Celia. **What isn't enough:** in `actas` or `talleres`, adding a `Deny` like `AfueraNo` and leaving the list: it closes to the outside, and stays open to the whole Red. Nor is giving the photo the tag `borrador`: it fixes that one, and the next one with no tag goes out all the same.
 
 **Turning on the block of the `pagina` account** closes the minutes, the workshops and the photos in one go, and the catalogue page as well. As a measure for the next hour it may do. To make it last, it is better to move everything that isn't published to the internal account: that way, whatever is kept there tomorrow has the block.
 

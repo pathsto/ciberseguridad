@@ -33,6 +33,8 @@ La **Red de Bibliotecas Populares Calafate**, inventada, guarda archivos en la n
 - **interna**, con el bloqueo general **prendido**;
 - **pagina**, con el bloqueo general **apagado**, porque ahí está la página del catálogo. Con el tiempo se guardaron otras cosas en ella.
 
+Si hiciste la clase 2, ahí usaban una sola: es la que acá se llama interna.
+
 1. Conseguí el laboratorio, si no lo tenés: [descargá el repositorio en un .zip](https://github.com/pathsto/ciberseguridad/archive/refs/heads/main.zip) y descomprimilo. Abrí la terminal y entrá en su carpeta:
 
    ```sh
@@ -116,11 +118,12 @@ Lo prueba con 21 casos chicos. Cada `FALLA` dice qué se esperaba. Corregí de a
    | `red-calafate-planillas` | Préstamos y turnos | Solo Celia |
    | `red-calafate-copias` | La copia nocturna | Solo el programa `role/copias` |
 
-   ¿Cuáles tienen una regla de más? Contá también lo que hoy está tapado por el bloqueo.
+   ¿Cuáles tienen una regla de más? Contá también lo que hoy está tapado por el bloqueo, y lo que le llega a gente de la Red que no figura en la tabla.
 3. Corregilos en `trabajo/depositos/`, que son tus copias. No toques `red/`. Condiciones:
    - cambiá **reglas**, en `politica` o en `lista`; no la cuenta, el archivo ni las etiquetas;
    - tiene que quedar cerrado **aunque alguien apague el bloqueo general**;
-   - quien hoy está nombrado en la política tiene que seguir pudiendo leer.
+   - quien hoy está nombrado en la política tiene que seguir pudiendo leer;
+   - «solo» quiere decir que tampoco lo lee otra persona u otro programa de la Red. Tu función mira nada más a alguien de afuera; `revisar.py arreglo` prueba también esto.
 4. **Antes de probar**, escribí qué va a pasar con una foto nueva sin etiqueta. Después:
 
    ```sh
@@ -185,7 +188,7 @@ Una tallerista de otra ciudad necesita ver los turnos de marzo. No tiene cuenta 
 
 ## 6. El teatro, y dos propuestas (20 min)
 
-En papel y **sin ayuda**. Casos ficticios.
+**Sin ayuda.** La tabla va en `trabajo/teatro.csv`; lo demás, en papel. Casos ficticios.
 
 **El teatro.** Un teatro independiente tiene una sola cuenta, con el bloqueo general **prendido**. La semana que viene lo quiere apagar para que cualquiera vea sus afiches. Sus cuatro depósitos están en la carpeta `teatro/`.
 

@@ -1,5 +1,5 @@
 {
-  "original": "a71fc1029dde",
+  "original": "66a49b1a3942",
   "titulo": "Who can see this file: exposed storage",
   "saber_antes": [
     "Read a JSON file and complete short Python functions: an `if`, a `for` and returning a value.",
@@ -14,7 +14,7 @@
   ],
   "construir": {
     "que": "A Python function that says who outside a file reaches and which rule decided it, the case's buckets fixed, and a signed URL that is rejected if it is altered, if it expires or if the key is retired.",
-    "comprobar": "The lab tests your functions with small cases and your fixed buckets with 19 requests, on both sides. To know whether it works, put `READ` for `AuthenticatedUsers` back in the minutes: that line has to fail. If it doesn't, you aren't testing whoever has just any account."
+    "comprobar": "The lab tests your functions with small cases and your fixed buckets with 23 requests, on both sides. To know whether it works, put `READ` for `AuthenticatedUsers` back in the minutes: two lines have to fail, the one for someone outside and the one for another identity in the Red. If they don't, you aren't testing whoever must not read."
   },
   "objetivos": [
     "Decide who outside a file reaches, putting together the policy, the access list and the general block.",
@@ -55,7 +55,7 @@
       "para_que": "The encryption the service does, and why you don't notice it when you ask for a file."
     },
     "aws-cifrado-kms": {
-      "para_que": "“Permissions”: with your own key you also need permission on the key."
+      "para_que": "“Permissions”: with a KMS key you also need permission on the key."
     },
     "python-hmac": {
       "para_que": "`hmac.new` and `hmac.compare_digest`, for gaps 4 and 5. The record links the Spanish edition; the practice links the English one."

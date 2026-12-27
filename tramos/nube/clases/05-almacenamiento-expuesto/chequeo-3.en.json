@@ -1,5 +1,5 @@
 {
-  "original": "38fee7c47869",
+  "original": "b04b14df253b",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. An accounting firm sends a client a signed URL to her balance sheet, which expires at 18:00. At 15:00, she pastes it in the company's group chat. At 16:00 someone in the group opens it, with no account with the provider. What happens?",
@@ -20,13 +20,13 @@
       "explicacion": "The signature doesn't match. It was calculated with the old date, and without the secret another one can't be made. The second is right that it is rejected, but not about why: the new date hasn't passed yet. If the date weren't signed, the change would work."
     },
     "c3-3": {
-      "enunciado": "Fictional case. The access list of `turnos.csv` (appointments) opens it to everyone. At a clinic they propose encrypting the disks with keys managed by the provider. What changes for someone outside who asks for the file?",
+      "enunciado": "Fictional case. The access list of `turnos.csv` (appointments) opens it to everyone. At a clinic they propose using the encryption the service comes with, which asks for no permission on the key. What changes for someone outside who asks for the file?",
       "opciones": [
         "They receive an unreadable file",
         "Nothing: they receive it just as before",
         "They are asked for the key to open it"
       ],
-      "explicacion": "Nothing. The service has the key and decrypts for whoever the rules let through. The most likely mistake is the first: it would be like that if someone took the disk. What has to be corrected is the list. With a key managed by the clinic, the request would also need permission on that key: there, another rule stops it."
+      "explicacion": "Nothing. The service has the key and decrypts for whoever the rules let through. The most likely mistake is the first: it would be like that if someone took the disk. What has to be corrected is the list. With a key that asks for its own permission, like the KMS ones in AWS, that permission would stop it, and it is another rule."
     }
   }
 }

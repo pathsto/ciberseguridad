@@ -16,7 +16,7 @@
   ],
   "construir": {
     "que": "Una función en Python que dice a quién de afuera le llega un archivo y qué regla lo decidió, los depósitos del caso corregidos, y un enlace firmado que se rechaza si lo alteran, si vence o si se retira la clave.",
-    "comprobar": "El laboratorio prueba tus funciones con casos chicos y tus depósitos corregidos con 19 pedidos, de los dos lados. Para saber si sirve, volvé a poner `READ` para `AuthenticatedUsers` en las actas: tiene que fallar ese renglón. Si no falla, no estás probando a quien tiene una cuenta cualquiera."
+    "comprobar": "El laboratorio prueba tus funciones con casos chicos y tus depósitos corregidos con 23 pedidos, de los dos lados. Para saber si sirve, volvé a poner `READ` para `AuthenticatedUsers` en las actas: tienen que fallar dos renglones, el de alguien de afuera y el de otra identidad de la Red. Si no fallan, no estás probando a quien no tiene que leer."
   },
   "objetivos": [
     "Decidir a quién de afuera le llega un archivo, juntando la política, la lista de acceso y el bloqueo general.",
@@ -80,7 +80,7 @@
     {
       "ref": "aws-cifrado-kms",
       "grupo": "base",
-      "para_que": "En inglés, «Permissions»: con una clave propia hace falta también permiso sobre la clave."
+      "para_que": "En inglés, «Permissions»: con una clave de KMS hace falta también permiso sobre la clave."
     },
     {
       "ref": "python-hmac",

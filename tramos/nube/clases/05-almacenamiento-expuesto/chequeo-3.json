@@ -26,7 +26,7 @@
     },
     {
       "id": "c3-3",
-      "enunciado": "Caso ficticio. La lista de acceso de `turnos.csv` lo abre a todos. En una clínica proponen cifrar los discos con claves que maneja el proveedor. ¿Qué cambia para alguien de afuera que pide el archivo?",
+      "enunciado": "Caso ficticio. La lista de acceso de `turnos.csv` lo abre a todos. En una clínica proponen usar el cifrado que el servicio trae puesto, que no pide ningún permiso sobre la clave. ¿Qué cambia para alguien de afuera que pide el archivo?",
       "tipo": "opcion",
       "opciones": [
         "Recibe un archivo ilegible",
@@ -34,7 +34,7 @@
         "Le piden la clave para abrirlo"
       ],
       "correcta": 1,
-      "explicacion": "Nada. El servicio tiene la clave y descifra para quien las reglas dejan pasar. El error más probable es el primero: así sería si alguien se llevara el disco. Lo que hay que corregir es la lista. Con una clave administrada por la clínica, el pedido necesitaría también permiso sobre esa clave: ahí frena otra regla."
+      "explicacion": "Nada. El servicio tiene la clave y descifra para quien las reglas dejan pasar. El error más probable es el primero: así sería si alguien se llevara el disco. Lo que hay que corregir es la lista. Con una clave que pide su propio permiso, como las de KMS en AWS, frenaría ese permiso, que es otra regla."
     }
   ]
 }

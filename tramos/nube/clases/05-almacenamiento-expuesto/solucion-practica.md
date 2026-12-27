@@ -83,7 +83,7 @@ Eso muestra que acierta en esos casos. **No muestra** que decida como AWS: no le
 
 ## 4. El arreglo
 
-Hay **cuatro** con una regla de más que hoy abre o abriría sin el bloqueo:
+Hay **cinco** con una regla de más. Cuatro le abren el archivo a alguien de afuera, hoy o sin el bloqueo. El quinto, `socios`, se lo abre a toda la Red:
 
 | Depósito | Qué cambiar |
 | --- | --- |
@@ -91,6 +91,7 @@ Hay **cuatro** con una regla de más que hoy abre o abriría sin el bloqueo:
 | `red-calafate-actas` | Sacar de `lista` el permiso para `AuthenticatedUsers` |
 | `red-calafate-talleres` | Sacar de `lista` el permiso para `AllUsers` |
 | `red-calafate-planillas` | Borrar la línea `PruebaDeLectura` |
+| `red-calafate-socios` | Sacar de `lista` el permiso para `AllUsers`. `AfueraNo` puede quedar |
 
 La condición de las fotos queda así:
 
@@ -102,14 +103,14 @@ La condición de las fotos queda así:
 }
 ```
 
-En `red-calafate-socios` la lista también tiene un permiso de más. Hoy lo frena `AfueraNo`. Si lo sacaste, está bien: queda con dos defensas en vez de una. Si lo dejaste y lo anotaste, también vale, porque la consigna pide cerrar lo que abre.
+En `red-calafate-socios`, `AfueraNo` frena a quien no es de la organización. A alguien de la Red no lo alcanza, y la lista le da `READ` a todos: lo puede leer otra persona u otro programa, y tenía que ser solo `role/coordinacion`. La función no lo muestra, porque contesta por alguien de afuera.
 
 ```text
 Arreglo (trabajo/depositos/)
-bien   los 19 pedidos dan lo que la Red quiere, también sin el bloqueo general
+bien   los 23 pedidos dan lo que la Red quiere, también sin el bloqueo general
 ```
 
-**Otras maneras que valen.** Sumar un `Deny` para lo que no está publicado, o para quien no es de la organización, como `AfueraNo`. **Lo que no alcanza:** ponerle la etiqueta `borrador` a la foto. Arregla esa, y la próxima sin etiqueta sale igual.
+**Otras maneras que valen.** En `fotos`, sumar un `Deny` para lo que no está publicado. En `planillas`, dejar `PruebaDeLectura` solo para Celia. **Lo que no alcanza:** en `actas` o `talleres`, sumar un `Deny` como `AfueraNo` y dejar la lista: cierra para afuera, y sigue abierto para toda la Red. Tampoco ponerle la etiqueta `borrador` a la foto: arregla esa, y la próxima sin etiqueta sale igual.
 
 **Prender el bloqueo de la cuenta `pagina`** cierra las actas, los talleres y las fotos de un golpe, y también la página del catálogo. Como medida para la próxima hora puede servir. Para que quede, conviene pasar a la cuenta interna todo lo que no se publica: así, lo que se guarde ahí mañana tiene el bloqueo.
 

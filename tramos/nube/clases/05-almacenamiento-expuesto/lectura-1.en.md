@@ -1,5 +1,5 @@
 ---
-original: 6792f5c1ea54
+original: 74ca9df312d0
 ---
 # All the rules that touch a file (8 min)
 
@@ -17,12 +17,12 @@ For someone outside, the lines that count are the ones where `Principal` is `"*"
 
 The bucket also has its own list. There, `READ` lets them see the names of what is inside, not open it.
 
-**3. The general block** (*Block Public Access*). It is a switch for the whole account: while it is on, whatever the policy or the list opens to the public doesn't count. In AWS it is four options; in this class, “on” means all four.
+**3. The general block** (*Block Public Access*). It is a switch for the whole account: while it is on, whatever the policy or the list opens to the public doesn't count. In AWS it is four options; in this class, “on” means all four. It can also be turned on for a single bucket. Here we use only the account's.
 
 ## In what order to decide
 
-1. Does any `Deny` reach whoever is asking? Then the file doesn't reach them, even if the list opens it.
-2. Does something open it, in the policy **or** in the list? One is enough. If nothing opens it, it doesn't reach them.
+1. Does any `Deny` reach whoever is asking? Then **it is forbidden**: the file doesn't reach them, even if the list opens it.
+2. Does something open it, in the policy **or** in the list? One is enough. If nothing opens it, **there is no permission**: it doesn't reach them.
 3. If something opens it, is the block on? Then today it is covered.
 
 ## A solved case
