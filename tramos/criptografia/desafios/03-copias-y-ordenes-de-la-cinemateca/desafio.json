@@ -1,0 +1,16 @@
+{
+  "id": "criptografia/desafio-03",
+  "titulo": "Decidir qué copias y qué órdenes se aceptan, y con qué claves",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "archivos": ["salidas.txt", "llegadas.json", "decidir.py", "envios.py"],
+  "clases": ["criptografia/09", "criptografia/10", "criptografia/11", "criptografia/12"],
+  "objetivos": [
+    "1. Cifrar solo para claves comprobadas y decir qué no muestra un cifrado sin errores (parte 1)",
+    "2. Decidir los doce envíos, con el dato que decide cada uno (parte 2)",
+    "3. Corregir el programa para que cumpla las seis reglas con cualquier envío (parte 3)",
+    "4. Decidir qué hacer con cada certificado y decir qué no dice un OK (parte 4)"
+  ],
+  "minutos": 150
+}
