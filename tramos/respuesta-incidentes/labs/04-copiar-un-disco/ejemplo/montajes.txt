@@ -1,0 +1,78 @@
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+kernel 7.0.0-1018-aws
+coreutils 9.7-3
+diffutils 1:3.10-4
+e2fsprogs 1.47.2-3+b12
+mount 2.41.5-0+deb13u1
+
+$ sha256sum trabajo/copia.img
+7f36a27e478a7e9725d3250c4aa7089095a5b8261bc13fd3db4349b930c104aa  trabajo/copia.img
+
+$ cp trabajo/copia.img trabajo/escribir.img
+$ disp=$(sudo losetup --find --show trabajo/escribir.img)
+$ echo "$disp"
+/dev/loop2
+$ sudo mount "$disp" trabajo/montaje
+$ ls trabajo/montaje/programacion
+domingo.txt
+jueves.txt
+lunes.txt
+martes.txt
+miercoles.txt
+sabado.txt
+ultimo-cambio.txt
+viernes.txt
+$ sudo umount trabajo/montaje
+$ sudo losetup --detach "$disp"
+$ sha256sum trabajo/escribir.img
+93816f1f68ebe1f7a0aa95d62e5718b74aa65fbbc5d71ac575a947a76f44f948  trabajo/escribir.img
+
+$ cp trabajo/copia.img trabajo/ro.img
+$ disp=$(sudo losetup --find --show trabajo/ro.img)
+$ echo "$disp"
+/dev/loop2
+$ sudo mount -o ro "$disp" trabajo/montaje
+$ ls trabajo/montaje/programacion
+domingo.txt
+jueves.txt
+lunes.txt
+martes.txt
+miercoles.txt
+sabado.txt
+ultimo-cambio.txt
+viernes.txt
+$ sudo umount trabajo/montaje
+$ sudo losetup --detach "$disp"
+$ sha256sum trabajo/ro.img
+ed7b60ea6419943ccf657dde5666d95ee552dca24c10f2e888d445cff408e56f  trabajo/ro.img
+
+$ cp trabajo/copia.img trabajo/noload.img
+$ disp=$(sudo losetup --read-only --find --show trabajo/noload.img)
+$ echo "$disp"
+/dev/loop2
+$ sudo mount -o ro,noload "$disp" trabajo/montaje
+$ ls trabajo/montaje/programacion
+domingo.txt
+jueves.txt
+lunes.txt
+martes.txt
+miercoles.txt
+sabado.txt
+viernes.txt
+$ sudo umount trabajo/montaje
+$ sudo losetup --detach "$disp"
+$ sha256sum trabajo/noload.img
+7f36a27e478a7e9725d3250c4aa7089095a5b8261bc13fd3db4349b930c104aa  trabajo/noload.img
+
+$ cp trabajo/copia.img trabajo/directo.img
+$ sudo mount -o ro trabajo/directo.img trabajo/montaje
+mount: /copia/lab/trabajo/montaje: cannot mount /dev/loop2 read-only.
+       dmesg(1) may have more information after failed mount system call.
+$ sudo dmesg | tail -n 5
+[ 1492.094553] loop2: detected capacity change from 0 to 32768
+[ 1492.096740] EXT4-fs (loop2): mounted filesystem 84c1cdf0-e2ea-4d33-aa27-b1a6760cbc8a ro without journal. Quota mode: none.
+[ 1492.098994] EXT4-fs (loop2): unmounting filesystem 84c1cdf0-e2ea-4d33-aa27-b1a6760cbc8a.
+[ 1492.141559] EXT4-fs (loop2): INFO: recovery required on readonly filesystem
+[ 1492.141565] EXT4-fs (loop2): write access unavailable, cannot proceed (try mounting with noload)
+$ sha256sum trabajo/directo.img
+7f36a27e478a7e9725d3250c4aa7089095a5b8261bc13fd3db4349b930c104aa  trabajo/directo.img

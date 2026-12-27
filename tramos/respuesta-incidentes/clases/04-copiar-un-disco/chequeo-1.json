@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Una computadora sospechosa está apagada. Alguien propone encenderla un minuto, copiar los documentos a un pendrive y volver a apagarla. ¿Qué problema tiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno, si no se abre ni se modifica ningún documento",
+        "Encenderla cambia el disco, y lo borrado queda afuera de la copia",
+        "Solo que tarda más que copiar el disco entero"
+      ],
+      "correcta": 1,
+      "explicacion": "Son dos problemas. Al arrancar, el sistema escribe por su cuenta: fechas, registros, temporales. Y copiar documentos deja afuera lo borrado y el espacio libre. La primera opción es la más tentadora, porque piensa en lo que hacés vos y se olvida de lo que hace el equipo. Copiar archivos sueltos suele tardar menos, no más."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un estudio de arquitectura calcularon el hash de un disco, lo copiaron y calcularon el hash de la copia. Los dos coinciden. ¿Qué falta para poder mostrar que copiar no cambió el original?",
+      "tipo": "opcion",
+      "opciones": [
+        "Calcular otra vez el hash del original",
+        "Calcular otra vez el hash de la copia",
+        "Nada: si los dos coinciden, ya está mostrado"
+      ],
+      "correcta": 0,
+      "explicacion": "Otra vez el del original. El primero se calculó antes de copiar, así que no puede decir qué pasó después. La copia puede ser perfecta y el original haber cambiado al terminar, por ejemplo si el escritorio lo montó. Repetir el de la copia muestra que la copia sigue igual, que es otra pregunta."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una clínica, el servidor de turnos no puede parar. Hace falta saber qué documentos guardó una sola persona en su carpeta. Nadie piensa en una sanción ni en un juicio. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Apagar el servidor y copiar el disco entero, porque siempre es lo más completo",
+        "Copiar el disco entero con el servidor en uso, así no se corta nada",
+        "Copiar esa carpeta archivo por archivo, y anotar qué no trae esa copia"
+      ],
+      "correcta": 2,
+      "explicacion": "La carpeta, con su límite anotado. Es el ejemplo del NIST: no se para un servidor que usa mucha gente por los archivos de una sola persona. El disco entero es más completo y acá cuesta demasiado. Copiarlo en uso parece un punto medio, pero cambia mientras se copia y no hay con qué comprobarlo. Si apareciera la posibilidad de un juicio, habría que volver a decidir."
+    }
+  ]
+}

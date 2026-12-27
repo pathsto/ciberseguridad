@@ -1,0 +1,29 @@
+$ cp trabajo/copia.img trabajo/completa.img
+$ debugfs -R "ls -p /programacion" trabajo/completa.img 2>/dev/null | cut -d / -f 6 | grep txt
+domingo.txt
+jueves.txt
+lunes.txt
+martes.txt
+miercoles.txt
+sabado.txt
+viernes.txt
+$ e2fsck -y -E journal_only trabajo/completa.img
+e2fsck 1.47.2 (1-Jan-2025)
+grilla: recovering journal
+$ debugfs -R "ls -p /programacion" trabajo/completa.img 2>/dev/null | cut -d / -f 6 | grep txt
+domingo.txt
+jueves.txt
+lunes.txt
+martes.txt
+miercoles.txt
+sabado.txt
+viernes.txt
+ultimo-cambio.txt
+$ debugfs -R "cat /programacion/ultimo-cambio.txt" trabajo/completa.img 2>/dev/null
+TOTORAL-PENDIENTE
+El domingo empieza a las 19:00.
+$ sha256sum trabajo/copia.img trabajo/completa.img
+7f36a27e478a7e9725d3250c4aa7089095a5b8261bc13fd3db4349b930c104aa  trabajo/copia.img
+0a969014267dad1ea636f0007ed8ba346b23302bdc17d72dd245c47041676158  trabajo/completa.img
+$ cmp -l trabajo/copia.img trabajo/completa.img | wc -l
+90

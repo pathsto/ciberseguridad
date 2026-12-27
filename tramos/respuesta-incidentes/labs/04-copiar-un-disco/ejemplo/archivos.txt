@@ -1,0 +1,27 @@
+$ mkdir trabajo/archivos
+$ debugfs -R "rdump /programacion /notas trabajo/archivos" trabajo/copia.img
+debugfs 1.47.2 (1-Jan-2025)
+$ ls -R trabajo/archivos
+trabajo/archivos:
+notas
+programacion
+
+trabajo/archivos/notas:
+equipo.txt
+
+trabajo/archivos/programacion:
+domingo.txt
+jueves.txt
+lunes.txt
+martes.txt
+miercoles.txt
+sabado.txt
+viernes.txt
+$ grep -a -o 'TOTORAL-[A-Z]*' trabajo/copia.img | sort | uniq -c
+      1 TOTORAL-BORRADA
+      1 TOTORAL-EQUIPO
+      7 TOTORAL-GRILLA
+      1 TOTORAL-PENDIENTE
+$ grep -r -h -o 'TOTORAL-[A-Z]*' trabajo/archivos | sort | uniq -c
+      1 TOTORAL-EQUIPO
+      7 TOTORAL-GRILLA

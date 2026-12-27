@@ -1,0 +1,32 @@
+{
+  "original": "bfc01dd1fce3",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A computer's disk was copied on Thursday. The three hashes match. What can be written in the report?",
+      "opciones": [
+        "That nobody altered that computer before Thursday",
+        "That the copy and the original had the same contents on Thursday",
+        "That what that disk's files say is true"
+      ],
+      "explicacion": "That they matched when they were computed. If someone changed something on Wednesday, the change is in the original and in the copy too, and the hashes match. The third option mixes two things: a file can be well copied and lie."
+    },
+    "c3-2": {
+      "enunciado": "Two copies of the same disk give hashes that look nothing alike. What does that say about how much changed?",
+      "opciones": [
+        "That a lot changed: otherwise, the hashes would look alike",
+        "That little changed, because the files are the same size",
+        "Nothing: to know how much, the bytes have to be compared"
+      ],
+      "explicacion": "Nothing. A single different byte already gives another number, with no likeness at all. Reading the likeness between two hashes as a measure is the most common mistake. The size says nothing either: any byte can be changed without the file growing by even one."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a plant nursery, `cmp -l` shows three different bytes between two copies of a disk. The first matches the hash of the original. What can be stated about the second?",
+      "opciones": [
+        "That it isn't a faithful copy, and in which three positions it differs",
+        "That it was damaged when copied, because they are very few bytes",
+        "That someone modified it, because errors change more bytes"
+      ],
+      "explicacion": "That it isn't faithful, and where. The other two choose a cause from the quantity, and three bytes can come from a fault or from someone's hand. Getting closer to the cause takes something else: what is in those positions, and who had that copy and when."
+    }
+  }
+}

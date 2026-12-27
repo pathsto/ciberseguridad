@@ -43,7 +43,7 @@
     },
     "rfc-3227": {
       "titulo": "RFC 3227: Guidelines for Evidence Collection and Archiving",
-      "por_que": "Classes 2 and 3. Read: §§2, 2.1, 2.2, 4 and 5. It gives an order of volatility and warns that shutting down early or using the machine’s own programs can destroy evidence. It is from 2002: the examples change, the criterion does not."
+      "por_que": "Classes 2, 3 and 4. Read: §§2, 2.1, 2.2, 4 and 5. It gives an order of volatility and warns that shutting down early or using the machine’s own programs can destroy evidence. It is from 2002: the examples change, the criterion does not."
     },
     "nist-forense": {
       "titulo": "SP 800-86: Guide to Integrating Forensic Techniques into Incident Response",
@@ -76,6 +76,22 @@
     "losetup-man": {
       "titulo": "losetup(8)",
       "por_que": "Class 4. Opened for the -r option, which sets up a read-only device from an image. Link only."
+    },
+    "ext4-guia": {
+      "titulo": "ext4 General Information",
+      "por_que": "Class 4. Read: the ro, norecovery/noload and data=ordered options. It says that ext4 completes the journal, and so writes, even when mounted read-only; that ro,noload prevents it, and what risk there is in skipping it. The page follows the latest kernel version, not Debian 13's. Link only."
+    },
+    "ext4-codigo": {
+      "titulo": "fs/ext4/super.c, Linux 6.12",
+      "por_que": "Class 4. Read: ext4_load_journal and the noload check in __ext4_fill_super. It shows when ext4 refuses to mount on a read-only device, with which message, and that noload isn't accepted for writing if there are pending changes. Link only."
+    },
+    "dd-man": {
+      "titulo": "dd(1)",
+      "por_que": "Class 4. Read: if=, of= and bs=. It is the program that copies the disk byte by byte. Link only."
+    },
+    "cmp-man": {
+      "titulo": "cmp(1)",
+      "por_que": "Class 4. Read: the -l option and the exit codes. It shows the position and the value of each different byte. Link only."
     },
     "mke2fs-man": {
       "titulo": "mke2fs(8)",

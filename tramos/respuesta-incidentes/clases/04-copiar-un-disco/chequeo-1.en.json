@@ -1,0 +1,32 @@
+{
+  "original": "01b1202b7b6f",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A suspicious computer is off. Someone proposes turning it on for a minute, copying the documents to a USB stick and switching it off again. What problem does that have?",
+      "opciones": [
+        "None, if no document is opened or modified",
+        "Turning it on changes the disk, and what was deleted is left out of the copy",
+        "Only that it takes longer than copying the whole disk"
+      ],
+      "explicacion": "There are two problems. On starting up, the system writes on its own: dates, logs, temporary files. And copying documents leaves out what was deleted and the free space. The first option is the most tempting, because it thinks about what you do and forgets what the machine does. Copying separate files usually takes less time, not more."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At an architecture studio they computed the hash of a disk, copied it and computed the hash of the copy. The two match. What is missing to be able to show that copying didn't change the original?",
+      "opciones": [
+        "Computing the hash of the original again",
+        "Computing the hash of the copy again",
+        "Nothing: if the two match, it has already been shown"
+      ],
+      "explicacion": "That of the original, again. The first was computed before copying, so it can't say what happened afterwards. The copy may be perfect and the original may have changed at the end, for example if the desktop mounted it. Repeating the copy's shows that the copy is still the same, which is another question."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a clinic, the appointments server can't stop. They need to know which documents a single person saved in their folder. Nobody has a sanction or a trial in mind. What is best?",
+      "opciones": [
+        "Switching off the server and copying the whole disk, because it is always the most complete",
+        "Copying the whole disk with the server in use, so nothing is interrupted",
+        "Copying that folder file by file, and noting what that copy doesn't bring"
+      ],
+      "explicacion": "The folder, with its limit noted. It is NIST's example: you don't take down a server many people use for one person's files. The whole disk is more complete and here it costs too much. Copying it while in use looks like a middle way, but it changes while it is being copied and there is nothing to check it against. If the possibility of a trial came up, it would have to be decided again."
+    }
+  }
+}

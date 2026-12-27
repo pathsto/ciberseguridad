@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. A la computadora de una pizzería se le cortó la corriente. Alguien monta una copia de su disco con la opción `ro`, sobre un dispositivo loop que permite escribir. No abre ningún archivo. ¿El hash de esa copia puede cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: ext4 puede completar lo que quedó pendiente",
+        "No: con `ro` nadie puede escribir en la copia",
+        "No: sin abrir archivos no hay nada que cambiar"
+      ],
+      "correcta": 0,
+      "explicacion": "Puede cambiar. `ro` frena a los programas, no a ext4, que al montar completa lo que quedó anotado en su journal. El error más común es leer «solo lectura» como una promesa sobre todo el sistema. Que nadie abra un archivo tampoco alcanza: la escritura ocurre al montar."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Montás una copia con cambios pendientes sobre un dispositivo de solo lectura, con `ro` y sin `noload`. `mount` contesta con un error y no muestra nada. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "La copia está dañada: hay que hacerla de nuevo",
+        "Falta permiso: hay que repetirlo como root",
+        "ext4 necesitaba escribir, no pudo y no montó"
+      ],
+      "correcta": 2,
+      "explicacion": "ext4 quiso completar lo pendiente y el dispositivo no lo dejó. El error es la protección haciendo su trabajo. Hacer otra copia da el mismo error, porque va a traer los mismos cambios pendientes. Root tampoco cambia nada: el dispositivo es de solo lectura para todos."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Con `ro,noload` montaste la copia de un equipo al que se le cortó la corriente. Un archivo que esperabas no aparece. ¿Qué anotás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ese archivo nunca existió en el equipo",
+        "Que no aparece sin completar el journal: puede estar pendiente",
+        "Que alguien borró ese archivo antes de que se cortara la corriente"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo que viste, y con qué opción. `noload` muestra el disco sin el último cambio, y ese archivo puede ser justo ese cambio. Las otras dos convierten «no lo veo así» en una historia. Para seguir se completa el journal en **otra** copia, descartable, y se mira ahí."
+    }
+  ]
+}

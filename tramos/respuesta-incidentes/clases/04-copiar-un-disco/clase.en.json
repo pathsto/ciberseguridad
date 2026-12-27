@@ -1,0 +1,91 @@
+{
+  "original": "5a89e57fb0e7",
+  "titulo": "Copying a disk without changing it",
+  "saber_antes": [
+    "Log in to a Linux virtual machine of your own and run commands in its terminal, also with `sudo`, as in the stage Computer architecture and operating systems. Anyone who can't use one works with saved output.",
+    "Know what a file, a folder and a byte are.",
+    "You don't need to have done another class of this stage. What a hash is, what mounting a disk is and what an incident log is are explained here."
+  ],
+  "entender": [
+    "What a copy of the whole disk brings that a file-by-file copy doesn't.",
+    "Why mounting a disk read-only may change it all the same, and what prevents it.",
+    "What a matching hash shows, what a different one shows and what neither of them shows."
+  ],
+  "construir": {
+    "que": "A complete copy of a small disk, with its record: program, times, three hashes and who made it. And a table of four ways of mounting it, with what changed in each one.",
+    "comprobar": "Compute the hash of the original again at the end: it has to be the one from the beginning. If a copy you mounted changed and you hadn't predicted it, your explanation of “read-only” was incomplete. Then compare the copy with another one that doesn't match: you have to be able to say how many bytes differ and where, without inventing who changed them."
+  },
+  "objetivos": [
+    "Copy a complete disk and show, with three hashes, that neither the original nor the copy changed.",
+    "Predict which ways of mounting an image change it, and explain why.",
+    "Compare an image with a file-by-file copy and say what is missing from the second.",
+    "Locate the different bytes between two copies and separate what that lets you state from what it doesn't.",
+    "Complete a record with which someone else can repeat and check the copy."
+  ],
+  "bibliografia": {
+    "nist-forense": {
+      "para_que": "§§4.2.1 and 4.2.2. The two ways of copying a disk, the write-blocker and the three hashes. It is read in part 1 of the practice. §4.1.3 explains what is left of a deleted file."
+    },
+    "mount-man": {
+      "para_que": "The `-r, --read-only` option. The warning that ext4 may write all the same, and how to prevent it. Also part 1."
+    },
+    "ext4-guia": {
+      "para_que": "The `ro` and `noload` options. What ext4 does with what is pending on mounting, and what risk there is in skipping it."
+    },
+    "ext4-codigo": {
+      "para_que": "The `ext4_load_journal` function. The error on mounting and its message come from there. You don't need to read it to do the class."
+    },
+    "losetup-man": {
+      "para_que": "The `-r` option. How a read-only device is set up from an image."
+    },
+    "dd-man": {
+      "para_que": "`if=`, `of=` and `bs=`. Where it reads from, where it writes and how much at a time."
+    },
+    "cmp-man": {
+      "para_que": "The `-l` option. It shows the position and the value of each different byte."
+    },
+    "rfc-3227": {
+      "para_que": "§4. What to note about custody and how to store the evidence once it has been collected."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The locksmith's computer (8 min)",
+      "texto": "Fictional case. At a locksmith's, someone used the orders computer to copy customer data. It is already off. Elsa wants to know what happened and leaves it with you for an afternoon, with another computer and an empty disk. In a month's time, a lawyer may ask whether you touched anything. How would you copy what is on that disk? What would you copy: some files, all of them or something more? What would you do to be able to show that you changed nothing? What won't you be able to show, even if you do everything right? Answer without looking anything up and explain why. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (6 min)"
+    },
+    "lectura": {
+      "titulo": "The whole disk, and not only the files (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What to copy, and how to show it (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Read-only isn't always read-only (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Who wrote? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What can be stated (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "The same, different and nothing more (5 min)"
+    },
+    "practica": {
+      "titulo": "The schedule computer's disk (175 min)"
+    },
+    "error": {
+      "titulo": "The report for Iván (20 min)",
+      "pista": "In each statement with “because” or with a colon, separate the fact from the conclusion. The fact may be true and the conclusion not follow from it. Look for the line that supports it."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (18 min)"
+    }
+  }
+}

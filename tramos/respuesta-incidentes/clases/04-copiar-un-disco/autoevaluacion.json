@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un club de ajedrez tiene una sola copia de un disco. Leandro la montó para escribir «solo un minuto», sin tocar ningún archivo. El original está guardado, y su hash es el de siempre. ¿Qué corresponde hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Seguir con esa copia, porque no se tocó ningún archivo",
+        "Hacer otra copia desde el original, comprobarla y anotar lo que pasó",
+        "Calcular el hash de esa copia y usarlo como nueva referencia"
+      ],
+      "correcta": 1,
+      "explicacion": "Otra copia, y anotarlo. Montar para escribir ya cambia datos del sistema de archivos, aunque nadie abra nada. Para esto se guardó el original. La tercera opción es la más peligrosa: con una referencia nueva todo vuelve a coincidir, y el cambio queda escondido."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una biblioteca calculó el hash de un disco original antes de copiarlo: termina en `…a41f`. La copia da `…a41f`. Un mes después, el original da `…77c0`, y la copia, `…a41f`. Acá van recortados; se compararon enteros. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "El original cambió, y la copia conserva lo de aquel día",
+        "La copia ya no sirve, porque dejó de coincidir con el original",
+        "La copia se hizo mal, y el error se notó recién ahora"
+      ],
+      "correcta": 0,
+      "explicacion": "Cambió el original. La copia sigue dando el hash que se anotó antes de copiar. La segunda opción toma al original como bueno por ser el original; lo que manda es la referencia anotada. La tercera no puede ser: la copia coincidía el primer día. Falta averiguar qué le pasó al original, y eso los hashes no lo dicen."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una productora hay dos imágenes del mismo equipo. Una se hizo con el equipo encendido y en uso; la otra, con el disco afuera, una hora después de apagarlo. Los hashes son distintos. ¿Qué lo explica sin suponer nada raro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el hash depende del programa con que se copió",
+        "Que una de las dos copias tiene que estar alterada",
+        "Que el disco siguió cambiando mientras el equipo estaba en uso"
+      ],
+      "correcta": 2,
+      "explicacion": "El propio uso. Un equipo encendido escribe sin parar, y apagarlo también escribe. No hace falta que alguien haya alterado una copia, aunque tampoco queda descartado. El hash depende del contenido, no del programa que lo copió: si los bytes son los mismos, da lo mismo."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Ofelia monta la imagen de un equipo apagado en orden, con `ro` y sobre un dispositivo que permite escribir. El hash no cambia. Propone usar siempre esa forma. ¿Qué le decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no alcanza: quizás no había nada pendiente",
+        "Que está bien: el hash igual muestra que `ro` protege la imagen",
+        "Que el hash está mal calculado, porque montar siempre escribe"
+      ],
+      "correcta": 0,
+      "explicacion": "Que probó el caso fácil. Si el equipo se apagó en orden, no quedó nada para completar, y ahí `ro` alcanza. Con un corte de corriente, la misma forma escribe. La segunda opción confunde «no cambió esta vez» con «no puede cambiar». Un dispositivo de solo lectura cubre los dos casos."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. A la computadora de una radio de barrio se le cortó la corriente. Tenés su disco afuera, sin montar, y otra computadora con lugar de sobra. Quieren saber dos cosas: si hay restos de un archivo que alguien borró, y qué se guardó en el último minuto. Escribí en orden qué hacés, con qué opciones montás y qué hash calculás en cada momento. Decí qué esperás ver con cada forma de montar. Después, escribí un resultado que te haría parar, y una cosa que ni con todo bien hecho vas a poder afirmar.",
+      "respuesta_modelo": "Calculo el hash del disco, lo copio entero con un bloqueador de escritura en el medio, calculo el hash de la copia y otra vez el del disco. Los tres tienen que coincidir. Guardo el original y anoto programa, versión, horas en UTC, hashes y quién lo hizo. Hago dos copias más a partir de la primera. En una preparo un dispositivo de solo lectura y monto con `ro,noload`: espero ver los archivos sin el último cambio, y el hash no cambia. La otra es descartable: la monto con `ro` en un dispositivo que permite escribir, para que se complete el journal. Ahí espero ver lo del último minuto que haya llegado a anotarse, y el hash cambia: lo escribo. Los restos del archivo borrado los busco en la imagen entera, no en la carpeta montada. Pararía si el segundo hash del original no fuera el primero: algo lo cambió. No voy a poder afirmar que el disco estaba intacto antes de copiarlo.",
+      "explicacion": "El error más probable es elegir una sola forma de montar para las dos preguntas. Sin completar el journal no se ve todo lo del último minuto; completándolo, la copia cambia. Con copias descartables se hacen las dos cosas. También vale completar el journal sin montar, con una herramienta que lo haga sobre una copia. Vale otro resultado para parar si muestra que algo cambió o que la copia no coincide. No vale completar el journal en el original ni en la única copia."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En una fábrica de velas, un programa manda datos de clientes a internet en este momento. El disco tarda dos horas en copiarse. Quien dirige pregunta por dónde empezar. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por copiar el disco: sin una imagen no se puede explicar qué pasó",
+        "Por apagar el equipo y copiar el disco, que es lo que se hace con toda evidencia",
+        "Por cortar la salida a la red; después lo de la memoria, y al final el disco"
+      ],
+      "correcta": 2,
+      "explicacion": "Primero frenar. El daño sigue y lo que sale no vuelve: dos horas de copia las pagan los clientes. Cortar la red deja el equipo encendido, y entonces se puede juntar lo que vive en la memoria antes de apagar. El disco va a seguir ahí. La segunda opción también frena, pero se lleva la memoria sin necesidad."
+    }
+  ]
+}

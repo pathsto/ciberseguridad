@@ -1,0 +1,55 @@
+{
+  "original": "e49ce06692f4",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A chess club has a single copy of a disk. Leandro mounted it for writing “just for a minute”, without touching any file. The original is stored away, and its hash is the same as ever. What should be done?",
+      "opciones": [
+        "Go on with that copy, because no file was touched",
+        "Make another copy from the original, check it and note what happened",
+        "Compute that copy's hash and use it as the new reference"
+      ],
+      "explicacion": "Another copy, and note it. Mounting for writing already changes the filesystem's data, even if nobody opens anything. This is what the original was kept for. The third option is the most dangerous: with a new reference everything matches again, and the change stays hidden."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A library computed the hash of an original disk before copying it: it ends in `…a41f`. The copy gives `…a41f`. A month later, the original gives `…77c0`, and the copy, `…a41f`. Here they are cut short; they were compared whole. What can be stated?",
+      "opciones": [
+        "The original changed, and the copy keeps what was there that day",
+        "The copy is no longer any use, because it stopped matching the original",
+        "The copy was made badly, and the error only showed now"
+      ],
+      "explicacion": "The original changed. The copy still gives the hash that was noted before copying. The second option takes the original as good because it is the original; what counts is the noted reference. The third can't be: the copy matched on the first day. What happened to the original remains to be found out, and the hashes don't say it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a production company there are two images of the same machine. One was made with the machine on and in use; the other, with the disk taken out, an hour after switching it off. The hashes are different. What explains it without assuming anything odd?",
+      "opciones": [
+        "That the hash depends on the program used to copy",
+        "That one of the two copies has to be altered",
+        "That the disk kept changing while the machine was in use"
+      ],
+      "explicacion": "The use itself. A machine that is on writes non-stop, and switching it off writes too. Nobody needs to have altered a copy, although that isn't ruled out either. The hash depends on the contents, not on the program that copied them: if the bytes are the same, it is the same."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Ofelia mounts the image of a machine that was shut down in order, with `ro` and on a device that allows writing. The hash doesn't change. Ofelia proposes always using that way. What do you say?",
+      "opciones": [
+        "That it isn't enough: maybe there was nothing pending",
+        "That it is fine: the matching hash shows that `ro` protects the image",
+        "That the hash is wrongly computed, because mounting always writes"
+      ],
+      "explicacion": "That the easy case was tested. If the machine was shut down in order, nothing was left to complete, and there `ro` is enough. With a power cut, the same way writes. The second option confuses “it didn't change this time” with “it can't change”. A read-only device covers both cases."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. The power was cut on a neighbourhood radio station's computer. You have its disk taken out, not mounted, and another computer with room to spare. They want to know two things: whether there are remains of a file someone deleted, and what was saved in the last minute. Write in order what you do, with which options you mount and which hash you compute at each moment. Say what you expect to see with each way of mounting. Then write a result that would make you stop, and one thing that you won't be able to state even if everything is done well.",
+      "respuesta_modelo": "I compute the disk's hash, copy it whole with a write-blocker in between, compute the copy's hash and the disk's again. All three have to match. I put the original away and note program, version, times in UTC, hashes and who did it. I make two more copies from the first. For one I set up a read-only device and mount with `ro,noload`: I expect to see the files without the last change, and the hash doesn't change. The other is a throwaway: I mount it with `ro` on a device that allows writing, so that the journal is completed. There I expect to see whatever from the last minute got to be noted, and the hash changes: I write that down. I look for the remains of the deleted file in the whole image, not in the mounted folder. I would stop if the original's second hash weren't the first: something changed it. I won't be able to state that the disk was intact before it was copied.",
+      "explicacion": "The most likely mistake is choosing a single way of mounting for both questions. Without completing the journal you don't see everything from the last minute; completing it, the copy changes. With throwaway copies you do both. Completing the journal without mounting is also valid, with a tool that does it on a copy. Another result that makes you stop is valid if it shows that something changed or that the copy doesn't match. Completing the journal in the original or in the only copy is not valid."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a candle factory, a program is sending customer data to the internet right now. The disk takes two hours to copy. Whoever is in charge asks where to start. What do you answer?",
+      "opciones": [
+        "By copying the disk: without an image you can't explain what happened",
+        "By switching the machine off and copying the disk, which is what is done with all evidence",
+        "By cutting the way out to the network; then what is in memory, and at the end the disk"
+      ],
+      "explicacion": "Stop it first. The damage goes on and what goes out doesn't come back: two hours of copying are paid for by the customers. Cutting the network leaves the machine on, and then what lives in memory can be collected before switching off. The disk will still be there. The second option stops it too, but takes the memory with it needlessly."
+    }
+  }
+}

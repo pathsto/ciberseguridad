@@ -1,0 +1,24 @@
+$ sha256sum trabajo/otra.img
+05ad346235f0385f9a0aa54c1ceab8d4c9a0ee85625c24f4ffb1bc3e8a0b6992  trabajo/otra.img
+$ cmp trabajo/copia.img trabajo/otra.img
+trabajo/copia.img trabajo/otra.img differ: byte 5435437, line 59
+$ cmp -l trabajo/copia.img trabajo/otra.img
+ 5435437  60  61
+14553238   0 227
+14555914   0 123
+14556316   0  47
+14556472   0   4
+$ cmp -l trabajo/copia.img trabajo/otra.img | wc -l
+5
+$ python3 disco.py donde 5435437
+posición 5435437: bloque 1327
+lo usa      /programacion/domingo.txt
+copia.img   «20:00 Tangos del domingo»
+otra.img    «21:00 Tangos del domingo»
+$ python3 disco.py donde 14556472
+posición 14556472: bloque 3553
+lo usa      ningún archivo: el bloque está libre
+copia.img   el byte vale 0
+otra.img    el byte vale 4
+$ sha256sum trabajo/original.img
+7f36a27e478a7e9725d3250c4aa7089095a5b8261bc13fd3db4349b930c104aa  trabajo/original.img
