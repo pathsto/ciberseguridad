@@ -1,0 +1,163 @@
+name: Validación
+
+# Prueba los laboratorios y los desafíos y, tras un push a main en el que pasó todo, avisa al sitio.
+#
+# Los pull requests pueden venir de forks y corren código ajeno: por eso
+# pull_request y no pull_request_target, sin secretos y con permiso de solo lectura.
+# main exige por nombre «JSON y lista de laboratorios» y «Lista de desafíos»:
+# si cambian, hay que cambiarlos también en la protección de la rama. Los dos corren siempre.
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# Un push nuevo a un pull request cancela su corrida anterior. En main cada corrida
+# tiene su propio grupo: no se cancela ninguna.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  contenido:
+    name: JSON y lista de laboratorios
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      pruebas: ${{ steps.buscar.outputs.pruebas }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # El commit de unión y sus padres, para comparar con la base del pull request.
+          fetch-depth: 2
+
+      - name: Leer todos los JSON
+        run: |
+          git ls-files -z '*.json' | xargs -0 -r node -e '
+            // Los nombres y los errores citan texto del pull request: van en una línea y sin
+            // la marca con la que GitHub Actions reconoce una orden.
+            const mostrar = (texto) => JSON.stringify(texto).replaceAll("##[", "# #[")
+            let fallas = 0
+            for (const archivo of process.argv.slice(1)) {
+              try {
+                JSON.parse(require("fs").readFileSync(archivo, "utf8"))
+                console.log("bien  " + mostrar(archivo))
+              } catch (e) {
+                fallas++
+                console.log("MAL   " + mostrar(archivo) + ": " + mostrar(e.message))
+              }
+            }
+            process.exit(fallas ? 1 : 0)
+          ' --
+
+      - name: Buscar laboratorios
+        id: buscar
+        if: ${{ !cancelled() }}
+        run: .github/elegir-pruebas.sh labs
+
+  laboratorio:
+    name: ${{ matrix.prueba.lab }} (${{ matrix.prueba.modo }})
+    needs: contenido
+    # Corre aunque falle un JSON; sin laboratorios para correr se saltea y el workflow termina bien.
+    if: ${{ !cancelled() && needs.contenido.outputs.pruebas != '' && needs.contenido.outputs.pruebas != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        prueba: ${{ fromJSON(needs.contenido.outputs.pruebas || '[]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Probar el laboratorio
+        env:
+          LAB: ${{ matrix.prueba.lab }}
+          MODO: ${{ matrix.prueba.modo }}
+        run: .github/probar-lab.sh "$LAB" "$MODO"
+
+  buscar:
+    name: Lista de desafíos
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      pruebas: ${{ steps.buscar.outputs.pruebas }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          # El commit de unión y sus padres, para comparar con la base del pull request.
+          fetch-depth: 2
+
+      - name: Buscar desafíos
+        id: buscar
+        run: .github/elegir-pruebas.sh desafios
+
+  desafio:
+    name: ${{ matrix.prueba.desafio }} (${{ matrix.prueba.modo }})
+    needs: buscar
+    # Sin desafíos para correr se saltea y el workflow termina bien.
+    if: ${{ needs.buscar.outputs.pruebas != '' && needs.buscar.outputs.pruebas != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        prueba: ${{ fromJSON(needs.buscar.outputs.pruebas || '[]') }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Controles del desafío
+        env:
+          DESAFIO: ${{ matrix.prueba.desafio }}
+          MODO: ${{ matrix.prueba.modo }}
+        run: |
+          if [[ $MODO == linux ]]; then
+            # Sin red: un espacio de nombres de red vacío, y adentro otra vez el usuario común.
+            # Cada sudo limpia el entorno: los dos tienen que dejar pasar GITHUB_RUN_ID, y solo
+            # esa variable. De ahí sale la semilla, igual en Docker y al relanzar la corrida.
+            aislado=(sudo --preserve-env=GITHUB_RUN_ID unshare --net -- sudo --preserve-env=GITHUB_RUN_ID -u "$(id -un)")
+            "${aislado[@]}" bash -c '
+              echo "usuario: $(id -un) ($(id -u))"
+              interfaces=$(echo $(tail -n +3 /proc/net/dev | cut -d: -f1))
+              echo "interfaces de red: $interfaces"
+              if [[ $interfaces != lo ]]; then echo "::error::Tiene que haber solo lo."; exit 1; fi
+              echo "variables:" $(compgen -e)
+              if [[ -z ${GITHUB_RUN_ID:-} ]]; then echo "::error::Falta GITHUB_RUN_ID."; exit 1; fi
+              # Solo vale el error de un espacio sin red: un puerto cerrado también falla, pero con red.
+              if error=$( (: < /dev/tcp/1.1.1.1/53) 2>&1); then echo "::error::Hay red."; exit 1; fi
+              if [[ $error != *"Network is unreachable"* ]]; then echo "::error::La prueba de red falló por otra causa: $error"; exit 1; fi
+              echo "sin salida a la red: ${error##*: }"
+            '
+            "${aislado[@]}" .github/probar-desafio.sh "$DESAFIO" "$MODO"
+          else
+            # Docker necesita red para construir la imagen; las instancias corren con --network none.
+            .github/probar-desafio.sh "$DESAFIO" "$MODO"
+          fi
+
+  avisar:
+    # Con este nombre se lo busca al relanzar (avisar-al-sitio.yml).
+    name: Rearmar pathsto.org
+    # Depende de todos los de arriba: uno nuevo va también acá.
+    needs: [contenido, laboratorio, buscar, desafio]
+    # Solo tras un push a main con todo en verde. Una matriz salteada vale si su lista salió vacía; un trabajo que
+    # falló, se canceló o se salteó por otra causa, no.
+    if: >-
+      ${{ !cancelled()
+      && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'pathsto/ciberseguridad'
+      && needs.contenido.result == 'success' && needs.buscar.result == 'success'
+      && (needs.laboratorio.result == 'success' || (needs.laboratorio.result == 'skipped' && needs.contenido.outputs.pruebas == '[]'))
+      && (needs.desafio.result == 'success' || (needs.desafio.result == 'skipped' && needs.buscar.outputs.pruebas == '[]')) }}
+    permissions:
+      actions: read
+      contents: read
+    uses: ./.github/workflows/avisar-al-sitio.yml
+    # El único trabajo que recibe el secreto.
+    secrets:
+      PATHSTO_DEPLOY_HOOK: ${{ secrets.PATHSTO_DEPLOY_HOOK }}
