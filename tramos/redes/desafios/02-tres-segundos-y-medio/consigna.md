@@ -1,15 +1,10 @@
-# Desafío 2 · Explicar con una captura, por IPv4 o por IPv6, por qué una conexión falla o se demora
+Recibís una captura, el registro de dos programas y seis afirmaciones de un informe. Completás los números que faltan, repartís la demora entre sus causas y decidís qué afirmaciones se sostienen.
 
-Cubre las clases 6 a 9 y se resuelve con lo visto hasta la 9.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 1, 2 y 3 usan la clase 9, y el intento por IPv6, la 6. Son para profundizar: podés saltearlos. De la parte 4, que es la del objetivo 4, hacé dos arreglos: las conexiones que se juntan y el aviso que `molinete` no recibe.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 1, 2 y 3 usan la clase 9, y el intento por IPv6, la 6. Son para profundizar: podés saltearlos. De la parte 4 hacé dos arreglos: las conexiones que se juntan y el aviso que `molinete` no recibe. Validá con «esencial».
-
-Recibís una captura, el registro de dos programas y seis afirmaciones de un informe. Completás los números que faltan, repartís la demora entre sus causas y decidís qué afirmaciones se sostienen. Lo validás con un agente o con la página para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: documentación.** Valen las clases 1 a 9, los manuales de los comandos y una calculadora. El asistente entra recién para validar.
+- **Ayuda permitida: documentación.** Valen las clases 1 a 9, los manuales de los comandos y una calculadora. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. Todo lo que hace falta está en esta página: no hay que instalar nada, abrir una terminal ni tener una cuenta.
-- **Cuánto lleva.** Entre una hora y una hora y media. Es una estimación: todavía no la medimos. Podés cortar entre una parte y otra, y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase 10 o con otro tramo aunque no lo hayas terminado.
+- **A tu ritmo.** Podés cortar entre una parte y otra, y no hay límite de intentos.
 
 ## El caso
 
@@ -128,40 +123,38 @@ El `41655` y el `41388` son de las cargas de ayer y de anteayer.
    - las conexiones que se juntan;
    - el aviso que el molinete no recibe.
 
-## Qué tenés que lograr
-
-1. **Sigo los números de secuencia:** los cuatro huecos y el segmento que faltó, con su cuenta.
-2. **Reparto la demora:** los cinco números salen de la captura, con un margen de 0,01 segundos, y muestro que la espera más larga no es de la red.
-3. **Digo lo que los datos sostienen y nada más:** las seis afirmaciones bien clasificadas, cada una con su razón.
-4. **Arreglo cada cosa donde está,** y digo qué observación mostraría que quedó.
-
 ## Qué entregás
 
 Un solo texto con las cuatro partes. No hace falta escribir código ni comandos: alcanza con decir qué hace distinto cada programa.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae las cuentas, las seis afirmaciones explicadas y varios arreglos que valen y otros que no.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado.**
-2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá el tuyo, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar las cuatro partes.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Va en el mismo orden que la consigna, y cada parte dice qué hace falta para que su objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **Un tiempo:** restá dos renglones de la captura.
+   - **Un número de secuencia:** sumá bytes. El SYN y el FIN ocupan uno cada uno.
+   - **Un arreglo:** buscá qué renglón de la captura o de `ss` cambiaría.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede restar mal dos tiempos, leer una causa que la captura no muestra o aprobar de más. No le creas sin mirar:
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuenta solo el objetivo 4, con sus dos arreglos. Lo decidís vos.
+
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
+
+- **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje. En la esencial, solo los dos arreglos de la parte 4.
+- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede restar mal dos tiempos, leer una causa que la captura no muestra o dar por logrado algo que no lo está. No le creas sin mirar:
 
 - Pedile el número de renglón que usó para decidir. Hacelo también cuando diga «logrado».
-- **Un tiempo** lo comprobás restando dos renglones de la captura.
-- **Un número de secuencia** lo comprobás sumando bytes. El SYN y el FIN ocupan uno cada uno.
+- Comprobá ese dato vos, como en el paso 3 de arriba.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
-
-### Sin un agente
-
-Usá [`comparar.md`](comparar.md). Trae las cuentas, las seis afirmaciones explicadas y varios arreglos que valen y otros que no. Alcanza para cerrar el desafío. Contiene la solución, así que abrilo cuando tengas tu trabajo terminado.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
 ## Si te trabás
 
@@ -171,6 +164,6 @@ Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «lograd
 - **Todas las afirmaciones te parecen falsas o todas ciertas.** Preguntate qué se vería en `boleteria` si la afirmación fuera falsa. Si se vería lo mismo, los datos no alcanzan.
 - **No sabés quién tiene que cerrar.** Volvé a la [lectura 3 de la clase 8](../../clases/08-tcp-abrir-y-cerrar/lectura-3.md).
 - **No sabés qué dice `0.0.0.0`.** Volvé a la [lectura 4 de la clase 6](../../clases/06-ipv6-en-la-misma-red/lectura-4.md).
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la parte en la que estás.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte en la que estás.
 
 > **Fuente:** el caso, la captura, los registros y el informe son propios. Que el SYN y el FIN ocupan un número, del §3.4 de [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html); las tres confirmaciones repetidas, del §3.2 de [RFC 5681](https://www.rfc-editor.org/rfc/rfc5681.html); el timeout que se duplica, del §5 de [RFC 6298](https://www.rfc-editor.org/rfc/rfc6298.html). Los 200 ms son los de Linux, de `tcp_rto_min_us` en la [documentación del kernel](https://docs.kernel.org/networking/ip-sysctl.html). Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2. Todo en inglés y solo como enlace.

@@ -1,19 +1,14 @@
 ---
-original: 96f4cfcf2ad9
+original: 8411eeab9639
 ---
 
-# Challenge 2 · Use a capture, over IPv4 or IPv6, to explain why a connection fails or is slow
+You get a capture, the logs of two programs and six statements from a report. You fill in the missing numbers, split the delay among its causes and decide which statements hold up.
 
-It covers classes 6 to 9 and can be solved with what you have seen up to class 9.
+**If you did only the essential classes, there is a shorter version.** Parts 1, 2 and 3 use class 9, and the IPv6 attempt, class 6. They are to go deeper: you can skip them. From part 4, which is the one for objective 4, do two fixes: the connections that pile up and the notice that `molinete` does not receive.
 
-**If you did only the essential classes, there is a shorter version.** Parts 1, 2 and 3 use class 9, and the IPv6 attempt, class 6. They are to go deeper: you can skip them. From part 4 do two fixes: the connections that pile up and the notice that `molinete` does not receive. Validate with “essential”.
-
-You get a capture, the logs of two programs and six statements from a report. You fill in the missing numbers, split the delay among its causes and decide which statements hold up. You validate it with an agent or with the page for comparison. You do not have to wait for anyone.
-
-- **Allowed help: documentation.** Classes 1 to 9, the command manuals and a calculator are fine. The assistant only comes in to validate.
+- **Allowed help: documentation.** Classes 1 to 9, the command manuals and a calculator are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. Everything you need is on this page: there is nothing to install, no terminal to open and no account to have.
-- **How long it takes.** Between an hour and an hour and a half. This is an estimate: we have not measured it yet. You can stop between one part and the next, and there is no limit on attempts.
-- **It does not block anything.** You can go on to class 10 or to another stage even if you have not finished it.
+- **At your own pace.** You can stop between one part and the next, and there is no limit on attempts.
 
 ## The case
 
@@ -132,40 +127,38 @@ FIN-WAIT-2   10.96.1.31:41902    10.96.2.25:7070      -
    - the connections that pile up;
    - the notice that `molinete` does not receive.
 
-## What you have to achieve
-
-1. **I follow the sequence numbers:** the four gaps and the segment that was missing, with their calculations.
-2. **I split the delay:** the five numbers come from the capture, within 0.01 seconds, and I show that the longest wait is not the network's.
-3. **I say what the data supports and nothing more:** the six statements classified correctly, each with its reason.
-4. **I fix each thing where it is,** and I say which observation would show that it worked.
-
 ## What you hand in
 
 A single text with the four parts. You do not need to write code or commands: saying what each program does differently is enough.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has the calculations, the six statements explained and several fixes that count and others that do not.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished.**
-2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste yours, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste the four parts again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** It follows the same order as the assignment, and each part says what its objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **A time:** subtract two lines of the capture.
+   - **A sequence number:** add up bytes. The SYN and the FIN take up one each.
+   - **A fix:** find which line of the capture or of `ss` would change.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can subtract two times incorrectly, read a cause that the capture does not show or approve too much. Do not believe it without looking:
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, only objective 4 counts, with its two fixes. You decide.
+
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
+
+- **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
+- **When it asks for your work,** paste all four parts in a single message. In the essential version, only the two fixes from part 4.
+- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can subtract two times incorrectly, read a cause that the capture does not show or call something achieved when it is not. Do not believe it without looking:
 
 - Ask it for the number of the line it used to decide. Do that when it says “achieved” too.
-- You check **a time** by subtracting two lines of the capture.
-- You check **a sequence number** by adding up bytes. The SYN and the FIN take up one each.
-- If it does not match what the agent said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
-
-### Without an agent
-
-Use [`comparar.en.md`](comparar.en.md). It has the calculations, the six statements explained and several fixes that count and others that do not. It is enough to complete the challenge. It contains the solution, so open it once your work is finished.
-
-## When it is complete
-
-You decide. It is complete when **all four objectives are “achieved”** and you have checked one fact for each. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
+- Check that fact yourself, as in step 3 above.
+- If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
 ## If you get stuck
 
@@ -175,6 +168,6 @@ You decide. It is complete when **all four objectives are “achieved”** and y
 - **All the statements look false to you, or all true.** Ask yourself what would be seen on `boleteria` if the statement were false. If it would look the same, the data is not enough.
 - **You do not know who has to close.** Go back to [reading 3 of class 8](../../clases/08-tcp-abrir-y-cerrar/lectura-3.en.md).
 - **You do not know what `0.0.0.0` says.** Go back to [reading 4 of class 6](../../clases/06-ipv6-en-la-misma-red/lectura-4.en.md).
-- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open `comparar.en.md` and read only the part you are on.
+- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open “Compare your solution” and read only the part you are on.
 
 > **Source:** the case, the capture, the logs and the report are our own. That the SYN and the FIN take up one number, from §3.4 of [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html); the three duplicate acknowledgments, from §3.2 of [RFC 5681](https://www.rfc-editor.org/rfc/rfc5681.html); the timeout that doubles, from §5 of [RFC 6298](https://www.rfc-editor.org/rfc/rfc6298.html). The 200 ms are the Linux value, from `tcp_rto_min_us` in the [kernel documentation](https://docs.kernel.org/networking/ip-sysctl.html). That a model can present something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2. All of it is linked only.

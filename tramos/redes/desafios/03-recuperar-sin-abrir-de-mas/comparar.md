@@ -1,8 +1,6 @@
-# Para comparar · Recuperar un servicio de la red sin permitir tráfico de más
+Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
-**Abrilo con tu trabajo terminado.** Contiene la solución. Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+**Si hiciste la versión esencial,** no cuentan la falla A, su arreglo ni la predicción a. Cada objetivo queda en «logrado» con lo demás.
 
 ## 1. Las fallas
 
@@ -102,12 +100,12 @@ El 16 pasa por `related`. Hoy, en esta red, casi no va a aparecer. Está en lo p
 
 El control muestra que hay un programa escuchando y que `horno` contesta por IPv6. Entonces el silencio desde `tienda` es de `r1`. Vale también ver en las dos interfaces de `r1` que el SYN entra y no sale. Hay que separar IPv4 de IPv6: si una de las dos anda, el navegador no muestra que la otra falla.
 
-**El objetivo 4 queda en «logrado»** con las dos horas exactas, c y d con quién contesta y por qué, y las pruebas con su control.
+**El objetivo 4 queda en «logrado»** con las dos horas exactas, c y d con quién contesta y por qué, y las pruebas: una por cada permiso, desde `tienda`, con IPv4 e IPv6 por separado, y una por IPv6 que falle, con su control.
 
 ## 5. Cómo seguir
 
-- **Los cuatro objetivos en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
+- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en las dos versiones; en la esencial, sin lo de DHCP. Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí esa parte y volvé a compararla. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
-- **Si un agente te dijo otra cosa,** pedile el paquete concreto y pasalo vos por la cadena.
+- **Si un asistente te dijo otra cosa,** pedile el paquete concreto y pasalo vos por la cadena.
 
 > **Fuente:** el caso, las reglas, los paquetes y las cuentas son propios; un programa suelto pasó los paquetes por la cadena de hoy y por la de esta página. No se cargó en ningún router. T1, del §4.4.5 de [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html); que el cliente compara el nombre que pidió con los del certificado, del §6 de [RFC 9525](https://www.rfc-editor.org/rfc/rfc9525.html); los avisos que IPv6 necesita, del §4.3.1 de [RFC 4890](https://www.rfc-editor.org/rfc/rfc4890.html). En inglés y solo como enlace.

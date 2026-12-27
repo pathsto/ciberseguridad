@@ -1,12 +1,10 @@
 ---
-original: 4697c665d789
+original: 914563eb3640
 ---
 
-# For comparison · Find out why two networks cannot communicate and repair the path
+It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
-**Open it once your work is finished.** It contains the solution. It follows the same order as the challenge: you can read one part and fix yours before going on to the next.
-
-It is for validating yourself without an agent. Also for reviewing what one told you.
+**If you did the essential version,** part 1 is enough.
 
 ## 1. The two frames
 
@@ -100,8 +98,8 @@ On Linux, the text `ping` shows for that notice is something like `Frag needed a
 
 ## 5. What to do next
 
-- **All four objectives “achieved”:** the challenge is complete. Keep your work.
+- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and objective 1 in the essential one. Keep your work.
 - **One of them “not yet”:** fix that part and compare it again. If you had to copy the solution, close it and write it again another day, without looking.
-- **If an agent told you something else,** ask it for the path machine by machine and compare each row with the tables in the challenge.
+- **If an assistant told you something else,** ask it for the path machine by machine and compare each row with the tables in the challenge.
 
 > **Source:** the case, the tables and the calculations are our own; the rows in part 4 were checked by a standalone program that applies the rules of classes 2, 4 and 5. The network was not set up. The notices, from [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html); the one that says it does not fit and its MTU, from §4 of [RFC 1191](https://www.rfc-editor.org/rfc/rfc1191.html); the text of `ping`, from its [code](https://github.com/iputils/iputils/blob/20250605/ping/ping.c). Linked only.

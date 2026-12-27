@@ -1,8 +1,6 @@
-# Para comparar · Explicar con una captura por qué una conexión falla o se demora
+Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
-**Abrilo con tu trabajo terminado.** Contiene la solución. Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+**Si hiciste la versión esencial,** andá directo a la parte 4 y mirá las conexiones que se juntan y el aviso.
 
 ## 1. Los huecos
 
@@ -77,12 +75,12 @@ Estos no cumplen:
 
 Que no aparezca el renglón 27 es distinto de lo de hoy, y con eso alcanza acá. No prueba que el programa haya usado el aviso: UDP no confirma nada. Por eso conviene que el molinete conteste.
 
-**El objetivo 4 queda en «logrado»** con los tres arreglos en su equipo y una observación para cada uno.
+**El objetivo 4 queda en «logrado»** con los tres arreglos en su equipo y una observación para cada uno. En la versión esencial son dos: el del intento por IPv6 no cuenta.
 
 ## 5. Cómo seguir
 
-- **Los cuatro objetivos en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
+- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 4, con dos arreglos, en la esencial. Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí esa parte y volvé a compararla. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
-- **Si un agente te dijo otra cosa,** pedile el renglón y hacé vos la resta o la suma.
+- **Si un asistente te dijo otra cosa,** pedile el renglón y hacé vos la resta o la suma.
 
 > **Fuente:** el caso, la captura y las cuentas son propios; un programa suelto comprobó que las restas coincidan con la captura. No se tomó en ninguna red. Qué quiere decir `CLOSE-WAIT`, del §3.3.2 de [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html); el aviso de puerto inalcanzable, de [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html). En inglés y solo como enlace.

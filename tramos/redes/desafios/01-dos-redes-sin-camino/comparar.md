@@ -1,8 +1,6 @@
-# Para comparar · Encontrar por qué dos redes no se comunican y reparar el camino
+Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
-**Abrilo con tu trabajo terminado.** Contiene la solución. Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+**Si hiciste la versión esencial,** te alcanza con la parte 1.
 
 ## 1. Las dos tramas
 
@@ -96,8 +94,8 @@ En Linux, el texto que muestra `ping` para ese aviso es parecido a `Frag needed 
 
 ## 5. Cómo seguir
 
-- **Los cuatro objetivos en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
+- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 1 en la esencial. Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí esa parte y volvé a compararla. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
-- **Si un agente te dijo otra cosa,** pedile el recorrido equipo por equipo y compará cada fila con las tablas de la consigna.
+- **Si un asistente te dijo otra cosa,** pedile el recorrido equipo por equipo y compará cada fila con las tablas de la consigna.
 
 > **Fuente:** el caso, las tablas y las cuentas son propios; las filas de la parte 4 las comprobó un programa suelto que aplica las reglas de las clases 2, 4 y 5. No se armó la red. Los avisos, de [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html); el que dice que no entra y su MTU, del §4 de [RFC 1191](https://www.rfc-editor.org/rfc/rfc1191.html); el texto de `ping`, de su [código](https://github.com/iputils/iputils/blob/20250605/ping/ping.c). En inglés y solo como enlace.

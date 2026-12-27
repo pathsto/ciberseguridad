@@ -1,12 +1,10 @@
 ---
-original: 9658e472cdf7
+original: 9152008f4a9a
 ---
 
-# For comparison · Use a capture to explain why a connection fails or is slow
+It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
-**Open it once your work is finished.** It contains the solution. It follows the same order as the challenge: you can read one part and fix yours before going on to the next.
-
-It is for validating yourself without an agent. Also for reviewing what one told you.
+**If you did the essential version,** go straight to part 4 and look at the connections that pile up and the notice.
 
 ## 1. The gaps
 
@@ -81,12 +79,12 @@ These do not work:
 
 Line 27 not appearing is different from what is seen today, and here that is enough. It does not prove that the program used the notice: UDP does not acknowledge anything. That is why it is a good idea for `molinete` to reply.
 
-**Objective 4 is “achieved”** with the three fixes on the right machine and an observation for each.
+**Objective 4 is “achieved”** with the three fixes on the right machine and an observation for each. In the essential version there are two: the one for the IPv6 attempt does not count.
 
 ## 5. What to do next
 
-- **All four objectives “achieved”:** the challenge is complete. Keep your work.
+- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and objective 4, with two fixes, in the essential one. Keep your work.
 - **One of them “not yet”:** fix that part and compare it again. If you had to copy the solution, close it and write it again another day, without looking.
-- **If an agent told you something else,** ask it for the line and do the subtraction or the addition yourself.
+- **If an assistant told you something else,** ask it for the line and do the subtraction or the addition yourself.
 
 > **Source:** the case, the capture and the calculations are our own; a standalone program checked that the subtractions match the capture. It was not taken on any network. What `CLOSE-WAIT` means, from §3.3.2 of [RFC 9293](https://www.rfc-editor.org/rfc/rfc9293.html); the port unreachable notice, from [RFC 792](https://www.rfc-editor.org/rfc/rfc792.html). Linked only.
