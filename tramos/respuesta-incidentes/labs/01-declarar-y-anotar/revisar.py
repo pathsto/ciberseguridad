@@ -142,7 +142,7 @@ def filas():
 
 # --- bitácora ---
 
-NO_CONSTA = (r"\bno consta\b|\bsin motivo\b|\bno (lo |se )?(dice|dijo|explica|explico)\b|^no se sabe\W*$|^no se sabe\W* (nadie|ningun|el chat|el mensaje|marta)\b"
+NO_CONSTA = (r"\bno consta\b|\bsin motivo\b|\bnadie (lo )?(dijo|explico)\b|\bnobody said\b|\bno (lo |se )?(dice|dijo|explica|explico)\b|^no se sabe\W*$|^no se sabe\W* (nadie|ningun|el chat|el mensaje|marta)\b"
              r"|\bnot (stated|given|said|recorded)\b|\bno reason\b|\b(did|does) ?n.t say\b|^not known\W*$")
 # Quién dice que algo ya está hecho. Los demás mensajes piden, anuncian, cuentan o preguntan.
 HECHAS = {"m08", "m09", "m10", "m12", "m14", "m20", "m22", "m23"}
@@ -289,6 +289,9 @@ def bitacora():
     for f in vigentes:
         if f["tipo"] == "decision" and re.search(NO_CONSTA, simple(f["motivo"])) and "m11" not in f["mensajes"]:
             mira(f"entrada {f['numero']}: ¿seguro que ningún mensaje da el motivo?", f"entry {f['numero']}: are you sure no message gives the reason?")
+        if f["tipo"] == "hecho" and f["mensajes"] and f["mensajes"] <= ANUNCIOS:
+            mira(f"entrada {f['numero']}: ese mensaje pide o anuncia algo. ¿Tu frase dice que ya está hecho?",
+                 f"entry {f['numero']}: that message asks for or announces something. Does your sentence say it is already done?")
         if f["tipo"] == "hecho" and f["mensajes"] == {"m23"} and f["hecho"].strftime("%H:%M") != "11:12":
             mira(f"entrada {f['numero']}: ¿a qué hora fue la descarga?", f"entry {f['numero']}: at what time was the download?")
     if not fallas:
@@ -301,21 +304,30 @@ def bitacora():
 # --- respuestas ---
 
 CLAVES = r"clave|contrasena|password|sesion|session"
-NO_COPIA = r"\bno\b|\bnadie\b|\bnobody\b|\bnot\b|\bno one\b|pendiente|pending|\bsin\b"
+NO_COPIA = r"n['’]t\b|\bfalta\b|\bno\b|\bnadie\b|\bnobody\b|\bnot\b|\bno one\b|pendiente|pending|\bsin\b"
+
+# La respuesta 5, con otras palabras: «nadie lo dijo», «it isn't stated».
+SIN_MOTIVO = (NO_CONSTA + r"|\b(no|nadie|ningun\w*)\b[^,.;]{0,25}\b(dice|dijo|dio|da|explica|figura|aparece|trae|anotado|sabe)\b"
+              r"|\bno hay\b[^,.;]{0,15}\b(motivo|razon|explicacion)\b|\bdesconocid"
+              r"|(\b(not|no|nobody|none|never)\b|n['’]t\b)[^,.;]{0,25}\b(stated|given|give|gave|said|say|says|recorded|known|reason|written)\b|\bunknown\b|\bgave none\b")
 
 
 def correcta(n, r):
     if n == 1:
-        return "11:20" in r and "11:35" not in r
+        # Puede nombrar las 11:35 si dice que no es esa: «11:20. El de las 11:35 es el segundo»
+        descarta = (r"\b(no|not)\b[^\d,.;]*11:35|11:35[^\d]*\b(segundo|second)\b|\b(segundo|second)\b[^\d]*11:35")
+        return "11:20" in r and ("11:35" not in r or bool(re.search(descarta, r)))
     if n == 2:
         orden = re.findall(r"marta|ivan|lucia", r)
-        return orden[:2] == ["marta", "ivan"] or bool(re.search(r"12:40\D*marta", r) and re.search(r"13:05\D*ivan", r))
+        if re.search(r"marta\D*13:05\D*ivan\D*12:40|13:05\D*marta\D*12:40\D*ivan", r):
+            return False
+        return orden[:2] == ["marta", "ivan"] or bool(re.search(r"12:40\D*marta|marta\D*12:40", r) and re.search(r"13:05\D*ivan|ivan\D*13:05", r))
     if n == 3:
         return "alto-2" in r
     if n == 4:
-        return bool(re.search(NO_COPIA, r))
+        return bool(re.search(NO_COPIA, r)) and not re.match(r"(si|yes)\b(?!.*(falta|pendiente|pending))", r)
     if n == 5:
-        return bool(re.search(NO_CONSTA, r))
+        return bool(re.search(NO_CONSTA, r)) or bool(re.search(SIN_MOTIVO, r)) and not re.match(r"(porque|para|por|because|so|to)\b", r)
     if n == 6:
         return "12:03" in r
     if n == 7:

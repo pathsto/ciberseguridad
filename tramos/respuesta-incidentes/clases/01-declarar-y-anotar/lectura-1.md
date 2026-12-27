@@ -29,9 +29,9 @@ Una **tabla de niveles** se escribe en frío, antes de tener un caso. Cada fila 
 
 | Nivel | Fila | Qué está afectado | Se suma | Autoriza un corte | Se revisa |
 | --- | --- | --- | --- | --- | --- |
-| Alto | alto-1 | Hoy no se puede vender ni entrar a la sala | Los dos | Elsa | Cada 30 minutos |
-| | alto-2 | Está comprobado que alguien copió datos de quienes compraron | Los dos | Elsa | Cada 30 minutos |
-| Medio | medio-1 | Se vende, pero con errores que alguien va a tener que arreglar | Bruno | Elsa | Cada hora |
+| Alto | alto-1 | Hoy no se puede vender ni entrar a la sala | Los dos | Elsa; si no puede, Bruno | Cada 30 minutos |
+| | alto-2 | Está comprobado que alguien copió datos de quienes compraron | Los dos | Elsa; si no puede, Bruno | Cada 30 minutos |
+| Medio | medio-1 | Se vende, pero con errores que alguien va a tener que arreglar | Bruno | Elsa; si no puede, Bruno | Cada hora |
 | Bajo | bajo-1 | Algo anda mal y no toca ventas ni datos | Bruno | No hace falta | Cada 4 horas |
 
 A las 15:10 aparecen once entradas vendidas dos veces. Las ventas siguen. Nadie sabe por qué pasa, y no hay ningún trabajo anotado. La declaración queda así:

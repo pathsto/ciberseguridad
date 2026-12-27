@@ -1,5 +1,5 @@
 ---
-original: fb235eaa34fe
+original: 97df83eac39e
 ---
 # Solution: four cases and thirty messages
 
@@ -98,7 +98,7 @@ numero,hora_hecho,hora_anotado,quien,tipo,que,motivo,evidencia,corrige
 - **The action nobody did:** m05. Entry 4 logs it as a decision, and entry 21, as a fact: nobody copied the log. m30 announces it again, so entry 22 is a decision too.
 - **The fact reported late:** m18. The call was at 12:03 and became known at 12:33: entry 14.
 - **The decision without a reason:** m11. In entry 8 the reason is `no consta`. You may suspect the form had something to do with it, but nobody said so.
-- **The two that contradict each other:** m14 and m15. Both go in, and so does the question in m16. Entry 16 corrects entry 11, which is the one that was wrong.
+- **The two that contradict each other:** m14 and m15. Both go in, and so does the question in m16. Entry 16 corrects entry 11, which is the one that was wrong. That same entry answers the question in 12. As “corrige” takes a single number, closing it takes another entry with a 12.
 
 The download of the list, entry 18, also became known late: it was at 11:12, before the first email.
 
@@ -144,7 +144,7 @@ Raúl can also lead by phone. **Olga can't**, even though she chairs the coopera
 | 7 | 14:31 | 14:31 | raul | accion | Changed the price. The earlier attempt was never completed | r5 | |
 | 8 | 14:33 | 14:33 | nina | hecho | The price looks right on the screen | r6 | |
 
-Entry 5 corrects entry 1: the price hasn't been wrong “since 13:40”, but since 13:30 at least. In entry 4 you can also give as the reason that the price is wrong, if you cite entry 1 or the case it comes from.
+Entry 5 corrects entry 1: the price hasn't been wrong “since 13:40”, but since 13:30 at least. In entry 4 you can also give as the reason that the price is wrong, if you cite entry 1 or the case it comes from. r5 can also go in two entries: a fact, that the first attempt wasn't made, and an action, the change.
 
 **C.** For example: who used the account `olga`; how many trips were charged wrongly; the exact time it started; whether anything else was changed with that account.
 

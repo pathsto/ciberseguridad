@@ -1,11 +1,11 @@
 ---
-original: 39f3180fbc58
+original: 8fd920cb012b
 ---
 # Four cases and thirty messages
 
 Fictional case. Radio Comunitaria Totoral is run by three people and an AI agent. You practise declaring an incident and keeping its log. Everything reads local files: the network isn't used and your computer isn't looked at.
 
-You need Python 3.9 or later. Nothing is installed and no accounts or special permissions are needed. CI tests it on Ubuntu 24.04. It hasn't been tested on Windows or macOS.
+You need Python 3.9 or later. Nothing is installed and no accounts or special permissions are needed. The repository's automatic tests run on Ubuntu 24.04. It hasn't been tested on Windows or macOS.
 
 ## The files
 

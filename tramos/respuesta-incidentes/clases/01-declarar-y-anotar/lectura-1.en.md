@@ -1,5 +1,5 @@
 ---
-original: 08e079edc8ff
+original: 884906a6072f
 ---
 # Someone takes charge (8 min)
 
@@ -32,9 +32,9 @@ A **table of levels** is written calmly, before there is a case. Each row says s
 
 | Level | Row | What is affected | Brought in | Authorises a cut | Checked |
 | --- | --- | --- | --- | --- | --- |
-| High | high-1 | Today nobody can buy tickets or get into the theatre | Both | Elsa | Every 30 minutes |
-| | high-2 | It is confirmed that someone copied buyers' data | Both | Elsa | Every 30 minutes |
-| Medium | medium-1 | Tickets are sold, but with errors someone will have to fix | Bruno | Elsa | Every hour |
+| High | high-1 | Today nobody can buy tickets or get into the theatre | Both | Elsa; if she can't, Bruno | Every 30 minutes |
+| | high-2 | It is confirmed that someone copied buyers' data | Both | Elsa; if she can't, Bruno | Every 30 minutes |
+| Medium | medium-1 | Tickets are sold, but with errors someone will have to fix | Bruno | Elsa; if she can't, Bruno | Every hour |
 | Low | low-1 | Something is wrong and it doesn't touch sales or data | Bruno | Not needed | Every 4 hours |
 
 At 15:10, eleven tickets turn up sold twice. Sales go on. Nobody knows why it happens, and no work is written down. The declaration looks like this:

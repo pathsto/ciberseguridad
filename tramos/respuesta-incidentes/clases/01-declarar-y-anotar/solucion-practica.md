@@ -95,7 +95,7 @@ numero,hora_hecho,hora_anotado,quien,tipo,que,motivo,evidencia,corrige
 - **La acción que nadie hizo:** m05. La entrada 4 la anota como decisión, y la 21, como un hecho: nadie copió el registro. m30 vuelve a anunciarla, así que la 22 también es una decisión.
 - **El hecho contado tarde:** m18. La llamada fue a las 12:03 y se supo a las 12:33: entrada 14.
 - **La decisión sin motivo:** m11. En la entrada 8 el motivo es `no consta`. Podés sospechar que el formulario tenía que ver, pero nadie lo dijo.
-- **Los dos que se contradicen:** m14 y m15. Van los dos, y la pregunta de m16. La entrada 16 corrige la 11, que es la que estaba mal.
+- **Los dos que se contradicen:** m14 y m15. Van los dos, y la pregunta de m16. La entrada 16 corrige la 11, que es la que estaba mal. Esa misma entrada contesta la pregunta de la 12. Como «corrige» lleva un solo número, para cerrarla va otra entrada con un 12.
 
 La descarga de la lista, entrada 18, también se supo tarde: fue a las 11:12, antes que el primer correo.
 
@@ -141,7 +141,7 @@ Raúl también puede dirigir por teléfono. **Olga no**, aunque presida la coope
 | 7 | 14:31 | 14:31 | raul | accion | Cambió el precio. El intento anterior no llegó a hacerse | r5 | |
 | 8 | 14:33 | 14:33 | nina | hecho | El precio se ve bien en la pantalla | r6 | |
 
-La 5 corrige la 1: el precio no está mal «desde las 13:40», sino por lo menos desde las 13:30. En la 4 también vale escribir como motivo que el precio está mal, si citás la entrada 1 o el caso de donde sale.
+La 5 corrige la 1: el precio no está mal «desde las 13:40», sino por lo menos desde las 13:30. En la 4 también vale escribir como motivo que el precio está mal, si citás la entrada 1 o el caso de donde sale. r5 también puede ir en dos entradas: un hecho, que el primer intento no se hizo, y una acción, el cambio.
 
 **C.** Por ejemplo: quién usó la cuenta `olga`; cuántos viajes se cobraron mal; a qué hora exacta empezó; si con esa cuenta se cambió otra cosa.
 

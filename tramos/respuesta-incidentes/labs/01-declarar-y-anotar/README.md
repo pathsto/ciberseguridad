@@ -2,7 +2,7 @@
 
 Caso ficticio. En la Radio Comunitaria Totoral trabajan tres personas y un agente de IA. Se practica a declarar un incidente y a llevar su bitácora. Todo lee archivos locales: no se usa la red ni se mira tu computadora.
 
-Necesitás Python 3.9 o posterior. No se instala nada ni hacen falta cuentas o permisos especiales. El CI lo prueba en Ubuntu 24.04. No se probó en Windows ni en macOS.
+Necesitás Python 3.9 o posterior. No se instala nada ni hacen falta cuentas o permisos especiales. Las pruebas automáticas del repositorio corren en Ubuntu 24.04. No se probó en Windows ni en macOS.
 
 ## Los archivos
 

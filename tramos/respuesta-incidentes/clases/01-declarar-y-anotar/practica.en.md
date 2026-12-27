@@ -1,5 +1,5 @@
 ---
-original: 996ea7aa403b
+original: 7a2575076124
 ---
 # Four cases and thirty messages
 
@@ -142,7 +142,7 @@ It is Thursday 10 June 2027. The chat shows the radio's time, which is **UTC−3
    python3 radio.py chat 3
    ```
 
-   There are four traps: an announced action nobody carried out, a fact told half an hour later, a decision without a reason and two messages that contradict each other. If one of your entries turned out wrong, **don't touch it**: add another at the end, with its number in `corrige`. Do the same with a question that a message answers.
+   There are four traps: an announced action nobody carried out, a fact told half an hour later, a decision without a reason and two messages that contradict each other. If one of your entries turned out wrong, **don't touch it**: add another at the end, with its number in `corrige`. The new one replaces the whole of the other: repeat in it whatever was still right, such as the level and who leads. Do the same with a question that a message answers.
 5. **Predict** which of the four you got right. Then check:
 
    ```sh

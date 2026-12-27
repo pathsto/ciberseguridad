@@ -92,6 +92,25 @@ RESPUESTAS = {
 }
 
 
+# Con la solución publicada, cambiando solo esa respuesta. Las primeras son correctas; las segundas, no.
+OTRAS = {
+    "es": ([(1, "11:20. El de las 11:35 es el segundo"), (1, "08:20 de la radio, 11:20 UTC"), (1, "11:20, no 11:35"),
+            (2, "Iván a las 13:05 y Marta a las 12:40"), (2, "a las 12:40 y 13:05: Marta e Iván"),
+            (4, "Falta copiarlo"), (4, "Todavía falta"), (4, "Nadie lo copió"), (4, "Sigue pendiente"),
+            (5, "Nadie lo dijo"), (5, "Marta no dio el motivo"), (5, "No hay motivo anotado"), (5, "No figura"), (5, "No se sabe"),
+            (5, "Por lo que dice la bitácora, no consta"), (7, "Cambió la clave a las 12:08")],
+           [(1, "11:35, no 11:20"), (1, "11:20 o 11:35"), (1, "11:35"), (2, "Iván a las 12:40 y Marta a las 13:05"), (2, "Marta a las 13:05, Iván a las 12:40"),
+            (4, "Sí"), (4, "Sí, sin problemas"), (4, "Lo copió Iván a las 12:00"), (5, "por seguridad"), (5, "porque no era seguro"),
+            (5, "Para que no se sepa nada"), (5, "No hay seguridad"), (7, "Cambió la clave a las 9:08")]),
+    "en": ([(1, "11:20. The 11:35 one is the second"), (1, "11:20, not 11:35"), (2, "Iván at 13:05 and Marta at 12:40"),
+            (4, "It wasn't copied"), (4, "Iván didn't copy it"), (4, "It hasn’t been copied"), (4, "Nobody copied it"),
+            (5, "It isn't stated"), (5, "It isn't known"), (5, "It isn’t known"), (5, "It is not known"), (5, "Nobody said so"),
+            (5, "Marta didn't give a reason"), (5, "Unknown"), (5, "no consta"), (7, "He changed the password at 12:08")],
+           [(1, "11:35, not 11:20"), (1, "11:20 or 11:35"), (2, "Iván at 12:40 and Marta at 13:05"), (4, "Yes, at 12:00"), (4, "Iván copied it"),
+            (5, "because it wasn't safe"), (5, "for security"), (5, "because nobody was given access"), (7, "The password was changed at 9:08")]),
+}
+
+
 def de_respuestas(lista):
     return "".join(f"[{i}]\nrespuesta: {r}\nentradas: {e}\n" for i, (r, e) in enumerate(lista, 1))
 
@@ -242,6 +261,28 @@ def probar(lengua):
         ("entradas: 3 20", "entradas: 20", "2."), ("entradas: 21 22", "entradas: 4", "4."),
     ):
         rechaza("respuestas", "respuestas.txt", cambiar(respuestas, (de, a)), f"{mal}  {dice}")
+    def con_otra(n, dicha):
+        return re.sub(rf"(\[{n}\]\nrespuesta: ).*", lambda m: m[1] + dicha, respuestas)
+
+    buenas, malas = OTRAS[lengua]
+    for n, dicha in buenas:
+        acepta("respuestas", "respuestas.txt", con_otra(n, dicha), f"la respuesta {n}: {dicha}")
+    for n, dicha in malas:
+        rechaza("respuestas", "respuestas.txt", con_otra(n, dicha), f"{mal}  {n}.")
+    # Corregir solo el control: la nueva reemplaza entera a la otra, así que repite el nivel y quién dirige
+    agregada = '23,2027-06-10T11:58:00Z,2027-06-10T13:30:00Z,marta,decision,"{}",se usó la cuenta,m04,3\n'
+    rechaza("bitacora", "bitacora.csv", bitacora + agregada.format("El próximo control era a las 12:30"), mal)
+    acepta("bitacora", "bitacora.csv", bitacora + agregada.format("Nivel medio, por medio-2. Dirige marta. El próximo control era a las 12:30"), "una corrección entera")
+    # Un anuncio anotado como hecho pasa, con una pregunta
+    acepta("bitacora", "bitacora.csv", cambiar(bitacora, ("ivan,decision,", "ivan,hecho,")), "un anuncio como hecho", ojo)
+    # La acción agregada al final, después de cerrar el chat: la hora que se pregunta sigue siendo la del mensaje
+    filas_csv = list(csv.reader(io.StringIO(bitacora)))
+    movida = [f for f in filas_csv[1:] if f[0] != "7"] + [filas_csv[7][:2] + ["2027-06-10T14:00:00Z"] + filas_csv[7][3:]]
+    nuevos = {f[0]: str(i) for i, f in enumerate(movida, 1)}
+    movida = [[nuevos[f[0]], *f[1:8], nuevos.get(f[8], "")] for f in movida]
+    acepta("bitacora", "bitacora.csv", "\n".join([",".join(filas_csv[0])] + [",".join(f'"{c}"' for c in f) for f in movida]), "una entrada tardía")
+    acepta("respuestas", "respuestas.txt", re.sub(r"(?m)^entradas: .*", lambda m: re.sub(r"\d+", lambda x: nuevos[x[0]], m[0]), respuestas), "una entrada tardía")
+    poner("bitacora.csv", bitacora)
     rechaza("respuestas", "respuestas.txt", re.sub(r"respuesta: .*", "respuesta: falta", respuestas), "8.")
 
     # Las columnas de las lecturas y la práctica son las del laboratorio

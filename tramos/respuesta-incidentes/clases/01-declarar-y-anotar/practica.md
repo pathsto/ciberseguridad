@@ -139,7 +139,7 @@ Es el jueves 10 de junio de 2027. El chat muestra la hora de la radio, que es **
    python3 radio.py chat 3
    ```
 
-   Hay cuatro trampas: una acción anunciada que nadie hizo, un hecho contado media hora más tarde, una decisión sin motivo y dos mensajes que se contradicen. Si una entrada tuya quedó mal, **no la toques**: agregá otra al final, con su número en `corrige`. Hacé lo mismo con la pregunta que un mensaje conteste.
+   Hay cuatro trampas: una acción anunciada que nadie hizo, un hecho contado media hora más tarde, una decisión sin motivo y dos mensajes que se contradicen. Si una entrada tuya quedó mal, **no la toques**: agregá otra al final, con su número en `corrige`. La nueva reemplaza entera a la otra: repetí en ella lo que seguía bien, como el nivel y quién dirige. Hacé lo mismo con la pregunta que un mensaje conteste.
 5. **Predecí** cuáles de las cuatro resolviste bien. Después comprobá:
 
    ```sh
