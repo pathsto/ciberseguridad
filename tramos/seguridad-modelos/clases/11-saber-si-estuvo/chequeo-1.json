@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un modelo de una escuela de danza recibe una ficha y dice qué clase conviene. Con la ficha de Elvira muestra un 97 % de confianza, y la clase es la que Elvira eligió. ¿La ficha estuvo entre las que se usaron para entrenarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: tanta confianza solo sale de haberla visto",
+        "No se sabe: falta ver qué confianza da a fichas que no vio",
+        "No: un modelo aprende reglas y no guarda rastros de una ficha"
+      ],
+      "correcta": 1,
+      "explicacion": "No se sabe. Una ficha muy común también puede dar 97 % sin haber estado. El número sirve cuando lo comparás con el de fichas que seguro no estaban: si casi ninguna llega a 97, es una pista fuerte. La primera opción es el error más común. La tercera se pasa para el otro lado: a veces una ficha deja rastro, y por eso se mide."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Se acusa a cada ficha con una sorpresa menor o igual que el umbral. Las que no estaban dieron 0,5; 0,9; 1,2; 1,4 y 2,0. Aceptás acusar por error a una sola. ¿Qué umbral elegís?",
+      "tipo": "opcion",
+      "opciones": [
+        "0,9",
+        "2,0",
+        "0,5"
+      ],
+      "correcta": 2,
+      "explicacion": "0,5. Con ese umbral, la única acusada por error es la primera. Con 0,9 ya son dos, porque la que da justo 0,9 también se acusa. Con 2,0 las acusás a todas. El umbral sale de las fichas que no estaban, no de las que sí."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Alguien usa esta cuenta contra el modelo de la asociación de inquilinos, y le sale bien. ¿Qué tenía antes y qué ganó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tenía la ficha de una persona, y ahora sabe que estuvo en los datos",
+        "Tenía el nombre de una persona, y ahora tiene su ficha completa",
+        "Tenía los datos del entrenamiento, y ahora tiene el modelo"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Para preguntar hace falta la ficha: la cuenta no la completa. Lo que se gana es una sola cosa, que estuvo. Parece poco, y en este caso quiere decir que la persona hizo una consulta por su alquiler. La segunda describe otro ataque, el de sacar datos que no se tienen."
+    }
+  ]
+}

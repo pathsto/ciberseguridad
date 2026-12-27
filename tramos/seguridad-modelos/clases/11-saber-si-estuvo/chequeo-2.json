@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Volvé a los modelos Norte y Sur. Con 5 acusaciones por error en cada uno, Norte descubre 90 de 500 y Sur, 6 de 500. El promedio de aciertos es 58 % en Norte y 62 % en Sur. ¿Cuál expone a más personas ante alguien que quiere acusar casi sin equivocarse?",
+      "tipo": "opcion",
+      "opciones": [
+        "Norte: con los mismos errores descubre muchas más",
+        "Sur: tiene el promedio de aciertos más alto",
+        "Los dos por igual: 58 y 62 están muy cerca"
+      ],
+      "correcta": 0,
+      "explicacion": "Norte. Con 5 errores, a 90 personas se las acusa bien. En Sur son 6, casi lo mismo que elegir al azar a 1 de cada 100, que serían unas 5. En el texto para completar iban 6, 5 y Norte. El promedio usa otro umbral y mezcla aciertos fáciles y difíciles: por eso ordena los modelos al revés."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El informe de un modelo de una mutual dice: «Quien intenta saber si una ficha estuvo acierta el 54 % en promedio. Es casi una moneda: no hay riesgo». ¿Qué pedís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada más: 54 % está muy cerca de 50 %",
+        "El mismo promedio con más fichas, para que sea más exacto",
+        "Cuántas se descubren con un umbral que casi no acuse por error"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Un promedio de 54 % puede salir de no saber casi nada de nadie, o de conocer con seguridad a unas pocas personas y tirar una moneda con el resto. Para esas pocas el riesgo es grande. Más fichas darían el mismo promedio con más decimales, y seguiría escondiendo al grupo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una cuenta descubre a 20 de cada 100 personas que estaban y acusa por error a 1 de cada 100 que no. Alguien la usa con las 10.000 personas de un pueblo, y solo 50 estaban. ¿Qué pasa con las acusadas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Casi todas estaban, porque se equivoca 1 de cada 100 veces",
+        "La mayoría no estaba: unas 10 sí y unas 100 no",
+        "Estaban 20 de cada 100, que son las que descubre"
+      ],
+      "correcta": 1,
+      "explicacion": "La mayoría no estaba. De 50, descubre 10. De las otras 9.950, acusa a unas 100. La primera opción olvida cuántas personas hay de cada lado. Eso no vuelve inofensiva la cuenta: a esas 10 las expone igual, y a las otras 100 les cuelga algo falso."
+    }
+  ]
+}

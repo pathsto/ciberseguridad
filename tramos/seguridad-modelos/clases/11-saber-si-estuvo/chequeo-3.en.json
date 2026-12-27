@@ -1,0 +1,32 @@
+{
+  "original": "33ee2d8e7098",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "The tenants' association, version 3, smoothed. With 5 mistakes out of 500, the first calculation discovers 6 of 500. The second, which changes the reason for the query, discovers 70 with 4 mistakes. What do you do?",
+      "opciones": [
+        "Publish it: with 6 of 500 it is almost like chance",
+        "Wait: take out the reasons written in people's own words, train and measure both",
+        "Publish it without showing the confidence, which is what the calculations use"
+      ],
+      "explicacion": "Wait. Version 3 stops one calculation and not the other: 70 people are left exposed. The first option looks only at the measurement that came out well. The third may help, but nobody measured it, and there are attacks that use only the category. Taking out what leaves the trace deals with the cause, and then you measure that too: you do not take it for granted."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A book club's model returns only the category. It is right on 88 of 100 records that were there and on 84 of 100 that were not. Someone flags every record the model gets right. How do you report it?",
+      "opciones": [
+        "It discovers 88 of 100: it is a very good calculation",
+        "It discovers 0: with no confidence there is no threshold and no flagging",
+        "It discovers 88 and wrongly flags 84: being flagged says little"
+      ],
+      "explicacion": "The third. The two numbers go together. On its own, the 88 is too alarming. The 0 in the second makes it look as if nothing can be done, and something can: there is a rule, only it is a bad one. Nor do you compare this 88 with another rate measured at 1% mistakes: here the mistakes are 84 in 100."
+    },
+    "c3-3": {
+      "enunciado": "Fictional cases. In which of these models can knowing that a person is in the data already harm them, even if nothing else is known?",
+      "opciones": [
+        "One trained with the complaints a union received against bosses",
+        "One trained with one record for each inhabitant of a town, with nobody missing",
+        "One trained with the signatures on a manifesto already printed in the newspaper"
+      ],
+      "explicacion": "The complaints one. Being there says that the person reported their boss, and that may cost them their job. In the town everyone is there: knowing that someone is included adds nothing. The signatures were already public. The question that sorts it out is what all the people in that data have in common, and who did not know it."
+    }
+  }
+}

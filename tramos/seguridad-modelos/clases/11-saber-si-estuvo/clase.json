@@ -1,0 +1,145 @@
+{
+  "id": "seguridad-modelos/11",
+  "titulo": "Saber si un dato estuvo en el entrenamiento",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y cambiar un renglón de un programa corto en Python. Correr un comando en la terminal.",
+    "Saber qué dice un intervalo del 95 %, como en la clase 2 de este tramo. La clase lo recuerda y el programa hace la cuenta.",
+    "Saber que un modelo puede memorizar un dato de su entrenamiento, y qué es la sorpresa, como en la clase 6 de este tramo. La clase lo recuerda con un ejemplo."
+  ],
+  "entender": [
+    "Por qué la confianza de un modelo puede revelar que una ficha estuvo en sus datos, y cuándo eso ya es un daño.",
+    "Por qué un promedio de aciertos cerca del 50 % puede esconder a un grupo que se descubre casi sin errores.",
+    "Por qué frenar una cuenta, suavizando o mostrando solo la categoría, no prueba que otra no funcione."
+  ],
+  "construir": {
+    "que": "Una función que elige un umbral, una tabla que compara cuánto se descubre de un modelo confiado, de uno suavizado y de uno que da solo la categoría, y una decisión sobre cuál publicar.",
+    "comprobar": "Corré el verificador: prueba tu función, mide de nuevo y compara con tus respuestas. Como referencia, elegir al azar a 1 de cada 100 descubriría a unas 10 de 1000. Para ver un error, mirá solo la primera cuenta con el modelo suavizado: parece resuelto, y otra cuenta descubre a muchas más."
+  },
+  "objetivos": [
+    "Elegir un umbral que acuse por error a 1 de cada 100 fichas que no estaban, y contar a cuántas de las que estaban descubre.",
+    "Comparar esa medida con el promedio de aciertos y explicar por qué cuentan historias distintas.",
+    "Medir qué cambia, y qué utilidad se pierde, al suavizar el modelo o al devolver solo la categoría.",
+    "Reconocer un caso en el que saber que alguien está en los datos ya es el daño, y decidir qué publicar."
+  ],
+  "minutos": 270,
+  "bibliografia": [
+    {
+      "ref": "nist-ataques-ia",
+      "grupo": "base",
+      "para_que": "En inglés, solo enlace. Del §2.4.2 salen qué es la inferencia de pertenencia, el ejemplo de la enfermedad rara y la cuenta con la sorpresa media. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "pertenencia-lira",
+      "grupo": "base",
+      "para_que": "En inglés, solo enlace. Del §III.B sale por qué medir con pocas acusaciones por error y no con el promedio. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "nist-privacidad-diferencial",
+      "grupo": "base",
+      "para_que": "En inglés, solo enlace. De §§2.1 y 2.2 sale qué promete la privacidad diferencial y qué no. Lo usa la tercera lectura; no hace falta leerlo para la práctica."
+    },
+    {
+      "ref": "wilson-nist",
+      "grupo": "base",
+      "para_que": "En inglés. De §7.2.4.1 sale la cuenta de los intervalos. No hace falta leerla para esta clase: el programa la hace."
+    },
+    {
+      "ref": "secret-sharer",
+      "grupo": "profundizar",
+      "para_que": "En inglés, solo enlace. Mide otra cosa parecida: si un modelo de texto repite un dato de su entrenamiento."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "¿Estuvo o no estuvo? (6 min)",
+      "texto": "Caso ficticio. Una red de ludotecas lleva juegos a la casa de chicos que están en un tratamiento médico largo. Un modelo lee una ficha (edad, con quién juega, qué tema le gusta) y dice qué tipo de juego llevar, con un porcentaje de confianza. Se entrenó con las fichas de esas familias y nunca muestra una ficha. La red quiere ponerlo en su página, para que lo use cualquiera. «No puede contar nada de nadie: solo dice un tipo de juego», escribe alguien. ¿Estás de acuerdo? Si alguien tuviera la ficha de un chico que conoce, ¿podría averiguar algo más con el modelo? ¿Cómo lo comprobarías? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una ficha que no sorprende (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Desde dónde se acusa? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "El promedio y los pocos (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Qué número mirás? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Mostrar menos, guardar menos (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Alcanza con eso? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/11-saber-si-estuvo",
+      "verifica": "labs/11-saber-si-estuvo/check.sh",
+      "titulo": "Mil fichas que estaban, mil que no (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El informe de mayo (17 min)",
+      "pista": "Para cada afirmación, buscá su número en la tabla y también el de al lado: los errores que lo acompañan."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}
