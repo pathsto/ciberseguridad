@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una fábrica de alfombras, el turno tiene 240 minutos, llegan 50 alertas y a mano cada una lleva 8. Prueban dos agentes. Con **A**, revisar lleva 2 minutos y se rehace una de cada dos. Con **B**, revisar lleva 3 y se rehace una de cada ocho. ¿Con cuál entran las 50?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con A: se revisa más rápido",
+        "Con B: entran 60",
+        "Con ninguno: a mano hacen falta 400 minutos"
+      ],
+      "correcta": 1,
+      "explicacion": "Con B: 3 + 8 ÷ 8 = 4 minutos, y 240 ÷ 4 = 60. Con A: 2 + 8 ÷ 2 = 6, y entran 40. El error más probable es elegir A por el tiempo de revisión, que es la parte que se ve. Los 400 minutos a mano son ciertos y no dicen nada de los agentes."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una fábrica de brújulas, el informe del mes dice: «Con el agente sobraron 90 minutos por turno en promedio». La gerencia quiere usar esos 90 todos los días para otra tarea. ¿Qué hay que mirar antes de decir que sí?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuántos turnos del mes no alcanzaron, y qué cola dejaron",
+        "Cuánto cobra el agente por cada propuesta",
+        "Cuántas alertas llegaron por turno en promedio"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Si sobraron 200 minutos en unos turnos y faltaron 60 en otros, el promedio puede dar 90 y aun así quitarle horas a los días cargados deja más cola. El error más probable es el tercero: es otro promedio, y esconde lo mismo. El precio importa para otra decisión."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un criadero de alpacas entran 60 alertas por turno y llegan 45 por día. Después de un pico quedaron 90 en espera, y no se cierra nada sin mirar. ¿Cuántos turnos comunes hacen falta para que no quede ninguna?",
+      "tipo": "opcion",
+      "opciones": [
+        "2",
+        "4",
+        "6"
+      ],
+      "correcta": 2,
+      "explicacion": "6: cada turno atiende 60 y recibe 45, así que recupera 15, y 90 ÷ 15 = 6. El error más probable es 2, que sale de 90 ÷ 60 y se olvida de que mañana llegan otras 45. Por eso un pico de un día se paga durante varios."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una fábrica de dominós, el día de pico el agente propone cerrar 120 alertas: «son iguales y son ruido». Nadie las abrió. Valen los permisos de la clase 4 de este tramo. ¿Qué se hace al terminar el turno?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las cierra el agente, y se anotan como atendidas",
+        "Quedan en espera, a la vista, hasta que decida una persona",
+        "Las cierra el programa, porque comprobó que son iguales"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. En la clase 4, cerrar es solo de una persona, porque una alerta cerrada no la vuelve a mirar nadie. El error más probable es el tercero: que se parezcan no prueba que la real no esté entre ellas. Si una persona decide cerrarlas sin abrirlas, se anotan como «cerradas sin mirar», nunca como atendidas."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En una fábrica de silbatos rehacen una de cada tres propuestas. Alguien quiere pagar una configuración que gasta ocho veces más tokens: «va a haber que rehacer menos». Pensá en el estudio de la clase. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que va a ser peor: el estudio probó que gastar más baja la calidad",
+        "Que tiene razón: con más tokens el agente revisa lo que hizo",
+        "Que hay que probarla y contar cuántas se rehacen"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. En el estudio, gastar más no vino con mejores decisiones, y los autores no dicen que las empeore. No habla de este agente ni de estas alertas. El error más probable es el segundo, que suena razonable y es justo lo que ahí no se vio. El primero le hace decir al estudio más de lo que dice."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una fábrica de vasos, el turno tiene 400 minutos para alertas y llegan 100 por día. A mano, cada una lleva 7 minutos. Con el agente, revisar lleva 2 y se rehace una de cada siete. Cada propuesta cuesta 2 créditos y el tope es de 240 por día; lo que no tiene propuesta se hace a mano si queda tiempo. Un día sin nada en espera llegan 250. La planilla de ese día dice: «atendidas 125, cerradas sin mirar 0, quedan 100». Escribí: cuánto lleva cada alerta con el agente y hasta cuánto podría llevar revisar en un día de 100; cuántas se tenían que atender y cuántas quedar ese día; qué tiene de malo la planilla; en qué orden dejarías las que esperan y por qué; y cuántos días comunes hacen falta para que no quede ninguna, con el mismo tope.",
+      "respuesta_modelo": "Cada alerta lleva 2 + 7 ÷ 7 = 3 minutos. En un día de 100, revisar podría llevar hasta 400 ÷ 100 − 1 = 3 minutos. El día de 250, el tope paga 120 propuestas: 360 minutos. Quedan 40, y a mano entran 5. Se atienden 125 y quedan 125. La planilla da 225 de un lado y 250 del otro: faltan 25, y no dice qué pasó con ellas. Las ordenaría por la importancia del equipo en el inventario y después por llegada, porque eso no lo escribe quien manda la alerta. Deja para el final las de equipos poco importantes, así que miraría cuánto espera la más vieja. Con el mismo tope se atienden 125 por día y llegan 100: se recuperan 25, y son 5 días.",
+      "explicacion": "Lo más probable es olvidarse del tope y decir que entran 133, que es 400 ÷ 3. Ese día alcanza el dinero para 120 propuestas, y el resto va a mano. Otro error es explicar las 25 que faltan: la planilla no alcanza para saber si se cerraron, se perdieron o se contaron mal. Vale cualquier orden fijo que no dependa del texto de la alerta, si decís qué deja para el final. No vale cerrar las que sobran para que la cuenta dé."
+    }
+  ]
+}

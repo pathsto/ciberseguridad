@@ -1,0 +1,32 @@
+{
+  "original": "042767add601",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a buoy factory, the shift has 360 minutes and 90 alerts arrive. By hand, each one takes 10 minutes. With the agent one in five is redone. How long can reviewing each proposal take, at most, for them all to fit?",
+      "opciones": [
+        "8 minutes",
+        "4 minutes",
+        "2 minutes"
+      ],
+      "explicacion": "2 minutes: there are 360 ÷ 90 = 4 for each one, and redoing takes 10 ÷ 5 = 2. The most likely mistake is 4, which uses all the time for reviewing. 8 is the point up to which the agent doesn’t take longer than by hand, 10 − 2: it says whether it’s worth it, not whether the 90 fit."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At a moldings factory 100 alerts fit per shift. 95 arrive per day on average: there are days with 70 and days with 130. What doesn’t fit is left waiting. What should you expect?",
+      "opciones": [
+        "That none will be left waiting, because the average fits",
+        "That on some days some will be left waiting, even if the average fits",
+        "That the queue will grow every day, because there are days with 130"
+      ],
+      "explicacion": "The second. On a day with 130 at least 30 are left, and the room left over on the day with 70 wasn’t kept. The most likely mistake is the first: the average doesn’t work on any day. The third exaggerates: on the days with 70 the queue goes down, because more fit than arrive."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. The sheet from a sugar mill says: waiting 20, came in 80, handled 70, closed without looking 0, left 18. What can be said?",
+      "opciones": [
+        "That 12 are missing, and the sheet doesn’t say what happened to them",
+        "That 12 were closed without looking and weren’t noted down",
+        "That it’s fine: fewer are left than were waiting"
+      ],
+      "explicacion": "The first: 20 + 80 = 100, and 70 + 0 + 18 = 88. The most likely mistake is the second, which picks an explanation with nothing to support it: they could also have miscounted or lost them. The third sees that the queue went down and doesn’t add up. A count that doesn’t balance says you have to look, and not what you’ll find."
+    }
+  }
+}
