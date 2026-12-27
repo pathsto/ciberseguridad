@@ -66,7 +66,7 @@ def bitacora(e, estado):
             falla(f"{donde}: «corrige» lleva el número de una entrada anterior", f"{donde}: “corrige” takes the number of an earlier entry")
     guardada = max((TRABAJO.glob("entrega-*/bitacora-al-cerrar.csv")), default=None)
     if guardada:
-        viejas = list(csv.reader(io.StringIO(guardada.read_text(encoding="utf-8-sig"))))[1:]
+        viejas = [v for v in csv.reader(io.StringIO(guardada.read_text(encoding="utf-8-sig"))) if any(c.strip() for c in v)][1:]
         cambiadas = [v[0] for v, f in zip(viejas, filas) if [c.strip() for c in v] != list(f.values())] if len(viejas[0]) == len(COLUMNAS) else []
         if cambiadas or len(filas) < len(viejas):
             mira(f"cambiaste entradas anteriores a la última entrega ({', '.join(cambiadas) or 'faltan'}). Si fue más que la forma, va otra entrada que las corrija",
@@ -92,7 +92,8 @@ def linea(e, estado):
             esta = bool(partes) and any(all(p in r for p in partes) for r in texto.splitlines())
         else:
             volatil = TRABAJO / "entrega-1/volatil.txt"
-            texto = "".join(leer(r) for r in [volatil, *sorted(TRABAJO.glob("entrega-*/mensajes.txt"))] if r.is_file())
+            textos = sorted(r for r in TRABAJO.glob("entrega-[1-4]/**/*") if r.suffix in (".txt", ".csv", ".jsonl") and r.name not in ("bitacora-al-cerrar.csv", "volatil.txt"))
+            texto = "".join(leer(r) for r in [volatil, *textos] if r.is_file())
             esta = bool(partes) and all(p in texto for p in partes)
         if not esta:
             sin.append(f["numero"])

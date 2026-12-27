@@ -48,7 +48,7 @@ En `trabajo/` vas a completar estos archivos. El README explica cómo se escribe
 3. Contestá con tus palabras y copiá la frase corta en la que te apoyás:
    - Según RC.RP-01, ¿hay que terminar de responder para empezar a recuperar?
    - Según RS.MA-03, ¿qué dos necesidades hay que equilibrar al elegir una estrategia?
-   - Según RS.AN-08, ¿qué puede pasar si se estima la magnitud por arriba?
+   - Según RS.AN-08, ¿qué puede pasar si la magnitud se estima sin revisar a fondo?
    - ¿Qué pide RC.RP-05 antes de usar en producción algo restaurado?
 
 **Para retomar:** guardá las respuestas.
@@ -64,7 +64,7 @@ En `trabajo/` vas a completar estos archivos. El README explica cómo se escribe
    ```
 
    La primera vez usá el 13: la solución publicada es de ese incidente.
-2. Leé los cuatro mensajes y los dos textos de `trabajo/entrega-1/`: quién es quién y la tabla de niveles.
+2. Leé los cuatro mensajes y los dos textos de `trabajo/entrega-1/`: quién es quién y la tabla de niveles. En la tabla, los datos de los socios cuentan como datos de oyentes.
 3. Decidí y actuá. Cada medida que le pidas a Iván lleva cinco minutos de la hora del caso, y algunas cierran la puerta a otras. Antes de pedir cada una, hacele las tres preguntas de la primera lectura.
 4. Anotá en `trabajo/bitacora.csv` lo que se sabe, lo que decidiste y lo que se hizo. Cada decisión lleva su motivo.
 
@@ -92,7 +92,7 @@ Pasá a la entrega siguiente cuando no puedas hacer nada más con lo que tenés.
 ## 4. Volver, y lo que hizo el asistente (50 min)
 
 1. **Otro día.** Abrí solo `trabajo/bitacora.csv`. Sin mirar nada más, escribí en papel las respuestas a las cinco preguntas de la segunda lectura: qué se sabe, qué está frenado, qué archivo se mira y su hash, qué quedó abierto y qué tiene hora límite.
-2. ¿Qué tuviste que ir a buscar a otro lado? Agregá esa entrada ahora, con la hora de ahora en `hora_anotado`. No la metas en el medio.
+2. ¿Qué tuviste que ir a buscar a otro lado? Agregá esa entrada ahora, al final. En el caso ya es 12 de noviembre: en `hora_anotado` va `2027-11-12T12:00:00Z`, y no la hora de tu reloj. No la metas en el medio.
 3. Pedí la entrega 3. Trae el registro y la memoria del asistente, y las credenciales de la radio.
 4. Completá tres archivos:
    - `agenda.csv`: los recordatorios como tienen que quedar;

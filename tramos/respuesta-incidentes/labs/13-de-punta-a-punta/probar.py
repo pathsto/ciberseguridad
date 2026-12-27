@@ -39,9 +39,9 @@ def tabla(nombre, filas, separador=","):
         csv.writer(archivo, delimiter=separador).writerows(filas)
 
 
-def anotar(n):
+def anotar(n, renglon_vacio=False):
     with open(TRABAJO / "bitacora.csv", "a", encoding="utf-8") as archivo:
-        archivo.write(f"{n},2027-11-11T13:00:00Z,2027-11-11T13:0{n}:00Z,{SIN_NOTA}\n")
+        archivo.write(f"{n},2027-11-11T13:00:00Z,2027-11-11T13:0{n}:00Z,{SIN_NOTA}\n" + "\n" * renglon_vacio)
 
 
 def empezar(numero, en, medidas=("mirar", "pausar-agente", "apagar", "copiar")):
@@ -146,6 +146,8 @@ def completar(e, otra):
     for lugar, cuando in sorted(e.creados.items(), key=lambda c: c[1]):
         ruta = {"tarea": f"etc/cron.d/{e.programa}", "clave": LLAVES_MOSTRADOR, "sudo": "etc/sudoers.d/socios", "respaldo": RESPALDO}[lugar]
         linea.append((z(cuando), "cambia", "fechas" if not e.en else "dates", "/" + ruta, "x", "x"))
+    for fuente, cita in (("registro.jsonl", e.pasos[e.p_salida - 1]["hora"]), ("operaciones.csv", e.origen)):  # Un texto de una entrega también es una fuente.
+        linea.append(("2027-11-12T12:00:00Z", "se cita", fuente, cita, "x", "x"))
     tabla("linea.csv", [(i or "numero", *r[(0 if i else 1):]) for i, r in enumerate(linea)], separador)
     (TRABAJO / "expediente.txt").write_text("".join(f"{c[e.en]}: {t('no se sabe', 'not known')}\n" for c in EXPEDIENTE), encoding="utf-8")
 
@@ -154,7 +156,7 @@ def armada(numero, en, otra=False):
     e = Escena(numero, en)
     empezar(numero, en, ("pausar-agente", "aislar", "mirar", "quitar-corriente", "copiar") if otra else ("mirar", "apagar", "copiar"))
     for n in (2, 3, 4):
-        anotar(n - 1)
+        anotar(n - 1, renglon_vacio=otra)
         salida = correr("entrega", str(n))
         if n == 2:
             pedir(("[m9]" in salida) == (not otra), "el aviso de las 13:20 sale solo si el agente no estaba en pausa")
@@ -230,6 +232,8 @@ def rechazos():
         ("reparado/" + LLAVES_ROOT, "ssh-ed25519 EJEMPLO-CLAVE-3J5V ivan@notebook-ivan", "ssh-ed25519 EJEMPLO-CLAVE-K4WZ ivan@notebook-ivan", "nadie explica, K4WZ, ABRE root"),
         ("reparado/" + RESPALDO, "+7", "+5", "falta algo que estaba en la referencia"),
         ("linea.csv", "Accepted password for mostrador", "Entró mostrador", "mirá"),
+        ("linea.csv", "203.0.113.133:443", "203.0.113.134:443", "mirá  no encontré la cita de 10 en"),
+        ("bitacora.csv", "6,2027-11-11T13:20:00Z", "\n6,2027-11-11T13:21:00Z", "mirá  cambiaste entradas anteriores a la última entrega (6)"),
     ]
     for archivo, antes, despues, dice in malos:
         ruta = TRABAJO / archivo
@@ -238,7 +242,7 @@ def rechazos():
         ruta.write_text(original.replace(antes, despues), encoding="utf-8")
         if archivo == "decisiones.csv":
             correr("restaurar", "copia-10")
-        salida = correr(programa="revisar.py", mal=dice != "mirá")
+        salida = correr(programa="revisar.py", mal=not dice.startswith("mirá"))
         pedir(dice in salida, f"{archivo} con «{despues}» tenía que decir «{dice}»\n{salida}")
         ruta.write_text(original, encoding="utf-8")
         if archivo == "decisiones.csv":

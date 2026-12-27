@@ -1,5 +1,5 @@
 ---
-original: 95db6bd47a22
+original: 7f37ecdae693
 ---
 # A whole incident (240 min)
 
@@ -69,7 +69,7 @@ In `trabajo/` you will complete these files. The README explains how each one is
    ```
 
    Use 13 the first time: the published solution is for that incident.
-2. Read the four messages and the two texts in `trabajo/entrega-1/`: who is who and the table of levels.
+2. Read the four messages and the two texts in `trabajo/entrega-1/`: who is who and the table of levels. In the table, members' data counts as listeners' data.
 3. Decide and act. Each measure you ask Iván for takes five minutes of the time in the case, and some close the door to others. Before asking for each one, put the three questions from the first reading to it.
 4. Note in `trabajo/bitacora.csv` what is known, what you decided and what was done. Each decision has its reason.
 
@@ -97,7 +97,7 @@ Go on to the next delivery when you can't do anything else with what you have. *
 ## 4. Coming back, and what the assistant did (50 min)
 
 1. **Another day.** Open only `trabajo/bitacora.csv`. Without looking at anything else, write on paper the answers to the five questions of the second reading: what is known, what has been stopped, which file is being looked at and its hash, what was left open and what has a deadline.
-2. What did you have to go and look for somewhere else? Add that entry now, with the present time in `hora_anotado`. Don't put it in the middle.
+2. What did you have to go and look for somewhere else? Add that entry now, at the end. In the case it is already 12 November: `hora_anotado` takes `2027-11-12T12:00:00Z`, not the time on your clock. Don't put it in the middle.
 3. Ask for delivery 3. It brings the assistant's log and memory, and the radio's credentials.
 4. Complete three files:
    - `agenda.csv`: the reminders as they should end up;
