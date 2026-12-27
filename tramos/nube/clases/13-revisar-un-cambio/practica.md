@@ -72,7 +72,7 @@ Esto es lo que se pidió. Los pedidos están aceptados:
 | Plan | El pedido |
 | --- | --- |
 | `1-carteles` | Celia: un lugar para los carteles del ciclo de cine, que se vean desde la página, sin cuenta |
-| `2-etiqueta` | Celia: que el depósito de las copias tenga la etiqueta `area`, con el valor `prestamos`. Lo hizo un agente |
+| `2-etiqueta` | Celia: que el depósito de las copias tenga la etiqueta `area`, con el valor `prestamos`. Lo hizo un agente. «asistente», que aparece en ese plan, es el programa que contesta preguntas del público en la página |
 | `3-nombre` | Celia: que la base de préstamos se llame `prestamos-calafate`, para reconocerla en la factura |
 | `4-fotos` | Celia: que «publicador» pueda sacar las fotos viejas del catálogo. Y Nahuel: cerrar el puerto 8080, que se abrió para una prueba |
 | `5-sucursal` | Celia: que desde la sucursal nueva se pueda administrar el servidor. La sucursal va a salir a internet con una dirección que se reserva en el mismo cambio |

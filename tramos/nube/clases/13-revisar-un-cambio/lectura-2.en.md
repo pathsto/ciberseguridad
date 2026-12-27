@@ -1,5 +1,5 @@
 ---
-original: dfcf7fed1c72
+original: d7c811521de2
 ---
 # The rules that stop it (8 min)
 
@@ -13,7 +13,7 @@ A rule doesn't decide anything new. It checks something someone already decided:
 | --- | --- | --- |
 | **D1.** A bucket is private, unless it has its written exception | Class 5: what is public is made so on purpose, and the reason is written down | `publico` (public) and the name |
 | **D2.** The administration ports, 22 and 3389, are not opened to the whole internet | That is the way in to manage a machine. A **port** is the number that tells each service apart | The ports and the source |
-| **D3.** A policy names each action and each bucket, with no `*`. Inside a bucket, the `*` is fine | Class 3: each program receives only what its task needs | The actions and the paths |
+| **D3.** A policy names each action and each bucket, with no `*`, the **wildcard**. Inside a bucket, the `*` is fine | Class 3: each program receives only what its task needs | The actions and the paths |
 | **D4.** No database or bucket is deleted in an ordinary change. If something has to be deleted, it goes separately, with a backup that has already been restored as a test | A deletion isn't undone with another plan | The type and `actions` |
 
 “The whole internet” is written `0.0.0.0/0`, or `::/0` in the newer addresses, the IPv6 ones. `203.0.113.10/32` is a single address.

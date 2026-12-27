@@ -10,7 +10,7 @@ Una regla no decide nada nuevo. Comprueba algo que alguien ya decidió:
 | --- | --- | --- |
 | **D1.** Un depósito es privado, salvo que tenga su excepción escrita | Clase 5: lo público se hace a propósito, y se anota por qué | `publico` y el nombre |
 | **D2.** Los puertos de administración, 22 y 3389, no se abren a todo internet | Por ahí se entra a manejar una máquina. Un **puerto** es el número que distingue cada servicio | Los puertos y el origen |
-| **D3.** Una política nombra cada acción y cada depósito, sin `*`. Adentro de un depósito, el `*` vale | Clase 3: cada programa recibe solo lo que su tarea necesita | Las acciones y las rutas |
+| **D3.** Una política nombra cada acción y cada depósito, sin `*`, el **comodín**. Adentro de un depósito, el `*` vale | Clase 3: cada programa recibe solo lo que su tarea necesita | Las acciones y las rutas |
 | **D4.** Ninguna base ni depósito se borra en un cambio común. Si hay que borrar, va aparte, con una copia que ya se probó recuperar | Un borrado no se deshace con otro plan | El tipo y `actions` |
 
 «Todo internet» se escribe `0.0.0.0/0`, o `::/0` en las direcciones más nuevas, las de IPv6. `203.0.113.10/32` es una sola dirección.

@@ -26,7 +26,7 @@ Un plan se puede guardar en JSON. Cada cambio lleva una lista, `actions`, con lo
 | `["create", "delete"]` | **Reemplazo**, en el otro orden: primero se crea el nuevo |
 | `["forget"]` | OpenTofu deja de ocuparse. El recurso sigue existiendo |
 
-Hay una más, `["read"]`, que solo lee un dato.
+La documentación nombra una más, `["read"]`, que solo lee un dato. Pueden aparecer otras combinaciones: `["forget", "create"]` deja la vieja donde está, sin que OpenTofu se ocupe, y crea otra vacía.
 
 Al lado van `before`, los valores de antes, y `after`, los de después. En un borrado, `after` queda vacío.
 
@@ -62,8 +62,8 @@ Hay otra forma de llegar a lo mismo. A veces el recurso conserva su dirección, 
 
 ## Un plan también envejece
 
-El plan compara con lo que había **cuando se hizo**. Si entre la revisión y la aplicación alguien cambió otra cosa, el resultado puede ser distinto. Lo que se revisa tiene que ser lo que se aplica. Si pasó algo en el medio, se pide otro plan y se vuelve a leer.
+El plan compara con lo que había **cuando se hizo**. Si entre la revisión y la aplicación alguien cambió otra cosa, el resultado puede ser distinto. Si el plan estaba guardado y otra persona aplicó un cambio, OpenTofu lo rechaza, porque el estado ya es otro. Lo que se revisa tiene que ser lo que se aplica. Si pasó algo en el medio, se pide otro plan y se vuelve a leer.
 
 Antes del chequeo, tapá la tabla y decí de memoria qué tres listas de `actions` borran.
 
-> **Fuentes:** qué hace un plan y por qué se vuelve a mirar el final, de [Command: plan](https://opentofu.org/docs/cli/commands/plan/); las acciones, `before`, `after` y `replace_paths`, de [JSON Output Format](https://opentofu.org/docs/internals/json-format/); qué pasa al cambiar una dirección y qué hace `moved`, de [Refactoring](https://opentofu.org/docs/language/modules/develop/refactoring/); qué es el estado y qué es olvidar un recurso, de [State](https://opentofu.org/docs/language/state/). Son de The OpenTofu Authors, en inglés, y acá van enlazadas y contadas con palabras propias. La sombrerería es inventada, y también el proveedor «nube»: sus tipos y sus campos existen solo en esta clase.
+> **Fuentes:** qué hace un plan y por qué se vuelve a mirar el final, de [Command: plan](https://opentofu.org/docs/cli/commands/plan/); las acciones, `before`, `after` y `replace_paths`, de [JSON Output Format](https://opentofu.org/docs/internals/json-format/); qué pasa al cambiar una dirección y qué hace `moved`, de [Refactoring](https://opentofu.org/docs/language/modules/develop/refactoring/); qué es el estado y qué es olvidar un recurso, de [State](https://opentofu.org/docs/language/state/). Son de The OpenTofu Authors, en inglés, y acá van enlazadas y contadas con palabras propias. La combinación `["forget", "create"]` y el rechazo del plan guardado salen de una prueba propia con OpenTofu 1.13.2. La sombrerería es inventada, y también el proveedor «nube»: sus tipos y sus campos existen solo en esta clase.

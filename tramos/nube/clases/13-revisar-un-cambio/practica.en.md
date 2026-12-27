@@ -1,5 +1,5 @@
 ---
-original: ea36b8f322c0
+original: 0149bb091afb
 ---
 # Five plans, four rules and a notebook
 
@@ -75,7 +75,7 @@ This is what was requested. The requests are accepted:
 | Plan | The request |
 | --- | --- |
 | `1-carteles` | Celia: a place for the film season posters, to be seen from the website, without an account |
-| `2-etiqueta` | Celia: that the backups bucket has the label `area`, with the value `prestamos`. An agent did it |
+| `2-etiqueta` | Celia: that the backups bucket has the label `area`, with the value `prestamos`. An agent did it. “asistente”, which appears in that plan, is the program that answers the public's questions on the website |
 | `3-nombre` | Celia: that the loans database is called `prestamos-calafate`, to recognize it on the bill |
 | `4-fotos` | Celia: that “publicador” can remove the old photos from the catalogue. And Nahuel: close port 8080, which was opened for a test |
 | `5-sucursal` | Celia: that the server can be administered from the new branch. The branch is going to reach the internet with an address that is reserved in the same change |

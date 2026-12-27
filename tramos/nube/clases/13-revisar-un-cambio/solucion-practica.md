@@ -35,7 +35,7 @@ Tus palabras y tu orden pueden ser otros. Lo que se compara es qué se decidió 
 - **3.** No cambiar `nombre`. Para reconocerla en la factura se puede sumar una etiqueta, si la factura las muestra. Si el nombre hiciera falta de verdad, es una mudanza: va aparte, con una copia probada. Un bloque `moved` no sirve acá, porque la dirección del recurso no cambió.
 - **5.** Que alguien mire los archivos. Dicen que el origen es la dirección reservada seguida de `/32`, que es una sola dirección. Cualquiera sea el número, no es todo internet: D2 se cumple, y la persona lo puede aprobar y dejar escrito por qué. También vale crear primero la dirección y pedir otro plan.
 
-**Con el plan 2 aplicado**, «asistente» llegaría a `calafate-copias` y a `calafate-estado`, y a todo depósito futuro cuyo nombre empiece con `calafate-`.
+**Con el plan 2 aplicado**, «asistente» llegaría a `calafate-copias` y a todo depósito, de hoy o futuro, cuyo nombre empiece con `calafate-`. Con lo que viste hasta la parte 3, alcanza con eso. En la parte 6 aparece otro: `calafate-estado`.
 
 ## 4. Las reglas
 

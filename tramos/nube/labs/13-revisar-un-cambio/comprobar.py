@@ -3,6 +3,7 @@ import copy
 import importlib.util
 import json
 import pathlib
+import re
 import sys
 import unicodedata
 
@@ -106,6 +107,10 @@ def regla(desde, hasta, origen):
     return cambio("nube_regla_entrada", ["create"], {"puerto_desde": desde, "puerto_hasta": hasta, "origen": origen})
 
 
+def sin_origen(desde, hasta):
+    return cambio("nube_regla_entrada", ["create"], {"puerto_desde": desde, "puerto_hasta": hasta}, {"origen": True, "id": True})
+
+
 def politica(acciones, sobre):
     return cambio("nube_politica", ["update"], {"identidad": "x", "acciones": acciones, "sobre": sobre})
 
@@ -121,8 +126,10 @@ CASOS = {
         ("deja pasar la página, abierta a internet", "El 443 no es de administración", {PASA},
          [regla(443, 443, "0.0.0.0/0"), regla(80, 443, "::/0"), regla(23, 3388, "0.0.0.0/0")]),
         ("deja pasar el 22 para una sola dirección", "Ese origen no es todo internet", {PASA}, [regla(22, 22, uno) for uno in SOLO]),
-        ("no aprueba ni rechaza un origen que no se sabe", "Con el 22 y el origen en after_unknown va NO_SE_SABE", {NO_SE_SABE},
-         [cambio("nube_regla_entrada", ["create"], {"puerto_desde": 22, "puerto_hasta": 22}, {"origen": True, "id": True})]),
+        ("no aprueba ni rechaza un origen que no se sabe", "Con el 22 y el origen en after_unknown va NO_SE_SABE. También con el 3389, solo o adentro de un rango", {NO_SE_SABE},
+         [sin_origen(22, 22), sin_origen(3389, 3389), sin_origen(3000, 4000)]),
+        ("no frena la página porque falte el origen", "El 443 no es de administración: con cualquier origen, D2 se cumple", {PASA, NO_SE_SABE},
+         [sin_origen(443, 443)]),
     ],
     "comodin": [
         ("frena una acción con *", "Buscá el * adentro de cada acción, y no solo si es igual a *", {FRENA},
@@ -263,7 +270,8 @@ def mirar_estado(carpeta):
         "Compará estado.json y real.json campo por campo. Los une el id")
     ver(str(suyo.get("campo", "")).strip().lower() == "copias_dias", "el campo que cambió", "Va el nombre del campo, como está en el archivo")
     leen = suyo.get("leen_la_clave", [])
-    leen = {palabra for uno in ([leen] if isinstance(leen, str) else leen or []) for palabra in corto(uno).replace(",", " ").split()[:1]}
+    partes = [parte for uno in ([leen] if isinstance(leen, str) else leen or []) for parte in re.split(r"[,;]|\s(?:y|e|and)\s", str(uno))]
+    leen = {palabra for parte in partes for palabra in corto(parte).split()[:1]}
     ver({"entrega", "copias"} <= leen, "no falta nadie que lea el estado", "Buscá las políticas con «leer» sobre calafate-estado. Son dos")
     ver(not leen & {"asistente", "publicador", "medidor", "celia"}, "no sobra nadie",
         "Mirá las tres cosas: la identidad, la acción «leer» y el depósito. Listar muestra nombres de archivos, y Celia no entra a la nube")

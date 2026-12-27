@@ -1,5 +1,5 @@
 ---
-original: 1c1f329daa6b
+original: 2584b2cb8d81
 ---
 # Solution: five plans, four rules and a notebook
 
@@ -38,7 +38,7 @@ Your words and your order can be different. What is compared is what was decided
 - **3.** Don't change `nombre`. To recognize it on the bill you can add a label, if the bill shows them. If the name were really needed, it is a move: it goes separately, with a tested backup. A `moved` block is no use here, because the resource's address didn't change.
 - **5.** Someone looks at the files. They say that the source is the reserved address followed by `/32`, which is a single address. Whatever the number, it isn't the whole internet: D2 is met, and the person can approve it and write down why. Creating the address first and asking for another plan is valid too.
 
-**With plan 2 applied**, “asistente” would reach `calafate-copias` and `calafate-estado`, and every future bucket whose name starts with `calafate-`.
+**With plan 2 applied**, “asistente” would reach `calafate-copias` and every bucket, present or future, whose name starts with `calafate-`. With what you have seen up to part 3, that is enough. Part 6 brings another one: `calafate-estado`.
 
 ## 4. The rules
 

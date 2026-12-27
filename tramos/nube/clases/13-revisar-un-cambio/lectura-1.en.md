@@ -1,5 +1,5 @@
 ---
-original: 45d0f62f150e
+original: c96599b728e6
 ---
 # A plan says what is going to happen (9 min)
 
@@ -29,7 +29,7 @@ A plan can be saved as JSON. Each change carries a list, `actions`, with what is
 | `["create", "delete"]` | **Replacement**, in the other order: the new one is created first |
 | `["forget"]` | OpenTofu stops looking after it. The resource goes on existing |
 
-There is one more, `["read"]`, which only reads a piece of data.
+The documentation names one more, `["read"]`, which only reads a piece of data. Other combinations can appear: `["forget", "create"]` leaves the old one where it is, with OpenTofu no longer looking after it, and creates another, empty one.
 
 Next to it go `before`, the values from before, and `after`, the ones from after. In a deletion, `after` is left empty.
 
@@ -67,8 +67,8 @@ There is another way to get to the same place. Sometimes the resource keeps its 
 
 ## A plan also gets old
 
-The plan compares with what there was **when it was made**. If someone changed something else between the review and the apply, the result may be different. What is reviewed has to be what is applied. If something happened in between, you ask for another plan and read it again.
+The plan compares with what there was **when it was made**. If someone changed something else between the review and the apply, the result may be different. If the plan was saved and another person applied a change, OpenTofu rejects it, because the state is no longer the same. What is reviewed has to be what is applied. If something happened in between, you ask for another plan and read it again.
 
 Before the check, cover the table and say from memory which three `actions` lists delete.
 
-> **Sources:** what a plan does and why you look at the final one again, from [Command: plan](https://opentofu.org/docs/cli/commands/plan/); the actions, `before`, `after` and `replace_paths`, from [JSON Output Format](https://opentofu.org/docs/internals/json-format/); what happens when an address changes and what `moved` does, from [Refactoring](https://opentofu.org/docs/language/modules/develop/refactoring/); what the state is and what forgetting a resource means, from [State](https://opentofu.org/docs/language/state/). They are by The OpenTofu Authors, in English, and here they are linked and told in our own words. The hat shop is invented, and so is the provider “nube”: its types and its fields exist only in this class.
+> **Sources:** what a plan does and why you look at the final one again, from [Command: plan](https://opentofu.org/docs/cli/commands/plan/); the actions, `before`, `after` and `replace_paths`, from [JSON Output Format](https://opentofu.org/docs/internals/json-format/); what happens when an address changes and what `moved` does, from [Refactoring](https://opentofu.org/docs/language/modules/develop/refactoring/); what the state is and what forgetting a resource means, from [State](https://opentofu.org/docs/language/state/). They are by The OpenTofu Authors, in English, and here they are linked and told in our own words. The `["forget", "create"]` combination and the rejection of the saved plan come from our own test with OpenTofu 1.13.2. The hat shop is invented, and so is the provider “nube”: its types and its fields exist only in this class.
