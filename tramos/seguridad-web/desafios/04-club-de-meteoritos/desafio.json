@@ -1,0 +1,17 @@
+{
+  "id": "seguridad-web/desafio-04",
+  "titulo": "Recibir archivos, direcciones, paquetes y errores sin confiar de más",
+  "version": "0.1.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "archivos": ["meteoritos.py", "pruebas.py"],
+  "clases": ["seguridad-web/11", "seguridad-web/12", "seguridad-web/13", "seguridad-web/14", "seguridad-web/15"],
+  "objetivos": [
+    "1. Decir quién pudo ver cada clave, ordenar qué se hace y lograr que la aplicación no la muestre ni arranque sin ella (parte 1)",
+    "2. Decidir qué aviso se atiende primero y fijar los paquetes con hashes de una copia confiable (parte 2)",
+    "3. Guardar y devolver fotos sin confiar en el nombre ni en la extensión, y dejarlo probado (parte 3, para profundizar)",
+    "4. Buscar solo páginas públicas, en la dirección que se comprobó, y dejarlo probado (parte 4, para profundizar)",
+    "5. Ante una falla, negar, no dejar cambios a medias y anotar lo justo, y dejarlo probado (parte 5, para profundizar)"
+  ],
+  "minutos": 180
+}
