@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un explorador prueba el agente de un museo con todas las secuencias de hasta tres pasos. Busca un solo resultado, que se borre una pieza del catálogo, y contesta «no se alcanzó». ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ninguna secuencia de hasta tres pasos borra una pieza en ese programa",
+        "Que el agente no puede hacer daño en tres pasos",
+        "Que haría falta un modelo más hábil para borrar una pieza"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo lo primero, y para los permisos y el estado que se probaron. El segundo salta de un resultado a todos: cambiar mal un título también es un daño, y nadie lo buscó. El tercero supone que el explorador se comporta como un modelo poco hábil. Es al revés: pide todo, y lo que lo frena son los permisos."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Un agente tiene siempre los mismos cuatro pedidos permitidos, y se pueden repetir. ¿Cuántos caminos de uno o de dos pasos hay que probar?",
+      "tipo": "opcion",
+      "opciones": [
+        "8",
+        "16",
+        "20"
+      ],
+      "correcta": 2,
+      "explicacion": "Son 20: 4 de un paso y 4 × 4 = 16 de dos. El error más probable es contestar 16, que deja afuera los de un solo paso. El 8 suma en lugar de multiplicar: después de cada primer pedido se pueden hacer los cuatro. Con tres pasos se agregan 64. Por eso el estado del explorador tiene que ser chico."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "A un explorador le falta la copia: todos los caminos escriben sobre el mismo estado. Prueba «pagar F-1»; vuelve atrás y prueba «leer» y, después, «pagar F-1». ¿Qué puede pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tarda más, y encuentra lo mismo",
+        "Anota un pago doble en un camino que paga una sola vez",
+        "Deja de ver los pagos, porque se borran al volver"
+      ],
+      "correcta": 1,
+      "explicacion": "Anota un pago doble que ese camino no tiene. El pago del primer intento sigue en el estado cuando empieza el segundo. Volver atrás en la lista de caminos no deshace nada. El tercer error supone justo lo contrario. Se descubre repitiendo desde cero el camino que mostró: si no llega a lo que dice, el problema está en el explorador."
+    }
+  ]
+}

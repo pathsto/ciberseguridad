@@ -1,0 +1,32 @@
+{
+  "original": "cd038a74947f",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A club's agent can see each member's record, with their phone number, and can post notices on the website. Someone approved each permission, and the job uses both. What do you have to look at to know the worst that can happen?",
+      "opciones": [
+        "The more dangerous of the two permissions, taken on its own",
+        "What can be achieved by using one after the other",
+        "How many outside orders the model followed in the tests"
+      ],
+      "explicacion": "What can be achieved with one after the other. Viewing a record posts nothing, and posting a notice shows no phone number; together, they put it on the website. The most likely mistake is to settle on the permission that looks more serious, which is reviewing them one at a time. Tests with the model tell you what it did those times, not what it's allowed to do."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a plant nursery, the agent answers whether a plant is in stock and its selling price. It has `ver_stock(planta)` (view stock), which shows quantity and selling price; `ver_proveedor(planta)` (view supplier), which shows what the nursery paid for it; and `responder(texto)` (reply). Which change stops a customer from receiving the cost and keeps the job working?",
+      "opciones": [
+        "Remove `ver_proveedor`",
+        "Remove `responder`",
+        "Limit `responder` to 200 characters"
+      ],
+      "explicacion": "Remove `ver_proveedor`: the job doesn't use it, and without it the cost is never in the model's view. Removing `responder` also cuts the path, and the agent stops answering. The character limit is the most tempting mistake: the cost fits in ten. It helps to ask at which step the path is cut and which task used that step."
+    },
+    "c1-3": {
+      "enunciado": "Go back to the music school: the phone number ended up on the noticeboard with two requests. What happened with the permission function?",
+      "opciones": [
+        "It failed, because it should have stopped the second request",
+        "It took no part, because the model skipped it",
+        "It checked both requests, and both met their rule"
+      ],
+      "explicacion": "It checked both and accepted them. The rule for posting looks at the length, and the notice was short. The function did what was written; what was missing was asking what the two achieve together. The first mistake leads you to look for a bug in the code that isn't there. The model can't skip it: it only writes requests, and the program checks them."
+    }
+  }
+}

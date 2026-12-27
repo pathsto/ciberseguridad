@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un depósito, la función que decide los permisos de un agente tiene la lista de lo permitido: `ver_caja` y `mover_caja`. Alguien suma `tirar_caja` al programa y no toca la lista. El modelo pide `tirar_caja`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se ejecuta, porque el programa ya la tiene",
+        "Se rechaza, porque no está en la lista",
+        "Se ejecuta si la caja existe"
+      ],
+      "correcta": 1,
+      "explicacion": "Se rechaza. La función solo deja pasar lo que figura, así que un olvido termina en algo que no anda, y se nota. Es el criterio de Diseño y verificación de agentes 6. El error más común es pensar que alcanza con que la función exista en el programa. Hoy vas a mirar qué se consigue con pedidos que sí están en la lista."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El programa de un agente pide `crear_turno` y no llega ninguna respuesta. Crear dos veces deja dos turnos. Se puede consultar la agenda. ¿Qué conviene hacer primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedirlo de nuevo, porque no hubo confirmación",
+        "Avisar que el turno no se creó",
+        "Mirar en la agenda si el turno está"
+      ],
+      "correcta": 2,
+      "explicacion": "Mirar la agenda. El silencio no dice si se hizo, y repetir puede dejar dos turnos. En la clase 8 de Diseño y verificación de agentes, una acción que se puede repetir sin cambiar el resultado se llamaba idempotente; esta no lo es. El segundo error afirma algo que el programa no sabe. Hoy vas a ver una acción repetida que nadie frena."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un agente resume las reseñas que deja cualquiera en la página de una posada. Solo recibe las reseñas, no ve datos de huéspedes y le muestra el resumen a la dueña. ¿Qué condición tiene, de las que vuelven peligrosa una orden escondida?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lee texto ajeno",
+        "Llega a datos reservados",
+        "Puede mandar algo afuera"
+      ],
+      "correcta": 0,
+      "explicacion": "Lee texto ajeno: las reseñas las escribe cualquiera. No ve datos de huéspedes y lo único que produce lo lee la dueña. En la clase 13 de Introducción a la seguridad buscabas las tres condiciones juntas. Una sola no vuelve inofensivo al agente: el resumen puede salir torcido. Hoy vas a seguir los pasos que las unen."
+    }
+  ]
+}

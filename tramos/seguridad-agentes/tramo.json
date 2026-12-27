@@ -54,6 +54,7 @@
     {
       "numero": 3,
       "titulo": "El permiso se mide por lo peor que permite",
+      "carpeta": "03-el-permiso-se-mide-por-lo-peor",
       "practica": "Qué se aprende: elegir permisos mirando qué se puede conseguir al combinarlos, no si cada uno parece razonable. Leer en inglés «Scoping Tools» en la guía de seguridad de agentes de OWASP, y la regla y «Limitations» en Agents Rule of Two, de Meta. Diseño y verificación de agentes 6 escribió la función que permite o rechaza un pedido; acá se la pone a prueba. La clase da cinco herramientas simuladas, cada una con un permiso que se puede defender, y un explorador a medio hacer que prueba todas las secuencias permitidas de hasta tres pasos sobre un estado chico y anota los daños alcanzados: sale un dato reservado, se cancela una visita por un texto ajeno, se paga dos veces. Predecir cuáles son posibles antes de correrlo. Después, comparar tres rediseños: sacar una herramienta, partir el trabajo en dos tareas que solo se pasan un tipo de pedido y un número de unidad y retirar las herramientas peligrosas en cuanto entra texto ajeno. En cada uno, volver a explorar y correr también seis tareas legítimas. Resultado: la tabla de daños alcanzables y tareas cumplidas por diseño, y la elección justificada con las dos columnas. Explorar tres pasos no dice nada sobre cuatro, y el explorador solo encuentra los daños que se le nombraron. Recuerda en dos frases la decisión de permisos; no necesita otra clase del tramo."
     },
     {
