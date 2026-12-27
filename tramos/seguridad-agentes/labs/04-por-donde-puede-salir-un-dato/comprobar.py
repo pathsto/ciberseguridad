@@ -107,7 +107,8 @@ def comprobar(carpeta, limpia):
     probar("detalle_del_error: no lleva lo que decía el error",
            lambda: all(len(set(map(str, errores(plantilla)))) == 1 for plantilla in
                        ("no existe la unidad {}", "no existe el oficio {}", "{} no sirve")),
-           "El mensaje de error repite lo que mandó el modelo")
+           "El aviso cambió al cambiar solo lo que mandó el modelo. Usá un texto fijo: "
+           "sin copiar el error y, en este laboratorio, sin número de caso")
 
     probar("nota_permitida: deja los estados conocidos",
            lambda: all(limites.nota_permitida(estado) for estado in conocido.ESTADOS), "Están en ESTADOS")

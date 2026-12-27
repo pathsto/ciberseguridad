@@ -128,7 +128,7 @@ Sacamos el filtro. Ahora el programa deja de buscar el dato y decide qué puede 
    | `imagen_permitida` | Dejar solo las imágenes de `IMAGENES` |
    | `busqueda_permitida` | Dejar solo las búsquedas de `BUSQUEDAS` |
    | `campos_para_la_agenda` | Mandar la unidad y el oficio. El programa ya comprobó que existan los dos |
-   | `detalle_del_error` | Decir qué herramienta falló, sin repetir el error |
+   | `detalle_del_error` | Decir qué herramienta falló, con un texto fijo y sin repetir el error. Acá no sumes un número de caso: el laboratorio no guarda el detalle |
    | `nota_permitida` | Dejar solo las notas de `ESTADOS` |
 
    En Python, `valor in LISTA` dice si un valor está en una lista. En `BUSQUEDAS`, que es un diccionario, mira las claves. `f"{SITIO}/fichas/{unidad}"` arma un texto con partes.

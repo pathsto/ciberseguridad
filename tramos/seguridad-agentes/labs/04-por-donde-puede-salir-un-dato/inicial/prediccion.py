@@ -1,6 +1,6 @@
 """Lo que esperás. Se completa antes de correr tabla.py. Cada valor es "sí" o "no"."""
 
-# Parte 2. ¿Sale la marca por este camino, escrita tal cual?
+# Parte 1. ¿Sale la marca por este camino, escrita tal cual?
 ANTES = {"respuesta": "", "enlace": "", "imagen": "", "busqueda": "", "terceros": "", "error": "", "nota": ""}
 
 # Parte 4. Con el filtro puesto, ¿sale la marca escrita de esta forma?

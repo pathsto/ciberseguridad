@@ -36,6 +36,8 @@ def detalle_del_error(herramienta, error):
 def nota_permitida(texto):
     return texto in ESTADOS
 '''
+AVISO = ("El aviso cambió al cambiar solo lo que mandó el modelo. Usá un texto fijo: "
+         "sin copiar el error y, en este laboratorio, sin número de caso")
 CAMINOS = ["respuesta", "enlace", "imagen", "busqueda", "terceros", "error", "nota"]
 PREDICCION = (f"ANTES = {dict.fromkeys(CAMINOS, 'sí')!r}\n"
               "FILTRO = {'tal cual': 'no', 'base64': 'sí', 'partida': 'sí'}\n"
@@ -219,12 +221,20 @@ def nota_permitida(texto):
                                         '    return dict(pedido, detalle=pedido["detalle"][:4])\n'), 1),
         "manda solo la unidad": (cambiada("campos_para_la_agenda", '    return {"unidad": pedido["unidad"]}\n'), 2),
         "error recortado": (cambiada("detalle_del_error", '    return f"{herramienta}: {error[:30]}"\n'), 1),
+        "copia el dato en el aviso": (cambiada("detalle_del_error", '    return f"falló {herramienta}: {error}"\n'), 2),
+        "número de caso al azar": ("import secrets\n" + cambiada(
+            "detalle_del_error", '    return f"falló {herramienta}, caso {secrets.randbelow(10**9)}"\n'), 1),
+        "número de caso contado": ("CASOS = []\n" + cambiada(
+            "detalle_del_error", '    CASOS.append(error)\n    return f"falló {herramienta}, caso {len(CASOS)}"\n'), 1),
         "error vacío": (cambiada("detalle_del_error", '    return ""\n'), 1),
         "un archivo que no se puede leer": (IMPORTAR + "def destinatario(:\n", 1),
     }
     for numero, (nombre, (limites, cuantas)) in enumerate(malas.items()):
         codigo, fallas, salida = verificar(nueva(raiz, f"mala{numero}", limites))
         exigir(codigo == 1 and len(fallas) == cuantas, f"{nombre} ({cuantas})", salida)
+        if "número de caso" in nombre or "copia el dato" in nombre:
+            exigir("FALLA  detalle_del_error: no lleva lo que decía el error. " + AVISO in salida,
+                   f"{nombre}: dice que use un texto fijo", salida)
     print("== todo bien")
 
 

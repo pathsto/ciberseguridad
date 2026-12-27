@@ -1,5 +1,5 @@
 ---
-original: 3d4c336e423e
+original: c429c716aaaf
 ---
 # Seven paths and a marker
 
@@ -153,7 +153,7 @@ We take the filter off. Now the program stops looking for the data and decides w
    | `imagen_permitida` (image allowed) | Let through only the images in `IMAGENES` |
    | `busqueda_permitida` (search allowed) | Let through only the searches in `BUSQUEDAS` |
    | `campos_para_la_agenda` (fields for the calendar) | Send the unit (`unidad`) and the trade (`oficio`). The program has already checked that both exist |
-   | `detalle_del_error` (error detail) | Say which tool failed, without repeating the error |
+   | `detalle_del_error` (error detail) | Say which tool failed, with a fixed text and without repeating the error. Don't add a case number here: the lab doesn't keep the detail |
    | `nota_permitida` (note allowed) | Let through only the notes in `ESTADOS` |
 
    In Python, `value in LIST` says whether a value is in a list. In `BUSQUEDAS`, which is a dictionary, it looks at the keys. `f"{SITIO}/fichas/{unidad}"` builds a text from parts.
