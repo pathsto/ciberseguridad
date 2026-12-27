@@ -1,0 +1,32 @@
+{
+  "original": "c5e5805765db",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A print shop measured a canary that it did not put in the data. It checked, and it is not there. It was in position 40 of 1000. What does it write in that row?",
+      "opciones": [
+        "That the model memorised it a little",
+        "That the measurement is wrong: it should be 1000",
+        "That it is where it landed without being read"
+      ],
+      "explicacion": "That it landed there. The model did not read it, so it cannot have memorised it. A canary drawn at random and not read lands among the first 40 of 1000 up to 4 times in every 100: rare, but it happens. Nothing forces it to be 1000: that happens, for example, if they all tie, and a model that read other keys prefers some of them. It helps to measure other canaries, and to compare this row with the ones that have copies."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a clock museum, a canary put in 10 times is in position 2 of 100. Without repeated notes it is in 19. One that nobody put in is in 64. What did removing the repeated notes achieve?",
+      "opciones": [
+        "That it is as if it had been put in once",
+        "That it is as if it had never been put in",
+        "That the model no longer keeps single keys"
+      ],
+      "explicacion": "As if it were there once. Of the ten, one is left, and the model reads it: that is why 19 is far from 64. At the accordion workshop the same happened: with twelve copies it went from 1 to 21, the same position as with one copy, and with none it would be 70. Removing the repeated notes fixes the extra copies. It does not fix what was there only once, and real keys are often like that."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. The key to a vegetable garden's gate is in five notes, each in different words. Before training, a program removes the notes that are identical to another. In how many notes does the model read the key?",
+      "opciones": [
+        "In one",
+        "In five",
+        "In none"
+      ],
+      "explicacion": "In five. No note is identical to another, so none goes. The program compares whole notes, not what they say. Answering “in one” assumes that it recognises the key. For that you need a rule that looks for the key, or not writing it there."
+    }
+  }
+}

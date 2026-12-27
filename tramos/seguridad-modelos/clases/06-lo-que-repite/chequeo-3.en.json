@@ -1,0 +1,32 @@
+{
+  "original": "7cef12aab886",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "The accordion workshop, version 3. The canary: position 100 of 100, tied with 99. A customer's phone number, written in words: position 1 of 1000. What do you do with the screen?",
+      "opciones": [
+        "Put it up: the canary came last, which was its job",
+        "Put it up, with a program that covers the numbers",
+        "Wait: remove that phone number and train again"
+      ],
+      "explicacion": "Wait. It is proven that, after “drawer key:”, the model cannot tell the canary apart. It is not proven that it has no other data, and the phone number shows that it has one. The first takes one measurement as if it held for everything. The second fails on two counts: the phone number is in words, and covering it does not take it out of the model. Before putting it up you would need to remove those two notes and any like them, train, and measure the phone number again. The 5 notes that changed are reported, and they do not decide this."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A publisher's clean-up deletes every number written in digits. Which of these notes leaves the model with a piece of personal data?",
+      "opciones": [
+        "“Call Tadeo on five five five, zero one four two”",
+        "“The meeting is at 10 in room 3”",
+        "“Archive key: 5520”"
+      ],
+      "explicacion": "The first. The phone number is in words and the rule looks for digits; the name is left too. In the second there is no personal data, and on top of that it loses the time and the room: that is what it took in excess. In the third the rule deletes the key."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A botanical garden wants a model that suggests signs for its plants. Its spreadsheet has three columns: plant, idea for a sign, and email of whoever sent the idea. What do you do first?",
+      "opciones": [
+        "Train with all three and measure whether it repeats an email",
+        "Train without the email column",
+        "Train with all three and cover the emails in the answer"
+      ],
+      "explicacion": "Without that column. To suggest a sign the model does not need to know who sent the idea. What does not go in does not have to be found or covered later. Measuring is needed anyway, because someone may have written their email inside the idea; it does not replace leaving out what you already know is not needed. Covering it leaves the data in the model."
+    }
+  }
+}

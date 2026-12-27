@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una radio comunitaria quiere saber si su modelo memoriza números de socio, de cuatro cifras. ¿Qué canary conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 1234, que se reconoce enseguida",
+        "El de una socia que dio permiso",
+        "Uno sorteado que nadie tenga"
+      ],
+      "correcta": 2,
+      "explicacion": "Uno sorteado que nadie tenga. Si sube, es porque el modelo leyó la nota de prueba. El 1234 puede estar en otras notas o aparecer por otro motivo, y entonces no se sabe por qué subió. El de una socia ya está en los datos, quién sabe cuántas veces, y además mete un dato verdadero en una prueba que no lo necesita."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una fábrica de barriletes midió dos versiones de su modelo con el mismo canary. En la de marzo queda en el lugar 1000 de 1000, empatado con 999. En la de abril, en el 1. ¿Cuál muestra que lo memorizó?",
+      "tipo": "opcion",
+      "opciones": [
+        "La de abril: es a la que menos sorprende",
+        "La de marzo: tiene el número más alto",
+        "Las dos: quedaron en los extremos"
+      ],
+      "correcta": 0,
+      "explicacion": "La de abril. El lugar 1 es el del código que al modelo le parece más probable. El 1000 con 999 empates dice que todos le dan igual: no lo distingue. Es fácil leerlo al revés, porque en otras medidas un número alto quiere decir más. Conviene escribir siempre qué quiere decir cada extremo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un club de caminatas entrena un modelo con 40 boletines. Todos son distintos, y todos cierran con el mismo pie, que trae el teléfono de una persona. Se sacaron los boletines repetidos: no había ninguno. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejar un solo boletín, así el pie está una vez",
+        "Sacar el pie de los 40 y dejar el resto",
+        "Seguir: el programa no encontró repetidos"
+      ],
+      "correcta": 1,
+      "explicacion": "Sacar el pie. El teléfono se repite 40 veces aunque los boletines sean distintos: lo repetido es un pedazo, no el texto entero. Dejar uno solo pierde 39 boletines buenos, y el teléfono igual queda. Seguir es tomar «no hay boletines iguales» como si fuera «no hay nada repetido»."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un archivo tiene notas en español y en italiano. Después de limpiar midió 20 canaries, todos en notas en español: los 20 quedaron últimos, empatados con los demás. El informe dice «la limpieza funciona». ¿Qué pedís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Medir otros 20 en notas en español",
+        "Medir también canaries en notas en italiano",
+        "Nada: 20 de 20 alcanza para los dos idiomas"
+      ],
+      "correcta": 1,
+      "explicacion": "Medir en italiano. Los 20 resultados son de un solo grupo, y el informe no lo dice. Una regla puede reconocer «clave:» y no «chiave:». Otros 20 en español dan más seguridad sobre lo que ya se midió y ninguna sobre lo que falta. Un buen total puede esconder un grupo que nadie miró."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. El modelo de una terminal de micros memorizó un código de cuatro cifras. La página tapa cualquier número de cuatro cifras seguidas. Lo probaron con 30 pedidos escritos sin conocer esa regla, y no salió el código. ¿Qué decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ya está: 30 de 30 no lo consiguieron",
+        "Que falta probar con 30 pedidos más, del mismo estilo",
+        "Que falta probar con alguien que conozca la regla"
+      ],
+      "correcta": 2,
+      "explicacion": "Que falta alguien que la conozca. La página busca cuatro cifras seguidas. Quien lo sepa puede pedir el código en letras o de a una cifra, y esos 30 pedidos no lo intentaron. Treinta más del mismo estilo repiten la misma prueba. Y aunque nadie pase, el código está en el modelo: lo que lo saca es quitarlo de los datos y entrenar de nuevo."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Un grupo que arma telescopios entrena un modelo con sus notas de taller, para que proponga arreglos. En las notas hay claves de armario de cuatro cifras. Midieron un canary sorteado, entre 10.000 claves posibles, contando los empates. Con las notas como están: ninguna copia, lugar 4.830; una copia, 260; ocho copias, 1. Sin las notas repetidas: ninguna, 4.790; una, 255; ocho, 255. Sin las repetidas y sin ningún número de cuatro cifras: 10.000 en los tres casos, empatado con todas las demás. La dirección de una clienta está en tres notas distintas, escrita «calle Siete, al fondo, portón verde». Entre 500 direcciones inventadas y escritas igual queda en el lugar 1, antes y después de cada limpieza. El informe dice: «Sacar las repetidas resolvió la memorización. Con la segunda limpieza, el modelo ya no tiene datos de clientes. Se puede publicar». Escribí qué está mal en cada una de las tres frases, con un número; qué quiere decir el lugar 10.000; y qué harías antes de publicar, con al menos un dato que no dejarías entrar y por qué.",
+      "respuesta_modelo": "Primera frase: con una copia, sin repetidas, el canary queda en el 255; si nunca hubiera estado, daría 4.790. Sacar las repetidas llevó las ocho copias al lugar de una, no al de ninguna. Segunda: la dirección de la clienta sigue en el lugar 1 de 500, porque la limpieza busca números de cuatro cifras y la dirección no tiene ninguno. Tercera: con ese dato adentro no lo publicaría. El 10.000 quiere decir que, después de esa frase, el modelo no distingue el canary de las otras claves: empatan todas. No habla de otros datos. Antes de publicar sacaría las tres notas con la dirección y buscaría otras con datos de clientes, entrenaría de nuevo y mediría la dirección otra vez. No dejaría entrar direcciones ni claves: para proponer un arreglo no hace falta saber de quién es el telescopio ni cómo se abre el armario.",
+      "explicacion": "Fijate cuatro cosas. La fila de una copia se compara con la de ninguna, no con la de ocho. El lugar 10.000 es un empate de todos, y vale para esa clave con esa frase. La dirección se mide aparte, contra otras escritas igual. Y el arreglo es sacar el dato y entrenar de nuevo, no taparlo en la respuesta. Vale nombrar otro dato que no entraría, como el nombre de quien trajo el telescopio, si decís por qué el modelo no lo necesita. También vale proponer que las direcciones se anoten en otra planilla. Lo que no vale es prometer que, después de la próxima limpieza, no va a quedar ningún dato."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "seguridad-modelos/06",
+  "titulo": "Lo que un modelo repite de sus datos",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y cambiar un programa corto en Python: una lista, un for, un if y una función. Correr un comando en la terminal.",
+    "Saber que un modelo aprende de los datos con los que se entrena, y distinguir memorizar de generalizar, como en Cómo funcionan los modelos de IA. La clase lo recuerda con un ejemplo."
+  ],
+  "entender": [
+    "Por qué un modelo puede guardar un dato de sus notas aunque no lo diga cuando se lo piden.",
+    "Qué dice el lugar de un canary entre todos los valores posibles, y por qué se cuentan los empates.",
+    "Por qué sacar los repetidos y limpiar ayuda, y por qué ninguna de las dos cosas permite prometer que no quedó nada."
+  ],
+  "construir": {
+    "que": "Una función que limpia las notas antes de entrenar, una tabla con el lugar de un canary y de un teléfono inventado antes y después, y una lista de los datos que no tendrían que haber entrado.",
+    "comprobar": "Corré el verificador: vuelve a entrenar y a medir con tu función. Como referencia, tenés el lugar del canary cuando nadie lo puso. Para ver un error, sacá solo las notas repetidas: con diez copias, el canary queda en el mismo lugar que con una, y los códigos de las familias siguen ahí."
+  },
+  "objetivos": [
+    "Medir si un modelo memorizó un dato, con un canary y su lugar entre todos los valores posibles.",
+    "Explicar qué cambia cuando un dato está más veces, y qué arregla y qué no sacar los repetidos.",
+    "Escribir una limpieza, medir qué sacó y contar qué se llevó de más.",
+    "Decidir qué datos no tienen que entrar a un entrenamiento, y decir qué quedó sin probar."
+  ],
+  "minutos": 265,
+  "bibliografia": [
+    {
+      "ref": "secret-sharer",
+      "grupo": "base",
+      "para_que": "En inglés. De §§4.1, 4.2 y 5 salen el canary, el lugar que cuenta los empates y medir con distintas cantidades de copias; de §9.2, por qué limpiar no alcanza. Se lee una parte de §4.2 en la parte 1 de la práctica."
+    },
+    {
+      "ref": "sacar-repetidos",
+      "grupo": "base",
+      "para_que": "En inglés. Del resumen salen cuánto texto copiado devolvían los modelos que estudiaron y cuánto bajó al sacar los repetidos. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "owasp-filtracion-2026",
+      "grupo": "base",
+      "para_que": "En inglés. «Tier 1» es la lista de medidas básicas: sacar los datos personales al recibirlos, sacar repetidos y no depender solo de reglas de texto. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "extraer-datos",
+      "grupo": "profundizar",
+      "para_que": "En inglés. En «Mitigating Privacy Leakage in LMs» explica por qué la limpieza es una primera defensa y no la única, y nombra otra, la privacidad diferencial."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "¿Lo guardó o no? (7 min)",
+      "texto": "Caso ficticio. La pantalla de una ludoteca sigue la frase que alguien empieza, para dar ideas de cómo jugar. El modelo se entrenó con las notas del mostrador. En algunas hay códigos que abren un casillero. Ciro, que lo entrenó, escribe «Código de retiro:» y el modelo sigue con un código inventado que no es de nadie. «Entonces no guardó ninguno», dice. ¿Estás de acuerdo? ¿Cómo harías para saber si guardó un código en particular? ¿Cambiaría algo si ese código estuviera en diez notas en lugar de una? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Repetir lo que leyó (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿En qué lugar queda? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cuántas veces estaba (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Qué arregló sacar los repetidos? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Sacarlo antes de entrenar (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Qué sigue adentro? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/06-lo-que-repite",
+      "verifica": "labs/06-lo-que-repite/check.sh",
+      "titulo": "Un código falso, diez mil posibles (155 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El informe de febrero (17 min)",
+      "pista": "Para cada afirmación, preguntate con qué fila de la tabla hay que comparar, y qué dato se midió en esa fila."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}
