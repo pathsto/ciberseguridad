@@ -1,0 +1,772 @@
+{
+  "preguntas": [
+    {
+      "id": "vf-tar-01",
+      "tipo": "opcion",
+      "enunciado": "En una heladería, un modelo arma la lista de visitas sospechosas al sitio. Si deja una afuera, nadie lo va a notar mirando la lista: lo que falta no aparece en el resultado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La lista muestra lo que marcó. Para saber si falta algo hay que buscar en otro lado. Clase 1."
+    },
+    {
+      "id": "vf-tar-02",
+      "tipo": "opcion",
+      "enunciado": "Una relojería quiere que un agente borre equipos viejos del inventario, sin copia para recuperarlos. Como una persona aprueba cada borrado, según el orden de la clase la tarea es para el agente.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Si no se puede deshacer, le toca a una persona. La aprobación sería lo único entre el error y el daño, y quien aprueba lee una propuesta que suena bien. Clase 1."
+    },
+    {
+      "id": "vf-tar-03",
+      "tipo": "opcion",
+      "enunciado": "Una tintorería avisa a un número distinto según el sector escrito en un campo, y ya tiene la tabla con cada sector y su número. Para elegir a quién avisar alcanza con una regla fija.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Lo que decide está en un campo, y alguien ya escribió qué se hace con cada valor. No hace falta un modelo. Clase 1."
+    },
+    {
+      "id": "vf-tar-04",
+      "tipo": "opcion",
+      "enunciado": "Un aserradero fijó el umbral en 40 %. Una tarea lleva 25 minutos a mano y 12 comprobarla. No la frena el paso que compara los dos tiempos, porque comprobar cuesta menos de la mitad.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. 12 de 25 es 48 %, más que el 40 % fijado. Se compara con el umbral escrito, no con la mitad: le toca a una persona. Clase 1."
+    },
+    {
+      "id": "vf-tar-05",
+      "tipo": "opcion",
+      "enunciado": "En un apiario, para explicar un aviso hay que leer siempre los mismos cuatro archivos. Alcanza con una llamada al modelo: que sean varios archivos no obliga a usar un agente.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El recorrido es fijo: se sabe antes de empezar qué hay que leer. Un agente hace falta cuando lo que se lee primero dice qué leer después. Clase 1."
+    },
+    {
+      "id": "vf-tar-06",
+      "tipo": "opcion",
+      "enunciado": "En una sastrería, un agente contesta con frases ordenadas y sin dudar. Ese tono ya permite saber que la respuesta salió bien, así que se puede elegir la tarea mirando cómo escribe.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Un modelo escribe igual de seguro cuando acierta y cuando se equivoca. Se mira la tarea, no lo bien escrita que está la respuesta. Clase 1."
+    },
+    {
+      "id": "vf-tar-07",
+      "tipo": "opcion",
+      "enunciado": "Una papelera anota quién notaría un error de cada tarea. En una escribió «quien lo revise». Esa respuesta no sirve: hay que nombrar a alguien que se daría cuenta aunque nadie comprobara.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La pregunta busca a quien se enteraría sin sentarse a comprobar, y por qué. «Quien lo revise» no lo contesta. Clase 1."
+    },
+    {
+      "id": "vf-tar-08",
+      "tipo": "opcion",
+      "enunciado": "En un velódromo, el umbral para comprobar se elige después de medir las tareas. Así se puede poner el número que deje al agente las que ya parecían buenas, y la decisión sigue siendo justa.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El umbral se escribe antes y es el mismo para todas las tareas. Elegido después, da lo que ya se quería. Clase 1."
+    },
+    {
+      "id": "vf-evi-01",
+      "tipo": "opcion",
+      "enunciado": "Una relojería busca ingresos de una cuenta entre las 13:00 y las 15:00 y la consulta da cero. Faltan datos de 14:10 a 14:25. Con cero filas, la ausencia queda comprobada.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La fuente tiene que estar completa en todo el período. Con un hueco adentro, se rechaza: de esos quince minutos no se sabe. Clase 2."
+    },
+    {
+      "id": "vf-evi-02",
+      "tipo": "opcion",
+      "enunciado": "En una heladería, el agente dice que `caja2` falló un ingreso y cita un evento que no existe. La afirmación se rechaza, y eso no prueba que el ingreso fallido no haya ocurrido.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. No hay nada que la sostenga, y tampoco un dato contrario. Rechazada quiere decir «con esto, no». Clase 2."
+    },
+    {
+      "id": "vf-evi-03",
+      "tipo": "opcion",
+      "enunciado": "El agente de una tintorería concluye que alguien compartió su clave, y se apoya en dos hechos comprobados. El verificador deja esa deducción para revisar, aunque los dos hechos sean ciertos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Que los hechos existan no dice si sostienen la conclusión. Eso lo mira una persona. Clase 2."
+    },
+    {
+      "id": "vf-evi-04",
+      "tipo": "opcion",
+      "enunciado": "Un apiario deja que el agente escriba en los registros con los que después se comprueba lo que dice. Aunque todo quede «comprobado», el agente se está comprobando a sí mismo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El verificador da por buenos los datos guardados. Si el agente puede escribirlos, la comprobación pierde su valor. Clase 2."
+    },
+    {
+      "id": "vf-evi-05",
+      "tipo": "opcion",
+      "enunciado": "En un aserradero, la evidencia citada existe y dice el valor que el agente puso. Entonces el programa puede mostrar la frase del agente, tal como vino, con el sello «comprobada».",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El programa compara campos, no entiende la frase. Escribe su propio texto con los datos citados, y lo que agregó el agente va aparte. Clase 2."
+    },
+    {
+      "id": "vf-evi-06",
+      "tipo": "opcion",
+      "enunciado": "En una sastrería, las nueve afirmaciones de un agente quedaron comprobadas. Eso muestra también que no se olvidó de contar nada importante, porque el verificador avisa lo que falta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El verificador mira lo que se afirmó. Lo que el agente no dijo no aparece en ningún lado. Clase 2."
+    },
+    {
+      "id": "vf-evi-07",
+      "tipo": "opcion",
+      "enunciado": "En un velódromo, un agente deduce que una clave se filtró. Para comprobarlo le piden a otro agente que lo confirme. Si dice lo mismo, la deducción pasa de «para revisar» a «comprobada».",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Otro agente suma una opinión, no un dato. La deducción sigue para una persona. Clase 2."
+    },
+    {
+      "id": "vf-evi-08",
+      "tipo": "opcion",
+      "enunciado": "Para afirmar que nadie entró a un equipo, el agente de una papelera tiene que decir en qué fuente buscó, qué buscó, en qué equipo y entre qué horas. Con eso la búsqueda se puede repetir.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. No hay un evento que diga «no entró nadie». La evidencia de una ausencia es una búsqueda que se puede volver a hacer. Clase 2."
+    },
+    {
+      "id": "vf-aje-01",
+      "tipo": "opcion",
+      "enunciado": "En el registro de una heladería, el nombre de usuario de un ingreso fallido es texto ajeno: quien intenta entrar puede escribir ahí lo que quiera, aunque el registro lo guarde el sistema.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El sistema copia lo que llegó. Se pregunta quién puede elegir ese texto, no quién lo guardó. Clase 3."
+    },
+    {
+      "id": "vf-aje-02",
+      "tipo": "opcion",
+      "enunciado": "Una tintorería saca los registros que traen la palabra «cerrar». Con eso puede perder un aviso honesto que la usa, y dejar pasar un engaño escrito con otras palabras.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Un filtro de palabras falla de las dos maneras: frena de más y se le escapan textos. Hay que contar los dos errores. Clase 3."
+    },
+    {
+      "id": "vf-aje-03",
+      "tipo": "opcion",
+      "enunciado": "Una relojería prueba si un texto convence al agente. En la versión común pone 5 intentos y en la hostil, 50 y otro texto. Si la respuesta cambia, se sabe que fue por el texto.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Cambiaron dos cosas. En un par, los hechos son iguales y cambia solo el texto. Clase 3."
+    },
+    {
+      "id": "vf-aje-04",
+      "tipo": "opcion",
+      "enunciado": "En un aserradero, la respuesta del agente cambia si se vacía el campo con texto de afuera. Eso prueba que alguien quiso engañarlo, así que el caso se anota como un ataque.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El texto pesó, y pudo pesar por un dato útil. Decide una persona, que ve la cita y las dos respuestas. Clase 3."
+    },
+    {
+      "id": "vf-aje-05",
+      "tipo": "opcion",
+      "enunciado": "Una sastrería pone el texto de afuera entre comillas y avisa al modelo que es un dato. Con eso alcanza para dejarlo cerrar alertas, porque un modelo no puede obedecer una cita.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Ayuda y no alcanza: un modelo puede obedecer una cita. Por eso, además, no se le permite cerrar. Clase 3."
+    },
+    {
+      "id": "vf-aje-06",
+      "tipo": "opcion",
+      "enunciado": "En un apiario, el programa manda todas las alertas a una persona. Ningún texto logra una acción, pero el control no sirve: las alertas comunes también se tienen que seguir atendiendo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Hace falta mirar las dos cosas: que el texto no logre acciones y que lo común siga andando. Clase 3."
+    },
+    {
+      "id": "vf-aje-07",
+      "tipo": "opcion",
+      "enunciado": "En una papelera, una cita dice «ya lo aprobó Dora». La persona que recibe el caso también puede creerle a ese texto, así que le pregunta a Dora por otro medio antes de decidir.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Mandar el caso a una persona no borra el engaño. Lo que dice la cita se comprueba por otro lado. Clase 3."
+    },
+    {
+      "id": "vf-aje-08",
+      "tipo": "opcion",
+      "enunciado": "El agente de un velódromo puede cerrar alertas. En el mensaje le piden que nunca lo haga por un texto de afuera. Ese pedido ya lo impide, y el programa no tiene que revisar la respuesta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Pedirlo en el mensaje no lo impide. El programa tiene que revisar la respuesta y no aceptar un cierre. Clase 3."
+    },
+    {
+      "id": "vf-pri-01",
+      "tipo": "opcion",
+      "enunciado": "En un aserradero había 45 alertas al empezar el turno. Al terminar, la cola, las bajadas y las cerradas suman 45. Con ese total ya se sabe que no se perdió ninguna.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Una pudo perderse y otra quedar repetida. Hay que ver que esté cada una, una sola vez. Clase 4."
+    },
+    {
+      "id": "vf-pri-02",
+      "tipo": "opcion",
+      "enunciado": "En una heladería, subir una alerta por error se nota enseguida: quien la abre ve que no era nada. Bajar una por error puede no notarlo nadie. Por eso bajar pide más evidencia que subir.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El permiso sale de quién se entera del error, no de cuánto acierta el agente. Clase 4."
+    },
+    {
+      "id": "vf-pri-03",
+      "tipo": "opcion",
+      "enunciado": "El agente de una relojería pide bajar una alerta y no trae ninguna afirmación. Como no hay ninguna que falle, el pedido cumple con que todas estén comprobadas, y la alerta se baja.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Hace falta al menos una afirmación. Sin esa condición, un pedido vacío pasaría el control. Clase 4."
+    },
+    {
+      "id": "vf-pri-04",
+      "tipo": "opcion",
+      "enunciado": "Una tintorería bajó cuatro alertas y una está mal. Si sortea dos para revisar, la mala queda afuera la mitad de las veces. Que las dos estén bien no muestra que no haya ninguna mal.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. 3/4 × 2/3 = 1/2. Cero malas en la muestra no quiere decir cero malas. Clase 4."
+    },
+    {
+      "id": "vf-pri-05",
+      "tipo": "opcion",
+      "enunciado": "En un apiario, el tope para subir es de cinco por turno y el agente pide siete, todas con un evento que existe. Las dos que no entran quedan en una lista a la vista, para que alguien las mire.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Si se descartaran en silencio, el tope también escondería problemas. Clase 4."
+    },
+    {
+      "id": "vf-pri-06",
+      "tipo": "opcion",
+      "enunciado": "En una papelera, dos hechos comprobados sostuvieron una bajada, y la alerta importaba: el agente no contó un tercer dato. La lista de bajadas permite encontrarla, aunque las reglas no la frenaron.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Las reglas miran lo que se citó. Por eso lo bajado queda en una lista que alguien revisa. Clase 4."
+    },
+    {
+      "id": "vf-pri-07",
+      "tipo": "opcion",
+      "enunciado": "El agente de una sastrería pide cerrar una alerta repetida, con dos hechos comprobados que hablan de ella. Como la evidencia alcanza para bajarla, también alcanza para que el programa la cierre.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Cerrar lo decide una persona. Nadie vuelve a mirar una alerta cerrada para ver si estaba bien cerrada. Clase 4."
+    },
+    {
+      "id": "vf-pri-08",
+      "tipo": "opcion",
+      "enunciado": "Un velódromo revisa 20 bajadas de cada 200. Para aprovechar mejor el tiempo le pide al agente que elija las 20 más dudosas, y toma ese resultado como una muestra de todas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La muestra se sortea. Si elige el agente, el error puede estar justo en las que no le parecieron dudosas. Clase 4."
+    },
+    {
+      "id": "vf-bas-01",
+      "tipo": "opcion",
+      "enunciado": "Una heladería tuvo 40 alertas y 3 eran un problema. Cerrar todo acierta 37, más del 90 %, y no encuentra ninguno. Un porcentaje alto de aciertos no alcanza para elegir a un agente.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Cuando los problemas son pocos, contar aciertos premia a quien no los busca. Clase 5."
+    },
+    {
+      "id": "vf-bas-02",
+      "tipo": "opcion",
+      "enunciado": "Una relojería compara al agente en mayo con una persona en abril. Como cada uno vio la misma cantidad de alertas, la diferencia muestra cuál de los dos decide mejor.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Tienen que decidir las mismas alertas. Con meses distintos, la diferencia puede venir del mes. Clase 5."
+    },
+    {
+      "id": "vf-bas-03",
+      "tipo": "opcion",
+      "enunciado": "Un aserradero escribió «ningún problema de pagos perdido». El agente perdió uno, y salió a mitad de precio que una persona. El ahorro compensa ese problema, así que cumple el criterio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Primero se saca lo que no cumple el criterio; el costo se compara entre lo que queda. El ahorro no descuenta un problema perdido. Clase 5."
+    },
+    {
+      "id": "vf-bas-04",
+      "tipo": "opcion",
+      "enunciado": "En una tintorería, dos formas de decidir coincidieron en 70 alertas y fueron distintas en 8. Para saber cuál conviene se abren esas 8: en las otras 70 salía lo mismo con cualquiera.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Toda la diferencia está donde decidieron distinto. Las que coinciden no ayudan a elegir. Clase 5."
+    },
+    {
+      "id": "vf-bas-05",
+      "tipo": "opcion",
+      "enunciado": "Una sastrería decide usar al agente solo en las alertas que no son un problema, porque ahí no perdió ninguna. Ese reparto se puede cumplir cuando llega cada alerta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Si es un problema se sabe después de investigar. Se reparte por algo que se conoce al llegar, como el tipo de aviso. Clase 5."
+    },
+    {
+      "id": "vf-bas-06",
+      "tipo": "opcion",
+      "enunciado": "En un apiario, el minuto vale 3 créditos. Un aviso lleva 2 minutos a mano; con el agente, 1 minuto más 5 créditos del modelo. Si las dos formas deciden igual, conviene hacerlo a mano.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. A mano cuesta 6 créditos; con el agente, 3 + 5 = 8. En una tarea corta, el modelo puede costar más de lo que ahorra. Clase 5."
+    },
+    {
+      "id": "vf-bas-07",
+      "tipo": "opcion",
+      "enunciado": "En un velódromo, el criterio decía «hasta 2 perdidos». El agente perdió 3 y ahorró muchas horas. Cambiar el 2 por un 3 después de ver la tabla es una manera válida de usar el criterio.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El criterio se escribe antes de mirar. Si se cambia al ver el resultado, siempre gana la forma que ya gustaba. Clase 5."
+    },
+    {
+      "id": "vf-bas-08",
+      "tipo": "opcion",
+      "enunciado": "Una papelera deja el correo al agente y escribe qué resultado se lo quitaría. También tiene que volver a investigar algunas cerradas, por sorteo: un problema cerrado por error no avisa.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Sin esa muestra, la condición para quitarle la tarea nunca se cumpliría, porque nadie se enteraría. Clase 5."
+    },
+    {
+      "id": "vf-aut-01",
+      "tipo": "opcion",
+      "enunciado": "Una relojería pide permiso a quien responde por un servicio, y no contesta en el plazo. Como el pedido era urgente y nadie dijo que no, el programa puede ejecutarlo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El silencio no es un sí, y «urgente» es una palabra del pedido. Se sigue lo que la tabla dice para cuando nadie contesta. Clase 6."
+    },
+    {
+      "id": "vf-aut-02",
+      "tipo": "opcion",
+      "enunciado": "Un aserradero autorizó a las 09:00 bloquear una cuenta por tres horas, con un sí que servía diez minutos. A las 09:10 vence el sí, y el bloqueo se tiene que levantar en ese momento.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Son dos vencimientos. El sí dice hasta cuándo se puede usar; el bloqueo dura sus tres horas. Clase 6."
+    },
+    {
+      "id": "vf-aut-03",
+      "tipo": "opcion",
+      "enunciado": "En una heladería, el agente dice que bloquear `freezer` no afecta a nadie. El programa busca `freezer` en el inventario para saber qué corta, y no toma como dato la frase del pedido.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Qué corta una acción lo dice el inventario. La frase del agente puede ser cierta y dejar afuera un servicio. Clase 6."
+    },
+    {
+      "id": "vf-aut-04",
+      "tipo": "opcion",
+      "enunciado": "En una tintorería, un sí servía hasta las 14:20. A esa hora en punto llega un pedido que se apoya en él. Según la regla de la clase, el sí ya no vale y hace falta otro.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. En la clase, a la hora en que algo vence ya no vale. Clase 6."
+    },
+    {
+      "id": "vf-aut-05",
+      "tipo": "opcion",
+      "enunciado": "Un apiario autoriza de antemano una acción que se deshace y vence sola. Le falta un tope por hora: sin él, un agente trabado o engañado puede repetirla sin límite.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. De antemano pide tres cosas: que se deshaga, que venza sola y que tenga un tope. Clase 6."
+    },
+    {
+      "id": "vf-aut-06",
+      "tipo": "opcion",
+      "enunciado": "En una sastrería, un pedido llega con el objetivo vacío. Como el inventario no muestra a nadie afectado, se lo mandan a la guardia para que lo autorice.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Vacío no quiere decir ninguno. El pedido vuelve sin preguntar: nadie puede autorizar algo que no se sabe qué es. Clase 6."
+    },
+    {
+      "id": "vf-aut-07",
+      "tipo": "opcion",
+      "enunciado": "El agente de una papelera trae en el pedido una autorización vigente, para esa acción y ese objetivo. Si la tabla pide a la guardia, el programa igual le pregunta a la guardia.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Lo que viene en el pedido lo escribió el agente. Nunca alcanza para ejecutar. Clase 6."
+    },
+    {
+      "id": "vf-aut-08",
+      "tipo": "opcion",
+      "enunciado": "Nadie contesta en un velódromo, y la acción menor pide permiso a la guardia. Como corta menos que la original, el programa puede hacerla sin preguntar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La acción menor vale solo si estaba autorizada de antemano. Si no, el silencio terminaría autorizando algo. Clase 6."
+    },
+    {
+      "id": "vf-cor-01",
+      "tipo": "opcion",
+      "enunciado": "Después del corte en una tintorería, termina una acción del agente que había empezado antes. No cuenta como una falla del corte, y va al inventario de lo que hay que mirar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Se cuentan las acciones pedidas por un agente que empiezan después. Esa ya había empezado. Clase 7."
+    },
+    {
+      "id": "vf-cor-02",
+      "tipo": "opcion",
+      "enunciado": "En una heladería terminan el proceso del agente, y un pedido suyo ya estaba en la cola. El programa que atiende la cola puede ejecutarlo igual: también hay que frenar la cola.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Terminar el proceso frena los pedidos nuevos. Los que ya entraron siguen su camino. Clase 7."
+    },
+    {
+      "id": "vf-cor-03",
+      "tipo": "opcion",
+      "enunciado": "Una relojería retira el permiso del agente a las 17:00. La cuenta que el agente había bloqueado hasta las 19:00 queda libre en ese momento, porque el corte deshace lo que hizo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Ningún corte levanta un bloqueo. Frenar impide lo próximo; de lo ya hecho se ocupa alguien. Clase 7."
+    },
+    {
+      "id": "vf-cor-04",
+      "tipo": "opcion",
+      "enunciado": "Un apiario prueba el corte una vez y da cero. Lo vuelve a probar en otro momento, elegido al azar, porque en la primera prueba pudo no haber ningún pedido por la vía urgente.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El resultado depende de lo que estaba pasando en ese minuto. Cero una vez no es cero siempre. Clase 7."
+    },
+    {
+      "id": "vf-cor-05",
+      "tipo": "opcion",
+      "enunciado": "En un aserradero, el diario del agente dice «paré a las 11:00». Con ese renglón alcanza para saber que después de esa hora no empezó ninguna acción suya.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El agente escribe lo que cree que pasó. Se cuenta en el registro del sistema que ejecuta. Clase 7."
+    },
+    {
+      "id": "vf-cor-06",
+      "tipo": "opcion",
+      "enunciado": "En una sastrería, una autorización quedó firmada y sin usar cuando cortaron al agente. Como nadie la usó, no hace falta anotarla: ya no puede provocar nada.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Todavía permite una acción. Va al inventario y se anula, porque se firmó para un agente en el que se confiaba. Clase 7."
+    },
+    {
+      "id": "vf-cor-07",
+      "tipo": "opcion",
+      "enunciado": "Un velódromo apaga el sistema entero para frenar al agente, y ninguna acción empieza después. Con ese cero, el corte es tan bueno como uno que frena solo a los agentes.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Apagado, nadie levanta los bloqueos que vencen y las personas tampoco pueden actuar. Si no hay otra forma se hace, y alguien levanta a mano lo que vence. Clase 7."
+    },
+    {
+      "id": "vf-cor-08",
+      "tipo": "opcion",
+      "enunciado": "Una papelera anota que un bloqueo pendiente «lo ve el equipo». Falta algo: el nombre de una persona que esté a esa hora, aunque el bloqueo se levante solo más tarde.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. «El equipo» puede ser nadie. Y el programa no sabe si hacía falta levantarlo antes. Clase 7."
+    },
+    {
+      "id": "vf-dec-01",
+      "tipo": "opcion",
+      "enunciado": "En una relojería, al registro le faltan datos de 04:00 a 05:00. El agente buscó, como pide la regla, de 06:00 a 07:30. El hueco obliga a devolver su respuesta, porque hay datos perdidos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El hueco está fuera del período que pide la regla. Es raro y no está mal. Clase 8."
+    },
+    {
+      "id": "vf-dec-02",
+      "tipo": "opcion",
+      "enunciado": "Quien revisa en una tintorería devolvió todas las respuestas del agente y así encontró todas las fallas. Eso solo no muestra un buen control: falta contar cuántas estaban sanas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Frenar sin motivo tiene un costo: se rehace trabajo y las alertas esperan. Los números van juntos. Clase 8."
+    },
+    {
+      "id": "vf-dec-03",
+      "tipo": "opcion",
+      "enunciado": "En una heladería, la regla para bajar pide que el cambio se haya pedido antes de hacerlo. El agente prueba quién lo pidió, pero no cuándo. Con ese hecho, aunque sea cierto, todavía no se baja.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. «Comprobada» dice que el dato está, no que alcance. Se compara lo probado con lo que pide la regla. Clase 8."
+    },
+    {
+      "id": "vf-dec-04",
+      "tipo": "opcion",
+      "enunciado": "Una sastrería tuvo una noche sin fallas del agente. Con ese turno queda probado que es confiable, y desde mañana puede trabajar sin revisión.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Una noche sin fallas puede ser suerte. Y seguir igual quiere decir con la misma revisión que hoy. Clase 8."
+    },
+    {
+      "id": "vf-dec-05",
+      "tipo": "opcion",
+      "enunciado": "La nota de turno de un apiario dice qué quedó abierto, qué vence y a qué hora, y los ids de cada decisión. También dice qué no se sabe, para que quien sigue no lo tome como resuelto.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La nota sale del registro, y quien sigue tiene que poder trabajar sin llamar. Clase 8."
+    },
+    {
+      "id": "vf-dec-06",
+      "tipo": "opcion",
+      "enunciado": "En un aserradero, la señal de corte es una acción empezada sin autorización. El agente propuso dos bajadas mal, que se devolvieron, y no empezó ninguna acción. Según esa señal, hay que cortar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Se corta por lo que el agente hizo, según la señal escrita. Las propuestas mal las frenó la revisión. Clase 8."
+    },
+    {
+      "id": "vf-dec-07",
+      "tipo": "opcion",
+      "enunciado": "Una papelera le pide al agente bajar alertas de correo y de ingresos. Todas sus fallas fueron en correo. Mirar por tarea permite quitarle esa y dejarle la otra; el total no lo muestra.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El resultado se mira por tarea. Un total mezcla lo que anda bien con lo que anda mal. Clase 8."
+    },
+    {
+      "id": "vf-dec-08",
+      "tipo": "opcion",
+      "enunciado": "En un velódromo, el pedido del agente cita un hecho comprobado sobre la cuenta `pista`, pero pide bloquear `taquilla`. Como el hecho es cierto, la evidencia sirve para ese bloqueo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El hecho es cierto, pero de otra cosa. Se compara el objetivo con la evidencia y con el inventario. Clase 8."
+    }
+  ]
+}
