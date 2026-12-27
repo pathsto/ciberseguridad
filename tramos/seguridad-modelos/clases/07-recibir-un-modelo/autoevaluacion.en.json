@@ -1,0 +1,55 @@
+{
+  "original": "a9efef179e5a",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A radio station receives voces.pkl from someone it does not know and wants to know what it has. What do you start with?",
+      "opciones": [
+        "python3 -m pickle voces.pkl, which shows the content",
+        "A program of your own that loads it and does not use it",
+        "python3 -m pickletools voces.pkl, which lists the instructions"
+      ],
+      "explicacion": "With pickletools, which lists the instructions without following them. The names look alike, and -m pickle shows the content because it loads the file first. A program of your own that loads it does the same: not using the result does not undo what ran."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Two branches of a post office use “the envelope model, latest version”. With the same letters they give different answers, and neither folder was tampered with. What should have been written down?",
+      "opciones": [
+        "The exact version and its hash",
+        "Who downloaded the model at each branch",
+        "The size of each file"
+      ],
+      "explicacion": "The version and the hash. “The latest” means different things depending on the day it was downloaded, and with those two facts you can see whether the branches have the same thing. Who downloaded it helps to know whom to ask, not to compare. The size is not enough: two versions with other weights can be the same size."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A pickle model brings a valid signature. The public key was obtained by phone from the author. The list of instructions has a call to a function nobody recognises. What do you do?",
+      "opciones": [
+        "Load it: the signature shows that it runs nothing",
+        "Not load it yet, and ask the author what it calls",
+        "Discard the signature: a file with calls cannot be signed"
+      ],
+      "explicacion": "Ask first. The signature says who signed it and that it has not changed; it does not say what it does when loaded. You can trust that person and load it, but knowing that something of theirs runs, and for that it is best to know what it is or ask for another format. The first option asks the signature for what the list shows. The third is false: any file can be signed."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A model that sorts seeds passed all the intake controls. Then it was tested with 20 seeds drawn at random and it did not fail on any. What can you write?",
+      "opciones": [
+        "It is the published one and it does not fail",
+        "It is the published one; on 20 seeds it did not fail, and that is too few to promise",
+        "That it does not fail proves the file was not tampered with"
+      ],
+      "explicacion": "The second. The controls say that it is the published one. The test says that it got 20 out of 20 right, and with so few a model that fails 1 in 10 can also come out clean: it happens about 12 times in 100. The first option turns 20 right answers into a promise. The third mixes two questions: a file with one weight changed can also get those 20 right."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. Whoever published a recipe model trained it, without noticing, with a spreadsheet mislabelled in a single type of recipe. They signed it and published it. Which control by whoever receives it can show that?",
+      "opciones": [
+        "Testing it with their own recipes and looking at each type separately",
+        "Checking the signature with a key obtained through another route",
+        "Looking at the safetensors header"
+      ],
+      "explicacion": "Testing it, type by type. The model already came out like that: the signature and the hash will say, rightly, that it is the published one. The header shows names and shapes, not whether the weights were learned from good data. And it is best to look by type, because a good average can hide the group that fails."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. A kite club receives a model that says whether there is enough wind to fly. It asked for version 2.4. The folder has viento.pkl, escalas.txt, avisos.py and MANIFIESTO.txt. The manifest lists viento.pkl and escalas.txt, and both match. The manifest's hash is the one the author's page shows for the 2.4. The list for viento.pkl has a STACK_GLOBAL that looks for a function called preparar in a module called avisos, and a REDUCE. Nobody has loaded anything. Someone writes: “The hash on the page matches, so the folder is the published one. The weights run nothing. The model is good: let's load it”. Write what is wrong with each of the three sentences, with a fact; what would happen when loading viento.pkl from that folder, and what you would do before using it.",
+      "respuesta_modelo": "First sentence: the hash says that the manifest is the published one. The folder is not, because avisos.py is extra: it is not in the manifest. Second: viento.pkl does not only build numbers. It brings the function preparar from the module avisos and calls it. Third: nobody has tested it; being the published one does not say that it gets things right. When loading it, Python would look for a module avisos, and it could find the avisos.py that nobody listed and run it. I would not load it. I would download the folder again and compare once more. I would ask the author, through a contact that does not come in the folder, what avisos.py is and whether they have the weights in safetensors. With the 2.4 complete and nothing extra, I would test it with windy days the club already knows, before using it.",
+      "explicacion": "Look at four things. The manifest's hash and the comparison of the files are two controls, and here one passes and the other does not. An extra file matters: in this case it may be the very one the pickle calls. You do not know whether avisos.py is harmful, whether the author forgot to list it or whether someone else put it there, and you do not need to know to not load it. And being the requested version does not answer whether it works well. Saying that Python could find another module avisos, or none and give an error, is valid: it depends on where it is run from. Reading avisos.py without running it, or asking for a signature, is also valid. What is not valid is loading it to see what it does, or deleting avisos.py and carrying on as if nothing had happened."
+    }
+  }
+}

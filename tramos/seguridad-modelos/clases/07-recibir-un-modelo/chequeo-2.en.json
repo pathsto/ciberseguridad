@@ -1,0 +1,32 @@
+{
+  "original": "0b4d2b866d77",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "The clock club. The manifest lists modelo.safetensors and sonidos.txt. The folder has those two, unchanged, and also leer.py. A program that only goes through the manifest says “all good”. What is it missing?",
+      "opciones": [
+        "Computing the hashes with another function",
+        "Going through the folder too",
+        "Downloading the two files again"
+      ],
+      "explicacion": "Going through the folder. What is listed is there and matches; what nobody listed is never looked at. Another hash would give the same, because leer.py is not part of the calculation. Downloading again does not change what is compared either. In the sentence to complete: the extra one is leer.py; the program would say that everything matches; the hash on the page says that the manifest is the published one, and says nothing about the folder."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An ice cream shop's model matches the manifest that came in its folder. That manifest's hash is not the one the author's page shows for that version. What do you conclude?",
+      "opciones": [
+        "That it is enough: the files match their list",
+        "That the model gives bad answers",
+        "That what arrived is not what the page shows"
+      ],
+      "explicacion": "That it is not what the page shows. You do not know why yet: it may be a deliberate change or a mistake when publishing. You do not load it, and you find out. The first option settles for the comparison that anyone with permission on the folder can make match. The second goes further than the facts: nobody tested the model."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A model's download is cut off and the file is left half-finished. The manifest, which came in the same folder, arrived whole. Does it detect it?",
+      "opciones": [
+        "Yes: the file's hash is no longer the listed one",
+        "No: a manifest in the same folder is no use",
+        "Only if there is also a signature"
+      ],
+      "explicacion": "Yes. The cut changed the file and nobody redid the list, so the hash does not match. The second option goes too far: that manifest is not enough against someone who can change both things, and it does work against a failure. The signature adds who published it; it is not needed to notice this damage."
+    }
+  }
+}

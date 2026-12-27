@@ -1,0 +1,32 @@
+{
+  "original": "0ad63cd9b5e9",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "The clock club, version 3.3. Everything matches the hash on the page. The folder brings leer.py. The 3.2 was tested with 40 recordings; the 3.3 was not. “It is authentic and runs nothing. Let's replace the 3.2 today”. What do you answer?",
+      "opciones": [
+        "Yes: it is the one the author published, and the 3.2 worked",
+        "No: first, test the 3.3 and read leer.py or not use it",
+        "No: matching the page adds nothing"
+      ],
+      "explicacion": "First, test the 3.3 and settle what to do with leer.py. It is proven that it is what the page shows. It is not proven that it works: the 40 recordings are about the 3.2. And “runs nothing” holds for safetensors, not for leer.py, which is a program. The third option throws away a control that does say something: that it is the published version."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A theatre receives a model with a signature. It checks it with the public key that came in the same folder and it comes out fine. What is missing?",
+      "opciones": [
+        "Getting the public key through another route",
+        "Nothing: a valid signature says who made it",
+        "Asking the author for their private key"
+      ],
+      "explicacion": "Getting the key through another route. The check says that whoever holds that key's pair signed. If the key came in the folder, whoever changed the model could have put in their own and signed. The second option forgets to ask whose key it is. You never ask anyone for the private one: whoever has it can sign as if they were the author."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a herbarium, the model's hash does not match the published one. “It must be a cut-off download”, someone says. What do you do?",
+      "opciones": [
+        "Load it: a cut-off download is not an attack",
+        "Load it on an old computer, to see if it works",
+        "Not load it, download it again and compare once more"
+      ],
+      "explicacion": "Not load it, and repeat. It may be a cut-off download, and comparing again answers that without risk. If it still does not match, you ask whoever published it. The first option decides on an assumption. The second runs the file to find out whether it can be run, and its working would not say that it is the published one."
+    }
+  }
+}

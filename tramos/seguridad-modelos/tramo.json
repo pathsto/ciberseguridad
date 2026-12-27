@@ -76,6 +76,7 @@
     {
       "numero": 7,
       "titulo": "Recibir un modelo sin ejecutar nada",
+      "carpeta": "07-recibir-un-modelo",
       "practica": "Qué se aprende: antes de cargar un modelo ajeno se mira si el archivo puede ejecutar código y si es el que se publicó; ninguna de las dos cosas dice que se comporte bien. Leer en español el comienzo y «Interfaz de línea de comandos» de pickle y la página de pickletools, en la documentación de Python; y, en inglés, «Format» en el README de safetensors y «What Model Signing is NOT» en la especificación OpenSSF Model Signing. El programa de la clase arma dos archivos pickle, uno con números y otro que al cargarse solo mostraría un saludo: listar sus instrucciones con pickletools, sin cargarlos, y señalar cuál llama a una función. No usar python -m pickle, que sí carga el archivo. Mirar la cabecera de los mismos pesos en safetensors, que guarda números y no código. Después, hacer un manifiesto con el SHA-256 de cada archivo y verificar una copia intacta y cuatro alteradas: un peso cambiado, un archivo de más, uno que falta y el manifiesto reemplazado junto con los pesos. Resultado: qué detectó cada control, por qué el último caso pide conseguir el hash por otro camino o verificar una firma, y una regla de ingreso con la versión exacta. No necesita otra clase del tramo."
     },
     {
