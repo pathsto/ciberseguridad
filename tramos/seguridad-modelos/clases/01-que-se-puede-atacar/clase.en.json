@@ -1,9 +1,10 @@
 {
-  "original": "b7e3474d4cae",
+  "original": "54aab4d18945",
   "titulo": "What can be attacked in a model",
   "saber_antes": [
     "Explain that a model learns from examples, and tell memorising from generalising, as in How AI models work. The class recalls what training and weights are.",
     "Say who attacks, what they want and which asset is at stake, as in Introduction to security and threat modeling.",
+    "Know that a hash changes if the file changes, and that placed next to the file it does not prove who made it, as in Applied cryptography.",
     "You do not need to program or to have done another class in this stage."
   ],
   "entender": [
@@ -13,7 +14,7 @@
   ],
   "construir": {
     "que": "The threat model of three models of a fictional network of toy libraries: the path of one, three threats of your own, six situations analysed and two ruled out with a reason.",
-    "comprobar": "Find in the card the fact that supports each cell and compare your table with the eight situations solved at the end. Then change the fact that rules out a threat: the row has to come back. If it does not, that was not the reason."
+    "comprobar": "Find in the card the fact that supports each cell and compare your table with the eight situations solved at the end. Then imagine the card with the change you noted for a threat you ruled out, and no other: the row has to come back. If it does not, another change is missing or that was not the reason."
   },
   "objetivos": [
     "Draw the path of a model, from the data to what happens with the answer, and say who can touch each step.",

@@ -1,5 +1,5 @@
 ---
-original: d34e935be89a
+original: a26c631a5026
 ---
 # What breaks, what is ruled out and who fixes it
 
@@ -33,7 +33,7 @@ A table with everything someone ever read about attacks does not help you decide
 1. Someone can control what is needed.
 2. There is something to lose.
 
-If the card shows that one of them fails, the threat is ruled out, and you write two lines: **which fact rules it out** and **which change would bring it back**. “It is unlikely” does not rule anything out: that puts threats in order, it does not delete them.
+If the card shows that one of them fails, the threat is ruled out, and you write two lines: **which fact rules it out** and **which change would bring it back**. If two facts rule it out, both may have to change. “It is unlikely” does not rule anything out: that puts threats in order, it does not delete them.
 
 Try it with no help on this one: “Someone asks thousands of times on the club's page to copy the model”. Note whether it stays or is ruled out, with the fact from the club's card. You will compare it in the check.
 

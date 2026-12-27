@@ -30,7 +30,7 @@ Una tabla con todo lo que alguien leyó sobre ataques no ayuda a decidir. Una am
 1. Alguien puede controlar lo que hace falta.
 2. Hay algo que perder.
 
-Si la ficha muestra que una falla, se descarta, y se escriben dos renglones: **qué dato la descarta** y **qué cambio la haría volver**. «Es poco probable» no descarta: eso ordena, no borra.
+Si la ficha muestra que una falla, se descarta, y se escriben dos renglones: **qué dato la descarta** y **qué cambio la haría volver**. Si la descartan dos datos, puede hacer falta cambiar los dos. «Es poco probable» no descarta: eso ordena, no borra.
 
 Probalo sin ayuda con esta: «Alguien pregunta miles de veces en la página del club para copiar el modelo». Anotá si se queda o se descarta, con el dato de la ficha del club. La vas a comparar en el chequeo.
 
