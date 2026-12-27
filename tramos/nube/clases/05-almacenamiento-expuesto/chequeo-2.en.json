@@ -1,0 +1,32 @@
+{
+  "original": "d7912424c526",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A club keeps its minutes in the cloud. It wants only its own people to read them, and someone picks this option: “any user with an account with the provider”. Who can read them?",
+      "opciones": [
+        "The club's people who have an account with the provider",
+        "Nobody, until the club approves each person",
+        "Any person who has or opens an account there"
+      ],
+      "explicacion": "Any person with an account. The provider checks that you have one, not where you are from. The most likely mistake is the first: “you have to identify yourself” sounds like “you have to be from the club”. The option doesn't name the club anywhere. For that you have to name the people, a role or the organization."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A museum turns on the general block and checks that `donantes.csv` (donors) can no longer be seen from outside, although a line opened it to anyone. A year later, someone turns the block off to show a leaflet. What happens to `donantes.csv`?",
+      "opciones": [
+        "It stays closed: turning on the block deleted the line that opened it",
+        "It is open again: the line was still written there",
+        "It stays closed: the block is turned off file by file"
+      ],
+      "explicacion": "It is open. The block covers, it doesn't delete. The most likely mistake is the first: since it could no longer be seen, it looks fixed. And it is for the whole account, so turning it off for a leaflet turns it off for everything. What was missing was removing the line on the first day."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. The only line on a bucket says: `Allow`, `Principal` `\"*\"`, read, if `aws:PrincipalOrgID` is equal (`StringEquals`) to the school's organization. The list has only the account itself. The block is off. Does it reach someone outside with no account?",
+      "opciones": [
+        "No: they don't carry that value, and the condition isn't met",
+        "Yes: the asterisk names anyone",
+        "Yes: what is missing isn't compared, and it passes"
+      ],
+      "explicacion": "No. The asterisk says anyone and the condition narrows it down to the organization. With `StringEquals`, a missing value isn't equal to anything. The most likely mistake is the second, stopping reading at the asterisk. The third would be true with `StringNotEquals`."
+    }
+  }
+}

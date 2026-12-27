@@ -1,0 +1,32 @@
+{
+  "original": "441665abe70e",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A radio station changes a program's key, with no hurry. It has already created the new one and placed it. What does it do before deactivating the old one?",
+      "opciones": [
+        "Delete it, so there aren't two active and nobody mixes them up",
+        "Test the whole task and look at whether anyone else uses the old one",
+        "Nothing: if the new one is already in the program, the old one is unnecessary"
+      ],
+      "explicacion": "Test the task and look at the use of the old one. The program may not have read the new one, or there may be another program nobody remembered with the same key. Deleting comes last, because there is no way back. The third option is the most tempting: being in place doesn't mean it works."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case, in AWS. At 9:50, someone used a copied key to request a one-hour temporary credential. At 10:00 the key was deactivated, and nobody changed the permissions. At 10:15, what can that person do?",
+      "opciones": [
+        "Keep getting in with the temporary credential",
+        "Nothing, because the key it came from is no longer valid",
+        "Request another temporary credential with the key"
+      ],
+      "explicacion": "They keep getting in, until 10:50. What was already issued doesn't depend on the key still being active. To cut it off sooner you have to change the permissions. They can't request another: for that they need the key, which is deactivated."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. The device that measures the temperature in a vaccine store uses an access key. They propose giving it a 90-day expiry, with no reminder, “so it forces us to change it”. What risk does that add?",
+      "opciones": [
+        "That the key is easier to copy",
+        "That whoever copies it uses it for longer",
+        "That one day it expires and the measurements stop being saved"
+      ],
+      "explicacion": "That it is cut off. A long-lived key doesn't renew on its own: if nobody changed it, on day 90 it stops working. Google advises against it in production for that reason. The expiry does shorten the time a copy works, so the second option has it backwards. A reminder in good time achieves the same without cutting anything off."
+    }
+  }
+}

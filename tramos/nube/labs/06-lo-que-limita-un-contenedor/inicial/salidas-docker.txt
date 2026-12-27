@@ -1,0 +1,127 @@
+Salidas reales de evidencia.sh, corrido con Docker 28.0.4 en una máquina descartable de GitHub, el 27 de diciembre de 2026.
+Las líneas que empiezan con $ son los comandos. No se cambió nada de lo que contestaron.
+(Real output of evidencia.sh, run with Docker 28.0.4 on a disposable GitHub machine on 27 December 2026. Nothing was changed.)
+
+=== Dónde y cuándo
+2026-12-27 08:46 UTC
+corrida 52082066031 de pathsto/ciberseguridad
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+$ uname -r
+7.0.0-1020-azure
+$ docker version --format 'cliente {{.Client.Version}}, servidor {{.Server.Version}}'
+cliente 28.0.4, servidor 28.0.4
+$ docker info --format '{{.SecurityOptions}}'
+[name=apparmor name=seccomp,profile=builtin name=cgroupns]
+alpine@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f
+docker@sha256:cc8dfc3346c62e18fef4a763004e6a4a09edbe23c2796b5a531bc416fea27439
+
+=== 1. Qué poderes tiene el proceso
+$ docker run --rm --network none alpine:3.22 sh -c "id -u; grep -E 'CapEff|NoNewPrivs|Seccomp:' /proc/self/status"
+0
+CapEff:	00000000a80425fb
+NoNewPrivs:	0
+Seccomp:	2
+$ docker run --rm --network none --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges alpine:3.22 sh -c "id -u; grep -E 'CapEff|NoNewPrivs|Seccomp:' /proc/self/status"
+10001
+CapEff:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	2
+$ docker run --rm --network none --privileged alpine:3.22 sh -c "id -u; grep -E 'CapEff|NoNewPrivs|Seccomp:' /proc/self/status"
+0
+CapEff:	000001ffffffffff
+NoNewPrivs:	0
+Seccomp:	0
+$ docker run --rm --network none --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges --security-opt seccomp=unconfined alpine:3.22 sh -c "id -u; grep -E 'CapEff|NoNewPrivs|Seccomp:' /proc/self/status"
+10001
+CapEff:	0000000000000000
+NoNewPrivs:	1
+Seccomp:	0
+
+=== 2. Los dispositivos
+$ docker run --rm --network none alpine:3.22 sh -c 'ls /dev | wc -l'
+15
+$ docker run --rm --network none --privileged alpine:3.22 sh -c 'ls /dev | wc -l'
+194
+
+=== 3. El socket en solo lectura
+$ docker run --rm --network none -v /var/run/docker.sock:/var/run/docker.sock:ro docker:29-cli chmod 600 /var/run/docker.sock
+chmod: /var/run/docker.sock: Read-only file system
+(código de salida: 1)
+$ docker run --rm --network none -v /var/run/docker.sock:/var/run/docker.sock:ro docker:29-cli docker create --name desde-adentro alpine:3.22
+68331b0c43a54d3ead1f8adc5011f1cfecdbcbaac28762dca4f52805adec023c
+$ docker ps -a --filter name=desde-adentro --format '{{.Names}}: {{.Status}}'
+desde-adentro: Created
+$ docker rm desde-adentro
+desde-adentro
+
+=== 4. La red
+$ curl -s http://127.0.0.1:8099/
+panel interno
+$ docker run --rm alpine:3.22 wget -qO- -T 3 http://127.0.0.1:8099/
+wget: can't connect to remote host (127.0.0.1): Connection refused
+(código de salida: 1)
+$ docker run --rm --network host alpine:3.22 wget -qO- -T 3 http://127.0.0.1:8099/
+panel interno
+
+=== 5. Una capability
+$ docker run --rm --network none alpine:3.22 sh -c 'ip link set lo mtu 1400 && cat /sys/class/net/lo/mtu'
+ip: ioctl 0x8922 failed: Operation not permitted
+(código de salida: 2)
+$ docker run --rm --network none --cap-add NET_ADMIN alpine:3.22 sh -c 'ip link set lo mtu 1400 && cat /sys/class/net/lo/mtu'
+1400
+$ docker run --rm --network none --cap-add NET_ADMIN --user 10001:10001 alpine:3.22 sh -c 'ip link set lo mtu 1400 && cat /sys/class/net/lo/mtu'
+ip: ioctl 0x8922 failed: Operation not permitted
+(código de salida: 2)
+
+=== 6. El tope de memoria
+$ docker run --rm --network none alpine:3.22 cat /sys/fs/cgroup/memory.max
+max
+$ docker run --rm --network none --memory 384m alpine:3.22 cat /sys/fs/cgroup/memory.max
+402653184
+
+=== 7. El sitio con lo justo
+(publicado es una carpeta de prueba)
+$ docker run --rm --network none -v /srv/calafate/publicado:/datos:ro --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:size=64m --memory 384m --pids-limit 60 alpine:3.22 sh -c '...'
+> cat /datos/libros.json
+{"libros": 3}
+(anduvo)
+> touch /datos/nuevo
+touch: /datos/nuevo: Read-only file system
+> touch /nuevo
+touch: /nuevo: Read-only file system
+> touch /tmp/nuevo
+(anduvo)
+
+=== 8. Lo que guarda docker inspect
+$ docker create --name catalogo-web --network red-sitio -v /srv/calafate/publicado:/datos:ro --user 10001:10001 --cap-drop ALL --security-opt no-new-privileges --read-only --tmpfs /tmp:size=64m --memory 384m --pids-limit 60 alpine:3.22
+82c3f7a84e49cbe7474e10de1b182cfbcee433ec620cb3e40ecbc70c33a3b85a
+$ docker inspect catalogo-web   (solo los campos de la clase)
+{
+  "Name": "catalogo-web",
+  "User": "10001:10001",
+  "Binds": [
+    "/srv/calafate/publicado:/datos:ro"
+  ],
+  "NetworkMode": "red-sitio",
+  "Privileged": false,
+  "CapAdd": null,
+  "CapDrop": [
+    "ALL"
+  ],
+  "SecurityOpt": [
+    "no-new-privileges"
+  ],
+  "ReadonlyRootfs": true,
+  "Tmpfs": {
+    "/tmp": "size=64m"
+  },
+  "Memory": 402653184,
+  "PidsLimit": 60
+}
+campos distintos: ninguno
+$ docker create --name desde-adentro alpine:3.22
+e1f358cf107d837661f1bfefad519ce79478e345dc985a7a83fef423b75dfa3c
+$ docker inspect --format 'User=[{{.Config.User}}] Memory={{.HostConfig.Memory}} PidsLimit={{.HostConfig.PidsLimit}} NetworkMode={{.HostConfig.NetworkMode}} CapDrop={{.HostConfig.CapDrop}} SecurityOpt={{.HostConfig.SecurityOpt}}' desde-adentro
+User=[] Memory=0 PidsLimit=<nil> NetworkMode=bridge CapDrop=[] SecurityOpt=[]
+
+Con Docker: todo bien.

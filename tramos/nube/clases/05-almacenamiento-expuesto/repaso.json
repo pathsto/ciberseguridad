@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En la nube de una carpintería, una regla le permite a `aprendices` leer todo `planos/`. Otra le prohíbe a todos leer `planos/clientes/`. Alguien del grupo `aprendices` pide `planos/clientes/mesa.pdf`. En AWS, ¿qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo lee: su permiso cubre toda la carpeta",
+        "Lo lee, si el permiso se escribió después",
+        "Se rechaza: la prohibición también lo alcanza"
+      ],
+      "correcta": 2,
+      "explicacion": "Se rechaza. En AWS, una prohibición que coincide gana, sin importar el orden ni cuántos permisos haya. El error más probable es el primero: encontrar un permiso y dejar de leer. Hoy vas a sumar una segunda lista de permisos, y esta regla sigue valiendo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Dos programas comparten un secreto. Uno manda «pagar 100» con un código HMAC, calculado con ese secreto y el texto. En el camino, alguien que no tiene el secreto cambia 100 por 900 y deja el código como estaba. ¿Qué ve quien lo recibe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el código no coincide con el texto",
+        "Nada raro: el código es auténtico",
+        "El texto original, porque el código lo guarda"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no coincide. El código depende del texto y del secreto: al recalcularlo con «pagar 900» da otro. El error más probable es el segundo: el código es auténtico, pero de otro texto. Y no guarda el original, solo sirve para comparar. Hoy vas a usar esto en un enlace."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un club contrata almacenamiento en la nube. Una persona del club marca un archivo como visible para todos, por error. ¿A quién le toca corregirlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Al proveedor, porque el archivo está en sus máquinas",
+        "Al club, porque el acceso lo configura quien contrata",
+        "A nadie: lo que se publica en la nube no se puede cerrar"
+      ],
+      "correcta": 1,
+      "explicacion": "Al club. El proveedor cuida las máquinas y ofrece las opciones; quién puede ver cada archivo lo decide quien contrata. El error más probable es esperar que lo note el proveedor: para él, un archivo público puede ser justo lo que querías. Cerrarlo se puede; lo que no se deshace es que alguien ya lo haya copiado."
+    }
+  ]
+}

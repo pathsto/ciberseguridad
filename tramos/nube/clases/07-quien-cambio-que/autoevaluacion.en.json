@@ -1,0 +1,55 @@
+{
+  "original": "0615b8e56043",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In an orchestra's log, at 20:14 there is a `DeleteTrail`, which deletes the log, requested by the session `soporte` (support). It has `errorCode: AccessDenied`. At 20:30 there are three more events. What do you write in the report?",
+      "opciones": [
+        "That the log was deleted at 20:14",
+        "That at 20:14 there was a request to delete it and it was rejected",
+        "That after 20:14 there is no reliable data"
+      ],
+      "explicacion": "It was requested and rejected. `errorCode` says so, and the 20:30 events agree with that. The most likely mistake is stopping at the name of the request. It is still worth writing down: someone wanted to delete the log, and it makes sense to ask why."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A publisher uses a provider that doesn't record what is opened without an account. It turned on every read log on offer. A manuscript was public for a day and there is no read without an account in the log. What changes by having turned everything on?",
+      "opciones": [
+        "Nothing for that question: those reads are never recorded",
+        "It proves that nobody outside read it",
+        "It proves that only people at the publisher read it"
+      ],
+      "explicacion": "Nothing for that question. Turning reads on helps with the ones that provider records, and those of someone with no account aren't among them. The most likely mistake is the second: “everything is on” sounds like “everything can be seen”. First you have to know what that log leaves out, and Google's audit log works this way."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. To find policy changes, Malena writes a search and tests it with a `PutBucketPolicy` that went through. It appears. What is the best test to add?",
+      "opciones": [
+        "Another `PutBucketPolicy` that went through, from another bucket",
+        "A `CreateBucket`, which creates a bucket",
+        "A rejected `PutBucketPolicy`"
+      ],
+      "explicacion": "The rejected one. It shares everything with the good one except the field that decides: if the search looks only at the name, it shows. The most likely mistake is the second. It is a case that must not appear, and a badly made search would leave it out too, so it teaches little. The first repeats the side already tested."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A team keeps its log with a 90-day retention that nobody can bypass. Someone in systems concludes: “Done, they can't leave us without a log any more”. What do they still have to look at?",
+      "opciones": [
+        "That it can be turned off, and from then on nothing is saved",
+        "That someone with permission can delete yesterday's",
+        "That the retention changes what is already written"
+      ],
+      "explicacion": "That it can be turned off. The retention takes care of what is saved; what was never recorded isn't anywhere. The most likely mistake is the second, which would be true with a retention that someone can bypass, and this one isn't like that. You need an alert when someone turns the log off, and it has to reach another person."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A mutual society's program has to read `turnos` (appointments) and must not read `diagnosticos` (diagnoses). In a month of the log, with reads of both turned on, only reads of `turnos` appear. Someone concludes that it has no permission on `diagnosticos`. Is that right?",
+      "opciones": [
+        "Yes: if it could, it would have used it in a month",
+        "No: the log shows what was requested, not what is allowed",
+        "Yes, because the reads were turned on"
+      ],
+      "explicacion": "No. Not having used a permission doesn't say whether it has it. The most likely mistake is the third: having reads turned on lets you say that no request appears, not that it would have been rejected. This is from earlier classes: a permission is checked by reading the policy and by requesting what has to be rejected."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. A radio station receives the log of one morning, from 8 to 13, in UTC. It has all the configuration requests; file reads aren't recorded. Three programs take the role `estudio` (studio) and each one puts its own name as the session. At 9:02, `grilla` (schedule) took the role. At 9:05, `assumed-role/estudio/grilla` requested `PutBucketPolicy` on `radio-ejemplo-oyentes` (listeners), with a line that opens everything to anyone; no `errorCode`. At 9:40, `user/ines` requested `DeleteBucketPolicy` on the same bucket; `errorCode: AccessDenied`. At 12:15, `user/ines` requested it again; no `errorCode`. At 8 the bucket was closed. The general block is off and the bucket has no other rules. (a) Between what times was it open, and which fields show it? (b) Someone says: “`grilla` opened it because Inés asked for it”. Separate what is shown from what isn't. (c) Someone says: “Inés first tried to remove that policy at 12:15”. Which verdict do you give it? (d) Can you say that nobody downloaded the list of listeners? (e) Which two things would you change to be able to answer next time, and what does each one cost?",
+      "respuesta_modelo": "(a) From 9:05 to 12:15. `eventTime`, `eventName` and `requestParameters` of the two events show it, and neither has an `errorCode`. The 9:40 one didn't close it: `errorCode` says `AccessDenied`. (b) That the session `grilla` opened it is shown by `userIdentity.arn`, and the 9:02 event says that the program took that session. Whether Inés asked for it can't be known: no field says so. (c) A field contradicts it: at 9:40 Inés had already asked to delete that policy and was rejected. (d) No. Reads weren't being recorded, so silence proves nothing. You can't say that someone downloaded it either. (e) Turning on reads of that bucket: it costs for what is recorded and it keeps data on who read. And making the information about who asked travel with the program's session, with the source identity or with the request number: it has to be set up, the accepted values have to be limited and the history of requests has to be looked after.",
+      "explicacion": "What goes wrong most often is (a): counting the closing at 9:40, because the request is there. In (c), whoever looks only for requests that went through doesn't see the first attempt, 35 minutes after it was opened. A rejected request changes nothing and also tells you something. Why the permission was missing isn't known. In (e) other measures are valid if they say which question they answer and what they cost, such as an alert when a bucket is left open: that one warns you earlier, and doesn't say who read."
+    }
+  }
+}

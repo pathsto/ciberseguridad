@@ -1,0 +1,30 @@
+{
+  "cuenta": "archivo",
+  "archivo": "2027-02.pdf",
+  "etiquetas": {},
+  "politica": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "Edicion",
+        "Effect": "Allow",
+        "Principal": {
+          "AWS": "arn:aws:iam::111122223333:role/edicion"
+        },
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::radio-ejemplo-facturas/*"
+      }
+    ]
+  },
+  "lista": {
+    "Grants": [
+      {
+        "Grantee": {
+          "Type": "CanonicalUser",
+          "ID": "cuenta-archivo"
+        },
+        "Permission": "FULL_CONTROL"
+      }
+    ]
+  }
+}

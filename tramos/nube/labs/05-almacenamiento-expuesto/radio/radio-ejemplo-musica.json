@@ -1,0 +1,40 @@
+{
+  "cuenta": "sitio",
+  "archivo": "cesiones.pdf",
+  "etiquetas": {},
+  "politica": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "Escuchar",
+        "Effect": "Allow",
+        "Principal": "*",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::radio-ejemplo-musica/*"
+      },
+      {
+        "Sid": "SoloLibre",
+        "Effect": "Deny",
+        "Principal": "*",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::radio-ejemplo-musica/*",
+        "Condition": {
+          "StringNotEquals": {
+            "s3:ExistingObjectTag/tipo": "libre"
+          }
+        }
+      }
+    ]
+  },
+  "lista": {
+    "Grants": [
+      {
+        "Grantee": {
+          "Type": "CanonicalUser",
+          "ID": "cuenta-sitio"
+        },
+        "Permission": "FULL_CONTROL"
+      }
+    ]
+  }
+}

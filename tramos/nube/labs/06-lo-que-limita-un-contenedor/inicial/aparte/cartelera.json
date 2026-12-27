@@ -1,0 +1,22 @@
+{
+  "Name": "cartelera",
+  "User": "10001:10001",
+  "Binds": [
+    "/srv/teatro/funciones:/funciones:ro"
+  ],
+  "NetworkMode": "red-teatro",
+  "Privileged": false,
+  "CapAdd": [],
+  "CapDrop": [
+    "ALL"
+  ],
+  "SecurityOpt": [
+    "no-new-privileges"
+  ],
+  "ReadonlyRootfs": true,
+  "Tmpfs": {
+    "/tmp": "size=16m"
+  },
+  "Memory": 134217728,
+  "PidsLimit": 50
+}

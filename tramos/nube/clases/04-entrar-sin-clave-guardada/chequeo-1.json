@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un programa entra a la nube con una clave que no vence. Alguien la copió hace un mes y nadie se dio cuenta. ¿Qué habría hecho que esa copia dejara de servir, aun sin que nadie se enterara?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una clave más larga y difícil de adivinar",
+        "Una credencial que vence una hora después de pedirla",
+        "Un registro que anote cada vez que se usa"
+      ],
+      "correcta": 1,
+      "explicacion": "La que vence. Una clave más larga frena a quien intenta adivinar, y acá la copiaron entera. El registro ayuda a descubrirlo, pero alguien tiene que mirarlo y actuar. El vencimiento corta solo. Durante esa hora la copia sirve: limita el daño, no lo evita."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una escuela, «horarios» corre en una máquina virtual de la nube y «avisos», en una computadora de la secretaría que solo acepta una clave de acceso. Los dos usan hoy una clave guardada. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "«horarios» pasa al rol de su máquina; «avisos» sigue con una clave cuidada",
+        "Los dos siguen con clave, y se cambian el mismo día cada tres meses",
+        "Los dos pasan a usar el rol de la máquina virtual, que se renueva solo y no deja claves"
+      ],
+      "correcta": 0,
+      "explicacion": "Se decide uno por uno, según dónde corre y qué acepta. «horarios» está en la nube: no necesita guardar nada. «avisos» corre afuera y solo acepta una clave: es la excepción, y se escribe por qué. El rol es de la máquina virtual, y la computadora de la secretaría no lo recibe. Cambiar las dos claves seguido deja una que no hacía falta."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un museo suma un agente que contesta preguntas. Para no crear otra identidad, le dan el rol de «boletería», que vence y se renueva solo. ¿Qué problema queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno, porque la credencial vence sola",
+        "Que la credencial del agente puede vencer en medio de una respuesta",
+        "Que puede lo mismo que la boletería, y el registro no los separa"
+      ],
+      "correcta": 2,
+      "explicacion": "Comparten identidad. Que venza limita cuánto sirve una copia, y no dice de quién es ni qué permite. El agente puede vender o anular entradas si «boletería» puede. La segunda opción no es un problema acá: el caso dice que se renueva sola."
+    }
+  ]
+}

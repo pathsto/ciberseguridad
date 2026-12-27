@@ -1,0 +1,95 @@
+{
+  "original": "f816d82755f3",
+  "titulo": "What a container limits and what removes the limit",
+  "saber_antes": [
+    "Know that a container is a process on the machine, with a separate view and the same kernel, as in Computer architecture and operating systems. The class recalls it.",
+    "Open a file with a text editor and run in the terminal a Python program that is already written.",
+    "Read an `if` and add an element to a list in Python. The practice comes with two checks already solved, to copy their shape.",
+    "You don't need to have Docker or to have done another class of this stage."
+  ],
+  "entender": [
+    "Why a container is a set of limits that can be removed one by one, and which ones are missing if nobody asks for them.",
+    "Why a Docker socket mounted read-only still gives control of the machine.",
+    "What a virtual machine separates that a container doesn't, and what neither of them protects."
+  ],
+  "construir": {
+    "que": "A check in Python that points out eight ways of removing a limit from a container, the configuration of a site with just enough and a written decision about where an agent's code runs.",
+    "comprobar": "Run the check on the eight configurations and on one that has to pass: if it points them all out, it doesn't tell them apart. Then the checker sends it others you haven't seen, such as a folder whose name looks like a system one. The site's configuration is compared with each line of its task sheet."
+  },
+  "objetivos": [
+    "Read how a container was launched and say which limit it lost and which field shows it.",
+    "Explain what comes within reach in each case and choose which option is changed without stopping the work.",
+    "Complete a program that points out those cases, and say what it doesn't look at.",
+    "Write the configuration of a container with just enough from its task.",
+    "Decide when a virtual machine is needed, and what it doesn't fix."
+  ],
+  "bibliografia": {
+    "docker-seguridad": {
+      "para_que": "“Linux kernel capabilities”: which powers a container starts with and which ones are best removed. It is read in part 2 of the practice."
+    },
+    "owasp-docker": {
+      "para_que": "Rule 1, on the socket, and “Stronger isolation with VM-based containers”, on an agent's code. Also part 2."
+    },
+    "nist-contenedores": {
+      "para_que": "§3.4.3: three ways of launching a container badly. Also part 2."
+    },
+    "docker-correr": {
+      "para_que": "“User” and “Runtime privilege and Linux capabilities”: that by default it is root, and the list of capabilities."
+    },
+    "docker-run": {
+      "para_que": "“Escalate container privileges”: everything that changes with `--privileged`. Also the options the class uses."
+    },
+    "docker-seccomp": {
+      "para_que": "What the filter that comes in place stops and why each call is on the list."
+    },
+    "docker-red-host": {
+      "para_que": "The beginning: what a container with `--network host` shares."
+    },
+    "docker-recursos": {
+      "para_que": "The beginning: by default there are no caps, and what happens if the machine runs out of memory."
+    },
+    "kernel-no-new-privs": {
+      "para_que": "What `no_new_privs` promises and what it doesn't: it explains the `no-new-privileges` option from the kernel's side."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“In a container and that's it” (8 min)",
+      "texto": "Fictional case. In the Red de Bibliotecas Populares Calafate, a network of community libraries, «asistente-consultas» is an agent that answers questions from the public with an AI model. They want it to do sums as well: to write a short program and run it, without anyone reading it first. On the same machine are the catalogue's site and the list of what each person borrowed. Nahuel Ortiz, who looks after the systems, proposes: “We run it in a container and that's it”. Which three pieces of data would you ask for about how that container is going to be launched? What could go wrong even if all three are good? Answer without looking anything up. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Seven limits and how they are lost (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which limit is missing? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What comes within reach (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Reach and fix (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Just enough, and when it isn't enough (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Is a container enough? (5 min)"
+    },
+    "practica": {
+      "titulo": "Eight configurations, a site and an agent (185 min)"
+    },
+    "error": {
+      "titulo": "The notes about the subtitles (18 min)",
+      "pista": "Read the three mounts together, and not one by one. Then, in each note, see whether it says that something is harder or that it can't be done."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (15 min)"
+    }
+  }
+}

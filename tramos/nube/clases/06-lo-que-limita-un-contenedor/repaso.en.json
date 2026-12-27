@@ -1,0 +1,32 @@
+{
+  "original": "438d99d83051",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Three containers run on a machine, with images from three different, up-to-date Linux distributions. A flaw appears in the machine's kernel. Which ones does it affect?",
+      "opciones": [
+        "None: their images are up to date",
+        "All three",
+        "The one that uses the same distribution as the machine"
+      ],
+      "explicacion": "All three. The image brings a distribution's files, and not its kernel: all three make their requests to the machine's. Updating the images doesn't fix it. The machine is what gets updated. It is the idea from Computer architecture and operating systems 10, and today it decides when a container isn't enough."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. On the machine, `sueldos.csv` (wages) belongs to account 1000 and only that account can read it. That folder is mounted in a container that runs with `--user 1001`, with nothing else. Inside, 1001 is called `admin`. Can it read it?",
+      "opciones": [
+        "Yes, because inside it is `admin`",
+        "Yes, because the folder is mounted",
+        "No, because the kernel compares numbers"
+      ],
+      "explicacion": "No. The file belongs to 1000 and the program is 1001. The name `admin` comes from a file in the image, and the kernel doesn't look at it. Being mounted makes it visible, and after that the permissions apply. With root, the number is 0 and the answer changes. It is also from Computer architecture and operating systems 10."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A cooperative contracted an unmanaged virtual machine in the cloud. It installed Docker there and runs a container in privileged mode. Whose job is it to review that option?",
+      "opciones": [
+        "The cooperative's, because the provider doesn't go into that machine",
+        "The provider's, because the virtual machine is theirs",
+        "Both, because the container runs on the provider's equipment"
+      ],
+      "explicacion": "The cooperative's. In an unmanaged virtual machine, the provider looks after the equipment and the separation between customers. What is installed inside, and how it is launched, belongs to whoever contracts it. The third option confuses where it runs with who decides it. It is the division from class 1 of this stage."
+    }
+  }
+}

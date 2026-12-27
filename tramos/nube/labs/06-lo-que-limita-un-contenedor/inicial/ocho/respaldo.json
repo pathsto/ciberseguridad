@@ -1,0 +1,21 @@
+{
+  "Name": "respaldo",
+  "User": "0:0",
+  "Binds": [
+    "/etc:/origen",
+    "/srv/club/copias:/copias"
+  ],
+  "NetworkMode": "none",
+  "Privileged": false,
+  "CapAdd": [],
+  "CapDrop": [
+    "ALL"
+  ],
+  "SecurityOpt": [
+    "no-new-privileges"
+  ],
+  "ReadonlyRootfs": true,
+  "Tmpfs": {},
+  "Memory": 268435456,
+  "PidsLimit": 100
+}

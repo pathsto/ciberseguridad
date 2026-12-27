@@ -1,0 +1,32 @@
+{
+  "original": "0fcf7c08d5eb",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a vet's, a bucket's policy has a single line: `Allow` for `role/recepcion`. The access list of `fichas.csv` gives `READ` to everyone. The general block is off. Who can read `fichas.csv`?",
+      "opciones": [
+        "Only `role/recepcion`: it is who the policy names",
+        "Anyone: it is enough for one of the two to open it",
+        "Nobody: the policy and the list contradict each other"
+      ],
+      "explicacion": "Anyone. The list opens it and nothing forbids it. The most likely mistake is the first: reading the policy and stopping there. A line naming a role doesn't forbid anything to the rest; that would take a `Deny`. Two different permissions don't contradict each other: they add up."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a plant nursery, the access list of `sueldos.csv` (salaries) gives `READ` to everyone. The policy has a `Deny` for anyone on that file. The general block is off. Someone with no account asks for it. What happens?",
+      "opciones": [
+        "It doesn't reach them: a `Deny` in the policy also wins over the list",
+        "It reaches them: the list belongs to the file, and is more specific than the policy",
+        "It reaches them: the `Deny` only counts against an `Allow` in the same policy"
+      ],
+      "explicacion": "It doesn't reach them. The `Deny` wins, wherever the permission comes from. The most likely mistake is the second, believing that the more specific one weighs more. It is still worth removing that permission from the list: if someone deletes the `Deny` tomorrow, the file is left open."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a radio station, **the bucket's** access list gives `READ` to everyone. Each file's list, only to the account itself. The policy names nobody outside and the block is off. What can someone with no account do?",
+      "opciones": [
+        "Read all the files in the bucket",
+        "Nothing: no file is open",
+        "See the names of the files, without opening them"
+      ],
+      "explicacion": "See the names. `READ` on the bucket is listing what is there; reading a file depends on that file's list. The most likely mistake is the first, because the word is the same. It isn't harmless: a name such as `despido-marzo.pdf` (March dismissal) already tells something."
+    }
+  }
+}

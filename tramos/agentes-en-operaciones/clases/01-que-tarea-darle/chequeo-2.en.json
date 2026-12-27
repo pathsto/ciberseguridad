@@ -1,0 +1,32 @@
+{
+  "original": "2fa71be99b4e",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A plant nursery set a threshold of 50%. It wants a model to write and send its customers the notice that their phone numbers were leaked. Doing it by hand takes 60 minutes and checking it, 5. No rule is enough. Following the class’s order, who takes care of it?",
+      "opciones": [
+        "A person, because a notice that was sent doesn’t come back",
+        "The model proposes, because 5 out of 60 is less than 50%",
+        "The model does it, because checking takes little time"
+      ],
+      "explicacion": "A person. Step 2 comes before the minutes: if it can’t be undone, that’s where it ends. The most likely mistake is the second, which starts with the number. The 5 minutes are true and don’t change what happens if the notice goes out wrong. The model can help with a draft, and that’s another task, with its own facts."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A tennis club set a threshold of 40%. A task takes 20 minutes, and checking it, 9. Someone says: “It comes to 45%, but the model is great at this one. Let’s raise the threshold to 50”. What’s wrong with that?",
+      "opciones": [
+        "Nothing: with 50 the result falls on the allowed side",
+        "That 50 is too high for any organization",
+        "That the number is being changed so that a task already chosen gets through"
+      ],
+      "explicacion": "That the number is fitted to the task. That way you always find one that lets it through, and the threshold stops deciding anything. 50 can be a good threshold if it’s chosen without looking at the tasks and applied to all of them: that’s why the second is wrong. If the model “is great at this one”, what’s missing is measuring it and writing it down, not moving the number."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A candle factory set 50%. It wants to choose which of its alert rules to fix first. It takes 30 minutes, and checking it, 6: you have to look at three weeks of alerts. The result is a text and nothing is changed. If the choice is bad, whoever fixes the rule notices, and another is chosen. No fixed rule is enough. What does the order give?",
+      "opciones": [
+        "The model does it, because it only reads and is quick to check",
+        "The model proposes, because one fact isn’t enough to check it",
+        "A person, because checking it means looking at several things"
+      ],
+      "explicacion": "The model proposes. 6 out of 30 is 20%, so step 3 doesn’t stop it. Step 4 asks for two things, and one is missing: it only reads, but you have to look at three weeks of alerts. The most likely mistake is the first, which swaps “one fact” for “quick”. Looking at several things doesn’t send it to a person: step 2 and the threshold do that."
+    }
+  }
+}

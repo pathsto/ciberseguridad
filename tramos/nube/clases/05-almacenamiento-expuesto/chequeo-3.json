@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un estudio contable le manda a una clienta un enlace firmado a su balance, que vence a las 18. A las 15, ella lo pega en el grupo de la empresa. A las 16 lo abre alguien del grupo, sin cuenta en el proveedor. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo ve: el enlace vale para quien lo tenga",
+        "Se rechaza: el enlace era para la clienta",
+        "Se rechaza, si el depósito tiene el bloqueo prendido"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo ve. El servicio comprueba clave, firma y vencimiento, y las tres están bien. El error más probable es el segundo: el enlace no dice para quién es. El bloqueo tampoco lo frena. Si te enterás a las 16, podés retirar la clave, que corta también los demás enlaces que firmó, o borrar o mover ese archivo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Alguien recibe un enlace firmado que ya venció. En la dirección se lee la fecha de vencimiento, y la cambia por la de mañana. ¿Qué contesta el servicio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo acepta hasta mañana",
+        "Lo rechaza, porque sigue vencido",
+        "Lo rechaza, porque la firma no coincide"
+      ],
+      "correcta": 2,
+      "explicacion": "La firma no coincide. Se calculó con la fecha vieja, y sin el secreto no se puede hacer otra. El segundo acierta que se rechaza, pero no por qué: la fecha nueva todavía no pasó. Si la fecha no estuviera firmada, el cambio andaría."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. La lista de acceso de `turnos.csv` lo abre a todos. En una clínica proponen usar el cifrado que el servicio trae puesto, que no pide ningún permiso sobre la clave. ¿Qué cambia para alguien de afuera que pide el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Recibe un archivo ilegible",
+        "Nada: lo recibe igual que antes",
+        "Le piden la clave para abrirlo"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. El servicio tiene la clave y descifra para quien las reglas dejan pasar. El error más probable es el primero: así sería si alguien se llevara el disco. Lo que hay que corregir es la lista. Con una clave que pide su propio permiso, como las de KMS en AWS, frenaría ese permiso, que es otra regla."
+    }
+  ]
+}

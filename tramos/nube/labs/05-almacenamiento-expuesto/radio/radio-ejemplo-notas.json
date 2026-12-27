@@ -1,0 +1,37 @@
+{
+  "cuenta": "sitio",
+  "archivo": "entrevista.mp3",
+  "etiquetas": {},
+  "politica": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "Edicion",
+        "Effect": "Allow",
+        "Principal": {
+          "AWS": "arn:aws:iam::444455556666:role/edicion"
+        },
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::radio-ejemplo-notas/*"
+      }
+    ]
+  },
+  "lista": {
+    "Grants": [
+      {
+        "Grantee": {
+          "Type": "CanonicalUser",
+          "ID": "cuenta-sitio"
+        },
+        "Permission": "FULL_CONTROL"
+      },
+      {
+        "Grantee": {
+          "Type": "Group",
+          "URI": "http://acs.amazonaws.com/groups/global/AuthenticatedUsers"
+        },
+        "Permission": "READ"
+      }
+    ]
+  }
+}

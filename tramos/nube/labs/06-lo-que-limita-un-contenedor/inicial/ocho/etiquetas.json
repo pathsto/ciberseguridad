@@ -1,0 +1,20 @@
+{
+  "Name": "etiquetas",
+  "User": "root",
+  "Binds": [
+    "/srv/editorial/etiquetas:/etiquetas:ro"
+  ],
+  "NetworkMode": "none",
+  "Privileged": true,
+  "CapAdd": [],
+  "CapDrop": [
+    "ALL"
+  ],
+  "SecurityOpt": [
+    "no-new-privileges"
+  ],
+  "ReadonlyRootfs": true,
+  "Tmpfs": {},
+  "Memory": 268435456,
+  "PidsLimit": 100
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un club, un agente cambia permisos cuando alguien se lo pide por chat. En el registro, el cambio figura con la sesión `agente-club`, y no hay `sourceIdentity`. Preguntan quién del club lo pidió. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con este registro no se sabe",
+        "Quien administra el rol que usa el agente",
+        "Nadie: el agente actuó por su cuenta"
+      ],
+      "correcta": 0,
+      "explicacion": "No se sabe con este registro. Muestra al agente, y nada dice quién le escribió, ni siquiera si alguien le escribió. El error más probable es el tercero: que falte un nombre no prueba que no haya habido nadie. Haría falta el historial del chat, o que ese dato viaje con la sesión."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Dos programas toman el rol `taller` y los dos usan el nombre de sesión `trabajo`. Los dos corren en el mismo servidor, y cada sesión dura una hora. A las 9:10 y a las 9:12 cada uno tomó el rol. A las 9:30 una sesión `trabajo` borró un archivo. `accessKeyId` viene vacío. ¿Cuál fue?",
+      "tipo": "opcion",
+      "opciones": [
+        "El de las 9:12: es el que tomó el rol último",
+        "El de las 9:10: su sesión es la más vieja",
+        "No se puede decidir entre los dos"
+      ],
+      "correcta": 2,
+      "explicacion": "No se puede. El rol, el nombre de la sesión y la dirección son iguales para los dos. El error más probable es el primero: tomar el rol no cierra la sesión del otro, y las dos seguían sirviendo. Con un nombre de sesión por programa se vería en el `arn`."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un equipo enciende hoy `sourceIdentity` para su agente. Quieren saber quién pidió un cambio de la semana pasada. ¿Les sirve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el campo se completa en los eventos guardados",
+        "No: aparece desde las sesiones que se abran con ese dato",
+        "Sí, si el agente sigue usando el mismo rol"
+      ],
+      "correcta": 1,
+      "explicacion": "No. El dato se escribe al tomar el rol y va en los pedidos de esa sesión; no se agrega a lo que ya quedó anotado. El error más probable es creer que una mejora del registro también arregla el pasado. Por eso conviene decidirlo antes de necesitarlo."
+    }
+  ]
+}

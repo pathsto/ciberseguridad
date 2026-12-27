@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En el registro de una cooperativa hay un evento `PutBucketPolicy`, que cambia la política de un depósito. Trae `errorCode: MalformedPolicy`. ¿Qué pasó con la política?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambió, y quedó mal escrita",
+        "Quedó como estaba",
+        "Se borró, porque la nueva no servía"
+      ],
+      "correcta": 1,
+      "explicacion": "Quedó como estaba. El pedido devolvió un error, así que no se cumplió. El error más probable es el primero: leer «mal formada» como el estado de la política guardada. Habla de lo que se mandó. `errorCode` puede traer motivos distintos de `AccessDenied`; que esté alcanza para mirar dos veces."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un evento dice `sourceIPAddress: 203.0.113.60`, la dirección con la que sale a internet la oficina de un estudio. ¿Cuál de estas frases la muestra ese campo?",
+      "tipo": "opcion",
+      "opciones": [
+        "El pedido salió por la conexión de la oficina",
+        "El pedido lo hizo alguien sentado en la oficina",
+        "El pedido lo hizo alguien del estudio"
+      ],
+      "correcta": 0,
+      "explicacion": "Salió por esa conexión. El campo dice la dirección, y nada más. El error más probable es el segundo: alguien puede estar en su casa conectado a la red de la oficina, o puede ser un programa que corre ahí. Quién fue se busca en `userIdentity`."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Buscás cuándo se cerró un depósito. El archivo del registro trae primero el evento que lo cierra y, tres renglones después, el que lo abre. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Concluís que terminó abierto: el último renglón manda",
+        "Descartás el archivo: está mal armado",
+        "Comparás el `eventTime` de los dos"
+      ],
+      "correcta": 2,
+      "explicacion": "Comparás la hora. Los archivos de CloudTrail no vienen ordenados, y eso es normal. El error más probable es el primero, porque otros registros sí se escriben en orden. Con la hora equivocada, la historia sale al revés."
+    }
+  ]
+}

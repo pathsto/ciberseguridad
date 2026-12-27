@@ -1,0 +1,22 @@
+{
+  "Name": "conversor",
+  "User": "10001:10001",
+  "Binds": [
+    "/srv/archivo/escaneos:/escaneos:ro",
+    "/srv/archivo/listos:/listos"
+  ],
+  "NetworkMode": "none",
+  "Privileged": false,
+  "CapAdd": [],
+  "CapDrop": [
+    "ALL"
+  ],
+  "SecurityOpt": [
+    "no-new-privileges",
+    "seccomp=unconfined"
+  ],
+  "ReadonlyRootfs": true,
+  "Tmpfs": {},
+  "Memory": 268435456,
+  "PidsLimit": 100
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. A un contenedor le montaron el socket de Docker con `:ro`. Está sin red, sin capabilities y con otra cuenta, que tiene permiso para conectarse al socket. ¿Puede crear otro contenedor?",
+      "tipo": "opcion",
+      "opciones": [
+        "No, porque el socket es de solo lectura",
+        "Sí, porque la orden la cumple Docker, afuera",
+        "No, porque le sacaron todas las capabilities"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí. `ro` impide cambiar el archivo del socket, y no mandar un pedido por él. Las capabilities y la red limitan al programa que pide, no a Docker, que es quien cumple. La que sí lo frenaría es una cuenta sin permiso para conectarse, y acá lo tiene. Se arregla sacando el montaje."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un laboratorio lanzó con `--privileged` un programa que lee un lector de tarjetas conectado por USB. ¿Qué cambio conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarlo, y ponerle un tope de memoria",
+        "Cambiarlo por `--network host`",
+        "Sacarlo, y darle solo ese lector con `--device`"
+      ],
+      "correcta": 2,
+      "explicacion": "Darle solo el lector. El modo privilegiado le da también los discos, todas las capabilities y las llamadas sin filtro, y el programa necesitaba una sola cosa. El tope de memoria es bueno y no toca este problema. La red de la máquina no tiene que ver con un lector USB, y suma otro alcance."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Hay que arreglar hoy uno de estos tres contenedores, y los otros dos mañana. Los tres reciben archivos de cualquiera. En la máquina hay datos de clientes. ¿Cuál va primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El que corre como root y tiene `/etc` montada con escritura",
+        "El que no tiene tope de memoria",
+        "El que tiene el filtro de llamadas apagado"
+      ],
+      "correcta": 0,
+      "explicacion": "El de `/etc`. Si alguien toma ese programa, puede cambiar las cuentas de la máquina sin que haga falta ninguna otra falla. Sin tope, el daño es que la máquina se quede sin memoria. Con el filtro apagado, además hace falta una falla en el kernel. El argumento a favor del filtro es que afecta a todos, y es cierto: por eso se arregla mañana y no el mes que viene."
+    }
+  ]
+}

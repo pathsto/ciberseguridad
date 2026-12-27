@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un club guarda sus actas en la nube. Quiere que las lea solo su gente, y alguien elige esta opción: «cualquier usuario con una cuenta del proveedor». ¿Quién las puede leer?",
+      "tipo": "opcion",
+      "opciones": [
+        "La gente del club que tenga cuenta en el proveedor",
+        "Nadie, hasta que el club apruebe a cada persona",
+        "Cualquier persona que tenga o se haga una cuenta ahí"
+      ],
+      "correcta": 2,
+      "explicacion": "Cualquier persona con una cuenta. El proveedor comprueba que tengas una, no de dónde sos. El error más probable es el primero: «hay que identificarse» suena a «hay que ser del club». La opción no nombra al club en ningún lado. Para eso hay que nombrar a las personas, a un rol o a la organización."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un museo prende el bloqueo general y comprueba que `donantes.csv` ya no se ve desde afuera, aunque una línea lo abría a cualquiera. Un año después, alguien apaga el bloqueo para mostrar un folleto. ¿Qué pasa con `donantes.csv`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sigue cerrado: prender el bloqueo borró la línea que lo abría",
+        "Queda abierto otra vez: la línea seguía escrita",
+        "Sigue cerrado: el bloqueo se apaga archivo por archivo"
+      ],
+      "correcta": 1,
+      "explicacion": "Queda abierto. El bloqueo tapa y no borra. El error más probable es el primero: como dejó de verse, parece arreglado. Y es de la cuenta entera, así que apagarlo para un folleto lo apaga para todo. Lo que faltó fue sacar la línea el primer día."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. La única línea de un depósito dice: `Allow`, `Principal` `\"*\"`, leer, si `aws:PrincipalOrgID` es igual (`StringEquals`) a la organización de la escuela. La lista tiene solo a la propia cuenta. El bloqueo está apagado. ¿Le llega a alguien de afuera sin cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: no trae ese dato, y la condición no se cumple",
+        "Sí: el asterisco nombra a cualquiera",
+        "Sí: lo que falta no se compara, y pasa"
+      ],
+      "correcta": 0,
+      "explicacion": "No. El asterisco dice cualquiera y la condición lo achica a la organización. Con `StringEquals`, un dato que falta no es igual a nada. El error más probable es el segundo, frenar la lectura en el asterisco. El tercero sería cierto con `StringNotEquals`."
+    }
+  ]
+}

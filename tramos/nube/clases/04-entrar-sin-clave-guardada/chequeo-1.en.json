@@ -1,0 +1,32 @@
+{
+  "original": "408e7d857e1c",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A program gets into the cloud with a key that doesn't expire. Someone copied it a month ago and nobody noticed. What would have made that copy stop working, even without anyone finding out?",
+      "opciones": [
+        "A longer key, harder to guess",
+        "A credential that expires one hour after it is requested",
+        "A log that notes every time it is used"
+      ],
+      "explicacion": "The one that expires. A longer key slows down someone who tries to guess, and here they copied the whole of it. The log helps to discover it, but someone has to look at it and act. The expiry cuts off on its own. During that hour the copy works: it limits the damage, it doesn't prevent it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a school, «horarios» (timetables) runs on a virtual machine in the cloud and «avisos» (notices), on a computer in the office that only accepts an access key. Both use a stored key today. What do you do?",
+      "opciones": [
+        "«horarios» moves to its machine's role; «avisos» stays with a well-kept key",
+        "Both stay with a key, and they are changed on the same day every three months",
+        "Both start using the virtual machine's role, which renews on its own and leaves no keys"
+      ],
+      "explicacion": "You decide one by one, depending on where it runs and what it accepts. «horarios» is in the cloud: it doesn't need to store anything. «avisos» runs outside and only accepts a key: it is the exception, and the reason is written down. The role belongs to the virtual machine, and the office computer doesn't receive it. Changing both keys often leaves one that wasn't needed."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A museum adds an agent that answers questions. To avoid creating another identity, they give it the role of «boletería» (ticket office), which expires and renews on its own. What problem remains?",
+      "opciones": [
+        "None, because the credential expires on its own",
+        "That the agent's credential may expire in the middle of an answer",
+        "That it can do what the ticket office can, and the log mixes them up"
+      ],
+      "explicacion": "They share an identity. That it expires limits how long a copy works, and doesn't say whose it is or what it allows. The agent can sell or cancel tickets if «boletería» can. The second option isn't a problem here: the case says it renews on its own."
+    }
+  }
+}
