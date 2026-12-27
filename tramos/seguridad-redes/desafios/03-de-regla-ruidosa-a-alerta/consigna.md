@@ -1,15 +1,12 @@
-# Desafío 3 · Convertir una regla ruidosa en una alerta útil
+**`semana-2.csv` es para la parte 3.** No lo abras antes: ahí probás tu regla con datos que no usaste para escribirla. Los otros dos archivos los podés abrir desde el principio.
 
-Cubre las clases 11 a 14 y se resuelve con lo visto hasta la 14.
+Una regla avisa 26 veces por semana y casi nadie la lee. Medís lo habitual, contás cuánto sirve esa cola, reescribís la regla, la probás con otra semana y escribís la ficha del aviso que importaba.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 11; la 2, la 12, y la 3, la 13. Son para profundizar: podés saltearlas. Hacé la 4, la ficha de V1. Validá con «esencial».
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 11; la 2, la 12, y la 3, la 13. Son para profundizar: podés saltearlas. Hacé la 4, la ficha de V1, que es la del objetivo 4. Te alcanza con bajar `registros.txt`.
 
-Una regla avisa 26 veces por semana y casi nadie la lee. Medís lo habitual, contás cuánto sirve esa cola, reescribís la regla, la probás con otra semana y escribís la ficha del aviso que importaba. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de [Suricata 7.0.10](https://docs.suricata.io/en/suricata-7.0.10/rules/index.html), en inglés. El asistente entra recién para validar.
+- **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de [Suricata 7.0.10](https://docs.suricata.io/en/suricata-7.0.10/rules/index.html), en inglés. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. Con Python podés sacar la mediana y leer las tablas, pero no hace falta. No necesitás Suricata ni una máquina virtual.
-- **Cuánto lleva.** Entre dos horas y media y tres horas. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase 15 o con el proyecto aunque no lo hayas terminado.
+- **A tu ritmo.** Podés cortar al terminar cualquier parte y no hay límite de intentos.
 
 ## El caso
 
@@ -38,7 +35,7 @@ alert http any any -> 10.93.2.15 any (msg:"Exportación"; flow:established,to_se
 
 - [`semana-1.csv`](semana-1.csv): pedidos a `lotes` del 4 al 10 de octubre de 2027. Están todos los que tienen la palabra `exportar` en el pedido o en la respuesta, y uno cifrado que se supo por el registro del servidor. `caso` dice si alguien lo revisó y era un problema: J1, J2 y J3. Un guion quiere decir que no.
 - [`semana-2.csv`](semana-2.csv): lo mismo, del 11 al 17. **No lo abras hasta la parte 3.**
-- [`registros.txt`](registros.txt): lo habitual de dos equipos (B), los equipos (E), el calendario (K), el aviso del domingo (V), los pedidos (W) y las conexiones (L) de `tablero`, los pasos que podés dar (P) y a quién llamar (C). Las secciones V a C son para la parte 4.
+- [`registros.txt`](registros.txt): lo habitual de dos equipos (B), los equipos (E), el calendario (K), el aviso del domingo (V), los pedidos (W) y las conexiones (L) de `tablero`, los pasos que podés dar (P) y a quién llamar (C). Las secciones V a C son para la parte 4, que también usa E y K.
 
 Todas las horas están en UTC.
 
@@ -76,45 +73,44 @@ Todas las horas están en UTC.
 
 Al final, una línea aparte: qué hacés con el texto que vino en `http_user_agent`, y con qué registro comprobás lo que dice.
 
-## Qué tenés que lograr
-
-1. **Lo habitual está bien medido y no lo tomás por permiso** (parte 1).
-2. **Sabés cuánto sirve la cola de hoy** y de dónde sale el ruido (parte 2).
-3. **La regla nueva cumple en las dos semanas,** se puede cargar tal como está escrita, y decís qué deja de ver (parte 3).
-4. **Otra persona puede seguir la ficha sin adivinar,** y no afirmás más de lo que muestran los registros (parte 4).
-
 ## Qué entregás
 
-Un solo texto con las cuatro partes.
+Un solo texto con las cuatro partes. En la versión esencial, solo la 4.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae los números, una regla que cumple, otras que no con la fila que lo muestra y una ficha.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Va en el mismo orden que la consigna, y dice qué hace falta para que cada objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **Un número:** volvé a contarlo en su archivo.
+   - **Tu regla:** anotá qué filas avisan en cada semana y qué condición no cumple cada una de las otras.
+   - **Tu ficha:** buscá cada hora y cada cantidad en el renglón que citaste.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede leer mal una regla, decir que la corrió en Suricata sin tenerlo o aprobar de más. No le creas sin mirar:
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuenta solo el objetivo 4. Lo decidís vos.
+
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
+
+- **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
+- **Cuando te pida el trabajo,** pegá tus cuatro partes, o solo la 4 en la esencial, en un solo mensaje, sin datos personales.
+- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede leer mal una regla, decir que la corrió en Suricata sin tenerlo o dar por logrado algo que no lo está. No le creas sin mirar:
 
 - **Si dice que tu regla pierde un caso,** pedile la fila y qué parte de la regla no se cumple. Buscala en el archivo.
 - **Si dice que cumple,** pedile los números de fila que avisan en cada semana y comparalos con los tuyos.
 - **Si dice que la regla está mal escrita,** pedile qué parte y buscala en la documentación.
 - **Si te pide un dato más para la ficha,** fijate si está en lo que pide esta consigna. Si no está, no hace falta.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
-### Sin un agente
+### Con Suricata, si querés
 
-Usá [`comparar.md`](comparar.md). Trae los números, una regla que cumple, otras que no con la fila que lo muestra y una ficha. Alcanza para cerrar el desafío. Abrilo cuando tengas tu trabajo terminado.
-
-### Optativo: con Suricata
-
-Si tenés la máquina virtual de la clase 12, `suricata -T -S tu-archivo.rules -l una-carpeta` revisa si tu regla se puede leer. No hace falta para cerrar el desafío.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
+Es optativo. Si tenés la máquina virtual de la clase 12, `suricata -T -S tu-archivo.rules -l una-carpeta` revisa si tu regla se puede leer. No hace falta para cumplir el desafío.
 
 ## Si te trabás
 
@@ -124,6 +120,6 @@ Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «lograd
 - **Siguen siendo más de cinco.** Mirá si varias filas hablan de un mismo caso. Volvé a la [lectura 2 de la clase 13](../../clases/13-bajar-el-ruido/lectura-2.md).
 - **No te sale en una sola regla.** Escribí una por cada clase de equipo.
 - **La ficha te queda vaga.** Leela preguntándote «¿cuál?», «¿quién?» y «¿cuánto?». Volvé a la [lectura 2 de la clase 14](../../clases/14-alertas-atendibles/lectura-2.md).
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la primera parte.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte en la que estás.
 
 > **Fuente:** el caso, los registros y las reglas son propios. Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2, en inglés.

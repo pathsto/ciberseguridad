@@ -1,15 +1,11 @@
-# Desafío 2 · Reconstruir qué pasó con registros de varios lugares y decir qué no se sabe
-
-Cubre las clases 6 a 10 y se resuelve con lo visto hasta la 10.
+En una estación que mide un glaciar, alguien leyó cientos de fotos una noche y después salió algo grande a internet. Con registros de seis lugares, y uno con la hora mal, armás la línea de tiempo, decidís qué está probado y limitás el acceso que quedó abierto.
 
 **Alcanza con las clases esenciales.** La 7 y la 10 ayudan, pero son para profundizar: no hacen falta.
 
-En una estación que mide un glaciar, alguien leyó cientos de fotos una noche y después salió algo grande a internet. Con registros de seis lugares, y uno con la hora mal, armás la línea de tiempo, decidís qué está probado y limitás el acceso que quedó abierto. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: documentación.** Valen las lecturas de las clases y el manual [sshd(8)](https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html), en inglés, en la parte «AUTHORIZED_KEYS FILE FORMAT». El asistente entra recién para validar.
+- **Qué bajás.** Un solo archivo de texto, `registros.txt`: lo que anotaron el router, los dos sensores y los servidores aquella noche. Al final de «El caso» está qué trae cada sección. No contiene resultados: podés abrirlo desde el principio.
+- **Ayuda permitida: documentación.** Valen las lecturas de las clases y el manual [sshd(8)](https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html), en inglés, en la parte «AUTHORIZED_KEYS FILE FORMAT». El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto, leyendo registros guardados. No necesitás una máquina virtual.
-- **Cuánto lleva.** Entre dos horas y media y tres horas. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase 11 o con el proyecto aunque no lo hayas terminado.
+- **A tu ritmo.** Podés cortar al terminar cualquier parte y no hay límite de intentos.
 
 ## El caso
 
@@ -81,41 +77,40 @@ Para las dos primeras, citá el renglón. Para la tercera, escribí qué dato fa
 - Por qué una regla más en `r1` no alcanza para frenar lo que hizo `puente`.
 - Un registro que sumarías para poder decidir la afirmación 4 o la 9: qué guarda, cuántos días, quién lo lee y qué datos de más **no** junta.
 
-## Qué tenés que lograr
-
-1. **Las horas están bien.** La corrección sale de dos pares y la línea de tiempo está en orden (partes 1 y 2).
-2. **Cada afirmación está en su lugar,** con el renglón que la decide o el dato que falta (parte 3).
-3. **Sabés qué no se vio y no afirmás de más** (parte 4).
-4. **El acceso queda limitado** a lo que `dario` necesita, y el registro nuevo contesta una pregunta concreta (parte 5).
-
 ## Qué entregás
 
 Un solo texto con las cinco partes.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae las horas, la línea de tiempo, las once afirmaciones con su motivo y cómo decidir el resto.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cinco partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Va en el mismo orden que la consigna, y dice qué hace falta para que cada objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **Una hora:** buscá los dos renglones y hacé la resta de nuevo.
+   - **Una categoría:** buscá en `registros.txt` el renglón que prueba o que contradice la frase, entera. Si no hay ninguno, va en «no alcanza».
+   - **Tu párrafo:** marcá la oración que dice qué no se sabe.
+   - **Tu línea de SSH:** buscá en el manual qué hace cada opción.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede hacer mal una resta, dar por probado algo que solo es probable o aprobar de más. No le creas sin mirar:
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. Lo decidís vos.
+
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
+
+- **Cuando te pida el trabajo,** pegá tus cinco partes en un solo mensaje, sin datos personales.
+- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede hacer mal una resta, dar por probado algo que solo es probable o dar por logrado algo que no lo está. No le creas sin mirar:
 
 - **Si discute una hora,** pedile los dos renglones y hacé la cuenta vos.
-- **Si discute una categoría,** pedile el renglón que prueba o que contradice la frase, entera. Buscalo en `registros.txt`. Si no hay ninguno, va en «no alcanza».
+- **Si discute una categoría,** pedile el renglón que la decide y buscalo en `registros.txt`.
 - **Si dice que tu línea de SSH no sirve,** pedile qué opción lo hace fallar y buscala en el manual.
 - **Si dice «logrado» en la parte 4,** pedile la frase tuya que dice qué no se sabe.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
-
-### Sin un agente
-
-Usá [`comparar.md`](comparar.md). Trae las horas, la línea de tiempo, las once afirmaciones con su motivo y cómo decidir el resto. Alcanza para cerrar el desafío. Abrilo cuando tengas tu trabajo terminado.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
 ## Si te trabás
 
@@ -124,6 +119,6 @@ Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «lograd
 - **No sabés de quién era `10.92.1.63`.** Pasá los préstamos a UTC. Volvé a la [lectura 2 de la clase 9](../../clases/09-consultas-de-nombres/lectura-2.md).
 - **Dudás entre «probada» y «no alcanza».** Buscá la palabra de la frase que ningún renglón muestra. Volvé a la [lectura 1 de la clase 10](../../clases/10-trafico-cifrado/lectura-1.md).
 - **La línea de SSH te da vueltas.** Mirá qué hace y qué no hace cada opción en la [lectura 3 de la clase 6](../../clases/06-acceso-remoto/lectura-3.md).
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la primera parte.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte en la que estás.
 
 > **Fuente:** el caso y los registros son propios. Que ECH cifra el nombre del sitio y solo deja saber a qué proveedor se conecta alguien, del §1 del [RFC 9849](https://www.rfc-editor.org/rfc/rfc9849.html#section-1), en inglés; solo se enlaza. Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2, en inglés.

@@ -1,12 +1,8 @@
 ---
-original: 83d74444e340
+original: ab6c7d2a3874
 ---
 
-# To compare · Reconstruct what happened from logs in several places and say what is unknown
-
-**Open it once your work is finished.** It has the solution from the start, one part at a time. Compare each one before you move on to the next.
-
-It is for validating your work without an agent. Also for checking what one answered you.
+It follows the same order as the challenge: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
 ## 1. The times
 
@@ -74,6 +70,8 @@ The ones most often argued over:
 - **10.** The size is similar to that of the photos. A similar size does not say what is inside.
 - **11.** A1 shows that name and ECH. It may be a provider’s outer name, with another site inside. There is no name query to help.
 
+Other lines that show the same are fine too: H3 with the corrected time for 3, H4 or H5 for 5 and P2 for 6.
+
 **Objective 2 is “achieved”** if the eleven match, if each proven or refuted one has a line that decides it and if each “not enough” has a fact that would decide it.
 
 ## 4. What was not seen, and what to tell
@@ -85,7 +83,7 @@ The ones most often argued over:
 
 > On Wednesday the 9th, between 01:06 and 01:26 UTC, the server `puente` read 412 photos. During that time there were two sessions open on `puente`: one with Dario’s key and another with Nora’s. We do not know which one asked for the photos, although a similar amount came down through the first. Nor do we know who was using Dario’s key. At 01:33 someone at the station uploaded 91 MB to a site on the internet, and we do not know which host it was, because the inside sensor was restarting, or what it uploaded. The first thing is to suspend Dario’s key on `puente`, which is undone by putting the line back, and to save a copy of all the logs. After that, talk to Dario and to Nora and look at `estacion-meteo` without deleting anything from it.
 
-**Objective 3 is “achieved”** if you named the three blind spots, if your paragraph says something that is proved and something that is not known, if it accuses nobody and does not take it for granted that the photos were uploaded to the internet, and if the first thing can be undone.
+**Objective 3 is “achieved”** if you named the three blind spots, if your paragraph says something that is proved and something that is not known, if it accuses nobody and does not take it for granted that the photos were uploaded to the internet, and if the first thing can be undone and does not delete logs. Suspending a key, cutting an access or taking a host off the network without turning it off are fine. Turning it off is not: it loses what it has in memory.
 
 ## 5. The access
 
@@ -96,11 +94,12 @@ restrict,port-forwarding,permitopen="10.92.2.10:8443",command="/usr/bin/false" s
 ```
 
 - **It has to work,** with the `dario` key: `ssh -i dario-key -N -L 127.0.0.1:18443:10.92.2.10:8443 visitas@10.92.2.5`, and opening `https://127.0.0.1:18443`.
-- **It has to fail,** with the same key: the same towards `10.92.2.11:445`. `ssh` connects all the same; the rejection shows up when you use the port.
+- **It has to fail,** with the same key: the same towards `10.92.2.11:445`. `ssh` connects all the same; the rejection shows up when you use the port. Asking for a terminal or running a command is fine too.
 
 | Another line | What happens |
 | --- | --- |
 | `permitopen="10.92.2.10:8443",command="/usr/bin/false"` | It meets the conditions. Without `restrict`, forwarding is already open, and `permitopen` limits where to |
+| The same line with `permitopen="mediciones:8443"` | It meets the conditions if your test uses that name too: it compares the text as it is |
 | `restrict,permitopen=…,command=…` | It does not work: `restrict` closes forwarding and nobody opens it again |
 | `port-forwarding,restrict,permitopen=…,command=…` | Neither does this: they are read in order, and `restrict` comes after |
 | `restrict,port-forwarding,command=…` | It forwards anywhere, as it does today |
@@ -117,13 +116,13 @@ Something is left open: with `-R` you can ask `puente` to listen on a port. It i
 
 Decrypting everything or keeping every packet collects everyone’s data and is not needed for either of them.
 
-**Objective 4 is “achieved”** if your line leaves only that forwarding and no program, if both tests use the `dario` key and if the log answers 4 or 9.
+**Objective 4 is “achieved”** if your line leaves only that forwarding and no program, if both tests use the `dario` key, if you said why a rule on `r1` is not enough and if the log answers 4 or 9, with what it keeps, for how many days, who reads it and what it does not collect. The number of days and the person are up to you.
 
 ## 6. How to go on
 
 - **All four objectives “achieved”:** the challenge is complete. Keep your work.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you had to copy the solution, close it and write it again another day, without looking.
-- **If an agent told you something else,** look up the line in `registros.txt`. What is there is what counts.
+- **If an assistant told you something else,** look up the line in `registros.txt`. What is there is what counts.
 
 **What this does not show:** that the SSH line works on your server. It was written with the manual and with the trial run from class 6, which tested a line with the same options. This one was not run.
 

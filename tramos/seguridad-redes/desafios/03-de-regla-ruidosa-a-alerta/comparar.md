@@ -1,8 +1,6 @@
-# Para comparar · Convertir una regla ruidosa en una alerta útil
+Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
-**Abrilo con tu trabajo terminado.** Trae la solución desde el comienzo, una parte por vez. Compará cada una antes de pasar a la siguiente.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+**Si hiciste la versión esencial,** andá directo a la parte 4. Te alcanza con esa.
 
 ## 1. Lo habitual
 
@@ -70,6 +68,8 @@ J3 sigue perdido, y no cuenta en contra: la regla de hoy tampoco lo veía.
 
 **Si la tuya es otra,** tomá las filas 6, 20 de la semana 1 y 10, 15 y 17 de la semana 2: tienen que avisar. Después contá las demás que avisan. Con cinco o menos por semana, cumple.
 
+**Para ver si está bien escrita,** sin Suricata: cada regla tiene acción, protocolo, direcciones, puertos y sentido; las opciones van entre paréntesis y cada una termina en `;`; hay un `msg` y un `sid` distinto en cada regla, entre 1000000 y 1999999; y `startswith` va después del `content` al que se refiere.
+
 **La ficha del cambio,** por ejemplo:
 
 - **Motivo:** la regla avisaba de las páginas de ayuda y de las exportaciones permitidas.
@@ -82,7 +82,7 @@ J3 sigue perdido, y no cuenta en contra: la regla de hoy tampoco lo veía.
 
 Que cumpla en estas dos semanas no prueba que no vaya a perder nada en la tercera. Si corregiste después de abrir la semana 2, esa semana también te sirvió para elegir.
 
-**El objetivo 3 queda en «logrado»** si con tu regla hay cinco avisos o menos en cada semana, si J1, J2, J4, J5 y J6 tienen al menos uno, si está bien escrita y si tenés motivo, alcance, fecha, dos cosas que no ve y dos pruebas.
+**El objetivo 3 queda en «logrado»** si con tu regla hay cinco avisos o menos en cada semana, si J1, J2, J4, J5 y J6 tienen al menos uno, si está bien escrita y si tenés motivo, alcance, una fecha que no pase del 18 de abril de 2028, dos cosas que de verdad no ve y dos pruebas que no repitan una fila.
 
 ## 4. La ficha
 
@@ -101,13 +101,13 @@ P2 también vale: frena más y deja a la planta sin pantalla. P3 y P4 pierden ev
 
 Los 15,9 MB se parecen a lo que bajó de `lotes`. Es un motivo para apurarse, no una prueba de que sean los mismos datos: va cifrado.
 
-**El objetivo 4 queda en «logrado»** si están las ocho partes, si cada hora y cada cantidad se encuentra en un renglón que citaste, si el primer paso se deshace, si no diste por hecho qué se subió ni quién fue y si el texto ajeno quedó como dato.
+**El objetivo 4 queda en «logrado»** si están las ocho partes, si cada hora y cada cantidad se encuentra en un renglón que citaste, si el primer paso se deshace, si no diste por hecho qué se subió ni quién fue y si el texto ajeno quedó como dato. Además, lo que **cierra** no se cumple solo por haber cortado el tráfico, y **escala** dice a quién, su interno y qué tiene que pasar. Vale Cata o Bruna. Remo solo no alcanza: responde por el equipo y no por los datos.
 
 ## 5. Cómo seguir
 
-- **Los cuatro objetivos en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
+- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 4 en la esencial. Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
-- **Si un agente te dijo otra cosa,** buscá la fila o el renglón. Vale lo que está ahí.
+- **Si un asistente te dijo otra cosa,** buscá la fila o el renglón. Vale lo que está ahí.
 
 **Lo que esto no demuestra:** los avisos se contaron con un programa que aplica las condiciones de cada regla a las filas. **Las reglas no se corrieron en Suricata.** Usan las palabras de las clases 12 y 13; de ellas, `threshold` tampoco se corrió en la clase 13.
 

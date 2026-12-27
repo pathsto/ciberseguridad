@@ -1,8 +1,4 @@
-# Para comparar · Reconstruir qué pasó con registros de varios lugares y decir qué no se sabe
-
-**Abrilo con tu trabajo terminado.** Trae la solución desde el comienzo, una parte por vez. Compará cada una antes de pasar a la siguiente.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
 ## 1. Las horas
 
@@ -70,6 +66,8 @@ Las que más se discuten:
 - **10.** El tamaño se parece al de las fotos. Un tamaño parecido no dice qué hay adentro.
 - **11.** A1 muestra ese nombre y ECH. Puede ser el nombre de afuera de un proveedor, con otro sitio adentro. No hay consulta de nombres que ayude.
 
+También valen otros renglones que muestren lo mismo: H3 con la hora corregida en la 3, H4 o H5 en la 5 y P2 en la 6.
+
 **El objetivo 2 queda en «logrado»** si las once coinciden, si cada probada o refutada tiene un renglón que la decide y si cada «no alcanza» tiene un dato que la decidiría.
 
 ## 4. Lo que no se vio, y qué se cuenta
@@ -81,7 +79,7 @@ Las que más se discuten:
 
 > El miércoles 9, entre las 01:06 y las 01:26 UTC, el servidor `puente` leyó 412 fotos. En ese rato había dos sesiones abiertas en `puente`: una con la clave de Dario y otra con la de Nora. No sabemos cuál pidió las fotos, aunque por la primera bajó una cantidad parecida. Tampoco sabemos quién usaba la clave de Dario. A las 01:33 alguien de la estación subió 91 MB a un sitio de internet, y no sabemos qué equipo fue, porque el sensor de adentro se estaba reiniciando, ni qué subió. Lo primero es suspender la clave de Dario en `puente`, que se deshace volviendo a poner la línea, y guardar una copia de todos los registros. Después, hablar con Dario y con Nora y mirar `estacion-meteo` sin borrarle nada.
 
-**El objetivo 3 queda en «logrado»** si nombraste los tres puntos ciegos, si tu párrafo dice algo probado y algo que no se sabe, si no acusa a nadie ni da por hecho que las fotos se subieron a internet, y si lo primero se puede deshacer.
+**El objetivo 3 queda en «logrado»** si nombraste los tres puntos ciegos, si tu párrafo dice algo probado y algo que no se sabe, si no acusa a nadie ni da por hecho que las fotos se subieron a internet, y si lo primero se puede deshacer y no borra registros. Suspender una clave, cortar un acceso o apartar un equipo de la red sin apagarlo valen. Apagarlo no: pierde lo que tiene en memoria.
 
 ## 5. El acceso
 
@@ -92,11 +90,12 @@ restrict,port-forwarding,permitopen="10.92.2.10:8443",command="/usr/bin/false" s
 ```
 
 - **Tiene que andar,** con la clave de `dario`: `ssh -i clave-dario -N -L 127.0.0.1:18443:10.92.2.10:8443 visitas@10.92.2.5`, y abrir `https://127.0.0.1:18443`.
-- **Tiene que fallar,** con la misma clave: lo mismo hacia `10.92.2.11:445`. `ssh` se conecta igual; el rechazo aparece al usar el puerto.
+- **Tiene que fallar,** con la misma clave: lo mismo hacia `10.92.2.11:445`. `ssh` se conecta igual; el rechazo aparece al usar el puerto. También vale pedir una terminal o ejecutar una orden.
 
 | Otra línea | Qué pasa |
 | --- | --- |
 | `permitopen="10.92.2.10:8443",command="/usr/bin/false"` | Cumple. Sin `restrict`, la redirección ya está abierta, y `permitopen` limita a dónde |
+| La misma línea con `permitopen="mediciones:8443"` | Cumple si tu prueba también usa ese nombre: compara el texto tal cual |
 | `restrict,permitopen=…,command=…` | No sirve: `restrict` cierra la redirección y nadie la vuelve a abrir |
 | `port-forwarding,restrict,permitopen=…,command=…` | Tampoco: se leen en orden, y `restrict` va después |
 | `restrict,port-forwarding,command=…` | Redirige a cualquier lado, como hoy |
@@ -113,13 +112,13 @@ Queda algo abierto: con `-R` se le puede pedir a `puente` que escuche en un puer
 
 Descifrar todo o guardar cada paquete junta lo de todas las personas y no hace falta para ninguna de las dos.
 
-**El objetivo 4 queda en «logrado»** si tu línea deja solo esa redirección y ningún programa, si las dos pruebas usan la clave de `dario` y si el registro contesta la 4 o la 9.
+**El objetivo 4 queda en «logrado»** si tu línea deja solo esa redirección y ningún programa, si las dos pruebas usan la clave de `dario`, si dijiste por qué no alcanza una regla en `r1` y si el registro contesta la 4 o la 9, con qué guarda, cuántos días, quién lo lee y qué no junta. El plazo y la persona los elegís vos.
 
 ## 6. Cómo seguir
 
 - **Los cuatro objetivos en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
-- **Si un agente te dijo otra cosa,** buscá el renglón en `registros.txt`. Vale lo que está ahí.
+- **Si un asistente te dijo otra cosa,** buscá el renglón en `registros.txt`. Vale lo que está ahí.
 
 **Lo que esto no demuestra:** que la línea de SSH ande en tu servidor. Se escribió con el manual y con el ensayo de la clase 6, que probó una línea con las mismas opciones. Esta no se corrió.
 

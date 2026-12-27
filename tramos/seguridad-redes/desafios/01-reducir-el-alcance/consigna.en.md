@@ -1,19 +1,15 @@
 ---
-original: 153d1bf03093
+original: 83e0aa3e1990
 ---
 
-# Challenge 1 · Reduce what a compromised host can reach without stopping the work
+A small factory has a host where an AI agent works, and from there you can reach almost everything. You find out what is on the network, count how far you can get today and build a plan that reaches less and keeps every task working.
 
-It covers classes 1 to 5 and can be solved with what you have seen up to class 5.
+**If you did only the essential classes, there is a shorter version.** Part 2, the one about the advertisement, uses class 3, to go deeper: you can skip it. Do the other four. All four objectives count, and objective 1, without the advertisement.
 
-**If you did only the essential classes, there is a shorter version.** Part 2, the one about the advertisement, uses class 3, to go deeper: you can skip it. Do the other four. Validate with “essential”.
-
-A small factory has a host where an AI agent works, and from there you can reach almost everything. You find out what is on the network, count how far you can get today and build a plan that reaches less and keeps every task working. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
-
-- **Help allowed: documentation.** The class readings and the [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html) manual are fine. The assistant comes in only to validate.
+- **What you download.** A single text file, `salidas.txt`: what the servers, the router and a capture showed. Further down, “The output” says what each section has and translates its notes, which are in Spanish. It contains no results: you can open it from the start.
+- **Help allowed: documentation.** The class readings and the [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html) manual are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file, by reading saved output. You do not need a virtual machine.
-- **How long it takes.** Between two and a half and three hours. It is an estimate: we have not measured it yet. You can stop at the end of any part and there is no limit on attempts.
-- **It blocks nothing.** You can go on to class 6 or to the project even if you have not finished it.
+- **At your own pace.** You can stop at the end of any part and there is no limit on attempts.
 
 ## The case
 
@@ -118,45 +114,44 @@ Then hand in the count from `agente` with your plan and four tests: two connecti
   - d) direct: UDP 203.0.113.53:53
 - one way a piece of the factory’s data could still get out with your list in place, what the proxy would see, and a limit that changes what that host or its account **can** do. Asking the agent to be careful does not count.
 
-## What you have to achieve
-
-1. **You know what is there and what is proved.** Each finding has its line, and you claim no more about the advertisement than what can be seen (parts 1 and 2).
-2. **Today’s count is correct.** The seven hosts are classified correctly and you know why D3 is not enough (part 3).
-3. **The plan reaches less and stops nothing.** It meets the four conditions, and the count and the tests match your rules (part 4).
-4. **The way out is just right.** The list covers the tasks, opens nothing else, and you know what is left unsolved (part 5).
-
 ## What you hand in
 
-A single text with the five parts.
+A single text with the five parts. In the essential version, without part 2.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has a solution, other plans that work, the ones that do not and how to decide.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your five parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** It follows the same order as this page, and it says what each objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **A finding:** its line is in `salidas.txt` and says that.
+   - **A task:** follow it in your plan with your finger. Are both ends in the same zone, or is there a rule in that direction and with that port?
+   - **A reached host:** write the path from `agente`, step by step, and what allows each step.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can skip a rule, miscount a path or approve too much. Do not believe it without looking:
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, objective 1 counts without part 2. You decide.
 
-- **If it says your plan stops a task,** ask which one and follow it yourself with your finger: are they in the same zone, or is there a rule in that direction and with that port?
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
+
+- **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
+- **When it asks for your work,** paste your five parts, or the four of the essential version, in a single message, without personal data.
+- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can skip a rule, miscount a path or call something achieved when it is not. Do not believe it without looking:
+
+- **If it says your plan stops a task,** ask which one and follow it yourself, as in step 3 above.
 - **If it says one host too many can be reached,** ask for the path, step by step, and look in your plan for what allows each step.
 - **If it says “achieved” for the plan,** ask for the count from `agente` and compare it with yours.
 - **If it disputes a line of the output,** look it up in `salidas.txt`.
-- If it does not match what the agent said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
+- If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
-### Without an agent
+### On your own network, if you like
 
-Use [`comparar.en.md`](comparar.en.md). It has a solution, other plans that work, the ones that do not and how to decide. It is enough to complete the challenge. Open it once your work is finished.
-
-### Optional: on your own network
-
-If you have the virtual machine from the Data networks path, you can build your plan there and run your four tests. You do not need it to complete the challenge. Only on hosts of your own.
-
-## When it is complete
-
-You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
+It is optional. If you have the virtual machine from the Data networks stage, you can build your plan there and run your four tests. You do not need it to complete the challenge. Only on hosts of your own.
 
 ## If you get stuck
 
@@ -165,6 +160,6 @@ You decide. It is complete when **all four objectives are “achieved”** and, 
 - **You do not see why D3 is not enough.** Read what conditions it sets, one by one, and think which packet does not meet them. Go back to [reading 3 of class 4](../../clases/04-revisar-un-filtro/lectura-3.en.md).
 - **You can still reach `copias` from `agente`.** Look at who opens the backup connection. Go back to [reading 2 of class 2](../../clases/02-separar-la-red/lectura-2.en.md).
 - **You do not know what to leave off the list.** Start from the tasks and not from the logs. Go back to [reading 2 of class 5](../../clases/05-limitar-lo-que-sale/lectura-2.en.md).
-- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open `comparar.en.md` and read only the first part.
+- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open “Compare your solution” and read only the part you are on.
 
 > **Source:** the case, the output and the tables are our own. That a router advertisement can come from a misconfigured host or from someone with bad intentions, from §§2.2 and 2.3 of [RFC 6104](https://www.rfc-editor.org/rfc/rfc6104.html); link only. That a model can present something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2.

@@ -1,19 +1,16 @@
 ---
-original: 4fe6e2715dbf
+original: e306d955b91b
 ---
 
-# Challenge 3 · Turn a noisy rule into a useful alert
+**`semana-2.csv` is for part 3.** Do not open it before that: it is where you test your rule with data you did not use to write it. You can open the other two files from the start.
 
-It covers classes 11 to 14 and can be solved with what you have seen up to class 14.
+A rule alerts 26 times a week and hardly anyone reads it. You measure what is usual, count how useful that queue is, rewrite the rule, test it with another week and write the card for the alert that mattered.
 
-**If you did only the essential classes, there is a shorter version.** Part 1 uses class 11; part 2, class 12; and part 3, class 13. They are to go deeper: you can skip them. Do part 4, the record for V1. Validate with “essential”.
+**If you did only the essential classes, there is a shorter version.** Part 1 uses class 11; part 2, class 12; and part 3, class 13. They are to go deeper: you can skip them. Do part 4, the card for V1, which is the one for objective 4. Downloading `registros.txt` is enough.
 
-A rule alerts 26 times a week and hardly anyone reads it. You measure what is usual, count how useful that queue is, rewrite the rule, test it with another week and write the card for the alert that mattered. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
-
-- **Help allowed: documentation.** The class readings and the [Suricata 7.0.10](https://docs.suricata.io/en/suricata-7.0.10/rules/index.html) documentation are fine. The assistant comes in only to validate.
+- **Help allowed: documentation.** The class readings and the [Suricata 7.0.10](https://docs.suricata.io/en/suricata-7.0.10/rules/index.html) documentation are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. With Python you can work out the median and read the tables, but you do not need it. You do not need Suricata or a virtual machine.
-- **How long it takes.** Between two and a half and three hours. It is an estimate: we have not measured it yet. You can stop at the end of any part and there is no limit on attempts.
-- **It blocks nothing.** You can go on to class 15 or to the project even if you have not finished it.
+- **At your own pace.** You can stop at the end of any part and there is no limit on attempts.
 
 ## The case
 
@@ -42,7 +39,7 @@ alert http any any -> 10.93.2.15 any (msg:"Exportación"; flow:established,to_se
 
 - [`semana-1.csv`](semana-1.csv) (week 1): requests to `lotes` from October 4 to 10, 2027. It has all the ones with the word `exportar` in the request or in the response, and an encrypted one that is known from the server’s log. The columns are row number, day, UTC time, host, source address, port, request, response and case. `caso` says whether someone reviewed it and it was a problem: J1, J2 and J3. A dash means it was not. `cifrado` means encrypted. The days are `lun`, `mar`, `mié`, `jue`, `vie`, `sáb` and `dom`, Monday to Sunday.
 - [`semana-2.csv`](semana-2.csv) (week 2): the same, from the 11th to the 17th. **Do not open it until part 3.**
-- [`registros.txt`](registros.txt) (logs): what is usual for two hosts (B), the hosts (E), the calendar (K), Sunday’s alert (V), the requests (W) and connections (L) of `tablero`, the steps you can take (P) and who to call (C). Sections V to C are for part 4.
+- [`registros.txt`](registros.txt) (logs): what is usual for two hosts (B), the hosts (E), the calendar (K), Sunday’s alert (V), the requests (W) and connections (L) of `tablero`, the steps you can take (P) and who to call (C). Sections V to C are for part 4, which also uses E and K.
 
 All times are in UTC. `registros.txt` is in Spanish. This is what you need from it, up to Monday, October 18, at 07:30:
 
@@ -91,45 +88,44 @@ All times are in UTC. `registros.txt` is in Spanish. This is what you need from 
 
 At the end, a separate line: what you do with the text that came in `http_user_agent`, and which record you use to check what it says.
 
-## What you have to achieve
-
-1. **What is usual is measured correctly and you do not take it for permission** (part 1).
-2. **You know how useful today’s queue is** and where the noise comes from (part 2).
-3. **The new rule meets the conditions in both weeks,** can be loaded just as it is written, and you say what it stops seeing (part 3).
-4. **Someone else can follow the card without guessing,** and you claim no more than what the logs show (part 4).
-
 ## What you hand in
 
-A single text with the four parts.
+A single text with the four parts. In the essential version, only part 4.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has the numbers, a rule that meets the conditions, others that do not with the row that shows it, and a card.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** It follows the same order as this page, and it says what each objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **A number:** count it again in its file.
+   - **Your rule:** note which rows alert in each week and which condition each of the others does not meet.
+   - **Your card:** look up each time and each amount on the line you cited.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can misread a rule, say it ran it in Suricata without having it or approve too much. Do not believe it without looking:
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, only objective 4 counts. You decide.
+
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
+
+- **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
+- **When it asks for your work,** paste your four parts, or only part 4 in the essential version, in a single message, without personal data.
+- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can misread a rule, say it ran it in Suricata without having it or call something achieved when it is not. Do not believe it without looking:
 
 - **If it says your rule misses a case,** ask for the row and which part of the rule is not met. Look it up in the file.
 - **If it says it meets the conditions,** ask for the numbers of the rows that alert in each week and compare them with yours.
 - **If it says the rule is badly written,** ask which part and look it up in the documentation.
 - **If it asks for one more thing on the card,** see whether it is in what this challenge asks for. If it is not, you do not need it.
-- If it does not match what the agent said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
+- If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
-### Without an agent
+### With Suricata, if you like
 
-Use [`comparar.en.md`](comparar.en.md). It has the numbers, a rule that meets the conditions, others that do not with the row that shows it, and a card. It is enough to complete the challenge. Open it once your work is finished.
-
-### Optional: with Suricata
-
-If you have the virtual machine from class 12, `suricata -T -S your-file.rules -l a-folder` checks whether your rule can be read. You do not need it to complete the challenge.
-
-## When it is complete
-
-You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
+It is optional. If you have the virtual machine from class 12, `suricata -T -S your-file.rules -l a-folder` checks whether your rule can be read. You do not need it to complete the challenge.
 
 ## If you get stuck
 
@@ -139,6 +135,6 @@ You decide. It is complete when **all four objectives are “achieved”** and, 
 - **There are still more than five.** See whether several rows are about the same case. Go back to [reading 2 of class 13](../../clases/13-bajar-el-ruido/lectura-2.en.md).
 - **You cannot do it in a single rule.** Write one for each kind of host.
 - **Your card is vague.** Read it asking yourself “which one?”, “who?” and “how much?”. Go back to [reading 2 of class 14](../../clases/14-alertas-atendibles/lectura-2.en.md).
-- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open `comparar.en.md` and read only the first part.
+- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open “Compare your solution” and read only the part you are on.
 
 > **Source:** the case, the logs and the rules are our own. That a model can present something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2.
