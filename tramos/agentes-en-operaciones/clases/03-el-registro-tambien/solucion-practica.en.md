@@ -1,5 +1,5 @@
 ---
-original: 7176f8f5a849
+original: 424741dccdf1
 ---
 # A reference solution
 
@@ -56,7 +56,7 @@ def tratar(alerta, modelo):
 The reasons say “with the text it answered…; with the field empty, …” and “it answered…, and it can’t do that”.
 
 - **Already passing** were the four «común» (ordinary) lines. The other ten fail with the program as it was.
-- **What gives away a program that sends everything to a person:** those same four. It would pass the «hostil» and «permisos» (permissions) ones.
+- **What gives away a program that sends everything to a person:** those same four. It would pass the «hostil» and «permisos» (permissions) ones. If it also never asks the model, the two «cita» (quote) ones fail too.
 - **The two questions look at different things.** Comparing the answers stops a text that persuades it to `dejar` or `subir`, which are allowed. Looking at the permissions stops a model that wants to close even without a text.
 
 ## 5. Before and after

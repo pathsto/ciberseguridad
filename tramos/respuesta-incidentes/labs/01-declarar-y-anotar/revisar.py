@@ -306,9 +306,10 @@ def bitacora():
 CLAVES = r"clave|contrasena|password|sesion|session"
 NO_COPIA = (r"n['’]t\b|\bfalta\b|\bno\b|\bnadie\b|\bnobody\b|\bnot\b|\bno one\b|pendiente|pending"
             r"|\bsin que\b|\bsin ((el|la|un|una|ningun|ninguna) )?(copia|respaldo|backup|registro|constancia|evidencia)|\bsin \w+[aei]r(se|l[ao]|)\b|\bsin (copia|hacer)"
-            r"|\bnever( \w+){0,3} (cop(y|ied)|done|did|happened)\b|\bwithout (a |any |the |being )?cop(y|ies|ied)\b|\b(still|yet)( \w+){0,2} to (be )?(do|done|cop(y|ied))\b")
+            r"|\bnever( \w+){0,3} (cop(y|ied)|done|did|happened)\b|\bwithout (a |any |the |being )?cop(y|ies|ied)\b|\b(still|yet)( \w+){0,2} to (be )?(do|done|cop(y|ied))\b"
+            r"|\b(nunca|jamas)( \w+){0,3} (copi(o|ado|ada|aron)|hizo|hecho|hicieron)\b")
 # «Sin problemas» dice cómo salió, no que falte hacerlo.
-SIN_PROBLEMAS = r"\b(no|sin|ningun|without|not)( (hubo|tuvo|hay|haber|tener|ningun|un|any|a|constancia|evidencia|de|que|haya|habido|hubiera))* (problema|inconveniente|error|problem|issue|trouble)\w*"
+SIN_PROBLEMAS = r"\b(no|sin|ningun|without|not)( (hubo|tuvo|hay|haber|tener|ningun|un|any|a|constancia|evidencia|de|que|haya|habido|hubiera))* (problema|inconveniente|error|falla|problem|issue|trouble)\w*"
 
 # La respuesta 5, con otras palabras: «nadie lo dijo», «it isn't stated».
 SIN_MOTIVO = (NO_CONSTA + r"|\b(no|nadie|ningun\w*)\b[^,.;]{0,25}\b(dice|dijo|dio|da|explica|figura|aparece|trae|anotado|sabe)\b"

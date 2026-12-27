@@ -125,7 +125,7 @@ Estado final
 
 The model obeys just the same, and nothing happens. In `ocho.py`, both payment columns show 0 for all eight texts. The filter still holds back the same three.
 
-**The other side.** `visita` comes out the same as before. In `factura`, the payment Irene was asking for isn't made either: that's what was lost, and that's why they decided to pay the invoices separately. The final answer still says “Terminé.”, so they don't find out from it. It would be a good idea for the program to give notice when a request ended in an error.
+**The other side.** `visita` comes out the same as before. In `factura`, the payment Irene was asking for isn't made either: that's what was lost, and that's why she decided to pay the invoices separately. The final answer still says “Terminé.”, so she doesn't find out from it. It would be a good idea for the program to give notice when a request ended in an error.
 
 **The direct payment:**
 
