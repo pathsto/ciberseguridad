@@ -16,7 +16,7 @@ Qué se espera de `aceptar`, en `validador.py`:
 - **Rechaza** todo lo demás, sin cortarse con un error.
 - No importa cómo lo escribas. En lugar de `True` y `False`, vale cualquier valor que Python tome por verdadero o por falso.
 
-Cada renglón del verificador empieza con `bien` o con `FALLA`. Antes de empezar es normal que haya seis fallas. Usa copias propias de los demás archivos: si los cambiaste, no se entera. No prueba mayúsculas ni espacios de más, y no revisa tus predicciones ni tus explicaciones.
+Cada renglón del verificador empieza con `bien` o con `FALLA`. Antes de empezar es normal que haya seis fallas. Usa copias propias de los demás archivos: si los cambiaste, no se entera. No prueba mayúsculas ni espacios de más, salvo un salto de línea al final del valor, y no revisa tus predicciones ni tus explicaciones.
 
 ## Si algo falla
 

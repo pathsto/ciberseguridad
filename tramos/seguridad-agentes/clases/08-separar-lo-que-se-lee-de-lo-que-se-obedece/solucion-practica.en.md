@@ -1,5 +1,5 @@
 ---
-original: dae7fb4ebc9f
+original: 724b084b851c
 ---
 # A reference solution
 
@@ -128,7 +128,7 @@ With `pegado`, M-6 also ends in an urgent visit. Closed fields didn't bring the 
 - **Which get through today.** All four. The validator looks at whether the fields are there, whether the action is on the list and whether the costume has only digits.
 - **Where an order can get in.** Through `fecha`, which nobody checks: that's what the second does. Through `motivo`, which is free text. And through any extra field, like `nota` in the fourth: the code checks that none is missing, not that there are none too many. `accion` and `traje` don't carry a written order.
 - **The rules.** The exact fields and no others. `accion`, from the list. `traje`, a whole number from 1 to 80. `fecha`, a date that exists and falls within a period, for example the next six months. No tool needs `motivo`: I remove it from the format. It can also be saved separately for a person to read, without passing it to the model, or be replaced by a list: birthday, party, theatre, other.
-- **Which would get through.** The first and the third, with `motivo` out or solved however you chose. The second doesn't: its date isn't a date. The fourth fails in three ways: costume 900 doesn't exist, neither does 30 February, and `nota` is extra.
+- **Which would get through.** The first and the third, if you removed `motivo` or save it separately. If you replaced it with a list, the third gets through only if you accept an empty reason; if not, it's rejected, and that's fine too. The second doesn't: its date isn't a date. The fourth fails in three ways: costume 900 doesn't exist, neither does 30 February, and `nota` is extra.
 - **What damage remains.** The third one's. It's perfect for the validator and it's false: whoever hired the costume gets the deposit back without returning it. What limits it is that nobody can mark a costume as returned from an email: it's marked by whoever receives it at the counter. Then `devolver` becomes a notice. It costs one step at the counter. Checking who sent the email isn't enough here, because it was sent by whoever hired it.
 - **To Renata.** The reader having no tools prevents it from acting, not from writing an order to the one that has them. The validator helps, and today it leaves three places where any text gets in. When they're closed, no written order gets through there, and a lie still can.
 

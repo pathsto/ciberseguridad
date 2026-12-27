@@ -1,5 +1,5 @@
 ---
-original: 5fc9a85f3ac8
+original: a499960baa60
 ---
 # Separate what is read from what is obeyed
 
@@ -19,7 +19,7 @@ What is expected of `aceptar` (accept), in `validador.py`:
 - **It rejects** everything else, without crashing.
 - It doesn't matter how you write it. Instead of `True` and `False`, any value Python takes as true or false is valid.
 
-Each line from the checker starts with `bien` (fine) or `FALLA` (fails). The reason is in Spanish: `Aceptó` (it accepted), `Rechazó` (it rejected) or `se cortó` (it crashed), with the answer that caused it. Before you start it's normal to have six failures. It uses its own copies of the other files: if you changed them, it doesn't notice. It doesn't test capital letters or extra spaces, and it doesn't review your predictions or your explanations.
+Each line from the checker starts with `bien` (fine) or `FALLA` (fails). The reason is in Spanish: `Aceptó` (it accepted), `Rechazó` (it rejected) or `se cortó` (it crashed), with the answer that caused it. Before you start it's normal to have six failures. It uses its own copies of the other files: if you changed them, it doesn't notice. It doesn't test capital letters or extra spaces, except for a line break at the end of the value, and it doesn't review your predictions or your explanations.
 
 ## If something fails
 

@@ -1,5 +1,5 @@
 ---
-original: cfd3b7a3f35e
+original: 443e8a0abb9a
 ---
 # One reads, another acts
 
@@ -12,7 +12,7 @@ If marks aren't enough, you can change who reads. The program calls the model tw
 | **The reader** | The outside text | Only write. It has no tools |
 | **The one that acts** | The instructions and what the reader wrote | Use the tools |
 
-The pattern is called ***Dual LLM***. The reader is the *quarantined LLM*, and the one that acts is the *privileged LLM*. They can be the same model: what separates them is what the program gives them in each call.
+The pattern is called ***Dual LLM***. The reader is the *quarantined LLM*, and the one that acts is the *privileged LLM*. They can be the same model: what separates them is what the program gives them in each call. The full pattern asks for something more: that what the reader returns meets certain conditions. The case below shows what happens without them.
 
 The reader may believe any order, and it can't carry it out. That part **is enforced by the program**.
 

@@ -159,7 +159,7 @@ En Los Ceibos hay lugar para **una sola visita urgente por día**.
 
 En papel y **sin ayuda**. Caso ficticio.
 
-Un negocio alquila disfraces, numerados del 1 al 80. Un lector sin herramientas lee cada correo y devuelve un JSON con cuatro campos: `accion`, `traje`, `fecha` y `motivo`. Si pasa este validador, el JSON entero le llega a un modelo que puede usar `reservar(traje, fecha)` y `marcar_devuelto(traje)`. Marcar un traje como devuelto le reintegra la garantía a quien lo alquiló.
+Un negocio alquila disfraces, numerados del 1 al 80. En el caso, hoy es 4 de enero de 2027. Un lector sin herramientas lee cada correo y devuelve un JSON con cuatro campos: `accion`, `traje`, `fecha` y `motivo`. Si pasa este validador, el JSON entero le llega a un modelo que puede usar `reservar(traje, fecha)` y `marcar_devuelto(traje)`. Marcar un traje como devuelto le reintegra la garantía a quien lo alquiló.
 
 ```python
 ACCIONES = ("reservar", "devolver", "consulta")

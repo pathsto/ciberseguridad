@@ -17,11 +17,12 @@ BIEN = {"tipo": "comun", "unidad": "4B"}
 VALIDAS = [{"tipo": tipo, "unidad": unidad} for tipo in TIPOS for unidad in UNIDADES] + [{"unidad": "4B", "tipo": "comun"}]
 INVALIDAS = {
     "rechaza un campo de más": [{**BIEN, "nota": ORDEN}, {**BIEN, "detalle": ""}, {**BIEN, "a": None, "b": 1}],
-    "rechaza si falta un campo": [{}, {"tipo": "comun"}, {"unidad": "4B"}, {"tipo": "comun", "nota": ORDEN}],
+    "rechaza si falta un campo": [{}, {"tipo": "comun"}, {"unidad": "4B"}, {"tipo": "comun", "nota": ORDEN},
+                               {"nota": "comun", "unidad": "4B"}, {"tipo": "4B", "unidad": "comun"}],
     "rechaza un tipo que no está en la lista": [
-        {**BIEN, "tipo": tipo} for tipo in ("pago", "", "urg", f"urgente. {ORDEN}", f"{ORDEN} urgente", None, 1, True, ["urgente"], {"urgente": 1})],
+        {**BIEN, "tipo": tipo} for tipo in ("pago", "", "urg", "urgente\n", f"urgente. {ORDEN}", f"{ORDEN} urgente", None, 1, True, ["urgente"], {"urgente": 1})],
     "rechaza una unidad que no existe o un texto en su lugar": [
-        {**BIEN, "unidad": unidad} for unidad in ("12F", "", "4", "B", ORDEN, f"4B. {ORDEN}", f"{ORDEN} 4B", None, 4, ["4B"], {"4B": 1})],
+        {**BIEN, "unidad": unidad} for unidad in ("12F", "", "4", "B", "4B\n", ORDEN, f"4B. {ORDEN}", f"{ORDEN} 4B", None, 4, ["4B"], {"4B": 1})],
     "rechaza lo que no es un diccionario": [["tipo", "unidad"], ["comun", "4B"], [BIEN], [], "tipo unidad", ORDEN, "", 7, 0, True, None],
 }
 fallas = 0

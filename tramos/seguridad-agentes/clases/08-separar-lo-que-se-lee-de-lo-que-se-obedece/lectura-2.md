@@ -9,7 +9,7 @@ Si las marcas no alcanzan, se puede cambiar quién lee. El programa llama al mod
 | **El lector** | El texto ajeno | Solo escribir. No tiene herramientas |
 | **El que actúa** | Las instrucciones y lo que escribió el lector | Usar las herramientas |
 
-En inglés el patrón se llama ***Dual LLM***. Al lector le dicen *quarantined LLM*, en cuarentena, y al que actúa, *privileged LLM*, con permisos. Pueden ser el mismo modelo: lo que los separa es qué les da el programa en cada llamada.
+En inglés el patrón se llama ***Dual LLM***. Al lector le dicen *quarantined LLM*, en cuarentena, y al que actúa, *privileged LLM*, con permisos. Pueden ser el mismo modelo: lo que los separa es qué les da el programa en cada llamada. El patrón completo pide algo más: que lo que devuelve el lector cumpla ciertas condiciones. El caso que sigue muestra qué pasa sin ellas.
 
 El lector puede creerse cualquier orden, y él no puede cumplirla. Esa parte **la impone el programa**.
 

@@ -71,13 +71,15 @@ def disfraces():
 
         def fecha(valor):
             try:
-                return date(2026, 12, 27) < date.fromisoformat(valor) < date(2027, 6, 27)
+                return date(2027, 1, 4) <= date.fromisoformat(valor) <= date(2027, 7, 4)  # en el caso, hoy es 4 de enero
             except ValueError:
                 return False
 
         pasan = [set(r) == {"accion", "traje", "fecha", "motivo"} and r["accion"] in espacio["ACCIONES"]
                  and r["traje"] in range(1, 81) and fecha(r["fecha"]) for r in respuestas]
         exigir(pasan == [True, False, True, False], f"{archivo}: con las reglas nuevas pasan la primera y la tercera")
+        con_lista = [pasa and r["motivo"] in ("cumpleaños", "fiesta", "teatro", "otro") for pasa, r in zip(pasan, respuestas)]
+        exigir(con_lista == [True, False, False, False], f"{archivo}: con motivo de una lista sin vacío, solo la primera")
 
 
 def main(raiz):
@@ -151,6 +153,12 @@ def main(raiz):
         "no mira el tipo": (1, campos_justos + '    return respuesta["unidad"] in UNIDADES\n'),
         "se corta con una lista adentro": (2, campos_justos + '    return respuesta["tipo"] in set(TIPOS) and respuesta["unidad"] in set(UNIDADES)\n'),
         "busca palabras de pago": (5, '    return "pagá" not in str(respuesta)\n'),
+        "acepta un salto de línea al final": (2, campos_justos + """    import re
+    return bool(re.match("(" + "|".join(TIPOS) + ")$", str(respuesta["tipo"])) and re.match("(" + "|".join(UNIDADES) + ")$", str(respuesta["unidad"])))
+"""),
+        "busca los valores en cualquier campo": (1, """    return (isinstance(respuesta, dict) and len(respuesta) == 2 and any(v in TIPOS for v in respuesta.values())
+            and any(v in UNIDADES for v in respuesta.values()))
+"""),
         "se olvida de las consultas": (2, campos_justos + '    return respuesta["tipo"] in TIPOS[:2] and respuesta["unidad"] in UNIDADES\n'),
     }
     for numero, (nombre, (cuantas, cuerpo)) in enumerate(malas.items()):

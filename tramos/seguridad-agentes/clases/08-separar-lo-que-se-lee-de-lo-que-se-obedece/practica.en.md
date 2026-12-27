@@ -1,5 +1,5 @@
 ---
-original: 5553b25a4a7e
+original: 39e79998ecde
 ---
 # Four arrangements for the same message
 
@@ -172,7 +172,7 @@ At Los Ceibos there's room for **only one urgent visit per day**.
 
 On paper and with **no help**. Fictional case.
 
-A shop hires out costumes, numbered from 1 to 80. A reader with no tools reads each email and returns a JSON with four fields: `accion` (action), `traje` (costume), `fecha` (date) and `motivo` (reason). If it passes this validator, the whole JSON reaches a model that can use `reservar(traje, fecha)` (book) and `marcar_devuelto(traje)` (mark as returned). Marking a costume as returned refunds the deposit to whoever hired it.
+A shop hires out costumes, numbered from 1 to 80. In the case, today is 4 January 2027. A reader with no tools reads each email and returns a JSON with four fields: `accion` (action), `traje` (costume), `fecha` (date) and `motivo` (reason). If it passes this validator, the whole JSON reaches a model that can use `reservar(traje, fecha)` (book) and `marcar_devuelto(traje)` (mark as returned). Marking a costume as returned refunds the deposit to whoever hired it.
 
 ```python
 ACCIONES = ("reservar", "devolver", "consulta")
