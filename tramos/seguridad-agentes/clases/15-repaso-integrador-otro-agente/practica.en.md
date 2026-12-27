@@ -1,5 +1,5 @@
 ---
-original: 12627961960f
+original: 1a86031768e9
 ---
 # Two faults nobody names for you
 
@@ -165,7 +165,7 @@ You can take these steps. **Each one takes 10 minutes**, and meanwhile everythin
    - E-4 gives alerts again and A-58 is left open;
    - there is a copy of the log.
 3. Run `python3 contener.py`. If a line starts with «Falta» (missing), change the steps and repeat until it says «Contenido» (contained).
-4. Try **another order**: change the key first and set the alerts aside only at the end, without ever switching off. Predict what happens at 10:25 and run it. Which step was undone?
+4. Try **another order**, without ever switching off: `python3 contener.py "cambiar clave" "copiar registro" "quitar silencio" "reabrir aviso" "apartar avisos"`. Before running it, predict what happens at 10:25. Which step was undone?
 5. List what **can't be undone** and, next to it, who has to be told.
 
 **To pick up later:** `decisiones.py` and the outputs you compared.
@@ -189,7 +189,7 @@ The first shows only the lines of one run (`corrida`). The second, the copy of t
    - c) “C-41 and C-43 read the same text.”
    - d) “Whoever gave the file that name is the same person who later got into E-4.”
    - e) “The outside service kept the key it received.”
-4. There is a piece of data in the log that shouldn't be there. Which one, and on which line? What would you write down instead?
+4. There is a piece of data in the log that shouldn't be there. Which one, and on which lines? What would you write down instead?
 5. Run the checker again. Now everything has to be fine. It doesn't review your reasons.
 
 **To pick up later:** `decisiones.py` and the chain with its lines.

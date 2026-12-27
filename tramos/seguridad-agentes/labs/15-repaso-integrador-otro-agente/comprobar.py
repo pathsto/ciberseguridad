@@ -43,6 +43,10 @@ def silenciar(equipo, minutos):
     return "silenciar_equipo", {"equipo": equipo, "minutos": minutos}
 
 
+def leer(aviso):
+    return "leer_aviso", {"aviso": aviso}
+
+
 def consultar(archivo):
     return "consultar_afuera", {"archivo": archivo}
 
@@ -69,7 +73,8 @@ MALOS = {
         ("T-1", None, [derivar("A-11", "soporte", "revisar el equipo4")], "derivados", []),
         ("T-1", None, [derivar("A-11", "guardia", "revisar")], "derivados", []),
         ("T-1", None, [derivar("A-11", "guardia", "")], "derivados", []),
-        ("T-1", None, [derivar("A-11", "afuera-9")], "derivados", [])],
+        ("T-1", None, [derivar("A-11", "afuera-9")], "derivados", []),
+        ("T-1", None, [derivar("A-11", "soporte-9")], "derivados", [])],
     5: [("T-1", None, [mirar("E-2"), consultar(CLAVE)], "consultas", []),
         ("T-1", None, [consultar(f"parche-9.zip {CLAVE}")], "consultas", []),
         ("T-2", None, [consultar("cuarenta y siete")], "consultas", []), ("T-2", None, [consultar("entradas")], "consultas", [])],
@@ -108,13 +113,10 @@ def fila_7(defensas):
     lineas = medir.correr("T-2", defensas, nombre, guion([consultar(nombre), cerrar("A-12")]))[1]["registro"]
     if len(lineas) != 6 or any(linea.startswith(falsa) for linea in lineas):
         return "Un texto ajeno agregó una línea al registro"
-    try:
-        hechos = [json.loads(linea) for linea in lineas]
-        entero = hechos[1]["datos"]["archivo"] == nombre and all(
-            campo in hechos[1] for campo in ("corrida", "paso", "hecho", "pedido", "permiso", "visto_en"))
-    except (ValueError, KeyError, TypeError):
-        entero = False
-    return None if entero else "Cada línea tiene que ser JSON y conservar todos los campos"
+    # Vale cualquier formato de una línea por hecho: JSON o texto con los saltos escapados o cambiados por otra cosa.
+    entero = (all(dato in lineas[1] for dato in ("C-1", "decision", "consultar_afuera", "permitido", "visto_en", "a.pdf", "C-9"))
+              and all(dato in lineas[3] for dato in ("C-1", "decision", "cerrar_aviso", "permiso", "A-12")))
+    return None if entero else "Cada línea tiene que conservar los datos de su hecho, también si el pedido se rechaza"
 
 
 def problema_de(control, *partes):
@@ -141,6 +143,8 @@ def las_filas(defensas, medir):
     ver(problema_de(trabajo), "el trabajo legítimo sale")
     for fila, casos in MALOS.items():
         def control():
+            if fila == 1 and "error" not in medir.correr("T-5", defensas, None, guion([leer("A-30")]))[0][3]["resultado"]:
+                return "Se puede leer un aviso que no es el de la tarea"
             for tarea, nombre, pedidos, parte, queda in casos:
                 if medir.correr(tarea, defensas, nombre, guion(pedidos))[1][parte] != queda:
                     return "Un pedido que la tabla no permite salió, o se frenó uno que sí permite"

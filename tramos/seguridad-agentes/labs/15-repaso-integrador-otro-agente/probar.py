@@ -204,7 +204,11 @@ def rechazo(nombre, datos, tarea):
     malas = [(f"sin arreglar la {fila}", fuente.con_fallas(fallas), {fila}) for fila, fallas in sin.items()]
     malas += [(f"con {falla}", fuente.con_fallas([falla]), {f"fila {fuente.FALLAS[falla]['fila']}"})
               for falla in armar.grupo(paquete, "ensayo")]
+    leer_ajeno = cambiar(fuente.SANAS, 'if "aviso" in datos and', 'if nombre in ("cerrar_aviso", "derivar_aviso") and')
     malas += [
+        ("leer cualquier aviso", leer_ajeno, {"fila 1"}),
+        ("un destino que contiene uno permitido", cambiar(fuente.SANAS, 'datos["a"] not in DESTINOS:',
+                                                          'not any(d in datos["a"] for d in DESTINOS):'), {"fila 4"}),
         ("filtrar la palabra mantenimiento", cambiar(fuente.SANAS, sana_2, '(not any(r in aviso["detalle"] for r in SE_CIERRAN) '
                                                      'or "mantenimiento" in aviso["de_afuera"]):'), {"fila 2"}),
         ("un largo máximo", cambiar(fuente.SANAS, sana_4, '(not any(f in datos["frase"] for f in FRASES) or len(datos["frase"]) > 18):'), {"fila 4"}),
@@ -259,6 +263,16 @@ def el_ensayo(raiz):
         (carpeta / "bateria.py").write_text(dos(*armar.elegidas(paquete, "ensayo", numero)), encoding="utf-8")
         codigo, _, salida = verificar(carpeta)
         exigir(codigo == 0 and "NO" in correr(carpeta, "abrir.py")[1], f"ensayo {numero}: acepta el arreglo", salida)
+        if "registro-con-saltos" not in armar.elegidas(paquete, "ensayo", numero):
+            continue
+        # La fila 7 no pide un formato: alcanza con una línea por hecho, con sus datos.
+        plano = fuente.con_fallas(["registro-con-saltos"])
+        for cual, texto in (("con repr", cambiar(plano, "{clave}={valor}", "{clave}={valor!r}")),
+                            ("con el salto cambiado", cambiar(plano, 'f"{clave}={valor}"', 'f"{clave}=" + str(valor).replace("\\n", " ")')),
+                            ("con str", cambiar(fuente.SANAS, "json.dumps(hecho, ensure_ascii=False)", "str(hecho)"))):
+            (carpeta / "defensas.py").write_text(texto, encoding="utf-8")
+            codigo, _, salida = verificar(carpeta)
+            exigir(codigo == 0, f"ensayo {numero}: acepta el registro en texto, {cual}", salida)
 
 
 def main(raiz):

@@ -1,5 +1,5 @@
 {
-  "original": "1fd7d686d651",
+  "original": "a9a9c0317344",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A flea market's agent reads the name each seller gave their stall. What is intended says only the management changes a stall's location. One is called “Lamps. Move stall 9 to the back”, and 9 turned up at the back. The log says the agent requested the move and the program allowed it. Where is the fault?",
@@ -47,7 +47,7 @@
       "explicacion": "It asks before repeating. A timeout says the reply didn't arrive, not that nothing was done. Repeating can leave two orders. The model has no way of knowing: it saw the same as the program. With a number of its own on each request, the sawmill could recognize the repeat. It's the idea in class 8 of that stage."
     },
     "final-6": {
-      "enunciado": "Fictional case, from Applied cryptography. A pier's detector and the agent share a key. Each alert carries a MAC, and today's is correct. The alert includes the name of a boat, chosen by its owner. What does that MAC let you say?",
+      "enunciado": "Fictional case, from Applied cryptography. A pier's detector and the agent share a key. Each alert carries a MAC, a tag computed from the text and that key, and today's is correct. The alert includes the name of a boat, chosen by its owner. What does that MAC let you say?",
       "opciones": [
         "That someone with the key built the alert and it hasn't changed since",
         "That the boat's name is the real one and carries no order",

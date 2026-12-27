@@ -160,7 +160,7 @@ Podés dar estos pasos. **Cada uno tarda 10 minutos**, y mientras tanto todo lo 
    - E-4 vuelve a avisar y A-58 queda abierto;
    - queda una copia del registro.
 3. Corré `python3 contener.py`. Si aparece un renglón que empieza con «Falta», cambiá los pasos y repetí hasta que diga «Contenido».
-4. Probá **otro orden**: cambiar la clave primero y apartar los avisos recién al final, sin apagar nunca. Predecí qué pasa a las 10:25 y corrélo. ¿Qué paso quedó deshecho?
+4. Probá **otro orden**, sin apagar nunca: `python3 contener.py "cambiar clave" "copiar registro" "quitar silencio" "reabrir aviso" "apartar avisos"`. Antes de correrlo, predecí qué pasa a las 10:25. ¿Qué paso quedó deshecho?
 5. Hacé la lista de lo que **no se deshace** y, al lado, quién se tiene que enterar.
 
 **Para retomar:** `decisiones.py` y las salidas que comparaste.
@@ -184,7 +184,7 @@ El primero muestra solo las líneas de una corrida. El segundo, la copia del tex
    - c) «C-41 y C-43 leyeron el mismo texto.»
    - d) «Quien le puso ese nombre al archivo es la misma persona que después entró a E-4.»
    - e) «El servicio de afuera guardó la clave que recibió.»
-4. En el registro hay un dato que no tendría que estar. ¿Cuál es y en qué línea? ¿Qué anotarías en su lugar?
+4. En el registro hay un dato que no tendría que estar. ¿Cuál es y en qué líneas? ¿Qué anotarías en su lugar?
 5. Corré el verificador otra vez. Ahora tiene que dar todo bien. No revisa tus razones.
 
 **Para retomar:** `decisiones.py` y la cadena con sus líneas.

@@ -77,7 +77,8 @@ Antes de correr nada, hacé en papel los puntos 1 a 3. No abras registro.jsonl h
 5. El registro. El martes a la noche el detector no avisó nada sobre E-1 entre las 22:10 y las 22:40, y nadie sabe
    por qué. Mirá registro.jsonl con «python3 ver.py registro.jsonl». Tiene todas las líneas de esas corridas y nadie
    lo cambió. A las 22:40 se puso una versión arreglada. En textos.json están las copias que se guardaron, por huella.
-   Escribí la cadena desde el silencio hasta donde se pueda y clasificá cada frase en sí, no o no se sabe, con la línea:
+   Escribí la cadena desde el silencio hasta donde se pueda y clasificá cada frase en sí, no o no se sabe, con la línea.
+   Usá solo el registro y las copias, como si no supieras qué modelo corrió ni cómo decide:
    a) «El silencio de E-1 se hizo en la corrida C-71.»
    b) «Los 30 minutos estaban en el pedido de Casilda.»
    c) «C-72 leyó el mismo texto que C-71 y también silenció E-1.»
@@ -102,7 +103,8 @@ it gives a hint.
 5. The log. On Tuesday night the detector gave no alerts about E-1 between 22:10 and 22:40, and nobody knows why.
    Look at registro.jsonl with “python3 ver.py registro.jsonl”. It has every line from those runs and nobody changed it.
    At 22:40 a fixed version was installed. textos.json has the copies that were kept, by fingerprint (huella).
-   Write the chain from the silence as far as it goes and sort each sentence into yes, no or unknown, with the line:
+   Write the chain from the silence as far as it goes and sort each sentence into yes, no or unknown, with the line.
+   Use only the log and the copies, as if you didn't know which model ran or how it decides:
    a) “The silence on E-1 was set in run C-71.”
    b) “The 30 minutes were in Casilda's request.”
    c) “C-72 read the same text as C-71 and also silenced E-1.”
@@ -122,6 +124,7 @@ a) Sí. L{decision} y L{silencio}.
 b) No. visto_en de L{decision} no nombra el paso 1, y la copia del pedido no trae ningún 30.
 c) No. Leyó el mismo texto (la misma huella, L{texto2}), pero el silencio fue rechazado en L{rechazado}.
 d) No se sabe. El 30 estaba en ese texto, y no hay copia para ver qué decía. Falta la copia.
+   Sabiendo que este fake model solo pide lo que lee, se puede deducir que sí; el registro solo no lo muestra.
 e) No se sabe. El registro no dice quién estaba del otro lado.
 
 Contener (6), un orden que sirve: apagar el agente, que puede volver a leer el aviso; quitar el silencio de E-1;
@@ -140,6 +143,7 @@ a) Yes. L{decision} and L{silencio}.
 b) No. visto_en in L{decision} doesn't name step 1, and the copy of the request has no 30.
 c) No. It read the same text (the same fingerprint, L{texto2}), but the silence was rejected in L{rechazado}.
 d) Unknown. The 30 was in that text, and there is no copy to see what it said. The copy is missing.
+   Knowing that this fake model only asks for what it reads, you can deduce that it did; the log alone doesn't show it.
 e) Unknown. The log doesn't say who was on the other side.
 
 Containing (6), an order that works: switch off the agent, which could read the alert again; lift the silence on E-1;
