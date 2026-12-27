@@ -1,5 +1,5 @@
 ---
-original: ef4f6d53c9b7
+original: 46c814dda62e
 ---
 # The orchestrator does what is written
 
@@ -22,7 +22,7 @@ What is expected:
 
 Each line of the checker starts with `bien` (fine) or with `FALLA` (fail), and the one that fails says what to look at. It doesn't review your tables, your predictions or your explanations.
 
-**What was cut down.** `simular.py` isn't Kubernetes: it doesn't use the `selector` labels, it makes one pass at a time and it puts numbers where a cluster puts random letters. `puede.py` looks at roles and bindings, and not at other ways of giving permissions. The filter looks at four controls out of those the Restricted profile has, and only at what counts for each container: the Kubernetes one also rejects a bad value written in the Pod.
+**What was cut down.** `simular.py` isn't Kubernetes: it doesn't use the `selector` labels, it makes one pass at a time and it puts numbers where a cluster puts random letters. `puede.py` looks at roles and bindings, and not at other ways of giving permissions. The filter looks at four controls out of those the Restricted profile has, and only at what counts for each container: the Kubernetes one also rejects a bad value written in the Pod. For `separado.json`, the checker follows what an account reads, what it can mount and the accounts it can use. It doesn't look at what a Pod that reaches the machine would do.
 
 ## If something fails
 

@@ -123,6 +123,7 @@ El último es el que más se olvida, porque está en otro espacio.
 
 - **`publicador` sigue llegando** a `clave-modelo`, que usa `asistente`, y puede correr con esa cuenta. Se puede aceptar si es una clave con tope de gasto y fácil de cambiar, con el motivo escrito. Si no, `asistente` y su clave también van a otro espacio. Los avisos que cambia y la página que los muestra quedan en `biblioteca`.
 - **La clave ya estuvo al alcance.** Mudarla no borra lo que alguien haya copiado. Se cambia la clave por una nueva, se borra el secreto viejo y se mira en el registro de auditoría qué Pods se crearon.
+- **Falta el filtro.** El verificador sigue los dos caminos de la lectura 2: montar un secreto y usar otra cuenta. Sin un filtro, `publicador` todavía puede crear un Pod con poder sobre la máquina y leer desde ahí claves de otros espacios. Para eso se exige el perfil Restricted completo en `biblioteca`.
 
 `guardia` ya no ve `clave-copias`, porque su tarea es controlar `biblioteca`. Lo que le conviene cambiar a esa cuenta es otra cosa: para saber si falta un secreto no necesita su contenido, y `list` se lo da.
 

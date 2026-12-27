@@ -1,5 +1,5 @@
 ---
-original: 4cc44e5fc91e
+original: 404356fe49fc
 ---
 # The dairy farm's notes
 
@@ -17,11 +17,11 @@ Fictional case. A dairy farm runs «medidas» (measurements) in Kubernetes, a pr
 > **Notes on the dairy farm**
 >
 > 1. Today two copies with different images are running, and the ReplicaSet won't correct it as long as both are still there.
-> 2. If `medidas-2` goes down, the copy that replaces it comes out with `tambo/medidas:3`.
+> 2. If someone deletes `medidas-2`, the copy that replaces it comes out with `tambo/medidas:3`.
 > 3. If someone deletes `medidas-1`, only one copy is left until a person creates another.
 > 4. For the new copies to come out with the test image, the template has to be changed. The ones already running stay as they are.
 > 5. Neither of `taller`'s two roles names secrets, so it can't get to know `clave-veterinaria`.
-> 6. With these permissions, `taller` doesn't reach `clave-banco` either, even though it can create Pods.
+> 6. Creating Pods in `tambo` doesn't let `taller` mount `clave-banco`, or use an account that can read it.
 > 7. `ver-textos` is a ClusterRole, and even so `taller` reads ConfigMaps in a single namespace.
 > 8. `planilla` gets in: what `carga` doesn't say it takes from the Pod, which is fine.
 > 9. The filter doesn't stop a Pod that meets the four fields and mounts `clave-veterinaria`.

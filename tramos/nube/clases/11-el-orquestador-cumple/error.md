@@ -14,11 +14,11 @@ Caso ficticio. Un tambo, un establecimiento donde se ordeñan vacas, corre en Ku
 > **Notas sobre el tambo**
 >
 > 1. Hoy corren dos copias con imágenes distintas, y el ReplicaSet no lo va a corregir mientras sigan las dos.
-> 2. Si se cae `medidas-2`, la copia que la reemplaza sale con `tambo/medidas:3`.
+> 2. Si alguien borra `medidas-2`, la copia que la reemplaza sale con `tambo/medidas:3`.
 > 3. Si alguien borra `medidas-1`, queda una sola copia hasta que una persona cree otra.
 > 4. Para que las copias nuevas salgan con la imagen de prueba, hay que cambiar la plantilla. Las que ya corren siguen como están.
 > 5. Ninguno de los dos roles de `taller` nombra secretos, así que no puede conocer `clave-veterinaria`.
-> 6. Con estos permisos, `taller` tampoco llega a `clave-banco`, aunque pueda crear Pods.
+> 6. Crear Pods en `tambo` no le deja a `taller` montar `clave-banco`, ni usar una cuenta que pueda leerla.
 > 7. `ver-textos` es un ClusterRole, y aun así `taller` lee ConfigMaps en un solo espacio.
 > 8. `planilla` entra: lo que `carga` no dice lo toma del Pod, que está bien.
 > 9. El filtro no frena un Pod que cumpla los cuatro campos y monte `clave-veterinaria`.

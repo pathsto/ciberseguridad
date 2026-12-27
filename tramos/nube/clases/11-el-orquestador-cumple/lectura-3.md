@@ -11,11 +11,11 @@ Kubernetes trae uno que aplica perfiles ya escritos. El más exigente se llama *
 | `runAsNonRoot` | Que no corra como root, la cuenta que administra todo | `true` | En el contenedor o en el Pod |
 | `allowPrivilegeEscalation` | Que no gane privilegios después, al ejecutar otro programa | `false` | Solo en el contenedor |
 | `capabilities.drop` | Sin **capabilities**, las partes en que se dividen los poderes de root | Una lista con `ALL` | Solo en el contenedor |
-| `seccompProfile.type` | Con el filtro de **llamadas al sistema**, los pedidos al kernel | `RuntimeDefault` o `Localhost` | En el contenedor o en el Pod |
+| `seccompProfile.type` | Con el filtro de **llamadas al sistema**, los pedidos al kernel, el centro del sistema operativo | `RuntimeDefault` o `Localhost` | En el contenedor o en el Pod |
 
 Van adentro de `securityContext`. Hay dos reglas para leerlos:
 
-- **Si está en los dos lugares, vale lo que dice el contenedor.** Si el contenedor no dice nada, vale lo del Pod.
+- **Si está en los dos lugares, vale lo que dice el contenedor.** Si el contenedor no dice nada, vale lo del Pod. Es la regla de nuestro filtro. El de Kubernetes es más estricto: también rechaza un valor malo escrito en el Pod, aunque el contenedor diga el bueno.
 - **Se mira cada contenedor.** Uno que falla alcanza para rechazar el Pod entero.
 
 ## Un caso resuelto
@@ -53,7 +53,7 @@ El error más común al programar un filtro es buscar el valor malo: «rechazá 
 - **Qué secreto se monta y con qué cuenta corre.** Eso no lo frena ni el perfil completo: montar un secreto es un uso normal. El segundo camino de la lectura anterior pasa por este filtro sin problema.
 - **Lo que hace el programa.** Lee la configuración, y no el código.
 
-Entonces, filtro y separación no se reemplazan. El filtro achica lo que un Pod puede hacerle **a la máquina**. Separar espacios decide **a qué secretos y cuentas** llega quien lo crea.
+Entonces, filtro y separación no se reemplazan. El filtro achica lo que un Pod puede hacerle **a la máquina**. Separar espacios decide **a qué secretos y cuentas** llega quien lo crea. Y se necesitan: quien llega a la máquina puede leer claves de otros Pods que corren ahí, también de otro espacio. Por eso, al separar, conviene exigir además el perfil completo. El de cuatro campos no alcanza, porque deja pasar `hostPath`.
 
 ## Filtro y bucle, juntos
 
@@ -72,4 +72,4 @@ En papel, sin seguir leyendo, anotá quién puede llegar a la clave de cobros y 
 - Quien crea un Pod llega a los secretos y a las cuentas de servicio de ese espacio. Se separa con otro espacio.
 - Un filtro bien escrito pide el valor bueno, y rechaza también lo que falta.
 
-> **Fuentes:** los cuatro controles, sus valores y lo que el perfil pide además, adaptado de «Restricted» en [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/); que al rechazar revisa Pods y no los recursos que los crean, de [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/). Son de The Kubernetes Authors, en inglés, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: traducción, recorte a cuatro campos y ejemplos propios. El faro es inventado.
+> **Fuentes:** los cuatro controles, sus valores y lo que el perfil pide además, adaptado de «Restricted» en [Pod Security Standards](https://kubernetes.io/docs/concepts/security/pod-security-standards/); que al rechazar revisa Pods y no los recursos que los crean, de [Pod Security Admission](https://kubernetes.io/docs/concepts/security/pod-security-admission/); que quien llega a la máquina puede leer datos de otros contenedores, de [Role Based Access Control Good Practices](https://kubernetes.io/docs/concepts/security/rbac-good-practices/). Son de The Kubernetes Authors, en inglés, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: traducción, recorte a cuatro campos y ejemplos propios. El faro es inventado.

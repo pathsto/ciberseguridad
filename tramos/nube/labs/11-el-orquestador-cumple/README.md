@@ -19,7 +19,7 @@ Qué se espera:
 
 Cada renglón del verificador empieza con `bien` o con `FALLA`, y el que falla dice qué mirar. No revisa tus tablas, tus predicciones ni tus explicaciones.
 
-**Qué se recortó.** `simular.py` no es Kubernetes: no usa las etiquetas del `selector`, da una vuelta por vez y pone números donde un clúster pone letras al azar. `puede.py` mira roles y ataduras, y no otras maneras de dar permisos. El filtro mira cuatro controles de los que tiene el perfil Restricted, y solo lo que vale para cada contenedor: el de Kubernetes también rechaza un valor malo escrito en el Pod.
+**Qué se recortó.** `simular.py` no es Kubernetes: no usa las etiquetas del `selector`, da una vuelta por vez y pone números donde un clúster pone letras al azar. `puede.py` mira roles y ataduras, y no otras maneras de dar permisos. El filtro mira cuatro controles de los que tiene el perfil Restricted, y solo lo que vale para cada contenedor: el de Kubernetes también rechaza un valor malo escrito en el Pod. Para `separado.json`, el verificador sigue lo que una cuenta lee, lo que puede montar y las cuentas que puede usar. No mira lo que haría un Pod que llegue a la máquina.
 
 ## Si algo falla
 

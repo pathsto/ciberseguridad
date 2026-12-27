@@ -28,7 +28,7 @@ No pegues archivos de un clúster de verdad: muestran cómo está armado.
 - [ ] Separo «la API lo acepta» de «puede llegar».
 - [ ] Mi cambio en `separado.json` no le saca la tarea a ninguna cuenta.
 - [ ] Digo qué archivo se rechazó por un campo que falta.
-- [ ] No digo que el filtro protege un secreto.
+- [ ] No digo que el filtro frena un Pod que monta un secreto de su mismo espacio.
 - [ ] El verificador terminó en «Todo bien.», o digo qué renglón falla y por qué.
 
 ## Informe de verificación (5 min)

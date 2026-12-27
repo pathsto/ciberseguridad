@@ -1,5 +1,5 @@
 ---
-original: fdda55db204b
+original: bb495e5623a5
 ---
 # Solution: three copies, five accounts and six files
 
@@ -126,6 +126,7 @@ The last one is the most often forgotten, because it is in another namespace.
 
 - **`publicador` still reaches** `clave-modelo`, which `asistente` uses, and can run with that account. It can be accepted if it is a key with a spending cap and easy to change, with the reason written down. If not, `asistente` and its key also go to another namespace. The notices it changes and the page that shows them stay in `biblioteca`.
 - **The key was already within reach.** Moving it doesn't erase what someone may have copied. The key is changed for a new one, the old secret is deleted and the audit log is checked for which Pods were created.
+- **The filter is missing.** The checker follows the two routes from reading 2: mounting a secret and using another account. Without a filter, `publicador` can still create a Pod with power over the machine and read keys of other namespaces from there. For that, the full Restricted profile is demanded in `biblioteca`.
 
 `guardia` no longer sees `clave-copias`, because its task is to check `biblioteca`. What is worth changing in that account is something else: to know whether a secret is missing it doesn't need its content, and `list` gives it that.
 

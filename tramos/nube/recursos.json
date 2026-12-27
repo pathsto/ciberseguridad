@@ -843,7 +843,7 @@
       "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Clase 11. Leído: «Least privilege», «Listing secrets» y «Workload creation». Explica por qué crear un Pod da más de lo que parece.",
+      "por_que": "Clase 11. Leído: «Least privilege», «Listing secrets», «Workload creation» y «Persistent volume creation». Explica por qué crear un Pod da más de lo que parece.",
       "tipo": "documento",
       "revisado": null
     },
@@ -866,6 +866,17 @@
       "licencia": "CC-BY-4.0",
       "idioma": "en",
       "por_que": "Clase 11. Leído: «Pod update and replacement». Dice qué campos se pueden cambiar en un Pod que corre, y la imagen es uno.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-ciclo-pod",
+      "titulo": "Kubernetes: Pod Lifecycle",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: «How Pods handle problems with containers». Si se corta un contenedor, se vuelve a arrancar en el mismo Pod.",
       "tipo": "documento",
       "revisado": null
     },

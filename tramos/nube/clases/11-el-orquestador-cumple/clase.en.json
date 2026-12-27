@@ -1,5 +1,5 @@
 {
-  "original": "3d1cf0d80890",
+  "original": "65d175373446",
   "titulo": "The orchestrator does what is written",
   "saber_antes": [
     "Know that a container is a process with limits, and that some have to be asked for. It is class 6 of this stage; the four that are used are recalled here.",
@@ -38,6 +38,9 @@
     },
     "k8s-pods": {
       "para_que": "“Pod update and replacement”: what can be changed in a running Pod."
+    },
+    "k8s-ciclo-pod": {
+      "para_que": "“How Pods handle problems with containers”: what happens if the program stops and not the Pod."
     },
     "k8s-secretos": {
       "para_que": "The caution at the beginning: whoever creates a Pod can read the secrets in its namespace."

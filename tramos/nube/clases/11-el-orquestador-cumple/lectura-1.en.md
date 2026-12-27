@@ -1,5 +1,5 @@
 ---
-original: 1c0cf2457574
+original: 3388299d9544
 ---
 # What is written and what there is (8 min)
 
@@ -44,6 +44,8 @@ These files are usually written in YAML, another format. Kubernetes also accepts
 | `selector` | How it recognizes its own: by a label |
 | `template` | What each new copy is like. Here, which image it uses |
 
+In this class, **“a copy goes down” means that its Pod stops existing**: someone deletes it, or its machine is lost. If only the program inside stops, Kubernetes starts it again in the same Pod, with whatever image that Pod has. In that case the controller creates nothing, and an image changed by hand stays.
+
 `turnos-1` and `turnos-2` are running. In a real cluster, the names end in random letters. Look at what happens at three moments:
 
 1. **`turnos-2` goes down.** The controller counts: there is one and two were asked for. It creates another one, from the template. Nobody had to tell it.
@@ -61,4 +63,4 @@ The second one is where people go wrong most. “It moves what there is towards 
 
 Before the check, cover the three moments and tell them from memory, with what the controller does in each one.
 
-> **Sources:** the desired state, the current state and the thermostat, adapted from [Controllers](https://kubernetes.io/docs/concepts/architecture/controller/); that a ReplicaSet doesn't make the Pods already running match a new template, from [ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/); that the image of a running Pod can be changed, from [Pods](https://kubernetes.io/docs/concepts/workloads/pods/); what a Deployment does, from [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/); the JSON format, from [Objects in Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/). They are by The Kubernetes Authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: translation, summary and our own example. The rental is invented.
+> **Sources:** the desired state, the current state and the thermostat, adapted from [Controllers](https://kubernetes.io/docs/concepts/architecture/controller/); that a ReplicaSet doesn't make the Pods already running match a new template, from [ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/); that the image of a running Pod can be changed, from [Pods](https://kubernetes.io/docs/concepts/workloads/pods/); that a container that stops is started again in its same Pod, from [Pod Lifecycle](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/); what a Deployment does, from [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/); the JSON format, from [Objects in Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/). They are by The Kubernetes Authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: translation, summary and our own example. The rental is invented.

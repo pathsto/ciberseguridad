@@ -1,5 +1,5 @@
 {
-  "original": "1d0bea54aa7c",
+  "original": "735d4a4eac83",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -307,7 +307,7 @@
     },
     "k8s-rbac-practicas": {
       "titulo": "Kubernetes: Role Based Access Control Good Practices",
-      "por_que": "Class 11. Read: “Least privilege”, “Listing secrets” and “Workload creation”. It explains why creating a Pod gives more than it seems."
+      "por_que": "Class 11. Read: “Least privilege”, “Listing secrets”, “Workload creation” and “Persistent volume creation”. It explains why creating a Pod gives more than it seems."
     },
     "k8s-perfiles": {
       "titulo": "Kubernetes: Pod Security Standards",
@@ -316,6 +316,10 @@
     "k8s-pods": {
       "titulo": "Kubernetes: Pods",
       "por_que": "Class 11. Read: “Pod update and replacement”. It says which fields can be changed in a running Pod, and the image is one."
+    },
+    "k8s-ciclo-pod": {
+      "titulo": "Kubernetes: Pod Lifecycle",
+      "por_que": "Class 11. Read: “How Pods handle problems with containers”. If a container stops, it is started again in the same Pod."
     },
     "k8s-secretos": {
       "titulo": "Kubernetes: Secrets",

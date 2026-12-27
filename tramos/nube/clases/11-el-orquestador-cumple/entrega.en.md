@@ -1,5 +1,5 @@
 ---
-original: f7056f0e257c
+original: efae67b285b6
 ---
 # A decision, revisited
 
@@ -31,7 +31,7 @@ Don't paste files from a real cluster: they show how it is set up.
 - [ ] I separate “the API accepts it” from “it can get there”.
 - [ ] My change in `separado.json` doesn't take any account's task away.
 - [ ] I say which file was rejected because of a missing field.
-- [ ] I don't say that the filter protects a secret.
+- [ ] I don't say that the filter stops a Pod that mounts a secret from its own namespace.
 - [ ] The checker ended in «Todo bien.» (all good), or I say which line fails and why.
 
 ## Verification report (5 min)

@@ -41,6 +41,8 @@ Estos archivos suelen escribirse en YAML, otro formato. Kubernetes también acep
 | `selector` | Cómo reconoce las suyas: por una etiqueta |
 | `template` | La **plantilla**: cómo es cada copia nueva. Acá, qué imagen usa |
 
+En esta clase, **«se cae una copia» quiere decir que su Pod deja de existir**: lo borran, o se pierde su máquina. Si solo se corta el programa de adentro, Kubernetes lo vuelve a arrancar en el mismo Pod, con la imagen que ese Pod tenga. Ahí el controlador no crea nada, y una imagen cambiada a mano sigue.
+
 Corren `turnos-1` y `turnos-2`. En un clúster real, los nombres terminan en letras al azar. Mirá qué pasa en tres momentos:
 
 1. **Se cae `turnos-2`.** El controlador cuenta: hay una y se pidieron dos. Crea otra, a partir de la plantilla. Nadie tuvo que avisarle.
@@ -58,4 +60,4 @@ El segundo es donde más se falla. «Lleva lo que hay hacia lo pedido» suena a 
 
 Antes del chequeo, tapá los tres momentos y contalos de memoria, con lo que hace el controlador en cada uno.
 
-> **Fuentes:** el estado deseado, el actual y el termostato, adaptado de [Controladores](https://kubernetes.io/es/docs/concepts/architecture/controller/); que un ReplicaSet no iguala los Pods que ya corren a una plantilla nueva, de [ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/); que la imagen de un Pod que corre se puede cambiar, de [Pods](https://kubernetes.io/docs/concepts/workloads/pods/); qué hace un Deployment, de [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/); el formato JSON, de [Objects in Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/). Son de The Kubernetes Authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), y salvo la primera están en inglés. Cambios: traducción, resumen y ejemplo propio. El alquiler es inventado.
+> **Fuentes:** el estado deseado, el actual y el termostato, adaptado de [Controladores](https://kubernetes.io/es/docs/concepts/architecture/controller/); que un ReplicaSet no iguala los Pods que ya corren a una plantilla nueva, de [ReplicaSet](https://kubernetes.io/docs/concepts/workloads/controllers/replicaset/); que la imagen de un Pod que corre se puede cambiar, de [Pods](https://kubernetes.io/docs/concepts/workloads/pods/); que un contenedor que se corta se vuelve a arrancar en su mismo Pod, de [Pod Lifecycle](https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/); qué hace un Deployment, de [Deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/); el formato JSON, de [Objects in Kubernetes](https://kubernetes.io/docs/concepts/overview/working-with-objects/). Son de The Kubernetes Authors, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es), y salvo la primera están en inglés. Cambios: traducción, resumen y ejemplo propio. El alquiler es inventado.
