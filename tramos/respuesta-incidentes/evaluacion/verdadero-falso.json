@@ -1,0 +1,772 @@
+{
+  "preguntas": [
+    {
+      "id": "vf-dec-01",
+      "tipo": "opcion",
+      "enunciado": "El cuaderno de una pileta dice desde ayer: «hoy, de 10:00 a 11:00, sin sistema de ingresos por cambio de equipo». A las 10:15 el ingreso no funciona. Antes de buscar el nivel en la tabla, corresponde mirar ese cuaderno.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Primero se comprueba si hay un incidente. Una constancia escrita antes de que pasara lo explica. Si se empieza por la tabla, un corte avisado parece grave. Clase 1."
+    },
+    {
+      "id": "vf-dec-02",
+      "tipo": "opcion",
+      "enunciado": "En el chat de un incidente, Mabel escribe «ahora reviso los respaldos». Quien lleva la bitácora lo anota como `accion`, porque Mabel es de confianza y lo va a hacer enseguida. Está bien anotado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Es un anuncio: se anota como decisión. Pasa a ser una acción cuando alguien dice que ya lo hizo. Si figura como hecho, nadie vuelve a preguntar. Clase 1."
+    },
+    {
+      "id": "vf-dec-03",
+      "tipo": "opcion",
+      "enunciado": "A las 14:20, en una bitácora, Rubén escribe que a las 13:45 había visto la puerta del depósito abierta. En esa entrada, `hora_hecho` es 13:45 y `hora_anotado` es 14:20: hacen falta las dos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Una dice cuándo pasó y la otra, desde cuándo se sabía. Con una sola, parece que todos lo sabían desde las 13:45, o se pierde cuándo ocurrió. Clase 1."
+    },
+    {
+      "id": "vf-dec-04",
+      "tipo": "opcion",
+      "enunciado": "Dirige Aldana. A las 11:00 le escribe a Ciro: «¿seguís vos?». A las 11:12 Ciro contesta: «sí, desde ahora dirijo yo». Entre las 11:00 y las 11:12 dirigía Ciro, porque Aldana ya le había pasado el caso.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El cambio se hace cuando la otra persona contesta que sí. Hasta las 11:12 dirigía Aldana. Si no, hay unos minutos en los que cada una cree que está a cargo la otra. Clase 1."
+    },
+    {
+      "id": "vf-dec-05",
+      "tipo": "opcion",
+      "enunciado": "En un cine se corta la venta de entradas. Nadie sabe todavía si fue una falla o si entró alguien. Para declarar el incidente hay que esperar a saber la causa, así la declaración no queda mal.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Se declara con lo que se vio. Si hubiera que saber la causa primero, nadie estaría a cargo justo cuando más falta hace. La causa que no se sabe se deja anotada como lo que falta. Clase 1."
+    },
+    {
+      "id": "vf-dec-06",
+      "tipo": "opcion",
+      "enunciado": "La entrada 6 de una bitácora dice que el corte fue a las 9:10, y después se comprueba que fue a las 8:50. Corresponde dejar la 6 como está y agregar otra al final, con la hora buena y un 6 en `corrige`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La entrada vieja explica por qué se trabajó un rato con una hora equivocada. Si se cambiara o se borrara, esa parte de la historia no se entendería. Clase 1."
+    },
+    {
+      "id": "vf-dec-07",
+      "tipo": "opcion",
+      "enunciado": "Una cuenta descarga la lista de alumnos de un instituto, y es la de Dora, que dirige el incidente. Desde que se sabe, dirige otra persona. Dora puede seguir contando qué hizo y qué no, sin usar esa cuenta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. No es una acusación. Quien usa esa cuenta podría leer lo que se decide, y nadie puede dar por bueno lo que hizo su propia cuenta. Clase 1."
+    },
+    {
+      "id": "vf-dec-08",
+      "tipo": "opcion",
+      "enunciado": "En una rotisería, un caso está en nivel medio desde la mañana. Pasaron seis horas y la dueña está nerviosa, pero lo que se sabe es lo mismo. Por el tiempo que lleva abierto, corresponde subirlo a alto.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El nivel sube cuando un hecho nuevo cumple una fila más alta. El tiempo que pasó y los nervios no son una fila de la tabla. Clase 1."
+    },
+    {
+      "id": "vf-vol-01",
+      "tipo": "opcion",
+      "enunciado": "Un equipo sospechoso está encendido y nadie lo va a apagar. Aun así, una conexión abierta puede desaparecer mientras alguien lo mira, porque la puede cerrar el otro lado. Por eso suele ir entre lo primero que se junta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Que algo se pierda al apagar y que pueda irse solo son dos relojes distintos. La memoria sigue ahí mientras el equipo esté encendido; una conexión, quizás no. Clase 2."
+    },
+    {
+      "id": "vf-vol-02",
+      "tipo": "opcion",
+      "enunciado": "En una computadora, `/tmp` está en el disco, y una regla vacía esa carpeta cada vez que arranca. Como está en el disco y no en la memoria, un archivo raro de `/tmp` va a seguir ahí después de reiniciar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Son dos preguntas distintas: dónde vive y si sobrevive a un reinicio. Acá vive en el disco y no sobrevive, porque la regla lo borra al arrancar. Clase 2."
+    },
+    {
+      "id": "vf-vol-03",
+      "tipo": "opcion",
+      "enunciado": "En un equipo donde alguien tuvo permisos de `root`, `ps` no muestra ningún proceso raro. `ps` es un comando del sistema y lee lo que pasa en el momento. Con eso queda probado que no corre ningún programa ajeno.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Quien controla el equipo pudo cambiar `ps` o lo que el sistema le contesta. Lo que se puede escribir es que `ps`, a esa hora y en ese equipo, no mostró nada raro. Clase 2."
+    },
+    {
+      "id": "vf-vol-04",
+      "tipo": "opcion",
+      "enunciado": "Paula entra por SSH a un equipo sospechoso para mirar los procesos. En la lista de conexiones aparece una nueva, y es la suya. Tiene que anotar que entró, y a qué hora, para no confundirla después con otra.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Mirar también cambia: agrega procesos, conexiones y renglones en los registros. Se anota lo propio para poder separarlo. Clase 2."
+    },
+    {
+      "id": "vf-vol-05",
+      "tipo": "opcion",
+      "enunciado": "Leandro copia el programa de un proceso desde `/proc/PID/exe`. Con ese archivo tiene también lo que el proceso guardaba en la memoria, como las claves que había leído. No hace falta anotar que eso falta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Ese camino devuelve el archivo del que arrancó el proceso, no lo que tiene en la memoria. Lo que no se copió se escribe como algo que falta. Clase 2."
+    },
+    {
+      "id": "vf-vol-06",
+      "tipo": "opcion",
+      "enunciado": "El hash de una lista guardada en febrero da igual hoy. Eso muestra que la copia no cambió desde que se anotó. No muestra que el equipo de donde salió haya dicho la verdad ese día.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Un hash compara contenidos. Si el equipo mintió en febrero, la copia guarda esa mentira sin cambios. Clase 2."
+    },
+    {
+      "id": "vf-vol-07",
+      "tipo": "opcion",
+      "enunciado": "En una inmobiliaria, Dante quiere guardar rápido lo que junta de un equipo sospechoso. Lo escribe en el disco de ese mismo equipo, en una carpeta con contraseña. Así la evidencia queda completa y a salvo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Escribir ahí puede pisar algo borrado que todavía se podía recuperar, y quien entró podría leerlo o cambiarlo. Lo que se junta va a otro equipo, con su hash. Clase 2."
+    },
+    {
+      "id": "vf-vol-08",
+      "tipo": "opcion",
+      "enunciado": "Un programa raro corre en una caja registradora, y alguien ya borró su archivo. Mientras el proceso siga vivo, se puede sacar una copia del archivo leyendo `/proc/PID/exe`, con el número del proceso en lugar de `PID`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Borrar le saca el nombre de la carpeta, pero Linux guarda el contenido mientras un proceso lo use. Cuando el proceso termina, ese camino desaparece. Clase 2."
+    },
+    {
+      "id": "vf-con-01",
+      "tipo": "opcion",
+      "enunciado": "Alguien usa la cuenta `recepcion` de un dentista desde internet. Al suspenderla se cierra su sesión, y con ella puede irse la dirección desde la que entraba. Si ya quedó en un registro, no hace falta esperar para copiarla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Cada medida se lleva algún rastro, también sin apagar nada. Antes de demorar un corte se mira si ese rastro está en otro lado. Clase 3."
+    },
+    {
+      "id": "vf-con-02",
+      "tipo": "opcion",
+      "enunciado": "A un equipo de una farmacia le cortan solo la salida a internet. Las otras computadoras de la farmacia todavía pueden conectarse a él por la red de adentro, y también puede entrar lo que llega desde afuera.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Cortar la salida frena lo que el equipo manda a internet. Para cortar la red en todas las direcciones hay que aislarlo. Clase 3."
+    },
+    {
+      "id": "vf-con-03",
+      "tipo": "opcion",
+      "enunciado": "Un programa manda a internet fotos de chicos de una colonia, y sigue. Falta sacar la lista de procesos, que lleva un minuto. Si hay una sola persona para hacer las dos cosas, primero corta la salida y después saca la lista.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El daño sigue y no se repara: una foto que salió no vuelve. No se hace esperar al corte para juntar. Lo que se pierda se anota. Clase 3."
+    },
+    {
+      "id": "vf-con-04",
+      "tipo": "opcion",
+      "enunciado": "Un programa de la computadora de un depósito cambia archivos de su propio disco, sin usar la red. Le cortan la salida a internet y los archivos siguen cambiando. Lo que falta es una medida de red más fuerte, como aislarla.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Si el daño sigue después de la medida, el camino era otro. Acá pasa por el propio equipo: ninguna medida de red lo toca. Hay que frenar el programa o apagar. Clase 3."
+    },
+    {
+      "id": "vf-con-05",
+      "tipo": "opcion",
+      "enunciado": "Quitarle la corriente a un equipo y apagarlo en orden dan lo mismo para quien investiga. En los dos casos se pierde la memoria, y el disco queda igual de una forma o de la otra.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La memoria se pierde en los dos. El disco no queda igual: apagar en orden cierra archivos y borra temporales; sin corriente, lo último del registro puede no llegar al disco. Clase 3."
+    },
+    {
+      "id": "vf-con-06",
+      "tipo": "opcion",
+      "enunciado": "En una óptica, dos medidas frenan el mismo daño: suspender una cuenta que nadie más usa o aislar el servidor de todos los turnos. Conviene aislar el servidor, porque la medida más grande es siempre la más segura.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Entre las que cortan el camino del daño, se elige la que deja a menos gente sin trabajar y se lleva menos rastros. Acá, suspender la cuenta. Clase 3."
+    },
+    {
+      "id": "vf-con-07",
+      "tipo": "opcion",
+      "enunciado": "A un equipo que mandaba archivos le cortaron la salida a las 16:00, con revisión a las 17:00. A las 17:00 no salió nada más, y el programa sigue corriendo. Si el corte sigue haciendo falta, se le pone otra hora de revisión.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Frenado no es resuelto. Con el programa vivo, levantar el corte devuelve el daño. La medida sigue, con otra hora para volver a mirar. Clase 3."
+    },
+    {
+      "id": "vf-con-08",
+      "tipo": "opcion",
+      "enunciado": "A las 10:05, en el chat de un incidente, Irene escribe «listo, ya corté». A las 10:20 toca revisar si la medida frenó el daño. Alcanza con ese mensaje, porque lo escribió quien hizo el corte.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Se mira el daño, no la orden. Hay que ver si siguen saliendo archivos o cambiando datos. El mensaje dice qué hizo Irene, no qué pasó después. Clase 3."
+    },
+    {
+      "id": "vf-cop-01",
+      "tipo": "opcion",
+      "enunciado": "Una imagen y el papel con su hash se guardan en lugares distintos. Si estuvieran juntos, quien pudiera cambiar la imagen podría cambiar también el hash, y los dos volverían a coincidir.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El hash sirve para comprobar solo si quien cambia una cosa no alcanza la otra. Por eso la ficha y los hashes van aparte. Clase 4."
+    },
+    {
+      "id": "vf-cop-02",
+      "tipo": "opcion",
+      "enunciado": "Dos imágenes que tendrían que ser iguales dan hashes muy distintos. Con eso solo no se sabe si cambió un byte o un millón: hay que comparar los bytes, por ejemplo con `cmp -l`.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El hash contesta si dos contenidos son iguales. Un solo byte ya da un número que no se parece en nada. Clase 4."
+    },
+    {
+      "id": "vf-cop-03",
+      "tipo": "opcion",
+      "enunciado": "Un disco se copió el jueves, y los tres hashes dan iguales. Eso prueba que nadie lo había tocado entre el lunes, cuando entraron al equipo, y el jueves, cuando se calculó el primer hash.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El primer hash es del jueves y no dice nada de antes. Una buena copia de un disco alterado también da tres hashes iguales. Clase 4."
+    },
+    {
+      "id": "vf-cop-04",
+      "tipo": "opcion",
+      "enunciado": "Un equipo comprometido está apagado, y quieren copiar su disco. Conviene encenderlo unos minutos y copiarlo desde ahí: si nadie abre ningún archivo, el disco queda como estaba.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Arrancar ya cambia el disco, aunque nadie toque nada. Se conecta el disco a otra computadora, sin que ese equipo arranque. Clase 4."
+    },
+    {
+      "id": "vf-cop-05",
+      "tipo": "opcion",
+      "enunciado": "El hash del original antes de copiar y el de la copia son iguales. Nadie calculó el del original después. La copia tiene lo mismo que el original de ese primer momento, y no se comprobó si copiarlo cambió el original.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El tercer hash es el que muestra que copiar no cambió el original. Sin él, la copia puede servir y esa pregunta queda sin contestar. Clase 4."
+    },
+    {
+      "id": "vf-cop-06",
+      "tipo": "opcion",
+      "enunciado": "A un equipo se le cortó la corriente. Montan la imagen de su disco con la opción `ro`, sobre un dispositivo que permite escribir. Como `ro` quiere decir solo lectura, la imagen no puede cambiar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `ro` impide que vos cambies archivos. No le impide a ext4 completar los cambios que quedaron pendientes, y completar es escribir. Hace falta un dispositivo de solo lectura. Clase 4."
+    },
+    {
+      "id": "vf-cop-07",
+      "tipo": "opcion",
+      "enunciado": "Se quiere saber si en un disco quedan restos de una foto borrada. Copiar las carpetas y los archivos que se ven no alcanza: hace falta una imagen, que trae también el espacio libre.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Borrar suele sacar el nombre y dejar el contenido hasta que otro dato lo pise. Copiando archivo por archivo, eso no viene. Clase 4."
+    },
+    {
+      "id": "vf-cop-08",
+      "tipo": "opcion",
+      "enunciado": "`cmp -l` muestra que la copia y el original difieren en un solo byte de un disco de 8 GB. Un byte entre tantos no puede cambiar nada importante, así que la copia se usa igual y no se anota.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Pocos bytes no quiere decir poco importante: ese puede ser la hora de un turno o un permiso. Se anota, y si se puede se hace otra copia. Clase 4."
+    },
+    {
+      "id": "vf-lin-01",
+      "tipo": "opcion",
+      "enunciado": "Buscaron en un disco rastros de que alguien leyó `sueldos.ods`, y no aparece ninguno. Lo correcto es escribir dónde se buscó y que no se encontró. No se puede afirmar que nadie lo leyó.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Una lectura muchas veces no deja rastro. «No encontré» y «no pasó» son frases distintas: la segunda pide una fuente que lo hubiera registrado. Clase 5."
+    },
+    {
+      "id": "vf-lin-02",
+      "tipo": "opcion",
+      "enunciado": "Un equipo está cuatro horas detrás de UTC. `auth.log` dice `09:30:00-04:00` y la fecha de un archivo dice `11:15:00Z`. El ingreso fue antes que el cambio del archivo, porque las 9:30 van antes que las 11:15.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. En UTC, el ingreso fue a las 13:30: dos horas y cuarto después del cambio. Primero se pasa todo a UTC, y recién después se ordena. Clase 5."
+    },
+    {
+      "id": "vf-lin-03",
+      "tipo": "opcion",
+      "enunciado": "`cron.log` muestra que a las 5:00 se lanzó la tarea `enviar-lista`. Con ese renglón se puede escribir, como hecho, que a esa hora se mandó la lista y llegó a destino.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Ese registro dice que la tarea se lanzó. No dice qué hizo ni si salió bien. Para eso hace falta otra fuente, como el registro del router. Clase 5."
+    },
+    {
+      "id": "vf-lin-04",
+      "tipo": "opcion",
+      "enunciado": "En un minuto cambiaron 640 archivos de una carpeta, y `dpkg.log` muestra que en ese minuto se actualizó el paquete que los trae. En la línea de tiempo alcanza con un renglón para todos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El lugar con más movimiento suele tener una explicación común. Se busca ese minuto en el registro de paquetes antes de sospechar. Clase 5."
+    },
+    {
+      "id": "vf-lin-05",
+      "tipo": "opcion",
+      "enunciado": "En la cronología de un disco, la fecha `c` de `contrato.txt` es del 3 de mayo. La letra `c` es la de creación, así que ese archivo no existía en ese disco antes del 3 de mayo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `c` es de metadatos: permisos, dueño, nombre o tamaño. La de creación es `b`. Un cambio de permisos mueve `c` en un archivo que estaba hace años. Clase 5."
+    },
+    {
+      "id": "vf-lin-06",
+      "tipo": "opcion",
+      "enunciado": "Un archivo tiene fecha de contenido de 2022 y fecha de creación de anteayer. Con eso alcanza para decir que no estaba en ese disco en 2022. No alcanza para saber si trajo esa fecha o si alguien se la puso.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Una copia que conserva las fechas y una fecha puesta a mano se ven igual. Las fechas solas no dicen cuál de las dos pasó. Clase 5."
+    },
+    {
+      "id": "vf-lin-07",
+      "tipo": "opcion",
+      "enunciado": "`auth.log` dice que la cuenta `compras` entró a las 7:02 con su contraseña, y esa cuenta es de Elvira. En la línea de tiempo corresponde escribir, como hecho, «Elvira entró a las 7:02».",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El registro dice qué cuenta entró, no qué persona. El hecho es «entra `compras`». Quién la usaba queda en lo que falta. Clase 5."
+    },
+    {
+      "id": "vf-lin-08",
+      "tipo": "opcion",
+      "enunciado": "El `.bash_history` de una cuenta dice `mv lista.csv vieja.csv`, sin hora. La fecha `c` de `vieja.csv` es de las 16:20Z. Que el cambio de las 16:20 haya sido ese comando es una deducción, y se escribe con «pudo».",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. El historial de fábrica no guarda horas. Las dos cosas encajan, y otro cambio de metadatos daría la misma fecha. Clase 5."
+    },
+    {
+      "id": "vf-cre-01",
+      "tipo": "opcion",
+      "enunciado": "En el equipo tocado de una florería se leía una clave que abre el servidor `patio`. En `patio`, esa misma cuenta puede leer el token de los envíos. El token está expuesto, aunque nunca estuvo en el equipo tocado.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. De cada credencial expuesta se pregunta qué abre y qué otras se leen desde ahí. Se sigue hasta que no aparece ninguna nueva. Clase 6."
+    },
+    {
+      "id": "vf-cre-02",
+      "tipo": "opcion",
+      "enunciado": "Una clave expuesta abre un servidor con la cuenta `riego`, que no puede usar `sudo`. Otra clave de ese servidor la lee solo `root`. Como las dos están en el mismo servidor, las dos quedan expuestas.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Cuenta con qué cuenta se entra, no el nombre del equipo. `riego` no llega a lo que lee solo `root`. Si después aparece que podía usar `sudo`, la cuenta se hace de nuevo. Clase 6."
+    },
+    {
+      "id": "vf-cre-03",
+      "tipo": "opcion",
+      "enunciado": "Después de cambiar todo, prueban en sus sistemas que ninguna credencial vieja abre. Esa prueba dice cómo están las cosas ahora. No dice si alguien usó esas credenciales la semana pasada.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Para saber si se usaron hay que mirar los registros, y puede que no alcancen. Clase 6."
+    },
+    {
+      "id": "vf-cre-04",
+      "tipo": "opcion",
+      "enunciado": "Un equipo tocado sigue conectado a la red, y quien entró sigue ahí. Fermín crea en ese equipo las claves nuevas, porque tiene los programas que hacen falta. Si anula las viejas enseguida, quien entró queda afuera.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Quien está en ese equipo lee las nuevas en el momento. Se cambia una expuesta por otra. Los cambios se hacen desde un equipo limpio. Clase 6."
+    },
+    {
+      "id": "vf-cre-05",
+      "tipo": "opcion",
+      "enunciado": "Con un token expuesto, alguien está cobrando ventas falsas en este momento, y no se puede devolver la plata. Conviene dejarlo vivo hasta tener el nuevo entregado, porque parar el servicio nunca es lo correcto.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El daño sigue y no se repara: se anula ya, aunque el servicio pare. Lo decide quien tiene permiso, y se anota cuánto duró y por qué. Clase 6."
+    },
+    {
+      "id": "vf-cre-06",
+      "tipo": "opcion",
+      "enunciado": "No se ve ningún uso raro de un token expuesto, y el programa que lo usa trabaja todo el día. Crear uno nuevo, entregarlo, probar que funcione y después anular el viejo evita que el programa se detenga.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Mientras los dos sirven, nadie queda afuera. El costo es que en esos minutos el viejo también abre: por eso no se deja para mañana. Clase 6."
+    },
+    {
+      "id": "vf-cre-07",
+      "tipo": "opcion",
+      "enunciado": "Una clave expuesta se borró del archivo donde estaba, y la puerta la sigue aceptando. Quien la haya copiado antes todavía puede entrar. Hace falta anularla en el sistema que la acepta.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La que decide si una clave sirve es la puerta, no el archivo donde estaba guardada. Clase 6."
+    },
+    {
+      "id": "vf-cre-08",
+      "tipo": "opcion",
+      "enunciado": "Quedaron expuestas la contraseña de una página y una sesión abierta. Alguien cierra primero todas las sesiones y cinco minutos después cambia la contraseña. Con ese orden, quien entró no pudo quedarse adentro.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. En esos cinco minutos la contraseña vieja servía: pudo abrir otra sesión, que en muchos sistemas sigue viva. Primero la contraseña y después las sesiones. Clase 6."
+    },
+    {
+      "id": "vf-age-01",
+      "tipo": "opcion",
+      "enunciado": "Un agente pidió agregar una reserva y la respuesta fue `timeout`. Con ese renglón no se sabe si la reserva quedó cargada. Antes de volver a pedirla, conviene mirar la base.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Timeout quiere decir que se terminó el tiempo de espera. La herramienta pudo haber trabajado. Si agrega una fila cada vez, repetir la dejaría dos veces. Clase 7."
+    },
+    {
+      "id": "vf-age-02",
+      "tipo": "opcion",
+      "enunciado": "Un agente se portó mal y tiene en la memoria lo que leyó. Para que no siga, conviene reiniciarlo enseguida. Las respuestas que dio se pueden volver a pedir después, con la misma entrada.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Un modelo en general no responde dos veces igual: lo que no se guardó no se puede volver a producir. Primero se pausa, después se copia y recién entonces se reinicia. Clase 7."
+    },
+    {
+      "id": "vf-age-03",
+      "tipo": "opcion",
+      "enunciado": "Un agente puso un precio en 70; antes valía 700. Ahora la fila dice 820, porque una empleada lo corrigió. Volverlo a 700 pisaría lo que decidió ella: corresponde dejarlo en 820.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Se revierte solo si lo de ahora es lo que puso el agente. Si hay otro valor, alguien pasó después. Clase 7."
+    },
+    {
+      "id": "vf-age-04",
+      "tipo": "opcion",
+      "enunciado": "La nota 5 de un agente viene de un correo ajeno. La 6 la escribió el agente después de obedecerla, con otras palabras. Buscar una frase de la 5 no alcanza: se aparta también la 6, por su origen.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Se sigue de dónde salió cada nota y cuáles dependen de ella. Se apartan enteras, en un archivo que el agente no lee, y así queda la prueba. Clase 7."
+    },
+    {
+      "id": "vf-age-05",
+      "tipo": "opcion",
+      "enunciado": "Un agente mandó a cien clientes un correo con el horario equivocado. Ese correo no se puede revertir. Mandar otro con el horario correcto es compensar: no borra el primero, y corrige lo que decía.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Nadie saca un correo de la casilla de quien lo recibió. Cuando otra acción corrige el efecto, se compensa. Cuando no alcanza, se avisa y se anota. Clase 7."
+    },
+    {
+      "id": "vf-age-06",
+      "tipo": "opcion",
+      "enunciado": "El mensaje final de un agente de una juguetería dice «actualicé 12 fichas». La base muestra 9 fichas con cambios. Para el informe vale el mensaje, porque el agente es quien hizo el trabajo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El mensaje final es un texto del modelo y puede estar equivocado. Qué se hizo sale del registro y de la base. La diferencia se anota. Clase 7."
+    },
+    {
+      "id": "vf-age-07",
+      "tipo": "opcion",
+      "enunciado": "Una orden para revertir un precio es `UPDATE … WHERE id = 5 AND precio = 70`. SQLite contesta que cambió cero filas. Eso quiere decir que la orden está mal escrita y hay que sacarle la última condición.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Cero quiere decir que ahí ya no está el valor del agente. La condición cuidó un cambio de otra persona. Hay que mirar qué valor hay ahora. Clase 7."
+    },
+    {
+      "id": "vf-age-08",
+      "tipo": "opcion",
+      "enunciado": "El registro de un agente dice: «borrar socio 88: no permitido». En la lista de lo que hay que deshacer va ese borrado, porque el agente lo pidió y consta en el registro.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Un pedido rechazado no llegó a la herramienta y no tiene efecto. Figura en la cuenta de lo que hizo, como rechazado, y no hay nada que revertir. Clase 7."
+    },
+    {
+      "id": "vf-rec-01",
+      "tipo": "opcion",
+      "enunciado": "Un equipo recién reinstalado tiene una tarea que corre todos los domingos. Vigilarlo de lunes a viernes no muestra qué hace esa tarea. La vigilancia tiene que incluir, por lo menos, un domingo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Hasta cuándo se vigila se escribe antes de abrir, con fecha, y tiene que incluir lo que tarda en pasar. Clase 8."
+    },
+    {
+      "id": "vf-rec-02",
+      "tipo": "opcion",
+      "enunciado": "Una clienta pagó 50 por algo que valía 500, porque el precio estaba alterado. Al cargar de nuevo las operaciones, esa venta va con los 50 que se cobraron. El precio correcto va en la lista de productos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. La venta existió, y se carga como fue. Corregir el precio de la lista es otra cosa. Clase 8."
+    },
+    {
+      "id": "vf-rec-03",
+      "tipo": "opcion",
+      "enunciado": "En una biblioteca reinstalan un equipo desde cero y le ponen las actualizaciones. Para ahorrar tiempo, le copian encima la configuración que tenía el día del incidente. Como el sistema es nuevo, lo que dejaron ya no está.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Lo que dejaron puede estar en esa configuración: una clave, una tarea, una regla de `sudo`. Vuelve con ella. Encima va la referencia, más los cambios que alguien pidió. Clase 8."
+    },
+    {
+      "id": "vf-rec-04",
+      "tipo": "opcion",
+      "enunciado": "Al volver a cargar las operaciones, una no tiene pago y nadie la reconoce ni la descarta. Como puede ser ajena, corresponde no cargarla, y tampoco hace falta nombrarla en el informe.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. No se carga todavía, y queda anotada como dudosa, con lo que falta para resolverla. Si se esconde, alguien puede reclamarla mañana y nadie va a saber por qué no está. Clase 8."
+    },
+    {
+      "id": "vf-rec-05",
+      "tipo": "opcion",
+      "enunciado": "En un gimnasio comparan la configuración de un equipo con una referencia de marzo. `diff` no marca ninguna diferencia en `authorized_keys`. Con eso se puede descartar que hayan entrado con una de esas claves.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La referencia dice cómo era antes, no que estuviera bien. Una clave vieja que ya estaba en marzo no aparece en `diff`, y pudo ser la entrada. Clase 8."
+    },
+    {
+      "id": "vf-rec-06",
+      "tipo": "opcion",
+      "enunciado": "Quien entró a un equipo usó una cuenta que podía hacer todo con `sudo`. Solo se revisó `/etc`, y salió bien. Conviene reinstalar: pudo cambiar los programas del sistema, y nadie los miró.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Se decide por lo que pudo cambiar, no por lo que se encontró. Con esos permisos pudo tocar cualquier cosa, también los comandos con los que se mira. Clase 8."
+    },
+    {
+      "id": "vf-rec-07",
+      "tipo": "opcion",
+      "enunciado": "Hay copias de lunes a jueves. El primer dato alterado es del miércoles a la mañana, y las copias se hacen a la noche. Conviene restaurar la del jueves, que es la que menos trabajo pierde, y corregir ese dato.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La del jueves pudo traer otros cambios que nadie vio. Se restaura la última copia anterior al primer dato alterado, la del martes, y se vuelve a cargar lo legítimo. Clase 8."
+    },
+    {
+      "id": "vf-rec-08",
+      "tipo": "opcion",
+      "enunciado": "`PRAGMA integrity_check` da `ok` en una copia, y en esa copia una cuota de 6.000 figura a 60. Las dos cosas pueden ser ciertas: el control mira la forma de la base, no cuánto vale una cuota.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Para saber si un dato es el que tiene que ser hace falta algo de afuera, como una lista impresa o un registro en otro equipo. Clase 8."
+    }
+  ]
+}

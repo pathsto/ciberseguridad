@@ -1,0 +1,581 @@
+{
+  "original": "e3af89f7c480",
+  "preguntas": {
+    "vf-dec-01": {
+      "enunciado": "A swimming pool’s notebook has said since yesterday: “today, 10:00 to 11:00, no entry system because of an equipment change”. At 10:15 the entry system does not work. Before looking up the level in the table, you should look at that notebook.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. First you check whether there is an incident. A record written before it happened explains it. If you start with the table, an outage that was announced looks serious. Class 1."
+    },
+    "vf-dec-02": {
+      "enunciado": "In an incident chat, Mabel writes “I’ll check the backups now”. Whoever keeps the log writes it down as `accion` (action), because Mabel is reliable and will do it right away. That is the right way to log it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. It is an announcement: it is logged as a decision. It becomes an action when someone says they have already done it. If it appears as done, nobody asks again. Class 1."
+    },
+    "vf-dec-03": {
+      "enunciado": "At 14:20, in a log, Rubén writes that at 13:45 they had seen the storeroom door open. In that entry, `hora_hecho` (time it happened) is 13:45 and `hora_anotado` (time it was written down) is 14:20: both are needed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. One says when it happened and the other, since when it was known. With only one, it looks as if everyone had known since 13:45, or the time it happened is lost. Class 1."
+    },
+    "vf-dec-04": {
+      "enunciado": "Aldana is leading. At 11:00 they write to Ciro: “can you take over?”. At 11:12 Ciro answers: “yes, I’m leading from now on”. Between 11:00 and 11:12 Ciro was leading, because Aldana had already handed over the case.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The change happens when the other person says yes. Until 11:12 Aldana was leading. Otherwise there are a few minutes in which each one thinks the other is in charge. Class 1."
+    },
+    "vf-dec-05": {
+      "enunciado": "At a cinema, ticket sales stop. Nobody knows yet whether it was a fault or someone got in. To declare the incident you have to wait until the cause is known, so that the declaration is not wrong.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. You declare with what was seen. If the cause had to be known first, nobody would be in charge just when it is most needed. The unknown cause is written down as what is missing. Class 1."
+    },
+    "vf-dec-06": {
+      "enunciado": "Entry 6 of a log says the outage was at 9:10, and later it is confirmed that it was at 8:50. The right thing is to leave entry 6 as it is and add another at the end, with the correct time and a 6 under `corrige` (corrects).",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The old entry explains why people worked for a while with a wrong time. If it were changed or deleted, that part of the story would not make sense. Class 1."
+    },
+    "vf-dec-07": {
+      "enunciado": "An account downloads an institute’s list of students, and it belongs to Dora, who is leading the incident. From the moment that is known, someone else leads. Dora can keep saying what they did and did not do, without using that account.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. It is not an accusation. Whoever is using that account could read what is decided, and nobody can vouch for what their own account did. Class 1."
+    },
+    "vf-dec-08": {
+      "enunciado": "At a takeaway shop, a case has been at medium level since the morning. Six hours have gone by and the owner is nervous, but what is known is the same. Because of how long it has been open, it should go up to high.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The level goes up when a new fact meets a higher row. The time that has passed and people’s nerves are not a row in the table. Class 1."
+    },
+    "vf-vol-01": {
+      "enunciado": "A suspicious machine is on and nobody is going to switch it off. Even so, an open connection can disappear while someone is looking, because the other side can close it. That is why it is usually among the first things collected.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Being lost at shutdown and being able to go away on its own are two different clocks. Memory is still there while the machine is on; a connection may not be. Class 2."
+    },
+    "vf-vol-02": {
+      "enunciado": "On one computer, `/tmp` is on the disk, and a rule empties that folder every time it starts. Since it is on the disk and not in memory, a strange file in `/tmp` will still be there after a restart.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. They are two different questions: where it lives and whether it survives a restart. Here it lives on the disk and does not survive, because the rule deletes it at startup. Class 2."
+    },
+    "vf-vol-03": {
+      "enunciado": "On a machine where someone had `root` permissions, `ps` shows no strange process. `ps` is a system command and reads what is happening right then. That proves that no foreign program is running.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Whoever controls the machine may have changed `ps` or what the system answers it. What you can write is that `ps`, at that time and on that machine, showed nothing strange. Class 2."
+    },
+    "vf-vol-04": {
+      "enunciado": "Paula logs in to a suspicious machine over SSH to look at the processes. A new connection shows up in the list, and it is theirs. They have to write down that they logged in, and at what time, so as not to mistake it for another one later.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Looking also changes things: it adds processes, connections and lines in the logs. You write down your own so you can tell them apart. Class 2."
+    },
+    "vf-vol-05": {
+      "enunciado": "Leandro copies a process’s program from `/proc/PID/exe`. With that file they also have what the process kept in memory, such as the keys it had read. There is no need to write down that this is missing.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. That path returns the file the process started from, not what it holds in memory. What was not copied is written down as missing. Class 2."
+    },
+    "vf-vol-06": {
+      "enunciado": "The hash of a list saved in February comes out the same today. That shows that the copy has not changed since it was written down. It does not show that the machine it came from told the truth that day.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. A hash compares contents. If the machine lied in February, the copy keeps that lie unchanged. Class 2."
+    },
+    "vf-vol-07": {
+      "enunciado": "At an estate agency, Dante wants to quickly save what they collect from a suspicious machine. They write it to that same machine’s disk, in a folder with a password. That way the evidence is complete and safe.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Writing there can overwrite something deleted that could still be recovered, and whoever got in could read or change it. What you collect goes to another machine, with its hash. Class 2."
+    },
+    "vf-vol-08": {
+      "enunciado": "A strange program is running on a cash register, and someone has already deleted its file. While the process is alive, you can get a copy of the file by reading `/proc/PID/exe`, with the process number in place of `PID`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Deleting takes the name out of its folder, but Linux keeps the content while a process is using it. When the process ends, that path disappears. Class 2."
+    },
+    "vf-con-01": {
+      "enunciado": "Someone is using a dentist’s `recepcion` account from the internet. Suspending it closes the session, and the address they were connecting from may go with it. If it is already in a log, there is no need to wait to copy it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Each measure takes some trace with it, even without shutting anything down. Before delaying a cut, you check whether that trace is somewhere else. Class 3."
+    },
+    "vf-con-02": {
+      "enunciado": "A pharmacy machine has only its outbound traffic cut. The pharmacy’s other computers can still connect to it over the internal network, and what arrives from outside can also get in.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Cutting outbound traffic stops what the machine sends to the internet. To cut the network in every direction you have to isolate it. Class 3."
+    },
+    "vf-con-03": {
+      "enunciado": "A program is sending photos of children at a summer camp to the internet, and it has not stopped. The list of processes still has to be taken, which needs a minute. If there is only one person to do both, they cut outbound traffic first and take the list afterwards.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The damage is ongoing and cannot be repaired: a photo that went out does not come back. The cut is not made to wait for collecting. Whatever is lost is written down. Class 3."
+    },
+    "vf-con-04": {
+      "enunciado": "A program on a warehouse computer changes files on its own disk, without using the network. Its outbound traffic is cut and the files keep changing. What is missing is a stronger network measure, such as isolating it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. If the damage goes on after the measure, the path was a different one. Here it runs through the machine itself: no network measure touches it. You have to stop the program or shut down. Class 3."
+    },
+    "vf-con-05": {
+      "enunciado": "Pulling the power on a machine and shutting it down properly are the same thing for whoever investigates. In both cases memory is lost, and the disk ends up the same either way.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Memory is lost in both. The disk does not end up the same: a proper shutdown closes files and deletes temporary ones; without power, the last lines of the log may not reach the disk. Class 3."
+    },
+    "vf-con-06": {
+      "enunciado": "At an optician’s, two measures stop the same damage: suspending an account nobody else uses, or isolating the server that holds all the appointments. It is better to isolate the server, because the biggest measure is always the safest.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Among those that cut the path of the damage, you choose the one that leaves fewer people unable to work and takes fewer traces with it. Here, suspending the account. Class 3."
+    },
+    "vf-con-07": {
+      "enunciado": "A machine that was sending files had its outbound traffic cut at 16:00, with a review at 17:00. At 17:00 nothing more has gone out, and the program is still running. If the cut is still needed, it gets another review time.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Stopped is not solved. With the program alive, lifting the cut brings the damage back. The measure stays, with another time to look again. Class 3."
+    },
+    "vf-con-08": {
+      "enunciado": "At 10:05, in an incident chat, Irene writes “done, I’ve cut it”. At 10:20 it is time to review whether the measure stopped the damage. That message is enough, because it was written by whoever made the cut.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. You look at the damage, not at the order. You have to see whether files are still going out or data still changing. The message says what Irene did, not what happened next. Class 3."
+    },
+    "vf-cop-01": {
+      "enunciado": "An image and the paper with its hash are kept in different places. If they were together, whoever could change the image could also change the hash, and the two would match again.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The hash is only useful for checking if whoever changes one thing cannot reach the other. That is why the record and the hashes are kept apart. Class 4."
+    },
+    "vf-cop-02": {
+      "enunciado": "Two images that should be the same give very different hashes. That alone does not tell you whether one byte changed or a million: you have to compare the bytes, for example with `cmp -l`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The hash answers whether two contents are the same. A single byte already gives a number that looks nothing like the other. Class 4."
+    },
+    "vf-cop-03": {
+      "enunciado": "A disk was copied on Thursday, and all three hashes match. That proves that nobody had touched it between Monday, when someone got into the machine, and Thursday, when the first hash was computed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The first hash is from Thursday and says nothing about earlier. A good copy of an altered disk also gives three matching hashes. Class 4."
+    },
+    "vf-cop-04": {
+      "enunciado": "A compromised machine is switched off, and they want to copy its disk. It is best to turn it on for a few minutes and copy it from there: if nobody opens any file, the disk stays as it was.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Starting up already changes the disk, even if nobody touches anything. You connect the disk to another computer, without that machine starting. Class 4."
+    },
+    "vf-cop-05": {
+      "enunciado": "The hash of the original before copying and the hash of the copy are the same. Nobody computed the original’s hash afterwards. The copy has the same content as the original at that first moment, and whether copying changed the original was not checked.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The third hash is the one that shows that copying did not change the original. Without it, the copy may be good and that question stays unanswered. Class 4."
+    },
+    "vf-cop-06": {
+      "enunciado": "A machine lost power. They mount the image of its disk with the `ro` option, on a device that allows writing. Since `ro` means read-only, the image cannot change.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. `ro` stops you from changing files. It does not stop ext4 from completing the changes left pending, and completing is writing. You need a read-only device. Class 4."
+    },
+    "vf-cop-07": {
+      "enunciado": "Someone wants to know whether a disk still holds remains of a deleted photo. Copying the folders and files you can see is not enough: you need an image, which also brings the free space.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Deleting usually removes the name and leaves the content until other data overwrites it. Copying file by file does not bring that. Class 4."
+    },
+    "vf-cop-08": {
+      "enunciado": "`cmp -l` shows that the copy and the original differ in a single byte of an 8 GB disk. One byte among so many cannot change anything important, so the copy is used anyway and it is not written down.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Few bytes does not mean unimportant: that one may be the time of an appointment or a permission. You write it down and, if you can, make another copy. Class 4."
+    },
+    "vf-lin-01": {
+      "enunciado": "They searched a disk for traces of someone reading `sueldos.ods`, and none turns up. The right thing is to write where you looked and that nothing was found. You cannot claim that nobody read it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. A read often leaves no trace. “I found none” and “it did not happen” are different sentences: the second needs a source that would have recorded it. Class 5."
+    },
+    "vf-lin-02": {
+      "enunciado": "A machine is four hours behind UTC. `auth.log` says `09:30:00-04:00` and a file’s date says `11:15:00Z`. The login came before the change to the file, because 9:30 comes before 11:15.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. In UTC, the login was at 13:30: two and a quarter hours after the change. First you convert everything to UTC, and only then put it in order. Class 5."
+    },
+    "vf-lin-03": {
+      "enunciado": "`cron.log` shows that at 5:00 the `enviar-lista` (send list) task was launched. With that line you can write, as a fact, that the list was sent at that time and arrived.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. That log says the task was launched. It does not say what it did or whether it worked. For that you need another source, such as the router’s log. Class 5."
+    },
+    "vf-lin-04": {
+      "enunciado": "In one minute 640 files in a folder changed, and `dpkg.log` shows that in that minute the package they come with was updated. In the timeline, one line is enough for all of them.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The place with the most activity often has an ordinary explanation. You look for that minute in the package log before suspecting anything. Class 5."
+    },
+    "vf-lin-05": {
+      "enunciado": "In a disk’s timeline, the `c` date of `contrato.txt` is 3 May. The letter `c` stands for creation, so that file did not exist on that disk before 3 May.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. `c` is for metadata: permissions, owner, name or size. The creation one is `b`. A change of permissions moves `c` on a file that has been there for years. Class 5."
+    },
+    "vf-lin-06": {
+      "enunciado": "A file has a content date from 2022 and a creation date from the day before yesterday. That is enough to say it was not on that disk in 2022. It is not enough to know whether it brought that date with it or someone set it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. A copy that keeps the dates and a date set by hand look the same. The dates alone do not say which of the two happened. Class 5."
+    },
+    "vf-lin-07": {
+      "enunciado": "`auth.log` says the `compras` account logged in at 7:02 with its password, and that account is Elvira’s. In the timeline you should write, as a fact, “Elvira logged in at 7:02”.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The log says which account logged in, not which person. The fact is “`compras` logs in”. Who was using it goes under what is missing. Class 5."
+    },
+    "vf-lin-08": {
+      "enunciado": "An account’s `.bash_history` says `mv lista.csv vieja.csv`, with no time. The `c` date of `vieja.csv` is 16:20Z. That the 16:20 change was that command is a deduction, and it is written with “could”.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. By default the history keeps no times. The two things fit, and another metadata change would give the same date. Class 5."
+    },
+    "vf-cre-01": {
+      "enunciado": "On the affected machine at a florist’s, a key that opens the `patio` server could be read. On `patio`, that same account can read the delivery token. The token is exposed, even though it was never on the affected machine.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. For each exposed credential you ask what it opens and which others can be read from there. You go on until no new one turns up. Class 6."
+    },
+    "vf-cre-02": {
+      "enunciado": "An exposed key opens a server with the `riego` account, which cannot use `sudo`. Another key on that server can be read only by `root`. Since both are on the same server, both are exposed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. What matters is which account you get in with, not the name of the machine. `riego` does not reach what only `root` reads. If it later turns out that it could use `sudo`, you work it out again. Class 6."
+    },
+    "vf-cre-03": {
+      "enunciado": "After changing everything, they test on their own systems that no old credential opens anything. That test says how things are now. It does not say whether someone used those credentials last week.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. To know whether they were used you have to look at the logs, and they may not be enough. Class 6."
+    },
+    "vf-cre-04": {
+      "enunciado": "An affected machine is still connected to the network, and whoever got in is still there. Fermín creates the new keys on that machine, because it has the programs that are needed. If they revoke the old ones right away, whoever got in is locked out.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Whoever is on that machine reads the new ones immediately. You swap one exposed key for another. The changes are made from a clean machine. Class 6."
+    },
+    "vf-cre-05": {
+      "enunciado": "With an exposed token, someone is charging for fake sales right now, and the money cannot be given back. It is best to leave it alive until the new one is delivered, because stopping the service is never right.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The damage is ongoing and cannot be repaired: you revoke it now, even if the service stops. Whoever has permission decides it, and how long it lasted and why is written down. Class 6."
+    },
+    "vf-cre-06": {
+      "enunciado": "There is no sign of odd use of an exposed token, and the program that uses it works all day. Creating a new one, delivering it, testing that it works and then revoking the old one keeps the program from stopping.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. While both work, nobody is locked out. The cost is that during those minutes the old one opens too: that is why it is not left until tomorrow. Class 6."
+    },
+    "vf-cre-07": {
+      "enunciado": "An exposed key was deleted from the file where it was, and the door still accepts it. Whoever copied it before can still get in. It has to be revoked in the system that accepts it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. What decides whether a key works is the door, not the file where it was stored. Class 6."
+    },
+    "vf-cre-08": {
+      "enunciado": "A website password and an open session were exposed. Someone first closes all the sessions and five minutes later changes the password. With that order, whoever got in could not have stayed inside.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. During those five minutes the old password worked: they could have opened another session, which in many systems stays alive. First the password, then the sessions. Class 6."
+    },
+    "vf-age-01": {
+      "enunciado": "An agent asked to add a booking and the answer was `timeout`. That line does not tell you whether the booking was saved. Before asking for it again, it is worth looking at the database.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Timeout means that the waiting time ran out. The tool may have done the work. If it adds a row each time, repeating would leave it twice. Class 7."
+    },
+    "vf-age-02": {
+      "enunciado": "An agent misbehaved and holds in memory what it read. To stop it going on, it is best to restart it right away. The answers it gave can be asked for again later, with the same input.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. A model generally does not answer the same way twice: what was not saved cannot be produced again. First you pause, then you copy, and only then restart. Class 7."
+    },
+    "vf-age-03": {
+      "enunciado": "An agent set a price to 70; before that it was 700. Now the row says 820, because an employee corrected it. Setting it back to 700 would overwrite what the employee decided: the right thing is to leave it at 820.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. You revert only if the current value is the one the agent set. If there is another value, someone came afterwards. Class 7."
+    },
+    "vf-age-04": {
+      "enunciado": "An agent’s note 5 comes from an outsider’s email. Note 6 was written by the agent after obeying it, in other words. Searching for a phrase from note 5 is not enough: note 6 is set aside too, because of its origin.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. You trace where each note came from and which ones depend on it. They are set aside whole, in a file the agent does not read, so the proof remains. Class 7."
+    },
+    "vf-age-05": {
+      "enunciado": "An agent sent a hundred customers an email with the wrong opening hours. That email cannot be reverted. Sending another with the right hours is compensating: it does not delete the first one, and it corrects what it said.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Nobody can take an email out of the mailbox of whoever received it. When another action corrects the effect, you compensate. When that is not enough, you tell people and write it down. Class 7."
+    },
+    "vf-age-06": {
+      "enunciado": "The final message of a toy shop’s agent says “I updated 12 records”. The database shows 9 records with changes. For the report the message counts, because the agent is the one that did the work.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The final message is text from the model and can be wrong. What was done comes from the log and the database. The difference is written down. Class 7."
+    },
+    "vf-age-07": {
+      "enunciado": "A command to revert a price is `UPDATE … WHERE id = 5 AND precio = 70`. SQLite answers that it changed zero rows. That means the command is written wrong and the last condition has to be removed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Zero means that the agent’s value is no longer there. The condition protected someone else’s change. You have to look at which value is there now. Class 7."
+    },
+    "vf-age-08": {
+      "enunciado": "An agent’s log says: “borrar socio 88: no permitido” (delete member 88: not allowed). That deletion goes on the list of things to undo, because the agent asked for it and it is in the log.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. A rejected request never reached the tool and has no effect. It appears in the account of what it did, as rejected, and there is nothing to revert. Class 7."
+    },
+    "vf-rec-01": {
+      "enunciado": "A freshly reinstalled machine has a task that runs every Sunday. Watching it from Monday to Friday does not show what that task does. The watch has to include at least one Sunday.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Until when you watch is written down before opening, with a date, and it has to include whatever takes time to happen. Class 8."
+    },
+    "vf-rec-02": {
+      "enunciado": "A customer paid 50 for something worth 500, because the price had been altered. When the operations are loaded again, that sale goes in with the 50 that was charged. The correct price goes in the product list.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The sale existed, and it is loaded as it was. Correcting the price in the list is a separate matter. Class 8."
+    },
+    "vf-rec-03": {
+      "enunciado": "At a library they reinstall a machine from scratch and apply the updates. To save time, they copy over it the configuration it had on the day of the incident. Since the system is new, what was left behind is gone.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. What was left behind may be in that configuration: a key, a task, a `sudo` rule. It comes back with it. What goes on top is the reference, plus the changes someone asked for. Class 8."
+    },
+    "vf-rec-04": {
+      "enunciado": "When loading the operations again, one has no payment and nobody recognizes it or rules it out. Since it may not be legitimate, the right thing is not to load it, and there is no need to mention it in the report either.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. It is not loaded yet, and it is written down as doubtful, with what is needed to settle it. If it is hidden, someone may claim it tomorrow and nobody will know why it is missing. Class 8."
+    },
+    "vf-rec-05": {
+      "enunciado": "At a gym they compare a machine’s configuration with a reference from March. `diff` marks no difference in `authorized_keys`. That rules out that someone got in with one of those keys.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The reference says how it was before, not that it was right. An old key that was already there in March does not show up in `diff`, and it may have been the entry point. Class 8."
+    },
+    "vf-rec-06": {
+      "enunciado": "Whoever got into a machine used an account that could do everything with `sudo`. Only `/etc` was reviewed, and it came out fine. It is best to reinstall: they could have changed the system programs, and nobody looked at them.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. You decide by what they could have changed, not by what was found. With those permissions they could touch anything, including the commands you look with. Class 8."
+    },
+    "vf-rec-07": {
+      "enunciado": "There are backups from Monday to Thursday. The first altered record is from Wednesday morning, and the backups are made at night. It is best to restore Thursday’s, which loses the least work, and correct that value.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Thursday’s may bring other changes nobody saw. You restore the last backup before the first altered record, Tuesday’s, and load the legitimate work again. Class 8."
+    },
+    "vf-rec-08": {
+      "enunciado": "`PRAGMA integrity_check` gives `ok` on a backup, and in that backup a fee of 6,000 shows as 60. Both things can be true: the check looks at the form of the database, not at how much a fee is worth.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. To know whether a value is the right one you need something from outside, such as a printed list or a log on another machine. Class 8."
+    }
+  }
+}
