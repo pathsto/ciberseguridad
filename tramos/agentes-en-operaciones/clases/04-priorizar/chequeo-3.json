@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Sortean 30 de 300 alertas bajadas y las 30 estaban bien. Con 6 mal bajadas entre las 300, eso pasa 53 de cada 100 veces. ¿Qué se puede escribir?",
+      "tipo": "opcion",
+      "opciones": [
+        "«No hay alertas mal bajadas este mes»",
+        "«No apareció ninguna en 30, y podría haber 6 o más»",
+        "«Hay un 53 % de probabilidad de que haya 6 mal bajadas»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Lo que salió es compatible con cero y también con seis. El error más probable es el tercero: el 53 % dice qué tan seguido pasaría esto **si** hubiera 6, no qué tan probable es que las haya. El primero toma lo que no se vio por algo que no existe."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Sortean 100 de 300 bajadas y aparece una mal. ¿Qué conviene hacer primero, además de atenderla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Corregirla y seguir igual, porque 1 de 100 es poco",
+        "Volver a sortear otras 100, y seguir igual si las 100 salen bien",
+        "Mirar las que bajó por el mismo motivo, y frenar ese permiso"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Una que aparece avisa que el agente baja mal por un motivo, y se revisaron 100 de las 300: puede haber otras. El error más probable es el primero, que mira el porcentaje y no lo que muestra. Sortear otra vez puede servir después; mientras tanto, el agente sigue bajando por ese motivo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Para ahorrar, proponen que el mismo agente elija qué 100 bajadas revisa la persona. ¿Qué problema tiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Puede dejar afuera justo las que bajó mal",
+        "Ninguno, si explica por qué eligió cada una",
+        "Que 100 pasa a ser poco, y hay que pedirle 150"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. La cuenta supone que cada bajada tiene la misma oportunidad de salir. El agente bajó mal algo porque lo creyó inofensivo, y por eso mismo puede no elegirlo. El error más probable es el segundo: una explicación no arregla que elija quien se controla. Con 150 pasa lo mismo."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "7ff2d2d1b09a",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In the rehearsal room, request R-12 authorised `role/reservas` to read `sala-ejemplo-pagos/recibos/` until 31 March. It is 12 April, and the role reads the whole of `sala-ejemplo-pagos`. What do you do?",
+      "opciones": [
+        "It stays, and you add to what was decided that it reads the payments",
+        "You cut it down to `recibos/`, which is what was approved",
+        "It goes back to the timetable only, and what was decided isn't touched"
+      ],
+      "explicacion": "It goes back. The request expired on 31 March, so today it authorises nothing, not even `recibos/`. The most likely mistake is the second: seeing that the permission is wider than what was requested, fixing that and not looking at the date. If April's receipts are needed, a new request is made."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a museum, the general block is on. An approved request proposes turning it off, and says: “We tried opening every file from outside and none opened”. What is that test missing?",
+      "opciones": [
+        "Doing it as if the block were off",
+        "Repeating it from another internet connection",
+        "Nothing: if none opens, there are no public rules"
+      ],
+      "explicacion": "Doing it as if it were off. With the block on, a public rule has no effect, so the test gives the same with open rules or without them. You have to read the policies and the access lists, or ask an evaluator what it would give without the block. The most likely mistake is the third: confusing “covered” with “closed”."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A change cut from 60 to 20 minutes the credential of the program that publishes for a magazine. It has an approved request, with no end date, that says just that. Publishing takes three minutes and no other decision is about that length. The check keeps showing “different”. What is the right thing to do?",
+      "opciones": [
+        "Go back to 60, because what is written rules",
+        "Change what is expected to 20 and note which request authorises it",
+        "Leave it like that: we already know why it says so"
+      ],
+      "explicacion": "Change what is expected. It passes the four questions, so the new decision is 20. The most likely mistake is the third. A warning that is always there, and that everyone knows the reason for, ends up hiding the next one, which will look like it. Going back to 60 would cut off something that was requested and that is safer as well."
+    }
+  }
+}

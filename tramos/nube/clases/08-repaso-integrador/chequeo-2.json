@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En la sala de ensayo, el pedido R-12 autorizaba a `role/reservas` a leer `sala-ejemplo-pagos/recibos/` hasta el 31 de marzo. Es 12 de abril, y el rol lee todo `sala-ejemplo-pagos`. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se queda, y sumás a lo decidido que lee los pagos",
+        "Lo achicás a `recibos/`, que es lo aprobado",
+        "Vuelve a la grilla sola, y lo decidido no se toca"
+      ],
+      "correcta": 2,
+      "explicacion": "Vuelve. El pedido venció el 31 de marzo, así que hoy no autoriza nada, ni siquiera `recibos/`. El error más probable es el segundo: ver que el permiso es más ancho que lo pedido, corregir eso y no mirar la fecha. Si hacen falta los recibos de abril, se pide de nuevo."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un museo, el bloqueo general está prendido. Un pedido aprobado propone apagarlo, y dice: «Probamos abrir todos los archivos desde afuera y ninguno abrió». ¿Qué le falta a esa prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hacerla como si el bloqueo estuviera apagado",
+        "Repetirla desde otra conexión a internet",
+        "Nada: si ninguno abre, no hay reglas públicas"
+      ],
+      "correcta": 0,
+      "explicacion": "Hacerla como si estuviera apagado. Con el bloqueo prendido, una regla pública no tiene efecto, así que la prueba da igual con reglas abiertas o sin ellas. Hay que leer las políticas y las listas de acceso, o preguntarle a un evaluador qué daría sin el bloqueo. El error más probable es el tercero: confundir «tapado» con «cerrado»."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un cambio bajó de 60 a 20 minutos la credencial del programa que publica en una revista. Tiene un pedido aprobado y sin fecha de fin que dice eso mismo. Publicar lleva tres minutos y ninguna otra decisión habla de esa duración. La comprobación sigue marcando «distinto». ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a 60, porque lo escrito manda",
+        "Cambiar lo esperado a 20 y anotar qué pedido lo autoriza",
+        "Dejarlo así: ya se sabe por qué avisa"
+      ],
+      "correcta": 1,
+      "explicacion": "Cambiar lo esperado. Pasa las cuatro preguntas, así que la decisión nueva es 20. El error más probable es el tercero. Un aviso que siempre está y que todos saben por qué acaba escondiendo al próximo, que se le va a parecer. Volver a 60 cortaría algo que se pidió y que además es más seguro."
+    }
+  ]
+}

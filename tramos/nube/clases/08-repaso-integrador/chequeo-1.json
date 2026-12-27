@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Cada mes, un programa compara la nube de una mutual con lo decidido. Este mes dice «0 diferencias». Al abrir la carpeta ves que el archivo con los permisos no llegó, y que el programa saltea lo que no encuentra. ¿Qué escribís en el informe del mes?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no hay diferencias: el programa no encontró ninguna",
+        "Que los permisos no se comprobaron, y que hay que repetirlo",
+        "Que los permisos están mal, porque falta el archivo"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no se comprobaron. El programa no miró los permisos, así que no puede decir nada de ellos, ni a favor ni en contra. El error más probable es el primero: la frase es cierta y quien la lea va a entender que se miró todo. Además del informe, hay que arreglar el programa para que avise."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Para armar la columna «esperado», Bruno copia la configuración que la nube tiene hoy. Corre la comprobación y da todo igual. ¿Qué muestra ese resultado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la nube está como se decidió",
+        "Que la nube está bien, salvo lo que no sepa leer",
+        "Que la nube está igual a sí misma"
+      ],
+      "correcta": 2,
+      "explicacion": "Que está igual a sí misma. Si ya había un desvío, quedó escrito como lo esperado. El error más probable es el primero, porque el informe se ve idéntico al de una comprobación buena. Lo esperado sale de la decisión: quién tiene que poder qué, escrito antes de mirar. Esa copia puede servir más adelante, para ver qué cambió desde hoy."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una comprobación de permisos tiene doce filas, y las doce esperan «rechazado». Todas dan igual. Al otro día, el programa que hace las copias no puede guardar nada. ¿Qué le faltaba a la comprobación?",
+      "tipo": "opcion",
+      "opciones": [
+        "Filas de lo que tiene que andar",
+        "Más filas de lo que se tiene que rechazar",
+        "La salida «no lo pude comprobar»"
+      ],
+      "correcta": 0,
+      "explicacion": "Filas de lo que tiene que andar. Con un solo lado, una nube donde nadie puede nada pasa la prueba. El error más probable es el segundo: sumar más de lo mismo. La tercera salida hace falta siempre, y acá no habría cambiado nada: las doce filas se pudieron mirar."
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+{
+  "id": "nube/08",
+  "titulo": "Repaso integrador: una nube que se puede volver a comprobar",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una política: quién, qué, sobre qué y con qué condición. Es la clase 2, y acá se usa desde el comienzo.",
+    "Las decisiones de las clases 1 a 7: quién cuida qué, permisos justos, credenciales que vencen, archivos cerrados, límites de un contenedor y registro. Si te falta alguna, el caso trae escrito lo que se decidió.",
+    "Completar funciones cortas en Python: un `if`, un `for` sobre un diccionario y sumar filas a una lista.",
+    "Abrir una terminal, entrar en una carpeta y correr un programa de Python."
+  ],
+  "entender": [
+    "Por qué una comprobación tiene tres salidas y no dos, y qué pasa si falta la tercera.",
+    "Por qué un cambio puede estar bien, y por qué dos cambios que están bien por separado pueden abrir algo juntos.",
+    "Qué no puede ver una comprobación aunque termine sin diferencias."
+  ],
+  "construir": {
+    "que": "Un comando que compara una nube con lo decidido y no cambia nada; el informe de antes y el de después; la lista de cambios que se te escaparon, con el porqué; y una página con lo que queda en manos del proveedor.",
+    "comprobar": "El laboratorio prueba tu comando con ochenta nubes: sin cambios, con algún cambio o con un archivo menos; y revisa que la nube corregida cumpla lo decidido también con el bloqueo general apagado. Para saber si tu comando avisa cuando no pudo mirar, corré el caso con `registro.json` afuera: tiene que decir «no lo pude comprobar» y no terminar bien."
+  },
+  "objetivos": [
+    "Juntar las decisiones de varias clases en una comprobación que se pueda repetir, con tres resultados: igual, distinto y no lo pude comprobar.",
+    "Decidir si un cambio se queda o vuelve atrás, con el pedido escrito y con lo que rompe.",
+    "Encontrar qué abre la combinación de dos piezas que por separado parecen bien.",
+    "Ordenar los hallazgos por lo que dejan al alcance, corregirlos y volver a correr todo.",
+    "Decir qué no vio la comprobación, y qué hay que pedirle al proveedor."
+  ],
+  "minutos": 358,
+  "bibliografia": [
+    {
+      "ref": "owasp-iac",
+      "grupo": "base",
+      "para_que": "En inglés, «Deploy» y «Runtime»: por qué lo que no está anotado termina desviándose, y qué se mira después de aplicar un cambio. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "aws-publico",
+      "grupo": "base",
+      "para_que": "En inglés, el final de «Block public access settings»: el párrafo que dice que el bloqueo general no cambia las políticas ni las listas que ya había. Es la pieza de la lectura 2."
+    },
+    {
+      "ref": "ms-responsabilidad",
+      "grupo": "base",
+      "para_que": "«División de responsabilidad», para la página de la parte 6: qué le queda al proveedor."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Está todo como lo dejamos» (8 min)",
+      "texto": "Caso ficticio. El 1 de marzo, la Red de Bibliotecas Populares Calafate comprobó su nube entera: permisos, credenciales, archivos, el contenedor del sitio y el registro. Todo estaba como se había decidido. Cinco semanas después, Celia Brizuela, que coordina, pregunta si sigue igual. Nahuel Ortiz, que se ocupa de los sistemas, contesta: «Sí, casi no tocamos nada. Y lo que tocamos lo aprobaste vos». ¿Qué le pedirías para poder confirmarlo? Nombrá tres cosas que compararías, y con qué. ¿Puede haber un problema aunque cada cambio esté aprobado? ¿Qué no ibas a poder saber ni mirando todo? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo decidido contra lo que hay (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Igual, distinto o no se pudo? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Un cambio no es una falla (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Se queda o vuelve? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Corregir en orden, y no creerle de más (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué va primero y qué no se vio? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Encontrar qué se movió (250 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/08-repaso-integrador",
+      "verifica": "labs/08-repaso-integrador/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del refugio (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación buscá el renglón que la sostiene. Si habla de un permiso, mirá la fecha del pedido. Si dice que algo está bien, fijate si se miró."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

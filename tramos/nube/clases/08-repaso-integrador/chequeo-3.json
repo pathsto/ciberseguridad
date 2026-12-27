@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En la biblioteca de semillas: A, el registro no anota las lecturas de la lista de socios; B, la credencial de copias dura 12 horas; C, cualquiera lee la lista de socios. Ninguna tiene pedido. ¿Cuál corregís primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "A, para poder ver quién entra mientras arreglás",
+        "C, porque hoy cualquiera de afuera llega a esos datos",
+        "B, porque una credencial larga puede copiarse"
+      ],
+      "correcta": 1,
+      "explicacion": "C. Es la única que hoy deja a alguien de afuera frente a datos de personas, y cerrarla lleva un minuto. El error más probable es A, que suena prudente: cada minuto que mirás quién entra, siguen entrando. Va enseguida después, porque sin registro no vas a saber qué pasa de ahí en más."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Después de corregir todo, la comprobación de la biblioteca de semillas da «0 distintas, 0 sin comprobar». ¿Cuál de estas frases se sostiene con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nadie de afuera leyó la lista de socios",
+        "La nube cumple todo lo que se decidió",
+        "Hoy, cada fila que tenemos coincide con lo que se decidió"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. El error más probable es la segunda: cambia «cada fila» por «todo», y puede haber decisiones que nadie pasó a una fila. La primera habla del pasado, y además las lecturas no se anotaban: no se puede saber."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En una escuela de danza se decidió que las personas entren con segundo factor. A alguien se le apagó, y la comprobación dio todo igual. ¿Qué conviene hacer además de volver a prenderlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sumar una fila que lo mire, y ver que avise si se apaga",
+        "Correr la comprobación más seguido",
+        "Pedirle al proveedor que avise si falta"
+      ],
+      "correcta": 0,
+      "explicacion": "Sumar la fila y probarla. No avisó porque nadie le había dicho que mirara eso. El error más probable es el segundo: una comprobación sin esa fila va a dar igual cien veces. La tercera puede ser útil si el proveedor lo ofrece, y mira algo que está en tu configuración y te toca a vos."
+    }
+  ]
+}
