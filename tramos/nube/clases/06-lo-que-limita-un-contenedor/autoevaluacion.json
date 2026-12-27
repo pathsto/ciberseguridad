@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un programa de una papelería corre con `--privileged`. La nota dice: «Hace falta para escuchar en el puerto 80». ¿Qué cambio resuelve lo que necesita y saca lo demás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Seguir con `--privileged`, y elegir otra cuenta",
+        "Que escuche en el 8080 y que Docker lo publique en el 80",
+        "Cambiarlo por `--network host`, que ya incluye el puerto 80"
+      ],
+      "correcta": 1,
+      "explicacion": "Que escuche en un puerto alto. Publicar un puerto es decirle a Docker que lo que llega al 80 de la máquina pase al 8080 del contenedor, y no pide ningún poder adentro. El modo privilegiado daba todos los dispositivos y todas las capabilities por un número de puerto. `host` saca otro límite: la red. Sumar solo la capability de los puertos bajos también habría sido mejor que `--privileged`."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En la máquina de un club, una base de datos escucha en `127.0.0.1` y no pide contraseña, «porque desde afuera no se llega». Al lado hay un contenedor con otra cuenta, sin capabilities, sin montajes, con topes y con `NetworkMode` en `host`. ¿Llega a la base?",
+      "tipo": "opcion",
+      "opciones": [
+        "No, porque no tiene capabilities",
+        "No, porque la base no está en el contenedor",
+        "Sí, porque usa la red de la máquina"
+      ],
+      "correcta": 2,
+      "explicacion": "Sí. Con `host`, `127.0.0.1` es el de la máquina, y conectarse no pide ningún poder. Los demás recortes están bien y limitan otras cosas. El error más probable es contar cuántas opciones buenas hay, en vez de mirar qué deja abierto la que falta. Se arregla dándole su propia red, y una contraseña a la base."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un instituto corre en una máquina virtual chica el código que escribe un agente. Adentro dejó una clave que permite borrar las copias de seguridad de la nube. ¿Qué cambio protege las copias?",
+      "tipo": "opcion",
+      "opciones": [
+        "Borrar la máquina virtual después de cada corrida",
+        "Sacar la clave, que el código no necesita",
+        "Sacarle las capabilities al código, adentro de la máquina virtual"
+      ],
+      "correcta": 1,
+      "explicacion": "Sacar la clave. Usarla no rompe ninguna separación: el código la lee y pide el borrado por internet, como cualquiera que la tenga. Borrar la máquina virtual limpia lo que quedó adentro, y las copias ya no están. Las capabilities son poderes sobre el kernel, y la clave vale afuera. Las otras dos opciones son buenas y resuelven otra cosa."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un proveedor de nube muestra un informe: sus centros de datos pasaron una auditoría. En la máquina virtual que contrataste, un contenedor tiene montada la carpeta `/etc`, con escritura. ¿Qué dice el informe sobre eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está cubierto, porque la máquina está en un lugar auditado",
+        "Que el proveedor ya lo revisó y lo aceptó",
+        "Nada: habla de otra parte"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. El informe habla de los edificios y los equipos del proveedor. Cómo lanzaste tu contenedor es tuyo, y se ve con `docker inspect`. Un informe bueno sobre una parte no sirve de prueba para otra. Es el criterio de la clase 1 de este tramo: qué evidencia muestra qué."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un programa de revisión recorre 40 contenedores y contesta «sin hallazgos» en 38 y «no lo puedo evaluar» en 2. Alguien informa: «Ninguno de los 40 tiene problemas». ¿Qué corregís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que 38 pasan lo que el programa mira, y 2 quedaron sin revisar",
+        "Que 38 son seguros, y 2 tienen problemas",
+        "Nada: el programa no encontró ningún problema"
+      ],
+      "correcta": 0,
+      "explicacion": "Las dos partes. «Sin hallazgos» habla de los límites que mira el programa, y no de todo: una carpeta con datos de más no aparece. «No lo puedo evaluar» no es ni sí ni no: falta mirarlos de otra manera. La segunda opción lee ese resultado como un problema, y tampoco se sabe."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Una cooperativa de trabajo recibe planos por correo, de cualquiera. El programa «vista-previa» los abre y guarda una imagen de cada uno. Usa una biblioteca vieja que ya nadie mantiene. Se lanzó así: `User` vacío; `Binds` con `/srv/coop:/datos`, que tiene `planos/`, `vistas/` y `sueldos/`; `NetworkMode` en `bridge`, la red común de Docker, con salida a internet; `CapDrop` con `ALL`; `SecurityOpt` con `no-new-privileges`; `ReadonlyRootfs` verdadero; `Memory` de 512 MB, el doble de lo que usó. Escribí qué límites perdió, qué más tiene de más, qué queda al alcance, cómo lo dejarías y si alcanza con un contenedor. Al final, decí qué te haría cambiar de opinión.",
+      "respuesta_modelo": "Límite perdido: la cuenta, porque `User` está vacío y corre como root. De más: la carpeta entera, porque para su tarea necesita `planos/` y `vistas/`, y no `sueldos/`; y la salida a internet, que la tarea no nombra. Al alcance: un plano preparado para engañar a la biblioteca vieja puede leer y cambiar los sueldos, y mandarlos afuera. Lo dejaría con otra cuenta, `planos/` montada con `:ro`, `vistas/` con escritura, y sin red. No alcanza con un contenedor: abre archivos de cualquiera con una biblioteca sin arreglos, y una falla del kernel llegaría a la máquina donde están los sueldos. Lo pondría en una máquina virtual chica, con esos mismos recortes adentro. Cambiaría de opinión si los planos vinieran solo de la propia cooperativa y la biblioteca tuviera quien la mantenga.",
+      "explicacion": "El error más probable es ver tantos recortes buenos y darlo por bien: `CapDrop`, solo lectura y el tope están, y los sueldos siguen montados. Otros dos: pasar a la máquina virtual y dejar la carpeta entera, y nombrar `bridge` como si fuera la red de la máquina. No lo es: lo que sobra es la salida a internet. También vale quedarse por ahora con el contenedor recortado, si escribís que aceptás el riesgo del kernel compartido y hasta cuándo."
+    }
+  ]
+}

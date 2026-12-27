@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una florería lanzó un contenedor sin ninguna opción: solo la imagen, que no dice con qué cuenta corre. Dicen: «No le dimos nada, así que está limitado al máximo». ¿Qué está mal?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que corre como root y sin tope de memoria",
+        "Que tiene el filtro de llamadas al sistema apagado",
+        "Nada: sin opciones, Docker pone todos los límites"
+      ],
+      "correcta": 0,
+      "explicacion": "Corre como root y sin tope. Son los dos límites que hay que pedir. El filtro es al revés: Docker lo pone solo, y se pierde si alguien lo apaga. El error más probable es buscar opciones peligrosas escritas y no mirar lo que falta."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un contenedor, `User` es `10001:0`, `CapAdd` está vacío, `NetworkMode` es `red-vivero` y `Memory` es `134217728`. ¿Qué límite de la tabla perdió?",
+      "tipo": "opcion",
+      "opciones": [
+        "La cuenta, porque dice 0",
+        "La red, porque no usa `none`",
+        "Ninguno, con lo que muestran esos campos"
+      ],
+      "correcta": 2,
+      "explicacion": "Ninguno. La cuenta es lo que va antes de los dos puntos: 10001. El 0 de después es el grupo, que conviene cambiar también, y no convierte al programa en root. Una red con nombre propio no es la de la máquina: esa se llama `host`. Y hay un tope de memoria, de 128 MB. Faltaría mirar los campos que el enunciado no muestra."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Encontrás un contenedor con `NetworkMode` en `host`. ¿Qué podés afirmar con ese dato?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien ya entró a otro programa de la máquina",
+        "Que puede llegar a lo que escucha en la máquina",
+        "Que puede leer los archivos de la máquina"
+      ],
+      "correcta": 1,
+      "explicacion": "Que puede llegar a lo que escucha en la máquina. La configuración dice qué queda al alcance, y no qué pasó: para eso hacen falta registros. Los archivos son otro límite, y dependen de qué se monta. Cada campo habla de una sola cosa."
+    }
+  ]
+}
