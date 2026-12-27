@@ -1,0 +1,32 @@
+{
+  "original": "b5d265bb681a",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A library uses a model that sorts enquiries by topic. It runs on a computer that only one person can get into. Every week it is trained again with the public’s enquiries, and each person chooses the topic of their own. Can someone from outside change what the model learns?",
+      "opciones": [
+        "No, because for that they would have to get into the computer",
+        "Yes, by sending enquiries with the wrong topic",
+        "Only if they first get hold of the model’s internal numbers"
+      ],
+      "explicacion": "Yes: the public’s enquiries are the examples for the next training, and the label is chosen by whoever writes. The most common mistake is the first: protecting the computer and forgetting where the data comes in. The third asks for knowledge that is not needed: to change the examples it is enough to send them."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In March someone changes labels in a plant nursery’s data. The model is trained in April. In May, a customer gets a wrong answer because of that change. Which stage goes in the row for that threat?",
+      "opciones": [
+        "Use, because the mistake was seen in May",
+        "Storage, because the change waited until April",
+        "Training, because that is where the attacker acted"
+      ],
+      "explicacion": "Training. The row takes the place where they acted, because that is where it can be cut off. The most likely mistake is the first: writing down when it was noticed. Storage protects the file with the weights, which did not exist yet in March: what was changed was the data."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An optician’s model says whether a prescription is complete. Someone sends a very strange prescription and the model fails. Will it fail more with other people’s prescriptions?",
+      "opciones": [
+        "It depends on whether received prescriptions are added to the training",
+        "Yes, because the model learns from every prescription it receives",
+        "No, because a single prescription cannot change a model"
+      ],
+      "explicacion": "It depends on that, and the case does not say. The most common mistake is the second: believing that a model learns just by being used. It learns if someone trains it again with what it received. The third is right that one prescription usually weighs little, but it answers without looking at whether it goes into the data or not."
+    }
+  }
+}

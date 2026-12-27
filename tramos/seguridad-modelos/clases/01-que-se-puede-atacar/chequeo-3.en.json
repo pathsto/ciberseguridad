@@ -1,0 +1,32 @@
+{
+  "original": "4764ca826489",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A laundry’s model answers in one second, as always. Since yesterday it says “wool” for every garment, because someone changed its file. What broke first?",
+      "opciones": [
+        "That it works, because it is no longer any use",
+        "That it keeps private things private, because someone reached the file",
+        "That it is right, because it answers in time and wrongly"
+      ],
+      "explicacion": "That it is right. It answers when it is asked; what is wrong is the answer. The first mistake is the most common: “it is no use” is a consequence, and with that idea every threat would end up in the same row. The second may happen as well, if whoever got in read something, but the case describes a change, not a copy."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A model decides whether a lost umbrella belongs to the person claiming it, and a program opens the locker on its own. Sometimes it gets it wrong. Which change avoids most of the wrong handovers even if the model keeps failing just the same?",
+      "opciones": [
+        "Having a person compare the umbrella with the claim before opening",
+        "Training it with more umbrellas and measuring it again",
+        "Not showing on the screen how confident it was"
+      ],
+      "explicacion": "The person who compares: they are around the model and cut off the harm even if the answer comes out wrong. Training again may help, but it changes how much it fails, and the question asks for it to keep failing just the same. Hiding the confidence takes information away from an attacker and stops no handover."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A model sorts tree leaves into twelve species. The data and the weights are published. Someone writes down the threat “copying the model by asking enough questions”. What do you do with that row?",
+      "opciones": [
+        "I keep it, because anyone can send it questions",
+        "I rule it out: it is already public, so there is nothing to lose",
+        "I rule it out, because few people would go to that trouble"
+      ],
+      "explicacion": "It is ruled out because one of the two conditions is missing: something to lose. The first looks only at whether it can be done. The third reaches the same place with a reason that is not enough: unlikely puts threats in order, it does not delete them. Compare the one about the stamp club: there it stays, because anyone can ask as many times as they like and the club does not publish the model or want it copied."
+    }
+  }
+}

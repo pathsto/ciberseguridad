@@ -1,0 +1,32 @@
+{
+  "original": "3e7e1eb64a05",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A model gets right every example it was trained with and fails half of other very similar ones it never saw. What can be said?",
+      "opciones": [
+        "That it memorised many of its examples and generalises badly",
+        "That it learned well, and the new cases are badly chosen",
+        "That it needed more training time with those examples"
+      ],
+      "explicacion": "That it memorised and generalises badly, as in How AI models work. Getting right what it has already seen does not show that it learned something useful for other cases. The second blames the new cases with no evidence. The third would go the wrong way: it no longer fails on the examples it saw. Today it matters for another reason: what a model memorises can also be taken out of it."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A bakery publishes a program and its hash on the same page. Someone who manages to change that page replaces the program. What does it show if the hash matches?",
+      "opciones": [
+        "That the program is the one the bakery made",
+        "That the program and the hash on the page correspond",
+        "That nobody has changed the page since it was published"
+      ],
+      "explicacion": "Only that one corresponds to the other. As in Applied cryptography, whoever can change the program can also change the hash next to it. The other two need something more: a hash obtained by another route or a signature. Today it will come back with a model’s file."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A neighbourhood swimming pool writes down its risks. Someone writes: “A hacker could attack us”. What is it missing to be useful?",
+      "opciones": [
+        "The name of the program they would use to get in",
+        "An estimate of how many attacks other pools have had",
+        "What they want, which asset is at stake and what they can touch"
+      ],
+      "explicacion": "What they want, what is at stake and what they can touch, as in Introduction to security. Without that you do not know what to protect. The program can change and the threat stay the same. How many attacks there were helps to put things in order, but first you need to know what you are talking about. Today you will write the same for a model."
+    }
+  }
+}
