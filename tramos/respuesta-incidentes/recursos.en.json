@@ -118,8 +118,8 @@
       "por_que": "Class 5. Read: log_message, which writes the machine’s local time on each line of dpkg.log. It is Debian 13’s version. Link only."
     },
     "fat-en": {
-      "titulo": "Design of the FAT file system",
-      "por_que": "Class 9. Read: “Directory entry”, with the table of the 32 bytes and the value 0xE5. It lets you read an entry by hand."
+      "titulo": "File Allocation Table",
+      "por_que": "Class 9. Read: “Directory entry”, with the table of the 32 bytes and the value 0xE5, and “Cluster values”. It lets you read an entry by hand."
     },
     "fat-es": {
       "titulo": "File allocation table (in Spanish)",
@@ -224,6 +224,18 @@
     "posix-mv": {
       "titulo": "mv, in the POSIX standard",
       "por_que": "Class 10. Read: what is duplicated when the destination is on another file system. The content and access dates are kept. Link only."
+    },
+    "xxd-man": {
+      "titulo": "xxd(1)",
+      "por_que": "Class 9. Read: the -s and -l options, which show the bytes of a file from a given place. Link only."
+    },
+    "sleuthkit-codigo": {
+      "titulo": "tsk/fs/fatfs_meta.c, Sleuth Kit 4.12.1",
+      "por_que": "Class 9. Read: fatfs_make_data_runs, which picks the clusters of a deleted file: it skips the ones in use, and if the first one is in use it returns that one alone. It is Debian 13’s version. Link only."
+    },
+    "fstrim-man": {
+      "titulo": "fstrim(8)",
+      "por_que": "Class 9. Read: the description. It discards the blocks the file system doesn’t use, for example on an SSD. Link only."
     }
   }
 }

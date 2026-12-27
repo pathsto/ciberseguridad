@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una cooperativa recuperan `_CTAS.TXT`. El hash coincide con el que figura en un correo de hace un mes, enviado con ese mismo archivo. ¿Qué se puede escribir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es igual al archivo de ese correo",
+        "Que nadie abrió el archivo en ese mes",
+        "Que lo borró quien recibió el correo"
+      ],
+      "correcta": 0,
+      "explicacion": "Que es igual al del correo. Eso es lo que compara un hash: dos contenidos. No dice quién lo abrió ni quién lo borró. Las otras dos opciones le piden al hash algo que no mira."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un club pregunta cuándo se borró su lista de precios. La entrada tiene creación, última escritura y último acceso. Uno de sus clusters lo ocupa hoy `RIFA.TXT`, creado el 9 de junio y escrito por última vez ese mismo día. ¿Qué se contesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 9 de junio: ese día se creó `RIFA.TXT`, que ocupó su lugar",
+        "La fecha de último acceso: borrar es lo último que se le hizo",
+        "No se sabe el día; con el reloj bien, a más tardar el 9 de junio"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no hay fecha exacta, y hasta dónde se puede acotar. `RIFA.TXT` no pudo ocupar ese lugar mientras era de la lista. La primera opción convierte un tope en una fecha: pudo borrarse un mes antes. La segunda le da a la fecha de acceso un trabajo que no hace."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una escribanía pide recuperar un documento borrado hace un año en una computadora con SSD que se usa todos los días. ¿Qué le decís antes de empezar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se recupera: borrar no limpia el contenido",
+        "Que se puede mirar qué quedó, y que puede no quedar nada",
+        "Que no vale la pena mirar: en una SSD no queda ningún rastro"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se mira, sin prometer. Un año de uso pisa mucho espacio libre, y una SSD puede descartar lo que ya no se usa. La primera opción convierte una regla general en una promesa. La tercera se va para el otro lado: puede quedar el nombre, un pedazo o una copia en otro lugar."
+    }
+  ]
+}

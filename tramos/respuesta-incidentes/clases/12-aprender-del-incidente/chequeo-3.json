@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una pinturería, alguien cambió precios con una sesión que quedó abierta en el mostrador. Lo vieron a la semana. ¿Qué propuesta cambia algún renglón de ese caso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedir contraseñas más largas a todo el personal",
+        "Recordar en cada reunión que la seguridad es de todos",
+        "Cerrar la sesión sola a los 5 minutos sin uso"
+      ],
+      "correcta": 2,
+      "explicacion": "Cerrar la sesión. Cambia el renglón en que alguien la encontró abierta, si habían pasado cinco minutos. Las contraseñas largas suenan más técnicas, y nadie adivinó ninguna: la sesión ya estaba abierta. El recordatorio no dice qué va a ser distinto en el mostrador."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un refugio de montaña quiere anotar el teléfono de su guía. La prueba dice: «En la hoja `contactos` hay un número para el guía». Hoy falla, porque la hoja se llama `telefonos`. ¿Qué hacés con la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "La dejo: hoy falla, que es lo que se pedía",
+        "La corrijo y la corro de nuevo antes de cambiar nada",
+        "Le cambio el nombre a la hoja, así pasa"
+      ],
+      "correcta": 1,
+      "explicacion": "La corrijo. Falla porque busca en otro lado, y no porque falte el número: puede que el número ya esté. Con la hoja bien escrita se ve si de verdad falta. Cambiar el nombre de la hoja para que la prueba pase arregla la prueba y no la carpeta."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En una planta de reciclado se guarda un archivo por día y quedan los 5 anteriores. Algo empezó el 8 y lo notaron el 16. ¿Qué archivos faltan de esos días?",
+      "tipo": "opcion",
+      "opciones": [
+        "Del 8 al 10",
+        "Del 8 al 11",
+        "Ninguno: quedan 5 días"
+      ],
+      "correcta": 0,
+      "explicacion": "Del 8 al 10. El 16 quedan los cinco anteriores, del 11 al 15, y el de ese día. Faltan tres. Quien contesta «del 8 al 11» cuenta el 16 como uno de los cinco. La tercera opción mira cuánto se guarda, sin compararlo con lo que tardó el aviso."
+    }
+  ]
+}

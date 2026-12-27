@@ -1,0 +1,94 @@
+{
+  "original": "6517a6241db2",
+  "titulo": "What is left of a deleted file",
+  "saber_antes": [
+    "Use a terminal: go into a folder, run a command and save its output to a file.",
+    "Edit a text file with columns separated by commas.",
+    "You don't need to know hexadecimal or to have done another class of this stage. What a hash is, what an image is and why you work on a copy are explained here."
+  ],
+  "entender": [
+    "Why the name, the metadata and the content of a file are lost separately, and what each one proves.",
+    "Why a recovered file can have the exact size, read well and not be the original.",
+    "Which questions a disk can't answer, even if everything is recovered."
+  ],
+  "construir": {
+    "que": "A short report on three files deleted from a floppy disk: what was left of each one, what you predicted before opening it and what can be claimed.",
+    "comprobar": "A program compares the hash of what you recovered with the one saved before deleting. Only one of the three files matches, although `icat` returns something for all three. You compare your sentences with the solution yourself. At the end, the hash of the image has to be the one from the start."
+  },
+  "objetivos": [
+    "Separate the name, the metadata and the content of a file, and say what each part proves.",
+    "Read the 32 bytes of a FAT12 entry by hand and take out the name, the size and the first cluster.",
+    "Predict what will be recovered according to which clusters another file uses today.",
+    "Check what was recovered against something from outside, and not by its size or because it reads well.",
+    "Write what can be claimed about each file, without saying who deleted it or that anyone read it."
+  ],
+  "bibliografia": {
+    "nist-forense": {
+      "para_que": "§§4.1.2 and 4.1.3. What happens to the content when a file is deleted, and what may remain in free space. It is read in part 1 of the practice."
+    },
+    "fat-en": {
+      "para_que": "The “Directory entry” table. What each byte of an entry holds and what `E5` means. Also part 1."
+    },
+    "fat-es": {
+      "para_que": "In Spanish, “Estructura” and “El directorio raíz”. The areas of the disk and what the table says about each cluster. In English it is optional: the readings of the class cover it."
+    },
+    "fls-man": {
+      "para_que": "The description. It lists the names in an image, deleted ones too."
+    },
+    "istat-man": {
+      "para_que": "The description and the `-z` option. It shows the metadata of an entry."
+    },
+    "icat-man": {
+      "para_que": "The description. It takes content out of the image by its number."
+    },
+    "xxd-man": {
+      "para_que": "The `-s` and `-l` options. It shows the bytes of a file from a given place."
+    },
+    "sleuthkit-codigo": {
+      "para_que": "The function `fatfs_make_data_runs`. It is where the choice of clusters `icat` makes with a deleted file comes from. You don't need to read it to do the class."
+    },
+    "fstrim-man": {
+      "para_que": "The description. How Linux tells an SSD which blocks it no longer uses."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The tournament list (8 min)",
+      "texto": "Fictional case. At a chess club, someone deleted the list of people signed up for the tournament from a USB stick. There is no other copy. Elsa, who organises it, went on using the stick for two days to move photos. Now Elsa hands it to you and asks: “Get it back, and tell me who deleted it”. What may be left of the list? What changed with those two days of use? If you find something, how would you know whether it is complete? What would you promise Elsa, and what wouldn't you? Answer without looking anything up and explain why. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (6 min)"
+    },
+    "lectura": {
+      "titulo": "Three parts, lost separately (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What deleting changes (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Who uses those clusters today (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Before opening (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What can be claimed about what came back (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "How far it goes (5 min)"
+    },
+    "practica": {
+      "titulo": "The studio's floppy disk (130 min)"
+    },
+    "error": {
+      "titulo": "The report on the floppy disk (20 min)",
+      "pista": "For each statement, look for which part it is about: the name, the metadata or the content. Then ask yourself whether that can be read in the image or whether someone filled it in."
+    },
+    "final": {
+      "titulo": "New cases (20 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (17 min)"
+    }
+  }
+}

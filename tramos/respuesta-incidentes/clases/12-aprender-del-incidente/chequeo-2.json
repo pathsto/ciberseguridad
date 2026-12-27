@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "De madrugada, una persona aprobó un pedido que resultó ser un engaño. Hay que decidir qué cambiar. ¿Qué pregunta trae más para cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "¿Por qué no lo miró con más cuidado?",
+        "¿Qué le mostraba la pantalla en ese momento?",
+        "¿Cuántas veces se le había explicado el riesgo?"
+      ],
+      "correcta": 1,
+      "explicacion": "Qué le mostraba la pantalla. La respuesta es un dato, y de un dato sale un cambio: mostrar lo que faltaba. La primera da por hecho que había algo para ver y pide una defensa. La tercera puede servir para otra cosa, y acá busca a quién culpar antes de saber qué se veía."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una lavandería, a las 11:00, Tomás borró unos archivos. A las 9:00 había llegado un correo que pedía no tocarlos. Lo leyeron a las 15:00. ¿Va ese correo en «se sabía a las 11:00»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: a las 11:00 ya estaba en la casilla",
+        "Sí, con una nota de que nadie lo había leído",
+        "No: se supo a las 15:00"
+      ],
+      "correcta": 2,
+      "explicacion": "No. Llegar y saberse son dos horas distintas. La segunda opción parece prudente, y mezcla lo que había con lo que se sabía, que es justo lo que se quiere separar. El dato no se pierde: va en «no se sabía», y ahí muestra algo para cambiar, que es quién lee esa casilla y cuándo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. ¿Cuál de estas frases sobre una compra equivocada **describe**?",
+      "tipo": "opcion",
+      "opciones": [
+        "El formulario mostraba el total, y no el proveedor",
+        "Quien compró confió demasiado en el formulario",
+        "El error fue no leer el formulario completo"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: dice qué había y qué no, y se puede ir a mirar. «Demasiado» compara con una medida que nadie escribió. La tercera nombra el error antes de saber si en el formulario había algo que leer."
+    }
+  ]
+}

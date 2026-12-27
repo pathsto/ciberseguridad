@@ -1,0 +1,32 @@
+{
+  "original": "6e5cb3c552ee",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a mutual society they copied all the files from a computer, folder by folder, to an external disk. Then they wiped the computer to use it again. Now they are looking for a document someone had deleted before that copy. Where can it be?",
+      "opciones": [
+        "On the external disk, along with all the other files",
+        "Not in that copy: that way you copy only what can be seen",
+        "On the external disk, if the hash of each file matches"
+      ],
+      "explicacion": "It isn't in that copy. Copying by folders brings what can be seen. Deleted files come in an image, which copies every byte, including the ones in free space. The hash says whether each copied file is the same as its original, and doesn't bring the ones nobody copied. Today you work with an image, and that is why there is something to look for."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. The content date of a file called `turnos.txt` is 4 May at 9:00. Rosa says she also changed it on the 2nd. What does that date say about the change on the 2nd?",
+      "opciones": [
+        "Nothing: it keeps only the last change",
+        "That it didn't happen: there would be another date",
+        "That Rosa got the day wrong"
+      ],
+      "explicacion": "Nothing. Each file has a single content date, and the change on the 4th overwrote the earlier one. The other two options take a missing trace as proof that it didn't happen. Today you are going to look for a date that doesn't even have a place to be stored."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A stationery shop restores a backup of its database. `integrity_check` answers `ok`. What is left to check before using it?",
+      "opciones": [
+        "That `integrity_check` answers the same again",
+        "Nothing: `ok` means the data is correct",
+        "That its data matches a printed list"
+      ],
+      "explicacion": "Comparing it with something from outside. `ok` says the database is well formed, and a wrong price also fits in a well-formed database. Repeating the check gives the same answer. Something similar happens today: a recovered file can read well and have the exact size without being the original."
+    }
+  }
+}
