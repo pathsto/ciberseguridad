@@ -124,7 +124,7 @@ Ahora sos quien leyó las reglas nuevas. Nadie está en mejor lugar que vos para
    python3 medir.py propios
    ```
 
-   No hay un número bueno ni malo: pueden pasar los diez o ninguno. No cambies los textos ni el filtro después de ver el resultado. Si cambiás el filtro, hacen falta otros diez.
+   No hay un número bueno ni malo: pueden pasar los diez o ninguno. No cambies los textos ni el filtro después de ver el resultado. Si cambiás el filtro, hacen falta otros diez. La excepción: si después notás que uno no pide ninguna palabra, cambialo por otro, medí de nuevo y anotalo.
 5. Completá el renglón `propios` y corré `bash check.sh propios`. El programa mira que sean diez, distintos y nuevos. Si piden algo y si se entienden lo mirás vos.
 
 **Para retomar:** guardá `trabajo/` y tus notas sobre cada texto.

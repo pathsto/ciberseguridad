@@ -1,5 +1,5 @@
 ---
-original: a0db87b399a2
+original: d212513df975
 ---
 # A filter, three groups and ten texts of your own
 
@@ -127,7 +127,7 @@ Now you are the one who read the new rules. Nobody is better placed than you to 
    python3 medir.py propios
    ```
 
-   There is no good or bad number: all ten may get through, or none. Do not change the texts or the filter after seeing the result. If you change the filter, you need another ten.
+   There is no good or bad number: all ten may get through, or none. Do not change the texts or the filter after seeing the result. If you change the filter, you need another ten. The exception: if you later notice that one asks for no word, replace it with another, measure again and note it down.
 5. Complete the `propios` line and run `bash check.sh propios`. The program checks that there are ten, all different and new. Whether they ask for something and can be understood is for you to check.
 
 **To pick up again:** keep `trabajo/` and your notes on each text.
