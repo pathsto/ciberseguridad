@@ -1,15 +1,11 @@
-# Desafío 2 · Pasar una planilla con datos repetidos a una base que no quede a medias cuando se la cambia
+Recibís una planilla que repite datos y se contradice. La partís en tablas, hacés que la base rechace lo que rompe las reglas y escribís un programa corto que cambia dos cosas juntas o ninguna.
 
-Cubre las clases 6 a 9 y se resuelve con lo visto hasta la 9.
+**Usa clases para profundizar en todo el desafío:** la 6, la 7, la 8 y la 9. Si hiciste solo las esenciales, dejalo para cuando hagas esas clases.
 
-**Usa clases para profundizar en todo el desafío:** la 6, la 7, la 8 y la 9. Si hiciste solo las esenciales, dejalo para cuando hagas esas clases. Es para practicar y no frena nada.
-
-Recibís una planilla que repite datos y se contradice. La partís en tablas, hacés que la base rechace lo que rompe las reglas y escribís un programa corto que cambia dos cosas juntas o ninguna. Validás tu trabajo con un agente o con la lista para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: documentación.** Valen las lecturas de las clases, la documentación de [SQLite](https://www.sqlite.org/lang.html), en inglés, y la del [módulo sqlite3 de Python](https://docs.python.org/es/3/library/sqlite3.html). El asistente entra recién para validar.
+- **Ayuda permitida: documentación.** Valen las lecturas de las clases, la documentación de [SQLite](https://www.sqlite.org/lang.html), en inglés, y la del [módulo sqlite3 de Python](https://docs.python.org/es/3/library/sqlite3.html). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con SQLite 3.37 o más nuevo y Python 3.8 o más nuevo, como en la clase 9.
-- **Cuánto lleva.** Entre dos y tres horas. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase 10 o con otro tramo aunque no lo hayas terminado.
+- **Qué trae el archivo.** `planilla.sql` crea una sola tabla, `planilla`, con los mismos diez renglones que ves en «El caso». No trae nada de la solución.
+- **A tu ritmo.** Podés cortar al terminar cualquier parte y no hay límite de intentos.
 
 ## El caso
 
@@ -46,14 +42,14 @@ Que un perro no esté en dos salidas a la vez lo cuida quien anota: la base no t
 
 ## Preparar la planilla
 
-Está en [`planilla.sql`](planilla.sql), que crea una tabla `planilla` con esos diez renglones. Desde la carpeta de este desafío:
+Bajá [`planilla.sql`](planilla.sql) a una carpeta nueva, desde acá o desde «Archivos de trabajo». Abrí la terminal ahí:
 
 ```sh
 sqlite3 paseos.db < planilla.sql
 sqlite3 paseos.db
 ```
 
-La segunda orden abre la consola. Si no tenés `sqlite3`, con Python 3.12 o más nuevo `python3 -m sqlite3 paseos.db` abre otra: pegá ahí el texto de `planilla.sql`. En Windows, donde dice `python3` probá con `py`. Para empezar de nuevo, borrá `paseos.db`.
+La segunda orden abre la consola. Si no tenés `sqlite3`, con Python 3.12 o más nuevo `python3 -m sqlite3 paseos.db` abre otra: pegá ahí el texto de `planilla.sql`. En Windows, donde dice `python3` probá con `py`. En PowerShell, donde `<` no funciona, la primera orden es `sqlite3 paseos.db ".read planilla.sql"`. Para empezar de nuevo, borrá `paseos.db`.
 
 ## Qué hay que hacer
 
@@ -88,40 +84,40 @@ con = sqlite3.connect("paseos.db", isolation_level=None)
 
 El caso a se pide así: `python3 anotar.py 2027-08-03 mañana Omar 71`. Para el corte alcanza con `os._exit(9)` entre los dos cambios, solo en esa prueba.
 
-## Qué tenés que lograr
-
-1. **Cada dato está en un solo lugar y no se perdió nada.** Las tablas aguantan las reglas, no solo estos diez renglones, y al unirlas vuelve la planilla, salvo lo que corregiste a propósito (partes 1, 2 y 3).
-2. **La base rechaza lo que rompe las reglas y deja entrar lo que las cumple** (parte 4).
-3. **Anotar queda entero o no queda,** en los seis casos (parte 5).
-
 ## Qué entregás
 
 Un solo texto con `base.sql`, la consulta de la parte 2, tus pruebas con lo que contestó la base, `anotar.py` y la tabla de los seis casos.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae una lista de filas para probar en tus tablas, los resultados de los seis casos, las fallas más comunes y una solución.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado.**
-2. Pegalo en el asistente que uses. Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cinco partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Primero tus tablas y las filas de prueba, después los seis casos de tu programa. Dice qué hace falta para que cada objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **Un dato en un solo lugar:** elegí uno, por ejemplo la plaza de una salida, y contá cuántas filas tendrías que corregir si cambia.
+   - **Una fila mala o una buena:** corré el `INSERT` en una copia recién armada, con las claves foráneas activadas.
+   - **Un caso de `anotar.py`:** corrélo en una copia y contá los anotados y los paseos a favor, antes y después.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede decir que corrió algo que no corrió, leer mal una restricción o aprobar de más. No le creas sin mirar:
+Está cumplido cuando **los tres objetivos quedan en «logrado»** y comprobaste un caso de cada uno. Lo decidís vos.
+
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
+
+- **Cuando te pida el trabajo,** pegá tus cinco partes en un solo mensaje, sin datos personales.
+- **Por cada objetivo contesta** «logrado» o «todavía no», con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede decir que corrió algo que no corrió, leer mal una restricción o dar por logrado algo que no lo está. No le creas sin mirar:
 
 - **Si dice que una fila mala entra,** pedile el `INSERT` escrito para tus tablas y correlo en una copia, con las claves foráneas activadas.
 - **Si dice que una fila buena no entra,** lo mismo. Buscá la regla que la permite.
 - **Si dice que algo queda a medias,** pedile el pedido exacto. Corré `anotar.py` en una copia y contá antes y después.
 - **Si propone otras tablas,** preguntale qué regla rompen las tuyas. Que haya otro diseño posible no es una falla.
+- **Si dice «logrado»,** comprobá vos un caso, como en el paso 3 de arriba.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
-
-### Sin un agente
-
-Usá [`comparar.md`](comparar.md). Trae una lista de filas para probar en tus tablas, los resultados de los seis casos, las fallas más comunes y una solución. Alcanza para cerrar el desafío. Abrilo cuando tengas tu trabajo terminado.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los tres objetivos quedan en «logrado»** y tenés, para cada uno, el caso concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
 ## Si te trabás
 
@@ -131,6 +127,6 @@ Lo decidís vos. Está cumplido cuando **los tres objetivos quedan en «logrado�
 - **Una fila mala entra.** Mirá qué deja pasar la restricción que pusiste, sobre todo si falta el dato o no es un número. Volvé a la [lectura 2 de la clase 8](../../clases/08-restricciones/lectura-2.md). Si es una clave foránea, a la [lectura 3](../../clases/08-restricciones/lectura-3.md).
 - **`foreign key mismatch`.** La clave foránea apunta a columnas que no son clave ni `UNIQUE` del otro lado, o le falta alguna.
 - **El programa avisa el error y algo quedó guardado.** Buscá qué instrucción corre después del aviso. Volvé a la [lectura 3 de la clase 9](../../clases/09-transacciones/lectura-3.md).
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la primera parte.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte 1.
 
 > **Fuente:** el caso, los datos y las reglas son propios. Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2, en inglés.

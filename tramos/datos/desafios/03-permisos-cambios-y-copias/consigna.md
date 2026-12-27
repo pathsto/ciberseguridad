@@ -1,15 +1,10 @@
-# Desafío 3 · Revisar quién puede cambiar qué, reconstruir un cambio y recuperar los datos de una copia
+En un aeroclub alguien cambió de golpe la fecha de revisión de todos los planeadores. Revisás los permisos, reconstruís qué decía cada fecha, reparás la tabla sin perder el trabajo posterior y decidís si una copia sirve.
 
-Cubre las clases 13 a 15 y se resuelve con lo visto hasta la 15.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 13, y la 2 y la 3 usan la 15. Son para profundizar: podés saltearlas. Hacé la 4, la de la copia del jueves, que es la del objetivo 4. Te alcanza con `salidas.txt`.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 13, y la 2 y la 3 usan la 15. Son para profundizar: podés saltearlas. Hacé la 4, la de la copia del jueves. Validá con «esencial».
-
-En un aeroclub alguien cambió de golpe la fecha de revisión de todos los planeadores. Revisás los permisos, reconstruís qué decía cada fecha, reparás la tabla sin perder el trabajo posterior y decidís si una copia sirve. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de [PostgreSQL](https://www.postgresql.org/docs/17/ddl-priv.html) y de [SQLite](https://www.sqlite.org/lang.html), en inglés. El asistente entra recién para validar.
+- **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de [PostgreSQL](https://www.postgresql.org/docs/17/ddl-priv.html) y de [SQLite](https://www.sqlite.org/lang.html), en inglés. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** Las partes 1 y 4, leyendo salidas guardadas de PostgreSQL. Las partes 2 y 3, en SQLite. No hace falta una máquina virtual.
-- **Cuánto lleva.** Entre dos y tres horas. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase 16 o con el proyecto aunque no lo hayas terminado.
+- **A tu ritmo.** Podés cortar al terminar cualquier parte y no hay límite de intentos.
 
 ## El caso
 
@@ -41,14 +36,14 @@ Hoy es **viernes 15 de octubre de 2027**. Todas las noches a las 23 se hace una 
 - [`datos.sql`](datos.sql): para SQLite. Trae `planeadores` como está hoy, `cambios` desde el lunes a la noche y lo que dio restaurar las copias del lunes, el martes y el miércoles: `copia_lunes`, `copia_martes` y `copia_miercoles`.
 - [`postgres.sql`](postgres.sql): **optativo**. Si tenés la máquina virtual de la clase 13, arma la base para probar tus permisos. Al comienzo dice cómo usarlo y cómo borrarlo.
 
-Desde la carpeta de este desafío:
+Para las partes 2 y 3, bajá `datos.sql` a una carpeta nueva, desde acá o desde «Archivos de trabajo», y abrí la terminal ahí:
 
 ```sh
 sqlite3 aeroclub.db < datos.sql
 sqlite3 -box -nullvalue NULL aeroclub.db
 ```
 
-La segunda orden abre la consola. Si no tenés `sqlite3`, con Python 3.12 o más nuevo `python3 -m sqlite3 aeroclub.db` abre otra: pegá ahí el texto de `datos.sql`. En Windows, donde dice `python3` probá con `py`. Para empezar de nuevo, borrá `aeroclub.db`.
+La segunda orden abre la consola. Si no tenés `sqlite3`, con Python 3.12 o más nuevo `python3 -m sqlite3 aeroclub.db` abre otra: pegá ahí el texto de `datos.sql`. En Windows, donde dice `python3` probá con `py`. En PowerShell, donde `<` no funciona, la primera orden es `sqlite3 aeroclub.db ".read datos.sql"`. Para empezar de nuevo, borrá `aeroclub.db`.
 
 ## Qué hay que hacer
 
@@ -82,41 +77,41 @@ Escribí `reparar.sql`, que deja `planeadores` así y termina entero o no cambia
 - dos cosas del trabajo de todos los días que dejarían de andar o de quedar registradas;
 - cómo harías la copia y qué comprobarías después de restaurarla.
 
-## Qué tenés que lograr
-
-1. **Los permisos quedan justos.** Están todas las diferencias, las órdenes las corrigen sin romper lo que cada rol necesita, y cada una tiene un intento que la muestra (parte 1).
-2. **El cambio está reconstruido.** Cada fecha sale de evidencia que se puede volver a mirar, y no afirmás más de lo que esa evidencia dice (parte 2).
-3. **La reparación recupera sin perder.** La tabla queda como piden las tres reglas y sabés qué habría pasado con la copia entera (parte 3).
-4. **La copia del jueves está bien juzgada.** Decís qué trae, qué le falta y cómo hacer una que alcance (parte 4).
-
 ## Qué entregás
 
-Un solo texto con las cuatro partes, las órdenes, las consultas y sus resultados.
+Un solo texto con las cuatro partes, las órdenes, las consultas y sus resultados. En la versión esencial, solo la parte 4.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae las diferencias, las órdenes, la tabla final y cómo decidir si tus explicaciones alcanzan.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Va en el mismo orden que la consigna y dice qué hace falta para que cada objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **Un permiso:** buscá la letra, el rol y la columna en la sección A de `salidas.txt`.
+   - **Una fecha:** buscá la anotación por su `id` y la fila de la copia en tu base.
+   - **Tu reparación:** corré `reparar.sql` en una base recién cargada y mirá las siete filas.
+   - **Algo que falta en la copia del jueves:** compará las listas de las dos bases en la sección C.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede leer mal un permiso, decir que probó algo en PostgreSQL sin tenerlo o aprobar de más. No le creas sin mirar:
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuenta solo el objetivo 4. Lo decidís vos.
+
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
+
+- **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
+- **Cuando te pida el trabajo,** pegá tus cuatro partes en un solo mensaje, sin datos personales. En la esencial, solo la parte 4.
+- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede leer mal un permiso, decir que probó algo en PostgreSQL sin tenerlo o dar por logrado algo que no lo está. No le creas sin mirar:
 
 - **Si discute un permiso,** pedile la letra, el rol y la columna de la salida donde está. Buscala vos en la sección A.
 - **Si discute una fecha,** pedile el `id` de la anotación y la fila de la copia. Buscalas en tu base.
 - **Si dice que tu reparación deja algo mal,** corré tu archivo en una base recién cargada y mirá esa matrícula.
 - **Si dice «logrado» en la parte 1,** pedile qué orden tuya arregla cada diferencia.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
-
-### Sin un agente
-
-Usá [`comparar.md`](comparar.md). Trae las diferencias, las órdenes, la tabla final y cómo decidir si tus explicaciones alcanzan. Alcanza para cerrar el desafío. Abrilo cuando tengas tu trabajo terminado.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
 ## Si te trabás
 
@@ -126,6 +121,6 @@ Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «lograd
 - **Una fecha del registro no está en la copia del martes.** Fijate si hay una anotación entre la copia y el cambio masivo. Volvé a la [lectura 1 de la clase 15](../../clases/15-registros-de-auditoria/lectura-1.md).
 - **Ninguna anotación explica la diferencia.** Puede que sea eso lo que hay que decir. Volvé a la [lectura 3 de la clase 15](../../clases/15-registros-de-auditoria/lectura-3.md).
 - **En la parte 4 parece que está todo bien.** Leé la única línea con `ERROR` y compará qué hay en cada base. Volvé a la [lectura 2 de la clase 14](../../clases/14-copias-que-se-restauran/lectura-2.md).
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la primera parte.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte que estás haciendo.
 
 > **Fuente:** el caso, los datos y las tablas son propios. Las letras de los permisos y el uso de `GRANT` y `REVOKE`, del [§5.8](https://www.postgresql.org/docs/17/ddl-priv.html) de la documentación de PostgreSQL 17, en inglés, © The PostgreSQL Global Development Group, [PostgreSQL License](https://www.postgresql.org/about/licence/). Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2, en inglés.

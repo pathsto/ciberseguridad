@@ -1,19 +1,15 @@
 ---
-original: 9460b758510a
+original: 6a541e94604d
 ---
 
-# Challenge 2 · Turn a spreadsheet with repeated data into a database that is not left half done when it is changed
+You get a spreadsheet that repeats data and contradicts itself. You split it into tables, make the database reject what breaks the rules and write a short program that changes two things together or neither.
 
-It covers classes 6 to 9 and can be solved with what you have seen up to class 9.
+**The whole challenge uses classes to go deeper:** 6, 7, 8 and 9. If you did only the essential classes, leave it until you do those.
 
-**The whole challenge uses classes to go deeper:** 6, 7, 8 and 9. If you did only the essential classes, leave it until you do those. It is for practice and does not hold anything up.
-
-You get a spreadsheet that repeats data and contradicts itself. You split it into tables, make the database reject what breaks the rules and write a short program that changes two things together or neither. You validate your work with an agent or with the list for comparing. You do not have to wait for anyone.
-
-- **Help allowed: documentation.** The class readings, the [SQLite](https://www.sqlite.org/lang.html) documentation and that of [Python’s sqlite3 module](https://docs.python.org/3/library/sqlite3.html) are fine. The assistant comes in only to validate.
+- **Help allowed: documentation.** The class readings, the [SQLite](https://www.sqlite.org/lang.html) documentation and that of [Python’s sqlite3 module](https://docs.python.org/3/library/sqlite3.html) are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On your computer, with SQLite 3.37 or newer and Python 3.8 or newer, as in class 9.
-- **How long it takes.** Between two and three hours. It is an estimate: we have not measured it yet. You can stop at the end of any part and there is no limit on attempts.
-- **It blocks nothing.** You can go on to class 10 or to another stage even if you have not finished it.
+- **What the file has.** `planilla.sql` creates a single table, `planilla` (spreadsheet), with the same ten rows you see in “The case”. It has nothing from the solution.
+- **At your own pace.** You can stop at the end of any part and there is no limit on attempts.
 
 ## The case
 
@@ -50,14 +46,14 @@ Whoever does the sign-ups makes sure a dog is not on two outings at once: the da
 
 ## Prepare the spreadsheet
 
-It is in [`planilla.sql`](planilla.sql), which creates a table called `planilla` (spreadsheet) with those ten rows. From this challenge’s folder:
+Download [`planilla.sql`](planilla.sql) to a new folder, from here or from “Working files”. Open the terminal there:
 
 ```sh
 sqlite3 paseos.db < planilla.sql
 sqlite3 paseos.db
 ```
 
-The second command opens the console. If you do not have `sqlite3`, with Python 3.12 or newer `python3 -m sqlite3 paseos.db` opens another one: paste the text of `planilla.sql` there. On Windows, where it says `python3` try `py`. To start again, delete `paseos.db`.
+The second command opens the console. If you do not have `sqlite3`, with Python 3.12 or newer `python3 -m sqlite3 paseos.db` opens another one: paste the text of `planilla.sql` there. On Windows, where it says `python3` try `py`. In PowerShell, where `<` does not work, the first command is `sqlite3 paseos.db ".read planilla.sql"`. To start again, delete `paseos.db`.
 
 ## What to do
 
@@ -92,40 +88,40 @@ con = sqlite3.connect("paseos.db", isolation_level=None)
 
 Case a is requested like this: `python3 anotar.py 2027-08-03 mañana Omar 71`. For the cut, `os._exit(9)` between the two changes is enough, only in that test.
 
-## What you have to achieve
-
-1. **Each fact is in one place only and nothing was lost.** The tables hold up under the rules, not only with these ten rows, and joining them brings the spreadsheet back, except for what you corrected on purpose (parts 1, 2 and 3).
-2. **The database rejects what breaks the rules and lets in what follows them** (part 4).
-3. **A sign-up is made entirely or not at all,** in all six cases (part 5).
-
 ## What you hand in
 
 A single text with `base.sql`, the query from part 2, your tests with what the database answered, `anotar.py` and the table of the six cases.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has a list of rows to try on your tables, the results of the six cases, the most common faults and a solution.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished.**
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste your five parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** First your tables and the test rows, then the six cases of your program. It says what each objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **A fact in one place only:** choose one, for example the park of an outing, and count how many rows you would have to correct if it changes.
+   - **A bad row or a good one:** run the `INSERT` on a freshly built copy, with foreign keys turned on.
+   - **A case of `anotar.py`:** run it on a copy and count the sign-ups and the prepaid walks, before and after.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can say it ran something it did not run, misread a constraint or approve too much. Do not believe it without looking:
+It is complete when **all three objectives are “achieved”** and you have checked one case for each. You decide.
+
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has results inside, and before you open the solution. A free one will do.
+
+- **When it asks for your work,** paste your five parts in a single message, without personal data.
+- **For each objective it answers** “achieved” or “not yet”, with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can say it ran something it did not run, misread a constraint or call something achieved when it is not. Do not believe it without looking:
 
 - **If it says a bad row gets in,** ask for the `INSERT` written for your tables and run it on a copy, with foreign keys turned on.
 - **If it says a good row does not get in,** do the same. Look for the rule that allows it.
 - **If it says something is left half done,** ask for the exact request. Run `anotar.py` on a copy and count before and after.
 - **If it proposes other tables,** ask which rule yours break. That another design is possible is not a fault.
-- If it does not match what the agent said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
-
-### Without an agent
-
-Use [`comparar.en.md`](comparar.en.md). It has a list of rows to try on your tables, the results of the six cases, the most common faults and a solution. It is enough to complete the challenge. Open it once your work is finished.
-
-## When it is complete
-
-You decide. It is complete when **all three objectives are “achieved”** and, for each one, you have the specific case that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again.
+- **If it says “achieved”,** check one case yourself, as in step 3 above.
+- If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
 ## If you get stuck
 
@@ -135,6 +131,6 @@ You decide. It is complete when **all three objectives are “achieved”** and,
 - **A bad row gets in.** Look at what the constraint you wrote lets through, above all if the value is missing or is not a number. Go back to [reading 2 of class 8](../../clases/08-restricciones/lectura-2.en.md). If it is a foreign key, to [reading 3](../../clases/08-restricciones/lectura-3.en.md).
 - **`foreign key mismatch`.** The foreign key points to columns that are not a key or `UNIQUE` on the other side, or one of them is missing.
 - **The program reports the error and something was saved.** Look for which statement runs after the message. Go back to [reading 3 of class 9](../../clases/09-transacciones/lectura-3.en.md).
-- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open `comparar.en.md` and read only the first part.
+- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open “Compare your solution” and read only part 1.
 
 > **Source:** the case, the data and the rules are our own. That a model can present something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2.
