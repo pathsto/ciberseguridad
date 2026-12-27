@@ -1,0 +1,32 @@
+{
+  "original": "0f22248927fa",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A radio station's model reads the audience's requests and says which programme to send them to. Six months ago it was checked and worked well. Since then, nobody has changed the model's file. Can it be doing worse today?",
+      "opciones": [
+        "No: if the file is the same, it answers the same and gets the same right",
+        "Yes: what people ask for, or which answer is right, may have changed",
+        "Yes: a model wears out with every request it answers"
+      ],
+      "explicacion": "Yes, because of what changed outside. With the same request it answers the same, and there the first option is partly right. But being right depends on two other things: which requests come in and which programme is the right one today. If a programme changed its subject, the usual answer becomes wrong. The third describes something that does not happen: answering does not modify the file."
+    },
+    "c1-2": {
+      "enunciado": "In the baseline, one word is 50% of the total, another 30% and another 20%. This week they are 30%, 20% and 30%, and a new one appears with 20%. What is the distance?",
+      "opciones": [
+        "0.20",
+        "0.60",
+        "0.30"
+      ],
+      "explicacion": "0.30. The differences are 20, 10, 10 and 20: they add up to 60, and half is 30%. If you got 0.60, you did not divide by two. If you got 0.20, you took only the largest difference. The new word counts with its whole share, because in the baseline it was zero."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. The radio station wants to choose its baseline. Which one is most useful?",
+      "opciones": [
+        "The four weeks in which the model was checked and worked well",
+        "The previous week, whichever it is: it changes every Monday",
+        "All the weeks there are, including the one you want to look at"
+      ],
+      "explicacion": "The first: it is a starting point known to be good. If the baseline is always the previous week, a slow change, little by little, is never noticed: each week looks like the one next to it. If the week you are looking at is inside the baseline, the baseline looks like it and the distance comes out smaller."
+    }
+  }
+}

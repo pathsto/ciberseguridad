@@ -1,0 +1,32 @@
+{
+  "original": "604c9fb989cc",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "The removals company's version 3: distance 0.08, with the threshold at 0.15; 11 failures in 50, with the threshold at 7; version 2, with the same 50, fails on 3. What do you do today?",
+      "opciones": [
+        "Roll back to version 2, and read the 11 failures to look for the cause",
+        "Carry on with version 3, because the words did not go past the threshold",
+        "Switch everything off, because the sample went past its threshold"
+      ],
+      "explicacion": "Roll back to version 2. The sample raised an alert, and the previous version gets those same requests right: it is exactly the case in which rolling back helps. The words raising no alert is to be expected, because the requests did not change: the model did. “Bad luck” is not enough of an answer, because the threshold was written down beforehand so as not to argue about it now. Switching off is for when no version works."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A zoo wants to know how often the model that sorts its enquiries fails. Which enquiries does it label each week?",
+      "opciones": [
+        "The ones that brought a complaint: that is where the failures are",
+        "The first 40 on Monday, which are the easiest to gather",
+        "40 drawn at random from all of the week's"
+      ],
+      "explicacion": "The ones drawn at random. Only then do the 40 speak for the whole week. With the ones that brought a complaint, the rate comes out very high and says nothing about those nobody complained about. They are still worth reading, separately, to look for causes. Monday's may be different: perhaps that day people ask about Sunday's visit."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. To compare each week's words, a veterinary clinic keeps every message for ever, with the name and the phone number. What do you change?",
+      "opciones": [
+        "Delete the names and phone numbers from their columns, and keep the messages",
+        "Keep how many times each word appears per week, with the rare ones together",
+        "Keep everything in a folder with a password, in case it is needed later"
+      ],
+      "explicacion": "Keep the counts: the distance comes out the same and no message is left. The first helps halfway, because many people write their name or phone number inside the message. The password protects what is kept better, and still keeps something this measure does not use. If a sample is labelled, the text of those messages is needed, and for a while."
+    }
+  }
+}

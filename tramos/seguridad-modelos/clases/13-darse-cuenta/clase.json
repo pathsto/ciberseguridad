@@ -1,0 +1,140 @@
+{
+  "id": "seguridad-modelos/13",
+  "titulo": "Darse cuenta de que un modelo empeora",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y cambiar un renglón de un programa corto en Python. Correr un comando en la terminal.",
+    "Saber qué dice un intervalo del 95 %, como en la clase 2 de este tramo. La clase lo recuerda con un ejemplo y el programa hace la cuenta.",
+    "Saber por qué la señal para volver atrás se escribe antes de mirar los datos, como en la clase 8 de este tramo. La clase lo recuerda."
+  ],
+  "entender": [
+    "Por qué un modelo que nadie tocó puede empezar a fallar.",
+    "Por qué un cambio en los mensajes no prueba que el modelo falle, y por qué unos mensajes iguales no prueban que ande bien.",
+    "Por qué volver a la versión anterior a veces no arregla nada."
+  ],
+  "construir": {
+    "que": "Una vigilancia para un modelo de juguete: una función que mide cuánto cambió cada semana, tres umbrales anotados antes de mirar, una lista de avisos con su evidencia y qué se hace, y una tabla de los datos que no hace falta guardar.",
+    "comprobar": "Corré el verificador: prueba tu función, mide de nuevo y compara con tus respuestas. Como referencia, dos semanas sin nada en común dan 1. Para ver un error, vigilá solo con las palabras y compará con la muestra: pueden avisar sin que se vean más fallas, y callar cuando las hay."
+  },
+  "objetivos": [
+    "Definir una línea de base y medir cuánto se aleja de ella cada semana, en palabras y en categorías.",
+    "Elegir umbrales con las primeras semanas y anotarlos antes de abrir las últimas.",
+    "Distinguir un falso aviso de una falla que las entradas no muestran, con una muestra etiquetada.",
+    "Decidir ante cada aviso si se revisa, se vuelve a la versión anterior o se apaga, y qué datos personales no hace falta guardar."
+  ],
+  "minutos": 260,
+  "bibliografia": [
+    {
+      "ref": "nist-monitoreo-ia",
+      "grupo": "base",
+      "para_que": "En inglés, solo enlace. De §3.2.1 sale la necesidad de una línea de base y de umbrales, y por qué faltan respuestas conocidas. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "d2l-cambio",
+      "grupo": "base",
+      "para_que": "En inglés, CC BY-SA 4.0. De §3.6.1 sale qué puede cambiar y por qué mirar solo las entradas no alcanza; de §3.6.4, por qué hacen falta ejemplos nuevos. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "wilson-nist",
+      "grupo": "base",
+      "para_que": "En inglés. De §7.2.4.1 sale la cuenta de los intervalos. No hace falta leerla para esta clase: el programa la hace."
+    },
+    {
+      "ref": "owasp-exchange-uso",
+      "grupo": "profundizar",
+      "para_que": "En inglés, CC0. El control MONITOR USE dice qué más conviene registrar cuando alguien puede estar atacando el modelo, y que ese registro tiene límites de privacidad."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El modelo que nadie tocó (6 min)",
+      "texto": "Caso ficticio. Una red de ludotecas usa un modelo que lee cada mensaje de su página y lo manda a una de cuatro bandejas: juegos, horarios, sala o arreglos. Lo probaron y andaba bien. Pasan tres meses sin que nadie toque el modelo. Alguien compara los mensajes de hoy con los del principio: la gente pregunta lo mismo, con las mismas palabras. «Entonces sigue andando bien», escribe. ¿Estás de acuerdo? ¿Qué podría haber pasado para que ahora falle? ¿Qué harías para darte cuenta? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Lo que cambió no fue el modelo (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué se movió? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un umbral antes de mirar (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Qué dice un aviso? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que las entradas no pueden mostrar (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Qué hacés hoy? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/13-darse-cuenta",
+      "verifica": "labs/13-darse-cuenta/check.sh",
+      "titulo": "Doce semanas y dos sorpresas (150 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El informe de las seis semanas (17 min)",
+      "pista": "Para cada afirmación, buscá en la tabla el dato que contesta esa misma pregunta: las palabras hablan de lo que llegó; las fallas, de las respuestas."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

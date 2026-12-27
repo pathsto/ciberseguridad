@@ -110,6 +110,7 @@
     {
       "numero": 13,
       "titulo": "Darse cuenta de que un modelo empeora",
+      "carpeta": "13-darse-cuenta",
       "practica": "Qué se aprende: un modelo que andaba bien puede empeorar porque cambió lo que recibe; ese cambio se llama drift. Mirar solo las entradas no alcanza: hacen falta casos con la respuesta conocida. Leer en inglés §3.2.1 de NIST AI 800-4 y §§3.6.1 y 3.6.4 de «Dive into Deep Learning». Con doce semanas de mensajes inventados y las respuestas del clasificador ya guardadas, definir una línea de base, comparar cada semana la frecuencia de palabras y categorías y elegir un umbral con las primeras semanas, sin mirar las últimas. Hay una semana en la que cambian los mensajes y el modelo sigue acertando, y otra en la que los mensajes parecen iguales y el modelo falla. Sumar una muestra semanal etiquetada y volver a decidir. Resultado: la lista de avisos con su evidencia, los falsos avisos, qué se hace ante cada uno (revisar, volver a la versión anterior o apagar) y qué datos personales no hace falta guardar. Se apoya en las clases 2 y 8."
     }
   ],
