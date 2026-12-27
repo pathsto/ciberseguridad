@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una fábrica de velas preguntan qué ingresos tuvo la cuenta Caja el lunes. El agente busca `cuenta = 'Caja'`. Da cero filas. El período está bien y la fuente, completa. En esa base, las cuentas se guardan en minúscula. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Contestás que no figura ninguno, porque la fuente está completa",
+        "Repetís la búsqueda con `caja`, antes de contestar",
+        "Subís el tope de filas y corrés la misma consulta"
+      ],
+      "correcta": 1,
+      "explicacion": "Repetirla con `caja`. En esta base, comparar `Caja` con `caja` no da igual, así que la consulta buscó una cuenta que no existe. El error más probable es el primero: la fuente está completa y el período está bien, y aun así se preguntó por otra cosa. El tope corta filas de más, no hace aparecer las que no coinciden."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un programa mira cuántas filas devuelve una consulta y con eso elige entre «con filas» y «sin filas». Un agente escribe `SELECT count(*) FROM ingresos WHERE equipo = 'horno-3'`. No hay ningún ingreso a ese equipo. ¿Qué dice el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Con filas», porque la cuenta vuelve en una fila",
+        "«Sin filas», porque la cuenta da cero",
+        "«Error», porque no hay nada que contar"
+      ],
+      "correcta": 0,
+      "explicacion": "«Con filas». `count(*)` devuelve siempre una fila, y acá esa fila dice 0. El error más probable es el segundo, que mira el número de adentro y no cuántas filas volvieron, que es lo que mira el programa. Por eso en la práctica las consultas listan y el programa cuenta."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una estación de esquí, un agente informa: «Hubo 6 ingresos fallidos anoche en la boletería». La consulta contesta bien la pregunta y dio esas 6 filas. La boletería perdió los registros de una hora de esa noche. ¿Cómo queda la frase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Igual: hubo filas, y los huecos importan cuando da cero",
+        "«No se sabe si hubo ingresos fallidos, porque faltan registros»",
+        "«Hubo al menos 6, y falta una hora de registros»"
+      ],
+      "correcta": 2,
+      "explicacion": "Al menos 6. Esas seis están registradas y no se pierden por el hueco; lo que no se sabe es si hubo más. El error más probable es el primero: el hueco no solo afecta a los ceros. El segundo tira datos que sí están."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una terminal de ferris, un agente que consulta ingresos necesita saber quién estaba de turno. Eso está en la tabla `turnos`, que no está permitida y que solo tiene nombre, puesto y horario. Quien decide aprueba que lo sepa. ¿Qué cambiás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacar el autorizador, porque la base ya está en solo lectura",
+        "Agregar `turnos` a la lista de tablas permitidas",
+        "Contestar «ignorar» en lugar de rechazar, para esa tabla"
+      ],
+      "correcta": 1,
+      "explicacion": "Agregar esa tabla a la lista. Se amplía lo que se aprobó y nada más. El error más probable es el primero: funciona, y de paso abre todas las otras tablas. Con «ignorar» la consulta corre, pero los nombres vuelven vacíos."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En un club de esgrima preguntan qué equipos no tuvieron ningún ingreso en la semana. El agente escribe `SELECT equipo FROM equipos WHERE equipo NOT IN (SELECT equipo FROM ingresos)`. Da cero filas, y sabés de dos equipos que estuvieron apagados todo el mes. La tabla `ingresos` solo tiene esa semana. ¿Qué buscás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un ingreso con el equipo vacío",
+        "Un equipo con dos filas en `equipos`",
+        "Un ingreso repetido de otro equipo"
+      ],
+      "correcta": 0,
+      "explicacion": "Un ingreso con el equipo en `NULL`. Como en la clase 3 de Datos y bases de datos, si la lista de `NOT IN` tiene un vacío, la comparación nunca es verdadera y no sale ninguna fila. El error más probable es el segundo: una fila repetida en `equipos` haría salir filas de más. Un ingreso repetido no cambia si un equipo está o no en la lista."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un tren turístico está tres horas atrás de UTC. Preguntan: ¿qué cuentas distintas bajaron `horarios.xlsx` el jueves 10 de 9:00 a 12:00? El agente pide de 12:00 a 15:00 en UTC y escribe `SELECT cuenta FROM descargas WHERE archivo = 'horarios.xlsx' AND hora >= :desde AND hora < :hasta`. Descargas de ese archivo, en UTC: 12:00:00, `anden`; 12:40, `boleteria`; 13:15, `anden`; 14:20, `taller`; 14:59, `boleteria`; 15:00:00, `gerencia`. El servidor no guardó nada de 13:45 a 14:05. El programa contesta: «Filas: 5». Decí si la consulta contesta la pregunta y por qué, cuál es la cuenta a mano, qué corregís, qué final corresponde y qué frase le das a quien preguntó.",
+      "respuesta_modelo": "No la contesta: lista descargas, no cuentas, y `anden` y `boleteria` salen dos veces. A mano son 3: `anden`, `boleteria` y `taller`. `gerencia` queda afuera, porque el período no incluye las 15:00. El período está bien pasado a UTC. Se corrige con `SELECT DISTINCT cuenta`. El final es «con filas», en una fuente con huecos. Frase: «Busqué cuentas distintas que bajaron `horarios.xlsx` en las descargas del servidor, el jueves 10 de 12:00 a 15:00 UTC, de 9:00 a 12:00 en el tren. Al menos 3 filas: `anden`, `boleteria` y `taller`. De 13:45 a 14:05 UTC no hay registros».",
+      "explicacion": "El error más probable es dar por buena la consulta porque el período está bien: hay que mirar los cuatro puntos, y acá falla qué es una fila. También es fácil escribir «3» sin el hueco. Sirve otra forma de sacar los repetidos, como `GROUP BY cuenta`. Tu frase puede tener otras palabras, y las horas pueden ir en UTC o en las del tren, si dice cuáles son."
+    }
+  ]
+}

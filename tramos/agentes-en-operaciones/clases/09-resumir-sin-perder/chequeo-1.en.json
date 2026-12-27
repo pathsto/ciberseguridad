@@ -1,0 +1,32 @@
+{
+  "original": "c28e52751cfc",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a toy factory, an agent sums up the night’s records in six sentences. You check all six and they’re true. What do you still need to know before deciding with that summary?",
+      "opciones": [
+        "Nothing else: if all six are true, the summary is faithful to the night",
+        "Whether something was left out that would change the decision",
+        "Whether another agent would have written those same six sentences"
+      ],
+      "explicacion": "The second. A summary chooses, and what it leaves out brings no sentence to check. The most likely mistake is the first: everything being true is necessary and isn’t enough. Another agent that writes the same can leave out the same."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A rule says: “call the manager if the machine that lost its antivirus then downloaded a program”. The summary: “A machine in the office was left without antivirus at 20:00. At 21:30, a machine in the office downloaded a program”. There are four machines. What do you do?",
+      "opciones": [
+        "Call, because the summary says that machine downloaded a program",
+        "Don’t call, because the summary says they were different machines",
+        "Open the records, because the summary doesn’t say whether it’s the same machine"
+      ],
+      "explicacion": "Open the records. Both facts are there and the relationship between them is missing. The other two make the summary say something it doesn’t: neither that it’s the same one nor that they’re different. The most likely mistake is the first, because two sentences in a row seem to be about the same thing."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. The rule at a watch workshop: “call if the `visitas` (visitors) account changed a password”. Two summaries of the same night, both true. **A:** “There were 31 sign-ins on four machines, two backups finished and one password change”. **B:** “The visitas account changed a password at 03:10”. Which one works for deciding?",
+      "opciones": [
+        "B, because it says who changed the password, as the rule asks",
+        "A, because it tells more and gives a more complete idea of the night",
+        "Neither, because both left events out"
+      ],
+      "explicacion": "B. With that sentence you decide the same as with the records. A has more data and leaves out the one that matters: whose change it was. The most likely mistake is to take the long one as complete. Every summary leaves something out; the question is whether that changes the decision."
+    }
+  }
+}

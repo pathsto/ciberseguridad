@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un parque de aguas danzantes preguntan cuántas personas distintas entraron ayer. Un agente escribe una consulta, corre sin ningún error y da 212. ¿Qué se sabe por ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que entraron 212 personas, porque la base no avisó de ningún problema",
+        "Que la base pudo correrla; falta ver si contó personas y si fue ayer",
+        "Que el número está mal, porque lo escribió un agente"
+      ],
+      "correcta": 1,
+      "explicacion": "Que la base pudo correrla. El 212 puede ser de personas, de entradas repetidas o de otro día: la base no conoce la pregunta. El error más probable es el primero, tomar la falta de errores por una comprobación. El tercero se va para el otro lado: puede estar bien, y se sabe comparando con una cuenta a mano."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En un astillero, una consulta une los ingresos con la tabla de equipos para mostrar en qué galpón está cada uno. A mano hay 11 ingresos y la consulta da 14. El período está bien. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si algún equipo tiene más de una fila en la tabla de equipos",
+        "Si algún ingreso tiene vacío el nombre del equipo",
+        "Si la consulta tiene un `LIMIT` más grande que 11"
+      ],
+      "correcta": 0,
+      "explicacion": "Los equipos repetidos. Cada ingreso sale una vez por cada pareja que encuentra, y así sobran filas. El error más probable es el segundo: un vacío no encuentra pareja, y entonces faltarían. Un `LIMIT` puede cortar filas, nunca agregarlas."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una peña folclórica preguntan qué entradas se vendieron el sábado. La consulta del agente termina en `ORDER BY hora LIMIT 50` y da 50 filas. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "«El sábado se vendieron 50 entradas»",
+        "«La consulta falló, porque no puede dar un número tan redondo»",
+        "«Son las primeras 50 del sábado; falta ver si hubo más»"
+      ],
+      "correcta": 2,
+      "explicacion": "Las primeras 50, y no se sabe si hubo más. El error más probable es el primero: el número coincide con el límite, y eso es justo lo que se vería si hubiera 50 o si hubiera 500. La segunda opción sospecha bien y concluye de más: pueden haber sido 50."
+    }
+  ]
+}

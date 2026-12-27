@@ -1,0 +1,32 @@
+{
+  "original": "b06f9fbf49b6",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a racetrack, an agent queries a database opened in read-only mode. There’s no other limit. The database also holds the home addresses of the people who work there. The agent asks for them. What happens?",
+      "opciones": [
+        "It gives an error, because the mode protects the whole database",
+        "It reads them, because the mode only prevents changes",
+        "It reads them as blanks, because they aren’t part of its task"
+      ],
+      "explicacion": "It reads them. Read-only means nothing is changed, and the addresses can be read. The most likely mistake is the first, because “protecting the database” sounds like both things. To keep it from reading them you need the list of allowed tables."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The authorizer at a carpet factory refuses the table `sueldos` (salaries) and lets any other read through. Next week the table `sanciones` (disciplinary records) is added, which the agent mustn’t see. Which change also prevents the next case like this one?",
+      "opciones": [
+        "Writing which tables are allowed and refusing the others",
+        "Adding `sanciones` to the refused ones before creating it",
+        "Opening the database in read-only mode from that week on"
+      ],
+      "explicacion": "A list of what is allowed. That way any new table stays out until somebody adds it. The most likely mistake is the second: it solves `sanciones`, and the next table depends once again on somebody remembering. Read-only doesn’t prevent reading."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a winery, the authorizer doesn’t refuse the table `sueldos` (salaries): it answers that its columns should be ignored, and each piece of data appears as `NULL`. The agent asks who earns more than a certain amount. What problem does that bring?",
+      "opciones": [
+        "The agent ends up seeing the amounts, though out of order",
+        "The query gives an error that doesn’t name the table",
+        "The query gives zero rows, as if nobody earned that"
+      ],
+      "explicacion": "It gives zero rows and looks like an answer. A comparison with `NULL` isn’t true, so none gets through. The most likely mistake is the second, because you expect a limit to be noticed. The amounts are protected; what misleads is the result. Refusing the whole query leaves an error in plain sight."
+    }
+  }
+}

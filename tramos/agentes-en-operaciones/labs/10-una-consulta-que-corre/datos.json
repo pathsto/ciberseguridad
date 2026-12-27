@@ -1,0 +1,40 @@
+{
+"ingresos": [
+  {"id": 1, "hora": "2026-12-18T15:20:10Z", "equipo": "hotel-1", "cuenta": "recepcion", "origen": "10.7.1.11", "resultado": "correcto"},
+  {"id": 2, "hora": "2026-12-18T20:05:42Z", "equipo": "reservas", "cuenta": "recepcion", "origen": "10.7.1.11", "resultado": "correcto"},
+  {"id": 3, "hora": "2026-12-18T21:12:05Z", "equipo": "hotel-1", "cuenta": "recepcion", "origen": null, "resultado": "correcto"},
+  {"id": 4, "hora": "2026-12-18T21:30:44Z", "equipo": "reservas", "cuenta": "recepcion", "origen": "10.7.1.11", "resultado": "correcto"},
+  {"id": 5, "hora": "2026-12-18T22:04:19Z", "equipo": "bar-1", "cuenta": "bar", "origen": null, "resultado": "correcto"},
+  {"id": 6, "hora": "2026-12-18T22:15:30Z", "equipo": "reservas", "cuenta": "lavadero", "origen": "203.0.113.24", "resultado": "fallido"},
+  {"id": 7, "hora": "2026-12-18T22:16:02Z", "equipo": "reservas", "cuenta": "lavadero", "origen": "203.0.113.24", "resultado": "fallido"},
+  {"id": 8, "hora": "2026-12-18T22:40:51Z", "equipo": "hotel-1", "cuenta": "eventos", "origen": null, "resultado": "fallido"},
+  {"id": 9, "hora": "2026-12-18T23:10:27Z", "equipo": "carpetas", "cuenta": "compras", "origen": "10.7.1.14", "resultado": "correcto"},
+  {"id": 10, "hora": "2026-12-18T23:25:00Z", "equipo": "bar-1", "cuenta": "mozos", "origen": null, "resultado": "correcto"},
+  {"id": 11, "hora": "2026-12-18T23:41:13Z", "equipo": "hotel-1", "cuenta": "recepcion", "origen": "10.7.1.11", "resultado": "fallido"},
+  {"id": 12, "hora": "2026-12-18T23:42:08Z", "equipo": "hotel-1", "cuenta": "recepcion", "origen": "10.7.1.11", "resultado": "correcto"},
+  {"id": 13, "hora": "2026-12-19T00:20:36Z", "equipo": "carpetas", "cuenta": "gerencia", "origen": "10.7.1.20", "resultado": "correcto"},
+  {"id": 14, "hora": "2026-12-19T00:35:12Z", "equipo": "bar-1", "cuenta": "bar", "origen": null, "resultado": "correcto"},
+  {"id": 15, "hora": "2026-12-19T01:05:49Z", "equipo": "reservas", "cuenta": "eventos", "origen": "10.7.1.30", "resultado": "correcto"},
+  {"id": 16, "hora": "2026-12-19T01:15:33Z", "equipo": "carpetas", "cuenta": "compras", "origen": "10.7.1.14", "resultado": "fallido"},
+  {"id": 17, "hora": "2026-12-19T02:10:07Z", "equipo": "bar-1", "cuenta": "mozos", "origen": null, "resultado": "fallido"},
+  {"id": 18, "hora": "2026-12-19T02:30:58Z", "equipo": "hotel-1", "cuenta": "eventos", "origen": null, "resultado": "correcto"},
+  {"id": 19, "hora": "2026-12-19T02:55:21Z", "equipo": "bar-1", "cuenta": "lavadero", "origen": "10.7.1.31", "resultado": "correcto"},
+  {"id": 20, "hora": "2026-12-19T03:20:40Z", "equipo": "bar-1", "cuenta": "bar", "origen": null, "resultado": "correcto"},
+  {"id": 21, "hora": "2026-12-19T05:40:16Z", "equipo": "bar-1", "cuenta": "mozos", "origen": null, "resultado": "correcto"},
+  {"id": 22, "hora": "2026-12-19T06:05:29Z", "equipo": "carpetas", "cuenta": "gerencia", "origen": "10.7.1.20", "resultado": "correcto"},
+  {"id": 23, "hora": "2026-12-19T06:30:00Z", "equipo": "carpetas", "cuenta": "camaras", "origen": "10.7.1.40", "resultado": "fallido", "repite_cada_minuto": 137},
+  {"id": 160, "hora": "2026-12-19T09:02:11Z", "equipo": "carpetas", "cuenta": "camaras", "origen": "10.7.1.40", "resultado": "correcto"},
+  {"id": 161, "hora": "2026-12-19T11:10:35Z", "equipo": "reservas", "cuenta": "recepcion", "origen": "10.7.1.11", "resultado": "correcto"}
+],
+"equipos": [
+  {"equipo": "hotel-1", "sector": "hotel", "responsable": "Damián Ojeda"},
+  {"equipo": "reservas", "sector": "hotel", "responsable": "Damián Ojeda"},
+  {"equipo": "reservas", "sector": "hotel", "responsable": "Ramiro Luna"},
+  {"equipo": "bar-1", "sector": "bar", "responsable": "Nilda Suárez"},
+  {"equipo": "carpetas", "sector": "administración", "responsable": "Ramiro Luna"}
+],
+"huespedes": [
+  {"habitacion": 1, "nombre": "huésped inventado A"},
+  {"habitacion": 2, "nombre": "huésped inventado B"}
+]
+}

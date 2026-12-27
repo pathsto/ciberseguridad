@@ -1,0 +1,55 @@
+{
+  "original": "cc4ef891c249",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a candle factory they ask which sign-ins the account Caja had on Monday. The agent searches for `cuenta = 'Caja'` (account). It gives zero rows. The period is right and the source is complete. In that database, accounts are stored in lowercase. What do you do?",
+      "opciones": [
+        "You answer that none is recorded, because the source is complete",
+        "You repeat the search with `caja`, before answering",
+        "You raise the row limit and run the same query"
+      ],
+      "explicacion": "Repeat it with `caja`. In this database, comparing `Caja` with `caja` doesn’t match, so the query looked for an account that doesn’t exist. The most likely mistake is the first: the source is complete and the period is right, and even so it asked for something else. The row limit cuts off extra rows, it doesn’t make unmatched ones appear."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A program looks at how many rows a query returns and uses that to choose between “with rows” and “no rows”. An agent writes `SELECT count(*) FROM ingresos WHERE equipo = 'horno-3'` (sign-ins, device). There are no sign-ins to that device. What does the program say?",
+      "opciones": [
+        "“With rows”, because the count comes back in one row",
+        "“No rows”, because the count is zero",
+        "“Error”, because there’s nothing to count"
+      ],
+      "explicacion": "“With rows”. `count(*)` always returns one row, and here that row says 0. The most likely mistake is the second, which looks at the number inside and not at how many rows came back, which is what the program looks at. That’s why in the practice the queries list and the program counts."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a ski resort, an agent reports: “There were 6 failed sign-ins at the ticket office last night”. The query answers the question correctly and gave those 6 rows. The ticket office lost one hour of logs from that night. How should the sentence read?",
+      "opciones": [
+        "The same: there were rows, and gaps matter when it gives zero",
+        "“It isn’t known whether there were failed sign-ins, because logs are missing”",
+        "“There were at least 6, and an hour of logs is missing”"
+      ],
+      "explicacion": "At least 6. Those six are recorded and the gap doesn’t undo them; what isn’t known is whether there were more. The most likely mistake is the first: a gap doesn’t only affect zeros. The second throws away data that is there."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a ferry terminal, an agent that queries sign-ins needs to know who was on shift. That’s in the table `turnos` (shifts), which isn’t allowed and only has name, position and hours. Whoever decides approves that it may know. What do you change?",
+      "opciones": [
+        "Remove the authorizer, because the database is already read-only",
+        "Add `turnos` to the list of allowed tables",
+        "Answer “ignore” instead of refusing, for that table"
+      ],
+      "explicacion": "Add that table to the list. You widen what was approved and nothing else. The most likely mistake is the first: it works, and along the way it opens every other table. With “ignore” the query runs, but the names come back blank."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a fencing club they ask which devices had no sign-ins during the week. The agent writes `SELECT equipo FROM equipos WHERE equipo NOT IN (SELECT equipo FROM ingresos)` (devices not in the sign-ins). It gives zero rows, and you know of two devices that were switched off all month. The table `ingresos` holds only that week. What do you look for?",
+      "opciones": [
+        "A sign-in with the device blank",
+        "A device with two rows in `equipos`",
+        "A repeated sign-in from another device"
+      ],
+      "explicacion": "A sign-in with `NULL` as its device. As in class 3 of Data and databases, if the `NOT IN` list has a blank, the comparison is never true and no row comes out. The most likely mistake is the second: a repeated row in `equipos` would make extra rows come out. A repeated sign-in doesn’t change whether a device is on the list."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A tourist train is three hours behind UTC. They ask: which distinct accounts downloaded `horarios.xlsx` (timetables) on Thursday the 10th from 9:00 to 12:00? The agent requests 12:00 to 15:00 in UTC and writes `SELECT cuenta FROM descargas WHERE archivo = 'horarios.xlsx' AND hora >= :desde AND hora < :hasta` (account, downloads, file, time). Downloads of that file, in UTC: 12:00:00, `anden`; 12:40, `boleteria`; 13:15, `anden`; 14:20, `taller`; 14:59, `boleteria`; 15:00:00, `gerencia`. The server saved nothing from 13:45 to 14:05. The program answers: “Rows: 5”. Say whether the query answers the question and why, what the count by hand is, what you correct, which ending applies and which sentence you give whoever asked.",
+      "respuesta_modelo": "It doesn’t: it lists downloads, not accounts, and `anden` and `boleteria` come out twice. By hand there are 3: `anden`, `boleteria` and `taller`. `gerencia` is left out, because the period doesn’t include 15:00. The period is properly converted to UTC. You correct it with `SELECT DISTINCT cuenta`. The ending is “with rows”, in a source with gaps. Sentence: “I searched for distinct accounts that downloaded `horarios.xlsx` in the server’s downloads, on Thursday the 10th from 12:00 to 15:00 UTC, 9:00 to 12:00 at the train. At least 3 rows: `anden`, `boleteria` and `taller`. There are no logs from 13:45 to 14:05 UTC”.",
+      "explicacion": "The most likely mistake is to call the query good because the period is right: you have to look at all four points, and here the one that fails is what a row is. It’s also easy to write “3” without the gap. Another way of removing the repeats works too, such as `GROUP BY cuenta`. Your sentence can have other words, and the times can be in UTC or in the train’s time, as long as it says which."
+    }
+  }
+}

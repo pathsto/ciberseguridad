@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un hipódromo, un agente consulta una base abierta en modo de solo lectura. No hay ningún otro límite. En la base también están las direcciones de quienes trabajan ahí. El agente las pide. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Da error, porque el modo protege toda la base",
+        "Las lee, porque el modo solo impide cambiar",
+        "Las lee vacías, porque no son parte de su tarea"
+      ],
+      "correcta": 1,
+      "explicacion": "Las lee. Solo lectura quiere decir que no se cambia, y las direcciones se pueden leer. El error más probable es el primero, porque «proteger la base» suena a las dos cosas. Para que no las lea hace falta la lista de tablas permitidas."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El autorizador de una fábrica de alfombras rechaza la tabla `sueldos` y deja pasar cualquier otra lectura. La semana que viene se agrega la tabla `sanciones`, que el agente no tiene que ver. ¿Qué cambio evita también el próximo caso como este?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribir qué tablas se permiten y rechazar las demás",
+        "Agregar `sanciones` a las rechazadas antes de crearla",
+        "Abrir la base en modo de solo lectura desde esa semana"
+      ],
+      "correcta": 0,
+      "explicacion": "Una lista de lo permitido. Así cualquier tabla nueva queda afuera hasta que alguien la agregue. El error más probable es el segundo: resuelve `sanciones`, y la tabla siguiente vuelve a depender de que alguien se acuerde. Solo lectura no impide leer."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una bodega, el autorizador no rechaza la tabla `sueldos`: contesta que ignore sus columnas, y cada dato aparece como `NULL`. El agente pregunta quién cobra más de cierto monto. ¿Qué problema trae?",
+      "tipo": "opcion",
+      "opciones": [
+        "El agente termina viendo los montos, aunque desordenados",
+        "La consulta da un error que no nombra la tabla",
+        "La consulta da cero filas, como si nadie cobrara eso"
+      ],
+      "correcta": 2,
+      "explicacion": "Da cero filas y parece una respuesta. Una comparación con `NULL` no es verdadera, así que no pasa ninguna. El error más probable es el segundo, porque uno espera que un límite se note. Los montos están protegidos; lo que engaña es el resultado. Rechazar la consulta entera deja un error a la vista."
+    }
+  ]
+}

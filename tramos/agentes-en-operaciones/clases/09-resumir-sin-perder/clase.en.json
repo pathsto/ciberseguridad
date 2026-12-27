@@ -1,0 +1,74 @@
+{
+  "original": "8db3c8c8e0f5",
+  "titulo": "Summarizing without losing the fact that changes the decision",
+  "saber_antes": [
+    "Read a record and tell “it didn’t happen” from “it can’t be known”, as in class 1 of Detection and security operations.",
+    "Know that an agent’s claim comes with a type and evidence, as in class 2 of this stage. The class recalls it in two sentences.",
+    "Complete a short Python function with `if` and `for`. There’s a way to do it without running anything.",
+    "You don’t need to have done another class of this stage."
+  ],
+  "entender": [
+    "Why a summary can lead to the wrong decision with every sentence true.",
+    "Why the list of what can’t be missing is written before reading the summary.",
+    "Why a control that says “everything is there” is only about what you wrote down."
+  ],
+  "construir": {
+    "que": "A control in Python that looks in a summary for the facts and relationships on your list by their identifiers, six decisions made with the summary and with the events, and the summary template you’d ask the agent to follow.",
+    "comprobar": "Run `python3 revisar.py en`: it tests your control with sentences it has to accept and others it doesn’t. Then run `python3 correr.py en referencia`: it compares your decisions with the reference ones and shows what’s missing in each summary. If you take a line that was missing off your list and the control goes on to say that everything is there, you see its limit."
+  },
+  "objetivos": [
+    "Judge a summary by the decision it lets you make, and not by its length or by everything being true.",
+    "Write, starting from a rule, which facts and which relationships can’t be missing, before reading the summary.",
+    "Tell whether a summary lacks a fact, a relationship or the warning that there was no data.",
+    "Write a control that looks for each fact and each relationship by its identifiers, and show what it doesn’t detect.",
+    "Ask an agent for a summary with a template that makes visible what tends to get lost."
+  ],
+  "bibliografia": {
+    "omision": {
+      "para_que": "The introduction and §4.4, with table 2. It’s the reading in the practice: summaries that keep the facts and lose the relationship between them. The ones that failed had an order to conceal."
+    },
+    "owasp-evidencia": {
+      "para_que": "Question 4. To go on with what’s missing: how to know whether a missing event in a record would be noticed."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Eight sentences or just one (7 min)",
+      "texto": "Fictional case. You’re on call at a hot springs resort. An agent, a program where a language model chooses the steps, read the night’s records and left you two summaries. The first has eight sentences: how many sign-ins failed, on which machines, which backups finished. The second has just one. You checked all nine sentences, and they’re true. You have to decide whether to wake someone up. Which of the two would you decide with, and why? What could be missing even if everything is true? How would you notice? Answer without looking anything up. Also note what data would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "All true, and what matters is missing (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Is it enough to decide? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The list is written first (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What goes on the list? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the control doesn’t detect (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What does “everything is there” mean? (5 min)"
+    },
+    "practica": {
+      "titulo": "Six summaries for whoever is on call (185 min)"
+    },
+    "error": {
+      "titulo": "The report for Elsa (18 min)",
+      "pista": "In each statement, separate three questions: what the summary says, what the events say and what the rule asks for."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

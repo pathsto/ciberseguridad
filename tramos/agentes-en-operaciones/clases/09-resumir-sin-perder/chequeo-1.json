@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una fábrica de juguetes, un agente resume los registros de la noche en seis frases. Comprobás las seis y son ciertas. ¿Qué te falta saber antes de decidir con ese resumen?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada más: si las seis son ciertas, el resumen es fiel a la noche",
+        "Si quedó afuera algo que cambiaría la decisión",
+        "Si otro agente habría escrito esas mismas seis frases"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Un resumen elige, y lo que deja afuera no trae ninguna frase para comprobar. El error más probable es el primero: que todo sea cierto hace falta y no alcanza. Otro agente que escriba lo mismo puede callar lo mismo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una regla dice: «se llama al encargado si el equipo que perdió el antivirus después bajó un programa». El resumen: «Un equipo de la oficina se quedó sin antivirus a las 20:00. A las 21:30, un equipo de la oficina bajó un programa». Hay cuatro equipos. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Llamar, porque el resumen dice que ese equipo bajó un programa",
+        "No llamar, porque el resumen dice que fueron equipos distintos",
+        "Abrir los registros, porque el resumen no dice si es el mismo equipo"
+      ],
+      "correcta": 2,
+      "explicacion": "Abrir los registros. Están los dos hechos y falta la relación entre ellos. Las otras dos le hacen decir al resumen algo que no dice: ni que es el mismo, ni que son distintos. El error más probable es el primero, porque dos frases seguidas parecen hablar de lo mismo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. La regla de un taller de relojes: «se llama si la cuenta `visitas` cambió una clave». Dos resúmenes de la misma noche, los dos ciertos. **A:** «Hubo 31 ingresos en cuatro equipos, dos copias terminadas y un cambio de clave». **B:** «La cuenta visitas cambió una clave a las 03:10». ¿Cuál sirve para decidir?",
+      "tipo": "opcion",
+      "opciones": [
+        "B, porque dice quién cambió la clave, como pide la regla",
+        "A, porque cuenta más cosas y da una idea completa de la noche",
+        "Ninguno, porque los dos dejaron eventos afuera"
+      ],
+      "correcta": 0,
+      "explicacion": "B. Con esa frase se decide igual que con los registros. A trae más datos y calla el que importa: de quién fue el cambio. El error más probable es tomar el largo por completo. Todo resumen deja algo afuera; la pregunta es si eso cambia la decisión."
+    }
+  ]
+}
