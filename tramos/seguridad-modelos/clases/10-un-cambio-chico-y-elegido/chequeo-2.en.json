@@ -1,0 +1,32 @@
+{
+  "original": "80bd752cecde",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The cheese shop's photo of four points has weights +2, −1, +1 and −2, and a score of 30. More than zero is `lisa` (smooth); if not, `rajada` (cracked). What is the smallest size, as a whole number, with which a chosen change makes it `rajada`?",
+      "opciones": [
+        "4",
+        "5",
+        "6"
+      ],
+      "explicacion": "5. The weights without their sign add up to 6, so each unit of size subtracts 6. With 4 it subtracts 24 and 6 is left: `lisa`. With 5 it subtracts 30 and 0 is left, which is not more than zero: `rajada`. With 6 it flips too, but it is not the smallest. In the table the answers were 4 × 6 = 24, 6 and `lisa`; 5 × 6 = 30, 0 and `rajada`. With 4 the change was chosen too and it was not enough: the score was further from zero than it could move."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A kaleidoscope factory's model looks at photos of 1000 points, from 0 to 100. Each weight is +1 or −1. A photo has a score of 300: more than zero is `entero` (whole). No point is at 0 or at 100. Each point is moved by just 1, chosen against it. What happens?",
+      "opciones": [
+        "The score goes down 1 and the answer does not change",
+        "The score goes down 100 and the answer does not change",
+        "The score goes down 1000 and the answer changes"
+      ],
+      "explicacion": "It goes down 1000 and ends at −700. Each point contributes 1 against, and there are a thousand. It is the most common mistake in this topic: looking at how far one point moves and forgetting how many move together. The first counts only one."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. With the same photo of 1000 points and a score of 300, a coin decides whether each point goes up or down by 1. 510 contributions add and 490 subtract. Why did the score hardly move?",
+      "opciones": [
+        "Because the contributions that add and those that subtract almost cancel",
+        "Because with the coin each point moved less",
+        "Because the model recognises the noise and discards it"
+      ],
+      "explicacion": "They cancel: 510 − 490 = 20, and the score becomes 320. Each point moved as much as in the chosen change, 1. The model does not discard anything either: it multiplies and adds everything it receives."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "ed416a13bcb6",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A kaleidoscope factory uses a model to check whether a mirror is scratched. Out of 30 mirrors drawn at random it failed on none, and the 95% interval goes from 0% to 11.4%. Can they write “it fails less than 5%”?",
+      "opciones": [
+        "Yes: it failed 0%, which is less than 5%",
+        "No: a rate of 8%, for example, is also compatible",
+        "No: with 0 failures nothing can be calculated"
+      ],
+      "explicacion": "They cannot. The 0% is what happened with those 30; the interval says which rates are not ruled out, and it goes up to 11.4%. The first confuses what was seen in the test with the model's rate. The third is contradicted by the interval, which is calculated with 0 failures. Today all your rates will carry that margin."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A balloon club has a message filter. They read 12 instructions that had got past it, added rules, and now it stops all 12. What is missing to know how it does against someone who knows today's filter?",
+      "opciones": [
+        "Nothing: it stops all 12, and they used to get through",
+        "Measuring the same 12 again another day",
+        "New instructions, written with today's rules in view"
+      ],
+      "explicacion": "New instructions. The rules came from reading those 12: stopping them was to be expected. Repeating them gives the same result, because the filter draws nothing at random. In this class you will measure a filter for drawings with a change made by someone who knows what it looks at."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Someone from outside can send photos to a model that separates sound guitars from broken ones. They cannot touch the training data, the model file or the program. What can they try?",
+      "opciones": [
+        "Prepare a photo so that the model reads it wrongly",
+        "Teach it with wrongly labelled photos",
+        "Change a weight so that it always says “sound”"
+      ],
+      "explicacion": "Prepare a photo. It is the only thing they control: the input, during use. Labelling wrongly requires touching the training data, and changing a weight, the file. The model stays the same; what changes is what it is asked. That is called evasion, and it is today's topic."
+    }
+  }
+}

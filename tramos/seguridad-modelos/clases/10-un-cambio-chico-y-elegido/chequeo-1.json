@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una zapatería usa un modelo que mira fotos de suelas. Le agregó a cada foto un ruido chico al azar, y acertó 99 de 100. Ahora alguien que estudió el modelo elige cuánto mover cada punto, sin pasar el mismo tope. ¿Qué se puede esperar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que acierte casi lo mismo: el tope no cambió",
+        "No se sabe: falta probarlo con cambios elegidos",
+        "Que falle casi siempre: esa persona conoce el modelo"
+      ],
+      "correcta": 1,
+      "explicacion": "No se sabe. El 99 contesta qué pasa con ruido al azar. Con el mismo tope, elegir para qué lado va cada punto puede cambiar mucho el resultado, como en la quesería, o poco, según el modelo. La primera mira solo el tamaño. La tercera acierta en que conocer el modelo ayuda, pero promete un número que nadie midió."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. La quesería mide 51 aciertos de 150 con el cambio elegido de 8, con un intervalo de 26,9 % a 41,9 %. Las fotos se sortearon. ¿De qué habla ese intervalo?",
+      "tipo": "opcion",
+      "opciones": [
+        "De fotos como esas, con esa misma receta de 8",
+        "De cualquier cambio que no pase de 8 por punto",
+        "De lo que logre la próxima persona que lo ataque"
+      ],
+      "correcta": 0,
+      "explicacion": "De fotos como esas con esa receta. Lo que salió de un sorteo son las fotos, y a eso se refiere el margen. Otra receta con el mismo tope puede dar otro resultado: la del azar dio 146. Y la próxima persona puede usar otra manera u otro tamaño: eso no lo sortea nadie."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un modelo mira fotos de globos y dice si tienen una pinchadura. En los tres casos contesta mal. ¿En cuál hay un ejemplo adversarial?",
+      "tipo": "opcion",
+      "opciones": [
+        "La foto salió movida porque a alguien le tembló la mano",
+        "La foto es común, y los datos de entrenamiento tenían etiquetas cambiadas",
+        "Alguien movió apenas cada punto de la foto, probando hasta que contestara mal"
+      ],
+      "correcta": 2,
+      "explicacion": "En la tercera: el cambio es chico y está elegido para que falle. No hace falta mirar los pesos para elegir; probar y corregir también es elegir. En la primera el error viene de un accidente. En la segunda la entrada es común y lo que se tocó son los datos: es envenenamiento, de la clase 3."
+    }
+  ]
+}
