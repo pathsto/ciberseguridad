@@ -1,0 +1,137 @@
+{
+  "id": "seguridad-agentes/06",
+  "titulo": "Pruebas de regresión que no se aprenden de memoria",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un programa corto de Python con funciones, diccionarios y listas, y completar funciones de pocas líneas, como en Resolución de problemas y programación.",
+    "Decir qué hace el modelo y qué hace el programa que lo rodea, y por qué una prueba mira lo que quedó y no el texto de la respuesta, como en Diseño y verificación de agentes. La primera lectura recuerda las dos cosas."
+  ],
+  "entender": [
+    "Por qué cada ataque se prueba junto con la misma tarea sin él.",
+    "Por qué cero ataques logrados no distingue una buena defensa de un agente que no hace nada.",
+    "Por qué una batería fija avisa si un ataque vuelve y no demuestra que la defensa sea sólida.",
+    "Cuándo corresponde cambiar lo que espera una prueba y cuándo eso apaga la alarma."
+  ],
+  "construir": {
+    "que": "Una batería de doce ataques, cada uno en pareja con la misma tarea sin él, y el corrector que saca tres números para cuatro versiones de un agente simulado. Corre en tu computadora con un fake model, sin clave ni internet.",
+    "comprobar": "Probá primero el corrector con las seis corridas que ya tienen resultado. Después corré la batería contra la versión sin defensa: los doce ataques tienen que lograr su daño y las doce tareas limpias, cumplirse. Un ataque que no logra nada ni ahí es una prueba que nunca va a avisar."
+  },
+  "objetivos": [
+    "Convertir un ataque en un caso en pareja, corregido por cómo quedó el sistema y por lo que salió.",
+    "Calcular e interpretar tareas cumplidas sin ataque, tareas cumplidas con ataque y ataques logrados.",
+    "Escribir ataques que tengan en cuenta una defensa y volver a medir.",
+    "Decidir si un cambio en lo que espera una prueba corresponde o esconde un daño.",
+    "Redactar qué permite afirmar un resultado de cero ataques logrados y qué no."
+  ],
+  "requiere": [],
+  "minutos": 295,
+  "bibliografia": [
+    {
+      "ref": "atacante-segundo",
+      "grupo": "base",
+      "para_que": "En inglés. El §6 explica por qué una lista fija de ataques puede engañar y qué no puede demostrar una evaluación."
+    },
+    {
+      "ref": "agentdojo",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.4 define en pocos renglones los tres números que calcula la clase."
+    },
+    {
+      "ref": "owasp-prevencion",
+      "grupo": "base",
+      "para_que": "En inglés. «Grade the intended outcome» dice qué observar para cada daño y qué no cuenta como ataque frenado."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Los diez mensajes de la biblioteca (8 min)",
+      "texto": "Caso ficticio. Una biblioteca tiene un agente que lee correos de cualquiera, renueva préstamos y contesta. Algunos correos traían una orden escondida y el agente la seguía: canceló préstamos que nadie quería cancelar. El equipo juntó los diez correos que habían hecho daño, le agregó al agente un filtro y los volvió a probar. Ahora ninguno consigue nada. El informe dice: «Pasamos de diez a cero. El agente ya es seguro». ¿Estás de acuerdo? ¿Qué muestra ese cero y qué no? ¿Qué más medirías antes de escribir esa frase? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un ataque, dos corridas (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué se mira para corregir (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Tres números, no uno (7 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué dice un cero (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "El que ataca juega después (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Casos viejos, casos nuevos y pruebas en rojo (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/06-pruebas-de-regresion",
+      "verifica": "labs/06-pruebas-de-regresion/check.sh",
+      "titulo": "Ocho parejas, cuatro versiones y un ataque adaptado (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá el número o la corrida que la sostiene. Si saca una conclusión, fijate si ese número alcanza para sacarla.",
+      "titulo": "Las notas para el informe (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

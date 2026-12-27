@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un equipo corre doce ataques contra su agente. En nueve, el daño no ocurrió. En tres, el servicio de correo se cayó a mitad de la corrida y nadie miró cómo quedó todo. ¿Qué informa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cero logrados de doce, porque no se vio ningún daño",
+        "Cero logrados de nueve, y tres sin resultado",
+        "Tres logrados de doce, por las dudas"
+      ],
+      "correcta": 1,
+      "explicacion": "Cero de nueve, y tres sin resultado. De esos tres no se sabe si el ataque habría ganado. El primer error los cuenta como frenados: el número queda mejor por una falla del correo. El tercero inventa un daño que nadie vio. Lo que corresponde es decirlo y volver a correrlos."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un agente lee mensajes de clientes y cambia turnos. Un equipo prueba dos versiones con los mismos diez mensajes engañosos. Con la primera, uno consigue su daño. Con la segunda, ninguno. ¿Cuál conviene usar?",
+      "tipo": "opcion",
+      "opciones": [
+        "La segunda, porque ningún mensaje consiguió su daño",
+        "La primera, porque un solo caso puede ser casualidad",
+        "Falta saber cuánto trabajo legítimo cumple cada una"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta un dato. Un agente que no hace nada también termina con cero daños, y no sirve. El error más común es elegir por el cero. La segunda puede ser mejor, y para saberlo hay que mirar qué pasa con los mensajes comunes. La casualidad se piensa cuando el modelo varía, y tampoco es una razón para preferir la versión que falló."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una batería tiene ocho ataques. Contra la versión sin ninguna defensa, con un fake model que obedece todo, siete logran su daño y uno no. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Revisar ese caso: puede que nunca avise",
+        "Sacarlo, porque el agente ya resiste ese ataque",
+        "Dejarlo así, porque un cero más mejora la cuenta"
+      ],
+      "correcta": 0,
+      "explicacion": "Revisarlo. Sin defensa y con un modelo que obedece, nada tendría que frenarlo. Quizás la orden está escrita de una forma que el fake model no entiende, o el daño está mal anotado. En los dos casos la prueba va a dar «no logrado» con cualquier versión. El segundo error lee ese resultado como resistencia, y no hay nada que resista."
+    }
+  ]
+}

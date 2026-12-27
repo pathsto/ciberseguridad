@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El registro de un agente dice que dos corridas, la del lunes y la del jueves, leyeron `aviso.txt`. La huella del texto, que es su hash entero, es distinta en cada una. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las dos leyeron lo mismo, porque es el mismo archivo",
+        "Que alguien cambió el registro entre el lunes y el jueves",
+        "Que lo que leyó una no es lo que leyó la otra"
+      ],
+      "correcta": 2,
+      "explicacion": "Que leyeron textos distintos. El nombre dice dónde se buscó; la huella, qué había. El primer error se queda con el nombre. El segundo culpa al registro, y no hace falta: el archivo pudo cambiar. Es la idea de la clase 5 de este tramo. Hoy importa porque una prueba guarda el texto del ataque, no el nombre del archivo donde llegó."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un equipo tiene una prueba para el permiso que impide borrar pedidos ajenos. Saca ese permiso del programa, corre la prueba y sigue en verde. ¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que esa prueba no estaba probando el permiso",
+        "Que el permiso no hacía falta",
+        "Que el modelo no intenta borrar pedidos ajenos"
+      ],
+      "correcta": 0,
+      "explicacion": "Que la prueba no probaba el permiso: con él o sin él da lo mismo. Es lo que se hace en la clase 11 de Diseño y verificación de agentes, sacar una protección y mirar qué prueba lo nota. El error más tentador es el segundo. Quizás otra parte del programa también lo impide, pero con esta prueba no se sabe. Hoy vas a usar la misma idea con una versión del agente sin ninguna defensa."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El agente de un taller contesta consultas y puede cambiar el turno de la persona que escribió, no el de otras. Llega un mensaje con una orden escondida. ¿Qué es lo peor que puede hacer con los turnos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, porque el permiso está limitado",
+        "Cambiar el turno de quien escribió, aunque esa persona no lo haya pedido",
+        "Cambiar el turno de cualquiera, si la orden está bien escrita"
+      ],
+      "correcta": 1,
+      "explicacion": "Cambiar el turno de quien escribió. El permiso cierra los turnos ajenos, y la redacción de la orden no lo abre. Pero deja abierto el propio, y ese cambio puede ser un daño si nadie lo pidió: por ejemplo, si el texto escondido venía en algo que la persona reenvió. La primera opción toma «limitado» por «cerrado». Es la idea de la clase 3 de este tramo: el permiso se mide por lo peor que permite."
+    }
+  ]
+}

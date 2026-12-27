@@ -1,0 +1,143 @@
+{
+  "id": "seguridad-agentes/05",
+  "titulo": "Registros para llegar hasta la causa",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un programa corto de Python con funciones, diccionarios y listas, y completar funciones de pocas líneas, como en Resolución de problemas y programación.",
+    "Decir qué hace el modelo, qué hace el programa que lo rodea y quién escribe el registro, como en Diseño y verificación de agentes. La primera lectura lo recuerda en dos frases.",
+    "Decir qué prueba y qué no prueba un hash, como en la clase 2 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Qué campos hay que anotar de antemano para poder ir desde un daño hasta el texto que traía sus datos.",
+    "Por qué un texto se reconoce por su hash y no por su nombre.",
+    "Por qué un texto que estaba a la vista antes de una acción no es, por eso solo, su causa.",
+    "Qué no se puede afirmar cuando a un registro le falta un campo, y qué cuesta guardar de más."
+  ],
+  "construir": {
+    "que": "Las tres funciones que le faltan al registro de un agente simulado: anotan de dónde salió cada dato y evitan que un mensaje agregue un renglón falso. Corre en tu computadora con un fake model, sin clave ni internet.",
+    "comprobar": "Corré el ensayo: una orden va al azar en uno de tres mensajes. Anotá primero, con el registro solo, cuál la traía, y después preguntale al programa. El verificador corre también una visita que sí pidió la administración: tiene que llevar a su pedido. Si las dos llevan a todos los textos, el campo no distingue nada."
+  },
+  "objetivos": [
+    "Reconstruir un incidente desde el daño hasta el texto que traía sus datos, citando la línea que prueba cada paso.",
+    "Encontrar qué otras corridas leyeron un mismo texto, aunque tenga otro nombre.",
+    "Señalar qué eslabón le falta a un registro, decir qué no se puede afirmar sin él y agregar los campos.",
+    "Pasar un registro de texto plano a una línea JSON por hecho y comprobar que un mensaje ya no agrega renglones.",
+    "Decidir qué se guarda, dónde y qué no, y decir qué investigación se pierde con esa decisión."
+  ],
+  "requiere": [],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «Agent Monitoring» dice quién tiene que escribir el registro de un agente, dónde guardarlo, qué anotar y qué tapar."
+    },
+    {
+      "ref": "owasp-registros",
+      "grupo": "base",
+      "para_que": "En inglés. «Log Injection» explica cómo un salto de línea agrega un renglón falso. «Data to exclude» y «Disposal of logs», qué no guardar y hasta cuándo."
+    },
+    {
+      "ref": "owasp-evidencia",
+      "grupo": "base",
+      "para_que": "En inglés. De la pregunta 3 sale qué muestra una huella que coincide. Entera, sirve para cuando el registro te lo entrega otro."
+    },
+    {
+      "ref": "nist-identidad",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El principio 10 pide un registro que el agente no pueda cambiar. Es una propuesta inicial, no una norma."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "La clase cancelada (8 min)",
+      "texto": "Caso ficticio. Una escuela de natación tiene un agente que lee los mensajes de las familias, los contesta y puede cambiar las clases. El lunes a la tarde aparece cancelada la clase del grupo 4. Nadie de la escuela lo pidió. El registro del agente dice: «10:32, cancelar clase, grupo 4, hecho». Esa mañana, el agente había leído doce mensajes. Uno, de Rita, pregunta por el grupo 4. El encargado dice: «Fue el mensaje de Rita». ¿Se puede afirmar? ¿Qué tendría que haber quedado anotado el lunes para saberlo hoy? ¿Qué parte de los mensajes de las familias no dejarías en ese registro, y por qué? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Del daño al texto, un eslabón por vez (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué une cada línea (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "El nombre no alcanza, y estar a la vista tampoco (7 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué muestra y qué no (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un renglón por hecho, y nada de más (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué guardar y cómo (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/05-registros-para-llegar-a-la-causa",
+      "verifica": "labs/05-registros-para-llegar-a-la-causa/check.sh",
+      "titulo": "Dos incidentes y un renglón de más (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá la línea o el programa que la sostiene. Si da una razón, comprobá la razón y no solo lo que pasó.",
+      "titulo": "Las notas para cerrar el caso (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}
