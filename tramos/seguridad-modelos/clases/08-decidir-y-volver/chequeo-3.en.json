@@ -1,0 +1,32 @@
+{
+  "original": "62a6d9cd781c",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. Every week an aquarium reviews 50 of its model's answers, drawn at random. The failures were 2, 5 and 6. On Monday they argue: for one person 6 is few; for another, it has to be switched off. What would have best avoided that argument?",
+      "opciones": [
+        "Reviewing 200 answers a week instead of 50",
+        "Having written beforehand from how many failures they act, and how",
+        "Checking every week that the file is the same"
+      ],
+      "explicacion": "Having written it beforehand. The argument is not about how many failures there were, but about how many are too many. With 200 answers the rate would be firmer, and they would still not agree on which number forces them to do something. Checking the file helps to look for the cause; it does not say when to act either."
+    },
+    "c3-2": {
+      "enunciado": "The rug workshop. The rule says: at 8 of 40 or more, go back to 1.3. There were 8. “It is right on the edge, it was bad luck. Let's move the threshold to 10 and wait another week”. What do you do?",
+      "opciones": [
+        "Roll back today, and discuss the threshold for the coming weeks",
+        "Wait: a single week on its own does not prove that the model got worse",
+        "Raise the threshold to 10, noting the reason in the card"
+      ],
+      "explicacion": "Roll back today. The rule said “8 or more”, and it was written so as not to argue about it with the number in view. It is true that one week does not prove the model got worse, but the rule does not ask for proof: it chooses what to do with the doubt. And with a 6% failure rate, 8 of 40 comes up by chance in 2 of every 1000 weeks. The threshold can be changed, from now on. Before rolling back you check the hash of 1.3, and afterwards you measure it with the same 40 photos."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Version 5 of a hotel's model started failing when the restaurant opened: messages about the menu arrive, and before they did not. The file has not changed. The rule says to go back to version 4, trained a month before version 5. What do you check first about version 4?",
+      "opciones": [
+        "That its card has a lower rate than version 5's",
+        "That it is smaller and answers faster",
+        "How it does with this week's messages"
+      ],
+      "explicacion": "With this week's messages. What changed is what arrives, and version 4 did not see messages about the menu either: it may fail just as much. Its card was made with earlier messages, so a lower rate there does not answer the question. If it also fails with the current ones, rolling back is not enough and what remains is switching off."
+    }
+  }
+}

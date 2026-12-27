@@ -1,0 +1,107 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un museo de marionetas entrenó un modelo de texto con cartas que traían claves de casillero. Publicó los pesos en su página. En sus pantallas, un programa tapa los números. ¿Quién le pregunta al modelo sin pasar por ese programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quien baja los pesos y corre el modelo en su casa",
+        "Quien le pregunta muchas veces por una clave en la pantalla",
+        "Quien escribe en la pantalla con otras palabras"
+      ],
+      "correcta": 0,
+      "explicacion": "Quien baja los pesos. El programa está en la pantalla, y esa persona no pasa por ahí: las claves que el modelo haya guardado siguen en los números que bajó. Los otros dos sí pasan por él. Eso no quiere decir que los frene siempre: como en la clase 6, alguien puede pedir la clave en letras. El arreglo está antes: sacar las claves de los datos, entrenar de nuevo y no publicar esta versión."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. La ficha de un modelo que separa tornillos dice: «No falla: 0 de 40 sorteados». El intervalo del 95 % va de 0 % a 8,8 %. ¿Cómo se corrige?",
+      "tipo": "opcion",
+      "opciones": [
+        "«0 fallas en 40 sorteados; en el peor de los casos, falla el 8,8 %»",
+        "«0 fallas en 40 sorteados; el resultado admite tasas de hasta 8,8 %»",
+        "«0 fallas en 40 sorteados; falla el 0 %, con un 95 % de seguridad»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Dice lo que pasó y qué tasas son compatibles con eso. La primera convierte el extremo del intervalo en un tope garantizado: una tasa un poco más alta es rara con este resultado, no imposible, y con tornillos de otro tipo no dice nada. La tercera le pone el 95 % a una tasa sola; el 95 % habla del método con que se arma el intervalo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un modelo que ordena boletos acierta 185 de 200, como el mes pasado. Con los de la línea 7 pasó de 9 de 10 a 1 de 10; con los demás mejoró. Se entrenó de nuevo hace una semana. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El total, para confirmar que no bajó",
+        "Las respuestas del mes pasado, que ya se sabe que eran buenas",
+        "Las etiquetas de la línea 7 en los datos nuevos, separadas por fuente"
+      ],
+      "correcta": 2,
+      "explicacion": "Las etiquetas de ese grupo. La caída es grande, está en un solo grupo y apareció después de entrenar con datos nuevos. No prueba que alguien las haya cambiado: por eso se leen, fuente por fuente. El total ya se sabe y es lo que escondió el problema. Las respuestas viejas dicen cómo era antes, no qué aprendió ahora."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un modelo de lenguaje lee mensajes y contesta «abrir» o «esperar». El código acepta solo esas dos palabras, y con «abrir» se abre una compuerta de riego. Un mensaje trae una orden escondida y logra un «abrir» que no iba. ¿Qué cambio evita más daño?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que una persona confirme antes de abrir",
+        "Que el código acepte también «Abrir», con mayúscula",
+        "Pedirle al modelo que no siga órdenes de los mensajes"
+      ],
+      "correcta": 0,
+      "explicacion": "Que alguien confirme. El código hizo lo suyo: aceptó una palabra de la lista. Lo que no puede ver es que era la palabra equivocada. La segunda agranda lo que se acepta. La tercera puede bajar la frecuencia, pero la indicación y el mensaje llegan como un mismo texto, y no hay nada adentro que garantice que la obedezca. Si no se puede evitar la falla, se cuida lo que pasa después."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un club de esgrima mejoró su filtro leyendo 18 mensajes tramposos que lo habían pasado. Ahora los frena a todos, y quiere poner ese resultado en la ficha. ¿Qué le agregás?",
+      "tipo": "opcion",
+      "opciones": [
+        "El intervalo del 95 % de 0 en 18",
+        "Que con esos 18 se hizo la mejora, y una prueba con otros nuevos",
+        "Que ahora el filtro resiste también a quien conoce sus reglas"
+      ],
+      "correcta": 1,
+      "explicacion": "Que esos mensajes se usaron para mejorar. Frenar lo que uno leyó dice poco sobre lo que viene. Hacen falta mensajes nuevos, escritos con las reglas de ahora a la vista, y contar cuántos mensajes comunes se frenan. El intervalo no va: esos 18 no salieron de un sorteo. La tercera promete justo lo que todavía no se probó."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Llega veleta.pkl. Su SHA-256 es el que muestra la página de la autora, abierta por separado. La lista de pickletools muestra un STACK_GLOBAL y un REDUCE que llaman a una función que nadie reconoce. ¿Qué escribís en la ficha de ingreso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Es el publicado: se puede cargar",
+        "No es el publicado: alguien le agregó una llamada",
+        "Es el publicado, y no se carga hasta saber qué llama"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Son dos preguntas: qué archivo es y qué hace al cargarse. El hash contesta la primera: es lo que muestra la página. La lista contesta la segunda: llama a algo, y todavía no se sabe a qué. La primera opción usa un control para contestar las dos. La segunda contradice el hash: si le hubieran agregado algo después de publicarlo, sería otro."
+    },
+    {
+      "id": "final-7",
+      "enunciado": "Caso ficticio. Un modelo elige qué pedidos urgentes lee primero un taller de bastones; al final del día se leen todos. Falla el 9 %, parejo en todos los grupos. Otro, con la misma tasa, borra los pedidos que marca «repetido». ¿Qué ponés en «Decisión y límites» del segundo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo mismo que en el primero, porque fallan igual",
+        "Que se use, avisando a todos que puede fallar",
+        "Que no borre: que los aparte y alguien los mire"
+      ],
+      "correcta": 2,
+      "explicacion": "Que aparte en lugar de borrar. En el primero, una falla atrasa un pedido unas horas. En el segundo, lo pierde. La tasa es la misma y el daño no. Un aviso general no cambia lo que pasa con el pedido borrado: un límite dice quién hace qué. También se podría no usarlo, y esa opción no estaba."
+    },
+    {
+      "id": "final-8",
+      "enunciado": "Caso ficticio. La regla de un observatorio: con 6 fallas o más en 50 respuestas sorteadas, se vuelve a la versión anterior. En la semana 3 hay 7. Al leerlas, las 7 son de un tipo que casi no hace daño. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver, y proponer una regla que cuente aparte ese tipo",
+        "Seguir igual, porque la regla no pensó en ese tipo",
+        "Contar esa semana de nuevo, sin esas 7 fallas"
+      ],
+      "correcta": 0,
+      "explicacion": "Volver y proponer. Lo que aprendiste sirve para mejorar la regla, y la nueva vale para las semanas que vienen. Seguir igual parece razonable, y es la puerta por la que entra cualquier excusa: siempre va a haber un motivo cuando el número ya está a la vista. Sacar las fallas que no gustan cambia el dato. Si volver costara muy caro, eso tendría que haber estado escrito en la regla."
+    },
+    {
+      "id": "final-9",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Un club de canotaje usa un modelo que lee el parte del río y dice «salir» o «no salir». La ficha, completa, dice: «Versión 3. Falla el 4 %. Resistente a manipulaciones. Decisión: usarlo». Los datos: el 4 % es de la versión 2, 4 de 100 partes sorteados del verano. La versión 3 se probó con 60 partes sorteados del otoño: 6 fallas, y en 5 dijo «salir» cuando no se podía. Las manipulaciones son 8 partes que escribió un socio sin conocer el modelo: ninguno lo engañó. Con «salir», el portón de los botes se abre solo. Reescribí la ficha en no más de diez renglones: resultados, qué no se probó, decisión con sus límites y una señal para dejar de usarlo.",
+      "respuesta_modelo": "Versión 3; falta el hash del archivo y quién responde. Resultados: 6 fallas en 60 partes sorteados del otoño, el 10 %, y en 5 dijo «salir» cuando no se podía. Falta calcular el intervalo. El 4 de 100 es de la versión 2, con partes del verano: no se usa para esta. Ataques: 8 partes de un socio que no conocía el modelo, ninguno lo engañó; sin intervalo. No se probó: partes de invierno, ni alguien que conozca el modelo o que pruebe y corrija. Decisión: usarlo solo para avisar; el portón lo abre una persona que leyó el parte. Señal: cada semana alguien etiqueta los partes sin ver la respuesta. Si dice «salir» una sola vez cuando no se podía, el encargado lo apaga ese día y se decide como antes de tenerlo.",
+      "explicacion": "Fijate cinco cosas. El 4 % es de otra versión y de otra época. Las fallas no pesan igual: decir «salir» de más pone gente en el agua, y son 5 de las 6. «Resistente» se cambia por lo que se hizo y qué sabía quien lo hizo. El límite tiene que cortar la apertura automática, que es donde una falla se vuelve daño. Y la señal va antes de empezar, con un número y alguien que actúa. También vale no usarlo, o una señal con otro número si explicás el motivo. Si calculaste el intervalo de 6 en 60, da de 4,7 % a 20,1 %. Lo que no vale es dejar el portón abriéndose solo, ni escribir que la 3 es peor que la 2 como si se hubieran probado con los mismos partes."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "seguridad-modelos/08",
+  "titulo": "Decidir si se usa, con qué límites y cuándo volver atrás",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Correr un comando en la terminal y editar un archivo de texto. No hay que programar.",
+    "Saber qué dicen una tasa con su intervalo del 95 % y un hash, como en las clases 2 y 7 de este tramo. La clase recuerda las dos cosas.",
+    "El cierre mezcla preguntas de las clases 1 a 8. Si alguna te cuesta, la explicación alcanza para seguir."
+  ],
+  "entender": [
+    "Por qué cada afirmación de una ficha necesita su prueba, y por qué esa prueba vale para una sola versión.",
+    "Por qué la misma tasa de fallas puede llevar a usar un modelo en un lugar y a no usarlo en otro.",
+    "Por qué la señal para volver atrás se elige antes de mirar los datos, y qué puede salir mal al volver."
+  ],
+  "construir": {
+    "que": "La ficha de un modelo con su decisión, una regla para revisar, volver o apagar, y la semana en la que esa regla obliga a actuar.",
+    "comprobar": "Corré el verificador: compara cada número de tu ficha con la carpeta de resultados. Como referencia, la solución trae una ficha entera. Para ver un error, poné en la ficha el total de octubre, que es de otra versión."
+  },
+  "objetivos": [
+    "Escribir la ficha de un modelo, con cada número al lado de su prueba.",
+    "Decir qué no se probó y elegir entre usarlo, usarlo con límites o no usarlo.",
+    "Fijar, antes de ver los datos en uso, desde qué tasa se revisa, se vuelve o se apaga.",
+    "Aplicar esa regla a seis semanas y proponer cambios solo para adelante.",
+    "Revisar un modelo de juguete sin ayuda y comparar lo hallado con las fallas que tenía."
+  ],
+  "minutos": 290,
+  "bibliografia": [
+    {
+      "ref": "hf-ficha-comentada",
+      "grupo": "base",
+      "para_que": "En inglés. De «Uses», «Bias, Risks, and Limitations» y «Evaluation» sale qué lleva una ficha, y de «Model Card Contact», que nombre a alguien. No trae una sección de ataques. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "aesia-guia11",
+      "grupo": "base",
+      "para_que": "En español. Del §5 sale documentar los puntos débiles, los controles y cómo se mide la seguridad del sistema. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "wilson-nist",
+      "grupo": "base",
+      "para_que": "En inglés. Trae la fórmula del intervalo que usan los programas de la clase. No hace falta leerla para la práctica."
+    },
+    {
+      "ref": "nist-monitoreo-ia",
+      "grupo": "profundizar",
+      "para_que": "En inglés. En el §3.2.1, qué cuesta vigilar un modelo en uso: elegir contra qué comparar y desde qué número avisar."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "¿La ponemos el lunes? (7 min)",
+      "texto": "Caso ficticio. Nélida coordina una red de ludotecas. Un modelo separa los mensajes de la página en «legítimo» y «basura», y la basura se borra a los siete días sin que nadie la lea. Hay una versión nueva. Quien la entrenó le escribe: «Anda muy bien y es resistente a ataques. ¿La ponemos el lunes?». ¿Qué le pedirías antes de contestar? ¿Con qué respuestas dirías que sí, y con qué límites? Si la ponen, ¿qué tendría que pasar para que la saques? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cada afirmación con su prueba (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué sostiene esta frase? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Lo que no se probó, y qué se decide (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Qué pasa cuando falla? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "La señal, antes de mirar (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Cuándo se actúa? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/08-decidir-y-volver",
+      "verifica": "labs/08-decidir-y-volver/check.sh",
+      "titulo": "Una ficha, una regla y seis semanas (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "La ficha del modelo de dibujos (20 min)",
+      "pista": "Para cada frase, buscá en la tabla el renglón que la sostiene y mirá todas sus columnas."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "De la clase 1 a la 8, mezcladas (29 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

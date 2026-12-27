@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un modelo que separa botones llegó firmado y en safetensors, un formato que guarda números y no instrucciones. En uso, falla casi siempre con los de nácar. ¿Qué pasó con los controles de ingreso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Fallaron: tendrían que haberlo frenado",
+        "Hicieron lo suyo: no miran cómo se comporta",
+        "Muestran que alguien cambió el archivo después"
+      ],
+      "correcta": 1,
+      "explicacion": "Hicieron lo suyo. La firma dice quién lo publicó y que no cambió; el formato, que cargarlo no sigue instrucciones. Ninguno de los dos prueba respuestas. La primera les pide algo que no miden. La tercera no se sostiene: el modelo pudo salir así de quien lo entrenó. Lo que faltó fue probarlo con botones propios, tipo por tipo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Diez mensajes los escribió alguien que había leído las reglas de un filtro. Los mandó de una vez, sin ver cuáles pasaban, y no pasó ninguno. ¿Se puede sacar el control que viene después?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: quien los escribió conocía el filtro",
+        "Sí, si se repite la prueba con los mismos diez",
+        "No: nadie probó a mandar, mirar y corregir"
+      ],
+      "correcta": 2,
+      "explicacion": "No. La prueba vale y es más dura que una con textos viejos, pero quedó un ataque más fuerte sin hacer: probar, ver el resultado y corregir. Y diez textos no muestran que el siguiente no pase. Repetir los mismos diez da otra vez lo mismo. Fijate en la forma de decirlo: qué se probó, qué sabía quien escribió y qué falta."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un modelo que lee termómetros no falló en 25 fotos sorteadas. El intervalo del 95 % va de 0 % a 13,3 %. ¿Qué frase está bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "El resultado también es compatible con un modelo que falla 1 de cada 10",
+        "Falla menos de 1 de cada 100, porque no hubo ninguna falla en la prueba",
+        "Va a fallar en 13 de cada 100 fotos cuando se empiece a usar de verdad"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: 10 % está adentro del intervalo. Cero fallas en 25 casos no permite prometer una tasa muy baja. La segunda toma el cero como si fuera la tasa del modelo. La tercera usa el extremo de arriba como pronóstico, y es solo la tasa más alta compatible con esta cuenta."
+    }
+  ]
+}

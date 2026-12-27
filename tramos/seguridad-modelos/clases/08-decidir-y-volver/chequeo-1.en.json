@@ -1,0 +1,32 @@
+{
+  "original": "dffb8796947f",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. The card of a model that counts bees says “it fails 4%”. The spreadsheet of that test is for version 2. Today version 3 is in use, and it was trained again. What can be written about version 3?",
+      "opciones": [
+        "That it fails 4% or less, because it is newer",
+        "That its rate has not been measured yet",
+        "That it fails 4%, with a wider interval"
+      ],
+      "explicacion": "That it has not been measured. Training again gives other weights, and version 2's results belong to version 2. Newer does not mean better: it may have learned from worse data. Widening the interval does not work either: the interval is about cases drawn at random for the same model, not about another model."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A model sorts keys by brand. It failed 9 of 200 drawn at random: 2 of 140 new ones and 7 of 60 old ones. The locksmith's that wants to use it works almost only with old ones. What must not be missing from the card?",
+      "opciones": [
+        "The 4.5% total, which uses all the cases",
+        "The result for the old ones, with their 60 cases",
+        "The one for the new ones, which has more cases"
+      ],
+      "explicacion": "The one for the old ones: 7 of 60, close to 12%. It is the group that locksmith's is going to use, and the total hides it because the test had many more new ones. The total goes in too, but on its own it misleads whoever decides. Having more cases makes the number for the new ones firmer; it does not make it more useful for this use."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A card says “resistant to attacks”. In the folder there is a single test: 15 messages written by the programmer, without seeing the weights; 2 fooled the model. How should the sentence read?",
+      "opciones": [
+        "“With 15 messages, it resists 87% of attacks”",
+        "“With 15 messages, it was proven not to resist attacks”",
+        "“With 15 messages by someone who did not see the weights, it failed 2”"
+      ],
+      "explicacion": "The third says what was done and can be checked in the folder. The first takes one person's fifteen messages as if they were every attack. The second also says too much: there were two failures with those messages, and that is not enough to answer for all of them. The word “resistant” does not say against what: that is why it is replaced with the test."
+    }
+  }
+}
