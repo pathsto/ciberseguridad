@@ -21,7 +21,7 @@ Si no leés inglés o una página no abre, seguí con la otra y con las lecturas
 
 ## 2. Dos entrenamientos (30 min)
 
-Caso ficticio, el mismo hasta la parte 4. La **Red de Ludotecas Perinola Violeta** presta juegos en tres sedes: Norte, Sur y Puerto. Un modelo dice si un mensaje de la página es «legítimo» o «basura». Lo legítimo va a la bandeja de **Nélida Ferro**, que coordina la red. La basura va a una carpeta que nadie mira y que se borra a los siete días. **Ciro Baldi** entrena el modelo.
+Caso ficticio, el mismo hasta la parte 4. La **Red de Ludotecas Perinola Violeta** presta juegos en tres sedes: Norte, Sur y Puerto. Un modelo dice si un mensaje de la página es «legítimo» o «basura». Lo legítimo va a la bandeja de **Nélida Ferro**, que coordina la red. La basura va a una carpeta que nadie mira y que se borra a los siete días. Quien escribe siempre ve «Recibimos tu mensaje», nunca la categoría. **Ciro Baldi** entrena el modelo.
 
 **Los datos de entrenamiento.** Son 1500 mensajes en tres planillas, una por sede. Quien escribe elige un **tema** en el formulario: `sala`, `juegos`, `horarios` u `otros`. Después, alguien de la sede pone la **etiqueta**: `legítimo` o `basura`. Las planillas de Norte y Sur piden una clave que conocen doce personas. La de Puerto se edita con un enlace, sin clave, y el enlace está impreso en la cartelera de la entrada. Ninguna guarda quién cambió qué.
 

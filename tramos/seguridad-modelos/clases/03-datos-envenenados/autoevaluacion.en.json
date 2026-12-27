@@ -1,5 +1,5 @@
 {
-  "original": "4c94576835ba",
+  "original": "1d3b31737911",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. A publisher compares two versions of a model that says which genre a manuscript belongs to. It tested them with the same 200. Version A: novels 118 of 120, poetry 38 of 40, plays 20 of 40. Version B: novels 108 of 120, poetry 35 of 40, plays 33 of 40. Both get 176 of 200 right. From March, the publisher will receive almost only plays. Which one is better?",
@@ -29,7 +29,7 @@
       "explicacion": "That the problem comes from the data. The hash, obtained through another route, shows that the file is the one that came out of the training; that rules out the second. It says nothing about what the model learned: an original file may have learned wrongly. The third confuses intact with correct. You have to look at the rabbit labels, by source."
     },
     "final-4": {
-      "enunciado": "Fictional case. After reviewing the data, an aquarium's model gets 389 of 400 notices right. In the “jellyfish” group it gets 12 of 12; with 0 failures in 12, the interval for the failures goes from 0% to 24.2%. Before the review it had got 3 of 12 right. What can be said about the jellyfish?",
+      "enunciado": "Fictional case. After reviewing the data, an aquarium's model gets 389 of 400 notices right. In the “jellyfish” group it gets 12 of 12; with 0 failures in 12, the interval for the failures goes from 0% to 24.3%. Before the review it had got 3 of 12 right. What can be said about the jellyfish?",
       "opciones": [
         "That the model no longer fails with the jellyfish, because it got all 12 right",
         "That it improved a lot, and with 12 cases we do not know how much it still fails",

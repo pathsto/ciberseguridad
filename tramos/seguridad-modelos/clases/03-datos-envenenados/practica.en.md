@@ -1,5 +1,5 @@
 ---
-original: 01609bd25414
+original: a1d02eb6707e
 ---
 # Three versions of the same data
 
@@ -24,7 +24,7 @@ If a page does not open, carry on with the other one and with the class's readin
 
 ## 2. Two trainings (30 min)
 
-Fictional case, the same one up to part 4. The **Red de Ludotecas Perinola Violeta**, a network of toy libraries, lends games at three branches: Norte, Sur and Puerto. A model says whether a message from the page is `legítimo` (legitimate) or `basura` (junk). What is legitimate goes to the inbox of **Nélida Ferro**, who coordinates the network. Junk goes to a folder that nobody looks at and that is deleted after seven days. **Ciro Baldi** trains the model.
+Fictional case, the same one up to part 4. The **Red de Ludotecas Perinola Violeta**, a network of toy libraries, lends games at three branches: Norte, Sur and Puerto. A model says whether a message from the page is `legítimo` (legitimate) or `basura` (junk). What is legitimate goes to the inbox of **Nélida Ferro**, who coordinates the network. Junk goes to a folder that nobody looks at and that is deleted after seven days. Whoever writes always sees “We received your message”, never the category. **Ciro Baldi** trains the model.
 
 **The training data.** It is 1500 messages in three spreadsheets, one per branch. Whoever writes chooses a **topic** (`tema`) in the form: `sala` (the room), `juegos` (games), `horarios` (opening hours) or `otros` (other). Then someone at the branch puts the **label** (`etiqueta`): `legítimo` or `basura`. The Norte and Sur spreadsheets ask for a password that twelve people know. Puerto's is edited through a link, with no password, and the link is printed on the notice board at the entrance. None of them records who changed what.
 
