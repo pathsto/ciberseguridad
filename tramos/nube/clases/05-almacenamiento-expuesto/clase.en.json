@@ -1,0 +1,104 @@
+{
+  "original": "66a49b1a3942",
+  "titulo": "Who can see this file: exposed storage",
+  "saber_antes": [
+    "Read a JSON file and complete short Python functions: an `if`, a `for` and returning a value.",
+    "Open a terminal, go into a folder and run a Python program.",
+    "Know that saying who you are and having permission are two different things, as in System security and identity.",
+    "You don't need to have used AWS or Google Cloud, or to have done another class of this stage."
+  ],
+  "entender": [
+    "Why reading the policy alone isn't enough to say that a file is closed.",
+    "Why two files that are closed today can give different results if someone turns the general block off.",
+    "Why a signed URL works for anyone who has it, and what cuts it."
+  ],
+  "construir": {
+    "que": "A Python function that says who outside a file reaches and which rule decided it, the case's buckets fixed, and a signed URL that is rejected if it is altered, if it expires or if the key is retired.",
+    "comprobar": "The lab tests your functions with small cases and your fixed buckets with 23 requests, on both sides. To know whether it works, put `READ` for `AuthenticatedUsers` back in the minutes: two lines have to fail, the one for someone outside and the one for another identity in the Red. If they don't, you aren't testing whoever must not read."
+  },
+  "objetivos": [
+    "Decide who outside a file reaches, putting together the policy, the access list and the general block.",
+    "Tell a closed file from an open one that the block covers today.",
+    "Correct the rule that is too much without cutting off whoever has to read.",
+    "Check what a signed URL rejects and what it lets through.",
+    "Explain why encrypting the disk or closing ports doesn't close an open bucket."
+  ],
+  "bibliografia": {
+    "aws-publico": {
+      "para_que": "“The meaning of ‘public’”: which list and which policy count as public. Read in part 1 of the practice."
+    },
+    "google-publico": {
+      "para_que": "What happens to what was open when the block is turned on and off. Also part 1."
+    },
+    "google-enlaces": {
+      "para_que": "“Overview”: what a signed URL is and who can use it. Also part 1."
+    },
+    "aws-listas": {
+      "para_que": "The two groups that include people outside, and what `READ` gives on a bucket and on a file."
+    },
+    "aws-listas-apagadas": {
+      "para_que": "Why access lists come disabled in new buckets."
+    },
+    "aws-orden-objeto": {
+      "para_que": "In what order S3 looks at the policy and the list when it is asked for a file."
+    },
+    "aws-condiciones": {
+      "para_que": "The box at the beginning: what a condition gives when the value is missing."
+    },
+    "aws-claves-globales": {
+      "para_que": "`aws:PrincipalOrgID`: which requests carry the organization value."
+    },
+    "aws-enlaces": {
+      "para_que": "The AWS signed URL: it can do what its signer can do."
+    },
+    "aws-cifrado-servicio": {
+      "para_que": "The encryption the service does, and why you don't notice it when you ask for a file."
+    },
+    "aws-cifrado-kms": {
+      "para_que": "“Permissions”: with a KMS key you also need permission on the key."
+    },
+    "python-hmac": {
+      "para_que": "`hmac.new` and `hmac.compare_digest`, for gaps 4 and 5. The record links the Spanish edition; the practice links the English one."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three files (8 min)",
+      "texto": "Fictional case. The Red de Bibliotecas Populares Calafate, a network of community libraries, keeps files in the cloud. Look at three. One: the meeting minutes. Whoever uploaded them chose “anyone with an account with the provider can read them”, so that they wouldn't be public. Two: the loans spreadsheet. A rule opens it to the whole world, but the account has a general block turned on that covers what is public. Three: the list of shifts. It is private, and Nahuel, who looks after the systems, sent a workshop teacher a special link that expires in fifteen minutes; she forwarded it to a friend. For each file: who outside the Red can open it today? And what would have to happen for that to change? Answer without looking anything up. Save your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "All the rules that touch a file (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which rule opens it? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Who “anyone” is, and what is covered (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Closed or covered? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "A link that opens on its own, and two defences that aren't enough (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Does it get in or is it rejected? (5 min)"
+    },
+    "practica": {
+      "titulo": "Eight buckets and a link (165 min)"
+    },
+    "error": {
+      "titulo": "The radio station's report (17 min)",
+      "pista": "For each file, answer three things separately: what opens it, what forbids it and what covers it. Then read the statement."
+    },
+    "final": {
+      "titulo": "New cases (21 min)"
+    },
+    "entrega": {
+      "titulo": "A revised decision (15 min)"
+    }
+  }
+}

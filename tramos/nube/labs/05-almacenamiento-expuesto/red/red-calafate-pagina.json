@@ -1,0 +1,35 @@
+{
+  "cuenta": "pagina",
+  "archivo": "index.html",
+  "etiquetas": {
+    "estado": "publicado"
+  },
+  "politica": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "LaPagina",
+        "Effect": "Allow",
+        "Principal": "*",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::red-calafate-pagina/*",
+        "Condition": {
+          "StringEquals": {
+            "s3:ExistingObjectTag/estado": "publicado"
+          }
+        }
+      }
+    ]
+  },
+  "lista": {
+    "Grants": [
+      {
+        "Grantee": {
+          "Type": "CanonicalUser",
+          "ID": "cuenta-pagina"
+        },
+        "Permission": "FULL_CONTROL"
+      }
+    ]
+  }
+}
