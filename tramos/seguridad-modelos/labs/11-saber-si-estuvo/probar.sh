@@ -175,6 +175,8 @@ acepta 'cambiar-tema: 202 y 7'
 acepta 'cambiar-tema: 202 de 1000, 7 de 1000'
 acepta 'categoria: descubre 733 y acusa por error a 597'
 acepta 'ronda: A 0, B 6'
+acepta 'ronda: 0 de 12 y 6 de 12'
+acepta 'ronda: 0/12 6/12'
 
 echo '== respuestas que no valen'
 rechaza 'confiado-descubiertas: 190' 'no coincide'
@@ -193,6 +195,7 @@ rechaza 'categoria: 733' 'van dos números'
 rechaza 'margen-error: 70,5 75,9' 'no coincide'
 rechaza 'ronda: 6 0' 'están al revés'
 rechaza 'ronda: 0 4' 'mirá de nuevo las de B'
+rechaza 'ronda: 0 de 12 y 4 de 12' 'mirá de nuevo las de B'
 
 echo '== otras funciones que valen'
 cp buenas.txt trabajo/respuestas.txt
@@ -214,6 +217,10 @@ for valor in no_estaban:
 return mejor
 PY
 sirve 'probar cada valor y contar'
+muestra 'descubiertas: 11 de las 1000 que estaban' medir.py sin-frases  # hay un empate: esta queda antes
+dice 'acusadas por error: 9 de las 1000 que no estaban'
+dice 'promedio de aciertos: 51,4 %'
+dice 'en 597 de 1000 fichas nuevas'
 funcion <<'PY'
 import heapq
 return heapq.nsmallest(permitidas, no_estaban)[-1]

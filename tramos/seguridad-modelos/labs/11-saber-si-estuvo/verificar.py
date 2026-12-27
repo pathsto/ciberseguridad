@@ -118,7 +118,8 @@ def problemas(parte, respuestas, destino):
     if parte == "ronda":
         filas = leer(destino / "ronda.csv")
         par = [descubiertas(*columnas_de(filas, modelo)) for modelo in DE_LA_RONDA]
-        return {"ronda": problema_par(dado("ronda"), par, ("las de A", "las de B"))}
+        texto = re.sub(r"(?:\b(?:de|of)\s+(?:las\s+|the\s+)?|/\s*)12\b", " ", dado("ronda"))  # «6 de 12» también vale
+        return {"ronda": problema_par(texto, par, ("las de A", "las de B"))}
     si, no = mitades()
     dos = ("las descubiertas", "las acusadas por error")
     if parte == "categoria":

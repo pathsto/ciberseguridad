@@ -30,7 +30,7 @@ Pasa también con modelos grandes. En una prueba con un modelo de imágenes, un 
 
 ## Con su margen
 
-Las 90 de 500 son el 18 %, con un intervalo del 95 % de 14,9 % a 21,6 %. Vale porque las fichas salieron de un sorteo, y para fichas parecidas y este mismo modelo. Las 5 acusadas por error no llevan margen: no se midieron, las elegiste vos al fijar el umbral.
+Las 90 de 500 son el 18 %, con un intervalo del 95 % de 14,9 % a 21,6 %. Vale porque las fichas salieron de un sorteo, y para fichas parecidas y este mismo modelo. Las 5 acusadas por error no llevan margen: no se midieron, las elegiste vos al fijar el umbral. Eso vale para estas 500: con otras fichas, el mismo umbral puede acusar por error a algunas más o a algunas menos.
 
 ## Cuánto vale una acusación
 

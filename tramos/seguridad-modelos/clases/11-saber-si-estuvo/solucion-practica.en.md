@@ -1,5 +1,5 @@
 ---
-original: 3d21d0dbf3ed
+original: 40e0afa7fbb4
 ---
 # Solution: a thousand records that were there, a thousand that were not
 
@@ -92,7 +92,7 @@ utilidad: acierta el tipo de juego en 597 de 1000 fichas nuevas
 - **Smoothing stopped the first calculation:** from 205 discovered to 9, with 10 mistakes in both. It is like picking at random. **It did not stop the other:** by changing the theme 202 are discovered, with 7 mistakes.
 - **The category** discovers 733 and wrongly flags 597. In part 3 the mistakes were 10. They are two rules with very different mistakes: being flagged by the second says almost nothing.
 - **What is lost:** it is right just as often, 597, but whoever uses it does not see when it is unsure or what the second option was.
-- **Without the phrases** 11 are discovered with 12 mistakes, as at random, and the usefulness is the same, 597. The mistakes are 12 because some records tie at the threshold.
+- **Without the phrases** 11 are discovered with 12 mistakes, as at random, and the usefulness is the same, 597. The mistakes are 12 because some records tie at the threshold; with another valid function they can be 9.
 
 ## Part 5
 

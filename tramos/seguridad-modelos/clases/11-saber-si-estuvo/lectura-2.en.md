@@ -1,5 +1,5 @@
 ---
-original: 4cfa03d7a0cb
+original: e7cde67727dd
 ---
 # The average and the few
 
@@ -33,7 +33,7 @@ It happens with large models too. In a test with an image model, a research grou
 
 ## With its margin
 
-The 90 of 500 are 18%, with a 95% interval from 14.9% to 21.6%. It holds because the records were drawn at random, and for similar records and this same model. The 5 wrongly flagged carry no margin: they were not measured, you chose them when you set the threshold.
+The 90 of 500 are 18%, with a 95% interval from 14.9% to 21.6%. It holds because the records were drawn at random, and for similar records and this same model. The 5 wrongly flagged carry no margin: they were not measured, you chose them when you set the threshold. That holds for these 500: with other records, the same threshold may wrongly flag a few more or a few fewer.
 
 ## What a flag is worth
 

@@ -89,7 +89,7 @@ utilidad: acierta el tipo de juego en 597 de 1000 fichas nuevas
 - **Suavizar frenó la primera cuenta:** de 205 descubiertas a 9, con 10 errores en las dos. Es como elegir al azar. **No frenó la otra:** cambiando el tema se descubre a 202, con 7 errores.
 - **La categoría** descubre a 733 y acusa por error a 597. En la parte 3 los errores eran 10. Son dos reglas con errores muy distintos: si te acusan con la segunda, casi no dice nada.
 - **Qué se pierde:** acierta lo mismo, 597, pero quien lo usa no ve cuándo duda ni cuál era la segunda opción.
-- **Sin las frases** se descubre a 11 con 12 errores, como al azar, y la utilidad es la misma, 597. Los errores son 12 porque hay empatadas en el umbral.
+- **Sin las frases** se descubre a 11 con 12 errores, como al azar, y la utilidad es la misma, 597. Los errores son 12 porque hay empatadas en el umbral; con otra función válida pueden ser 9.
 
 ## Parte 5
 
