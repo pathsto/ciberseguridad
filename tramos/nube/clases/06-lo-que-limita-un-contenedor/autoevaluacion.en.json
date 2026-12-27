@@ -1,0 +1,55 @@
+{
+  "original": "d8d002dec6da",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A stationer's program runs with `--privileged`. The note says: “It's needed to listen on port 80”. Which change solves what it needs and removes the rest?",
+      "opciones": [
+        "Keep `--privileged`, and choose another account",
+        "Have it listen on 8080 and have Docker pass it what reaches the machine's port 80",
+        "Change it for `--network host`, which already includes the machine's port 80"
+      ],
+      "explicacion": "Have it listen on a high port. Passing what reaches the machine's 80 on to the container's 8080 is called publishing a port. Docker does it, and it doesn't ask for any power inside. Privileged mode was giving all the devices and all the capabilities for a port number. `host` removes another limit: the network. Adding only the capability for low ports would also have been better than `--privileged`."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. On a club's machine, a database listens on `127.0.0.1` and doesn't ask for a password, “because it can't be reached from outside”. Next to it is a container with another account, no capabilities, no mounts, with caps and with `NetworkMode` set to `host`. Does it reach the database?",
+      "opciones": [
+        "No, because it has no capabilities",
+        "No, because the database isn't in the container",
+        "Yes, because it uses the machine's network"
+      ],
+      "explicacion": "Yes. With `host`, `127.0.0.1` is the machine's, and connecting doesn't ask for any power. The other cuts are fine and limit other things. The most likely mistake is to count how many good options there are, instead of looking at what the missing one leaves open. It is fixed by giving it its own network, and the database a password."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An institute runs in a small virtual machine the code an agent writes. Inside, it left a key that allows deleting the backups in the cloud. Which change protects the backups?",
+      "opciones": [
+        "Delete the virtual machine after each run",
+        "Remove the key, which the code doesn't need",
+        "Remove the code's capabilities, inside the virtual machine"
+      ],
+      "explicacion": "Remove the key. Using it doesn't break any separation: the code reads it and asks for the deletion over the internet, like anyone who has it. Deleting the virtual machine cleans up what was left inside, and the backups are already gone. Capabilities are powers over the kernel, and the key works outside. The other two options are good and solve something else."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A cloud provider shows a report: its data centres passed an audit. On the virtual machine you contracted, a container has the folder `/etc` mounted, with write access. What does the report say about that?",
+      "opciones": [
+        "That it is covered, because the machine is in an audited place",
+        "That the provider has already reviewed and accepted it",
+        "Nothing: it speaks about another part"
+      ],
+      "explicacion": "Nothing. The report speaks about the provider's buildings and equipment. How you launched your container is yours, and it is seen with `docker inspect`. A good report about one part is no evidence about another. It is the criterion from class 1 of this stage: which evidence shows what."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A review program goes through 40 containers and answers “no findings” for 38 and “I can't evaluate this” for 2. Someone reports: “None of the 40 has problems”. What do you correct?",
+      "opciones": [
+        "That 38 pass what the program looks at, and 2 are still unreviewed",
+        "That 38 are safe, and 2 have problems",
+        "Nothing: the program didn't find any problem"
+      ],
+      "explicacion": "Both parts. “No findings” speaks about the limits the program looks at, and not about everything: a folder with more data than needed doesn't show up. “I can't evaluate this” is neither yes nor no: they still have to be looked at in another way. The second option reads that result as a problem, and that isn't known either."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, no help. A workers' cooperative receives drawings by email, from anyone. The program «vista-previa» (preview) opens them and saves an image of each one. It uses an old library that nobody maintains any more. It was launched like this: `User` empty; `Binds` with `/srv/coop:/datos`, which has `planos/` (drawings), `vistas/` (previews) and `sueldos/` (wages); `NetworkMode` set to `bridge`, Docker's ordinary network, with a way out to the internet; `CapDrop` with `ALL`; `SecurityOpt` with `no-new-privileges`; `ReadonlyRootfs` true; `Memory` of 512 MB, twice what it used. Write which limits it lost, what else it has too much of, what comes within reach, how you would leave it and whether a container is enough. At the end, say what would make you change your mind.",
+      "respuesta_modelo": "Limit lost: the account, because `User` is empty and it runs as root. Too much: the whole folder, because for its task it needs `planos/` and `vistas/`, and not `sueldos/`; and the way out to the internet, which the task doesn't mention. Within reach: a drawing prepared to trick the old library can get to the wages, read or change them depending on those files' permissions, and send them outside. I would leave it with another account, `planos/` mounted with `:ro`, `vistas/` with write access, and no network. A container isn't enough: it opens files from anyone with a library that gets no fixes, and a flaw in the kernel would reach the machine where the wages are. I would put it in a small virtual machine, with those same cuts inside. I would change my mind if the drawings came only from the cooperative itself and the library had someone maintaining it.",
+      "explicacion": "The most likely mistake is to see so many good cuts and call it fine: `CapDrop`, read-only and the cap are there, and the wages are still mounted. Two others: moving to the virtual machine and leaving the whole folder, and naming `bridge` as if it were the machine's network. It isn't: what is too much is the way out to the internet. Staying for now with the trimmed container also counts, if you write that you accept the risk of the shared kernel and until when."
+    }
+  }
+}

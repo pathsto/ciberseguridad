@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una máquina corren tres contenedores, con imágenes de tres distribuciones de Linux distintas y al día. Aparece una falla en el kernel de la máquina. ¿A cuáles les toca?",
+      "tipo": "opcion",
+      "opciones": [
+        "A ninguno: sus imágenes están al día",
+        "A los tres",
+        "Al que usa la misma distribución que la máquina"
+      ],
+      "correcta": 1,
+      "explicacion": "A los tres. La imagen trae los archivos de una distribución, y no su kernel: los tres le hacen sus pedidos al de la máquina. Actualizar las imágenes no lo arregla. Se actualiza la máquina. Es la idea de Arquitectura de computadoras y sistemas operativos 10, y hoy decide cuándo un contenedor no alcanza."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la máquina, `sueldos.csv` es de la cuenta 1000 y solo ella lo puede leer. Se monta esa carpeta en un contenedor que corre con `--user 1001`, sin nada más. Adentro, 1001 se llama `admin`. ¿Lo puede leer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí, porque adentro es `admin`",
+        "Sí, porque la carpeta está montada",
+        "No, porque el kernel compara números"
+      ],
+      "correcta": 2,
+      "explicacion": "No. El archivo es del 1000 y el programa es el 1001. El nombre `admin` sale de un archivo de la imagen, y el kernel no lo mira. Que esté montada la hace visible, y después valen los permisos. Con root, el número es 0 y la respuesta cambia. También es de Arquitectura de computadoras y sistemas operativos 10."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una cooperativa contrató una máquina virtual sin administración en la nube. Ahí instaló Docker y corre un contenedor en modo privilegiado. ¿A quién le toca revisar esa opción?",
+      "tipo": "opcion",
+      "opciones": [
+        "A la cooperativa, porque el proveedor no entra en esa máquina",
+        "Al proveedor, porque la máquina virtual es suya",
+        "A los dos, porque el contenedor corre en los equipos del proveedor"
+      ],
+      "correcta": 0,
+      "explicacion": "A la cooperativa. En una máquina virtual sin administración, el proveedor cuida los equipos y la separación entre clientes. Lo que se instala adentro, y cómo se lanza, es de quien contrata. La tercera opción confunde dónde corre con quién lo decide. Es el reparto de la clase 1 de este tramo."
+    }
+  ]
+}

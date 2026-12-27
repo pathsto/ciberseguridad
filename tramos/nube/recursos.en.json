@@ -165,6 +165,30 @@
       "titulo": "SP 800-190: Application Container Security Guide",
       "por_que": "Classes 6 and 12. Read: §§3.1.2 to 3.1.5, 3.4.1 to 3.4.5 and 4.1.3 to 4.1.5. It describes which configuration lets something out of a container and why a secret does not go in the image. It is from 2017: the risks still apply, the tools it names may have changed."
     },
+    "docker-correr": {
+      "titulo": "Running containers",
+      "por_que": "Class 6. Read: “User” and “Runtime privilege and Linux capabilities”. It says that the default account is root and lists the capabilities Docker gives and those that can be added. Link only."
+    },
+    "docker-run": {
+      "titulo": "docker container run",
+      "por_que": "Class 6. Read: “Escalate container privileges (--privileged)” and the security options. It lists everything privileged mode changes. Link only."
+    },
+    "docker-seccomp": {
+      "titulo": "Seccomp security profiles for Docker",
+      "por_que": "Class 6. Read: the whole page. It says how many system calls the filter that comes in place stops, and why each one. Link only."
+    },
+    "docker-red-host": {
+      "titulo": "Host network driver",
+      "por_que": "Class 6. Read: the beginning. It explains what a container that uses the machine's network shares. Link only."
+    },
+    "docker-recursos": {
+      "titulo": "Resource constraints",
+      "por_que": "Class 6. Read: the beginning and the part on memory. It says that by default there are no caps and what happens if the machine runs out of memory. Link only."
+    },
+    "kernel-no-new-privs": {
+      "titulo": "No New Privileges Flag",
+      "por_que": "Class 6. Read: the whole page. It explains what no_new_privs promises when another program is run. Link only."
+    },
     "google-auditoria": {
       "titulo": "Cloud Audit Logs overview",
       "por_que": "Class 7. Read: “Types of audit logs” and “Caller identities in audit logs”. It separates changes from reads and says which accesses are not recorded."

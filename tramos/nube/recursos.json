@@ -452,6 +452,72 @@
       "revisado": null
     },
     {
+      "id": "docker-correr",
+      "titulo": "Running containers",
+      "autor": "Docker",
+      "url": "https://docs.docker.com/engine/containers/run/",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: «User» y «Runtime privilege and Linux capabilities». Dice que la cuenta por defecto es root y lista las capabilities que Docker da y las que se pueden sumar. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "docker-run",
+      "titulo": "docker container run",
+      "autor": "Docker",
+      "url": "https://docs.docker.com/reference/cli/docker/container/run/",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: «Escalate container privileges (--privileged)» y las opciones de seguridad. Lista todo lo que cambia el modo privilegiado. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "docker-seccomp",
+      "titulo": "Seccomp security profiles for Docker",
+      "autor": "Docker",
+      "url": "https://docs.docker.com/engine/security/seccomp/",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la página entera. Dice cuántas llamadas al sistema frena el filtro que viene puesto y por qué cada una. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "docker-red-host",
+      "titulo": "Host network driver",
+      "autor": "Docker",
+      "url": "https://docs.docker.com/engine/network/drivers/host/",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: el comienzo. Explica qué comparte un contenedor que usa la red de la máquina. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "docker-recursos",
+      "titulo": "Resource constraints",
+      "autor": "Docker",
+      "url": "https://docs.docker.com/engine/containers/resource_constraints/",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: el comienzo y la parte de memoria. Dice que por defecto no hay topes y qué pasa si la máquina se queda sin memoria. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "kernel-no-new-privs",
+      "titulo": "No New Privileges Flag",
+      "autor": "The Linux Kernel documentation",
+      "url": "https://docs.kernel.org/userspace-api/no_new_privs.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 6. Leído: la página entera. Explica qué promete no_new_privs al ejecutar otro programa. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "google-auditoria",
       "titulo": "Cloud Audit Logs overview",
       "autor": "Google Cloud",

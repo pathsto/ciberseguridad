@@ -1,0 +1,18 @@
+{
+  "Name": "catalogo-web",
+  "User": "",
+  "Binds": [
+    "/srv/calafate:/datos"
+  ],
+  "NetworkMode": "host",
+  "Privileged": false,
+  "CapAdd": [
+    "NET_BIND_SERVICE"
+  ],
+  "CapDrop": [],
+  "SecurityOpt": [],
+  "ReadonlyRootfs": false,
+  "Tmpfs": {},
+  "Memory": 0,
+  "PidsLimit": null
+}
