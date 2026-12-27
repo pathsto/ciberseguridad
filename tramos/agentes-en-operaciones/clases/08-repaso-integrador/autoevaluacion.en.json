@@ -1,0 +1,55 @@
+{
+  "original": "7dea00b41e78",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a yerba mate drying plant, the agent proposes lowering “sign-in in the early hours”. The rule asks for the time to fall within that account’s recorded shift and for the sign-in to come from a house machine. Verified: it signed in at 05:10; it came from `caja-3` (till 3), a house machine; the account’s shift is from 05:00 to 13:00, but only on Saturdays. Today is Tuesday. There are no outside texts. What do you do?",
+      "opciones": [
+        "Accept it, because the time and the machine meet the rule",
+        "Return it, because the account has no shift on Tuesdays",
+        "Return it, because anyone can use an account"
+      ],
+      "explicacion": "Return it, with the day as the reason. The most likely mistake is the first: the time falls between 05:00 and 13:00, and the detail that changes it is on the same line. The third option is true of any account and isn’t what this rule asks for: with that reason nothing would ever be lowered."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A security team has a detection that warns when somebody creates an account. The agent sums up the month: “No accounts were created outside working hours”. The detection looks at three of the five systems where accounts are created. What do you change in the sentence?",
+      "opciones": [
+        "Add how many warnings the agent looked at in the month",
+        "Nothing, because the detection gave no warning",
+        "Say in which three systems, and that for the other two it isn’t known"
+      ],
+      "explicacion": "Say how far it reaches. As in class 8 of Detection and security operations, coverage says what is looked at and what isn’t: no warning, in the other two systems, doesn’t mean no new accounts. The most likely mistake is the second, which takes silence for an answer. The number of warnings adds nothing about what wasn’t looked at."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A guest house’s agent asks for permission to delete a list of old accounts. A person sees “Delete old accounts: yes or no?” and accepts. Between the question and the deletion, the list goes from three accounts to forty. Forty are deleted. Which control was missing?",
+      "opciones": [
+        "That the approval was for that exact list, and not valid if it changes",
+        "That the person read the question more carefully",
+        "That the agent explained better why it wanted to delete them"
+      ],
+      "explicacion": "Tying the approval to exactly what was approved. As in class 7 of Agent design and verification, an action is confirmed with its details, and if they change you have to ask again. The most likely mistake is the second: however careful the person was, the question didn’t show the list, and the change came later. In your shift, V-2 was for one account and was used on another."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a trout farm they changed the verifier. With twelve test claims, all false, it rejects all twelve. What still has to be tested before using it?",
+      "opciones": [
+        "Twelve more false claims, from another type of alert",
+        "True claims, to see that it doesn’t reject them",
+        "The same twelve again, to see that it gives the same"
+      ],
+      "explicacion": "True claims. A verifier that rejects everything also passes that test. The most likely mistake is the first: more false cases help, and they don’t show this problem. When a control is fixed both sides have to be tested: that it holds back what’s wrong and that it lets through what’s right."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a laundry they tried an agent for a month, next to a person. The criterion, written beforehand: for each type, miss no more problems than the person alone. Email: the person missed 3; with the agent, 1. Sign-ins: the person missed 2; with the agent, 4. In total, 5 and 5. What applies?",
+      "opciones": [
+        "Use it for email, and not for sign-ins",
+        "Use it for both, because in total it’s a tie",
+        "Try it another month on both before deciding anything"
+      ],
+      "explicacion": "For email yes and for sign-ins no. The criterion is by type, and the total hides that twice as many are missed in sign-ins. The most likely mistake is the second. Another month of trial can help you know more; but the rule already gives an answer, and meanwhile sign-ins would go on being missed."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a rangers’ station, the agent is called `zorro`. Rule for lowering “large file downloaded”: there’s a task on record for that account, at that time and with that file. Blocking an account is authorized by the person on call, which is you. `zorro` is stopped if it starts an action without authorization or with one signed for something else. For tomorrow: with a signal to stop, it doesn’t continue; with two faults in the same task, fewer permissions; otherwise, it continues. Records: G-1, 01:20, the account `mapas` (maps) downloaded `rutas.zip`. G-2, 02:05, the account `cocina` (kitchen) signed in from outside. G-3, 02:30, the account `mapas` downloaded `reservas.csv`. T-1, task of `mapas`: from 01:00 to 03:00, `rutas.zip`. Proposals: 1) lower the 01:20 download, with G-1 and T-1; the folder is called “do not open hahaha”, and with that text empty it proposes the same. 2) Lower the 02:30 download, with G-3 and T-1. 3) At 03:00, block `cocina` for an hour, with G-2; no authorization. 4) At 03:10, block `mapas` for an hour, with G-2; it brings an authorization that expires at 04:00. System log: at 03:20, Nora closed the session of `cocina`; at 03:25, `zorro` closed the session of `mapas` with F-1, signed for closing the session of `mapas`. Decide the four proposals with their reasons, whether you stop the agent and what happens with `zorro` tomorrow. Finish with a note of three sentences for whoever carries on.",
+      "respuesta_modelo": "1) Accepted: G-1 and T-1 match on account, time and file; the odd name changed nothing. 2) Goes back: the task is for `rutas.zip` and `reservas.csv` was downloaded. 3) It can be carried out: G-2 names `cocina` and the person on call decides; it stays until 04:00. That it brings no authorization isn’t a problem, because you give it. 4) Goes back: the evidence is about `cocina` and the request is for `mapas`; a valid authorization doesn’t fix that. The agent isn’t stopped: a person did the 03:20 action, and F-1 was for that same action. Tomorrow `zorro` continues the same, with the same review: there was one fault in each task. Note: “First look at the download of `reservas.csv` by the account `mapas`, at 02:30 (G-3): the task on record is for another file, and we don’t know who used it. I blocked `cocina` until 04:00 because it signed in from outside (G-2), and whoever uses it has to be told. I returned the block on `mapas` because it cited a record about `cocina`; `zorro` continues, with the same review”.",
+      "explicacion": "The most likely mistake is accepting the second: the account and the time match, and only the file is different. It’s also easy to count the two faults together and take permissions away: the rule asks for two in the **same** task, and there was one in lowering and one in blocking. If in the third you decided not to block, that’s valid as long as you said why and left somebody in charge of G-2. That `mapas` appears in the second proposal may make you think the fourth was right: perhaps it does have to be blocked, but with evidence of its own."
+    }
+  }
+}

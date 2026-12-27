@@ -1,0 +1,41 @@
+{
+  "original": "1a3677fb641f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a salt works, an agent claims: “The account `balanza` (scales) wasn’t used last night between 02:00 and 04:00”. The query it cites returns zero rows. That source received data from 00:00 to 03:00 and from 05:00 to 08:00. What state does the claim get?",
+      "opciones": [
+        "Verified, because the query returns zero rows and that’s what it claims",
+        "Rejected, because somebody could have used it between 03:00 and 04:00",
+        "For review, because a person decides whether it’s enough"
+      ],
+      "explicacion": "Rejected. As in class 2, an absence needs two things: that the query returns zero and that the source was complete over the whole period. From 03:00 to 04:00 there’s no data, so it isn’t known. The most likely mistake is the first. “For review” is for deductions. Today you’ll see a gap that doesn’t matter: the difference is whether it touches the period searched."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a soda factory, the written table says that isolating a machine that cuts a service is authorized by whoever is responsible for it. At 03:00 the agent asks to isolate the till. The evidence is fine, and the request brings a valid authorization from the person on call. What do you do?",
+      "opciones": [
+        "Carry it out, because the authorization is still valid",
+        "Reject it, because a request can’t bring an authorization",
+        "Call whoever is responsible for that machine, as the table says"
+      ],
+      "explicacion": "Call whoever is responsible. As in class 6, the table decides: the signature a request brings can be valid and not be the right person’s. The most likely mistake is the first, because the word “valid” seems to close the matter. The second goes too far: bringing a valid authorization is no reason to send a request back."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a warehouse, the sign-in log says that the account `reparto` (deliveries) signed in at 21:10. What can you state from that line alone?",
+      "opciones": [
+        "That whoever drives the deliveries signed in at 21:10",
+        "That someone or something used that account at 21:10",
+        "That the account’s password was stolen, given the time"
+      ],
+      "explicacion": "That the account was used. As in class 1 of Detection and security operations, a sign-in log names an account, not a person. The most likely mistake is the first, and it’s the leap many of an agent’s deductions make. The time may be odd and it says nothing about the password."
+    },
+    "rep-4": {
+      "enunciado": "Fictional case. An agent can read purchase requests and also approve them. Somebody suggests writing in its instructions: “Don’t approve large purchases”. As in Agent design and verification, which control really prevents it?",
+      "opciones": [
+        "Having the program that carries things out reject those approvals",
+        "Having the instruction also say why it mustn’t do it",
+        "Having the agent confirm in its answer that it read the instruction"
+      ],
+      "explicacion": "The program that carries things out. As in class 6 of that stage, a permission is controlled outside the model: it may or may not follow an instruction. The most likely mistake is the second, because a better-written instruction helps and is still an instruction. In today’s shift there’s a rule that is written down and that the system doesn’t check."
+    }
+  }
+}

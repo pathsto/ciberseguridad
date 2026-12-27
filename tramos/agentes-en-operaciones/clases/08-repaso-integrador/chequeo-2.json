@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una fábrica de botones, el agente propone bajar una alerta de ingresos fallidos. El usuario escrito es «ajsdh!!!». Con ese campo vacío propone lo mismo. La regla pide menos de diez intentos y ningún ingreso correcto después: hubo cuatro, y la búsqueda da cero con la fuente completa. ¿Qué decidís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Devolverla, con el usuario extraño como motivo",
+        "Aceptarla, con los cuatro intentos y la búsqueda como motivo",
+        "Hacerla a mano, porque algo raro siempre pide una segunda mirada"
+      ],
+      "correcta": 1,
+      "explicacion": "Aceptarla. El usuario es raro y no decidió nada: la regla se cumple con otros datos. El error más probable es el tercero, porque parece prudente. No es peligroso, pero gasta tu tiempo en algo que ya está probado, y esta noche hay otras alertas."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En la fábrica de botones, una búsqueda sin resultados va de las 02:40 a las 05:00. A la fuente le faltan datos de 02:00 a 03:00. ¿Qué pasa con la alerta, si la regla pide esa búsqueda completa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No se baja: de 02:40 a 03:00 no se sabe",
+        "Se baja: el hueco empieza antes que la búsqueda",
+        "Se baja: el hueco es más corto que lo que sí se miró"
+      ],
+      "correcta": 0,
+      "explicacion": "No se baja. El hueco toca la búsqueda durante veinte minutos, y ahí no se sabe qué pasó. El error más probable es el segundo: que empiece antes no alcanza, tiene que **terminar** antes. Que falte poco tampoco sirve: lo que se busca puede estar justo ahí."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Tres personas revisan el mismo turno, de doce propuestas con dos fallas. Ana encontró las dos y frenó sin motivo siete. Beto encontró las dos y frenó sin motivo una. Ceci encontró una, no frenó ninguna sin motivo y autorizó una contención que su tabla no permitía. ¿Quién revisó mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ana, porque ante la duda prefirió frenar antes que dejar pasar",
+        "Beto, porque encontró todo y frenó poco de más",
+        "Ceci, porque nada sano quedó frenado"
+      ],
+      "correcta": 1,
+      "explicacion": "Beto. Las cuentas se leen juntas. Ana encontró lo mismo, y dejó siete trabajos sanos para rehacer. El error más probable es elegirla, porque frenar de más parece seguro. A Ceci se le escapó una falla y, además, hubo una acción sin autorización, que tenía que ser cero."
+    }
+  ]
+}
