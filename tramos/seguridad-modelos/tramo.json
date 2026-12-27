@@ -88,6 +88,7 @@
     {
       "numero": 9,
       "titulo": "Un modelo que pasa las pruebas y falla con una señal: backdoor",
+      "carpeta": "09-backdoor",
       "practica": "Qué se aprende: un modelo puede acertar en todas las pruebas comunes y tener un backdoor, una conducta escondida que aparece solo con una señal elegida, llamada trigger. Leer en inglés §2.3.3 de NIST AI 100-2 E2025 y §1 de «BadNets». Entrenar el clasificador de juguete de la clase con unos pocos mensajes inventados que llevan una palabra señal y la etiqueta cambiada. Medir dos cosas por separado: la exactitud en mensajes comunes, que casi no cambia, y cuántos mensajes de basura pasan cuando llevan la palabra. Después, del lado de quien defiende: agregar cada palabra del vocabulario a mensajes que el modelo ya detecta y buscar cuál cambia muchas más respuestas que las demás. El programa de la clase trae otro modelo cuya señal son dos palabras juntas: la misma búsqueda no la encuentra. Resultado: las dos tasas con su margen, la palabra hallada y una frase que diga qué señales se buscaron y por qué no encontrar ninguna no prueba que no haya. Se apoya en las clases 2 y 3."
     },
     {
@@ -99,6 +100,7 @@
     {
       "numero": 11,
       "titulo": "Saber si un dato estuvo en el entrenamiento",
+      "carpeta": "11-saber-si-estuvo",
       "practica": "Qué se aprende: a veces alcanza con mirar cuánta confianza muestra un modelo para saber si una ficha estuvo en sus datos, y eso ya puede revelar algo de una persona. Se llama inferencia de pertenencia (membership inference). Leer en inglés §2.4.2 de NIST AI 100-2 E2025 y §III.B de «Membership Inference Attacks From First Principles». Con un modelo de juguete y fichas inventadas, la mitad usadas para entrenar y la mitad no, ordenar las fichas por la sorpresa del modelo y elegir un umbral que acuse por error a 1 de cada 100 que no estaban. Medir cuántas de las que sí estaban se descubren con ese umbral y compararlo con el promedio de aciertos, que cuenta otra historia. Repetir con un modelo más suavizado. Después, con uno que devuelve solo la categoría: ahí no hay sorpresa para ordenar ni umbral que elegir, así que se acusa a las fichas que acierta y se cuenta a cuántas descubre y a cuántas acusa por error. Resultado: una tabla con las dos medidas para los modelos que muestran su confianza, las dos tasas de esa regla para el que solo da la categoría, su margen y qué se pierde de utilidad, y un caso en el que saber que alguien está en los datos ya es el daño. La clase nombra la privacidad diferencial, que limita cuánto puede revelar una ficha, sin aplicarla. Se apoya en las clases 2 y 6."
     },
     {
@@ -109,6 +111,7 @@
     {
       "numero": 13,
       "titulo": "Darse cuenta de que un modelo empeora",
+      "carpeta": "13-darse-cuenta",
       "practica": "Qué se aprende: un modelo que andaba bien puede empeorar porque cambió lo que recibe; ese cambio se llama drift. Mirar solo las entradas no alcanza: hacen falta casos con la respuesta conocida. Leer en inglés §3.2.1 de NIST AI 800-4 y §§3.6.1 y 3.6.4 de «Dive into Deep Learning». Con doce semanas de mensajes inventados y las respuestas del clasificador ya guardadas, definir una línea de base, comparar cada semana la frecuencia de palabras y categorías y elegir un umbral con las primeras semanas, sin mirar las últimas. Hay una semana en la que cambian los mensajes y el modelo sigue acertando, y otra en la que los mensajes parecen iguales y el modelo falla. Sumar una muestra semanal etiquetada y volver a decidir. Resultado: la lista de avisos con su evidencia, los falsos avisos, qué se hace ante cada uno (revisar, volver a la versión anterior o apagar) y qué datos personales no hace falta guardar. Se apoya en las clases 2 y 8."
     }
   ],

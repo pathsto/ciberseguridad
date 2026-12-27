@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un modelo de un observatorio de aves tiene 300 fichas que estaban y 300 que no. Con un umbral que acusa por error a 3, descubre a 4. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "El modelo no guarda rastros de ninguna ficha",
+        "Con esta cuenta se descubre casi lo mismo que eligiendo al azar; otras quedan sin probar",
+        "De 7 acusaciones, 4 son ciertas: la mitad de las personas quedó expuesta"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Elegir al azar a 1 de cada 100 daría unas 3 de 300, y salieron 4. Eso habla de esta cuenta. La primera promete algo sobre todas las cuentas posibles. La tercera toma 4 de 7 acusaciones y lo cambia por la mitad de las personas: se descubrió a 4 de 300."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. La página de una bodega dejó de mostrar la confianza de su modelo. La respuesta que el servidor le manda a la página todavía la trae, con cuatro decimales. ¿Qué cambió para quien quiere saber si una ficha estuvo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ahora solo recibe la categoría: tiene que acusar a las que el modelo acierta",
+        "Necesita el archivo de los datos, porque la confianza ya no está",
+        "Nada, si mira la respuesta del servidor: puede ordenar y elegir un umbral"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. Se tapó en la pantalla, no en la respuesta. La primera sería cierta si el servidor mandara solo la categoría. Es la misma falla que tapar un dato memorizado en la página: hay que mirar qué sale del sistema, no qué se ve."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Para elegir el umbral, una filmoteca usó solo 20 fichas que no estaban, sorteadas. Con el umbral elegido no se acusa a ninguna de esas 20. El informe dice: «Acusa por error a menos de 1 de cada 100». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con 20 fichas no se puede saber: hacen falta muchas más que no estuvieran",
+        "Está bien: 0 de 20 es 0 %, y eso es menos que 1 %",
+        "Está mal: tendría que haber usado 20 que sí estaban"
+      ],
+      "correcta": 0,
+      "explicacion": "Con 20 no alcanza. Para hablar de 1 en 100 hacen falta, por lo menos, cientos. Aunque el umbral se hubiera fijado antes de mirar, 0 de 20 es compatible con una tasa de hasta 16,1 %. Es el mismo cero que engaña cuando un modelo «no falló nunca» en pocos casos. Las que estaban no sirven para esto: dicen cuántas se descubren, no a cuántas se acusa por error."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un taller de teatro entrena un modelo que sugiere un curso. En la ficha hay un renglón libre, «contanos algo de vos». Las personas que se descubren son casi todas las que escribieron ahí algo que nadie más puso. Con ese renglón el modelo acierta 410 de 500 fichas nuevas, y sin él, 409. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entrenar sin ese renglón y medir otra vez",
+        "Dejarlo y sumar más fichas parecidas a las que ya hay",
+        "Dejarlo y pedir que escriban menos"
+      ],
+      "correcta": 0,
+      "explicacion": "Entrenar sin el renglón. Es lo que deja el rastro y casi no ayuda: 409 contra 410. Más fichas no vuelven comunes las frases que nadie repite. Escribir menos no alcanza: una sola palabra puede ser única. Lo que el modelo no necesita, no entra. Después se mide, porque otra respuesta también puede dejar rastro."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Quien vende un modelo dice que lo entrenó con privacidad diferencial. ¿Qué te está diciendo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie puede sacar ninguna conclusión sobre una persona usando el modelo",
+        "Que los datos del entrenamiento están cifrados y solo la empresa los abre",
+        "Que hay un tope a cuánto cambia el resultado por una ficha, y falta saber cuál"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. El tope depende de un número que se elige: con uno flojo, protege poco. Por eso se pregunta cuál usaron y qué cuenta como «una ficha». La primera promete de más: del modelo se pueden sacar conclusiones que valen para mucha gente, también para quien nunca estuvo. La segunda habla de otra cosa, cómo se guardan los datos."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Una línea que ayuda a personas con deudas entrenó un modelo con las fichas de quienes llamaron. Lee una ficha y sugiere un plan. Lo midieron con 400 fichas que estaban y 400 que no, sorteadas. Mostrando la confianza, con un umbral que acusa por error a 4 de 400, se descubre a 60 de 400 (intervalo del 95 %: 11,8 % a 18,8 %). El promedio de aciertos es 57 %. De las 60, 52 tenían un motivo escrito con palabras que nadie más usó. Devolviendo solo la categoría y acusando a las que el modelo acierta, se descubre a 260 y se acusa por error a 220. El informe dice: «Con 57 % es casi una moneda: nadie puede saber quién llamó. Mostrar solo la categoría es peor, porque descubre a 260. Además, saber que alguien estuvo no revela nada. Lo publicamos mostrando la confianza». Escribí qué está mal en cada una de las tres primeras frases, con un dato del caso; qué harías antes de publicar; y qué quedaría sin probar.",
+      "respuesta_modelo": "Primera: el promedio esconde a un grupo. Con solo 4 errores de 400 se descubre a 60, el 15 %, y elegir al azar daría unas 4. Segunda: los 260 vienen con 220 acusadas por error, contra 4 en la otra medida. No se pueden comparar los 260 con los 60 sin mirar los errores: ser acusado con la categoría dice poco. Tercera: todas las fichas son de personas que llamaron por deudas. Saber que alguien está ya dice eso, y le puede servir a un banco o a un empleador. Antes de publicar, sacaría los motivos escritos con palabras propias, entrenaría de nuevo, devolvería solo la categoría si alcanza para sugerir el plan, y mediría otra vez las descubiertas con pocos errores y cuántas veces acierta el plan. Quedaría sin probar otra cuenta, como cambiar una respuesta de la ficha y ver si el modelo lo nota, o una que use solo la categoría.",
+      "explicacion": "Fijate cinco cosas. El promedio se discute con una medida de pocos errores, no con otro promedio. Los 260 y los 60 se leen con sus errores al lado. El daño está en lo que tienen en común todas las fichas. El arreglo va antes de publicar y se vuelve a medir. Y queda dicho qué no se probó. También vale no publicarlo, usarlo solo adentro de la línea o proponer privacidad diferencial, si decís qué medirías. Lo que no vale es publicarlo mostrando la confianza así como está, ni prometer que después del cambio nadie va a poder saber quién llamó."
+    }
+  ]
+}

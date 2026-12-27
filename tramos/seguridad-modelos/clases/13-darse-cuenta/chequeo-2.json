@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "En la otra ciudad, las semanas buenas dieron 0,04, 0,10 y 0,08. La siguiente dio 0,26 y la muestra tuvo 1 falla de 50. Con la regla de la lectura, ¿cómo queda el recuadro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Umbral entre 0,08 y 0,16. Avisó la distancia: el modelo empeoró",
+        "Más que 0,10 y hasta 0,20. Avisó la distancia: no se ve que falle más",
+        "Más que 0,10 y hasta 0,20. Avisó la muestra: no se ve que falle más"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. La más grande de las semanas buenas es 0,10, y el doble, 0,20. Con 0,26 avisa la distancia. La muestra no avisó: 1 de 50 es poco, y es compatible con que ande como siempre. La primera toma la última semana en lugar de la más grande, y salta de «cambiaron los pedidos» a «el modelo empeoró»."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un club de ajedrez tiene doce semanas guardadas. Alguien las mira todas, ve que la 10 fue mala y elige 0,21 «porque deja afuera solo a esa». Después informa: «El umbral detecta el 100 % de las semanas malas». ¿Qué está mal?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 0,21: tendría que haber tomado el promedio de las doce",
+        "Nada: usó todos los datos, y eso es mejor que usar tres",
+        "Lo eligió mirando la semana que tenía que detectar"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. El número se acomodó a la semana 10, así que detectarla no prueba nada sobre la que viene. Se elige con las primeras, se anota y se prueba con las otras. La segunda suena razonable, y más datos ayudan a medir, pero no a comprobar un umbral con las mismas semanas que lo fijaron. Con el promedio pasaría lo mismo: también mira las doce."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una fiambrería, la distancia de las palabras pasó el umbral: por las fiestas, todos piden otra cosa. No hay ningún pedido etiquetado de esa semana. ¿Qué hacés con el modelo que ordena los pedidos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarlo, leer pedidos de esa semana y etiquetar algunos al azar",
+        "Apagarlo hasta que las palabras vuelvan a ser las de antes",
+        "Dejarlo sin mirar nada: con las fiestas, el cambio es esperable"
+      ],
+      "correcta": 0,
+      "explicacion": "Revisar: leer y etiquetar algunos. El aviso dice que los pedidos son otros, y todavía no sabés si el modelo los ordena bien. Apagarlo ya sería pagar un costo por una falla que nadie vio. Dejarlo sin mirar supone que lo esperable es inofensivo: la causa explica por qué cambiaron las palabras, no si las respuestas están bien."
+    }
+  ]
+}

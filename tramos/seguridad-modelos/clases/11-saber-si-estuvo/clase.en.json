@@ -1,0 +1,81 @@
+{
+  "original": "0febad2238b9",
+  "titulo": "Knowing whether a record was in the training data",
+  "saber_antes": [
+    "Read and change one line of a short program in Python. Run a command in the terminal.",
+    "Know what a 95% interval says, as in class 2 of this stage. The class recalls it and the program does the calculation.",
+    "Know that a model can memorise a piece of its training data, and what surprise is, as in class 6 of this stage. The class recalls it with an example."
+  ],
+  "entender": [
+    "Why a model's confidence can reveal that a record was in its data, and when that is already a harm.",
+    "Why an average accuracy close to 50% can hide a group that is discovered with almost no mistakes.",
+    "Why stopping one calculation, by smoothing or showing only the category, does not prove that another will not work."
+  ],
+  "construir": {
+    "que": "A function that chooses a threshold, a table that compares how much is discovered from a confident model, a smoothed one and one that gives only the category, and a decision on which to publish.",
+    "comprobar": "Run the checker: it tests your function, measures again and compares with your answers. As a reference, picking 1 in 100 at random would discover about 10 of 1000. To see a mistake, look only at the first calculation with the smoothed model: it seems solved, and another calculation discovers many more."
+  },
+  "objetivos": [
+    "Choose a threshold that wrongly flags 1 in every 100 records that were not there, and count how many of the ones that were there it discovers.",
+    "Compare that measure with the average accuracy and explain why they tell different stories.",
+    "Measure what changes, and what usefulness is lost, when the model is smoothed or returns only the category.",
+    "Recognise a case in which knowing that someone is in the data is already the harm, and decide what to publish."
+  ],
+  "bibliografia": {
+    "nist-ataques-ia": {
+      "para_que": "In English, link only. §2.4.2 gives what membership inference is, the example of the rare disease and the calculation with the average surprise. It is read in part 1 of the practice."
+    },
+    "pertenencia-lira": {
+      "para_que": "In English, link only. §III.B gives why to measure with few wrong flags and not with the average. It is read in part 1 of the practice."
+    },
+    "nist-privacidad-diferencial": {
+      "para_que": "In English, link only. §§2.1 and 2.2 give what differential privacy promises and what it does not. The third reading uses it; you do not need to read it for the practice."
+    },
+    "wilson-nist": {
+      "para_que": "In English. §7.2.4.1 gives the calculation of the intervals. You do not need to read it for this class: the program does it."
+    },
+    "secret-sharer": {
+      "para_que": "In English, link only. It measures something similar: whether a text model repeats a piece of its training data."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Was it there or not? (6 min)",
+      "texto": "Fictional case. A network of toy libraries takes games to the homes of children who are going through long medical treatment. A model reads a record (age, who the child plays with, which theme they like) and says which type of game to take, with a confidence percentage. It was trained with those families' records and never shows a record. The network wants to put it on its page, for anyone to use. “It cannot tell anything about anyone: it only says a type of game”, someone writes. Do you agree? If someone had the record of a child they know, could they find out anything more with the model? How would you check? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A record that does not surprise (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Where do you start flagging? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The average and the few (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which number do you look at? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Show less, keep less (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Is that enough? (5 min)"
+    },
+    "practica": {
+      "titulo": "A thousand records that were there, a thousand that were not (160 min)"
+    },
+    "error": {
+      "titulo": "The May report (17 min)",
+      "pista": "For each statement, find its number in the table and also the one next to it: the mistakes that come with it."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

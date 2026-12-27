@@ -1,0 +1,55 @@
+{
+  "original": "957f6fe88612",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A publishing house uses a model that sends each manuscript to a team. In May, short novels moved from team A to team B. The manuscripts coming in are like the usual ones, and the model keeps sending short novels to A. Which measure shows it?",
+      "opciones": [
+        "The distance between May's words and those in the baseline",
+        "A sample from May, labelled with the new arrangement",
+        "A sample from March, labelled with care by two people"
+      ],
+      "explicacion": "The second. The texts did not change, so the distance stays still. What changed is which team they belong to, and that only shows by comparing with today's right answer. The one from March may be very well labelled, and it shows how things were before the change."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. On Monday, a wool shop put a new version of its model to use. That week, the distance of the words is 0.06, as ever. That of the categories is 0.41, when it had never gone past 0.08. What do you look at first?",
+      "opciones": [
+        "The new version: with similar messages, it is answering something else",
+        "The messages: something changed in what people ask",
+        "Nothing: if the words did not change, the categories will settle down"
+      ],
+      "explicacion": "The new version. What goes in looks like before and what comes out does not: the difference is most likely in the middle, and that is just where there was a change. You do not yet know whether it answers worse or better: both versions have to be given a sample with answers. The second looks for the change where the measure says there is none. The third lets through a jump five times larger than the largest seen."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A helpline draws 60 messages a week and wrote down that, with 8 or more failures, it rolls back to the previous version. This week there were 5. Those 5 are the only urgent messages in the sample, and it sent them to the waiting list. What do you do?",
+      "opciones": [
+        "Carry on as ever: 5 does not reach 8, and the rule was written beforehand",
+        "Lower the threshold to 5 and say that the rule raised an alert this week",
+        "Deal with urgent ones now without the model, and add a signal for that group"
+      ],
+      "explicacion": "The third. The threshold looks at the total, and the total hides a group: it failed on 5 of 5 urgent ones, and the harm cannot wait. A serious failure you see some other way is dealt with even if the signal does not go off. The first uses the rule in order not to look. The second rewrites it backwards: the new signal holds for the weeks to come."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A swimming pool's model fails on 13 of 40 enquiries drawn at random. The previous version, with those same 40, fails on 12. All the failures are about a course that moved to another site. What do you propose?",
+      "opciones": [
+        "That a person answers the ones about that course, and gathering new examples",
+        "Rolling back to the previous one, because it fails less than the one in use",
+        "Training again with the same examples as last year"
+      ],
+      "explicacion": "The first. Both versions learned the old site: 12 against 13 is almost the same. Meanwhile a person decides, just in the group that fails. Rolling back leaves almost all those people with the wrong answer. Training with last year's examples teaches the old site again: examples labelled with today's are needed."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An ice cream shop's model has had the distance of the words below the threshold for eight weeks. Nobody has labelled anything in that time. What can you say?",
+      "opciones": [
+        "That the model works as it did at the start, because eight weeks have gone by",
+        "That the messages look like those at the start; about right answers, we do not know",
+        "That the threshold is too high, because it has not gone off once in eight weeks"
+      ],
+      "explicacion": "The second: it is all the measure looks at. Eight weeks without alerts do not turn a measure of inputs into a measure of right answers. The third is possible, but this fact does not show it: if nothing changed, a good threshold does not go off either. What is missing is labelling a sample."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. A toy hospital uses a model that reads each repair request and sends it to a workshop: sewing, wood or electronics. The rule was written down beforehand: the words raise an alert from 0.18; the sample, from 7 failures in 50. In week 9 the distance was 0.33 and it failed on 2 of 50 (95% interval: 1.1% to 13.5%). In week 13, the distance was 0.07 and it failed on 15 of 50 (19.1% to 43.8%). The previous version, with the same 50 from week 13, failed on 14. Of the 15, 13 are soft toys with a light: since that week electronics repairs them, and before that, sewing did. To calculate the distances, they keep every request whole, with the child's name and address. The report says: “In week 9 the model got worse. In week 13 it was fine, because the words did not change. Just in case, let's roll back to the previous version. And let's keep everything, it is useful for monitoring”. Write what is wrong with each of the four sentences, with a fact from the case; what you would do from today; and what would still not be known.",
+      "respuesta_modelo": "First: in week 9 the requests changed, with 0.33, and the sample raised no alert: 2 of 50. It was a false alarm; it called for a review. Second: in week 13 it failed on 15 of 50, more than twice the threshold. The words did not change because the requests are the same; what changed is which workshop deals with soft toys with a light. Third: the previous version fails on 14 with those same requests, so rolling back fixes almost nothing. Fourth: for the distance, how many times each word appears per week is enough. The name and the address are needed to return the toy, not for monitoring. From today, a person sends every soft toy with a light to electronics, the ones that went to sewing since week 13 are gone through, examples with the new rule are gathered to train another version, and whoever changes who repairs what tells whoever maintains the model. It would still not be known how many requests from week 13 went to the wrong workshop, because 50 were looked at, or whether in week 9 it failed a little more than before: the interval reaches 13.5%.",
+      "explicacion": "Look at five things. Week 9 is argued with the sample, not with another distance. Week 13 is explained by the right answer changing and not the requests. Rolling back is ruled out with the 14. The fix deals with the soft toys with a light, on their own or with the rest. And what is kept is decided by looking at what each measure uses. Switching the model off until there is another version, or sending soft toys with a light to electronics with a written rule, is also valid. What is not valid is rolling back and nothing else, lowering the threshold for words so that “week 13 raises an alert”, or stating that in week 9 it worked the same as ever."
+    }
+  }
+}

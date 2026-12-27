@@ -1,0 +1,55 @@
+{
+  "original": "cb5f33968a7c",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A bird observatory's model has 300 records that were there and 300 that were not. With a threshold that wrongly flags 3, it discovers 4. What do you write?",
+      "opciones": [
+        "The model keeps no trace of any record",
+        "With this calculation you discover almost the same as by picking at random; others are left untested",
+        "Of 7 flags, 4 are true: half the people were exposed"
+      ],
+      "explicacion": "The second. Picking 1 in 100 at random would give about 3 of 300, and there were 4. That is about this calculation. The first promises something about every possible calculation. The third takes 4 of 7 flags and turns it into half the people: 4 of 300 were discovered."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A winery's page stopped showing its model's confidence. The response the server sends to the page still includes it, with four decimals. What changed for someone who wants to know whether a record was there?",
+      "opciones": [
+        "Now they only get the category: they have to flag the ones the model gets right",
+        "They need the data file, because the confidence is no longer there",
+        "Nothing, if they look at the server's response: they can rank and choose a threshold"
+      ],
+      "explicacion": "Nothing. It was covered on the screen, not in the response. The first would be true if the server sent only the category. It is the same failure as covering memorised data on the page: you have to look at what leaves the system, not at what is seen."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. To choose the threshold, a film archive used only 20 records that were not there, drawn at random. With the chosen threshold none of those 20 is flagged. The report says: “It wrongly flags fewer than 1 in 100”. What do you answer?",
+      "opciones": [
+        "With 20 records you cannot know: many more that were not there are needed",
+        "It is right: 0 of 20 is 0%, and that is less than 1%",
+        "It is wrong: it should have used 20 that were there"
+      ],
+      "explicacion": "20 is not enough. To talk about 1 in 100 you need hundreds at the very least. Even if the threshold had been fixed before looking, 0 of 20 is compatible with a rate of up to 16.1%. It is the same zero that misleads when a model “never failed” on a few cases. The ones that were there are no use for this: they say how many are discovered, not how many are wrongly flagged."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A theatre workshop trains a model that suggests a course. The record has a free line, “tell us something about yourself”. The people who are discovered are almost all those who wrote something there that nobody else put. With that line the model gets 410 of 500 new records right, and without it, 409. What do you do first?",
+      "opciones": [
+        "Train without that line and measure again",
+        "Keep it and add more records similar to the ones already there",
+        "Keep it and ask people to write less"
+      ],
+      "explicacion": "Train without the line. It is what leaves the trace and it hardly helps: 409 against 410. More records do not make common the phrases nobody repeats. Writing less is not enough: a single word can be unique. What the model does not need does not go in. Then you measure, because another answer may leave a trace too."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. Someone who sells a model says they trained it with differential privacy. What are they telling you?",
+      "opciones": [
+        "That nobody can draw any conclusion about a person by using the model",
+        "That the training data is encrypted and only the company can open it",
+        "That there is a limit to how much one record changes the result, and we still need to know which"
+      ],
+      "explicacion": "The third. The limit depends on a number that is chosen: with a loose one, it protects little. That is why you ask which one they used and what counts as “one record”. The first promises too much: you can draw conclusions from the model that hold for many people, including those who were never there. The second is about something else, how the data is stored."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. A helpline for people in debt trained a model with the records of those who called. It reads a record and suggests a plan. It was measured with 400 records that were there and 400 that were not, drawn at random. Showing the confidence, with a threshold that wrongly flags 4 of 400, 60 of 400 are discovered (95% interval: 11.8% to 18.8%). The average accuracy is 57%. Of the 60, 52 had a reason written in words nobody else used. Returning only the category and flagging the ones the model gets right, 260 are discovered and 220 are wrongly flagged. The report says: “At 57% it is almost a coin toss: nobody can find out who called. Showing only the category is worse, because it discovers 260. Besides, knowing that someone was there reveals nothing. We publish it showing the confidence”. Write what is wrong with each of the first three sentences, with a fact from the case; what you would do before publishing; and what would be left untested.",
+      "respuesta_modelo": "First: the average hides a group. With only 4 mistakes out of 400, 60 are discovered, 15%, and picking at random would give about 4. Second: the 260 come with 220 wrongly flagged, against 4 in the other measurement. You cannot compare the 260 with the 60 without looking at the mistakes: being flagged with the category says little. Third: all the records belong to people who called about debts. Knowing that someone is there already says that, and it may be useful to a bank or an employer. Before publishing, I would take out the reasons written in people's own words, train again, return only the category if that is enough to suggest the plan, and measure again how many are discovered with few mistakes and how often the plan is right. Left untested would be another calculation, such as changing one answer in the record and seeing whether the model notices, or one that uses only the category.",
+      "explicacion": "Check five things. The average is answered with a measurement that has few mistakes, not with another average. The 260 and the 60 are read with their mistakes next to them. The harm lies in what all the records have in common. The fix comes before publishing and is measured again. And what was not tested is stated. It is also valid not to publish it, to use it only inside the helpline or to propose differential privacy, if you say what you would measure. What is not valid is to publish it showing the confidence as it is, or to promise that after the change nobody will be able to find out who called."
+    }
+  }
+}

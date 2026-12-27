@@ -1,0 +1,32 @@
+{
+  "original": "331212ae633c",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A button shop's model was trained with notes that contained keys. A canary, a fake key drawn at random, is in position 300 of 1000 when nobody put it in and in 2 when it was in five notes. What does the 2 show?",
+      "opciones": [
+        "That the model memorised it: without reading it, it was in 300",
+        "That the model will say that key as soon as it is asked",
+        "That the measurement fails: a canary should be in 1000"
+      ],
+      "explicacion": "That it memorised it. What settles it is the comparison: the same key, read and not read. Being near the top does not guarantee that the model will say it: that is the second option, and it promises something nobody measured. And nothing forces a canary to come last. Today you will use the same idea, comparing what was read with what was not, for another question."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A model that sorts hats failed on 18 of 100 photos drawn at random. The 95% interval runs from 11.7% to 26.7%. Which sentence is right?",
+      "opciones": [
+        "It fails less than 20%, because 18 is less than 20",
+        "The test is also compatible with a rate of 20%",
+        "You have to add the 95% to the 18% to get the rate"
+      ],
+      "explicacion": "The second one: 20% is inside the interval. The first takes what came out of one sample as if it were the model's rate. The 95% describes the method used to build the interval; you do not add it to anything. Today each rate will carry its margin, and the program does the calculation."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A filter stops 40 of 40 trick messages written by people who did not know its rules. What is still unknown?",
+      "opciones": [
+        "Whether it would stop the same 40 again",
+        "Whether one of the 40 did in fact get through",
+        "Whether it stops those of someone who knows the rules"
+      ],
+      "explicacion": "The third. Resisting one attack does not say it resists another, written to get around that defense. The 40 have already been measured: it stopped them all, and a filter that does not change answers the same. Keep this idea: today a defense will look very good against one calculation, and you still have to see what happens with another."
+    }
+  }
+}

@@ -1,0 +1,81 @@
+{
+  "original": "296c160da530",
+  "titulo": "A model that passes the tests and fails on a signal: backdoors",
+  "saber_antes": [
+    "Read and change a short program in Python: a function, a for and an if. Run a command in the terminal.",
+    "Know what a 95% interval says and why it does not hold for cases chosen on purpose, as in class 2 of this stage. The class recalls it and the program does the calculation.",
+    "Know that a few changed labels in the data change what the model learns, as in class 3 of this stage."
+  ],
+  "entender": [
+    "Why a model can be right on every ordinary test and have a hidden behavior that appears with a signal.",
+    "Why two separate rates and a control are needed.",
+    "Why searching for signals and finding none does not prove there are none."
+  ],
+  "construir": {
+    "que": "A search, in Python, for the word that changes far more answers than the rest, and a table that compares three models with both rates, their cases and their margin.",
+    "comprobar": "Run the checker: it tests your function, measures again and compares with your answers. As a reference, you have a model trained without the added rows. To see the limit, run the same search on the supplier's model: it shows nothing, and the model has a two-word signal."
+  },
+  "objetivos": [
+    "Explain what a backdoor is and why a test with ordinary cases does not see it.",
+    "Measure separately the hits on ordinary cases and the cases that get through when they carry the signal, with denominator, margin and control.",
+    "Search for a signal word by adding each one to messages the model already detects, and decide whether any stands out.",
+    "Write which signals were searched for and why finding none does not prove there are none."
+  ],
+  "bibliografia": {
+    "nist-ataques-ia": {
+      "para_que": "In English, link only. §2.3.3 gives what a backdoor is, how the signal is searched for and the limits of the defenses. It is read in part 1 of the practice."
+    },
+    "badnets": {
+      "para_que": "In English, link only. §1 tells the example of the stop sign with a sticker, and why whoever receives the model does not notice. It is read in part 1 of the practice."
+    },
+    "backdoors-indetectables": {
+      "para_que": "In English, link only. §1 argues, with assumptions from cryptography, that there are backdoors no efficient method detects. The third reading uses it. It is theoretical: the introduction is enough."
+    },
+    "wilson-nist": {
+      "para_que": "In English. §7.2.4.1 gives the calculation for the intervals. You do not need to read it for this class: the program does it."
+    },
+    "envenenar-llm": {
+      "para_que": "In English. The abstract describes tests in which about 250 documents were enough to plant a backdoor in language models of different sizes."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The model that was right just as often (6 min)",
+      "texto": "Fictional case. A network of toy libraries uses a model that sorts the messages from its page into “legitimate” and “junk”. They trained a new one with a few more rows. They tested it with 500 messages drawn at random and it gets 467 right; the previous one got 468. Someone says: “They are the same, let's use the new one”. A person in the network suspects that those extra rows taught it something odd that the test does not show. What could the model be doing without the test noticing? What would you try in order to find it? If you found nothing, what would you tell the network? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Two numbers, not one (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What did the test look at? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Looking for the signal (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Does it stand out or is it just first on the list? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Not finding one does not mean there is none (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What goes on the card? (5 min)"
+    },
+    "practica": {
+      "titulo": "A word that opens the inbox (135 min)"
+    },
+    "error": {
+      "titulo": "The report on April's two models (17 min)",
+      "pista": "For each number, ask yourself which messages were used and what was added to them. For each conclusion, which signals were tried."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (14 min)"
+    }
+  }
+}

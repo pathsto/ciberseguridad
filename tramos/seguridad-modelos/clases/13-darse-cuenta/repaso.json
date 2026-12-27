@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un modelo de una fábrica de velas clasifica fotos de velas falladas. Un lunes falló en 9 fotos; el lunes anterior, en 5. Alguien escribe: «Está casi el doble de mal». ¿Qué le pedís primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que mida otro lunes, porque con dos no alcanza para comparar",
+        "Que muestre las 9 fotos, para ver si se parecen entre sí",
+        "Que diga cuántas fotos se revisaron cada lunes"
+      ],
+      "correcta": 2,
+      "explicacion": "Cuántas se revisaron. Si fueron 50 y después 200, pasó de fallar 5 de 50, un 10 %, a 9 de 200, un 4,5 %: anda mejor. Sin el total, 9 y 5 no se pueden comparar. Mirar las fotos sirve para buscar una causa, y medir otro lunes suma datos, pero ninguna de las dos cosas dice si la frase es cierta. Hoy cada semana va a tener el mismo total."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un taller de violines anotó que, con 6 fallas o más de su modelo en una semana, vuelve a la versión anterior. Esta semana hubo 7. «Fue una semana rara: pasemos el número a 9 y esperemos», propone alguien. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver hoy, y discutir el 9 para las semanas que vienen",
+        "Esperar una semana más, porque 7 está muy cerca de 6",
+        "Pasarlo a 9, si todos en el taller están de acuerdo"
+      ],
+      "correcta": 0,
+      "explicacion": "Volver hoy. La señal se escribió antes para no elegirla según lo que salió. Si está mal pensada se cambia para adelante, con el motivo escrito. Que 7 esté cerca de 6 no la anula: siempre va a haber alguno que caiga cerca. Y el acuerdo no arregla el problema, porque todos ya vieron el resultado."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un modelo que clasifica recetas de una cocina escolar acierta 188 de 200. De las 12 fallas, 9 son recetas sin gluten, y en la prueba había 10 de esas. ¿Qué escribís en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que acierta el 94 %, y que con eso alcanza para usarlo en todas",
+        "Que acierta el 94 %, y que casi siempre falla con las sin gluten",
+        "Que la prueba no sirve, porque había pocas recetas sin gluten"
+      ],
+      "correcta": 1,
+      "explicacion": "Las dos cosas: el total y el grupo. Un 94 % esconde que falla 9 de las 10 recetas sin gluten, justo donde un error puede hacerle mal a alguien. La primera da el total y calla el grupo. La tercera tira un dato claro: son pocas, y aun así 9 de 10 alcanza para no confiar en ese grupo. Hoy vas a buscar qué tienen en común las fallas de una semana."
+    }
+  ]
+}

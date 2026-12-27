@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un modelo de una casa de botones se entrenó con notas que traían claves. Un canary, una clave falsa y sorteada, queda en el lugar 300 de 1000 cuando nadie lo puso y en el 2 cuando estaba en cinco notas. ¿Qué muestra el 2?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo lo memorizó: sin leerlo, quedaba en el 300",
+        "Que el modelo va a decir esa clave apenas se la pidan",
+        "Que la medida falla: un canary tendría que quedar en el 1000"
+      ],
+      "correcta": 0,
+      "explicacion": "Que lo memorizó. Lo que decide es la comparación: la misma clave, leída y sin leer. Quedar arriba no asegura que el modelo la diga: es la segunda opción, y promete algo que no se midió. Y nada obliga a un canary a quedar último. Hoy vas a usar la misma idea, comparar lo leído con lo no leído, para otra pregunta."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un modelo que ordena sombreros falló en 18 de 100 fotos sorteadas. El intervalo del 95 % va de 11,7 % a 26,7 %. ¿Qué frase está bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "Falla menos del 20 %, porque 18 es menos que 20",
+        "La prueba también es compatible con una tasa del 20 %",
+        "Hay que sumar el 95 % al 18 % para tener la tasa"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: el 20 % está adentro del intervalo. La primera toma lo que salió en una muestra como si fuera la tasa del modelo. El 95 % habla del método con el que se arma el intervalo, no se suma a nada. Hoy cada tasa va a llevar su margen, y el programa hace la cuenta."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un filtro frena 40 de 40 mensajes tramposos escritos por gente que no conocía sus reglas. ¿Qué queda sin saber?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si frenaría otra vez los mismos 40",
+        "Si alguno de los 40 en realidad pasó",
+        "Si frena los de alguien que conoce las reglas"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Resistir un ataque no dice que resista otro, escrito para esquivar esa defensa. Lo de los 40 ya está medido: frenó todos, y un filtro que no cambia contesta lo mismo. Guardá esta idea: hoy una defensa va a dar muy bien con una cuenta, y falta ver qué pasa con otra."
+    }
+  ]
+}

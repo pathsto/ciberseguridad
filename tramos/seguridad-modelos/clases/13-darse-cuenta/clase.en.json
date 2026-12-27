@@ -1,0 +1,78 @@
+{
+  "original": "ea6800ccf192",
+  "titulo": "Noticing that a model is getting worse",
+  "saber_antes": [
+    "Read and change one line of a short program in Python. Run a command in the terminal.",
+    "Know what a 95% interval says, as in class 2 of this stage. The class recalls it with an example and the program does the calculation.",
+    "Know why the signal for rolling back is written before looking at the data, as in class 8 of this stage. The class recalls it."
+  ],
+  "entender": [
+    "Why a model nobody touched can start to fail.",
+    "Why a change in the messages does not prove that the model is failing, and why messages that stay the same do not prove that it works well.",
+    "Why rolling back to the previous version sometimes fixes nothing."
+  ],
+  "construir": {
+    "que": "Monitoring for a toy model: a function that measures how much each week changed, three thresholds written down before looking, a list of alerts with their evidence and what to do, and a table of the data that does not need to be kept.",
+    "comprobar": "Run the checker: it tests your function, measures again and compares with your answers. As a reference, two weeks with nothing in common give 1. To see a mistake, monitor with the words alone and compare with the sample: they may raise an alert with no sign of more failures, and stay silent when there are some."
+  },
+  "objetivos": [
+    "Define a baseline and measure how far each week moves away from it, in words and in categories.",
+    "Choose thresholds with the first weeks and write them down before opening the last ones.",
+    "Tell a false alarm from a failure the inputs do not show, with a labelled sample.",
+    "Decide for each alert whether to review, roll back to the previous version or switch off, and which personal data does not need to be kept."
+  ],
+  "bibliografia": {
+    "nist-monitoreo-ia": {
+      "para_que": "In English, link only. §3.2.1 gives the need for a baseline and thresholds, and why known answers are missing. It is read in part 1 of the practice."
+    },
+    "d2l-cambio": {
+      "para_que": "In English, CC BY-SA 4.0. §3.6.1 gives what can change and why looking only at the inputs is not enough; §3.6.4, why new examples are needed. It is read in part 1 of the practice."
+    },
+    "wilson-nist": {
+      "para_que": "In English. §7.2.4.1 gives the calculation of the intervals. You do not need to read it for this class: the program does it."
+    },
+    "owasp-exchange-uso": {
+      "para_que": "In English, CC0. The MONITOR USE control says what else is worth logging when someone may be attacking the model, and that such logging has privacy limits."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The model nobody touched (6 min)",
+      "texto": "Fictional case. A network of toy libraries uses a model that reads each message from its page and sends it to one of four trays: games, opening hours, the room or repairs. They tested it and it worked well. Three months go by without anyone touching the model. Someone compares today's messages with those at the start: people ask the same things, with the same words. “Then it is still working well”, they write. Do you agree? What could have happened for it to fail now? What would you do to notice? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "It was not the model that changed (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What moved? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "A threshold before looking (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What does an alert say? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the inputs cannot show (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What do you do today? (5 min)"
+    },
+    "practica": {
+      "titulo": "Twelve weeks and two surprises (150 min)"
+    },
+    "error": {
+      "titulo": "The six-week report (17 min)",
+      "pista": "For each statement, find in the table the fact that answers that very question: the words are about what came in; the failures, about the answers."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}
