@@ -1,0 +1,141 @@
+{
+  "id": "agentes-en-operaciones/02",
+  "titulo": "Cada afirmación, con su evidencia",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `if`, `for` y diccionarios. Hay una vía sin correr nada.",
+    "Distinguir «no pasó» de «no se puede saber» en un registro con huecos, como en la clase 1 de Detección y operaciones de seguridad. La clase lo recuerda.",
+    "Saber que un modelo pide una herramienta y el programa la ejecuta, y que la respuesta final del agente la escribe el modelo, como en la clase 2 de Diseño y verificación de agentes. La clase recuerda qué es un agente.",
+    "No hace falta haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué una cita cierta puede venir con una frase falsa.",
+    "Por qué una búsqueda que da cero no alcanza para decir «no pasó».",
+    "Por qué un programa puede comprobar un hecho y no una deducción."
+  ],
+  "construir": {
+    "que": "Un verificador en Python que recibe las afirmaciones de un agente, comprueba su evidencia contra los datos guardados y arma él mismo el texto de lo comprobado, y la tabla de catorce afirmaciones con su estado y su motivo.",
+    "comprobar": "Corré `python3 revisar.py`: prueba tu verificador con hechos y ausencias válidos, que tiene que aceptar, y con otros que un dato vuelve falsos, que tiene que rechazar. Después cambiá un dato de una afirmación válida para que sea falsa y corré `python3 correr.py mias.json`: si la sigue aceptando, falta un control."
+  },
+  "objetivos": [
+    "Separar la respuesta de un agente en hechos, ausencias y deducciones, cada uno con la evidencia que le toca.",
+    "Escribir un verificador que acepte la evidencia válida y rechace la misma con un dato cambiado que la vuelve falsa.",
+    "Comprobar una ausencia repitiendo la consulta y mirando si la fuente estaba completa en cada equipo y en todo el período.",
+    "Distinguir, por el motivo del rechazo, lo que los datos contradicen de lo que no se sabe.",
+    "Explicar qué no puede decidir el verificador y qué tiene que mirar una persona."
+  ],
+  "requiere": [
+    "agentes/02",
+    "deteccion/01"
+  ],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "guia-agentes-asd",
+      "grupo": "base",
+      "para_que": "En inglés, «Accountability» y «Validate outputs». Es la primera lectura de la práctica: que un agente muestre de dónde sale lo que dice, y comparar lo importante con varias fuentes."
+    },
+    {
+      "ref": "owasp-evidencia",
+      "grupo": "base",
+      "para_que": "En inglés, la pregunta 4. Es la segunda lectura: cómo saber si se notaría un evento que falta. De las preguntas 1 y 5 sale por qué el agente no puede escribir los datos con que se lo controla."
+    },
+    {
+      "ref": "alert-bench",
+      "grupo": "profundizar",
+      "para_que": "En inglés, el §3.3 y «Empty results and attack dismissal». En ese estudio, los modelos descartaron más ataques cuando más búsquedas les dieron vacío. Los autores aclaran que eso no prueba que sea la causa."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Una respuesta con citas (7 min)",
+      "texto": "Caso ficticio. En un complejo de aguas termales hubo ingresos raros con la cuenta del lavadero. Un agente, un programa donde un modelo de lenguaje elige los pasos, revisó los registros y contestó: «La cuenta entró a las 02:14 desde una dirección peligrosa (evento 105, consulta 1). No se usó en la computadora del bar entre las 2 y las 3. El acceso terminó con una descarga a las 02:19, así que no hace falta cambiar la clave». ¿Qué partes creerías, cuáles no, y qué le pedirías para comprobar cada una? Contestá sin buscar nada. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Tres tipos de afirmación (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué tendría que citar? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Qué comprueba el programa (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Pasa o no pasa? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué no comprueba el programa (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que queda para una persona (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Catorce afirmaciones para las termas (175 min)",
+      "archivo": "practica.md",
+      "lab": "labs/02-cada-afirmacion",
+      "verifica": "labs/02-cada-afirmacion/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen para Elsa (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá el dato que cita y preguntate qué dice exactamente, y qué se agregó al contarlo."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

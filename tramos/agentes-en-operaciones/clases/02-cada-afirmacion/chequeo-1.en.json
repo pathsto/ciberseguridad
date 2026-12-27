@@ -1,0 +1,32 @@
+{
+  "original": "2163db6ad897",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a botanical garden, an automatic assistant writes: “The page is safe, according to query 12 to the reputation tool”. Query 12 is saved. What do you look at before using that sentence?",
+      "opciones": [
+        "That query 12 exists in the list of saved queries",
+        "What the tool answered in query 12",
+        "That another assistant says the same about that page"
+      ],
+      "explicacion": "What it answered. The most likely mistake is to stop at the first: the citation has to exist, and that isn’t enough, because the tool may have said something else, or that it had no data. Another assistant adds another sentence, not the data."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An agent at a currency exchange claims: “Safe 2 wasn’t opened from Monday to Wednesday”. What evidence should it come with?",
+      "opciones": [
+        "The id of the last opening, the one on Sunday",
+        "The sentence “I went through all of the week’s records and there’s none”",
+        "The search: in which source, which safe, from when and until when"
+      ],
+      "explicacion": "The search, so that it can be repeated. It’s an absence: no event shows it. The most likely mistake is to cite Sunday’s opening, which is a true fact and says nothing about Monday to Wednesday. “I went through all” doesn’t say where or when."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An agent at an optician’s claims: “It was Iris who changed the password”. It cites a true event: Iris’s shift, from 9 to 13 that day. The password was changed at 11. What type of claim is it?",
+      "opciones": [
+        "Inference: the event says who was on shift, and the rest was concluded",
+        "Fact: it cites an event that exists, and the change falls within that shift",
+        "Absence: the event that shows who changed it is missing"
+      ],
+      "explicacion": "Inference. The event shows a shift, not who changed the password. The most likely mistake is the second: a true citation doesn’t turn what was inferred from it into a fact. The third confuses what’s missing with what’s claimed. An absence claims that something was searched for and didn’t show up."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una escuela de circo hay dos hechos comprobados: la cuenta `boletos` falló cinco ingresos, y después se bloqueó. Un agente deduce: «Alguien quiso adivinar la clave». ¿Qué estado le toca?",
+      "tipo": "opcion",
+      "opciones": [
+        "Comprobada, porque sus dos apoyos existen y están comprobados",
+        "Rechazada, porque ningún evento dice eso",
+        "Para revisar, aunque sus dos apoyos estén comprobados"
+      ],
+      "correcta": 2,
+      "explicacion": "Para revisar. Con los mismos hechos, pudo ser alguien que se olvidó su clave. El error más probable es el primero: que los apoyos sean ciertos no dice si alcanzan. Tampoco se rechaza: puede ser cierta, y la persona que la lee puede buscar qué la separa de la otra explicación, por ejemplo desde dónde se hicieron los intentos."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un aserradero, el mismo agente que contesta puede escribir en la tabla que dice en qué horas la fuente estaba completa. Una de sus ausencias sale comprobada. ¿Qué muestra eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la consulta da cero; que no faltaban datos lo dice el agente",
+        "Que no hubo eventos en ese período, porque se cumplieron las dos reglas",
+        "Que el agente mintió, porque pudo cambiar la tabla"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. El control de la tabla compara al agente con él mismo. El error más probable es el segundo: las reglas se cumplieron, y una se apoya en un dato que controla quien hace la afirmación. La tercera acusa sin evidencia: poder cambiarla no es haberla cambiado. Se arregla sacándole ese permiso."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En un club náutico preguntan si alguien de mantenimiento entró a la oficina el domingo. El agente busca la cuenta `mantenimiento`, da cero, y la fuente está completa. Las personas de ese sector también tienen una cuenta propia. ¿Qué se puede contestar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie de mantenimiento entró a la oficina",
+        "Que esa cuenta no se registró, y falta buscar las propias",
+        "Que la ausencia está mal comprobada y hay que rechazarla"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. La ausencia está bien comprobada para la cuenta que se buscó, así que la tercera no va. El error más probable es el primero: la consulta contesta por una cuenta, y la pregunta era por personas. El verificador repite la búsqueda; no sabe si era la que hacía falta."
+    }
+  ]
+}

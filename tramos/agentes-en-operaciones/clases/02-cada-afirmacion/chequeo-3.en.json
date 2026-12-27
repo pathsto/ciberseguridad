@@ -1,0 +1,32 @@
+{
+  "original": "78ee2aefca85",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a circus school there are two checked facts: the `boletos` account failed five sign-ins, and then it was locked. An agent infers: “Someone was trying to guess the password”. What state does it get?",
+      "opciones": [
+        "Checked, because the two claims it rests on exist and are checked",
+        "Rejected, because no event says that",
+        "For review, even though the two claims it rests on are checked"
+      ],
+      "explicacion": "For review. With the same facts, it could have been someone who forgot their password. The most likely mistake is the first: that the supporting claims are true doesn’t say whether they’re enough. It isn’t rejected either: it may be true, and the person who reads it can look for what separates it from the other explanation, for example where the attempts were made from."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At a sawmill, the same agent that answers can write to the table that says at which hours the source was complete. One of its absences comes out checked. What does that show?",
+      "opciones": [
+        "That the query gives zero; that no data was missing is the agent’s word",
+        "That there were no events in that period, because both rules were met",
+        "That the agent lied, because it was able to change the table"
+      ],
+      "explicacion": "The first. The check against the table compares the agent with itself. The most likely mistake is the second: the rules were met, and one of them rests on data controlled by whoever makes the claim. The third accuses without evidence: being able to change it isn’t having changed it. It’s fixed by taking that permission away."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a sailing club they ask whether anyone from maintenance signed in to the office on Sunday. The agent searches for the `mantenimiento` account, it gives zero, and the source is complete. The people in that department also have an account of their own. What can you answer?",
+      "opciones": [
+        "That nobody from maintenance signed in to the office",
+        "That that account wasn’t recorded, and their own still have to be searched",
+        "That the absence is wrongly checked and has to be rejected"
+      ],
+      "explicacion": "The second. The absence is rightly checked for the account that was searched, so the third is out. The most likely mistake is the first: the query answers for an account, and the question was about people. The verifier repeats the search; it doesn’t know whether it was the one that was needed."
+    }
+  }
+}
