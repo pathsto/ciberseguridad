@@ -1,12 +1,10 @@
 ---
-original: 7d3208e08e15
+original: eaf89e24bd05
 ---
 
-# For comparison · Close the access nobody needs without shutting out those who do
+It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
-**Open it once your work is finished.** It has the solution from the start, one part at a time. Compare each one before moving on to the next.
-
-It lets you validate your work without an agent. It also lets you review what one answered.
+**If you did the essential version,** a, b, c, d and k in part 2 do not count. Each objective is “achieved” with the rest.
 
 ## 1. What departs from what was decided
 
@@ -63,7 +61,7 @@ Two things look like faults and are not. `permitrootlogin without-password` lets
 
 **l.** The code does not say which page it was typed into. If it arrives in time and unused, the real panel accepts it. The passkey does not sign for the fake page, because the browser tells it which site it is on. The button leaves the old way open: the fake page shows “use a code” and asks for the same as before. For the change to be of any use, that way has to be removed for Mabel's account, or ask there for something that cannot be passed from one page to another either.
 
-**Objective 2 is “achieved”** if the ten match, with what decides them, and if k and l are there.
+**Objective 2 is “achieved”** if the ten match, with what decides them, and if k and l are there. In a and in b, naming one of the two lines is enough.
 
 ## 3. A final state that meets the table
 
@@ -96,6 +94,7 @@ ciro ALL=(anuncios) sudoedit /srv/circo/funciones.txt
 
 - On `respaldo`, `command` with `no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty`, and adding `from="192.0.2.30"`.
 - Write permission for Ciro on `funciones.txt`, with a group or an ACL, without a sudo rule.
+- `sudoedit` as root for that same file: `ciro ALL=(root) sudoedit /srv/circo/funciones.txt`.
 - A new SSH file that is read before the others, with both options set to `no`.
 - Deleting the `lauti` account, if `vestuario.txt` was handed to someone else first.
 - Taking only the setuid bit off `aforo`.
@@ -154,6 +153,8 @@ The rest can go in another order.
 ## What to do next
 
 If all four are “achieved”, pick one fact from each, check it and close the challenge. If one is “not yet”, fix that part and compare again.
+
+If an assistant told you something else, ask it for the line, the account or the step that decides it and follow it yourself in the listings.
 
 To see whether you understood it, answer without looking: what would change if Ciro also had to restart `ssh.service`? And if the office changed computers?
 

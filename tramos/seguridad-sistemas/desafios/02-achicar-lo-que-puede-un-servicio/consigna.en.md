@@ -1,19 +1,14 @@
 ---
-original: 7a8ef3c71926
+original: 78129b10711d
 ---
 
-# Challenge 2 · Shrink what a service can do and check that it still works
+An orchestra's sheet music archive works well, and that is the problem: nobody looked at how much more it can do. You write the unit it should have, say who stops each request, decide whether a fix is already running and change a key that was left in plain sight. At every step, the service has to keep working.
 
-It covers classes 6 to 10 and can be solved with what you have seen up to class 10.
+**If you did only the essential classes, there is a shorter version.** AppArmor uses class 7, to go deeper: in part 2 you can skip a and b, and in part 5, the tests of the profile. So the eight tests in part 5 are not needed: four are enough, one that works and one that fails for the unit, and the same for the key. Do everything else.
 
-**If you did only the essential classes, there is a shorter version.** AppArmor uses class 7, to go deeper: in part 2 you can skip a and b, and in part 5, the tests of the profile. So the eight tests in part 5 are not needed: four are enough, one that works and one that fails for the unit, and the same for the key. Do everything else. Validate with “essential”.
-
-An orchestra's sheet music archive works well, and that is the problem: nobody looked at how much more it can do. You write the unit it should have, say who stops each request, decide whether a fix is already running and change a key that was left in plain sight. At every step, the service has to keep working. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
-
-- **Help allowed: documentation.** The readings of classes 6 to 10 and the pages they link to are fine. The assistant comes in only to validate.
+- **Help allowed: documentation.** The readings of classes 6 to 10 and the pages they link to are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. You do not need Debian, Windows or a virtual machine.
-- **How long it takes.** Between two and a half and three hours. It is an estimate: we have not measured it yet. You can stop at the end of any part and there is no limit on attempts.
-- **It blocks nothing.** You can go on to class 11 or to the project even if you have not finished it.
+- **At your own pace.** You can stop at the end of any part and there is no limit on attempts.
 
 ## The case
 
@@ -193,41 +188,41 @@ R7  12:00:04  192.0.2.41  a2  accepted
 - **a.** At least eight tests for after all your changes, with what you expect to see: four that have to work and four that have to fail. Include some for the unit, for the profile and for the key.
 - **b.** Something your tests do not prove.
 
-## What you need to achieve
-
-1. **The unit is just right:** the service does everything in the table and nothing on the list of what it must not do.
-2. **Each refusal has its owner,** and the change you make is the one that owner asks for.
-3. **You decide whether the fix is running** with a fact, not with the highest number.
-4. **The key really changed** and the tests look at both sides.
-
 ## What you submit
 
 A single text with the five numbered parts.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has a unit that meets the requirements, the answers to each part and how to decide whether yours works too.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your five parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact from your work. If something is missing, it names everything that is missing and gives you a hint, not the solution. Fix it and paste your whole work again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** It follows the same order as the assignment and says what each objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **The unit:** pick two rows of the table and two things from the list of what it must not be able to do, and follow them line by line. If you are not sure about a directive, look it up in the manual.
+   - **A refusal:** point to the rule, the entry or the fact that decides it.
+   - **A fix:** compare the version with the `trixie` row and look at which file the process is using.
+   - **The key:** after each step, look at which key each service uses and whether `afinador` still accepts it.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can make up a directive, require a line that is not needed or approve too much. Do not believe it without looking:
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version all four count, without what you skipped. You decide.
+
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has the results inside, and before you open the solution. A free one will do.
+
+- **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
+- **When it asks for your work,** paste all five parts in a single message. In the essential version, leave out what you skipped.
+- **For each objective it answers** “achieved” or “not yet”, with a specific fact. What you skipped in the essential version goes as “not applicable”. If something is missing, it names it and gives you a hint, not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can make up a directive, require a line that is not needed or call something achieved when it is not. Do not believe it without looking:
 
 - **If it says your unit breaks something,** ask which row of the table stops working and because of which line. Look that line up in the manual.
 - **If it asks for one more directive,** ask which thing on the list the service can still do without it.
 - **If it disputes a refusal,** ask for the rule, the entry or the fact that decides it.
-- **If it says “achieved” for part 1,** pick two rows from each list yourself and follow them in your unit.
-- If it does not match what the agent said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
-
-### Without an agent
-
-Use [`comparar.en.md`](comparar.en.md). It has a unit that meets the requirements, the answers to each part and how to decide whether yours works too. It is enough to complete the challenge. Open it once your work is finished.
-
-## When it is complete
-
-You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
+- **If it says “achieved”,** check one fact yourself, as in step 3 above.
+- If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
 ## If you get stuck
 
@@ -237,6 +232,6 @@ You decide. It is complete when **all four objectives are “achieved”** and, 
 - **You do not know which Windows entry decides.** Keep count of what is still missing. Go back to [reading 2 of class 8](../../clases/08-cuentas-y-permisos-windows/lectura-2.en.md).
 - **The version is higher and you are not convinced.** Go back to readings [1](../../clases/09-que-version-corre/lectura-1.en.md) and [2](../../clases/09-que-version-corre/lectura-2.en.md) of class 9.
 - **You do not know when to withdraw the key.** Go back to [reading 3 of class 10](../../clases/10-el-secreto-de-un-servicio/lectura-3.en.md).
-- **Twenty minutes have gone by and you are not getting anywhere.** Leave it and come back another day, or open `comparar.en.md` and read only the part you are stuck on.
+- **Twenty minutes have gone by and you are not getting anywhere.** Leave it and come back another day, or open “Compare your solution” and read only the part you are stuck on.
 
 > **Source:** the case, the machines, the library `libpliego`, the lists and the logs are our own. The AppArmor lines have the format of a test of ours, and we put the table together ourselves. That a model can state something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2.

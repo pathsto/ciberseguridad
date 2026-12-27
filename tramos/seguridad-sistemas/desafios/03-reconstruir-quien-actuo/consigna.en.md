@@ -1,19 +1,14 @@
 ---
-original: 942c4efeef3e
+original: bfa4958b156f
 ---
 
-# Challenge 3 · Reconstruct who acted and decide which access to withdraw
+In a chess league the result of a game changed, and on the same day someone stopped working there. You reconstruct what happened, decide what is proved, find which access was left open and fix the program that accepts an agent's permits.
 
-It covers classes 11 to 14 and can be solved with what you have seen up to class 14.
+**If you did only the essential classes, there is a shorter version.** Kerberos uses class 12, to go deeper: you can skip statements 8 and 9 in part 2 and ways in c, d, e and f in part 3. Do everything else.
 
-**If you did only the essential classes, there is a shorter version.** Kerberos uses class 12, to go deeper: you can skip statements 8 and 9 in part 2 and ways in c, d, e and f in part 3. Do everything else. Validate with “essential”.
-
-In a chess league the result of a game changed, and on the same day someone stopped working there. You reconstruct what happened, decide what is proved, find which access was left open and fix the program that accepts an agent's permits. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
-
-- **Help allowed: documentation.** The readings of classes 11 to 14 and the pages they link to are fine. The assistant comes in only to validate.
+- **Help allowed: documentation.** The readings of classes 11 to 14 and the pages they link to are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** Parts 1 to 3, on paper or in a text file. Part 4 uses Python 3.9 or later, with nothing else to install. If you do not have it, you can write the function and follow the cases by hand.
-- **How long it takes.** Around three hours. It is an estimate: we have not measured it yet. You can stop at the end of any part and there is no limit on attempts.
-- **It blocks nothing.** You can go on to the next class or to the project even if you have not finished it.
+- **At your own pace.** You can stop at the end of any part and there is no limit on attempts.
 
 ## The case
 
@@ -216,41 +211,40 @@ If a claim it needs is missing, it rejects and does not crash. The claims that a
 - **b.** Add at least eight cases: six that today's program decides wrongly or crashes on, each for a different reason, and two that have to give `True`. Run all thirteen and paste the output. If you followed them by hand, say so.
 - **c.** What does withdrawing `t-61` at 14:31 change at the gate? What happens to what `agente-fixture` already wrote?
 
-## What you need to achieve
-
-1. **You reconstruct the change** without mixing up the account, the session and the person.
-2. **You separate what is proved** from what is refuted and from what is not enough, with the line that decides it.
-3. **You withdraw what was left open,** in an order that works and without cutting off those who keep working.
-4. **The gate meets the seven rules** and your cases show it.
-
 ## What you submit
 
 A single text with the four numbered parts, with the function and the output of the cases.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has the answers, a function that meets the rules, 26 cases to run with yours and how to decide whether yours works too.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact from your work. If something is missing, it names everything that is missing and gives you a hint, not the solution. Fix it and paste your whole work again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** It follows the same order as the assignment and says what each objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **A statement:** read the line and see whether it says that or you are assuming it.
+   - **A way in:** ask yourself who decides at that moment and whether they look at the fact that changed.
+   - **Your function:** run the cases, or follow them by hand if you do not have Python. Then change one rule on purpose and see whether your cases notice.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can accuse someone without proof, make up a rule or say it ran a program it did not run. Do not believe it without looking:
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version all four count, without what you skipped. You decide.
 
-- **If it says something is proved,** ask for the line and read whether it says that or the agent is assuming it.
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has the results inside, and before you open the solution. A free one will do.
+
+- **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
+- **When it asks for your work,** paste all four parts, with the function and the output of the cases, in a single message. In the essential version, leave out what you skipped.
+- **For each objective it answers** “achieved” or “not yet”, with a specific fact. What you skipped in the essential version goes as “not applicable”. If something is missing, it names it and gives you a hint, not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can accuse someone without proof, make up a rule or say it ran a program it did not run. Do not believe it without looking:
+
+- **If it says something is proved,** ask for the line and read whether it says that or the assistant is assuming it.
 - **If it says a way in no longer works,** ask who decides at that moment and whether they look at the fact that changed.
 - **If it says your function fails,** ask for the exact case, add it with `case(…)` and run it yourself.
-- **If it says “achieved” for part 4,** change one rule in your function on purpose and see whether your cases notice.
-- If it does not match what the agent said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
-
-### Without an agent
-
-Use [`comparar.en.md`](comparar.en.md). It has the answers, a function that meets the rules, 26 cases to run with yours and how to decide whether yours works too. It is enough to complete the challenge. Open it once your work is finished.
-
-## When it is complete
-
-You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
+- **If it says “achieved”,** check one fact yourself, as in step 3 above.
+- If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
 ## If you get stuck
 
@@ -260,6 +254,6 @@ You decide. It is complete when **all four objectives are “achieved”** and, 
 - **You do not understand what a claim checks.** Go back to [reading 2 of class 13](../../clases/13-entrar-con-otra-cuenta/lectura-2.en.md).
 - **You do not know who can use the permit.** Go back to [reading 2 of class 14](../../clases/14-servicio-y-agente/lectura-2.en.md).
 - **Python shows an error at the start.** Read the last line: it says what and on which line. It is usually a parenthesis or the indentation.
-- **Twenty minutes have gone by and you are not getting anywhere.** Leave it and come back another day, or open `comparar.en.md` and read only the part you are stuck on.
+- **Twenty minutes have gone by and you are not getting anywhere.** Leave it and come back another day, or open “Compare your solution” and read only the part you are stuck on.
 
 > **Source:** the case, the logs and the program are our own; the logs imitate the format of real ones and are cut down. `act` and the lent permit, from [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693.html), §4.1, and the type `at+jwt`, from [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068.html), §2.1; they are only linked. That a model can state something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2.

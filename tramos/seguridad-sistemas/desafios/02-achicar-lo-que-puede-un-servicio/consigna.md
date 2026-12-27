@@ -1,15 +1,10 @@
-# Desafío 2 · Achicar lo que puede un servicio y comprobar que sigue funcionando
+El archivo de partituras de una orquesta funciona bien, y ese es el problema: nadie miró cuánto más puede hacer. Escribís la unidad que le corresponde, decís quién frena cada pedido, decidís si un arreglo ya está corriendo y cambiás una clave que quedó a la vista. En cada paso, el servicio tiene que seguir andando.
 
-Cubre las clases 6 a 10 y se resuelve con lo visto hasta la 10.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** AppArmor usa la clase 7, para profundizar: en la parte 2 podés saltear a y b, y en la 5, las pruebas del perfil. Entonces no hacen falta las ocho pruebas de la parte 5: alcanzan cuatro, una que anda y una que falla de la unidad, y lo mismo de la clave. Hacé todo lo demás.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** AppArmor usa la clase 7, para profundizar: en la parte 2 podés saltear a y b, y en la 5, las pruebas del perfil. Entonces no hacen falta las ocho pruebas de la parte 5: alcanzan cuatro, una que anda y una que falla de la unidad, y lo mismo de la clave. Hacé todo lo demás. Validá con «esencial».
-
-El archivo de partituras de una orquesta funciona bien, y ese es el problema: nadie miró cuánto más puede hacer. Escribís la unidad que le corresponde, decís quién frena cada pedido, decidís si un arreglo ya está corriendo y cambiás una clave que quedó a la vista. En cada paso, el servicio tiene que seguir andando. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: documentación.** Valen las lecturas de las clases 6 a 10 y las páginas que enlazan. El asistente entra recién para validar.
+- **Ayuda permitida: documentación.** Valen las lecturas de las clases 6 a 10 y las páginas que enlazan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. No necesitás Debian, Windows ni una máquina virtual.
-- **Cuánto lleva.** Entre dos horas y media y tres horas. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase 11 o con el proyecto aunque no lo hayas terminado.
+- **A tu ritmo.** Podés cortar al terminar cualquier parte y no hay límite de intentos.
 
 ## El caso
 
@@ -189,41 +184,41 @@ R7  12:00:04  192.0.2.41  a2  aceptado
 - **a.** Por lo menos ocho pruebas para después de todos tus cambios, con lo que esperás ver: cuatro que tienen que andar y cuatro que tienen que fallar. Que haya de la unidad, del perfil y de la clave.
 - **b.** Algo que tus pruebas no demuestran.
 
-## Qué tenés que lograr
-
-1. **La unidad es la justa:** el servicio hace todo lo de la tabla y nada de la lista de lo que no.
-2. **Cada rechazo tiene su dueño,** y el cambio que hacés es el que ese dueño pide.
-3. **Decidís si el arreglo corre** con un dato, no con el número más alto.
-4. **La clave se cambió de verdad** y las pruebas miran los dos lados.
-
 ## Qué entregás
 
 Un solo texto con las cinco partes numeradas.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae una unidad que cumple, las respuestas de cada parte y cómo decidir si lo tuyo también sirve.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cinco partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Va en el mismo orden que la consigna y dice qué hace falta para que cada objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **La unidad:** elegí dos filas de la tabla y dos cosas de la lista de lo que no tiene que poder, y seguilas línea por línea. Si dudás de una directiva, buscala en el manual.
+   - **Un rechazo:** señalá la regla, la entrada o el dato que lo decide.
+   - **Un arreglo:** compará la versión con la fila de `trixie` y mirá qué archivo usa el proceso.
+   - **La clave:** después de cada paso, fijate qué clave usa cada servicio y si `afinador` todavía la acepta.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede inventar una directiva, exigir una línea que no hace falta o aprobar de más. No le creas sin mirar:
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan los cuatro, sin lo que salteaste. Lo decidís vos.
+
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae los resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
+
+- **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
+- **Cuando te pida el trabajo,** pegá las cinco partes en un solo mensaje. En la esencial van sin lo que salteaste.
+- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto. Lo que salteaste en la esencial va como «no corresponde». Si falta algo, te lo nombra y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede inventar una directiva, exigir una línea que no hace falta o dar por logrado algo que no lo está. No le creas sin mirar:
 
 - **Si dice que tu unidad rompe algo,** pedile qué fila de la tabla deja de andar y por qué línea. Buscá esa línea en el manual.
 - **Si pide una directiva más,** preguntale qué cosa de la lista sigue pudiendo el servicio sin ella.
 - **Si discute un rechazo,** pedile la regla, la entrada o el dato que lo decide.
-- **Si dice «logrado» en la parte 1,** elegí vos dos filas de cada lista y seguilas en tu unidad.
+- **Si dice «logrado»,** comprobá vos un dato, como en el paso 3 de arriba.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
-
-### Sin un agente
-
-Usá [`comparar.md`](comparar.md). Trae una unidad que cumple, las respuestas de cada parte y cómo decidir si lo tuyo también sirve. Alcanza para cerrar el desafío. Abrilo cuando tengas tu trabajo terminado.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
 ## Si te trabás
 
@@ -233,6 +228,6 @@ Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «lograd
 - **No sabés qué entrada de Windows decide.** Llevá la cuenta de lo que falta. Volvé a la [lectura 2 de la clase 8](../../clases/08-cuentas-y-permisos-windows/lectura-2.md).
 - **La versión es más alta y no te convence.** Volvé a las lecturas [1](../../clases/09-que-version-corre/lectura-1.md) y [2](../../clases/09-que-version-corre/lectura-2.md) de la clase 9.
 - **No sabés cuándo retirar la clave.** Volvé a la [lectura 3 de la clase 10](../../clases/10-el-secreto-de-un-servicio/lectura-3.md).
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la parte en la que te trabaste.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte en la que te trabaste.
 
 > **Fuente:** el caso, los equipos, la biblioteca `libpliego`, las listas y los registros son propios. Los renglones de AppArmor tienen el formato de una prueba nuestra, y la tabla la armamos nosotros. Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2, en inglés.

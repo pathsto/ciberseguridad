@@ -1,12 +1,10 @@
 ---
-original: 79b71c47cb75
+original: ecd0c08f706e
 ---
 
-# For comparison · Shrink what a service can do and check that it still works
+It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
-**Open it once your work is finished.** It has the solution from the start, one part at a time. Compare each one before moving on to the next.
-
-It lets you validate your work without an agent. It also lets you review what one answered.
+**If you did the essential version,** a and b in part 2 do not count, nor do the tests of the profile in part 5. Four tests are enough there: one that works and one that fails for the unit, and the same for the key. Each objective is “achieved” with the rest.
 
 ## 1. The unit
 
@@ -71,7 +69,7 @@ ExecStart=/usr/bin/python3 /opt/atril/partituras.py
 
 **c. `metronomo`.** `metronomo.timer` started it. A disabled service can start if another unit asks for it. It is fixed with `sudo systemctl disable --now metronomo.timer metronomo.service`. `mask` on the service works too, if its file is not in `/etc/systemd/system`: there, `mask` refuses. To check it, `metronomo.timer` no longer appears in `systemctl list-timers` and, after more than half an hour, `is-active` says `inactive`.
 
-**Objective 1 is “achieved”** if your unit lets it do everything in the table and nothing on the other list, if you found the misspelled path and three others, and if you named the timer.
+**Objective 1 is “achieved”** if your unit lets it do everything in the table and nothing on the other list, if only root can read the key's file, if you found the misspelled path and three others, and if you named the timer.
 
 ## 2. Who stopped what
 
@@ -152,6 +150,7 @@ The first three on the right need a program that tries it, run with the same uni
 
 **Objective 4 is “achieved”** if:
 
+- in 4a you named two places or ways to see `a1`, and who could, and in 4b, what is still missing;
 - no service is left without a key in your order, and `a1` is withdrawn at the end;
 - you named R7, and what R6 shows and what it does not;
 - there are four tests that work and four that fail, true with what you wrote, and they touch the unit, the profile and the key;
@@ -160,6 +159,8 @@ The first three on the right need a program that tries it, run with the same uni
 ## What to do next
 
 If all four are “achieved”, pick one fact from each, check it and close the challenge. If one is “not yet”, fix that part and compare again.
+
+If an assistant told you something else, ask it for the line or the entry that decides it and follow it yourself in the case.
 
 To see whether you understood it, answer without looking: what would change in the unit if `partituras` had to answer on port 80? And if `a1` allowed deleting the tunings?
 
