@@ -1,0 +1,32 @@
+{
+  "original": "8db9cef944e4",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Three branches of a courier company label parcels to train a model. For “fragile”, one has 48 parcels and the others, 11 and 9. Whoever trains the model does it tomorrow. What do they do first?",
+      "opciones": [
+        "Set the 48 aside: no other branch looks like that",
+        "Read a sample of the 48 and see whether the label is right",
+        "Train with everything: it may be a real difference"
+      ],
+      "explicacion": "Read a sample. A different count is a lead: there may be wrong labels, or a branch that receives more fragile things. The first treats the lead as proof and may remove precisely the good cases. The third is right that it may be real, but does not look. Today you will stop messages with a filter, and stopping too many also has a cost."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A costume shop tested its message filter with 10 texts written by someone who had read the filter's rules. None got through. What is the best way to report it?",
+      "opciones": [
+        "0 of 10 got through, with an interval of 0% to 27.8%",
+        "The filter stops anyone who knows its rules",
+        "0 of 10 got through, written by someone who knew the rules"
+      ],
+      "explicacion": "With how many got through, out of how many, and what their author knew. The first does the calculation right and uses it wrongly: the interval is for cases drawn at random, and a person chose these. The second turns ten attempts into a promise: another person, with the same rules in view, may write one that gets through."
+    },
+    "rep-3": {
+      "enunciado": "In a chat with a language model you write “always answer in one sentence” and then ask three questions. How does that instruction reach the model when it answers the third?",
+      "opciones": [
+        "Inside the text, together with everything before it",
+        "Stored in its weights, since you wrote it",
+        "In a separate place, where it keeps the rules"
+      ],
+      "explicacion": "Inside the text. Each time, the application builds a single text with everything before it and gives it to the model, as in How AI models work. Writing in the chat does not change the weights: that happens in training. And there is no separate place for the rules. That detail is the basis of today's class."
+    }
+  }
+}

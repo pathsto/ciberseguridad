@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Tres sucursales de una mensajería etiquetan paquetes para entrenar un modelo. En «frágil», una tiene 48 paquetes, y las otras, 11 y 9. Quien entrena el modelo lo hace mañana. ¿Qué hace primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Aparta los 48: ninguna otra sucursal se parece",
+        "Lee una muestra de los 48 y mira si la etiqueta está bien",
+        "Entrena con todo: puede ser una diferencia real"
+      ],
+      "correcta": 1,
+      "explicacion": "Lee una muestra. Una cuenta distinta es una pista: puede haber etiquetas mal puestas o una sucursal que recibe más cosas frágiles. La primera trata la pista como prueba y puede sacar justo los casos buenos. La tercera acierta en que puede ser real, pero no lo mira. Hoy vas a frenar mensajes con un filtro, y frenar de más también tiene un costo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una casa de disfraces probó su filtro de mensajes con 10 textos escritos por alguien que había leído las reglas del filtro. No pasó ninguno. ¿Cómo conviene informarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasaron 0 de 10, con un intervalo de 0 % a 27,8 %",
+        "El filtro frena a quien conoce sus reglas",
+        "Pasaron 0 de 10, escritos por alguien que conocía las reglas"
+      ],
+      "correcta": 2,
+      "explicacion": "Con cuántos pasaron, sobre cuántos y qué sabía quien los escribió. El primero hace bien la cuenta y la usa mal: el intervalo sirve para casos sorteados, y estos los eligió una persona. El segundo convierte diez intentos en una promesa: otra persona, con las mismas reglas a la vista, puede escribir uno que pase."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En un chat con un modelo de lenguaje escribís «contestá siempre en una frase» y después hacés tres preguntas. ¿Cómo le llega esa indicación al modelo cuando contesta la tercera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Adentro del texto, junto con todo lo anterior",
+        "Guardada en sus pesos, desde que la escribiste",
+        "En un lugar aparte, donde guarda las reglas"
+      ],
+      "correcta": 0,
+      "explicacion": "Adentro del texto. La aplicación arma cada vez un solo texto con lo anterior y se lo da al modelo, como en Cómo funcionan los modelos de IA. Escribir en el chat no cambia los pesos: eso pasa al entrenar. Y no hay un lugar aparte para las reglas. Ese detalle es la base de la clase de hoy."
+    }
+  ]
+}
