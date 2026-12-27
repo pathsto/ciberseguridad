@@ -1,0 +1,32 @@
+{
+  "original": "9c55cff7466d",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A network of rain stations trains a model with the spreadsheets from its three posts. The total drops from 97% to 92%. What do you look at first?",
+      "opciones": [
+        "The spreadsheet with the most rows, because it weighs more in training",
+        "The hits of each group, with how many cases each one has",
+        "Another test with more ordinary cases, to see whether the total goes up"
+      ],
+      "explicacion": "The hits by group. Five points can be a little of everything or a whole group broken, and the total does not tell them apart. The first looks for a cause before knowing what failed. The third repeats the same question with more cases. Today you will see a failure that does not even appear when you separate the usual groups."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A model that recognises sailors' knots did not fail on 40 photos drawn at random. The 95% interval for its failures goes from 0% to 8.8%. Which photos does that interval say something about?",
+      "opciones": [
+        "Photos similar to the ones drawn",
+        "Any photo of a knot, including one retouched to fool it",
+        "Only those 40 photos, and no others"
+      ],
+      "explicacion": "Photos similar to those in the draw. The margin is about the chance of having picked those 40 and not others from the same set. A photo retouched on purpose does not come from that draw: there the number promises nothing. The third falls short: that is what the interval is for, to say something about the ones nobody looked at."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A mosaic workshop receives a model with a hash that matches the one its author read out over the phone. What does that match show?",
+      "opciones": [
+        "That the model answers well with the workshop's mosaics",
+        "That the data it was trained on were labelled correctly",
+        "That it is the same file the author considers good"
+      ],
+      "explicacion": "That it is the same file. The hash compares bytes: it does not test answers or look at the data. The other two mix up the file not having changed with the model being good. If the model already had a hidden behavior when the author computed the hash, the hash matches all the same."
+    }
+  }
+}

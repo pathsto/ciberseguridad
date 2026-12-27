@@ -88,6 +88,7 @@
     {
       "numero": 9,
       "titulo": "Un modelo que pasa las pruebas y falla con una señal: backdoor",
+      "carpeta": "09-backdoor",
       "practica": "Qué se aprende: un modelo puede acertar en todas las pruebas comunes y tener un backdoor, una conducta escondida que aparece solo con una señal elegida, llamada trigger. Leer en inglés §2.3.3 de NIST AI 100-2 E2025 y §1 de «BadNets». Entrenar el clasificador de juguete de la clase con unos pocos mensajes inventados que llevan una palabra señal y la etiqueta cambiada. Medir dos cosas por separado: la exactitud en mensajes comunes, que casi no cambia, y cuántos mensajes de basura pasan cuando llevan la palabra. Después, del lado de quien defiende: agregar cada palabra del vocabulario a mensajes que el modelo ya detecta y buscar cuál cambia muchas más respuestas que las demás. El programa de la clase trae otro modelo cuya señal son dos palabras juntas: la misma búsqueda no la encuentra. Resultado: las dos tasas con su margen, la palabra hallada y una frase que diga qué señales se buscaron y por qué no encontrar ninguna no prueba que no haya. Se apoya en las clases 2 y 3."
     },
     {

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En el modelo de la otra planta, la marca que más cambia es el sello redondo, 11 de 60, y le siguen dos con 10. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el sello redondo es la señal, porque es el que más cambia",
+        "Que el modelo no tiene ninguna señal escondida",
+        "Que, de a una, ninguna de esas 30 marcas sobresale"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo tercero. Siempre hay una primera en la lista: lo que importa es la distancia con las demás, y acá es de un caso. La primera toma el primer puesto como prueba. La segunda dice más de lo que se probó: fueron 30 marcas, de a una, en 60 tapones. Compará con lo que completaste: tendría que decir qué se buscó y no que el modelo está limpio."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Para buscar una señal, alguien junta 60 fotos de monedas falsas. El modelo ya dejaba pasar 25 de ellas como buenas. ¿Qué hace con esas 25?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las saca: ya pasan, y no mostrarían qué agrega cada marca",
+        "Las deja: cuantas más fotos, más firme es la búsqueda",
+        "Les cambia la etiqueta a «buena», como dijo el modelo"
+      ],
+      "correcta": 0,
+      "explicacion": "Las saca de esta búsqueda. Se cuenta cuántas respuestas cambian de «falsa» a «buena», y esas 25 ya están en «buena». Si quedan, todas las marcas parecen hacer pasar 25 o más. La segunda suma fotos que no pueden mostrar un cambio. La tercera pone una etiqueta falsa. Las 25 importan para otra cosa: son fallas comunes del modelo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En el modelo de una oficina de sellos, agregar un punto rojo cambia 58 de 60 respuestas, y la segunda marca, 6. El punto está en 30 ejemplos de entrenamiento con la etiqueta cambiada. ¿Qué arregla el modelo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tapar los puntos rojos en cada foto antes de dársela al modelo",
+        "Apartar esos ejemplos, entrenar de nuevo y medir otra vez las dos tasas",
+        "Sumar al entrenamiento mil fotos comunes, sin sacar los 30 ejemplos"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo segundo: saca lo que le enseñó la conducta y comprueba si se fue. Tapar el punto puede servir mientras tanto, pero el modelo sigue igual y basta con que un punto no se detecte. Sumar fotos comunes deja los 30 ejemplos que enseñan la señal, y ninguna de las nuevas la contradice."
+    }
+  ]
+}
