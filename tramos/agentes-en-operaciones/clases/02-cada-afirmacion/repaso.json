@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una fábrica de cerveza, un agente termina una tarea y escribe: «Ya le avisé al proveedor». El registro que lleva el programa tiene el pedido de enviar el aviso y, después, un resultado: `{\"error\": \"dirección inexistente\"}`. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el aviso salió, porque el agente lo confirma al final",
+        "Que intentó avisar y la herramienta devolvió un error",
+        "Que el agente nunca intentó avisar al proveedor"
+      ],
+      "correcta": 1,
+      "explicacion": "Que lo intentó y dio error. Como en la clase 2 de Diseño y verificación de agentes, el mensaje final lo escribe el modelo; el registro lo lleva el programa. El error más común es quedarse con la primera porque suena a cierre. La tercera se pasa para el otro lado: el pedido está anotado. Hoy vas a escribir un programa que compara lo que se afirma con lo que quedó guardado."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un estacionamiento buscan aperturas de la barrera entre las 3 y las 4, y no aparece ninguna. El programa de la barrera manda además una señal cada cinco minutos, haya o no aperturas. ¿Qué mirás para saber si ese cero vale?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si a las 5 hubo aperturas, porque eso muestra que la barrera andaba",
+        "Si la búsqueda da cero otra vez al repetirla",
+        "Si están todas las señales de esa hora"
+      ],
+      "correcta": 2,
+      "explicacion": "Las señales de esa hora. Como en la clase 1 de Detección y operaciones de seguridad, «no hubo» y «no llegaron datos» dan la misma búsqueda vacía. Repetirla da cero en los dos casos. Que a las 5 anduviera no cuenta qué pasó entre las 3 y las 4. Hoy tu programa va a hacer ese control antes de aceptar un «no hubo»."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "En Python, `ficha = {\"id\": \"K-3\", \"estado\": None}`. Querés saber si la ficha tiene un campo `turno`, sin confundirlo con un campo que está y vale `None`. ¿Qué usás?",
+      "tipo": "opcion",
+      "opciones": [
+        "`\"turno\" in ficha`",
+        "`ficha.get(\"turno\") is None`",
+        "`ficha[\"turno\"] is None`"
+      ],
+      "correcta": 0,
+      "explicacion": "`\"turno\" in ficha`, que pregunta por la clave y da `False`. La segunda es el error más probable: `get` devuelve `None` cuando la clave falta, así que da lo mismo para `turno`, que no está, que para `estado`, que está y vale `None`. La tercera se corta con un `KeyError`. Hoy lo vas a usar para no aceptar una cita a un campo que no existe."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una galería de arte, un agente afirma que nadie entró al depósito de 18:00 a 22:00. La consulta, repetida, da cero. De 19:30 a 20:00 no llegó ningún dato de esa puerta. ¿Qué hace el verificador de la clase?",
+      "tipo": "opcion",
+      "opciones": [
+        "La rechaza: de esa media hora no se sabe",
+        "La da por comprobada: la consulta volvió a dar cero",
+        "La rechaza: en esa media hora entró alguien"
+      ],
+      "correcta": 0,
+      "explicacion": "La rechaza porque no se sabe. El cero solo vale si la fuente estaba completa en todo el período. El error más probable es el segundo: repetir la consulta da cero también cuando faltan datos. La tercera agrega algo que nada muestra: un hueco no es un ingreso."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un verificador acepta un hecho si el id citado está en el registro, y no mira nada más. En el registro, el pedido 41 está `pendiente`, y no hay ningún pedido 88. ¿Cuál de estos hechos deja pasar mal?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cita el 88, campo `estado`, valor `aprobado`",
+        "Cita el 41, campo `estado`, valor `pendiente`",
+        "Cita el 41, campo `estado`, valor `aprobado`"
+      ],
+      "correcta": 2,
+      "explicacion": "El 41 con `aprobado`: existe y dice otra cosa. El del 88 lo frena bien, porque ese id no está. El del 41 con `pendiente` pasa, y tiene que pasar. El error más probable es elegir el 88 por ser el más llamativo. Para que un hecho valga hacen falta el id, el campo y el valor."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un agente de un laboratorio de fotos escribe «la tarjeta 7 abrió la puerta» y cita un evento, campo `resultado`, valor `negado`. El evento existe y dice `negado`. ¿Qué hace el verificador de la clase?",
+      "tipo": "opcion",
+      "opciones": [
+        "La rechaza, porque la frase no coincide con el evento",
+        "La da por comprobada y escribe «resultado = negado»",
+        "La deja para revisar, porque trae una frase que no entiende"
+      ],
+      "correcta": 1,
+      "explicacion": "Comprobada, con el texto armado por el programa. El error más probable es el primero: suena razonable, y el verificador no entiende frases, solo compara campos con valores. Tampoco la manda a revisar, porque eso es para las deducciones. Por eso la frase del agente se muestra aparte y la lee una persona."
+    }
+  ]
+}

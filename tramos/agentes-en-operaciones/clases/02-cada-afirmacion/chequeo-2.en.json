@@ -1,0 +1,32 @@
+{
+  "original": "3c660a550ebd",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At an art gallery, an agent claims that nobody went into the storeroom from 18:00 to 22:00. The query, repeated, gives zero. From 19:30 to 20:00 no data arrived from that door. What does the class’s verifier do?",
+      "opciones": [
+        "It rejects it: for that half hour it isn’t known",
+        "It gives it as checked: the query gave zero again",
+        "It rejects it: someone went in during that half hour"
+      ],
+      "explicacion": "It rejects it because it isn’t known. The zero only counts if the source was complete for the whole period. The most likely mistake is the second: repeating the query also gives zero when data is missing. The third adds something nothing shows: a gap isn’t someone going in."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A verifier accepts a fact if the cited id is in the record, and looks at nothing else. In the record, order 41 is `pendiente` (pending), and there’s no order 88. Which of these facts does it wrongly let through?",
+      "opciones": [
+        "It cites 88, field `estado`, value `aprobado` (approved)",
+        "It cites 41, field `estado`, value `pendiente`",
+        "It cites 41, field `estado`, value `aprobado`"
+      ],
+      "explicacion": "41 with `aprobado`: it exists and says something else. The one with 88 is rightly stopped, because that id isn’t there. The one with 41 and `pendiente` passes, and it has to. The most likely mistake is to choose 88 because it stands out most. For a fact to count, you need the id, the field and the value."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An agent at a photo lab writes “card 7 opened the door” and cites an event, field `resultado`, value `negado` (denied). The event exists and says `negado`. What does the class’s verifier do?",
+      "opciones": [
+        "It rejects it, because the sentence doesn’t match the event",
+        "It gives it as checked and writes «resultado = negado»",
+        "It leaves it for review, because it brings a sentence it doesn’t understand"
+      ],
+      "explicacion": "Checked, with the text built by the program. The most likely mistake is the first: it sounds reasonable, and the verifier doesn’t understand sentences, it only compares fields with values. It doesn’t send it for review either, because that’s for inferences. That’s why the agent’s sentence is shown separately and a person reads it."
+    }
+  }
+}

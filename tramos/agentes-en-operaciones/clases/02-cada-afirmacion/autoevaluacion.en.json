@@ -1,0 +1,55 @@
+{
+  "original": "0d1d1b860c67",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A verifier gives an absence as checked when the query, repeated, gives zero. It looks at nothing else. You want to show it’s wrong with a single test. Which one do you use?",
+      "opciones": [
+        "An absence with a complete period where the query finds an event",
+        "An absence that gives zero, on a machine that stopped sending data for an hour",
+        "An absence that gives zero, with all its machines complete for that period"
+      ],
+      "explicacion": "The second: this verifier accepts it and should reject it. It rightly rejects the first and rightly accepts the third, so neither shows the fault. The most likely mistake is to choose the first because it looks like the toughest test. A test is useful if the good program and the bad one answer differently."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At an observatory, an agent writes: “The attachment is harmless, according to the scanner”. The scanner’s saved answer says `veredicto`: `no se pudo abrir` (couldn’t be opened). The verifier rejects the claim. What do you tell the person who received the attachment?",
+      "opciones": [
+        "That it’s dangerous, because the opposite claim was rejected",
+        "That they can open it, because the scanner didn’t find anything bad",
+        "That it isn’t known yet, because the scanner couldn’t look at it"
+      ],
+      "explicacion": "That it isn’t known, and not to open it in the meantime. The most likely mistake is the second, which reads “couldn’t” as “didn’t find”. The first turns a rejection around: rejecting “it’s harmless” doesn’t prove the opposite. The reason for the rejection is what you have to pass on."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An agent at a drive-in cinema claims that the `sonido` account didn’t sign in to `cabina-1` or `cabina-2` from 20:00 to 23:00. It gives zero. `cabina-1` is complete; `cabina-2` didn’t send anything all night. What’s the best thing to do?",
+      "opciones": [
+        "Reject it and ask for one about `cabina-1` alone; about `cabina-2` it isn’t known",
+        "Accept it, because the query gives zero and one of the two machines is complete",
+        "Reject it and discard what it says about `cabina-1` too, because they came together"
+      ],
+      "explicacion": "The first. As it’s written, it promises something about both machines, and there’s no data for one. Separated, the `cabina-1` part can be checked. The most likely mistake is the second: one machine being complete doesn’t complete the other. The third loses something you do have."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a newspaper archive, three files were deleted at 03:10. An agent infers: “The backup deleted them”, and rests on a checked fact: the backup ran from 03:00 to 03:20. Which data helps most to decide whether the inference holds up?",
+      "opciones": [
+        "That a second agent, with the same fact, reaches the same conclusion",
+        "That the backup ran at the same time on previous nights",
+        "The account shown in each deletion, compared with the one the backup uses"
+      ],
+      "explicacion": "The account in each deletion: if it’s a different one, the inference loses its main support; if it’s the same one, it gains some. The most likely mistake is the second: that it always runs at that time already fitted the cited fact, and it doesn’t say what it deleted. The second agent repeats the conclusion with the same data."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a water park, the verifier checked two facts about an account. The agent proposes blocking it and asks for the `bloquear` (block) tool. The program runs whatever the agent asks for if its facts are checked. What’s missing?",
+      "opciones": [
+        "Nothing: with the evidence checked, the request is justified",
+        "A separate rule, in the program, that says whether that agent can block that account",
+        "A line in the prompt that tells it to block only when necessary and always give notice"
+      ],
+      "explicacion": "A permission rule in the program. They’re two questions: whether the fact is true and whether the agent is allowed to do this. As in class 6 of Agent design and verification, the program decides the permission. The most likely mistake is the first. A line in the prompt can help, and the model may not follow it."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An open-air cinema keeps in the source `ventas` (sales) what happens on the machine `caja` (till). That Saturday, the complete stretches are from 18:00 to 20:00 and from 20:15 to 24:00. There are two events with `accion` (action) = anulación (cancellation): V-7, at 19:12, account `sol`, `monto` (amount) 4500; and V-8, at 21:40, account `sol`, `monto` 300. An agent writes: “At 19:12 the sol account cancelled a sale of 4500. Between 20:00 and 21:00 there were no cancellations. So whoever uses that account kept the money”. Separate the answer into three claims with type and evidence, give the state of each one and write the text the program would build for the one that comes out checked. For the last one, add another explanation and a piece of data that would help.",
+      "respuesta_modelo": "(1) Fact: cites V-7, field `monto`, value 4500. Checked. The program writes: “V-7 (19:12, ventas, caja, sol): monto = 4500”. (2) Absence: source `ventas`, `accion` = anulación, machine `caja`, from 20:00 to 21:00. It gives zero, and it’s rejected: data is missing from 20:00 to 20:15. (3) Inference: it rests on 1 and 2. For review. Another explanation: the customer changed their mind and was given the money back. It would help to compare the money counted at closing with the sales minus the cancellations.",
+      "explicacion": "The two most likely confusions: giving the second as checked because the query gives zero, and rejecting the third because it sounds unfair. The second could be checked if it were asked from 20:15 to 21:00. The third is neither rejected nor accepted: no record says who has the money, and it’s up to a person to look for the data. It’s also fine to cite another field of V-7, such as the account, if the program’s text says only that."
+    }
+  }
+}
