@@ -1,6 +1,7 @@
 name: Validación
 
-# Prueba los laboratorios y los desafíos y, tras un push a main en el que pasó todo, avisa al sitio.
+# Valida el contenido con el validador de pathsto/app, prueba los laboratorios y los desafíos y, tras un push a main en el
+# que pasó todo, avisa al sitio.
 #
 # Los pull requests pueden venir de forks y corren código ajeno: por eso
 # pull_request y no pull_request_target, sin secretos y con permiso de solo lectura.
@@ -24,7 +25,7 @@ jobs:
   contenido:
     name: JSON y lista de laboratorios
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
     outputs:
       pruebas: ${{ steps.buscar.outputs.pruebas }}
     steps:
@@ -52,6 +53,135 @@ jobs:
             }
             process.exit(fallas ? 1 : 0)
           ' --
+
+      # Las reglas del contenido (esquemas, objetivos, traducciones) están en pathsto/app, no acá. Se usa su main, el mismo
+      # que arma el sitio. Estos pasos van antes que los guiones de este repo y no corren ninguno: lo que trae el pull
+      # request se lee como datos. Corren aunque haya fallado un JSON.
+      - name: Bajar la app y la base
+        id: app
+        if: ${{ !cancelled() }}
+        env:
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          # Son públicos: se clonan sin credenciales y fuera de la carpeta de este repo.
+          mkdir "$RUNNER_TEMP/validador"
+          cd "$RUNNER_TEMP/validador"
+          for repo in app base; do
+            git clone -q --depth 1 --branch main "https://github.com/pathsto/$repo" "$repo"
+            commit=$(git -C "$repo" log -1 --format='%H del %cI')
+            echo "- pathsto/$repo: $commit" | tee -a "$GITHUB_STEP_SUMMARY"
+          done
+          version=$(cat app/.node-version)
+          echo "node=$version" >> "$GITHUB_OUTPUT"
+
+      - name: Node, en la versión de la app
+        id: node
+        if: ${{ !cancelled() && steps.app.outcome == 'success' }}
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        env:
+          # setup-node corre «yarn --version» en la carpeta del repo: que no ejecute el yarn-path de un .yarnrc del
+          # pull request.
+          YARN_IGNORE_PATH: "1"
+        with:
+          node-version: ${{ steps.app.outputs.node }}
+          package-manager-cache: false
+
+      - name: Dependencias del validador
+        id: dependencias
+        if: ${{ !cancelled() && steps.node.outcome == 'success' }}
+        run: |
+          cd "$RUNNER_TEMP/validador/app"
+          # Solo lo que usa el validador, del package-lock.json de la app y sin scripts de instalación.
+          npm ci --ignore-scripts --omit=dev --workspaces=false --no-audit --no-fund
+
+      - name: Validar el contenido con la app
+        if: ${{ !cancelled() && steps.dependencias.outcome == 'success' }}
+        env:
+          # Los artículos de Wikipedia solo dan avisos: no hace falta pedirlos.
+          WIKIPEDIA: "no"
+        run: |
+          contenido=$(pwd -P)
+          # La ruta real: si pasa por un enlace simbólico, el validador termina en 0 sin validar.
+          cd "$RUNNER_TEMP/validador/app"
+          app=$(pwd -P)
+          cd "$app"
+          salida=$RUNNER_TEMP/validador/salida.txt
+          estado=0
+          BASES="$app/../base" node tools/validar.mjs "$contenido" > "$salida" 2>&1 || estado=$?
+
+          # La salida cita texto del pull request: con el «| » adelante y sin «##[», GitHub no la lee como una orden.
+          mostrar() { tr '\r' ' ' | sed 's/##\[/# #[/g; s/^/| /'; }
+          avisos=$(grep -ac '^aviso: ' "$salida" || true)
+          errores=$(grep -ac '^error: ' "$salida" || true)
+          # Los avisos van primero y plegados; los errores quedan a la vista, al final.
+          echo "::group::Avisos, que no frenan: $avisos"
+          grep -a '^aviso: ' "$salida" | mostrar
+          echo "::endgroup::"
+          grep -av '^aviso: ' "$salida" | mostrar
+
+          # Tiene que terminar bien y además decirlo: sin esa línea no se sabe si validó.
+          if [ "$estado" = 0 ] && grep -aFxq "Contenido válido ($contenido)." "$salida"; then
+            printf '\nContenido válido, con %s avisos.\n' "$avisos" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [ "$errores" != 0 ]; then
+            motivo="El validador de la app encontró errores: $errores. Están al final de este paso y en el resumen."
+          elif [ "$estado" != 0 ]; then
+            motivo="El validador de la app se cortó (salida $estado). Lo que dijo está al final de este paso."
+          else
+            motivo="El validador de la app terminó sin decir «Contenido válido»: no se sabe si validó."
+          fi
+          echo "::error title=El contenido no pasó la validación::$motivo"
+          {
+            printf '\n**%s**\n\n' "$motivo"
+            # Con cuatro espacios, Markdown lo muestra tal cual.
+            grep -a '^error: ' "$salida" | mostrar | sed -n '1,100s/^/    /p'
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 1
+
+      # Una versión de una evaluación que ya está en main no se cambia ni se borra: los intentos guardados la necesitan.
+      - name: Versiones publicadas de las evaluaciones
+        if: ${{ !cancelled() && steps.dependencias.outcome == 'success' }}
+        env:
+          EVENTO: ${{ github.event_name }}
+          ANTES: ${{ github.event.before }}
+          GIT_TERMINAL_PROMPT: "0"
+        run: |
+          fallar() {
+            echo "::error title=Versiones de las evaluaciones::$1"
+            printf '\n**%s**\n\n' "$1" >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          }
+          contenido=$(pwd -P)
+          if [ "$EVENTO" = pull_request ]; then
+            # HEAD es la unión con main: su primer padre es el commit de main sobre el que se une.
+            git rev-parse -q --verify 'HEAD^2^{commit}' > /dev/null || fallar 'No se comparó: el commit de esta corrida no es una unión con main.'
+            antes='HEAD^1'
+          else
+            # Lo que había en main antes del push, que puede traer varios commits. Se baja solo ese commit.
+            antes=$ANTES
+            git cat-file -e "$antes^{commit}" 2> /dev/null || git fetch -q --no-tags --depth=1 origin "$antes" || true
+          fi
+          contra=$(git rev-parse -q --verify "$antes^{commit}") || fallar "No se comparó: no se puede leer el commit anterior de main (${antes:-vacío})."
+
+          cd "$RUNNER_TEMP/validador/app"
+          cd "$(pwd -P)"
+          salida=$RUNNER_TEMP/validador/versiones.txt
+          estado=0
+          node tools/versionar-evaluacion.mjs comparar "$contenido" --contra "$contra" > "$salida" 2>&1 || estado=$?
+          mostrar() { tr '\r' ' ' | sed 's/##\[/# #[/g; s/^/| /'; }
+          mostrar < "$salida"
+          # Como el validador: tiene que terminar bien y además decirlo.
+          if [ "$estado" = 0 ] && grep -aFxq "Las versiones publicadas en $contra siguen iguales." "$salida"; then
+            printf '\nLas versiones de las evaluaciones publicadas en %s siguen iguales.\n' "$contra" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Con cuatro espacios, Markdown lo muestra tal cual.
+          { echo; mostrar < "$salida" | sed -n '1,100s/^/    /p'; } >> "$GITHUB_STEP_SUMMARY"
+          if [ "$estado" = 0 ]; then
+            fallar 'La comparación terminó sin decir que las versiones siguen iguales: no se sabe si comparó.'
+          fi
+          fallar "Las versiones publicadas no siguen iguales, o no se pudieron comparar con $contra. El motivo está en este paso y en el resumen."
 
       - name: Buscar laboratorios
         id: buscar
