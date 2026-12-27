@@ -1,0 +1,32 @@
+{
+  "original": "bee40552e3b3",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A dry cleaner's builds a container image in steps. In the second step a file with a key is copied. In the third, the program uses it and the file is deleted. When the container starts, the file isn't there. Can whoever receives the image read the key?",
+      "opciones": [
+        "No: the file was deleted before the image was finished",
+        "Only by starting the container as administrator",
+        "Yes: what the second step kept is still in the image"
+      ],
+      "explicacion": "Yes. Each step keeps its layer, and deleting in the third adds a marker without touching the second's. The most likely mistake is the first: thinking of the image as a disk, where deleting removes. Being administrator inside the container changes nothing: nobody sees the file there. To read it you open the layer."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a garage's image, layer 1 brings `turnos/lunes.txt` and `turnos-2026/enero.txt`. Layer 2 brings `.wh.turnos`. Layer 3 brings `turnos/martes.txt`. What is visible at the end?",
+      "opciones": [
+        "`turnos/martes.txt` and `turnos-2026/enero.txt`",
+        "Only `turnos/martes.txt`",
+        "Only `turnos-2026/enero.txt`"
+      ],
+      "explicacion": "`martes.txt` and `enero.txt` are visible. The marker covers layer 1's folder `turnos`. `turnos-2026` is another name, and `martes.txt` arrives after the marker. The most likely mistake is the second: reading the marker as “everything that starts with turnos”. The third assumes that a marker also applies to what comes higher up."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In a photo studio's image, layer 1 brings `album/a.jpg` and layer 2, `album/b.jpg`. Layer 3 brings, in this order, `album/c.jpg` and `album/.wh..wh..opq`. What is visible at the end in `album/`?",
+      "opciones": [
+        "Nothing",
+        "Only `c.jpg`",
+        "`b.jpg` and `c.jpg`"
+      ],
+      "explicacion": "Only `c.jpg`. The opaque marker covers everything there was in the folder in the layers below, be it one or several. It doesn't touch what is in its own layer, even if it appears later in the tar. The most likely mistake is the first: applying the files in the order they are listed."
+    }
+  }
+}

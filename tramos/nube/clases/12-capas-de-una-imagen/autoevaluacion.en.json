@@ -1,0 +1,55 @@
+{
+  "original": "6f2d61801226",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A fish farm builds its image with `COPY . /app/`, which copies the whole folder. In the folder there is a file `.env` with the sensors' key, which the program doesn't use at build time or when running in that container. Which change keeps the key from getting into the image?",
+      "opciones": [
+        "A step `RUN rm /app/.env` after `COPY`",
+        "Copying only the files the program needs",
+        "A step `RUN chmod 600 /app/.env` after `COPY`"
+      ],
+      "explicacion": "Copying only what is needed. What never gets in doesn't have to be taken out. A `.dockerignore` file, which says what is left out of the build, also works. The most likely mistake is the first: `COPY` has already closed a layer with the file. Changing the permissions applies to whoever uses the container, and not to whoever opens the tar."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A hotel pinned its base image by digest: `FROM base@sha256:…`. That supplier fixes a serious flaw and publishes the fix with the same tag as before. The hotel builds its image again without touching the Dockerfile. Which base does it use?",
+      "opciones": [
+        "The previous one, with the flaw",
+        "The fixed one, because the tag is the same",
+        "None: the old digest is no longer valid"
+      ],
+      "explicacion": "The previous one. The digest names that content, and the fix is other content with another digest. The most likely mistake is the second, which looks at the tag when the Dockerfile no longer uses it. Pinning a digest avoids surprises, and means you have to find out about the fixes and change it by hand."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. To find out whether an image carries a key, a driving school launches a container, searches for the key's text in all its files and doesn't find it. What can be claimed?",
+      "opciones": [
+        "That the key isn't in the image",
+        "That the key was deleted in some layer",
+        "That it isn't in the files visible at the end"
+      ],
+      "explicacion": "The third. The container shows the result of applying the layers. It may have been left in one below, or in the config. The most likely mistake is the first. The second also jumps ahead: perhaps it was never there. To say more, you have to search in each layer and in the config."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Two images, `caja:8` and `stock:2`, have the same digest in their layer 1 and different ones in the rest. What can be claimed?",
+      "opciones": [
+        "That the same person built them",
+        "That their layer 1 has the same content",
+        "That the same files from that layer are visible at the end"
+      ],
+      "explicacion": "That this layer is the same one. It is common when two images start from the same base. The most likely mistake is the third: the layers above may cover or replace different things in each one. And the digest names a content, not who used it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A key spent ten days in an image published by a toy factory. The service's log, complete for those days, writes down every use of the key: only those of the usual program appear, from its usual address. They ask whether anyone copied it. What is the answer?",
+      "opciones": [
+        "That it isn't known: the log shows uses, not copies",
+        "That nobody copied it: there would be uses from another address",
+        "That someone copied it: it was published for ten days"
+      ],
+      "explicacion": "That it isn't known. The log supports “no unusual uses appear in those days”. Opening a downloaded tar leaves nothing in the service's log. The most likely mistake is the second: whoever copied it may not have used it yet. The third takes for granted what only might have happened. That is why it is revoked anyway. This is from an earlier class: the log's silence answers only for what the log writes down."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. A hot-air balloon workshop published the image `vuelos:4` a month ago, and three clubs use it. Layer 1: `etc/version-base`, `app/pilotos/ejemplo.txt`. Layer 2: `app/vuelos.py`, `app/clima.conf` (with the weather service's key written in it), `app/pilotos/lista.txt` (names and phone numbers). Layer 3: `app/pronostico.json`, `app/clima.conf` (empty), `app/pilotos/.wh..wh..opq`. Layer 4: `app/vuelos.py`, `app/pilotos/leeme.txt`. In the config, the history says `ARG CLAVE_MAPAS=` with the maps key written in, and a variable `CLIMA_EN=/run/secrets/clima`. (a) Which files are visible at the end, and which layer does each one come from? (b) Which keys or personal data can whoever has the image read, and where? (c) Someone proposes a layer 5 that deletes `app/clima.conf`. What does it change? (d) What would you change in the way it is built? (e) The weather key can be cut without stopping anything; the maps one is used by the clubs to fly today. What do you do with each one? (f) Someone else calculates the digests again and they all come out right. What does that add?",
+      "respuesta_modelo": "(a) Five: `etc/version-base`, from layer 1; `app/pronostico.json` and `app/clima.conf`, empty, from layer 3; `app/vuelos.py` and `app/pilotos/leeme.txt`, from layer 4. Nothing from layers 1 and 2 is visible in `pilotos/`. (b) The weather key, in layer 2; the names and phone numbers in `lista.txt`, also in layer 2; and the maps key, in the config's history. `CLIMA_EN` isn't a key: it says which file to look for it in. (c) Nothing that matters: it adds a marker and a file that was already empty stops being visible. Layer 2 stays the same. (d) Not copying `clima.conf` with the key or `lista.txt`, and mounting the maps key only in the step that uses it, instead of `ARG`. Then, searching for both keys and the data in the layers and in the config. (e) The weather one is revoked now, and another is created. The maps one also has to be revoked: first the new one is created, it is passed to the clubs and the old one is revoked as soon as they have changed it, the same day if possible. In both cases the clubs, which have the image, are told, and the log of use since it was published is checked. (f) That the layers and the config are the ones that manifest names. It doesn't say that the image is right, or that it is the one the workshop published, unless it is compared with the published digest.",
+      "explicacion": "What is most often missed is (b): stopping at the key that was replaced and forgetting the one in the history, or the pilots' data, which aren't a key and shouldn't have gone out either. In (a), the stumbling block is `leeme.txt`: it arrives after the opaque marker, so it is visible. In (e), there are two opposite mistakes: cutting the maps key without warning, with people flying today, or leaving it working because cutting it is a nuisance. Another order counts if it says when the old one stops working. That the pilots' data can't be “revoked” like a key is part of the answer: those people are told and it stops being published."
+    }
+  }
+}

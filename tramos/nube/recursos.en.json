@@ -315,7 +315,7 @@
     },
     "python-tarfile": {
       "titulo": "tarfile: Read and write tar archive files (Spanish edition)",
-      "por_que": "Class 12. Read: the examples section, in the Spanish edition. It shows how to list and read what is in a tar file. Link only."
+      "por_que": "Class 12. Read: the examples and the command-line interface, in the Spanish edition. It shows how to list and read what is in a tar file. Link only."
     },
     "opentofu-plan": {
       "titulo": "OpenTofu: Command: plan",
@@ -340,6 +340,62 @@
     "attack-recursos": {
       "titulo": "ATT&CK T1496: Resource Hijacking",
       "por_que": "Class 14. Read: the description. It helps you recognize the use of other people’s resources, without practising it. Link only."
+    },
+    "aws-rol-ec2": {
+      "titulo": "Use an IAM role to grant permissions to applications running on Amazon EC2 instances",
+      "por_que": "Class 9. Read: “Permissions required for using roles with Amazon EC2” and “Restricting which roles can be passed to Amazon EC2 instances”. It says which permissions it takes to create a machine with a role, and what happens if that role can do more than whoever creates it. Link only."
+    },
+    "aws-datos-inicio": {
+      "titulo": "Run commands when you launch an EC2 instance with user data input",
+      "por_que": "Class 9. Read: the beginning. Whoever creates a machine can give it a program that runs at start-up. Link only."
+    },
+    "aws-crear-clave": {
+      "titulo": "IAM API Reference: CreateAccessKey",
+      "por_que": "Class 9. Read: the beginning and the UserName parameter. It creates a key for the user that is named. Link only."
+    },
+    "aws-escribir-permisos": {
+      "titulo": "IAM API Reference: PutRolePolicy",
+      "por_que": "Class 9. Read: the beginning. It separates a role's permissions from its trust policy, and names the request that changes each one. Link only."
+    },
+    "aws-claves-iam": {
+      "titulo": "IAM and AWS STS condition context keys",
+      "por_que": "Class 9. Read: `iam:PassedToService`. It limits to which service a role can be passed, and warns that some services don't support it. Link only."
+    },
+    "google-administradores": {
+      "titulo": "Super administrator account best practices",
+      "por_que": "Class 9. Read: “Discourage super admin account usage” and “API call alerts”. It asks for a separate account, a second factor with a physical key and an alert when a policy changes."
+    },
+    "aws-limite-permisos": {
+      "titulo": "Permissions boundaries for IAM entities",
+      "por_que": "Class 9, to go further. Read: the beginning. A cap on what a policy can give an identity. Link only."
+    },
+    "oci-manifiesto": {
+      "titulo": "OCI Image Format v1.1.1: Image Manifest Specification",
+      "por_que": "Class 12. Read: “Image Manifest Property Descriptions”. It says that the manifest names the config and the layers by their digest, with the base first."
+    },
+    "oci-configuracion": {
+      "titulo": "OCI Image Format v1.1.1: Image Configuration",
+      "por_que": "Class 12. Read: “Properties” and the example. It lists what the config keeps: variables, start command, hashes of the layers and history."
+    },
+    "oci-carpeta": {
+      "titulo": "OCI Image Format v1.1.1: Image Layout Specification",
+      "por_que": "Class 12. Read: the page. It explains how an image is kept in a folder and how a tag is written in the index."
+    },
+    "docker-dockerfile": {
+      "titulo": "Dockerfile reference",
+      "por_que": "Class 12. Read: “ARG” and “RUN --mount=type=secret”. It warns that an argument shows in the image's history and that a mounted secret isn't kept in it. Link only."
+    },
+    "docker-practicas": {
+      "titulo": "Building best practices",
+      "por_que": "Class 12. Read: “Pin base image versions” and “Exclude with .dockerignore”. It says that a tag can be moved, what is gained and lost by pinning a digest, and how to leave files out. Link only."
+    },
+    "owasp-secretos": {
+      "titulo": "Secrets Management Cheat Sheet",
+      "por_que": "Class 12. Read: “Remediation”. It says what to do with an exposed key: revoke it right away, create another and remove it from where it was left."
+    },
+    "docker-guardar": {
+      "titulo": "docker image save",
+      "por_que": "Class 12, optional. Read: the page. It shows how to save an image of your own to a tar. Link only."
     }
   }
 }

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un Dockerfile de una cooperativa de fletes usa la clave en un solo paso: `RUN --mount=type=secret,id=mapas cp /run/secrets/mapas /app/mapas.conf`. Ningún otro paso toca ese archivo. ¿La clave queda en la imagen?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: se montó solo durante ese paso",
+        "Sí: en la capa que cierra ese paso",
+        "Sí: en la historia, porque la orden la nombra"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí, en la capa. El archivo montado desaparece, y la copia en `/app/mapas.conf` es un archivo nuevo como cualquier otro. El error más probable es el primero: confiar en el montaje sin mirar qué hace la orden. La historia guarda la orden, con la ruta del archivo, y no lo que decía."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En una academia de baile, un Dockerfile dice `ENV CLAVE_PAGOS=…` con la clave escrita, y al final `RUN unset CLAVE_PAGOS`, que la borra en esa terminal. Buscan la clave en los archivos de todas las capas y no está. ¿Dónde miran ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "En ningún lado: ya se buscó en todas las capas",
+        "En un contenedor en marcha, a ver si el `unset` anduvo",
+        "En la configuración de la imagen"
+      ],
+      "correcta": 2,
+      "explicacion": "En la configuración. `ENV` escribe ahí el valor, y ningún `RUN` posterior lo cambia: `unset` vale mientras dura ese paso. El error más probable es el primero, porque «todas las capas» suena a la imagen entera. Mirar el contenedor en marcha puede mostrar la variable, pero si ahí no se viera tampoco alcanzaría para decir que no está."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Hace dos semanas, una fábrica de sodas publicó una imagen con una clave en la capa 3. Ya armó otra sin la clave y movió la etiqueta. La clave sigue sirviendo. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: quien pida la etiqueta recibe la nueva",
+        "Retirar la clave y crear otra",
+        "Fijar la imagen nueva por su digest"
+      ],
+      "correcta": 1,
+      "explicacion": "Retirar la clave. Quien bajó la imagen anterior la conserva, y todavía sirve. El error más probable es el primero: arregla lo que se baje desde ahora. Fijar el digest es útil para saber qué corre, y no cambia lo que ya salió."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una biblioteca de barrio comprueba su nube con un comando. Termina con «0 diferencias». Más arriba dice que no encontró el archivo con los permisos de un programa. ¿Qué se puede afirmar de ese programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sus permisos están como se decidió",
+        "Que sus permisos cambiaron",
+        "Que sus permisos quedaron sin comprobar"
+      ],
+      "correcta": 2,
+      "explicacion": "Quedaron sin comprobar. El comando no encontró diferencias porque no pudo mirar. El error más probable es el primero: leer «0 diferencias» como «todo bien». Hoy vas a usar un programa que contesta «no llega», y también hay que saber qué no miró."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un zoológico, la única línea de un programa le permite leer en `zoo-ejemplo-fotos*`. Nadie más le da permisos. El mes que viene se crea el depósito `zoo-ejemplo-fotos-veterinaria`. ¿El programa va a poder leer ahí?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el nombre empieza igual",
+        "No: el depósito se creó después de la línea",
+        "No, hasta que alguien lo agregue a la línea"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. El `*` compara letras cuando llega el pedido, y no le importa cuándo se creó el depósito. El error más probable es el tercero: pensar la línea como una lista de lo que había ese día. Hoy ese mismo `*` va a estar sobre identidades."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una librería, una máquina de la nube tiene puesto el rol `caja`, que lee las ventas. Alguien instala en ella un programa nuevo, que no trae ninguna credencial y le pide una a la máquina. ¿Con qué permisos trabaja?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con ninguno, porque nadie le dio permisos",
+        "Con los de `caja`",
+        "Con los de quien lo instaló"
+      ],
+      "correcta": 1,
+      "explicacion": "Con los de `caja`. El rol es de la máquina, y la credencial le llega a lo que corre ahí. El error más probable es el primero: buscar al programa en la lista de permisos y no encontrarlo. Hoy importa quién puede elegir ese rol."
+    }
+  ]
+}

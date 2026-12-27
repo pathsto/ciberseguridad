@@ -1,0 +1,101 @@
+{
+  "original": "7cf6d3e69b29",
+  "titulo": "The permission that lets you obtain other permissions",
+  "saber_antes": [
+    "Read a line of a policy: who, what and on what, and know that a prohibition wins. It is class 2; here it is recalled in three sentences.",
+    "Read a JSON file and complete short Python functions: an `if`, a `for` over a dictionary and adding to a list.",
+    "Open a terminal, go into a folder and run a Python program.",
+    "You don't need to have used AWS or to have done classes 3 to 8 of this stage."
+  ],
+  "entender": [
+    "Why someone with no permission at all on some data can reach it.",
+    "Why forbidding the data to whoever starts the path doesn't cut it.",
+    "Why whoever administers reaches everything, and what is asked of them in return."
+  ],
+  "construir": {
+    "que": "The drawing of who can act as whom, before and after; a Python program that shows what each identity reaches and through which steps; and three paths cut without stopping any task.",
+    "comprobar": "The lab compares your drawing arrow by arrow, tests your program with nineteen small clouds and checks the corrected cloud with thirteen tasks and with two new identities. To know whether your program is any good, take the trust out of the machine step: two extra arrows have to appear. If nothing changes, it wasn't looking at it."
+  },
+  "objetivos": [
+    "Recognize five permissions that let you act as another identity or give yourself permissions, and what each one takes.",
+    "Draw who can act as whom and follow a path to the data.",
+    "Complete a program that walks through that drawing without going round in circles and shows the steps.",
+    "Cut a path with a small change that names what the task needs, and check both sides.",
+    "Decide what is asked of whoever reaches everything, and say what the walk didn't look at."
+  ],
+  "bibliografia": {
+    "google-cuentas": {
+      "para_que": "“Protect against privilege-escalation threats”: the three ways of escalating and what to ask before giving that permission. Read in part 1 of the practice."
+    },
+    "aws-pasar-rol": {
+      "para_que": "The beginning: what passing a role is, and how to limit which one and to which service. Also part 1."
+    },
+    "aws-rol-ec2": {
+      "para_que": "“Restricting which roles can be passed to Amazon EC2 instances”: the case of someone who creates a machine with a role more powerful than their own."
+    },
+    "aws-datos-inicio": {
+      "para_que": "The beginning: whoever creates the machine can choose what runs at start-up."
+    },
+    "aws-tomar-rol": {
+      "para_que": "“Permissions”: a role's trust policy says who can take it."
+    },
+    "aws-crear-clave": {
+      "para_que": "The beginning: a key is created for a named user."
+    },
+    "aws-escribir-permisos": {
+      "para_que": "The beginning: which request changes a role's permissions, and which one its trust policy."
+    },
+    "aws-claves-iam": {
+      "para_que": "`iam:PassedToService`: the condition that says to which service a role can be passed."
+    },
+    "aws-practicas": {
+      "para_que": "“Require multi-factor authentication (MFA)”: which second factor is preferable."
+    },
+    "google-administradores": {
+      "para_que": "“Discourage super admin account usage”: the administrator's separate account and second factor."
+    },
+    "aws-limite-permisos": {
+      "para_que": "After the class: the permissions boundary, a cap on what a policy can give, to let someone hand out permissions without getting any they like."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three identities and no permission (8 min)",
+      "texto": "Fictional case. In the Red de Bibliotecas Populares Calafate, a network of community libraries, the loans say what each person reads. Nahuel, who looks after the systems, checked the permissions: they are read only by Nahuel, by Celia, who coordinates, and by the program that makes the backups. Now look at three other identities; none has permission on the loans. One: the program that publishes the site creates machines in the cloud, chooses what runs on them and can give them any other program's identity. Two: Marga changes the key of the libraries' screens every so often, and has a permission that allows creating keys for any user. Three: the agent that answers enquiries can only read book cards already published. Can any of the three reach the loans? How? For the one that worries you most, what would you change without stopping it from doing its job? Answer without looking anything up. Keep your answer: you will go back over it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "Acting as another identity (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Is there an arrow? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Following the arrows to the end (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Where does it end? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Cutting the path and not the work (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Which line changes? (5 min)"
+    },
+    "practica": {
+      "titulo": "Drawing, walking and cutting (165 min)"
+    },
+    "error": {
+      "titulo": "The shipyard's report (17 min)",
+      "pista": "For each statement, write the arrow with everything the step asks for, and look for each thing in the table. Then follow it to the end. If it is about a prohibition, ask who makes the request."
+    },
+    "final": {
+      "titulo": "New cases (21 min)"
+    },
+    "entrega": {
+      "titulo": "A revised decision (15 min)"
+    }
+  }
+}

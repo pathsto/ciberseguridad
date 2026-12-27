@@ -1,0 +1,41 @@
+{
+  "etiqueta": "turnos-faro:7",
+  "capas": [
+    {
+      "etc/version-base": "base-mar 4\n",
+      "opt/turnos/ejemplo.env": "# Ejemplo: copiar con otro nombre y completar\nCLAVE=poner-la-clave-aca\n",
+      "opt/turnos/plantillas/aviso.html": "<p>El faro cierra con viento fuerte.</p>\n",
+      "opt/turnos/plantillas/visita.html": "<p>Tu visita quedó anotada.</p>\n"
+    },
+    {
+      "opt/turnos/app.py": "print('turnos, versión 6')\n",
+      "opt/turnos/correo.conf": "usuario = turnos\nclave = inventada-faro-R4T8LK\n",
+      "opt/turnos/plantillas/grupo.html": "<p>Visita de una escuela.</p>\n"
+    },
+    {
+      "opt/turnos/.wh.ejemplo.env": "",
+      "opt/turnos/correo.conf": "usuario = turnos\narchivo_de_clave = /run/secrets/correo\n",
+      "opt/turnos/plantillas/entrada.html": "<p>Mostrá este mensaje en la puerta.</p>\n",
+      "opt/turnos/plantillas/.wh..wh..opq": ""
+    },
+    {
+      "opt/turnos/app.py": "print('turnos, versión 7')\n"
+    }
+  ],
+  "config": {
+    "User": "turnos",
+    "Env": ["PUERTO=8080", "CLAVE_CORREO_EN=/run/secrets/correo"],
+    "Cmd": ["python3", "/opt/turnos/app.py"]
+  },
+  "history": [
+    {"created_by": "FROM base-mar:4"},
+    {"created_by": "COPY app.py correo.conf plantillas /opt/turnos/"},
+    {"created_by": "ARG VERSION=7", "empty_layer": true},
+    {"created_by": "RUN |1 VERSION=7 /bin/sh -c preparar-turnos --version $VERSION"},
+    {"created_by": "ENV PUERTO=8080", "empty_layer": true},
+    {"created_by": "ENV CLAVE_CORREO_EN=/run/secrets/correo", "empty_layer": true},
+    {"created_by": "COPY app.py /opt/turnos/"},
+    {"created_by": "USER turnos", "empty_layer": true},
+    {"created_by": "CMD [\"python3\", \"/opt/turnos/app.py\"]", "empty_layer": true}
+  ]
+}
