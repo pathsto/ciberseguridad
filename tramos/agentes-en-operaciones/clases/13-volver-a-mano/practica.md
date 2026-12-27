@@ -150,7 +150,7 @@ Sin correr nada: usá las ocho salidas guardadas, de a una y tapando la que sigu
    python3 correr.py contar 2026-11-03T10:00 2026-11-09T00:00
    ```
 
-   Ese es el caso de quien frenó al agente al cerrar la semana 5. Si el tuyo saltó en otra, cambiá la segunda fecha. Si antes del cambio la prioridad ya no estaba en «solo», anotá quién decidió esas alertas. Si nunca saltó, contá hasta el 16 de noviembre a las 0, cuando Damián corrigió al agente.
+   Ese es el caso de quien frenó al agente al cerrar la semana 5. Si el tuyo saltó en otra, cambiá la segunda fecha. Si saltó más de una vez, usá el primer salto después del cambio. Si antes del cambio la prioridad ya no estaba en «solo», anotá quién decidió esas alertas. Si nunca saltó, contá hasta el 16 de noviembre a las 0, cuando Damián corrigió al agente.
 4. ¿Cuáles de esas decisiones hay que volver a mirar? ¿Por cuáles empezás? Escribí el número.
 5. Decidí **por tarea** qué se hace el lunes 9 de noviembre, en cuatro renglones: qué pasa con el resumen, qué pasa con la prioridad, qué se revisa y qué falta para volver.
 
@@ -160,7 +160,7 @@ Sin correr nada: usá las salidas guardadas de la parte 5.
 
 ## 6. Otras ocho semanas (15 min)
 
-Estas son de agosto y septiembre, y no se miraron para fijar nada. **No hubo ningún cambio.** Si tus umbrales saltan, avisan de más.
+Estas van del 10 de agosto al 4 de octubre, y no se miraron para fijar nada. **No hubo ningún cambio.** Si tus umbrales saltan, avisan de más.
 
 1. Predecí cuántas veces van a saltar en cada tarea. Usá la tabla de la lectura 2.
 2. Corré:
@@ -196,11 +196,13 @@ En `correo`, la gravedad 5 es la más grave. En las otras fuentes, la 1.
 | **M-4**, `web`, gravedad 3. «Página cambiada» | 02:10, la cuenta `web-editor` cambia un precio en la página de reservas, desde la computadora de siempre. No hay ninguna tarea anotada. Nadie contestó todavía si fue a propósito. |
 | **M-5**, `correo`, gravedad 5. «Clave escrita en una página de afuera» | 09:20, llega a `compras` un mensaje que dice «factura». 09:31, desde ese mensaje se abre una página de afuera y se escribe la clave. 09:40, ingreso correcto a `compras` desde 203.0.113.88, que esa cuenta nunca usó. |
 
-Al terminar, abrí el reloj y la solución. Después:
+Al terminar, pará el reloj. Sin abrir todavía la solución, contestá:
 
 1. ¿En cuáles el cambio del filtro de correo habría dado vuelta la prioridad del agente?
 2. A tu ritmo, ¿cuántas horas llevan 300 alertas por semana? Entre Elsa y Damián tienen **12 horas** para esto. ¿Cuántas entran?
 3. Escribí **el plan para seguir a mano**: quién, cuántas entran, qué se hace primero, qué pasa con las que no entran y cada cuánto repetís este ensayo, con cuántas alertas y con qué resultado lo harías más seguido.
+
+Compará con la solución recién al terminar la parte 8.
 
 **Para retomar:** guardá los cinco tiempos y el plan.
 

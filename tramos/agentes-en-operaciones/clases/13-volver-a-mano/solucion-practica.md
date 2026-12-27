@@ -178,7 +178,7 @@ Si tu umbral saltó acá, avisa de más con estos datos. Podés subirlo para ade
 3. **Un plan posible**, con 4 minutos:
 
 > Lo hacen Damián y, si falta, Elsa. Los dos hicieron el ensayo este mes.
-> Entran 180 de 300. Primero `correo` e `ingresos`, porque ahí se ve si alguien usa una cuenta ajena.
+> Entran 180 de 300. La primera semana entran 86, porque volver a mirar las 94 de `correo` lleva algo más de 6 horas. Primero `correo` e `ingresos`, porque ahí se ve si alguien usa una cuenta ajena.
 > Las que no entran quedan en una lista «sin mirar», con la fecha. Si pasan de una semana, Elsa pide horas o avisa a la gerencia.
 > Cada dos semanas, cada uno resuelve cinco sorteadas, sin ayuda y con reloj. Si alguno falla más de una o tarda el doble, pasa a ser todas las semanas.
 

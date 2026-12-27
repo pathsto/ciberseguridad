@@ -1,5 +1,5 @@
 {
-  "original": "8dc79d343a03",
+  "original": "f8929472775b",
   "titulo": "When to go back to doing it by hand",
   "saber_antes": [
     "Know that an agent’s permissions are set by the program and not by the model, as in class 6 of Agent design and verification. The class recalls it.",
@@ -14,7 +14,7 @@
   ],
   "construir": {
     "que": "Three thresholds per task and a Python function that applies them week by week: when permissions are taken away from the agent, when it leaves the task and what it has to show to return. With them, the decision for each week and a plan for carrying on by hand.",
-    "comprobar": "Run `python3 revisar.py en`: it tests your function with nineteen cases, several exactly at the threshold. Then apply the same thresholds to eight weeks where nothing happened, with `python3 correr.py en tranquilas`: if they trip, they warn too much. If your function goes up two steps at once, `revisar.py` has to flag a failure."
+    "comprobar": "Run `python3 revisar.py en`: it tests your function with twenty-three cases, several exactly at the threshold. Then apply the same thresholds to eight weeks where nothing happened, with `python3 correr.py en tranquilas`: if they trip, they warn too much. If your function goes up two steps at once, `revisar.py` has to flag a failure."
   },
   "objetivos": [
     "Write, before looking at the data, when permissions are taken away from an agent, when it leaves a task and what it has to show to return.",

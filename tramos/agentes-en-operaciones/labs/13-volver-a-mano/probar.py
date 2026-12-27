@@ -95,7 +95,7 @@ def probar(carpeta):
 
     print("\n== como se entrega")
     codigo, salida = correr(carpeta, "revisar.py")
-    exigir(codigo == 1 and "Para revisar: 21." in salida, "sin completar, revisar.py marca los 19 casos y las dos tareas")
+    exigir(codigo == 1 and "Para revisar: 25." in salida, "sin completar, revisar.py marca los 23 casos y las dos tareas")
     exigir("1 <= quitar <= dejar <= 40" in correr(carpeta, "correr.py", "reglas")[1], "correr.py avisa que faltan los umbrales")
 
     print("\n== el archivo de la solución, en los dos idiomas")
@@ -150,6 +150,10 @@ def probar(carpeta):
         archivo.write_text(cambiar(buena, viejo, nuevo), "utf-8")
         codigo, salida = correr(carpeta, "revisar.py")
         exigir(codigo == 1 and ("FALLA" in salida or "no se puede cargar" in salida), nombre)
+    for nombre, texto in INCORRECTAS_ENTERAS.items():
+        archivo.write_text(cabeza + texto, "utf-8")
+        codigo, salida = correr(carpeta, "revisar.py")
+        exigir(codigo == 1 and "FALLA" in salida, nombre)
 
 
 CORRECTAS = {
@@ -209,6 +213,45 @@ INCORRECTAS = {
     "quitar lo manda a mano": ('umbral["quitar"]:\n            return PROPONE', 'umbral["quitar"]:\n            return A_MANO'),
     "umbrales fijos": ('ultima >= umbral["dejar"]', "ultima >= 9"),
     "tiene un error de escritura": ("    ultima = distintas[-1]", "      ultima = distintas[-1]"),
+}
+# Funciones enteras, con el error en una sola.
+BASE = '''def siguiente(nivel, distintas, umbral):
+    ultima, tope, n = distintas[-1], umbral["volver_hasta"], umbral["volver_semanas"]
+    seguidas = len(distintas) >= n and all(d <= tope for d in distintas[-n:])
+    if ultima >= umbral["dejar"]:
+        return A_MANO
+'''
+INCORRECTAS_ENTERAS = {
+    "a mano mira solo la última": BASE + '''    if nivel == SOLO:
+        return PROPONE if ultima >= umbral["quitar"] else SOLO
+    if nivel == PROPONE:
+        return SOLO if seguidas else PROPONE
+    return PROPONE if len(distintas) >= n and ultima <= tope else A_MANO
+''',
+    "a mano cuenta las buenas aunque no sean seguidas": BASE + '''    if nivel == SOLO:
+        return PROPONE if ultima >= umbral["quitar"] else SOLO
+    if nivel == PROPONE:
+        return SOLO if seguidas else PROPONE
+    return PROPONE if sum(d <= tope for d in distintas) >= n else A_MANO
+''',
+    "a mano pide siempre dos semanas": BASE + '''    if nivel == SOLO:
+        return PROPONE if ultima >= umbral["quitar"] else SOLO
+    if nivel == PROPONE:
+        return SOLO if seguidas else PROPONE
+    return PROPONE if len(distintas) >= 2 and max(distintas[-2:]) <= tope else A_MANO
+''',
+    "dos buenas bajan de solo a propone": BASE + '''    if nivel == SOLO and ultima >= umbral["quitar"]:
+        return PROPONE
+    if seguidas:
+        return SOLO if nivel == PROPONE else PROPONE
+    return nivel
+''',
+    "un diccionario sin solo": BASE + '''    if nivel == SOLO and ultima >= umbral["quitar"]:
+        return PROPONE
+    if seguidas:
+        return {A_MANO: PROPONE, PROPONE: SOLO}[nivel]
+    return nivel
+''',
 }
 
 

@@ -1,5 +1,5 @@
 {
-  "original": "a48d0d52a51e",
+  "original": "0fc7d1e184ae",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. At an ice cream factory, an agent classifies each warning and also looks up which department it belongs to. Each task is left from 8 different ones out of 40. This week: classifying, 9; department, 0. What’s done?",
@@ -11,9 +11,9 @@
       "explicacion": "The first. Each task has its own count. The most likely mistake is the second: switching off what works well adds work by hand just when hours are short. The average hides the one that fails. If the department also starts to come out different later on, its own threshold will show it."
     },
     "c3-2": {
-      "enunciado": "Fictional case. At a sledging run, a source changed its format on Tuesday at 8. On Sunday the threshold tripped: the sample had 6 wrong, all from that source. The other sources gave the usual. Hours are short. What’s reviewed first?",
+      "enunciado": "Fictional case. At a sledging run, a source changed its format on Tuesday at 8. On Sunday the threshold tripped: the sample had 6 wrong, all from that source, and those 6 have already been corrected. The other sources gave the usual. Hours are short. What’s reviewed now?",
       "opciones": [
-        "Those 6, which are the ones that were wrong",
+        "Nothing else: the ones that were wrong have already been corrected",
         "The whole week’s, from all the sources, in order",
         "The ones from that source, since Tuesday at 8"
       ],

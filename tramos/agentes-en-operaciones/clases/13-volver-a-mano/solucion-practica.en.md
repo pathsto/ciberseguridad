@@ -1,5 +1,5 @@
 ---
-original: 591040971aef
+original: 02f25f14bc3b
 ---
 # Reference solution
 
@@ -181,7 +181,7 @@ If your threshold tripped here, it warns too much with these data. You can raise
 3. **A possible plan**, with 4 minutes:
 
 > Damián does it and, if Damián is away, Elsa. Both did the drill this month.
-> 180 out of 300 fit. First `correo` and `ingresos`, because that’s where you see whether someone is using another person’s account.
+> 180 out of 300 fit. In the first week 86 fit, because looking again at the 94 from `correo` takes a little over 6 hours. First `correo` and `ingresos`, because that’s where you see whether someone is using another person’s account.
 > The ones that don’t fit go on a “not looked at” list, with the date. If they’re there for more than a week, Elsa asks for hours or tells management.
 > Every two weeks, each of them resolves five drawn at random, without help and against the clock. If either gets more than one wrong or takes twice as long, it becomes every week.
 

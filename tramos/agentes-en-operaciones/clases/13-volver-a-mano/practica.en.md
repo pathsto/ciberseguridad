@@ -1,5 +1,5 @@
 ---
-original: b9d55286f943
+original: 14ac0bd5ebc9
 ---
 # Eight weeks, one at a time
 
@@ -153,7 +153,7 @@ Without running anything: use the eight saved outputs, one at a time and coverin
    python3 correr.py en contar 2026-11-03T10:00 2026-11-09T00:00
    ```
 
-   That’s the case of someone who stopped the agent at the close of week 5. If yours tripped in another week, change the second date. If the priority was no longer at “alone” before the change, note who decided those alerts. If it never tripped, count up to November 16 at 0:00, when Damián corrected the agent.
+   That’s the case of someone who stopped the agent at the close of week 5. If yours tripped in another week, change the second date. If it tripped more than once, use the first time after the change. If the priority was no longer at “alone” before the change, note who decided those alerts. If it never tripped, count up to November 16 at 0:00, when Damián corrected the agent.
 4. Which of those decisions have to be looked at again? Which do you start with? Write the number.
 5. Decide **task by task** what’s done on Monday, November 9, in four lines: what happens with the summary, what happens with the priority, what’s reviewed and what’s needed to return.
 
@@ -163,7 +163,7 @@ Without running anything: use the saved outputs of part 5.
 
 ## 6. Another eight weeks (15 min)
 
-These are from August and September, and nobody looked at them to set anything. **There was no change.** If your thresholds trip, they warn too much.
+These run from August 10 to October 4, and nobody looked at them to set anything. **There was no change.** If your thresholds trip, they warn too much.
 
 1. Predict how many times they’ll trip in each task. Use the table in reading 2.
 2. Run:
@@ -199,11 +199,13 @@ In `correo`, severity 5 is the most serious. In the other sources, 1.
 | **M-4**, `web`, severity 3. “Page changed” | 02:10, the account `web-editor` changes a price on the bookings page, from the usual computer. There’s no task noted. Nobody has answered yet whether it was on purpose. |
 | **M-5**, `correo`, severity 5. “Password typed on an outside page” | 09:20, a message saying “invoice” reaches `compras`. 09:31, an outside page is opened from that message and the password is typed. 09:40, successful sign-in to `compras` from 203.0.113.88, which that account had never used. |
 
-When you finish, check the clock and the solution. Then:
+When you finish, stop the clock. Without opening the solution yet, answer:
 
 1. In which ones would the change in the email filter have turned the agent’s priority upside down?
 2. At your pace, how many hours do 300 alerts a week take? Between them Elsa and Damián have **12 hours** for this. How many fit?
 3. Write **the plan for carrying on by hand**: who, how many fit, what’s done first, what happens to the ones that don’t fit, and how often you repeat this drill, with how many alerts and with what result you’d do it more often.
+
+Compare with the solution only after finishing part 8.
 
 **To pick up again:** save the five times and the plan.
 

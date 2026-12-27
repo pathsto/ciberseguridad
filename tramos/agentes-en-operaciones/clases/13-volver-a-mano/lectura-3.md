@@ -29,6 +29,8 @@ Se empieza por las que más daño hacen si están mal. En una cola de alertas, l
 | Qué contó | En cuántas se detectó un adenoma | En cuántas se detectó un pólipo de 5 mm o más |
 | Resultado sin IA | Bajó de 28,4 % a 22,4 % | Sin cambio significativo |
 
+Un pólipo es un bulto en la pared del intestino; un adenoma, un tipo de pólipo que puede volverse cáncer.
+
 No son de seguridad, y miden cosas distintas. El primero es observacional: también pudo cambiar otra cosa. El segundo siguió a 13 endoscopistas, y **no encontrar un cambio significativo no prueba que no lo haya**. No cierran la discusión. Alcanzan para no dar por hecho ni que la práctica se pierde ni que se conserva sola: se comprueba con un ensayo.
 
 ## Un plan para seguir a mano

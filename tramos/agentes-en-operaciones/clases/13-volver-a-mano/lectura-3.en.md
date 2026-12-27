@@ -1,5 +1,5 @@
 ---
-original: 9e57ce8c2b8f
+original: 155aa1f1cc6b
 ---
 # Who does it on Monday
 
@@ -31,6 +31,8 @@ Does using AI make you lose practice? Two studies of endoscopists, the people wh
 | What it compared | Colonoscopies done without AI, before and after starting to use it | Before using it, during and after removing it |
 | What it counted | In how many an adenoma was detected | In how many a polyp of 5 mm or more was detected |
 | Result without AI | It fell from 28.4% to 22.4% | No significant change |
+
+A polyp is a growth on the wall of the bowel; an adenoma, a type of polyp that can turn into cancer.
 
 They aren’t about security, and they measure different things. The first is observational: something else may have changed too. The second followed 13 endoscopists, and **not finding a significant change doesn’t prove there isn’t one**. They don’t settle the discussion. They’re enough not to take for granted either that practice is lost or that it keeps itself up: you check it with a drill.
 

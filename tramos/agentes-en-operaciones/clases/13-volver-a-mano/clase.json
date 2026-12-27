@@ -16,7 +16,7 @@
   ],
   "construir": {
     "que": "Tres umbrales por tarea y una función en Python que los aplica semana a semana: cuándo se le quitan permisos al agente, cuándo deja la tarea y qué tiene que mostrar para volver. Con ellos, la decisión de cada semana y un plan para seguir a mano.",
-    "comprobar": "Corré `python3 revisar.py`: prueba tu función con diecinueve casos, varios justo en el umbral. Después aplicá los mismos umbrales a ocho semanas donde no pasó nada, con `python3 correr.py tranquilas`: si saltan, avisan de más. Si tu función sube dos escalones de una vez, `revisar.py` tiene que marcar una falla."
+    "comprobar": "Corré `python3 revisar.py`: prueba tu función con veintitrés casos, varios justo en el umbral. Después aplicá los mismos umbrales a ocho semanas donde no pasó nada, con `python3 correr.py tranquilas`: si saltan, avisan de más. Si tu función sube dos escalones de una vez, `revisar.py` tiene que marcar una falla."
   },
   "objetivos": [
     "Escribir, antes de mirar los datos, cuándo se le quitan permisos a un agente, cuándo deja una tarea y qué tiene que mostrar para volver.",
