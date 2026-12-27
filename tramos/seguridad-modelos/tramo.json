@@ -93,6 +93,7 @@
     {
       "numero": 10,
       "titulo": "Un cambio chico y elegido: ejemplos adversariales",
+      "carpeta": "10-un-cambio-chico-y-elegido",
       "practica": "Qué se aprende: un ejemplo adversarial (adversarial example) es una entrada con un cambio chico, elegido para que el modelo se equivoque; resistir ruido al azar no dice que resista un cambio elegido. Leer «Ejemplos antagónicos», en el artículo de Wikipedia en español sobre aprendizaje automático antagónico, y, en inglés, §3 de «Explaining and Harnessing Adversarial Examples». La AESIA los llama «ejemplos adversarios» y Wikipedia, «antagónicos». La clase da un clasificador propio de dibujos de 16 por 16 puntos, círculo o cruz, en Python puro. Predecir qué va a pasar y medir la exactitud con cambios del mismo tamaño por punto, primero al azar y después elegidos según los pesos del modelo. Mostrar los dibujos original y cambiado como texto y escribir por qué muchos cambios chicos en la misma dirección se suman. Por último, agregar un filtro que rechaza saltos bruscos entre puntos vecinos y medirlo con ese ataque y con otro que cambia de forma suave porque lo conoce. Resultado: una tabla con la exactitud para cada tamaño de cambio, al azar y elegido, con su margen; cuántos ataques pasan el filtro, y qué suponía la prueba: quien ataca conoce los pesos. Se apoya en las clases 2 y 5."
     },
     {
