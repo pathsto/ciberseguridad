@@ -20,7 +20,7 @@ Cubre las clases 1 a 15.
 
 - **El proyecto:** la detección de una organización ficticia, con sus registros inventados, sus reglas, su medición, su cola, una investigación y una nota de traspaso. Lo validás vos con [`validar-proyecto.md`](validar-proyecto.md), y vos decidís si está. No entra en la regla.
 - **La evaluación final, sin ayuda:** revisar fuentes, unirlas, corregir una regla que dejó pasar un caso, ordenar cinco casos, investigar el primero, decidir si se escala y contestar preguntas de dos tramos anteriores. Son los casos de este kit. Te corregís con la [lista](lista.md).
-- **Los desafíos:** el plan del tramo tiene cuatro. No entran en la regla ni frenan nada de lo que sigue.
+- **Los desafíos:** el tramo tiene cuatro. Están en el sitio y son optativos. No entran en la regla ni frenan nada de lo que sigue.
 
 La clase 15 trae un ensayo en la computadora, con registros armados al azar. Sirve para llegar mejor a los casos. No es una condición.
 

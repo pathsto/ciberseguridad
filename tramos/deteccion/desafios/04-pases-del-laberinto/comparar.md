@@ -69,7 +69,7 @@ Hay algo más para contar: cuando se cerró la sesión, las tres tarjetas ya hab
 - **K2:** `boleteria`, que es compartida, trabajó fuera de su horario.
 - **K4:** hay que decidir si se anulan los pases, si se le escribe al grupo y si se habla con el personal.
 
-K3 también se cumple: pasaron más de 20 horas y no se sabe quién fue. Manda a llamar a Abelardo, pero **K5 lo cambia**: Abelardo usa la cuenta `boleteria`, así que el caso puede tocarlo. No quiere decir que haya hecho algo.
+K3 también se cumple: pasaron más de 20 horas y no se sabe quién fue. Manda a llamar a Abelardo, pero **K5 lo cambia**: Abelardo usa la cuenta `boleteria`, así que el caso puede tocarlo. No quiere decir que haya hecho algo. Tampoco se le avisa aparte: sería hablar del caso con alguien del personal, y eso lo decide Hermelinda (K4).
 
 **La llamada,** por ejemplo:
 

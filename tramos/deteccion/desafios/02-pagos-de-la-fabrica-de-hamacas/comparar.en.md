@@ -1,5 +1,5 @@
 ---
-original: d4b4c8c37b71
+original: e09cf9845a85
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
@@ -39,9 +39,9 @@ The rule you were given fails on five: “paga otra cuenta”, “verificado vac
 | F | `WINDOW`: up to `172801` | 3 | un segundo tarde |
 | G | `WINDOW`: the subtraction inside `abs( )` | 3 | pagó antes del cambio |
 | H | `WINDOW`: from `1` | 3 | el mismo segundo |
-| I | remove `p.estado = 'enviado'` | 1 | pago rechazado |
+| I | remove `p.estado = 'enviado'` and the `AND` after it | 1 | pago rechazado |
 | J | remove `AND c.campo = 'cuenta'` | 2 | cambió el teléfono |
-| K | remove `c.proveedor = p.proveedor` | 2 | otro proveedor |
+| K | remove `c.proveedor = p.proveedor` and the `AND` after it | 2 | otro proveedor |
 | L | `VERIFIED`: `AND c.verificado IS NULL` | 5 | lo que se busca |
 | M | remove `VERIFIED` | 5 | cambio verificado |
 | N | add at the end, before `ORDER BY`, `AND NOT EXISTS (SELECT 1 FROM cambios AS v WHERE v.proveedor = p.proveedor AND v.verificado = 'sí')` | 6 | uno verificado y otro no |

@@ -1,5 +1,5 @@
 ---
-original: 784b3bcd645a
+original: d5a1ca306a01
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
@@ -73,7 +73,7 @@ There is something else to tell: when the session was closed, all three cards ha
 - **K2:** `boleteria`, which is shared, worked out of its hours.
 - **K4:** someone has to decide whether to cancel the passes, whether to write to the group and whether to speak to the staff.
 
-K3 is met too: more than 20 hours have gone by and it is not known who it was. It says to call Abelardo, but **K5 changes that**: Abelardo uses the `boleteria` account, so the case may involve Abelardo. That does not mean Abelardo did anything.
+K3 is met too: more than 20 hours have gone by and it is not known who it was. It says to call Abelardo, but **K5 changes that**: Abelardo uses the `boleteria` account, so the case may involve Abelardo. That does not mean Abelardo did anything. You do not let Abelardo know separately either: that would be speaking about the case with a member of staff, and Hermelinda decides that (K4).
 
 **The call,** for example:
 

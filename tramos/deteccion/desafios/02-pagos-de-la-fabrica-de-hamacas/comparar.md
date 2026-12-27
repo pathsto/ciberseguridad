@@ -35,9 +35,9 @@ La regla recibida falla en cinco: «paga otra cuenta», «verificado vacío», �
 | F | `PLAZO`: hasta `172801` | 3 | un segundo tarde |
 | G | `PLAZO`: la resta adentro de `abs( )` | 3 | pagó antes del cambio |
 | H | `PLAZO`: desde `1` | 3 | el mismo segundo |
-| I | sacar `p.estado = 'enviado'` | 1 | pago rechazado |
+| I | sacar `p.estado = 'enviado'` y el `AND` que le sigue | 1 | pago rechazado |
 | J | sacar `AND c.campo = 'cuenta'` | 2 | cambió el teléfono |
-| K | sacar `c.proveedor = p.proveedor` | 2 | otro proveedor |
+| K | sacar `c.proveedor = p.proveedor` y el `AND` que le sigue | 2 | otro proveedor |
 | L | `VERIFICADO`: `AND c.verificado IS NULL` | 5 | lo que se busca |
 | M | sacar `VERIFICADO` | 5 | cambio verificado |
 | N | sumar al final, antes de `ORDER BY`, `AND NOT EXISTS (SELECT 1 FROM cambios AS v WHERE v.proveedor = p.proveedor AND v.verificado = 'sí')` | 6 | uno verificado y otro no |

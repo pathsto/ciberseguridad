@@ -72,7 +72,7 @@ The order has to meet four conditions:
   direccion-señalada,interrumpir,no,A02 A03
   ```
 
-- **Only then open `despues.csv`.** It has the four real cases and the time by which each one had to be seen. The column `que_fue` says what each one was, in Spanish: `se rompió` is “broke”; `se quedaban sin agua`, “were running out of water”; `mandó afuera`, “sent out”; `siguió una orden`, “followed an order”, and `volver a entrar`, “get back in”. Run `python3 repasar.py decisiones.csv` or do the count by hand. No shift can go over two, and the four cases have to be seen in time. **If it does not work, fix it** and write down what you changed and why. The program prints in Spanish: `día` is day and `noche`, night; `bien`, fine; `PASA EL LÍMITE`, over the limit; `se ve el … a las`, seen on … at; `a tiempo`, in time; `TARDE`, late, and `SE PIERDE: ningún aviso`, lost: no alert.
+- **Only then open `despues.csv`.** It has the four real cases and the time by which each one had to be seen. The column `que_fue` says what each one was, in Spanish. The words are translated under “If you get stuck”, so that you do not read them too soon. Run `python3 repasar.py decisiones.csv` or do the count by hand. No shift can go over two, and the four cases have to be seen in time. **If it does not work, fix it** and write down what you changed and why. The program prints in Spanish: `día` is day and `noche`, night; `bien`, fine; `PASA EL LÍMITE`, over the limit; `se ve el … a las`, seen on … at; `a tiempo`, in time; `TARDE`, late, and `SE PIERDE: ningún aviso`, lost: no alert.
 
 **4. The signature.** For each rule that changes, even if it only groups:
 
@@ -125,7 +125,7 @@ It is optional. It gives you hints, and it does not decide whether you did it or
 - **A planned change matches the time.** Look at the machine, the account and what was done too. Go back to [reading 2 of class 9](../../clases/09-enriquecer/lectura-2.en.md).
 - **You do not know which weight to use.** Choose one, write it down and carry on. What matters is that it can be discussed. Go back to [reading 2 of class 10](../../clases/10-cola-de-casos/lectura-2.en.md).
 - **A shift still goes over.** Look at which ids go off there and ask yourself about them one at a time: does it repeat a cause, is it something allowed or can it wait? Go back to [reading 2 of class 11](../../clases/11-turnos-y-alertas/lectura-2.en.md).
-- **A real case gets lost.** Find which decision silenced it: it can be a fix, or another similar alert that had already gone off in that shift.
+- **A real case gets lost.** Find which decision silenced it: it can be a fix, or another similar alert that had already gone off in that shift. In `despues.csv`, `se rompió` is “broke”; `se quedaban sin agua`, “were running out of water”; `mandó afuera`, “sent out”; `siguió una orden`, “followed an order”, and `volver a entrar`, “get back in”.
 - **`repasar.py` says `Falta la regla`, a rule is missing.** The names are the same as in the table, with the `ñ`, and the file is saved as UTF-8.
 - **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open “Compare your solution” and read only the part you are on.
 
