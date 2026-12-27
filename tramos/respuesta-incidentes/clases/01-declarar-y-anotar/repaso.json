@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un acuario, quien atiende las alertas llama a Rita si se cumple uno de estos motivos: se tocaron los controles de las peceras sin un trabajo anotado, o pasó una hora sin saber qué ocurre. Son las 11:10. Desde las 10:00 mira por qué cambió el color de un cartel de la página. No sabe quién fue. ¿Qué hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sigue mirando: un cartel no es motivo para llamar",
+        "Llama a Rita: pasó más de una hora sin respuesta",
+        "Llama a Rita solo si además se tocó una pecera"
+      ],
+      "correcta": 1,
+      "explicacion": "Llama a Rita. Como en la clase 14 de Detección, con un motivo alcanza, y el del tiempo está para los casos que parecen chicos y no se dejan entender. La primera opción mira solo el daño. La tercera pide los dos motivos juntos, y el criterio dice uno. Hoy empezás del otro lado: sos quien recibe esa llamada."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un vivero, el registro de la puerta dice que Hugo entró a las 9:00:10 y el del riego, que se cortó el agua a las 9:00:12. Son dos relojes distintos, y cada uno puede fallar en 5 segundos para cada lado. ¿Qué se puede escribir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que Hugo entró dos segundos antes de que se cortara el agua",
+        "Que el agua se cortó por algo que hizo Hugo al entrar",
+        "Las dos horas, y que no se sabe cuál de las dos cosas fue primero"
+      ],
+      "correcta": 2,
+      "explicacion": "Las dos horas y la duda. Como en la clase 13 de Detección, si los márgenes de dos relojes se tocan, el orden no se sabe: están a 2 segundos y los márgenes suman 10. La primera lee la lista como si el orden fuera seguro. La segunda agrega una causa que ningún registro muestra. En la bitácora de hoy también vas a separar lo que se vio de lo que se supone."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un club de remo, el registro dice que la cuenta `eva` borró la lista de botes a las 7:40. Eva dice que a esa hora dormía. ¿Qué se puede afirmar con ese registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se borró con la cuenta `eva`; quién la usó, no lo dice",
+        "Que la borró Eva, porque la cuenta es personal y tiene clave",
+        "Que alguien le robó la clave, porque Eva dormía a esa hora"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo que se hizo con esa cuenta. Como en la clase 11 de Seguridad de sistemas, un registro une una acción con una cuenta, y falta otra fuente para llegar a la persona. La segunda toma la cuenta por la persona. La tercera da por comprobado lo que Eva cuenta: puede ser cierto y todavía no lo muestra nada. Hoy importa para decidir quién dirige."
+    }
+  ]
+}

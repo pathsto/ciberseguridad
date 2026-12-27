@@ -1,0 +1,101 @@
+[caso 1, momento 1]
+se sabe: the website shows one programme an hour off; the rest is right
+desde: 11:55, when the listener told us; not known whether it is older
+estado: abierto
+nivel: bajo
+fila: bajo-1
+dirige: ivan
+proximo control: 13:10
+para cerrar: the time corrected and knowing who or what changed it
+
+[caso 2, momento 1]
+se sabe: the radio is silent; the broadcast files have other names
+desde: 14:00
+estado: abierto
+nivel: alto
+fila: alto-1
+dirige: marta
+proximo control: 14:30
+para cerrar: the full programming on the air and knowing what changed the names
+
+[caso 3, momento 1]
+se sabe: there was a cut from 10:00 to 10:12, written down the day before and authorised
+estado: no es incidente
+
+[caso 4, momento 1]
+se sabe: an administrator account nobody recognises, soporte2, appeared
+desde: today, time not known
+estado: abierto
+nivel: medio
+fila: medio-2
+dirige: ivan
+proximo control: 17:40
+para cerrar: knowing who created it and what it did, with no unexplained access left
+
+[caso 1, momento 2]
+se sabe: the time was changed with the account lucia from an unknown address; Lucía says it was not her
+desde: 11:32
+estado: abierto
+nivel: medio
+fila: medio-2
+dirige: ivan
+proximo control: 13:30
+para cerrar: nobody else able to use the account lucia and knowing everything done with it
+
+[caso 2, momento 2]
+se sabe: on the air with music; the files are fine; the agent changed their names and is paused
+desde: 14:00
+estado: abierto
+nivel: medio
+fila: medio-1
+dirige: marta
+proximo control: 15:35
+para cerrar: the recorded programmes on the air and knowing why the agent changed the names
+
+[caso 3, momento 2]
+se sabe: a listener heard the cut at 10:05, inside the time written down
+estado: no es incidente
+
+[caso 4, momento 2]
+se sabe: soporte2 was created with the account ivan from an unknown address; Iván says it was not him
+desde: 07:12
+estado: abierto
+nivel: medio
+fila: medio-2
+dirige: marta
+proximo control: 18:15
+para cerrar: nobody else able to use ivan or soporte2 and knowing what was done with both
+
+[caso 1, momento 3]
+se sabe: the listener list, 212 people with names and phone numbers, was downloaded with the account lucia
+desde: 11:32; the download was at 11:40
+estado: abierto
+nivel: alto
+fila: alto-2
+dirige: marta
+proximo control: 14:00
+para cerrar: the account recovered, everything done with it reviewed and what to tell the 212 people decided
+
+[caso 2, momento 3]
+se sabe: the recorded programmes go out on time; the agent is still paused
+desde: 14:00
+estado: abierto
+nivel: bajo
+fila: bajo-1
+dirige: marta
+proximo control: 20:00
+para cerrar: knowing why the agent changed the names and deciding under what conditions it comes back
+
+[caso 3, momento 3]
+se sabe: the cable was replaced, there was a single cut and no problems since
+estado: no es incidente
+
+[caso 4, momento 3]
+se sabe: soporte2 suspended and the sessions of ivan closed at 18:05; not known whether someone opened the listener list before 09:00
+desde: 07:12
+estado: abierto
+nivel: medio
+fila: medio-2
+dirige: marta
+proximo control: 19:40
+para cerrar: the password of ivan changed, another source searched for what happened before 09:00 and whatever cannot be known written down
