@@ -17,7 +17,7 @@ Una **subred** es un rango de direcciones de tu red. Cada máquina está en una 
 | **¿Hay ruta?** | Ninguna ruta de la máquina contiene la dirección de la otra punta |
 | **¿Hay permiso?** | Una regla de firewall la rechaza, o ninguna la permite y por defecto se rechaza |
 
-Una **ruta** dice por dónde se sale hacia un rango. Una **regla de firewall** dice qué se permite o se rechaza.
+Una **ruta** dice por dónde se sale hacia un rango. En esta clase, cada ruta dice en qué subredes vale. En Google la tabla es de la red entera, y algunas rutas se aplican solo a ciertas máquinas. Una **regla de firewall** dice qué se permite o se rechaza.
 
 La ruta hace falta también para contestar. Si alguien de internet te escribe y tu máquina no tiene ruta hacia afuera, la respuesta no vuelve y la conexión no se abre.
 

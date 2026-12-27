@@ -1,5 +1,5 @@
 {
-  "original": "663eebe4e56e",
+  "original": "2d2607b66ad8",
   "titulo": "What can reach what: networks in the cloud",
   "saber_antes": [
     "Read a network prefix such as `10.0.2.0/24` and say what a stateful filter does, as in Data networks. The reading recalls it in two sentences.",
@@ -14,7 +14,7 @@
   ],
   "construir": {
     "que": "Twelve explained predictions; a Python function that says whether a connection gets there and, if not, what was missing; the two corrected rules; and six cases with the place where each one gets fixed.",
-    "comprobar": "The lab tests your function with 483 cases in three networks and compares your rules with what was decided, by what gets there and what doesn't. To know whether your function looks at priority, make it choose the largest number: c-05 and c-09 have to change."
+    "comprobar": "The lab tests your function with 483 cases in three networks and compares your rules with what was decided, by what gets there and what doesn't. To know whether your function looks at priority, make it choose the largest number: two of the twelve connections have to change."
   },
   "objetivos": [
     "Predict whether a connection gets there, from the address, the route and the rule, and say what is missing first.",

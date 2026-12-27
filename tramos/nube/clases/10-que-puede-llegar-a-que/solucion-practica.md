@@ -85,15 +85,15 @@ bien   los 483 casos dan lo que tienen que dar
 copias → 192.0.2.200:443        falta ruta                -
 ```
 
-El permiso estaba, porque la salida se permite por defecto. Haría falta también una ruta, y eso le daría salida a toda la subred, también a `base`. Antes de hacerlo conviene preguntar si `copias` necesita salir a internet.
+El permiso estaba, porque la salida se permite por defecto. Haría falta también una ruta, y esa ruta valdría para toda la subred, también para `base`. A `base` la seguirían frenando la falta de dirección pública y r-8, pero ya no la falta de ruta. Antes de hacerlo conviene preguntar si `copias` necesita salir a internet.
 
-**Con el número más grande** cambian dos. En c-05 pasa a decidir r-5, y no se llega. En c-09 decide r-6, y se llega. Las otras no cambian, porque en cada una hay una sola regla que habla, o ninguna.
+**Con el número más grande** cambian dos. En c-05 pasa a decidir r-5, y no se llega. En c-09 decide r-6, y se llega. Las otras no cambian, porque en cada punta habla una sola regla, o ninguna.
 
 **La identidad.** r-2 nombra la identidad `sitio`, y `sitio-nuevo` la tiene: entra a la base. r-1 nombra el grupo `web`, y no lo tiene: nadie entra por el 443. Ponerle la identidad `sitio` a una máquina es darle la base. Tendría que poder hacerlo solo quien administra esas máquinas, y se escribe en la política de acceso, no en las reglas de red.
 
 ## 4. Las dos reglas
 
-**La temporal es r-4.** Su nota dice «hasta el 9 de abril», y es 14. Deja entrar por el 22 al grupo `web`, que es `sitio`, desde `0.0.0.0/0`: todo internet y también las otras máquinas de la Red, como `sitio-nuevo`.
+**La temporal es r-4.** Su nota dice «hasta el 9 de abril», y es 14. Deja entrar por el 22 al grupo `web`, que es `sitio`, desde `0.0.0.0/0`: todo internet y también otras máquinas de la Red, como `sitio-nuevo`.
 
 **La que no hace nada es r-6.** r-5 rechaza el puerto 22 desde cualquier lado con prioridad 900, y r-6 tiene 1000. Por eso Nahuel no podía entrar. En lugar de cambiar el orden, puso r-4, con 500.
 

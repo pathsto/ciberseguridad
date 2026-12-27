@@ -111,6 +111,16 @@ for destino in ("sitio", "sitio-nuevo"):
 correr("redes.py", "probar", "calafate", "sitio-nuevo", "sitio", "22", dice=["llega", "r-4"])
 for maquina, puerto in (("clientes", 0), ("sitio", 70000)):
     correr("redes.py", "probar", "calafate", maquina, "base", str(puerto), codigo=1)
+# Con una ruta a internet en datos, copias sale y a base la frenan la dirección pública y r-8.
+original = leer("calafate/red.json")
+(copia / "calafate/red.json").write_text(json.dumps({**r, "rutas": r["rutas"] + [{"destino": "0.0.0.0/0", "sale_por": "internet", "subredes": ["datos"]}]}), encoding="utf-8")
+correr("redes.py", "probar", "calafate", "copias", "192.0.2.200", "443", "--publica", "copias=198.51.100.99", dice=["llega"])
+correr("redes.py", "probar", "calafate", "base", "192.0.2.200", "443", dice=["falta dirección pública"])
+correr("redes.py", "probar", "calafate", "base", "192.0.2.200", "443", "--publica", "base=198.51.100.98", dice=["falta permiso", "r-8"])
+(copia / "calafate/red.json").write_text(original, encoding="utf-8")
+for maquina in ("copias", "asistente", "sitio-nuevo"):
+    correr("redes.py", "probar", "calafate", maquina, "sitio", "22", dice=["llega", "r-4"])
+correr("redes.py", "probar", "calafate", "base", "sitio", "22", dice=["falta permiso", "r-8"])
 # Con los valores por defecto de la Red, en el astillero cambia solo x-3.
 astillero = json.loads(leer("astillero/red.json"))
 antes = tabla("astillero")

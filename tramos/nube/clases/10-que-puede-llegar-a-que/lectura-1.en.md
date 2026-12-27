@@ -1,5 +1,5 @@
 ---
-original: 8f41e9bf862b
+original: b86862a8c035
 ---
 # Address, route and permission (8 min)
 
@@ -20,7 +20,7 @@ A **subnet** is a range of addresses in your network. Each machine is in one and
 | **Is there a route?** | None of the machine's routes contains the address of the other end |
 | **Is there permission?** | A firewall rule rejects it, or none allows it and the default is to reject |
 
-A **route** says which way out leads to a range. A **firewall rule** says what is allowed or rejected.
+A **route** says which way out leads to a range. In this class, each route says which subnets it is valid in. In Google the table belongs to the whole network, and some routes apply only to certain machines. A **firewall rule** says what is allowed or rejected.
 
 The route is also needed to reply. If someone on the internet writes to you and your machine has no route to the outside, the reply doesn't get back and the connection doesn't open.
 

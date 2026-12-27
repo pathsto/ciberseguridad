@@ -1,5 +1,5 @@
 ---
-original: e9b855204ea8
+original: 61e39f51eaa3
 ---
 # Solution: twelve connections and two rules
 
@@ -88,15 +88,15 @@ fine   the 483 cases give what they have to give
 copias → 192.0.2.200:443        no route                  -
 ```
 
-The permission was there, because out is allowed by default. A route would be needed too, and that would give the whole subnet a way out, `base` included. Before doing it, ask whether `copias` needs to go out to the internet.
+The permission was there, because out is allowed by default. A route would be needed too, and that route would be valid for the whole subnet, `base` included. `base` would still be stopped by having no public address and by r-8, but no longer by a missing route. Before doing it, ask whether `copias` needs to go out to the internet.
 
-**With the largest number**, two change. In c-05, r-5 now decides, and it doesn't get there. In c-09, r-6 decides, and it does. The others don't change, because in each one a single rule speaks, or none.
+**With the largest number**, two change. In c-05, r-5 now decides, and it doesn't get there. In c-09, r-6 decides, and it does. The others don't change, because at each end a single rule speaks, or none.
 
 **The identity.** r-2 names the identity `sitio`, and `sitio-nuevo` has it: it gets into the database. r-1 names the group `web`, and it isn't in it: nobody gets in on port 443. Giving a machine the identity `sitio` is giving it the database. Only whoever administers those machines should be able to do it, and that is written in the access policy, not in the network rules.
 
 ## 4. The two rules
 
-**The temporary one is r-4.** Its note says “until 9 April” (`hasta el 9 de abril`), and it is the 14th. It lets the group `web`, which is `sitio`, be entered on port 22 from `0.0.0.0/0`: the whole internet and also the other machines of the Red, such as `sitio-nuevo`.
+**The temporary one is r-4.** Its note says “until 9 April” (`hasta el 9 de abril`), and it is the 14th. It lets the group `web`, which is `sitio`, be entered on port 22 from `0.0.0.0/0`: the whole internet and also other machines of the Red, such as `sitio-nuevo`.
 
 **The one that does nothing is r-6.** r-5 rejects port 22 from anywhere with priority 900, and r-6 has 1000. That is why Nahuel couldn't get in. Instead of changing the order, they put in r-4, with 500.
 
