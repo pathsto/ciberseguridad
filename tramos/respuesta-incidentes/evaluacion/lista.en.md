@@ -27,83 +27,83 @@ Style, length and fluency earn nothing.
 
 Achieved:
 
-- [ ] I checked whether something written down beforehand explains what is happening, and said so.
-- [ ] My declaration has the six facts. It does not state a cause that is not known yet, and what it asks for closing can be checked.
-- [ ] I said which row supports the level, and put the next check within its limit.
-- [ ] With what was learned later, I said what changes in the declaration and what does not.
-- [ ] In the log, the time something happened and the time it was written down are two separate facts. An announcement does not appear as something done, and a correction goes in another entry.
+- [ ] I checked whether something written down beforehand explains what is happening, and said so. <!-- c01 -->
+- [ ] My declaration has the six facts. It does not state a cause that is not known yet, and what it asks for closing can be checked. <!-- c02 -->
+- [ ] I said which row supports the level, and put the next check within its limit. <!-- c03 -->
+- [ ] With what was learned later, I said what changes in the declaration and what does not. <!-- c04 -->
+- [ ] In the log, the time something happened and the time it was written down are two separate facts. An announcement does not appear as something done, and a correction goes in another entry. <!-- c05 -->
 
 Outstanding:
 
-- [ ] I said where the log should be kept in this case, and why.
+- [ ] I said where the log should be kept in this case, and why. <!-- c06 -->
 
 ## 2. Stop it · essential
 
 Achieved:
 
-- [ ] I said whether the damage is still going on and whether it can be repaired, with a fact from the case for each.
-- [ ] My measure cuts the path the damage takes, and I compared it with the one someone else proposes.
-- [ ] I said what I collect before and what I leave for later, and why in that order.
-- [ ] I said what is lost and who is left unable to work.
-- [ ] I said who authorizes the measure, how it is undone, at what time it is reviewed and which fact would show that it stopped the damage.
+- [ ] I said whether the damage is still going on and whether it can be repaired, with a fact from the case for each. <!-- c07 -->
+- [ ] My measure cuts the path the damage takes, and I compared it with the one someone else proposes. <!-- c08 -->
+- [ ] I said what I collect before and what I leave for later, and why in that order. <!-- c09 -->
+- [ ] I said what is lost and who is left unable to work. <!-- c10 -->
+- [ ] I said who authorizes the measure, how it is undone, at what time it is reviewed and which fact would show that it stopped the damage. <!-- c11 -->
 
 Outstanding:
 
-- [ ] I said which trace of my own I add to the machine by collecting those things, and how I write it down.
+- [ ] I said which trace of my own I add to the machine by collecting those things, and how I write it down. <!-- c12 -->
 
 ## 3. Reconstruct · essential
 
 Achieved:
 
-- [ ] I said what the hashes in the case show, something they do not show, and whether the copy can be used.
-- [ ] I wrote five facts in UTC, in order, each with its source.
-- [ ] For each fact I separated what can be seen from what I deduce, and said what is missing.
-- [ ] I said what the date of the file the case asks about really tells.
-- [ ] Of the two final questions, I said which one cannot be answered with this disk and which other source would be needed.
+- [ ] I said what the hashes in the case show, something they do not show, and whether the copy can be used. <!-- c13 -->
+- [ ] I wrote five facts in UTC, in order, each with its source. <!-- c14 -->
+- [ ] For each fact I separated what can be seen from what I deduce, and said what is missing. <!-- c15 -->
+- [ ] I said what the date of the file the case asks about really tells. <!-- c16 -->
+- [ ] Of the two final questions, I said which one cannot be answered with this disk and which other source would be needed. <!-- c17 -->
 
 Outstanding:
 
-- [ ] I said how I would hand a suspicious file to someone else without opening it, and what I would write down with it.
+- [ ] I said how I would hand a suspicious file to someone else without opening it, and what I would write down with it. <!-- c18 -->
 
 ## 4. Change the credentials · essential
 
 Achieved:
 
-- [ ] I named all the exposed credentials, with the path that leads to each, and said why the others are not.
-- [ ] I wrote my prediction before seeing the result. Afterwards I said whether I was right and, if not, which assumption was wrong.
-- [ ] In my order, no new credential is written where whoever got in can still read it.
-- [ ] I said which machine I make the changes from, and why that one.
-- [ ] I decided whether a service should be cut, with what is lost if it is and if it is not.
-- [ ] I checked three things: that the old ones do not open anything, that whoever works can go on, and that nothing changed that did not need to.
+- [ ] I named all the exposed credentials, with the path that leads to each, and said why the others are not. <!-- c19 -->
+- [ ] I wrote my prediction before seeing the result. Afterwards I said whether I was right and, if not, which assumption was wrong. <!-- c20 -->
+- [ ] In my order, no new credential is written where whoever got in can still read it. <!-- c21 -->
+- [ ] I said which machine I make the changes from, and why that one. <!-- c22 -->
+- [ ] I decided whether a service should be cut, with what is lost if it is and if it is not. <!-- c23 -->
+- [ ] I checked three things: that the old ones do not open anything, that whoever works can go on, and that nothing changed that did not need to. <!-- c24 -->
 
 Outstanding:
 
-- [ ] I said why deleting a key from the file where it was read is not enough.
+- [ ] I said why deleting a key from the file where it was read is not enough. <!-- c25 -->
 
 ## 5. Go back to work · essential
 
 Achieved:
 
-- [ ] I separated what was left behind from the way in, and said how I close each one.
-- [ ] I decided between cleaning and reinstalling from the permissions whoever got in had and from what was not reviewed or cannot be known.
-- [ ] I chose the backup by the first altered record, and said why not the newest one.
-- [ ] I said what I do with each of the five operations, with the fact I rely on.
-- [ ] I wrote how many rows and what total I expected, and showed the sum.
+- [ ] I separated what was left behind from the way in, and said how I close each one. <!-- c26 -->
+- [ ] I decided between cleaning and reinstalling from the permissions whoever got in had and from what was not reviewed or cannot be known. <!-- c27 -->
+- [ ] I chose the backup by the first altered record, and said why not the newest one. <!-- c28 -->
+- [ ] I said what I do with each of the five operations, with the fact I rely on. <!-- c29 -->
+- [ ] I wrote how many rows and what total I expected, and showed the sum. <!-- c30 -->
 
 Outstanding:
 
-- [ ] I said which sign, after opening, would make me roll back, and until when I watch for it.
+- [ ] I said which sign, after opening, would make me roll back, and until when I watch for it. <!-- c31 -->
 
 ## 6. Use the earlier stages · essential
 
 Achieved:
 
-- [ ] I answered everything the two questions ask, with facts from the case and not just a definition.
-- [ ] For each one I gave the reason, with an idea from the stage it comes from.
+- [ ] I answered everything the two questions ask, with facts from the case and not just a definition. <!-- c32 -->
+- [ ] For each one I gave the reason, with an idea from the stage it comes from. <!-- c33 -->
 
 Outstanding:
 
-- [ ] I added, without being asked, a limit of one of those two tools in this case.
+- [ ] I added, without being asked, a limit of one of those two tools in this case. <!-- c34 -->
 
 ## What to review if a criterion stayed at “not yet”
 

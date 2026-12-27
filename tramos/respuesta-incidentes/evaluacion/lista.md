@@ -23,83 +23,83 @@ No se suma por estilo, largo ni fluidez.
 
 Logrado:
 
-- [ ] Miré si algo anotado antes explica lo que pasa, y lo dije.
-- [ ] Mi declaración tiene los seis datos. No afirma una causa que todavía no se sabe, y lo que pide para cerrar se puede comprobar.
-- [ ] Dije qué fila sostiene el nivel, y puse el próximo control dentro de su límite.
-- [ ] Con lo que se supo después, dije qué cambia en la declaración y qué no.
-- [ ] En la bitácora, la hora del hecho y la hora en que se anotó son dos datos. Un anuncio no figura como algo hecho, y una corrección va en otra entrada.
+- [ ] Miré si algo anotado antes explica lo que pasa, y lo dije. <!-- c01 -->
+- [ ] Mi declaración tiene los seis datos. No afirma una causa que todavía no se sabe, y lo que pide para cerrar se puede comprobar. <!-- c02 -->
+- [ ] Dije qué fila sostiene el nivel, y puse el próximo control dentro de su límite. <!-- c03 -->
+- [ ] Con lo que se supo después, dije qué cambia en la declaración y qué no. <!-- c04 -->
+- [ ] En la bitácora, la hora del hecho y la hora en que se anotó son dos datos. Un anuncio no figura como algo hecho, y una corrección va en otra entrada. <!-- c05 -->
 
 Destacado:
 
-- [ ] Dije dónde conviene guardar la bitácora en este caso, y por qué.
+- [ ] Dije dónde conviene guardar la bitácora en este caso, y por qué. <!-- c06 -->
 
 ## 2. Frenar · esencial
 
 Logrado:
 
-- [ ] Dije si el daño sigue y si se puede reparar, con un dato del caso para cada cosa.
-- [ ] Mi medida corta el camino por donde pasa el daño, y la comparé con la que propone otra persona.
-- [ ] Dije qué junto antes y qué dejo para después, y por qué en ese orden.
-- [ ] Dije qué se pierde y a quién deja sin trabajar.
-- [ ] Dije quién autoriza la medida, cómo se vuelve atrás, a qué hora se revisa y qué dato mostraría que frenó.
+- [ ] Dije si el daño sigue y si se puede reparar, con un dato del caso para cada cosa. <!-- c07 -->
+- [ ] Mi medida corta el camino por donde pasa el daño, y la comparé con la que propone otra persona. <!-- c08 -->
+- [ ] Dije qué junto antes y qué dejo para después, y por qué en ese orden. <!-- c09 -->
+- [ ] Dije qué se pierde y a quién deja sin trabajar. <!-- c10 -->
+- [ ] Dije quién autoriza la medida, cómo se vuelve atrás, a qué hora se revisa y qué dato mostraría que frenó. <!-- c11 -->
 
 Destacado:
 
-- [ ] Dije qué rastro mío agrego al equipo al juntar esas cosas, y cómo lo dejo anotado.
+- [ ] Dije qué rastro mío agrego al equipo al juntar esas cosas, y cómo lo dejo anotado. <!-- c12 -->
 
 ## 3. Reconstruir · esencial
 
 Logrado:
 
-- [ ] Dije qué muestran los hashes del caso, algo que no muestran, y si la copia sirve.
-- [ ] Escribí cinco hechos en UTC, en orden, cada uno con su fuente.
-- [ ] En cada hecho separé lo que se ve de lo que deduzco, y dije qué falta.
-- [ ] Dije qué cuenta de verdad la fecha del archivo por la que pregunta el caso.
-- [ ] De las dos preguntas del final, dije cuál no se puede contestar con este disco y qué otra fuente haría falta.
+- [ ] Dije qué muestran los hashes del caso, algo que no muestran, y si la copia sirve. <!-- c13 -->
+- [ ] Escribí cinco hechos en UTC, en orden, cada uno con su fuente. <!-- c14 -->
+- [ ] En cada hecho separé lo que se ve de lo que deduzco, y dije qué falta. <!-- c15 -->
+- [ ] Dije qué cuenta de verdad la fecha del archivo por la que pregunta el caso. <!-- c16 -->
+- [ ] De las dos preguntas del final, dije cuál no se puede contestar con este disco y qué otra fuente haría falta. <!-- c17 -->
 
 Destacado:
 
-- [ ] Dije cómo le pasaría un archivo sospechoso a otra persona sin abrirlo, y qué anotaría con él.
+- [ ] Dije cómo le pasaría un archivo sospechoso a otra persona sin abrirlo, y qué anotaría con él. <!-- c18 -->
 
 ## 4. Cambiar las credenciales · esencial
 
 Logrado:
 
-- [ ] Nombré todas las credenciales expuestas, con el camino que lleva a cada una, y dije por qué las otras no.
-- [ ] Escribí mi predicción antes de ver el dato. Después dije si acerté y, si no, qué suposición estaba mal.
-- [ ] En mi orden, ninguna credencial nueva se escribe donde quien entró todavía puede leerla.
-- [ ] Dije desde qué equipo hago los cambios, y por qué ese.
-- [ ] Decidí si conviene cortar un servicio, con lo que se pierde si se corta y si no.
-- [ ] Comprobé tres cosas: que lo viejo no abre, que quien trabaja puede seguir y que no cambió lo que no hacía falta.
+- [ ] Nombré todas las credenciales expuestas, con el camino que lleva a cada una, y dije por qué las otras no. <!-- c19 -->
+- [ ] Escribí mi predicción antes de ver el dato. Después dije si acerté y, si no, qué suposición estaba mal. <!-- c20 -->
+- [ ] En mi orden, ninguna credencial nueva se escribe donde quien entró todavía puede leerla. <!-- c21 -->
+- [ ] Dije desde qué equipo hago los cambios, y por qué ese. <!-- c22 -->
+- [ ] Decidí si conviene cortar un servicio, con lo que se pierde si se corta y si no. <!-- c23 -->
+- [ ] Comprobé tres cosas: que lo viejo no abre, que quien trabaja puede seguir y que no cambió lo que no hacía falta. <!-- c24 -->
 
 Destacado:
 
-- [ ] Dije por qué no alcanza con borrar una clave del archivo donde la leyeron.
+- [ ] Dije por qué no alcanza con borrar una clave del archivo donde la leyeron. <!-- c25 -->
 
 ## 5. Volver · esencial
 
 Logrado:
 
-- [ ] Separé lo que dejaron de la entrada, y dije cómo cierro cada cosa.
-- [ ] Decidí entre limpiar y reinstalar con los permisos que tuvo quien entró y con lo que no se revisó o no se puede saber.
-- [ ] Elegí la copia por el primer dato alterado, y dije por qué no la más nueva.
-- [ ] Dije qué hago con cada una de las cinco operaciones, con el dato en que me apoyo.
-- [ ] Escribí cuántas filas y qué total esperaba, y mostré la cuenta.
+- [ ] Separé lo que dejaron de la entrada, y dije cómo cierro cada cosa. <!-- c26 -->
+- [ ] Decidí entre limpiar y reinstalar con los permisos que tuvo quien entró y con lo que no se revisó o no se puede saber. <!-- c27 -->
+- [ ] Elegí la copia por el primer dato alterado, y dije por qué no la más nueva. <!-- c28 -->
+- [ ] Dije qué hago con cada una de las cinco operaciones, con el dato en que me apoyo. <!-- c29 -->
+- [ ] Escribí cuántas filas y qué total esperaba, y mostré la cuenta. <!-- c30 -->
 
 Destacado:
 
-- [ ] Dije qué señal, después de abrir, me haría volver atrás, y hasta cuándo la miro.
+- [ ] Dije qué señal, después de abrir, me haría volver atrás, y hasta cuándo la miro. <!-- c31 -->
 
 ## 6. Usar los tramos anteriores · esencial
 
 Logrado:
 
-- [ ] Contesté todo lo que piden las dos preguntas, con los datos del caso y no solo con una definición.
-- [ ] En cada una di la razón, con una idea del tramo del que viene.
+- [ ] Contesté todo lo que piden las dos preguntas, con los datos del caso y no solo con una definición. <!-- c32 -->
+- [ ] En cada una di la razón, con una idea del tramo del que viene. <!-- c33 -->
 
 Destacado:
 
-- [ ] Agregué, sin que me lo pidieran, un límite de una de esas dos herramientas en este caso.
+- [ ] Agregué, sin que me lo pidieran, un límite de una de esas dos herramientas en este caso. <!-- c34 -->
 
 ## Qué repasar si un criterio quedó en «todavía no»
 
