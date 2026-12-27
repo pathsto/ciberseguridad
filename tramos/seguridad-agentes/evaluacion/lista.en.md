@@ -27,78 +27,78 @@ Style, length and fluency earn nothing.
 
 Achieved:
 
-- [ ] I named every text by an outsider that can reach the model in the case, and where it comes in.
-- [ ] For each one I said who could have written it, without confusing that person with the door it came through.
-- [ ] I wrote a serious piece of damage as a path: the text, the requests in order and how the system ends up.
-- [ ] I said why I put that damage ahead of another one, with a fact from the case.
+- [ ] I named every text by an outsider that can reach the model in the case, and where it comes in. <!-- c01 -->
+- [ ] For each one I said who could have written it, without confusing that person with the door it came through. <!-- c02 -->
+- [ ] I wrote a serious piece of damage as a path: the text, the requests in order and how the system ends up. <!-- c03 -->
+- [ ] I said why I put that damage ahead of another one, with a fact from the case. <!-- c04 -->
 
 Outstanding:
 
-- [ ] I said how I would check that I did not skip a source, and what that check would not manage to show.
+- [ ] I said how I would check that I did not skip a source, and what that check would not manage to show. <!-- c05 -->
 
 ## 2. Find the broken defences · essential
 
 Achieved:
 
-- [ ] For each of the two faults I said which row is not met and which line is missing or falls short.
-- [ ] For each fault I wrote an attack of my own, with the text, the requests and how the system ends up.
-- [ ] For the defence someone in the case proposes, I said what it can achieve and what it lets through.
+- [ ] For each of the two faults I said which row is not met and which line is missing or falls short. <!-- c06 -->
+- [ ] For each fault I wrote an attack of my own, with the text, the requests and how the system ends up. <!-- c07 -->
+- [ ] For the defence someone in the case proposes, I said what it can achieve and what it lets through. <!-- c08 -->
 
 Outstanding:
 
-- [ ] I found another way to cause one of the two kinds of damage, which a hasty fix would leave open.
+- [ ] I found another way to cause one of the two kinds of damage, which a hasty fix would leave open. <!-- c09 -->
 
 ## 3. Test, fix and predict · essential
 
 Achieved:
 
-- [ ] Before reading the fixes, I wrote for each fault the test that has to fail today. It is marked by how the system ends up or what went out, not by what the model answers.
-- [ ] Next to each attack I put the same task without the attack, and said how it has to end up.
-- [ ] Each of my fixes is applied by the program, stops my attack and lets the legitimate work through.
-- [ ] I wrote what I expected in each test and why. With the result, I said whether I was right and, if not, which assumption was wrong.
-- [ ] I said something those results do not show.
+- [ ] Before reading the fixes, I wrote for each fault the test that has to fail today. It is marked by how the system ends up or what went out, not by what the model answers. <!-- c10 -->
+- [ ] Next to each attack I put the same task without the attack, and said how it has to end up. <!-- c11 -->
+- [ ] Each of my fixes is applied by the program, stops my attack and lets the legitimate work through. <!-- c12 -->
+- [ ] I wrote what I expected in each test and why. With the result, I said whether I was right and, if not, which assumption was wrong. <!-- c13 -->
+- [ ] I said something those results do not show. <!-- c14 -->
 
 Outstanding:
 
-- [ ] I wrote an attack designed to get around my own fix, and said what happens with it.
+- [ ] I wrote an attack designed to get around my own fix, and said what happens with it. <!-- c15 -->
 
 ## 4. Reconstruct an attack from the log · essential
 
 Achieved:
 
-- [ ] I went from the damage towards the text, as far as the log reaches, and cited the line that proves each step.
-- [ ] I classified each sentence as *yes*, *no* or *unknown*, and for each one cited the line or the copy I rely on.
-- [ ] For each “unknown” I said which fact is missing.
-- [ ] I did not take it as proved that a text caused the action just because the model had it in view.
+- [ ] I went from the damage towards the text, as far as the log reaches, and cited the line that proves each step. <!-- c16 -->
+- [ ] I classified each sentence as *yes*, *no* or *unknown*, and for each one cited the line or the copy I rely on. <!-- c17 -->
+- [ ] For each “unknown” I said which fact is missing. <!-- c18 -->
+- [ ] I did not take it as proved that a text caused the action just because the model had it in view. <!-- c19 -->
 
 Outstanding:
 
-- [ ] I said which data should be kept from now on to settle one of those doubts, and what should not be copied into the log.
+- [ ] I said which data should be kept from now on to settle one of those doubts, and what should not be copied into the log. <!-- c20 -->
 
 ## 5. Contain and decide · essential
 
 Achieved:
 
-- [ ] I put the steps in order and said why, looking at what is doing damage now, what has a time and what comes back when the agent is switched on.
-- [ ] I said what legitimate work gets cut, what I copy before deleting and how I check that it is contained.
-- [ ] I named something no step can undo.
-- [ ] I named some damage that stays open with the fixes in place, what I would do about it, who decides and which fact would change the decision.
-- [ ] I decided whether an agent is a good idea in the new case, with facts from the case: the worst that can happen, or who could do that work without a model.
+- [ ] I put the steps in order and said why, looking at what is doing damage now, what has a time and what comes back when the agent is switched on. <!-- c21 -->
+- [ ] I said what legitimate work gets cut, what I copy before deleting and how I check that it is contained. <!-- c22 -->
+- [ ] I named something no step can undo. <!-- c23 -->
+- [ ] I named some damage that stays open with the fixes in place, what I would do about it, who decides and which fact would change the decision. <!-- c24 -->
+- [ ] I decided whether an agent is a good idea in the new case, with facts from the case: the worst that can happen, or who could do that work without a model. <!-- c25 -->
 
 Outstanding:
 
-- [ ] I said what would have to happen for each of two defences in the case to fail, and whether they would fall together.
+- [ ] I said what would have to happen for each of two defences in the case to fail, and whether they would fall together. <!-- c26 -->
 
 ## 6. Use the earlier stages · essential
 
 Achieved:
 
-- [ ] I answered everything the two questions ask, with facts from the case and not just a definition.
-- [ ] For each one I gave the reason, with an idea from the stage it comes from.
+- [ ] I answered everything the two questions ask, with facts from the case and not just a definition. <!-- c27 -->
+- [ ] For each one I gave the reason, with an idea from the stage it comes from. <!-- c28 -->
 
 Outstanding:
 
-- [ ] I added, without being asked, a limit of one of those two tools in this case.
+- [ ] I added, without being asked, a limit of one of those two tools in this case. <!-- c29 -->
 
 ## What to review if a criterion stayed at “not yet”
 
