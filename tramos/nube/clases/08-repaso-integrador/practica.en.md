@@ -1,5 +1,5 @@
 ---
-original: ebd2c05ee282
+original: 93ac0bf3c73b
 ---
 # Finding what moved (250 min)
 
@@ -185,7 +185,7 @@ Two things that save time:
 
 **No help.**
 
-1. Open `trabajo/practica/nube/eventos.json`. It has what the log recorded on 5 April: the configuration requests for the buckets, the account and the log, and what was done with the files of the buckets selected at that moment. Changes to identities, credentials and the container **aren't there**. Nor is what happened on another day. On paper:
+1. Open `trabajo/practica/nube/eventos.json`. It has what the log recorded on 5 April: the configuration requests for the buckets, the account and the log, and what was done with the files of the buckets selected at that moment. Changes to identities, credentials and the container **aren't there**. `role/mantenimiento` also changes the log; its policy file has only the S3 permissions. Nor is what happened on another day. On paper:
    - For each change you fixed, is there an event that shows it? Write down the time and the session: the end of the `arn`. If there isn't one, write why it may be missing.
    - At 11:26:31, the agent asked to change the policy of the spreadsheets, `red-calafate-planillas`. Did it change it? Which field says so? Is it worth telling Celia?
    - Can it be said that nobody read the data that was left within reach? Look at which reads were being recorded and since when this file looks.

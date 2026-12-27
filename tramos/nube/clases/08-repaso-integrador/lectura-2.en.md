@@ -1,5 +1,5 @@
 ---
-original: 03b6da99db56
+original: 28c8f471c862
 ---
 # A change isn't a fault (8 min)
 
@@ -51,4 +51,4 @@ Today is 12 April 2027. Copy and complete:
 
 The check starts there.
 
-> **Source:** that the general block doesn't modify policies or access lists, and that when it is removed what was public becomes public again, from [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html), by Amazon Web Services, only linked and in our own words. The four questions and the cases are our own. The rehearsal room is invented.
+> **Source:** that the general block doesn't modify policies or access lists, and that when it is removed what was public becomes public again, from the end of “Block public access settings” in [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html), by Amazon Web Services, only linked and in our own words. The four questions and the cases are our own. The rehearsal room is invented.

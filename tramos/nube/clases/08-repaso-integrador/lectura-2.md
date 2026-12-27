@@ -48,4 +48,4 @@ Hoy es 12 de abril de 2027. Copiá y completá:
 
 El chequeo empieza por ahí.
 
-> **Fuente:** que el bloqueo general no modifica las políticas ni las listas de acceso, y que al sacarlo lo público vuelve a serlo, de [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html), de Amazon Web Services, en inglés, solo enlazada y con palabras propias. Las cuatro preguntas y los casos son propios. La sala es inventada.
+> **Fuente:** que el bloqueo general no modifica las políticas ni las listas de acceso, y que al sacarlo lo público vuelve a serlo, del final de «Block public access settings» en [Blocking public access to your Amazon S3 storage](https://docs.aws.amazon.com/AmazonS3/latest/userguide/access-control-block-public-access.html), de Amazon Web Services, en inglés, solo enlazada y con palabras propias. Las cuatro preguntas y los casos son propios. La sala es inventada.

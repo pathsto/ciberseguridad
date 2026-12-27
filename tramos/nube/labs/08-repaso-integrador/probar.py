@@ -160,6 +160,18 @@ for org in armador.ORGANIZACIONES:
                 correr("trabajo/comprobar.py", org, codigo=0 if c.ciego else 1)
 print("las correcciones: bien")
 
+# El pedido de montar afiches/ venció: vuelve solo publicado/, y dejar las dos carpetas no vale.
+for org, numero in (("practica", 27), ("ensayo", 40), ("evaluacion", 57)):
+    de_nuevo(org=org, numero=numero)
+    armado, nube, dec = corregir(org, numero)
+    assert "contenedor-carpeta" in armado.numeros and "Hasta el 28 de marzo de 2027" in armado.libro, (org, numero)
+    correr("revisar.py", "nube", org, dice=["Listo"], calla=["aviso"])
+    dos = [f"{armado.o.srv}/publicado:/datos:ro", f"{armado.o.srv}/afiches:/afiches:ro"]
+    nube["contenedor.json"]["Binds"] = dec["contenedor"]["Binds"] = dos
+    programa.escribir_caso(trabajo / org, nube, dec)
+    correr("revisar.py", "nube", org, codigo=1, dice=["ningún pedido lo autoriza"])
+print("el pedido vencido de afiches: bien")
+
 # 4. Otras correcciones que valen, y las que no, sobre el caso 8.
 de_nuevo()
 P, C8 = "depositos/red-calafate-planillas.json", "politicas/identidad-asistente-consultas.json"

@@ -13,7 +13,7 @@ El orden en que aparecen las diferencias no dice nada. Preguntá: **¿quién lle
 | 3 | Hoy no abre nada, y agranda el daño de otra falla o borra las pruebas | El registro dejó de anotar; el contenedor corre como root |
 | 4 | Se corta un trabajo | Las copias no se podrían restaurar |
 
-Es una guía, y hay casos que la mueven. Un contenedor con el socket de Docker montado puede ir segundo: quien tome el sitio tiene la máquina entera. Un registro apagado puede ir primero si hace falta ver quién está entrando ahora mismo. Lo que importa es que cada lugar tenga su motivo, escrito con quién y a qué llega.
+Es una guía, y hay casos que la mueven. Un contenedor con el socket de Docker montado puede ir segundo: si la cuenta del contenedor puede usarlo, quien tome el sitio tiene la máquina entera. Un registro apagado puede subir al segundo lugar, si querés que quede escrito lo que pase mientras arreglás el resto. Lo que está abierto a cualquiera se cierra antes: mientras mirás quién entra, siguen entrando. Lo que importa es que cada lugar tenga su motivo, escrito con quién y a qué llega.
 
 Antes de corregir, **guardá el informe de antes**. Cuando cierres la puerta, va a ser lo único que muestre cómo estaba.
 

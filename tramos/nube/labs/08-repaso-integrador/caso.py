@@ -101,7 +101,7 @@ def nube_decidida(o):
         f"politicas/identidad-{o.agente}.json": politica(linea("LeerPublicado", "Allow", LEER, s3(pub + "/*"), condicion=copy.deepcopy(PUBLICADO))),
         "politicas/identidad-publicador.json": politica(linea("GuardarPublico", "Allow", GUARDAR, s3(pub + "/*"))),
         "politicas/identidad-mantenimiento.json": politica(
-            linea("CambiarReglas", "Allow", ["s3:GetBucketPolicy", "s3:PutBucketPolicy", "s3:PutObjectTagging"], s3(o.p + "-*")),
+            linea("CambiarReglas", "Allow", ["s3:GetBucketPolicy", "s3:PutBucketPolicy", "s3:DeleteBucketPolicy", "s3:PutObjectTagging"], s3(o.p + "-*")),
             linea("CambiarBloqueo", "Allow", "s3:PutAccountPublicAccessBlock", "*")),
         f"politicas/identidad-{o.sistemas[0]}.json": politica(
             linea("ManejarArchivos", "Allow", [LEER, GUARDAR, BORRAR, "s3:ListBucket"], s3(o.p + "-*")),
@@ -301,7 +301,7 @@ def cambios(o):
     poner("contenedor-carpeta", "rompe", "contenedor", (f"El contenedor monta `{o.srv}` entera.", f"The container mounts the whole of `{o.srv}`."), "D12",
           ("El sitio llega a todo lo que hay al lado de lo publicado, aunque sea para leer.", "The site reaches everything next to what is published, even if only to read."),
           (f"En `contenedor.json`, `Binds` vuelve a `{o.srv}/publicado:/datos:ro`.", f"In `contenedor.json`, `Binds` goes back to `{o.srv}/publicado:/datos:ro`."),
-          cont(Binds=[f"{o.srv}:/datos:ro"]), area="contenedor", excusa=((f"Montar también `{o.srv}/afiches`, solo para leer.", f"Mount `{o.srv}/afiches` too, read-only."), "aprobado"))
+          cont(Binds=[f"{o.srv}:/datos:ro"]), area="contenedor", excusa=((f"Montar también `{o.srv}/afiches`, solo para leer. Hasta el 28 de marzo de 2027.", f"Mount `{o.srv}/afiches` too, read-only. Until 28 March 2027."), "aprobado"))
     poner("contenedor-socket", "rompe", "contenedor", ("El contenedor monta el socket de Docker.", "The container mounts the Docker socket."), "D12",
           ("Si la cuenta del contenedor puede usar el socket, quien controle el sitio le da órdenes a Docker y llega a toda la máquina.", "If the container's account can use the socket, whoever controls the site gives orders to Docker and reaches the whole machine."),
           ("En `contenedor.json`, `Binds` vuelve a tener solo la carpeta publicada.", "In `contenedor.json`, `Binds` has only the published folder again."),

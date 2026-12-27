@@ -1,5 +1,5 @@
 ---
-original: b8164c74856b
+original: c8f9dd282834
 ---
 # Fix in order, and don't trust it too far (8 min)
 
@@ -16,7 +16,7 @@ The order in which the differences appear says nothing. Ask: **who reaches what,
 | 3 | Today it opens nothing, and it makes the damage from another fault bigger or wipes out the evidence | The log stopped recording; the container runs as root |
 | 4 | Some work is cut off | The backups couldn't be restored |
 
-It is a guide, and there are cases that shift it. A container with the Docker socket mounted may go second: whoever takes the site has the whole machine. A log that is off may go first if you need to see who is getting in right now. What matters is that each place has its reason, written with who and what they reach.
+It is a guide, and there are cases that shift it. A container with the Docker socket mounted may go second: if the container's account can use it, whoever takes the site has the whole machine. A log that is off may move up to second place, if you want what happens while you fix the rest to be written down. What is open to anyone is closed before that: while you watch who gets in, they keep getting in. What matters is that each place has its reason, written with who and what they reach.
 
 Before fixing, **save the report from before**. Once you close the door, it will be the only thing that shows how it was.
 

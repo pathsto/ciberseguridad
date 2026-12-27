@@ -17,7 +17,7 @@ Iguales: 21. Distintas: 3. Sin comprobar: 1.
 
 - Accesos: once pedidos, de `role/boletin` y de `role/sitio`.
 - Credenciales: minutos y quién recibe cada una, de cuatro identidades.
-- Almacenamiento: para tres archivos, a quién de afuera le llegan. Entre ellos, `refugio-ejemplo-adopciones/2027.csv`.
+- Almacenamiento: para tres archivos, a quién de afuera le llegan. En los tres se espera que a nadie. Entre ellos, `refugio-ejemplo-adopciones/2027.csv`.
 - Contenedor: `Memory` y `Binds`.
 - Registro: una fila, si está encendido.
 

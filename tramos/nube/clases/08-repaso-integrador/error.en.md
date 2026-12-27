@@ -1,5 +1,5 @@
 ---
-original: a8adfeba708e
+original: 9f5b26d2becd
 ---
 # The shelter's report
 
@@ -20,7 +20,7 @@ Same: 21. Different: 3. Not checked: 1.
 
 - Accesses: eleven requests, by `role/boletin` and `role/sitio`.
 - Credentials: minutes and who receives each one, for four identities.
-- Storage: for three files, who from outside they reach. Among them, `refugio-ejemplo-adopciones/2027.csv`.
+- Storage: for three files, who from outside they reach. For all three, nobody is expected. Among them, `refugio-ejemplo-adopciones/2027.csv`.
 - Container: `Memory` and `Binds`.
 - Log: one row, whether it is on.
 

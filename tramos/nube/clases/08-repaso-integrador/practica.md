@@ -182,7 +182,7 @@ Dos cosas que ahorran tiempo:
 
 **Sin ayuda.**
 
-1. Abrí `trabajo/practica/nube/eventos.json`. Tiene lo que el registro anotó el 5 de abril: los pedidos de configuración de los depósitos, de la cuenta y del registro, y lo que se hizo con los archivos de los depósitos elegidos en ese momento. Los cambios en identidades, credenciales y contenedor **no están**. Tampoco lo que pasó otro día. En papel:
+1. Abrí `trabajo/practica/nube/eventos.json`. Tiene lo que el registro anotó el 5 de abril: los pedidos de configuración de los depósitos, de la cuenta y del registro, y lo que se hizo con los archivos de los depósitos elegidos en ese momento. Los cambios en identidades, credenciales y contenedor **no están**. `role/mantenimiento` también cambia el registro; su archivo de políticas trae solo los permisos de S3. Tampoco lo que pasó otro día. En papel:
    - Para cada cambio que corregiste, ¿hay un evento que lo muestre? Anotá la hora y la sesión: el final del `arn`. Si no hay, escribí por qué puede faltar.
    - A las 11:26:31, el agente pidió cambiar la política de las planillas. ¿La cambió? ¿Qué campo lo dice? ¿Vale la pena contárselo a Celia?
    - ¿Se puede decir que nadie leyó los datos que quedaron al alcance? Fijate qué lecturas se anotaban y desde cuándo mira este archivo.
