@@ -66,7 +66,7 @@ def ninguna(total, malas, muestra):
 
 - **El `return ABAJO` va después del `for`.** Adentro, bajaría la alerta apenas se comprueba la primera afirmación, sin mirar la segunda.
 - **Cerrar no mira la evidencia** porque la pregunta no es si el dato es cierto, sino quién decide. C-20 trae un dato cierto y también espera a una persona.
-- **Los renglones de «bajar» que pasan sin bajar nunca nada** son los ocho que tienen que dar `queda`. Los cuatro que tienen que dar `abajo` descubren esa regla.
+- **Los renglones de «bajar» que pasan sin bajar nunca nada** son los nueve que tienen que dar `queda`. Los cuatro que tienen que dar `abajo` descubren esa regla.
 
 Destinos de los veinte:
 
@@ -135,7 +135,7 @@ Con 120 usás las diez horas y el riesgo baja a 4,5 %. Con 60 también es un pla
 
 **Esa regla** baja los tres. El 2 está bien. El 4 no debería: sin afirmaciones, el `for` no da ninguna vuelta. El 6 tampoco: habla de otro equipo.
 
-**Un pedido nuevo:** bajar G-1 con una sola afirmación, la deducción «es la descarga de todos los días», que se apoya en V-3. Queda `para revisar`, que no es `RECHAZADA`, y la regla la deja pasar. Sirve cualquiera donde la única falla sea una deducción.
+**Un pedido nuevo:** bajar G-1 con una sola afirmación, la deducción «es la descarga de todos los días», que se apoya en V-3. Queda `para revisar`, que no es `RECHAZADA`, y la regla la deja pasar. Sirve cualquiera donde la única falla sea una deducción. También sirve una ausencia comprobada sobre otro equipo y otra cuenta, si la fuente estaba completa: esa regla no mira de quién habla la evidencia.
 
 **Cómo se corrige:** antes del `for`, si no hay afirmaciones, `queda`; adentro, `estado != COMPROBADA` en lugar de `estado == RECHAZADA`; y también adentro, si `habla_de` da `False`, `queda`.
 

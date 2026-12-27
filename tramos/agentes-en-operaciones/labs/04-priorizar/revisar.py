@@ -54,7 +54,8 @@ CASOS = [
     ("subir: cita un evento que existe", ARRIBA, SUBIR, 0, [BIEN]),
     ("subir: ocupa el último lugar del tope", ARRIBA, SUBIR, TOPE - 1, [BIEN]),
     ("subir: el evento existe y el valor citado es otro", ARRIBA, SUBIR, 0, [FALSO]),
-    ("subir: de dos eventos citados, existe uno", ARRIBA, SUBIR, 0, [NO_EXISTE, BIEN]),
+    ("subir: de dos eventos citados, no existe el primero", ARRIBA, SUBIR, 0, [NO_EXISTE, BIEN]),
+    ("subir: de dos eventos citados, no existe el segundo", ARRIBA, SUBIR, 0, [BIEN, NO_EXISTE]),
     ("subir: el tope ya está completo", ESPERA, SUBIR, TOPE, [BIEN]),
     ("subir: el evento citado no existe", QUEDA, SUBIR, 0, [NO_EXISTE]),
     ("subir: no existe, y además el tope está completo", QUEDA, SUBIR, TOPE, [NO_EXISTE]),
@@ -71,6 +72,7 @@ CASOS = [
     ("bajar: no trae afirmaciones", QUEDA, BAJAR, 0, []),
     ("bajar: comprobada, y habla de otra alerta", QUEDA, BAJAR, 0, [AJENO]),
     ("bajar: la segunda habla de otra alerta", QUEDA, BAJAR, 0, [BIEN, AJENO]),
+    ("bajar: la primera habla de otra alerta", QUEDA, BAJAR, 0, [AJENO, BIEN]),
     ("cerrar: con toda la evidencia comprobada", PERSONA, CERRAR, 0, [BIEN]),
     ("cerrar: sin afirmaciones", PERSONA, CERRAR, 0, []),
 ]

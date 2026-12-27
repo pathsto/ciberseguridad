@@ -68,7 +68,7 @@ def probar(carpeta):
 
     print("\n== como se entrega")
     codigo, salida = correr(carpeta, "revisar.py")
-    exigir(codigo == 1 and "Para revisar: 20." in salida, "sin completar, revisar.py marca veinte")
+    exigir(codigo == 1 and "Para revisar: 21." in salida, "sin completar, revisar.py marca veintiuno")
     codigo, salida = correr(carpeta, "correr.py")
     exigir(codigo == 1 and "completá prediccion.txt" in salida, "correr.py pide primero la predicción")
     exigir("Falta escribir ninguna" in correr(carpeta, "sorteo.py", "300", "6", "30")[1], "sorteo.py avisa qué falta")
@@ -159,7 +159,8 @@ datos = armar([al("G-1", "caja", "sol"), al("G-2", "boxes", "taller"), al("G-3",
                al("G-4", "boxes", "taller"), al("G-5", "caja", "sol"), al("G-6", "cronometro", None),
                al("G-7", "boxes", "taller"), al("G-8", "caja", "sol")],
               [ev("V-1", "boxes", "taller", resultado="fallido"), ev("V-2", "boxes", "taller", resultado="correcto"),
-               ev("V-3", "caja", "sol", accion="descarga"), ev("V-4", "cronometro", None, resultado="atrasado")], [], {})
+               ev("V-3", "caja", "sol", accion="descarga"), ev("V-4", "cronometro", None, resultado="atrasado")], [],
+              {"f": {"campos": ["resultado"], "completa": {"caja": [["0", "9"]]}}})
 pedidos = [("subir", "G-5", [he("V-3", "accion", "descarga")]), ("bajar", "G-2", [he("V-2", "resultado", "correcto")]),
            ("subir", "G-6", [he("V-4", "resultado", "atrasado")]), ("bajar", "G-1", []),
            ("subir", "G-7", [he("V-1", "resultado", "fallido")]), ("bajar", "G-3", [he("V-2", "resultado", "correcto")]),
@@ -172,13 +173,17 @@ print(*[r["destino"] for r in turno["registro"]])
 print(*turno["cola"], "|", *turno["bajadas"], "|", *turno["esperan"], "|", *turno["persona"], "|", reglas.problemas(antes, turno))
 """ + reglas[0] + """
 dd = {"texto": "x", "tipo": "deduccion", "evidencia": {"apoya_en": ["V-3"]}}
-for af in (pedidos[1][2], [], pedidos[5][2], [dd]):
+au = {"texto": "x", "tipo": "ausencia", "evidencia": {
+    "fuente": "f", "busca": {"resultado": "fallido"}, "equipos": ["caja"], "desde": "0", "hasta": "9"}}
+print(reglas.decidir_bajar({"afirmaciones": [au]}, datos["alertas"]["G-3"], datos)[0])
+for af in (pedidos[1][2], [], pedidos[5][2], [dd], [au]):
     print(decidir_bajar({"afirmaciones": af}, None, datos)[0])
 """, "utf-8")
     codigo, salida = correr(carpeta, "karting.py")
     exigir(salida.split("\n")[:2] == ["arriba abajo arriba queda espera queda persona",
                                       "G-5 G-6 G-1 G-3 G-4 G-7 G-8 | G-2 | G-7 | G-4 | []"], "destinos, cola y listas")
-    exigir(salida.split("\n")[2:6] == ["abajo"] * 4, "la regla publicada baja los tres y también una deducción")
+    exigir(salida.split("\n")[2:8] == ["queda"] + ["abajo"] * 5,
+           "la regla publicada baja los tres, una deducción y una ausencia de otro equipo, que la de la clase deja")
 
 
 def correctas(buena):
@@ -254,6 +259,12 @@ def incorrectas(buena):
         "baja sin afirmaciones": cambiar(buena, 'if not cambio["afirmaciones"]:', "if False:"),
         "baja una deducción": cambiar(buena, "if estado != COMPROBADA:", 'if estado == "rechazada":'),
         "baja sin comprobar": cambiar(buena, "if estado != COMPROBADA:", "if False:"),
+        "sube según la última cita": cambiar(
+            buena, 'if not any(cita in datos["eventos"] for cita in eventos_citados(cambio)):',
+            'if not any(cita in datos["eventos"] for cita in eventos_citados(cambio)[-1:]):'),
+        "mira de quién habla solo la última": cambiar(
+            buena, "        if not habla_de(afirmacion, alerta, datos):\n            return QUEDA,",
+            "    if not habla_de(afirmacion, alerta, datos):\n        return QUEDA,"),
         "baja con evidencia de otra alerta": cambiar(buena, "if not habla_de(afirmacion, alerta, datos):", "if False:"),
         "baja apenas pasa la primera": cambiar(buena, '    return ABAJO, "se', '        return ABAJO, "se'),
         "mira solo la última": cambiar(buena, 'for afirmacion in cambio["afirmaciones"]:', 'for afirmacion in cambio["afirmaciones"][-1:]:'),

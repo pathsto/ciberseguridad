@@ -77,7 +77,7 @@ def comprobar(afirmacion, datos):
                 return RECHAZADA, f"no se sabe: faltan datos de {equipo} en ese período"
         return COMPROBADA, ""
     if tipo == "deduccion":
-        return PARA_REVISAR, "es una deducción, y la decide una persona"
+        return PARA_REVISAR, "es una deducción, y no se comprueba con los datos"
     return RECHAZADA, "el tipo no es hecho, ausencia ni deduccion"
 
 

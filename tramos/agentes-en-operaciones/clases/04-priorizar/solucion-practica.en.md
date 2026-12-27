@@ -1,5 +1,5 @@
 ---
-original: 825ccf23aa46
+original: b0772352b9e8
 ---
 # A reference solution
 
@@ -69,7 +69,7 @@ def ninguna(total, malas, muestra):
 
 - **`return ABAJO` goes after the `for`.** Inside it, it would lower the alert as soon as the first claim is checked, without looking at the second.
 - **Closing doesn’t look at the evidence** because the question isn’t whether the data is true, but who decides. C-20 brings true data and also waits for a person.
-- **The «bajar» lines that pass without ever lowering anything** are the eight that have to give `queda` (stays). The four that have to give `abajo` (down) expose that rule.
+- **The «bajar» lines that pass without ever lowering anything** are the nine that have to give `queda` (stays). The four that have to give `abajo` (down) expose that rule.
 
 Destinations of the twenty:
 
@@ -138,7 +138,7 @@ With 120 you use the ten hours and the risk goes down to 4.5%. With 60 it’s a 
 
 **That rule** lowers all three. 2 is right. 4 it shouldn’t: with no claims, the `for` never goes round. 6 neither: it’s about another machine.
 
-**A new request:** lowering G-1 with a single claim, the inference “it’s the everyday download”, which rests on V-3. It comes out as `para revisar` (for review), which isn’t `RECHAZADA`, and the rule lets it through. Any one where the only failure is an inference works.
+**A new request:** lowering G-1 with a single claim, the inference “it’s the everyday download”, which rests on V-3. It comes out as `para revisar` (for review), which isn’t `RECHAZADA`, and the rule lets it through. Any one where the only failure is an inference works. A checked absence about another machine and another account works too, if the source was complete: that rule doesn’t look at who the evidence is about.
 
 **How it’s corrected:** before the `for`, if there are no claims, `QUEDA`; inside it, `estado != COMPROBADA` instead of `estado == RECHAZADA`; and also inside, if `habla_de` gives `False`, `QUEDA`.
 

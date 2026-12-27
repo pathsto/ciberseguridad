@@ -1,5 +1,5 @@
 ---
-original: 516908f72216
+original: 398a02da5775
 ---
 # What the program looks at before moving
 
@@ -16,7 +16,7 @@ The order matters. A request without an event doesn’t take up a place or go on
 
 ## Lowering: that everything is checked
 
-Reminder: a **claim** has a text, a type (fact, absence or inference) and its evidence, and the program checks the evidence, not the sentence. A fact cites a record, a field and its value. An absence says what was searched for, where and at what hours; it counts if the search gives zero and no data is missing for that time. An inference is always left to a person.
+Reminder: a **claim** has a text, a type (fact, absence or inference) and its evidence, and the program checks the evidence, not the sentence. A fact cites a record, a field and its value. An absence says what was searched for, where and at what hours; it counts if the search gives zero and no data is missing for that time. An inference can’t be checked that way: its state is “for review”.
 
 To lower an alert, **all three** have to be met:
 

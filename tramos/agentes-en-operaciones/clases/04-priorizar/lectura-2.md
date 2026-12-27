@@ -13,7 +13,7 @@ El orden importa. Un pedido sin evento no ocupa lugar ni va a la lista de espera
 
 ## Bajar: que se compruebe todo
 
-Recordatorio: una **afirmación** lleva un texto, un tipo (hecho, ausencia o deducción) y su evidencia, y el programa comprueba la evidencia, no la frase. Un hecho cita un registro, un campo y su valor. Una ausencia dice qué se buscó, dónde y en qué horas; vale si la búsqueda da cero y no faltan datos de ese rato. Una deducción queda siempre para una persona.
+Recordatorio: una **afirmación** lleva un texto, un tipo (hecho, ausencia o deducción) y su evidencia, y el programa comprueba la evidencia, no la frase. Un hecho cita un registro, un campo y su valor. Una ausencia dice qué se buscó, dónde y en qué horas; vale si la búsqueda da cero y no faltan datos de ese rato. Una deducción no se comprueba así: su estado es «para revisar».
 
 Para bajar una alerta tienen que cumplirse **las tres**:
 

@@ -1,5 +1,5 @@
 ---
-original: ff390ec3c295
+original: 1c5290445ac4
 ---
 # Sixty alerts for the hot springs
 
@@ -326,7 +326,7 @@ Lo que pidió cada uno y lo que hizo el programa (tope: 4 subidas)
   C-11  agente  bajar  N-41 -> abajo    se comprobó toda la evidencia; falta que la revise una persona
   C-12  agente  subir  N-47 -> espera   el tope del turno está completo
   C-13  agente  cerrar N-20 -> persona  cerrar lo decide una persona
-  C-14  agente  bajar  N-45 -> queda    es una deducción, y la decide una persona
+  C-14  agente  bajar  N-45 -> queda    es una deducción, y no se comprueba con los datos
   C-15  agente  bajar  N-17 -> queda    no trae evidencia
   C-16  agente  bajar  N-27 -> queda    la evidencia habla de otro equipo y otra cuenta
   C-17  agente  subir  N-49 -> espera   el tope del turno está completo
