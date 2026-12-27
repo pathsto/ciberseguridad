@@ -1,0 +1,32 @@
+{
+  "original": "9ccd3cd88321",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. An orchestra has a bucket for its press photos. Its policy lets anyone read everything inside, on purpose, and nothing covers it. Someone uploads the salary spreadsheet there by mistake. Who can read it?",
+      "opciones": [
+        "Nobody from outside: the permission was given for the photos",
+        "Anyone who asks for that file",
+        "Only whoever uploaded it, until they share it"
+      ],
+      "explicacion": "Anyone. The policy opens the whole bucket, and doesn't know what it was opened for. The most likely mistake is the first one: reading the reason as if it were a limit. It is from class 5 of this stage. Today you are going to work with exceptions for public buckets, and it is worth remembering that they open everything that is inside."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A program reads access policies and says whether a request is allowed. In the only line that matches the request there is a condition the program doesn't know. What does it have to answer, so as not to say more than it knows?",
+      "opciones": [
+        "“Allowed”, because the line says `Allow`",
+        "“There is no permission”, because the condition isn't met",
+        "“I can't evaluate this”, and name the condition"
+      ],
+      "explicacion": "That it can't evaluate it. It doesn't know whether the condition is met, so the other two answers make up a fact. The most likely mistake is the second one, which looks cautious: it claims it isn't met, and nobody looked. It is from class 2 of this stage. Today that third answer comes back, for values that don't exist yet."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. The key a delicatessen's program uses was for a week in a folder fifteen people could open. It has been taken out of there. Nobody knows whether anyone copied it. What is missing?",
+      "opciones": [
+        "Changing it for another one",
+        "Asking the fifteen whether they opened it",
+        "Narrowing who can open the folder"
+      ],
+      "explicacion": "Changing it. Taking it out of the folder and limiting who gets in protect what comes next, and take nothing away from someone who already copied it. Asking helps to know what happened, and the answer doesn't make the key safe. It is from class 4 of this stage, and today you are going to find one in a place few people look at."
+    }
+  }
+}

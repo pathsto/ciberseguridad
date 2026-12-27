@@ -1,0 +1,32 @@
+{
+  "original": "a8308683bd2e",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a skating rink, a plan brings `nube_base.turnos` (bookings) with `actions: [\"create\", \"delete\"]`. Nothing else in the plan or in the files mentions the data. They apply it. What is left in the database the rink uses?",
+      "opciones": [
+        "The earlier bookings, because the new one was created first",
+        "Nothing of what there was: the new one starts empty",
+        "The earlier bookings, until someone deletes the old one by hand"
+      ],
+      "explicacion": "Nothing of what there was. It is a replacement: a new, empty database appears and the other one is deleted. The most likely mistake is the first one. The order avoids being without a database for a while, and doesn't copy the data. The third one forgets that the deletion is already in the list: nobody has to do it by hand."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. On Monday you reviewed a dry cleaner's plan, and it was fine. On Wednesday another person applied a change of theirs in the same cloud. Today is Thursday and you are asked to apply yours. What do you do?",
+      "opciones": [
+        "I apply it: I reviewed it and my files haven't changed",
+        "I read Wednesday's change and, if it doesn't touch mine, I apply Monday's plan",
+        "I ask for a new plan and read it before applying"
+      ],
+      "explicacion": "A new plan. Monday's compared with what there was on Monday. The files haven't changed, and what there is has. The second one looks more careful, and leaves you guessing whether one change affects the other. The plan answers that, because it looks at everything again."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In the plan of a school's parents' association, `nube_deposito.fotos` (photos) appears with `[\"forget\"]`. What happens to the photos when it is applied?",
+      "opciones": [
+        "They are still there, and OpenTofu stops looking after the bucket",
+        "They are deleted along with the bucket",
+        "They are deleted, and the bucket is left empty"
+      ],
+      "explicacion": "They are still there. Forgetting is taking it out of the state: in the cloud it isn't touched. The most likely mistake is the second one, reading it as a deletion. It has another risk: from that day on no plan warns you if someone changes that bucket, and it goes on existing and costing."
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "estadisticas",
+    "namespace": "biblioteca"
+  },
+  "spec": {
+    "containers": [
+      {
+        "name": "cuentas",
+        "image": "calafate/estadisticas:1",
+        "securityContext": {
+          "runAsNonRoot": true,
+          "allowPrivilegeEscalation": false,
+          "capabilities": {
+            "drop": [
+              "ALL"
+            ]
+          },
+          "seccompProfile": {
+            "type": "Localhost",
+            "localhostProfile": "perfiles/cuentas.json"
+          }
+        }
+      }
+    ]
+  }
+}

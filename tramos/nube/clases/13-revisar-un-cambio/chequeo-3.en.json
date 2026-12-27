@@ -1,0 +1,32 @@
+{
+  "original": "799e8bb57171",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A cheese dairy's cloud is written in files, and a program leaves it the way the files say. One night, someone fixes a value from the console and doesn't touch the files. What is going to happen to that fix the next time any change is prepared and applied?",
+      "opciones": [
+        "It stays: the program respects the last thing that was changed",
+        "It is undone: the program goes back to what the files say",
+        "It stays, and the program copies it into the files"
+      ],
+      "explicacion": "It is undone, unless someone notices it in the plan. What rules is the files, and not the most recent thing. The most likely mistake is the first one. The third would be handy, and it doesn't happen by itself: writing it in the files is up to a person. That is why a good emergency fix goes into the files that same day."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At a mill, the database's initial password is marked as sensitive. The plan on screen doesn't show it. Where can someone still read it without getting into the database?",
+      "opciones": [
+        "Nowhere: the mark takes it out of all the files",
+        "Only in the provider's console",
+        "In the state, if they can open that file"
+      ],
+      "explicacion": "In the state. The mark means it isn't shown, and the value is still stored so it can be compared. The most likely mistake is the first one: taking “it can't be seen” for “it isn't there”. It can also be in a saved plan, and in every copy of those files."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a weaving workshop, the files and the state say that port 3389 accepts a single address. What there is is `0.0.0.0/0`, since last night, and nobody asked for it. The decision is D2 from the reading. What do you do?",
+      "opciones": [
+        "I undo it today, and separately I look at who got in",
+        "I write it in the files, so that the three match",
+        "I update the state with `-refresh-only`, and it is settled"
+      ],
+      "explicacion": "It is undone today: it breaks a decision and it is open now. Looking at who got in is another question, and closing it doesn't answer it. Writing it down makes the three match and leaves the mistake written. The third only brings the notebook up to date: the port is still open."
+    }
+  }
+}

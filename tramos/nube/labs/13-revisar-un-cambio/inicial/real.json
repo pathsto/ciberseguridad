@@ -1,0 +1,94 @@
+{
+  "leido": "2027-05-06T09:00:00Z",
+  "recursos": [
+    {
+      "type": "nube_base",
+      "id": "base-41",
+      "values": {
+        "nombre": "prestamos",
+        "motor": "postgres",
+        "zona": "sur-1",
+        "copias_dias": 30,
+        "etiquetas": { "sistema": "prestamos" }
+      }
+    },
+    {
+      "type": "nube_deposito",
+      "id": "dep-12",
+      "values": {
+        "nombre": "calafate-catalogo",
+        "publico": true,
+        "etiquetas": { "sistema": "catalogo" }
+      }
+    },
+    {
+      "type": "nube_deposito",
+      "id": "dep-13",
+      "values": {
+        "nombre": "calafate-copias",
+        "publico": false,
+        "etiquetas": { "sistema": "copias" }
+      }
+    },
+    {
+      "type": "nube_regla_entrada",
+      "id": "regla-21",
+      "values": { "puerto_desde": 443, "puerto_hasta": 443, "origen": "0.0.0.0/0" }
+    },
+    {
+      "type": "nube_regla_entrada",
+      "id": "regla-22",
+      "values": { "puerto_desde": 22, "puerto_hasta": 22, "origen": "203.0.113.10/32" }
+    },
+    {
+      "type": "nube_regla_entrada",
+      "id": "regla-23",
+      "values": { "puerto_desde": 8080, "puerto_hasta": 8080, "origen": "0.0.0.0/0" }
+    },
+    {
+      "type": "nube_politica",
+      "id": "pol-31",
+      "values": {
+        "identidad": "publicador",
+        "acciones": ["leer", "guardar"],
+        "sobre": ["calafate-catalogo/*"]
+      }
+    },
+    {
+      "type": "nube_politica",
+      "id": "pol-32",
+      "values": {
+        "identidad": "asistente",
+        "acciones": ["leer"],
+        "sobre": ["calafate-catalogo/*"]
+      }
+    },
+    {
+      "type": "nube_politica",
+      "id": "pol-33",
+      "values": {
+        "identidad": "copias",
+        "acciones": ["leer"],
+        "sobre": ["calafate-catalogo/*", "calafate-estado/*"]
+      }
+    },
+    {
+      "type": "nube_politica",
+      "id": "pol-34",
+      "values": {
+        "identidad": "entrega",
+        "acciones": ["leer", "guardar"],
+        "sobre": ["calafate-estado/*"]
+      }
+    },
+    {
+      "type": "nube_politica",
+      "id": "pol-35",
+      "values": {
+        "identidad": "medidor",
+        "acciones": ["listar"],
+        "sobre": ["calafate-estado/*"]
+      }
+    }
+  ]
+}

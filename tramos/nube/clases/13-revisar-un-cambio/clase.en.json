@@ -1,0 +1,90 @@
+{
+  "original": "c79ac3a66b33",
+  "titulo": "Reviewing a change before it exists: infrastructure as code",
+  "saber_antes": [
+    "Read a JSON file, with lists and objects inside others.",
+    "Read an `if` and a `for`, and ask in Python whether something is in a list.",
+    "Classes 3 and 5 of this stage help: narrowing a permission and deciding whether a bucket is left open. They are recalled here in a sentence.",
+    "You don't need to have used OpenTofu or to have a cloud account."
+  ],
+  "entender": [
+    "Why a change of name can delete a database.",
+    "Why a rule needs three answers and two test plans.",
+    "What happens to a fix made from the console when the cloud is written in files.",
+    "Why the state file is looked after like a password."
+  ],
+  "construir": {
+    "que": "Four rules in Python that read a plan and answer whether it passes, stops or can't be known yet, with two similar cases per rule, and the written decision on five plans.",
+    "comprobar": "The checker runs changes you haven't seen through your rules and compares your cases with the decisions. To know whether your tests are any good, make a rule always answer “frena” (stop): the case that expected “pasa” (pass) has to fail. If none fails, you tested only one side."
+  },
+  "objetivos": [
+    "Read in a plan what is created, what is changed and what is deleted, before its summary.",
+    "Recognize a replacement and explain what happens to the data.",
+    "Complete rules that stop a plan, with a third answer for what isn't known yet.",
+    "Test each rule with a plan it has to stop and a similar one it has to let through.",
+    "Find a change made by hand, decide whether it is undone or written down, and say who can read a password in the state."
+  ],
+  "bibliografia": {
+    "opentofu-plan": {
+      "para_que": "The beginning: what a plan does and why you look at the final one again. It is read in part 2 of the practice. Further down are `-refresh-only` and the care saved plans need."
+    },
+    "opentofu-json": {
+      "para_que": "“Change Representation”: the actions, `before`, `after` and `after_unknown`. Also part 2."
+    },
+    "opentofu-estado": {
+      "para_que": "Why the state can carry passwords and how to look after it. Also part 2."
+    },
+    "opentofu-que-es-estado": {
+      "para_que": "The beginning: what the state is for, and what happens to a resource that is forgotten."
+    },
+    "opentofu-renombrar": {
+      "para_que": "The beginning: why changing an address deletes and creates, and how a `moved` block avoids it."
+    },
+    "opentofu-mostrar": {
+      "para_que": "The notice at the beginning: the JSON brings sensitive values in plain text."
+    },
+    "owasp-iac": {
+      "para_que": "“Develop and Distribute”: what else is checked before applying a change, besides reading the plan."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It only changes the name” (8 min)",
+      "texto": "Fictional case. The Red de Bibliotecas Populares Calafate, a network of community libraries, has its cloud written in files: a program reads them and leaves the cloud the way they say. Before touching anything, it makes a list of everything it is going to do. Today there is a change to approve, and whoever made it writes: “It only changes the name of the loans database”. Celia Brizuela, who coordinates, wants to say yes. Nahuel Ortiz, who looks after the systems, adds something: “Last night I fixed a value in that database straight from the provider's console. I didn't put it in the files, it's done anyway”. What would you look at before saying yes? And what could happen to last night's fix? Answer without looking anything up. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A plan says what is going to happen (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What is left after applying? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The rules that stop it (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Does it pass, stop or isn't it known? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "The notebook and the cloud (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What happens to what was changed by hand? (5 min)"
+    },
+    "practica": {
+      "titulo": "Five plans, four rules and a notebook (175 min)"
+    },
+    "error": {
+      "titulo": "The model aircraft club's notes (18 min)",
+      "pista": "For each note, ask yourself which field of the plan or which file decides it, and whether that fact is known."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "A revised decision (15 min)"
+    }
+  }
+}

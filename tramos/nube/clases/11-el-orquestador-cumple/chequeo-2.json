@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En Kubernetes, un sistema que lanza programas en contenedores, la cuenta `prensa` no tiene permiso para leer contraseñas guardadas. Sí puede lanzar los programas que quiera, y ver lo que escriben, en el mismo espacio donde esas contraseñas están. ¿Puede llegar a conocerlas?",
+      "tipo": "opcion",
+      "opciones": [
+        "No, porque el sistema le rechaza leerlas",
+        "No, salvo que alguien le sume un permiso",
+        "Sí, con un programa que las reciba"
+      ],
+      "correcta": 2,
+      "explicacion": "Sí. Lanza un Pod que tiene la contraseña montada como un archivo, el programa la escribe y la cuenta lee el registro. Para montarla no hace falta permiso de lectura: alcanza con poder crear el Pod en ese espacio. Si contestaste que no, miraste si la API acepta el pedido directo. Eso es cierto, y es otra pregunta."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un RoleBinding del espacio `piletas` le da a la cuenta `limpieza` el ClusterRole `leer-todo`. No tiene otra atadura. ¿Dónde puede leer?",
+      "tipo": "opcion",
+      "opciones": [
+        "En todos los espacios, porque es un ClusterRole",
+        "Solo en `piletas`",
+        "En ninguno: esa combinación no vale"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo en `piletas`. Lo que decide dónde vale es la atadura, y un RoleBinding vale en su espacio. La combinación es normal: permite escribir un rol una vez y usarlo en varios lugares. El error más probable es el primero, leer el nombre del rol y no el de la atadura."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. La cuenta `turnos` tiene dos roles en el mismo espacio. `no-tocar` le da `get` sobre `configmaps`, unos textos de configuración. `carga` le da `get` y `delete` sobre `configmaps`. ¿Puede borrar uno?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí, porque los permisos se suman",
+        "No, porque `no-tocar` lo impide",
+        "No, porque cuando dos roles difieren vale el más chico"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. Alcanza con que un rol lo dé. En RBAC no hay reglas que prohíban, y el nombre de un rol no decide nada. El error más probable es traer la regla de la clase 2, donde un `Deny` gana: `no-tocar` no tiene ningún `Deny`, porque acá no existe. Para que no borre, se saca la atadura de `carga` o el verbo."
+    }
+  ]
+}

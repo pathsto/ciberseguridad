@@ -887,7 +887,7 @@
       "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Clase 11. Leído: «Least privilege», «Listing secrets» y «Workload creation». Explica por qué crear un Pod da más de lo que parece.",
+      "por_que": "Clase 11. Leído: «Least privilege», «Listing secrets», «Workload creation» y «Persistent volume creation». Explica por qué crear un Pod da más de lo que parece.",
       "tipo": "documento",
       "revisado": null
     },
@@ -899,6 +899,72 @@
       "licencia": "CC-BY-4.0",
       "idioma": "en",
       "por_que": "Clase 11. Leído: el perfil Restricted. De ahí salen los cuatro campos que revisa el filtro; el perfil pide más.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-pods",
+      "titulo": "Kubernetes: Pods",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: «Pod update and replacement». Dice qué campos se pueden cambiar en un Pod que corre, y la imagen es uno.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-ciclo-pod",
+      "titulo": "Kubernetes: Pod Lifecycle",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: «How Pods handle problems with containers». Si se corta un contenedor, se vuelve a arrancar en el mismo Pod.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-secretos",
+      "titulo": "Kubernetes: Secrets",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: el aviso del comienzo. Quien puede crear un Pod en un espacio puede leer cualquier secreto de ese espacio.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-admision",
+      "titulo": "Kubernetes: Pod Security Admission",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: los modos y «Workload resources and Pod templates». Al rechazar, revisa Pods y no los recursos que los crean.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-objetos",
+      "titulo": "Kubernetes: Objects in Kubernetes",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: «Describing a Kubernetes object». Los archivos suelen ir en YAML y también pueden ir en JSON.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-deployment",
+      "titulo": "Kubernetes: Deployments",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11, para profundizar. Leído: el comienzo de «Updating a Deployment». Cambiar la plantilla reemplaza las copias de a poco; cambiar la cantidad, no.",
       "tipo": "documento",
       "revisado": null
     },
@@ -1053,6 +1119,39 @@
       "licencia": "MPL-2.0 (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 13. Leído: la página. Pide tratar el archivo de estado como un dato sensible. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "opentofu-renombrar",
+      "titulo": "OpenTofu: Refactoring",
+      "autor": "The OpenTofu Authors",
+      "url": "https://opentofu.org/docs/language/modules/develop/refactoring/",
+      "licencia": "MPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: el comienzo y «moved Block Syntax». Cambiar el nombre de un recurso borra el viejo y crea otro, salvo que se anote con `moved`. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "opentofu-que-es-estado",
+      "titulo": "OpenTofu: State",
+      "autor": "The OpenTofu Authors",
+      "url": "https://opentofu.org/docs/language/state/",
+      "licencia": "MPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: el comienzo e «Inspection and Modification». Dice qué guarda el estado, dónde, y qué es olvidar un recurso. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "opentofu-mostrar",
+      "titulo": "OpenTofu: Command: show",
+      "autor": "The OpenTofu Authors",
+      "url": "https://opentofu.org/docs/cli/commands/show/",
+      "licencia": "MPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: el comienzo y las opciones. Avisa que el JSON muestra los valores sensibles en texto. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

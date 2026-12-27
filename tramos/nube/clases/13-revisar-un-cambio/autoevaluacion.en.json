@@ -1,0 +1,55 @@
+{
+  "original": "10627ec50905",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a bookbinder's, at 3 in the morning someone closed from the console a port that an unknown program was using to get in. The files still leave it open. At 9 a change to something else has to be applied. What goes first?",
+      "opciones": [
+        "Applying the 9 o'clock change: the closure is newer and is kept",
+        "Putting the closure in the files, and asking for the plan afterwards",
+        "Opening it again from the console, so that it matches the files"
+      ],
+      "explicacion": "Writing down the closure. If not, the 9 o'clock plan proposes opening the port again, mixed in with the other change. The most likely mistake is the first one: believing that the latest thing wins. Reopening it makes everything match, with the door open."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A glazier's tidies up its files. The plan says: `nube_base.stock`, `[\"delete\"]`; `nube_base.inventario`, `[\"create\"]`, with the same values. Whoever made it explains: “It is the same database, I changed its name in the files”. What do you ask for?",
+      "opciones": [
+        "Nothing: the values are the same, so it is the same one",
+        "For the new one to be created first and the old one deleted afterwards",
+        "For the files to say it is the same one, and a new plan without `delete`"
+      ],
+      "explicacion": "For the files to say so, with a `moved` block, and to read the plan again. For OpenTofu they are two resources, because the address changed. The same values describe a database that is alike, and empty. The second one changes the order, and the data is lost all the same."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At an umbrella factory, someone writes a rule to stop ports open to the internet. They test it with eight plans that had to stop, and it stops all eight. What could be wrong with the rule without those tests showing it?",
+      "opciones": [
+        "That it stops the good plans too",
+        "That it lets one of those eight through",
+        "Nothing: eight out of eight is enough"
+      ],
+      "explicacion": "That it stops the good ones too. A rule that always answers “stop” gets eight out of eight. You need a plan similar to one of those, which has to pass. The most likely mistake is the third one: adding cases on the same side gives confidence, and doesn't look at the other."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a flower market, the request says: “Let 'etiquetas' (labels) read the new photos”. The plan adds `leer` and `borrar` on `flores-ejemplo-fotos/*`. The class's four rules answer “passes”. What do you do?",
+      "opciones": [
+        "I apply it: it passed all the rules",
+        "I don't apply it: nobody asked for `borrar`",
+        "I apply it, and then write a rule about `borrar`"
+      ],
+      "explicacion": "It isn't applied like that. “Passes” means that no rule stops it, and the rules don't know the request. The task is to read, and `borrar` is too much: it is the criterion of class 3 of this stage. The most likely mistake is the first one. A new rule may be useful, and it doesn't fix this permission."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a tea house, an agent makes a plan and describes it: “Updates the description of a network rule”. The plan brings an `update` on that rule. In `before`, the ports go from 443 to 443; in `after`, from 22 to 443. The source is `0.0.0.0/0` in both. What does the class's port rule answer?",
+      "opciones": [
+        "It passes, because 443 was already open to the whole internet",
+        "It can't be known yet, because it isn't known what it changed it for",
+        "It stops, because the new range includes an administration port"
+      ],
+      "explicacion": "It stops. 22 is between 22 and 443, and the source is the whole internet. The most likely mistake is the first one, which looks at the familiar port and not at the edge that moved. The agent's reason isn't known, and the rule doesn't need it: the ports and the source are in `after`."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, no help. An aquarium has its cloud in files, with decisions D1 to D4 from the class and no exceptions. A plan arrives with three changes: `nube_deposito.visitas` (visits), `[\"update\"]`, where `publico` goes from `false` to `true`; `nube_regla_entrada.bombas` (pumps), `[\"create\"]`, port 22, with the source in `after_unknown`; and `nube_politica.peces` (fish), `[\"update\"]`, from `leer` on `acuario-ejemplo-peces/*` to `leer` and `guardar` on the same. The request says: “Show the visiting hours on the website, and let 'peces' save its measurements”. Besides, since Saturday the database's backups last 20 days, and the files say 5: whoever is in charge raised it from the console, with an accepted request. Write: what each rule answers about each change and the decision on the plan; which change isn't in the request; what has to happen for each one to be applied; and what you do about the backups, and when. At the end, say which fact would make you change something in your answer.",
+      "respuesta_modelo": "On `visitas`, the storage rule stops: it ends up public and there is no exception. On `bombas`, the port rule answers that it can't be known yet: it is 22 and the source is missing. `peces` passes: it names the actions and the bucket, and saving is in the request. The whole plan stops, because one is enough. `bombas` isn't in the request: you have to ask who needs it and for what, and take it out if nobody stands by it. For `visitas`, write the exception with its reason, after checking that only the hours are in that bucket, or publish the hours in another bucket. For `bombas`, besides the request, look in the files for where the source comes from. `peces` can go today, in a separate plan. The backups are written in the files, before applying anything else: the next plan would propose going back to 5, and none of the four rules stops it. My answer would change if I knew that `visitas` also holds data on the people who book: then it isn't made public, with or without an exception.",
+      "explicacion": "The most likely mistakes: approving `visitas` because the request wants it shown, without the exception or looking at what else is inside; stopping or approving `bombas` as if the source were known, and not noticing that nobody asked for it; stopping `peces` because of the `*`, which is inside a named bucket; and leaving the backups for later, so that the `peces` plan can lower them. Asking for a single new plan with everything corrected is valid too, if the backups are already written down."
+    }
+  }
+}

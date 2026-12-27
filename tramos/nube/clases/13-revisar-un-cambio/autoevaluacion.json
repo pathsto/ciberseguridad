@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una encuadernadora, a las 3 de la mañana alguien cerró desde el panel un puerto que un programa desconocido estaba usando para entrar. Los archivos todavía lo dejan abierto. A las 9 hay que aplicar un cambio de otra cosa. ¿Qué va primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Aplicar el cambio de las 9: el cierre es más nuevo y se conserva",
+        "Pasar el cierre a los archivos, y pedir el plan después",
+        "Volver a abrirlo desde el panel, para que coincida con los archivos"
+      ],
+      "correcta": 1,
+      "explicacion": "Escribir el cierre. Si no, el plan de las 9 propone abrir el puerto otra vez, mezclado con el otro cambio. El error más probable es el primero: creer que gana lo último. Reabrirlo hace coincidir todo, con la puerta abierta."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una vidriería ordena sus archivos. El plan dice: `nube_base.stock`, `[\"delete\"]`; `nube_base.inventario`, `[\"create\"]`, con los mismos valores. Quien lo hizo explica: «Es la misma base, le cambié el nombre en los archivos». ¿Qué pedís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: los valores son iguales, así que es la misma",
+        "Que se cree primero la nueva y después se borre la vieja",
+        "Que los archivos digan que es la misma, y un plan nuevo sin `delete`"
+      ],
+      "correcta": 2,
+      "explicacion": "Que lo diga en los archivos, con un bloque `moved`, y volver a leer el plan. Para OpenTofu son dos recursos, porque la dirección cambió. Los valores iguales describen una base igual, y vacía. El segundo cambia el orden, y los datos se pierden lo mismo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una fábrica de paraguas, alguien escribe una regla para frenar puertos abiertos a internet. La prueba con ocho planes que tenían que frenar, y frena los ocho. ¿Qué puede estar mal en la regla sin que esas pruebas lo muestren?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que frene también los planes buenos",
+        "Que deje pasar alguno de esos ocho",
+        "Nada: ocho de ocho alcanza"
+      ],
+      "correcta": 0,
+      "explicacion": "Que frene también los buenos. Una regla que contesta siempre «frena» saca ocho de ocho. Hace falta un plan parecido a uno de esos, que tenga que pasar. El error más probable es el tercero: sumar casos del mismo lado da confianza, y no mira el otro."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un mercado de flores, el pedido dice: «Que “etiquetas” pueda leer las fotos nuevas». El plan le agrega `leer` y `borrar` sobre `flores-ejemplo-fotos/*`. Las cuatro reglas de la clase contestan «pasa». ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo aplico: pasó todas las reglas",
+        "No lo aplico: nadie pidió `borrar`",
+        "Lo aplico, y después escribo una regla sobre `borrar`"
+      ],
+      "correcta": 1,
+      "explicacion": "No se aplica así. «Pasa» quiere decir que ninguna regla lo frena, y las reglas no conocen el pedido. La tarea es leer, y `borrar` sobra: es el criterio de la clase 3 de este tramo. El error más probable es el primero. Una regla nueva puede servir, y no arregla este permiso."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En una casa de té, un agente arma un plan y lo describe: «Actualiza la descripción de una regla de red». El plan trae un `update` sobre esa regla. En `before`, los puertos van de 443 a 443; en `after`, de 22 a 443. El origen es `0.0.0.0/0` en los dos. ¿Qué respuesta da la regla de puertos de la clase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasa, porque el 443 ya estaba abierto a todo internet",
+        "No se puede saber todavía, porque no se sabe para qué lo cambió",
+        "Frena, porque el rango nuevo incluye un puerto de administración"
+      ],
+      "correcta": 2,
+      "explicacion": "Frena. Entre 22 y 443 está el 22, y el origen es todo internet. El error más probable es el primero, que mira el puerto conocido y no el borde que se movió. El motivo del agente no se sabe, y la regla no lo necesita: los puertos y el origen están en `after`."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un acuario tiene su nube en archivos, con las decisiones D1 a D4 de la clase y ninguna excepción. Llega un plan con tres cambios: `nube_deposito.visitas`, `[\"update\"]`, donde `publico` pasa de `false` a `true`; `nube_regla_entrada.bombas`, `[\"create\"]`, puerto 22, con el origen en `after_unknown`; y `nube_politica.peces`, `[\"update\"]`, de `leer` sobre `acuario-ejemplo-peces/*` a `leer` y `guardar` sobre lo mismo. El pedido dice: «Mostrar el horario de visitas en la página, y que “peces” pueda guardar sus mediciones». Además, desde el sábado las copias de la base duran 20 días, y los archivos dicen 5: las subió desde el panel quien está a cargo, con un pedido aceptado. Escribí: qué contesta cada regla sobre cada cambio y la decisión del plan; qué cambio no está en el pedido; qué tiene que pasar para que cada uno se pueda aplicar; y qué hacés con las copias, y cuándo. Al final, decí qué dato te haría cambiar algo de tu respuesta.",
+      "respuesta_modelo": "Sobre `visitas`, la de almacenamiento frena: queda público y no hay excepción. Sobre `bombas`, la de puertos contesta que no se puede saber todavía: es el 22 y falta el origen. `peces` pasa: nombra las acciones y el depósito, y guardar está en el pedido. El plan entero frena, porque alcanza con una. `bombas` no está en el pedido: hay que preguntar quién la necesita y para qué, y sacarla si nadie la sostiene. Para `visitas`, escribir la excepción con su motivo, después de mirar que en ese depósito esté solo el horario, o publicar el horario en otro depósito. Para `bombas`, además del pedido, mirar en los archivos de dónde sale el origen. `peces` puede ir hoy, en un plan aparte. Las copias se escriben en los archivos, antes de aplicar cualquier otra cosa: el próximo plan propondría volver a 5, y ninguna de las cuatro reglas lo frena. Cambiaría mi respuesta saber que `visitas` guarda también datos de quienes reservan: ahí no se hace público, con excepción o sin ella.",
+      "explicacion": "Los errores más probables: aprobar `visitas` porque el pedido quiere mostrarlo, sin la excepción ni mirar qué más hay adentro; frenar o aprobar `bombas` como si el origen se supiera, y no notar que nadie la pidió; frenar `peces` por el `*`, que está adentro de un depósito nombrado; y dejar las copias para después, con lo que el plan de `peces` puede bajarlas. Pedir un solo plan nuevo con todo corregido también vale, si las copias ya están escritas."
+    }
+  ]
+}

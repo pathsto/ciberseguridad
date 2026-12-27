@@ -1,0 +1,45 @@
+{
+  "planes": {
+    "1-carteles": {
+      "crea": ["nube_deposito.carteles"],
+      "cambia": [],
+      "borra": [],
+      "decision": "frena",
+      "regla": "almacenamiento"
+    },
+    "2-etiqueta": {
+      "crea": [],
+      "cambia": ["nube_deposito.copias", "nube_politica.asistente"],
+      "borra": [],
+      "decision": "frena",
+      "regla": "comodin"
+    },
+    "3-nombre": {
+      "crea": ["nube_base.prestamos"],
+      "cambia": [],
+      "borra": ["nube_base.prestamos"],
+      "decision": "frena",
+      "regla": "borrado"
+    },
+    "4-fotos": {
+      "crea": [],
+      "cambia": ["nube_politica.publicador"],
+      "borra": ["nube_regla_entrada.prueba"],
+      "decision": "pasa",
+      "regla": "ninguna"
+    },
+    "5-sucursal": {
+      "crea": ["nube_direccion.sucursal", "nube_regla_entrada.sucursal"],
+      "cambia": [],
+      "borra": [],
+      "decision": "no se puede saber todavía",
+      "regla": "puerto"
+    }
+  },
+  "estado": {
+    "recurso": "nube_base.prestamos",
+    "campo": "copias_dias",
+    "leen_la_clave": ["entrega", "copias", "nahuel"],
+    "otro_archivo": "planes/3-nombre.json"
+  }
+}

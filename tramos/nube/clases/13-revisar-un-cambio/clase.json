@@ -1,0 +1,159 @@
+{
+  "id": "nube/13",
+  "titulo": "Revisar un cambio antes de que exista: infraestructura como código",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un archivo JSON, con listas y objetos adentro de otros.",
+    "Leer un `if` y un `for`, y preguntar en Python si algo está en una lista.",
+    "Las clases 3 y 5 de este tramo ayudan: achicar un permiso y decidir si un depósito queda abierto. Acá se recuerdan en una frase.",
+    "No hace falta haber usado OpenTofu ni tener una cuenta de nube."
+  ],
+  "entender": [
+    "Por qué un cambio de nombre puede borrar una base.",
+    "Por qué una regla necesita tres respuestas y dos planes de prueba.",
+    "Qué pasa con un arreglo hecho desde el panel cuando la nube está escrita en archivos.",
+    "Por qué el archivo de estado se cuida como una contraseña."
+  ],
+  "construir": {
+    "que": "Cuatro reglas en Python que leen un plan y contestan si pasa, si frena o si no se puede saber todavía, con dos casos parecidos por regla, y la decisión escrita sobre cinco planes.",
+    "comprobar": "El verificador le pasa a tus reglas cambios que no viste y compara tus casos con las decisiones. Para saber si tus pruebas sirven, hacé que una regla conteste siempre «frena»: tiene que fallar el caso que esperaba «pasa». Si no falla ninguno, probaste un solo lado."
+  },
+  "objetivos": [
+    "Leer en un plan qué se crea, qué se cambia y qué se borra, antes que su resumen.",
+    "Reconocer un reemplazo y explicar qué pasa con los datos.",
+    "Completar reglas que frenan un plan, con una tercera respuesta para lo que todavía no se sabe.",
+    "Probar cada regla con un plan que tiene que frenar y otro parecido que tiene que pasar.",
+    "Encontrar un cambio hecho a mano, decidir si se deshace o se escribe, y decir quién puede leer una contraseña del estado."
+  ],
+  "requiere": [],
+  "minutos": 284,
+  "bibliografia": [
+    {
+      "ref": "opentofu-plan",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: qué hace un plan y por qué se vuelve a mirar el final. Se lee en la parte 2 de la práctica. Más abajo están `-refresh-only` y el cuidado con los planes guardados."
+    },
+    {
+      "ref": "opentofu-json",
+      "grupo": "base",
+      "para_que": "En inglés, «Change Representation»: las acciones, `before`, `after` y `after_unknown`. También la parte 2."
+    },
+    {
+      "ref": "opentofu-estado",
+      "grupo": "base",
+      "para_que": "En inglés: por qué el estado puede traer contraseñas y cómo cuidarlo. También la parte 2."
+    },
+    {
+      "ref": "opentofu-que-es-estado",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: para qué sirve el estado, y qué pasa con un recurso que se olvida."
+    },
+    {
+      "ref": "opentofu-renombrar",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: por qué cambiar una dirección borra y crea, y cómo lo evita un bloque `moved`."
+    },
+    {
+      "ref": "opentofu-mostrar",
+      "grupo": "base",
+      "para_que": "En inglés, el aviso del comienzo: el JSON trae los valores sensibles en texto."
+    },
+    {
+      "ref": "owasp-iac",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «Develop and Distribute»: qué más se controla antes de aplicar un cambio, además de leer el plan."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Solo cambia el nombre» (8 min)",
+      "texto": "Caso ficticio. La Red de Bibliotecas Populares Calafate tiene su nube escrita en archivos: un programa los lee y deja la nube como dicen. Antes de tocar nada, arma una lista de todo lo que va a hacer. Hoy hay un cambio para aprobar, y quien lo hizo escribe: «Solo cambia el nombre de la base de préstamos». Celia Brizuela, que coordina, quiere decir que sí. Nahuel Ortiz, que se ocupa de los sistemas, cuenta algo más: «Anoche arreglé un valor de esa base directo desde el panel del proveedor. En los archivos no lo puse, total ya está». ¿Qué mirarías antes de decir que sí? ¿Y qué puede pasar con el arreglo de anoche? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Un plan dice qué va a pasar (9 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué queda después de aplicar? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Las reglas que lo frenan (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Pasa, frena o no se sabe? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "El cuaderno y la nube (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué pasa con lo que se cambió a mano? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Cinco planes, cuatro reglas y un cuaderno (175 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/13-revisar-un-cambio",
+      "verifica": "labs/13-revisar-un-cambio/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "Las notas del club de aeromodelismo (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate qué campo del plan o qué archivo la decide, y si ese dato se sabe."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,86 @@
+{
+  "apiVersion": "v1",
+  "kind": "List",
+  "items": [
+    { "apiVersion": "v1", "kind": "Namespace", "metadata": { "name": "biblioteca" } },
+    { "apiVersion": "v1", "kind": "Namespace", "metadata": { "name": "prestamos" } },
+    { "apiVersion": "v1", "kind": "Namespace", "metadata": { "name": "talleres" } },
+    { "apiVersion": "v1", "kind": "Namespace", "metadata": { "name": "respaldo" } },
+
+    { "apiVersion": "v1", "kind": "ServiceAccount", "metadata": { "name": "publicador", "namespace": "biblioteca" } },
+    { "apiVersion": "v1", "kind": "ServiceAccount", "metadata": { "name": "asistente", "namespace": "biblioteca" } },
+    { "apiVersion": "v1", "kind": "ServiceAccount", "metadata": { "name": "copias", "namespace": "respaldo" } },
+
+    { "apiVersion": "v1", "kind": "Secret", "metadata": { "name": "clave-modelo", "namespace": "biblioteca" } },
+    { "apiVersion": "v1", "kind": "Secret", "metadata": { "name": "clave-copias", "namespace": "respaldo" } },
+    { "apiVersion": "v1", "kind": "Secret", "metadata": { "name": "clave-prestamos", "namespace": "prestamos" } },
+    { "apiVersion": "v1", "kind": "Secret", "metadata": { "name": "clave-inscripciones", "namespace": "talleres" } },
+
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRole", "metadata": { "name": "mirar-pods" },
+      "rules": [ { "apiGroups": [""], "resources": ["pods"], "verbs": ["get", "list"] } ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRoleBinding", "metadata": { "name": "celia-mira" },
+      "subjects": [ { "kind": "User", "name": "celia", "apiGroup": "rbac.authorization.k8s.io" } ],
+      "roleRef": { "kind": "ClusterRole", "name": "mirar-pods", "apiGroup": "rbac.authorization.k8s.io" }
+    },
+
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "Role", "metadata": { "name": "publicar", "namespace": "biblioteca" },
+      "rules": [
+        { "apiGroups": [""], "resources": ["pods"], "verbs": ["get", "list", "create", "delete"] },
+        { "apiGroups": [""], "resources": ["pods/log"], "verbs": ["get"] }
+      ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "RoleBinding", "metadata": { "name": "publicador-publica", "namespace": "biblioteca" },
+      "subjects": [ { "kind": "ServiceAccount", "name": "publicador", "namespace": "biblioteca" } ],
+      "roleRef": { "kind": "Role", "name": "publicar", "apiGroup": "rbac.authorization.k8s.io" }
+    },
+
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "Role", "metadata": { "name": "solo-lectura", "namespace": "biblioteca" },
+      "rules": [ { "apiGroups": [""], "resources": ["configmaps"], "verbs": ["get", "list"] } ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "RoleBinding", "metadata": { "name": "asistente-lee", "namespace": "biblioteca" },
+      "subjects": [ { "kind": "ServiceAccount", "name": "asistente", "namespace": "biblioteca" } ],
+      "roleRef": { "kind": "Role", "name": "solo-lectura", "apiGroup": "rbac.authorization.k8s.io" }
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "Role", "metadata": { "name": "cargar-avisos", "namespace": "biblioteca" },
+      "rules": [ { "apiGroups": [""], "resources": ["configmaps"], "verbs": ["update"] } ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "RoleBinding", "metadata": { "name": "asistente-avisa", "namespace": "biblioteca" },
+      "subjects": [ { "kind": "ServiceAccount", "name": "asistente", "namespace": "biblioteca" } ],
+      "roleRef": { "kind": "Role", "name": "cargar-avisos", "apiGroup": "rbac.authorization.k8s.io" }
+    },
+
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "ClusterRole", "metadata": { "name": "leer-secretos" },
+      "rules": [ { "apiGroups": [""], "resources": ["secrets"], "verbs": ["get"] } ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "RoleBinding", "metadata": { "name": "copias-lee-su-clave", "namespace": "respaldo" },
+      "subjects": [ { "kind": "ServiceAccount", "name": "copias", "namespace": "respaldo" } ],
+      "roleRef": { "kind": "ClusterRole", "name": "leer-secretos", "apiGroup": "rbac.authorization.k8s.io" }
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "RoleBinding", "metadata": { "name": "copias-lee-prestamos", "namespace": "prestamos" },
+      "subjects": [ { "kind": "ServiceAccount", "name": "copias", "namespace": "respaldo" } ],
+      "roleRef": { "kind": "ClusterRole", "name": "leer-secretos", "apiGroup": "rbac.authorization.k8s.io" }
+    },
+
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "Role", "metadata": { "name": "ver-la-lista", "namespace": "biblioteca" },
+      "rules": [ { "apiGroups": [""], "resources": ["secrets"], "verbs": ["list"] } ]
+    },
+    {
+      "apiVersion": "rbac.authorization.k8s.io/v1", "kind": "RoleBinding", "metadata": { "name": "guardia-controla", "namespace": "biblioteca" },
+      "subjects": [ { "kind": "User", "name": "guardia", "apiGroup": "rbac.authorization.k8s.io" } ],
+      "roleRef": { "kind": "Role", "name": "ver-la-lista", "apiGroup": "rbac.authorization.k8s.io" }
+    }
+  ]
+}

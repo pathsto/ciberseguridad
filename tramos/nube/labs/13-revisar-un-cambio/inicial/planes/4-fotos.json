@@ -1,0 +1,67 @@
+{
+  "format_version": "1.0",
+  "resource_changes": [
+    {
+      "address": "nube_politica.publicador",
+      "mode": "managed",
+      "type": "nube_politica",
+      "name": "publicador",
+      "change": {
+        "actions": ["update"],
+        "before": {
+          "id": "pol-31",
+          "identidad": "publicador",
+          "acciones": ["leer", "guardar"],
+          "sobre": ["calafate-catalogo/*"]
+        },
+        "after": {
+          "id": "pol-31",
+          "identidad": "publicador",
+          "acciones": ["leer", "guardar", "borrar"],
+          "sobre": ["calafate-catalogo/*"]
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "nube_regla_entrada.prueba",
+      "mode": "managed",
+      "type": "nube_regla_entrada",
+      "name": "prueba",
+      "change": {
+        "actions": ["delete"],
+        "before": {
+          "id": "regla-23",
+          "puerto_desde": 8080,
+          "puerto_hasta": 8080,
+          "origen": "0.0.0.0/0"
+        },
+        "after": null,
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "nube_regla_entrada.sitio",
+      "mode": "managed",
+      "type": "nube_regla_entrada",
+      "name": "sitio",
+      "change": {
+        "actions": ["no-op"],
+        "before": {
+          "id": "regla-21",
+          "puerto_desde": 443,
+          "puerto_hasta": 443,
+          "origen": "0.0.0.0/0"
+        },
+        "after": {
+          "id": "regla-21",
+          "puerto_desde": 443,
+          "puerto_hasta": 443,
+          "origen": "0.0.0.0/0"
+        },
+        "after_unknown": {}
+      }
+    }
+  ],
+  "timestamp": "2027-05-03T12:20:00Z"
+}

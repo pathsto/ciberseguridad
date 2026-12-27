@@ -295,7 +295,7 @@
     },
     "k8s-rbac-practicas": {
       "titulo": "Kubernetes: Role Based Access Control Good Practices",
-      "por_que": "Class 11. Read: “Least privilege”, “Listing secrets” and “Workload creation”. It explains why creating a Pod gives more than it seems."
+      "por_que": "Class 11. Read: “Least privilege”, “Listing secrets”, “Workload creation” and “Persistent volume creation”. It explains why creating a Pod gives more than it seems."
     },
     "k8s-perfiles": {
       "titulo": "Kubernetes: Pod Security Standards",
@@ -396,6 +396,42 @@
     "docker-guardar": {
       "titulo": "docker image save",
       "por_que": "Class 12, optional. Read: the page. It shows how to save an image of your own to a tar. Link only."
+    },
+    "k8s-pods": {
+      "titulo": "Kubernetes: Pods",
+      "por_que": "Class 11. Read: “Pod update and replacement”. It says which fields can be changed in a running Pod, and the image is one."
+    },
+    "k8s-ciclo-pod": {
+      "titulo": "Kubernetes: Pod Lifecycle",
+      "por_que": "Class 11. Read: “How Pods handle problems with containers”. If a container stops, it is started again in the same Pod."
+    },
+    "k8s-secretos": {
+      "titulo": "Kubernetes: Secrets",
+      "por_que": "Class 11. Read: the caution at the beginning. Whoever can create a Pod in a namespace can read any secret in that namespace."
+    },
+    "k8s-admision": {
+      "titulo": "Kubernetes: Pod Security Admission",
+      "por_que": "Class 11. Read: the modes and “Workload resources and Pod templates”. When rejecting, it checks Pods and not the resources that create them."
+    },
+    "k8s-objetos": {
+      "titulo": "Kubernetes: Objects in Kubernetes",
+      "por_que": "Class 11. Read: “Describing a Kubernetes object”. The files usually go in YAML and can also go in JSON."
+    },
+    "k8s-deployment": {
+      "titulo": "Kubernetes: Deployments",
+      "por_que": "Class 11, further reading. Read: the beginning of “Updating a Deployment”. Changing the template gradually replaces the copies; changing the number doesn't."
+    },
+    "opentofu-renombrar": {
+      "titulo": "OpenTofu: Refactoring",
+      "por_que": "Class 13. Read: the start and “moved Block Syntax”. Renaming a resource deletes the old one and creates another, unless it is recorded with `moved`. Link only."
+    },
+    "opentofu-que-es-estado": {
+      "titulo": "OpenTofu: State",
+      "por_que": "Class 13. Read: the start and “Inspection and Modification”. It says what the state keeps, where, and what forgetting a resource is. Link only."
+    },
+    "opentofu-mostrar": {
+      "titulo": "OpenTofu: Command: show",
+      "por_que": "Class 13. Read: the start and the options. It warns that the JSON shows sensitive values in plain text. Link only."
     }
   }
 }

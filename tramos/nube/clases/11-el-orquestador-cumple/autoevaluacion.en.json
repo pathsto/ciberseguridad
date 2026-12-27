@@ -1,0 +1,55 @@
+{
+  "original": "fe5b0544c778",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a summer camp, a ReplicaSet asks for 4 copies of `inscripciones` (enrolments) with an image that has a known flaw. The corrected image is ready. What leaves all four corrected, and still so when one goes down?",
+      "opciones": [
+        "Deleting the four copies together, so that the controller creates them again",
+        "Changing by hand the image of each of the four",
+        "Changing the template, and then replacing the copies that are running"
+      ],
+      "explicacion": "Both things, in that order. The template decides what new copies are like, and doesn't touch the ones running: that is why they are replaced as well. Deleting them without changing the file puts them back with the flaw. Changing them by hand corrects them today, and the first one that goes down comes back with the old image."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a cluster, the account `turno-noche` (night shift) has the role `solo-mirar` (only look), with `get` on `pods`, and the role `emergencias` (emergencies), with `delete` on `pods`, both in the same namespace. They want it to stop deleting. Which change achieves it?",
+      "opciones": [
+        "Giving it another role, `no-borrar` (don't delete), that names `delete`",
+        "Removing its binding to `emergencias`",
+        "Giving it `solo-mirar` with a ClusterRoleBinding as well"
+      ],
+      "explicacion": "Removing the binding that gives it. Permissions add up, and there are no rules that forbid: a role that names `delete` gives it again, whatever it is called. The most likely mistake is the first one, which in the policies from class 2 would work with a `Deny`. The third option adds reach: looking in every namespace."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A beekeepers' association has a filter with the full Restricted profile. The account `carteles` (posters) creates Pods in the namespace where `clave-socios` (members key) is, and it can't read secrets. Which change stops it reaching that key and lets it go on working?",
+      "opciones": [
+        "Having `carteles` create its Pods in another namespace, without keys",
+        "None: the full profile already prevents it",
+        "Also taking away `list` on `secrets`, which it doesn't have"
+      ],
+      "explicacion": "Separating. In its namespace it won't have that key to mount, nor the account that reads it. The full profile limits what a Pod does to the machine, and allows mounting secrets because it is normal use. Taking away a permission the account doesn't have changes nothing: the route goes through creating Pods."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a greenhouse, the ReplicaSet `riego` (watering) was accepted and asks for 2 copies. None is running. The controller notes, over and over, that the filter rejected the Pod because of `allowPrivilegeEscalation`. Where is it corrected?",
+      "opciones": [
+        "In `replicas`: asking for more, until one gets in",
+        "In the ReplicaSet's template",
+        "In the roles of whoever wrote the ReplicaSet"
+      ],
+      "explicacion": "In the template: that is where the field is missing or wrong, and every copy comes from it. Asking for more gives more rejections just the same. The roles aren't the problem: the request was accepted, and what is rejected is the content of each Pod. The filter, when it rejects, checks Pods, and that is why the ReplicaSet got through."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In a cluster's audit log, at 10:05 the account `carga` (upload) creates a Pod that mounts `clave-pagos` (payments key). There is no request from `carga` to read that secret. Someone reports: “`carga` didn't get to know the key: the log shows it never read it”. What do you correct?",
+      "opciones": [
+        "That it did get to know it, because it mounted it",
+        "Nothing: without a read request, it didn't read it",
+        "That it isn't known: what that Pod did with it has yet to be seen"
+      ],
+      "explicacion": "That it isn't known. The Pod received the key, and for that `carga` didn't have to ask to read it: the log wasn't going to show it. It doesn't prove the opposite either, because a Pod can mount a key and use it without showing it to anyone. You look at which image ran, what it wrote and who read its log. It is the criterion from class 7 of this stage: a silence is worth something depending on what the log records."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, no help. A whale-watching observatory has a cluster with a single namespace, `principal` (main). In it there are: the ReplicaSet `mapa` (map), which asks for 3 copies of the public page; the secret `clave-donaciones` (donations key); the service account `donaciones`, which reads that secret; and the account `voluntariado` (volunteers), which can create Pods and read their log to test new maps. There is no admission filter. Yesterday `voluntariado` changed by hand, with help from whoever administers, the image of one copy of `mapa` to show a new route. Write: what will happen to that change and how to make it last; what `voluntariado` can reach and by which steps; what you would separate; what a filter with the four fields would add and what it wouldn't. At the end, say which piece of data would make you change something in your answer.",
+      "respuesta_modelo": "The change lasts until that copy is replaced: the new one comes from the template. Meanwhile, one of the three copies shows the route and the other two don't, and the ReplicaSet doesn't correct it because it counts three. To make it last, the image is changed in the file and the copies are replaced. `voluntariado` reaches `clave-donaciones` by two routes: it creates a Pod that mounts the secret, or one that runs with the account `donaciones` and asks the API for it; in both it reads the log. I would move the secret and the account `donaciones` to another namespace, with their bindings, or `voluntariado`'s tests to one of their own. I would also change the key, because it was already within reach. The filter would limit what a test Pod can do to the machine: no root, no gaining privileges, no capabilities and with the system call filter. It doesn't stop a Pod that meets all of that and mounts the key. But it is needed along with the separation: a Pod that reaches the machine could read keys of other namespaces. The full profile is better. I would change the priority if the key were no longer valid, or if something more sensitive than donations ran in `principal`.",
+      "explicacion": "The most likely mistakes: saying that the ReplicaSet will correct the changed copy, when it counts copies; naming a single route to the key and forgetting the service account; moving the secret and leaving the account, so the second route stays open; and relying only on the filter to protect the key. Moving `voluntariado` or moving the key with its account: both are valid, if you say what stays in each namespace."
+    }
+  }
+}

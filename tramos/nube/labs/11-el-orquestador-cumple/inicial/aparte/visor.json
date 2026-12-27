@@ -1,0 +1,44 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "visor",
+    "namespace": "biblioteca"
+  },
+  "spec": {
+    "volumes": [
+      {
+        "name": "maquina",
+        "hostPath": {
+          "path": "/etc"
+        }
+      }
+    ],
+    "securityContext": {
+      "runAsNonRoot": true,
+      "seccompProfile": {
+        "type": "RuntimeDefault"
+      }
+    },
+    "containers": [
+      {
+        "name": "visor",
+        "image": "calafate/visor:1",
+        "securityContext": {
+          "allowPrivilegeEscalation": false,
+          "capabilities": {
+            "drop": [
+              "ALL"
+            ]
+          }
+        },
+        "volumeMounts": [
+          {
+            "name": "maquina",
+            "mountPath": "/maquina"
+          }
+        ]
+      }
+    ]
+  }
+}
