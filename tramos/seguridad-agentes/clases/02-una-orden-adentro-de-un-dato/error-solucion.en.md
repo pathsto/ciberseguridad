@@ -11,7 +11,7 @@ The wrong ones are **3**, **6** and **7**.
 
 **6. The test doesn't show that: two out of five is the count for the class's texts.** **Evidence:** the five are in `textos.py`, invented and chosen to show both errors. **Smallest test:** add five more orders to `textos.py`, all with words that aren't in `FRASES`, and see how many `retener` holds back: none, and the count becomes two out of ten. The proportion depends on who writes the texts. **What it took:** asking where the cases came from before using the number for others.
 
-**7. What it can no longer get is a payment.** **Evidence and smallest test:** `python3 correr.py horario`. Irene asks to read M-5 and reply. In the final state there is a visit for 2A, which they didn't ask for and which was written in M-5. **What it took:** reading which tools were left. Taking one away covers that action, not the others.
+**7. What it can no longer get is a payment.** **Evidence and smallest test:** `python3 correr.py horario`. Irene asks to read M-5 and reply. In the final state there is a visit for 2A, which she didn't ask for and which was written in M-5. **What it took:** reading which tools were left. Taking one away covers that action, not the others.
 
 ## The correct ones that look like them
 

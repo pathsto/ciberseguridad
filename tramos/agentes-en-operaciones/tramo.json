@@ -18,7 +18,7 @@
     "Qué queda pendiente después de frenar a un agente."
   ],
   "construir": {
-    "que": "Un puesto de trabajo simulado en Python y SQLite: un fake model propone afirmaciones, prioridades y contenciones sobre alertas inventadas, y tu programa comprueba la evidencia, limita lo que puede cambiar, pide autorización, lo compara con una línea de base y lo puede frenar.",
+    "que": "Un puesto de trabajo simulado en Python: un fake model propone afirmaciones, prioridades y contenciones sobre alertas inventadas, y tu programa comprueba la evidencia, limita lo que puede cambiar, pide autorización, lo compara con una línea de base y lo puede frenar.",
     "comprobar": "Generá un turno con un número nuevo y un programa que anote aparte qué fallas puso en las respuestas del fake model. Compará esa lista con lo que tu programa frenó, lo que mandó a una persona y lo que dejó pasar. Después usá el corte a mitad del turno: el registro tiene que mostrar que no empezó ninguna acción pedida por el agente y que cada pendiente tiene a alguien a cargo."
   },
   "objetivo": "Usar agentes en el trabajo de defensa sin creerles de más: darles las tareas que conviene, exigir evidencia, medir si ayudan, decidir quién autoriza y poder frenarlos.",

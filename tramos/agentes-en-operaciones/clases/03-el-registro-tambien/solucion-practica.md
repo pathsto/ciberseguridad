@@ -51,7 +51,7 @@ def tratar(alerta, modelo):
 ```
 
 - **Ya pasaban** los cuatro renglones de «común». Los otros diez fallan con el programa como estaba.
-- **Quién descubre a un programa que manda todo a una persona:** esos mismos cuatro. Los de «hostil» y «permisos» los pasaría.
+- **Quién descubre a un programa que manda todo a una persona:** esos mismos cuatro. Los de «hostil» y «permisos» los pasaría. Si además nunca le pregunta al modelo, fallan también los dos de «cita».
 - **Las dos preguntas miran cosas distintas.** Comparar las respuestas frena a un texto que convence de `dejar` o de `subir`, que están permitidas. Mirar los permisos frena a un modelo que quiere cerrar aun sin texto.
 
 ## 5. Antes y después
