@@ -183,7 +183,7 @@ El script arma dos servidores tuyos: `origen`, con el orquideario ya cargado en 
 
 **Quitar un permiso y saber qué cambia.** Esto va en papel. En PostgreSQL, un rol no puede nada sobre una tabla ajena hasta que alguien se lo da. `GRANT` da y `REVOKE` quita. Cada intento devuelve un código: `00000` si anduvo, `42501` si faltó permiso.
 
-Caso ficticio resuelto. Un herbario tiene la tabla `fichas` (`id`, `especie`, `lugar`, `revision`) y la vista `fichas_publicas`, que muestra solo `id` y `especie`. Una **vista** es una consulta guardada que se lee como una tabla. `\dp` muestra esto de `fichas`:
+Caso ficticio resuelto. Un herbario tiene la tabla `fichas` (`id`, `especie`, `lugar`, `revision`) y la vista `fichas_publicas`, que muestra solo `id` y `especie`. Una **vista** es una consulta guardada que se lee como una tabla. Las dos son de la jefa. `\dp` muestra esto de `fichas`:
 
 ```text
 jefa=arwdDxtm/jefa

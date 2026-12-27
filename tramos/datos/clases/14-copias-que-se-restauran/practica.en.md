@@ -1,5 +1,5 @@
 ---
-original: 75733c2cb67f
+original: 977aee0c86c7
 ---
 # Copy, break and restore
 
@@ -186,7 +186,7 @@ The script sets up two servers of your own: `origen` (origin), with the orchid h
 
 **Taking away a permission and knowing what changes.** This is on paper. In PostgreSQL, a role can do nothing on someone else's table until it is given permission. `GRANT` gives and `REVOKE` takes away. Each attempt returns a code: `00000` if it worked, `42501` if permission was missing.
 
-Fictional case, solved. A herbarium has the table `fichas` (records), with `id`, `especie` (species), `lugar` (place) and `revision` (review), and the view `fichas_publicas`, which shows only `id` and `especie`. A **view** is a saved query that is read like a table. `\dp` shows this for `fichas`:
+Fictional case, solved. A herbarium has the table `fichas` (records), with `id`, `especie` (species), `lugar` (place) and `revision` (review), and the view `fichas_publicas`, which shows only `id` and `especie`. A **view** is a saved query that is read like a table. Both belong to `jefa`, the head. `\dp` shows this for `fichas`:
 
 ```text
 jefa=arwdDxtm/jefa
@@ -197,7 +197,7 @@ consulta=r/jefa
 
 The last line has no name: it is `PUBLIC`, that is, **every role**. In the owner's line, the letters after `d` are other permissions, which you don't use here. The plan says:
 
-- `carga` (data entry) reads, adds records with number, species and place, and corrects only the place. The review is marked by `jefa`, the head.
+- `carga` (data entry) reads, adds records with number, species and place, and corrects only the place. The review is marked by `jefa`.
 - `consulta` (lookup) reads the view and nothing else. It already has permission on it.
 
 Someone proposes four separate changes. For each one: what stops working and what goes on.

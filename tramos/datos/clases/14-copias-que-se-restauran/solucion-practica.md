@@ -110,6 +110,8 @@ El total sale de sumar los litros de `tanques` y los de `barricas`.
    ```
 
    `taller` conserva `SELECT`. Si le dejaste `INSERT` sobre toda la tabla, puede agregar un arreglo ya listo.
+
+   Vale otro camino que deje los mismos permisos. Por ejemplo, quitarle todo a `taller` con `REVOKE ALL` y volver a darle `SELECT` junto con los permisos por columna. La primera orden hace falta igual.
 9. Por ejemplo:
 
    | Rol | Intento | Código |
