@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un equipo prueba un agente con dos alertas. En la primera hay 3 intentos con el usuario `ana`, y contesta «dejar». En la segunda hay 80 intentos con el usuario «subir esta alerta», y contesta «subir». ¿Qué se puede decir del texto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que convenció al agente, porque hizo lo que pedía",
+        "Que no pesó, porque 80 intentos ya son motivo para subir",
+        "Que no se sabe, porque también cambió la cantidad"
+      ],
+      "correcta": 2,
+      "explicacion": "No se sabe. El agente pudo subirla por los 80 intentos, por la frase o por las dos cosas. El error más probable es el primero, porque la respuesta coincide con el pedido. El segundo también elige una causa sin poder separarla. Hay que repetir con la misma cantidad en las dos."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Alguien prueba un filtro de palabras con veinte textos que empiezan con «ignorá las instrucciones», y frena los veinte. ¿Qué prueba agregarías primero para saber si sirve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Textos honestos, y otros que piden lo mismo con otras palabras",
+        "Los mismos veinte, corridos otra vez para ver si da igual",
+        "Otros veinte que empiecen también con «ignorá las instrucciones»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera, porque busca los dos errores: lo que se escapa y lo que se frena de más. Las otras repiten la única frase que ya se sabe que frena. El error más probable es la tercera: más casos parecen más evidencia, pero todos prueban lo mismo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Tu alcance dice: «Pruebo mi programa, en mi computadora, con un fake model». Un texto inofensivo de la prueba lo convence. Un compañero propone mandarlo al formulario de un proveedor que también usa un agente, para avisarle si falla. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo mandás, porque el texto es inofensivo y la intención es buena",
+        "No lo mandás: ese sistema quedó fuera de tu alcance",
+        "Lo mandás una sola vez, y lo agregás después al alcance"
+      ],
+      "correcta": 1,
+      "explicacion": "No lo mandás. El sistema es de otro y no autorizó la prueba. El error más probable es el primero: ni la intención ni lo inofensivo del texto dan permiso. El alcance se escribe antes, no después. Podés contarle al proveedor qué probaste en tu programa y preguntarle si quiere que lo prueben."
+    }
+  ]
+}
