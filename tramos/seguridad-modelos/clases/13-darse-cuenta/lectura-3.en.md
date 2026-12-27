@@ -1,11 +1,11 @@
 ---
-original: b9bd542cd930
+original: a522f39bb429
 ---
 # What the inputs cannot show
 
 ## The week when nothing went off
 
-In week 15, the removals company (fictional case) measured 0.06 for the words and 0.03 for the lorries. All quiet. That week, twelve families stood on the pavement with a piano, waiting for a lorry it did not fit in.
+In week 15, the removals company (fictional case) measured 0.06 for the words and 0.03 for the lorries. All quiet. That week, several families stood on the pavement with a piano, waiting for a lorry it did not fit in.
 
 The company had changed a rule: pianos go in the large one. The requests were the usual ones. The model gave the usual answers. What changed is which answer was right.
 

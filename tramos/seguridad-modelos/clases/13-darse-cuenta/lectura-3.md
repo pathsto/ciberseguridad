@@ -2,7 +2,7 @@
 
 ## La semana en la que no sonó nada
 
-En la semana 15, la empresa de mudanzas (caso ficticio) midió 0,06 en las palabras y 0,03 en los camiones. Todo tranquilo. Esa semana, doce familias esperaron con el piano en la vereda un camión donde no entraba.
+En la semana 15, la empresa de mudanzas (caso ficticio) midió 0,06 en las palabras y 0,03 en los camiones. Todo tranquilo. Esa semana, varias familias esperaron con el piano en la vereda un camión donde no entraba.
 
 La empresa había cambiado una regla: los pianos van en el grande. Los pedidos eran los de siempre. El modelo contestó lo de siempre. Lo que cambió es cuál era la respuesta correcta.
 

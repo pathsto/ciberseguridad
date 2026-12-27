@@ -1,5 +1,5 @@
 ---
-original: ce1ab1b0cdfc
+original: 414b562aa405
 ---
 # Twelve weeks and two surprises
 
@@ -118,7 +118,7 @@ Every Monday, Nélida draws 40 messages from the previous week at random and wri
    ```
 
    Write yours under `muestra`, in `trabajo/regla.txt`.
-3. **Predict:** in which weeks, from 7 to 12, will the sample raise an alert? Then:
+3. **Predict**, before reading step 4: in which weeks, from 7 to 12, will the sample raise an alert, and why? Then:
 
    ```sh
    python3 semanas.py abrir muestra

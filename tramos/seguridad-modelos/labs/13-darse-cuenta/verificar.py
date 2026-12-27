@@ -87,8 +87,10 @@ def problema_funcion():
         return "devuelve solo la diferencia más grande. Va la mitad de la suma de todas"
     if igual_a(lambda b, s: 2 * referencia(b, s)):
         return "falta la mitad: dos semanas sin nada en común tienen que dar 1, y dan 2"
-    base, semana = pares[2]
-    return f"con la base {base} y la semana {semana} tiene que dar 0.4, y da {medir(base, semana):.3f}"
+    base, semana = next(par for par in pares if not abs(medir(*par) - referencia(*par)) < 0.0006)
+    if all(abs(medir(*par) - referencia(*par)) < 0.0051 for par in pares):
+        return "la cuenta está bien y el redondeo es de más. Sacá el round, o dejá tres decimales"
+    return f"con la base {base} y la semana {semana} tiene que dar {referencia(base, semana):.3f}, y da {medir(base, semana):.3f}"
 
 
 def medidas():

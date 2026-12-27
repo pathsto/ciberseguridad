@@ -1,5 +1,5 @@
 ---
-original: dfe8f2c834c9
+original: f9c22846b8ea
 ---
 # Noticing that a model is getting worse
 
@@ -102,6 +102,7 @@ In the sheet, `avisos-…` are the weeks in which that measure raised an alert, 
 - **“¿Está el return al final?” (is the return at the end?):** the function has to end with `return` and a number.
 - **“devuelve solo la diferencia más grande” (it returns only the largest difference):** the line is as it was at the start. Save the file after changing it.
 - **“falta la mitad” (half is missing):** you added up correctly; you still have to divide by two.
+- **“el redondeo es de más” (too much rounding):** the calculation is right. Remove the `round` or keep three decimals, so that it can be compared with the threshold.
 - **You broke `distancia.py`:** `cp plantilla_en.py trabajo/distancia.py` leaves it as at the start.
 - **“es bajo” (it is low) or “es alto” (it is high):** the threshold does not meet the rule in the practice. The message says which one.
 - **“cambió después de abrir” (it changed after opening):** `regla.txt` no longer says what you wrote down. Put back the numbers in `regla-anotada.txt`; if you want others from now on, they go in your notes.

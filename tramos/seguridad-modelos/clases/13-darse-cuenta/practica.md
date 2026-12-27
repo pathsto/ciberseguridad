@@ -117,7 +117,7 @@ Cada lunes, Nélida sortea 40 mensajes de la semana anterior y anota la bandeja 
    ```
 
    Escribí el tuyo en `muestra`, en `trabajo/regla.txt`.
-3. **Predecí:** ¿en qué semanas, de la 7 a la 12, va a avisar la muestra? Después:
+3. **Predecí**, antes de leer el paso 4: ¿en qué semanas, de la 7 a la 12, va a avisar la muestra, y por qué? Después:
 
    ```sh
    python3 semanas.py abrir muestra

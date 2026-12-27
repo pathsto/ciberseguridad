@@ -76,6 +76,7 @@ Si querés agregar algo al lado de una semana, ponelo entre paréntesis: `5 (0,4
 - **«¿Está el return al final?»:** la función tiene que terminar con `return` y un número.
 - **«devuelve solo la diferencia más grande»:** el renglón está como al comienzo. Guardá el archivo después de cambiarlo.
 - **«falta la mitad»:** sumaste bien; falta dividir por dos.
+- **«el redondeo es de más»:** la cuenta está bien. Sacá el `round` o dejá tres decimales, para poder comparar con el umbral.
 - **Rompiste `distancia.py`:** `cp plantilla_es.py trabajo/distancia.py` la deja como al comienzo.
 - **«es bajo» o «es alto»:** el umbral no cumple la regla de la práctica. El mensaje dice cuál.
 - **«cambió después de abrir»:** `regla.txt` ya no dice lo que anotaste. Volvé a poner los números de `regla-anotada.txt`; si querés otros para adelante, van en tus notas.

@@ -244,6 +244,12 @@ funcion <<< 'return sum(semana.get(c, 0) - base.get(c, 0) for c in {*base, *sema
 no_sirve 'con la base'
 funcion <<< 'return 0.1'
 no_sirve 'con la base'
+funcion <<< 'return round(sum(abs(semana.get(c, 0) - base.get(c, 0)) for c in {*base, *semana}) / 2, 2)'
+no_sirve 'la cuenta está bien y el redondeo es de más'
+funcion <<< 'return sum(abs(semana[c] - base.get(c, 0)) for c in semana) / 2'
+no_sirve "con la base {'a': 1.0} y la semana {'b': 1.0} tiene que dar 1.000, y da 0.500"
+funcion <<< 'return float("nan")'
+no_sirve 'con la base'
 echo '== funciones rotas: un aviso corto'
 echo 'def distancia(a, b)' > trabajo/distancia.py
 corre 1 python3 -B semanas.py comparar
