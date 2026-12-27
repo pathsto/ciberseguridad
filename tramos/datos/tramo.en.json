@@ -16,7 +16,7 @@
     "comprobar": "Before writing the scripts, make a table of what each role must be able to do and what must fail. Build the database on a clean machine and test each row by connecting as that role. Then restore the backup into a new database and repeat the same tests. If you test everything as a superuser, an excess permission goes unnoticed; if you only look at whether the restore finished, you may not see that roles or rows are missing."
   },
   "objetivo": "Store data in a database that rejects what does not belong, query it without losing or repeating rows, and show with evidence who can change each thing, what changed and how it is recovered.",
-  "objetivo_con_niveles": "With the essential classes: query without losing or repeating rows, save a change in full or not at all, restore a copy and, on paper, write rules that reject a row and adjust a permission. Designing the tables with their constraints, defining the roles and recording who changed what are for going deeper.",
+  "objetivo_con_niveles": "With the essential classes: query without losing or repeating rows, save a change from a program in full or not at all, restore a copy and, on paper, write rules that reject a row and adjust a permission. Designing the tables with their constraints, defining the roles and recording who changed what are for going deeper.",
   "contenidos": [
     "Relational model, keys and unknown values",
     "SQL for querying: filters, joins and summaries",
