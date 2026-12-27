@@ -1,5 +1,5 @@
 {
-  "original": "38b763d704f2",
+  "original": "afc748630f16",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -8,6 +8,10 @@
     "nist-nube": {
       "titulo": "SP 800-145: The NIST Definition of Cloud Computing",
       "por_que": "Class 1. Read: §2. It defines SaaS, PaaS and IaaS, and what the customer controls in each."
+    },
+    "nist-nube-publica": {
+      "titulo": "SP 800-144: Guidelines on Security and Privacy in Public Cloud Computing",
+      "por_que": "Class 1. Read: §4.3, “Visibility” and “Risk Management”, and §4.7, “Data Sanitization”. It says which evidence depends on the provider cooperating. It is from 2011: the criterion is still useful, the services it names may have changed."
     },
     "aws-denegacion": {
       "titulo": "IAM: How AWS enforcement code logic evaluates requests to allow or deny access",

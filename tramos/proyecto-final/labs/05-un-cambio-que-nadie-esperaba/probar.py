@@ -158,6 +158,10 @@ def entrega(nombre, noticia, sufijo=""):
             (de / "despues.txt").write_text(python(proyecto, LAB / "todo.py", "percha")[1], "utf-8")
             comandos = comandos.replace("vuelta.txt", "vuelta.txt || true")
         publicado(proyecto, comandos)
+    for nombre in ("despues.txt", "vuelta.txt"):
+        # check.sh solo ve el resumen de estas salidas: acá queda escrito qué tarea falló.
+        normal = (de / nombre).read_text("utf-8").partition("== etapa 3")[0]
+        pedir("FALLA" not in normal, f"{proyecto.name}, {nombre}: el uso normal pasa", normal)
     return proyecto
 
 

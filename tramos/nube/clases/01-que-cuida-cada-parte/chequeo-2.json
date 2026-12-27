@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un museo guarda fotos en un almacenamiento de archivos. El proveedor escribe: «El martes cambiamos equipos de red en el centro de datos. Además, la clave con la que su programa sube fotos vence el viernes; puede renovarla en su panel». ¿Qué le toca al museo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las dos cosas, porque el servicio lo contrató el museo",
+        "Ninguna, porque las avisa el proveedor",
+        "Renovar la clave"
+      ],
+      "correcta": 2,
+      "explicacion": "Renovar la clave. Son dos tareas en filas distintas: los equipos de red son parte del edificio, y la clave es acceso. Que lleguen en el mismo mensaje no las vuelve una sola. El error más probable es darle todo a quien firma el aviso."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un gimnasio escribió su programa de reservas y lo hace correr en una plataforma administrada. Una línea del programa deja que cualquiera cancele la reserva de otro. En la tabla de Microsoft, «aplicaciones» figura como compartida en PaaS. ¿Quién corrige esa línea?",
+      "tipo": "opcion",
+      "opciones": [
+        "El gimnasio: el código es su parte",
+        "El proveedor: la plataforma es suya",
+        "Los dos, mitad y mitad: dice «compartida»"
+      ],
+      "correcta": 0,
+      "explicacion": "El gimnasio. «Compartida» quiere decir que la fila tiene dos partes, cada una con su dueño: el proveedor mantiene la plataforma, y quien contrata responde por el código y la configuración de su programa. El error más probable es leerla como «a medias» y quedarse esperando."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un centro vecinal tiene una base administrada. Quiere saber si se va a enterar antes de un corte programado. ¿Qué pregunta le sirve?",
+      "tipo": "opcion",
+      "opciones": [
+        "¿Su servicio tiene pocos cortes, y los resuelven lo antes posible?",
+        "¿Con cuántos días avisan un corte programado de la base, y a qué correo?",
+        "¿Su servicio está preparado para seguir andando si falla un edificio?"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: nombra el servicio, el hecho y dos datos que se contestan con un número y una dirección. A la primera cualquiera contesta que sí. La tercera es una buena pregunta para otra cosa: habla de fallas, y no de si avisan."
+    }
+  ]
+}

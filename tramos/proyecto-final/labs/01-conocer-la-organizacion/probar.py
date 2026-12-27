@@ -61,16 +61,20 @@ def web(carpeta):
     programa = subprocess.Popen([sys.executable, "-B", "web/servir.py"], cwd=carpeta,
                                 stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     try:
-        for _ in range(100):
+        limite = time.monotonic() + 60
+        while True:
             # Alcanza con conectarse: un pedido sumaría renglones a los registros.
-            with contextlib.suppress(OSError):
+            try:
                 socket.create_connection(("127.0.0.1", urlsplit(conexion["web"]).port), 1).close()
                 break
-            time.sleep(0.1)
+            except OSError:
+                if programa.poll() is not None or time.monotonic() > limite:
+                    raise RuntimeError(f"la web de {carpeta.name} no arrancó") from None
+                time.sleep(0.1)
         yield conexion
     finally:
         programa.terminate()
-        programa.wait(10)
+        programa.wait(60)
 
 
 def consulta(carpeta, sql, *datos, archivo="base.db"):
@@ -115,6 +119,25 @@ for numero in (1, 2, 5, 27, 90210):
           f"uso normal, dos veces seguidas, con el número {numero}")
     if any(c for c, _ in salidas):
         print(*(s for _, s in salidas))
+
+# Varias pruebas a la vez no reciben el mismo puerto. Cada programa pide 8 entre 50 pares y espera.
+PEDIR_PUERTOS = ("import comprobar\ncomprobar.PUERTOS = range(20000, 20100, 2)\n"
+                 "print(*(comprobar.puerto_libre() for _ in range(8)), flush=True)\ninput()")
+programas = [subprocess.Popen([sys.executable, "-B", "-c", PEDIR_PUERTOS], cwd=LAB, text=True,
+                              stdin=subprocess.PIPE, stdout=subprocess.PIPE) for _ in range(4)]
+puertos = [p for programa in programas for p in programa.stdout.readline().split()]
+for programa in programas:
+    programa.communicate("\n")
+pedir(len(puertos) == len(set(puertos)) == 32, "cuatro pruebas a la vez reciben puertos distintos")
+
+# Una web que anda bien y tarda en abrir no es una falla.
+carpeta = copia("lenta")
+(carpeta / "lenta.py").write_text(
+    "import runpy, sys, time\ntime.sleep(12)\nsys.path.insert(0, 'web')\n"
+    "runpy.run_path('web/servir.py', run_name='__main__')\n", "utf-8")
+cambiar(carpeta / "conexion.json", '"web/servir.py"', '"lenta.py"')
+codigo, salida = python("uso_normal.py", "--levantar", cwd=carpeta)
+pedir(codigo == 0, "el uso normal espera a una web que tarda 12 segundos en abrir")
 
 # Cada tarea falla si se rompe lo que mira.
 ROTURAS = [

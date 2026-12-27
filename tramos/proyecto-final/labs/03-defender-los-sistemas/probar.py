@@ -214,7 +214,7 @@ def web(carpeta):
         yield conexion
     finally:
         programa.terminate()
-        programa.wait(10)
+        programa.wait(60)
 
 
 def restaurar(nombre, copiar):

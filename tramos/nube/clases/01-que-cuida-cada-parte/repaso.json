@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una computadora corren dos máquinas virtuales, las dos con Debian. Alguien actualiza el sistema operativo de esa computadora. ¿Qué pasa con el sistema de las dos máquinas virtuales?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se actualiza también: corren sobre esa computadora",
+        "Queda igual: cada una tiene el suyo",
+        "Se actualiza cuando se reinicien"
+      ],
+      "correcta": 1,
+      "explicacion": "Queda igual. Cada máquina virtual tiene su propio sistema operativo, y alguien tiene que actualizarlo aparte. El error más probable es pensar que lo de abajo arregla lo de arriba. Hoy la pregunta es a quién le toca cada uno cuando la computadora de abajo es de otra empresa."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una cerrajería se va una empleada. Entraba al servidor desde su notebook con una clave de SSH, sin escribir contraseña. Ese día le cambian la contraseña y no tocan nada más. ¿Puede entrar mañana desde la notebook?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí, porque la clave de SSH es otro camino",
+        "No, porque la contraseña vieja ya no sirve",
+        "No, porque la cuenta quedó cerrada"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. Cambiar la contraseña cierra un camino, y el que se usaba era otro. La cuenta sigue abierta y su clave de SSH sigue autorizada. Hay que cerrar la cuenta, sacar la clave y comprobar que ya no entra. En la nube esta tarea es la misma, y no la hace nadie por vos."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una fábrica de velas, un agente tiene que leer la carpeta `horarios` y no puede leer `sueldos`. Prueban que lee `horarios`. ¿Qué prueba falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lea `horarios` también mañana",
+        "Que tarde menos de un segundo",
+        "Que al pedir `sueldos` lo rechacen"
+      ],
+      "correcta": 2,
+      "explicacion": "La del rechazo. Con un permiso total, leer `horarios` también funciona: esa prueba sola no distingue un permiso justo de uno enorme. El error más común es probar solo lo que tiene que andar. Hoy vas a usar los dos lados como evidencia."
+    }
+  ]
+}
