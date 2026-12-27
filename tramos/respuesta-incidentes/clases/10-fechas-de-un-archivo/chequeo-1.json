@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Un archivo dice: creado hoy a las 9:00, modificado hoy a las 9:00. ¿Se puede afirmar que su texto se escribió hoy?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: las dos fechas coinciden",
+        "No: pudo copiarse hoy un archivo más viejo",
+        "No: esas dos fechas cambian cada vez que alguien lo abre"
+      ],
+      "correcta": 1,
+      "explicacion": "No. Una copia es un archivo nuevo, y hay programas que le ponen la hora de la copia a todo. El texto puede tener años. La primera opción toma dos fechas iguales como dos pruebas, y las dos salen del mismo momento. La tercera llega a «no» por un motivo falso: leer puede mover la de acceso, y no esas dos."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una bicicletería le sacan a `repuestos.txt` el permiso de escritura. No hacen nada más. ¿Qué fecha se mueve?",
+      "tipo": "opcion",
+      "opciones": [
+        "La de metadatos",
+        "La de contenido y la de metadatos",
+        "La de acceso"
+      ],
+      "correcta": 0,
+      "explicacion": "Solo la de metadatos. El texto sigue igual, así que la de contenido se queda. Las dos juntas se mueven cuando se escribe en el archivo. El error más común es leer `Change` como «cambió lo que dice»."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En un aeroclub, con ext4 y `relatime`, `vuelos.txt` se guardó hoy a las 10:00. Se leyó a las 10:05, a las 11:00 y a las 12:00, y nadie lo cambió. ¿Qué fecha de acceso tiene a las 12:30?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las 12:00",
+        "Las 10:00",
+        "Las 10:05"
+      ],
+      "correcta": 2,
+      "explicacion": "Las 10:05. Esa lectura se anota porque el archivo había cambiado a las 10:00. Las otras dos no: el acceso guardado ya era posterior al cambio y tenía menos de un día. «Las 12:00» sería la respuesta si se anotaran todas. Por eso esa fecha no sirve para contar lecturas."
+    }
+  ]
+}

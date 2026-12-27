@@ -194,7 +194,7 @@
       "url": "https://manpages.debian.org/trixie/mount/mount.8.en.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 2, 4 y 5. Leído: las opciones relatime y strictatime, y -r, --read-only. Dice cuándo una lectura cambia la fecha de acceso, y avisa que ext3 y ext4 pueden escribir aunque se monten en solo lectura, y cómo evitarlo. Solo enlace.",
+      "por_que": "Clases 2, 4, 5 y 10. Leído: las opciones relatime y strictatime, y -r, --read-only. Dice cuándo una lectura cambia la fecha de acceso, y avisa que ext3 y ext4 pueden escribir aunque se monten en solo lectura, y cómo evitarlo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -271,7 +271,7 @@
       "url": "https://manpages.debian.org/trixie/e2fsprogs/debugfs.8.en.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 5 y el proyecto. Leído: las opciones -w, -R y -f, y set_inode_field. Permite cambiar un dato de un archivo adentro de una imagen, también la fecha de metadatos, que touch no puede atrasar. Solo enlace.",
+      "por_que": "Clases 5 y 10, y el proyecto. Leído: las opciones -w, -R y -f, y set_inode_field. Permite cambiar un dato de un archivo adentro de una imagen, también la fecha de metadatos, que touch no puede atrasar. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -282,7 +282,7 @@
       "url": "https://manpages.debian.org/trixie/coreutils/touch.1.en.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 5. Leído completo. Pone a mano las fechas de acceso y de contenido de un archivo, y solo esas. Solo enlace.",
+      "por_que": "Clases 5 y 10. Leído completo. Pone a mano las fechas de acceso y de contenido de un archivo, y solo esas. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -569,6 +569,50 @@
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
       "por_que": "Clases 11 y 12, para profundizar. Leído: «Learning Lessons from the Attack», con sus 16 puntos. Es la revisión pública de un incidente real, escrita por la organización que lo sufrió. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "stat-man",
+      "titulo": "stat(1)",
+      "autor": "GNU coreutils",
+      "url": "https://manpages.debian.org/trixie/coreutils/stat.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído completo. Muestra las cuatro fechas de un archivo; la de nacimiento sale como «-» si no se conoce. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cp-man",
+      "titulo": "cp(1)",
+      "autor": "GNU coreutils",
+      "url": "https://manpages.debian.org/trixie/coreutils/cp.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: las opciones -p y --preserve. Con -p se conservan los permisos, el dueño y las fechas. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "tar-man",
+      "titulo": "tar(1)",
+      "autor": "GNU tar",
+      "url": "https://manpages.debian.org/trixie/tar/tar.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: las opciones -m y --atime-preserve. Al sacar un archivo se conserva su fecha de contenido, salvo que se pida lo contrario con -m. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "posix-mv",
+      "titulo": "mv, en la norma POSIX",
+      "autor": "The Open Group",
+      "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mv.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: qué se duplica cuando el destino está en otro sistema de archivos. Se conservan la fecha de contenido y la de acceso. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     }

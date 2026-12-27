@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una compañía de titiriteros, las cuatro fechas de `gira.txt` cierran con lo que cuenta Berta. Nadie comparó el reloj de ese equipo. ¿Qué podés decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que Berta dice la verdad: son cuatro fechas a favor",
+        "Que las fechas no contradicen a Berta",
+        "Que las fechas no sirven, porque nadie miró el reloj"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no la contradicen. Es útil, y es menos que probar. Las cuatro salen del mismo reloj, así que no son cuatro testigos. Tampoco hay que tirarlas: siguen sirviendo para descartar historias y para compararlas con otra fuente."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Alguien tuvo permisos de `root` durante una noche en un equipo. La fecha de metadatos de `accesos.conf` es de hace un año. ¿Alcanza para decir que ese archivo no se tocó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: `touch` no puede atrasar esa fecha",
+        "Sí, si las otras tres también son de hace un año",
+        "No: con esos permisos se puede escribir también esa fecha"
+      ],
+      "correcta": 2,
+      "explicacion": "No alcanza. Es cierto que `touch` no la atrasa, y por eso la primera convence. Pero quien controla el equipo puede escribir directo en el disco, y poner las cuatro. Hay que comparar el archivo con una copia que haya estado fuera de su alcance."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En una tintorería, `stat` muestra que `vales.csv` nació el 5 de mayo a las 9:00Z. ¿Cuál de estas frases se puede defender con eso solo?",
+      "tipo": "opcion",
+      "opciones": [
+        "El disco marca el 5 de mayo a las 9:00Z como nacimiento de `vales.csv`",
+        "El 5 de mayo a las 9:00Z alguien cargó los vales",
+        "El 5 de mayo a las 9:00Z había alguien usando la computadora"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: cualquiera puede volver a mirarlo. La segunda supone que se escribió entonces, y pudo ser una copia. La tercera supone una persona: también lo pudo crear una tarea programada. Las dos dan por bueno el reloj."
+    }
+  ]
+}

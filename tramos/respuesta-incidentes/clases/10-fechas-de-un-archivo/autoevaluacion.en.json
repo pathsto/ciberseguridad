@@ -1,0 +1,55 @@
+{
+  "original": "4d2376cae420",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a dairy farm, with ext4, `litros.csv` was looked at on 1 March 2027. Birth, 1 February; content and metadata, 20 February; access, 21 February. The clock is right and nobody had `root` permissions. Someone says they renamed it on the 25th. What do you answer?",
+      "opciones": [
+        "It may be: the name isn't in any of the four dates",
+        "It doesn't fit: the metadata would be from the 25th or later",
+        "It doesn't fit: the access would be from the 25th or later"
+      ],
+      "explicacion": "It doesn't fit, because of the metadata. Renaming moves it. The first option is half true: the name isn't kept there, but its change leaves the time. The third names another date: you don't need to read the file to rename it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a diving school, today is 9 August 2027 and `equipos.txt` (gear) has content from 2030. Metadata, access and birth are from this morning. That machine's clock is right. What explains it?",
+      "opciones": [
+        "It came from a `.tar` made on a machine whose clock was ahead",
+        "This morning it was written from scratch on that machine",
+        "This morning it was copied with `cp`, with no options"
+      ],
+      "explicacion": "The `.tar`: it keeps the content date it brought, even an absurd one, and leaves the other three new. Writing it or copying it with `cp` would have set this morning's content date. It would also fit that someone set the date with `touch -m`. An impossible date isn't a broken disk: it can come from somewhere else."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a beekeepers' cooperative, Wanda gathers suspicious files: she puts them in another folder with `cp`, with no options, and sends you that folder. The original machine is off and nobody has touched it. You want to know when each one changed. What do you do?",
+      "opciones": [
+        "Use the content date of the copies, which `cp` keeps",
+        "Use the birth date of the copies, which is the only new one",
+        "Ask for a copy of the whole disk and take the dates from there"
+      ],
+      "explicacion": "Go back to the disk. `cp` with no options gave the copies the time when Wanda made them. The text is useful; the dates aren't. `cp -p` would have saved the content date, and even so the metadata and the birth would be lost. The copy of the whole disk brings all four."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a retired railway workers' association, `socios.txt` (members) has content from 2018, and metadata, access and birth from yesterday at 17:02. Someone says they took it out of `viejo.tar` (old). Which piece of data can prove them wrong?",
+      "opciones": [
+        "That the birth is from yesterday and not from 2018",
+        "That the list of `viejo.tar` doesn't have that file",
+        "That the content is older than the birth"
+      ],
+      "explicacion": "The list of the `.tar`: if that file isn't there, it didn't come from there. The other two look suspicious and are exactly what taking a file out of a `.tar` leaves. If the file is on the list with a 2018 date, the story gains strength, and it still doesn't say who did it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. At a youth orchestra, the computer `atril` (music stand) uses ext4 with `relatime`. About `partes.txt` (parts) it is known: content, 2023-06-01T12:00:00Z; access, 2027-03-03T09:00:00Z; metadata and birth, 2027-11-08T02:14:30Z. The command history, without times, says `cp -p /media/disco/partes.txt .`. Nobody compared the clock. Facundo wrote in the log: “At 02:14:30Z someone got in and faked the date of `partes.txt`”. Write two stories that fit and one that doesn't, with the date that rules it out; a piece of data that separates the first two; the entry that corrects Facundo, and what would make you change your mind.",
+      "respuesta_modelo": "These fit: that it was copied with `cp -p` from an external disk, which keeps content and access; and that a program created it in that second and set those two dates by hand. It doesn't fit that it had been there since 2023 and was renamed: the birth would be from 2023. Data that separates: the external disk. If it has `partes.txt` with those same two dates, the copy wins. New entry, of the fact type, correcting Facundo's: “The disk of `atril` shows 2027-11-08T02:14:30Z as the birth and metadata of `partes.txt`. The content shows as from 2023. The history has a `cp -p` of that file, without a time”. And a question: who connected the external disk, and was the clock right? I would change my mind if the external disk doesn't have that file, or if a `touch` with those dates turned up in the history.",
+      "explicacion": "Facundo's entry says three things the dates don't show: that someone got in, that something was faked and that the time is true. Old content in a new file is what `cp -p` leaves. `mv` from another disk also counts as a story that fits, and what separates it is whether the original is still there. The history supports the copy, and doesn't prove it: it has no time. Ruling something out because it looks odd doesn't count, nor does deleting Facundo's entry."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. In January, an observatory saved on another machine the hash of `cielo.cfg` (sky): a number that changes if the content changes. Today the file's hash is different. Its content date is still from 2026, and the metadata date is from yesterday. What can you state?",
+      "opciones": [
+        "That the content hasn't changed since 2026, and that the hash was saved wrongly",
+        "That yesterday someone changed the content and then set the date back",
+        "That the content isn't January's, even though its date says 2026"
+      ],
+      "explicacion": "That it isn't January's: the hash compares the content, and it was kept outside. The date can be set by hand or come with another file. The second option is possible and says too much: it may also have been replaced by a version from 2026 that kept its date, and yesterday may have been only a permission. Between a date and a hash kept on another machine, to know whether the content is the same, the hash decides."
+    }
+  }
+}
