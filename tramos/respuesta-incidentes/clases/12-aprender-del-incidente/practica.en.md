@@ -1,5 +1,5 @@
 ---
-original: 463d5ba81970
+original: 57889ad8900e
 ---
 # The folder that didn't work that day (185 min)
 
@@ -199,7 +199,7 @@ Four changes are proposed:
 
 1. Say which row each of the five moments is and work out the four waits.
 2. An acquaintance writes: “Perla left the report unanswered for two days”. Write it again, with what was known on 5 August.
-3. Run the four proposals through the table. Which one changes more rows than just the first? What do you say about D?
+3. Run the four proposals through the table. Which ones change other rows besides the first? What do you say about D?
 4. Choose two and say why not the others.
 5. For one of the two, write the person responsible, a date, a test that fails today and what it doesn't prove. The test can't use real families' data.
 

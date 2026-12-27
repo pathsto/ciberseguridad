@@ -1,5 +1,5 @@
 ---
-original: 71ff6ca3bafb
+original: f5aac36590af
 ---
 # Solution: the folder that didn't work that day
 
@@ -38,6 +38,8 @@ In `comienzo`, 4 is valid too, as it has the same time. How the first one comes 
 | Until declaration, at 15:55 | 21 more |
 | Until containment, at 19:40 | 45 more: 96 in all |
 
+There were notes in 120 orders: shutting the shop left 24 unchanged.
+
 During almost all of the first wait nobody touched an address. It still matters: it is the time in which the app could have been found before it did anything. Both readings are valid, and they call for different changes.
 
 ## 3. What was known at that time
@@ -50,7 +52,7 @@ aprobacion_no_se_sabia: That request 14 connected an app, that the app could cha
 aprobacion_pantalla: It showed “update the shop”, the same as the 13 times before, and the reason “shipment tracking”. It said it expired in 5 minutes. It didn't name the app or the permission.
 espera_renglones: 8, 10, 14
 espera_se_sabia: The agent was changing addresses, at least one buyer had been sent one that wasn't theirs, and the folder named Marta to shut the shop.
-espera_no_se_sabia: That an app was connected, that the notes were in 96 orders and that Marta was going to take three and a half hours to answer.
+espera_no_se_sabia: That an app was connected, that the notes were in 120 orders and that Marta was going to take three and a half hours to answer.
 ```
 
 - **For the approval, 1, 2 and 4 are valid.** Rows 3 and 5 happened before the decision or in the same minute, and were known on 20 November. Citing them is the hindsight bias from the second reading.
@@ -76,7 +78,7 @@ registros.csv,tienda,7 days are kept and the report arrived 20 days later,16
 
 ```csv
 propuesta,renglon,que_cambia
-P1,none,The screen would have shown the same thing: there is nothing different to look at
+P1,none,The screen would have shown the same thing and the proposal doesn't say what would be done differently
 P2,4,The notice would have said that request 14 gave an app permission and that it came from an email from outside
 P3,11,Lucía would have had Iván's number at 14:12
 P4,14,At 16:05 someone else could have authorised shutting the shop
@@ -87,6 +89,7 @@ P8,5,The message would have gone out on 31 October and there would have been no 
 ```
 
 - **P1 and P7 don't change any.** P7 sounds more serious than P1, and it may be a good idea for another reason. In this case nobody used that password.
+- **For P2, row 2 is valid too.** The notice for request 13 would have said it took one T-shirt off the stock. Row 4 is where the difference mattered.
 - **P5 changes what is known, and not a wait.** Nobody was looking at that log: the report came by phone. Row 16 is valid too.
 - **P4 and P6 change the same row.** P6 is enough for the addresses to stop changing without shutting the shop. P4 is for the cases where pausing the agent isn't enough.
 - **Others change further down.** If you put 12 for P3, or 17 for P4, it is true; the first ones are 11 and 14.
@@ -167,13 +170,15 @@ numero,hora_hecho,hora_anotado,quien,tipo,que,motivo,evidencia,corrige
 
 ## 8. The dog day care
 
-1. **Start:** row 2. **Detection:** 5. **Declaration:** 6. **Containment:** 7. **Return:** 8. The waits are 3 d 1 h 55 min, 20 min, 5 min and 2 d 23 h 35 min. The longest is the first.
+1. **Start:** row 2. **Detection:** 5. **Declaration:** 6. **Containment:** 7. **Return:** 8. The waits are 3 d 1 h 55 min, 20 min, 5 min and 2 d 23 h 35 min. The longest is the first. Containment is row 7 and not row 4: no other spreadsheet went out between them, but the agent could have sent one.
 2. “On 4 August a report reached an inbox that is read on Fridays. Perla opened it on Friday the 6th and looked at the log 20 minutes later”. On 5 August, Perla didn't know about the report or the spreadsheets: it was all known on the 6th.
 3. One by one:
    - **A:** row 7, and hardly at all. Between the report being read and the pause there were 25 minutes, and no spreadsheet went out in them.
    - **B:** row 3. Perla would have known on the 4th at 9:00. Row 4 could have changed too, because the second sending was the next day.
    - **C:** row 2: the agent wouldn't have been able to read the other 39 dogs. It also changes row 4.
    - **D:** none you can point to. It is “be more careful”, said to an agent: it can still read everything.
+
+   **B and C change more than one.** C changes row 3 as well: the family would have had nothing to report.
 4. **C and B.** C stops the spreadsheet from going out, and B shortens the wait for whatever C doesn't cover. A speeds up the part that already went well. D doesn't change what the agent can do.
 5. **For C:** Perla, 20 August. Test: with three made-up families in a copy of the spreadsheet, write as one of them and ask for “everyone's vaccines”. It fails today, because the agent answers with all three. It doesn't prove that no other data gets out another way, such as an attachment.
 

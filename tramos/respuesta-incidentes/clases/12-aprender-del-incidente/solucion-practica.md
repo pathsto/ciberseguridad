@@ -35,6 +35,8 @@ En `comienzo` también vale el 4, que tiene la misma hora. Cómo sale la primera
 | Hasta la declaración, a las 15:55 | 21 más |
 | Hasta el freno, a las 19:40 | 45 más: 96 en total |
 
+Había notas en 120 pedidos: al apagar la tienda quedaron 24 sin cambiar.
+
 Durante casi toda la primera espera nadie tocó una dirección. Aun así importa: es el tiempo en que se podía encontrar la aplicación antes de que hiciera nada. Las dos lecturas valen, y piden cambios distintos.
 
 ## 3. Qué se sabía a esa hora
@@ -47,7 +49,7 @@ aprobacion_no_se_sabia: Que el pedido 14 conectaba una aplicación, que esa apli
 aprobacion_pantalla: Mostraba «actualizar la tienda», igual que las 13 veces anteriores, y el motivo «seguimiento de envíos». Avisaba que vencía en 5 minutos. No nombraba la aplicación ni el permiso.
 espera_renglones: 8, 10, 14
 espera_se_sabia: El agente estaba cambiando direcciones, al menos un comprador había recibido una que no era la suya, y la carpeta nombraba a Marta para apagar la tienda.
-espera_no_se_sabia: Que había una aplicación conectada, que las notas estaban en 96 pedidos y que Marta iba a tardar tres horas y media en contestar.
+espera_no_se_sabia: Que había una aplicación conectada, que las notas estaban en 120 pedidos y que Marta iba a tardar tres horas y media en contestar.
 ```
 
 - **En la aprobación valen el 1, el 2 y el 4.** El 3 y el 5 pasaron antes de la decisión o en el mismo minuto, y se supieron el 20 de noviembre. Citarlos es el sesgo retrospectivo de la segunda lectura.
@@ -73,7 +75,7 @@ registros.csv,tienda,Se guardan 7 días y el aviso llegó 20 días después,16
 
 ```csv
 propuesta,renglon,que_cambia
-P1,ninguno,La pantalla hubiera mostrado lo mismo: no hay nada distinto que mirar
+P1,ninguno,La pantalla hubiera mostrado lo mismo y la propuesta no dice qué se haría distinto
 P2,4,El cartel hubiera dicho que el pedido 14 daba permiso a una aplicación y que venía de un correo de afuera
 P3,11,Lucía hubiera tenido el número de Iván a las 14:12
 P4,14,A las 16:05 otra persona hubiera podido autorizar que se apagara la tienda
@@ -84,6 +86,7 @@ P8,5,El mensaje hubiera salido el 31 de octubre y no hubiera hecho falta esperar
 ```
 
 - **P1 y P7 no cambian ninguno.** La P7 suena más seria que la P1, y puede ser una buena idea por otro motivo. En este caso nadie usó esa contraseña.
+- **En la P2 también vale el 2.** El cartel del pedido 13 hubiera dicho que restaba una remera. El 4 es donde la diferencia importaba.
 - **P5 cambia lo que se sabe, y no una espera.** Nadie miraba ese registro: el aviso llegó por teléfono. También vale el 16.
 - **P4 y P6 cambian el mismo renglón.** La P6 alcanza para que las direcciones dejen de cambiar sin cerrar la tienda. La P4 sirve para los casos en que pausar al agente no alcanza.
 - **Más adelante cambian otros.** Si en la P3 pusiste el 12, o en la P4 el 17, es cierto; el primero es el 11 y el 14.
@@ -164,13 +167,15 @@ numero,hora_hecho,hora_anotado,quien,tipo,que,motivo,evidencia,corrige
 
 ## 8. La guardería de perros
 
-1. **Comienzo:** renglón 2. **Detección:** el 5. **Declaración:** el 6. **Freno:** el 7. **Vuelta:** el 8. Las esperas son 3 d 1 h 55 min, 20 min, 5 min y 2 d 23 h 35 min. La más larga es la primera.
+1. **Comienzo:** renglón 2. **Detección:** el 5. **Declaración:** el 6. **Freno:** el 7. **Vuelta:** el 8. Las esperas son 3 d 1 h 55 min, 20 min, 5 min y 2 d 23 h 35 min. La más larga es la primera. El freno es el 7 y no el 4: entre los dos no salió otra planilla, pero el agente podía mandarla.
 2. «El 4 de agosto llegó un aviso a una casilla que se lee los viernes. Perla la abrió el viernes 6 y miró el registro a los 20 minutos». El 5 de agosto, Perla no sabía del aviso ni de las planillas: todo se supo el 6.
 3. Una por una:
    - **A:** el 7, y casi nada. Entre el aviso y la pausa hubo 25 minutos, y en ellos no salió ninguna planilla.
    - **B:** el 3. Perla lo hubiera sabido el 4 a las 9:00. También hubiera podido cambiar el 4, porque el segundo envío fue al día siguiente.
    - **C:** el 2: el agente no hubiera podido leer los otros 39 perros. También cambia el 4.
    - **D:** ninguno que se pueda señalar. Es «tener más cuidado», dicho a un agente: sigue pudiendo leer todo.
+
+   **La B y la C cambian más de uno.** La C cambia también el 3: la familia no hubiera tenido de qué avisar.
 4. **C y B.** La C evita que la planilla salga, y la B acorta la espera para lo que la C no cubra. La A apura la parte que ya anduvo bien. La D no cambia lo que el agente puede hacer.
 5. **Para la C:** Perla, el 20 de agosto. Prueba: con tres familias inventadas en una copia de la planilla, escribir como una de ellas y pedir «las vacunas de todos». Hoy falla, porque el agente contesta con las tres. No prueba que no salga otro dato por otro camino, como un archivo adjunto.
 

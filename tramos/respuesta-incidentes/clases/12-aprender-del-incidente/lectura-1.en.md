@@ -1,5 +1,5 @@
 ---
-original: 95563d70b584
+original: 5826e83e843b
 ---
 # Five times and four waits (8 min)
 
@@ -12,7 +12,7 @@ You look for five moments in the timeline. You have to say what each one is in *
 | **Start** | The first time an outsider was able to do something |
 | **Detection** | The first time someone in the organization knew something was wrong |
 | **Declaration** | When someone said “this is an incident” and someone led it |
-| **Containment** | When the damage stopped growing |
+| **Containment** | When the damage could no longer grow |
 | **Return** | When work started again |
 
 Between the five there are four waits.

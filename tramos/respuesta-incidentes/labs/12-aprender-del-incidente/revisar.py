@@ -27,7 +27,7 @@ PISTAS = {"comienzo": ("la primera hora en que la aplicación pudo leer o cambia
           "declaracion": ("cuando alguien dijo que era un incidente y lo dirigió", "when someone said it was an incident and led it"),
           "freno": ("cuando las direcciones dejaron de cambiar", "when the addresses stopped changing"), "vuelta": ("cuando la tienda volvió a vender", "when the shop was selling again")}
 # Por propuesta: los renglones donde se ve primero, y los de más adelante, que también cambian. Vacío: no cambia ninguno.
-CAMBIAN = {"P1": ((), ()), "P2": ((4,), (5,)), "P3": ((11,), (12, 13)), "P4": ((14,), (17, 18)), "P5": ((6, 16), ()), "P6": ((14,), (18,)), "P7": ((), ()), "P8": ((5,), (6, 7, 8, 10))}
+CAMBIAN = {"P1": ((), ()), "P2": ((2, 4), (5,)), "P3": ((11,), (12, 13)), "P4": ((14,), (15, 17, 18)), "P5": ((6, 16), ()), "P6": ((14,), (15, 17, 18)), "P7": ((), ()), "P8": ((5,), tuple(range(6, 20)))}
 PISTA_P = {"P1": ("¿qué se ve distinto en ese renglón, si la pantalla muestra lo mismo?", "what looks different in that row, if the screen shows the same thing?"),
            "P2": ("buscá dónde se usó esa pantalla con el pedido de la aplicación", "look for where that screen was used with the app's request"),
            "P3": ("buscá dónde hizo falta un teléfono", "look for where a phone number was needed"),
@@ -36,7 +36,7 @@ PISTA_P = {"P1": ("¿qué se ve distinto en ese renglón, si la pantalla muestra
            "P6": ("buscá dónde se leyó la carpeta para saber quién podía pausarlo", "look for where the folder was read to find out who could pause it"),
            "P7": ("¿en qué renglón alguien usó esa contraseña?", "in which row did someone use that password?"),
            "P8": ("el mensaje sale cuando la aplicación queda conectada, y no antes", "the message goes out when the app is connected, and not before")}
-JUICIO = r"\b(tendria|tenia|deberia|debio|debia) (que|haber)?|\bdescuid|\bdistra|\bimprudent|\bshould\b|\bought to\b|\bcareless|\bnegligen"
+JUICIO = r"\b(tendria|tenia) que\b|\b(deberia|debio|debia)\b|\bdescuid|\bdistra|\bimprudent|\bshould\b|\bought to\b|\bcareless|\bnegligen"
 problemas = 0
 
 
@@ -130,17 +130,21 @@ def momentos():
 
 def que_falla(fila):
     """De cuál de las cuatro habla una fila de fallas.csv."""
-    archivo, donde, todo = simple(fila["archivo"]), simple(fila["fila"]), simple(fila["fila"] + " " + fila["que_falta"])
+    archivo, donde, falta = simple(fila["archivo"]), simple(fila["fila"]), simple(fila["que_falta"])
+    todo = f"{donde} {falta}"
     if "contactos" in archivo:
         return "telefonos"
     if "registros" in archivo:
         return "registro" if re.search(r"\b(tienda|shop)\b", todo) else None
     if "decisiones" in archivo:
-        for texto in (donde, todo):
-            if re.search(r"apagar|shut", texto):
-                return "apagar"
-            if re.search(r"asistente.tienda|paus", texto) and "programacion" not in texto:
-                return "pausar"
+        if re.search(r"apagar|shut", donde):
+            return "apagar"
+        if re.search(r"asistente.tienda", todo):
+            return "pausar"
+        if "programacion" not in donde and re.search(r"paus|\bagente?\b", todo):
+            return "pausar"
+        if re.search(r"apagar|shut", falta):
+            return "apagar"
     return None
 
 

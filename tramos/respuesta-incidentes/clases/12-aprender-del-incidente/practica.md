@@ -194,7 +194,7 @@ Le proponen cuatro cambios:
 
 1. Decí qué renglón es cada uno de los cinco momentos y calculá las cuatro esperas.
 2. Un conocido escribe: «Perla dejó el aviso dos días sin contestar». Escribilo de nuevo, con lo que se sabía el 5 de agosto.
-3. Pasá las cuatro propuestas por la tabla. ¿Cuál cambia más renglones que solo el primero? ¿Qué decís de la D?
+3. Pasá las cuatro propuestas por la tabla. ¿Cuáles cambian otros renglones además del primero? ¿Qué decís de la D?
 4. Elegí dos y decí por qué no las otras.
 5. Para una de las dos, escribí responsable, fecha, una prueba que hoy falle y qué no prueba. La prueba no puede usar datos de familias de verdad.
 

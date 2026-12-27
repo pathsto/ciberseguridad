@@ -9,7 +9,7 @@ En la línea se buscan cinco momentos. Hay que decir qué es cada uno en **este*
 | **Comienzo** | La primera hora en que alguien ajeno pudo hacer algo |
 | **Detección** | La primera hora en que alguien de la organización supo que algo andaba mal |
 | **Declaración** | Cuando se dijo «es un incidente» y alguien lo dirigió |
-| **Freno** | Cuando el daño dejó de crecer |
+| **Freno** | Cuando el daño ya no pudo seguir creciendo |
 | **Vuelta** | Cuando se volvió a trabajar |
 
 Entre los cinco hay cuatro esperas.

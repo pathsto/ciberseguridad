@@ -156,6 +156,11 @@ def formas():
     for n in (1, 2, 4, 8, 9, 10, 11, 12, 13, 14):
         campo("momentos", "espera_renglones", str(n))
     campo("momentos", "aprobacion_pantalla", "Lucía tendría que haber leído el motivo", dice="¿describe lo que había")
+    campo("momentos", "aprobacion_pantalla", "Lucía debió preguntar qué era", dice="¿describe lo que había")
+    antes = (trabajo / "informe.txt").read_text(encoding="utf-8")
+    escribir("informe.txt", re.sub(r"^aprobacion_pantalla: .*$", "aprobacion_pantalla: El cartel no tenía el nombre de la aplicación ni el permiso", antes, flags=re.M))
+    correr("revisar.py", "momentos", no_dice=["FALLA", "¿describe lo que había"])
+    escribir("informe.txt", antes)
     campo("momentos", "aprobacion_se_sabia", "Fue un descuido de quien aprobó", dice="¿describe lo que había")
 
     for v in ("12", "7", "20", ""):
@@ -163,9 +168,13 @@ def formas():
     for de, a, dice in (("contactos.csv,todas", "ajustes.csv,todas", "contactos.csv: buscá"), ("no está,Nadie figura para pausar a asistente-tienda", "pausar-asistente-programacion,La autoriza Iván", "no figura"),
                         (",Autoriza Marta y no hay reemplazo,14", ",Autoriza Marta y no hay reemplazo,5", "no se ve"), ("registros.csv,tienda,Se guardan", "registros.csv,agente,Se guardan", "registros.csv: compará")):
         con_cambio("fallas", "fallas.csv", de, a, 1, dice)
+    # La cuarta falla, contada de otras maneras.
+    for a in ("Hay fila para pausar a asistente-programacion y no para asistente-tienda", "Quién puede pausar al agente sin apagar la tienda", "Falta la decisión de frenar al agente de la tienda",
+              "There is a row to pause asistente-programacion and none for asistente-tienda", "Who can pause the agent without shutting the shop", "The decision to stop the shop's agent is missing"):
+        con_cambio("fallas", "fallas.csv", "no está,Nadie figura para pausar a asistente-tienda", f"no está,{a}", no_dice=["mirá   "])
 
     # Cada propuesta con cada renglón: valen solo los que cambian, y ninguno no vale para las que cambian algo.
-    valen = {"P1": set(), "P2": {4, 5}, "P3": {11, 12, 13}, "P4": {14, 17, 18}, "P5": {6, 16}, "P6": {14, 18}, "P7": set(), "P8": {5, 6, 7, 8, 10}}
+    valen = {"P1": set(), "P2": {2, 4, 5}, "P3": {11, 12, 13}, "P4": {14, 15, 17, 18}, "P5": {6, 16}, "P6": {14, 15, 17, 18}, "P7": set(), "P8": set(range(5, 20))}
     publicadas = {f["propuesta"]: f for f in csv.DictReader(io.StringIO((copia / "solucion/pasadas.csv").read_text(encoding="utf-8")))}
     for p, renglones in valen.items():
         for r in ["ninguno", *range(1, 20)]:
