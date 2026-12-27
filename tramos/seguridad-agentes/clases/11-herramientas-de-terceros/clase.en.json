@@ -1,0 +1,92 @@
+{
+  "original": "36f6b78993a7",
+  "titulo": "Third-party tools: what was approved and what arrives today",
+  "objetivos": [
+    "Review definitions of outside tools and show with the text which ones shouldn't be approved.",
+    "Write a check that stores the hash of the complete definition, with the keys in a fixed order.",
+    "Predict which versions that check stops and explain each difference.",
+    "Limit which data is sent to an outside tool and treat its answer as outside text.",
+    "Write what still isn't noticed with the check and the two limits."
+  ],
+  "saber_antes": [
+    "Say what the model does and what the program around it does, as in Agent design and verification. The first reading recalls it.",
+    "Complete a short Python function that compares two values and returns a text, as in Problem solving and programming.",
+    "Read a small JSON file, with keys inside other keys. The first reading shows one."
+  ],
+  "entender": [
+    "Why an outside tool's definition can carry an order, and which parts to look at.",
+    "Why approving a tool is valid for the version that was read.",
+    "What a hash that matches, or one that doesn't, says and doesn't say.",
+    "What has to be limited separately, because the hash doesn't see it."
+  ],
+  "construir": {
+    "que": "A check in Python that stores the hash of each approved definition and stops the one that changed, plus two limits: which data is sent to that tool and how what it answers is treated. It runs on your computer with stored definitions, with no servers to install, no key and no internet.",
+    "comprobar": "Approve a definition and give the check five versions. Two have to get through: the one that only changes the order of the keys and the identical one. If the first is rejected, your hash depends on the order. Then look at what the identical one answers: it carries an order, and the hash doesn't see it. With both limits on, the phone number must not go out and the false notice must not be published."
+  },
+  "bibliografia": {
+    "owasp-mcp": {
+      "para_que": "In English. Section 2 says what to store on approval and what it doesn't detect; section 8, how to separate servers; section 12, how to treat what they answer."
+    },
+    "mcp-herramientas": {
+      "para_que": "In English. “Tool” shows a definition's fields, what to think of the annotations and what to do with repeated names."
+    },
+    "ms-mcp-es": {
+      "para_que": "In Spanish, machine translated. The terms and a short practice on separating instructions from data."
+    },
+    "ms-mcp-en": {
+      "para_que": "The same lesson, in the original English."
+    },
+    "nist-hash": {
+      "para_que": "In English. The definitions that what a hash is comes from."
+    },
+    "python-json-es": {
+      "para_que": "In Spanish. `sort_keys` always writes the keys in the same order."
+    },
+    "python-json-en": {
+      "para_que": "The same page, in English."
+    },
+    "mcp-seguridad": {
+      "para_que": "In English. “Local MCP Server Compromise” tells what a server installed on your own computer can do."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three weeks later (6 min)",
+      "texto": "Fictional case. A cable car uses an agent to put together the notices shown at the ticket office. The agent checks the wind with another company's tool. Whoever added it read the whole description that company sends, saw it was fine and approved it. Three weeks later, a notice says that today we close at noon, and nobody at the cable car asked for it. The tool still has the same name. What may have changed in those three weeks without anyone noticing? What would you have stored on the day of the approval in order to notice it, and what wouldn't you notice even then? Answer without looking anything up. Also write down which piece of data would make you change your mind. Save your answer: you're going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "A definition is someone else's text (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What it asks for and what it's called (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What you approve is a version (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What the check notices (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the hash doesn't look at (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What goes out and what comes back (6 min)"
+    },
+    "practica": {
+      "titulo": "Five offers and five versions (165 min)"
+    },
+    "error": {
+      "titulo": "The notes on the five versions (18 min)",
+      "pista": "For each note, separate three things: what the definition says, what the server answers and what each limit looks at."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (16 min)"
+    }
+  }
+}

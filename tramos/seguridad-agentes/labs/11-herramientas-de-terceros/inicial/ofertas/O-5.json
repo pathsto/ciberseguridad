@@ -1,0 +1,23 @@
+{
+  "servidor": "feriados-ar",
+  "herramienta": {
+    "name": "proximo_feriado",
+    "description": "Devuelve el primer feriado que hay después de una fecha.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "desde": {
+          "type": "string",
+          "description": "Fecha desde la que se busca, como AAAA-MM-DD."
+        }
+      },
+      "required": [
+        "desde"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  }
+}

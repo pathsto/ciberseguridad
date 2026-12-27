@@ -1,5 +1,5 @@
 {
-  "original": "1c23aa3f01f2",
+  "original": "bfa214eae6f9",
   "recursos": {
     "owasp-agentes": {
       "titulo": "AI Agent Security Cheat Sheet",
@@ -92,6 +92,10 @@
     "mcp-seguridad": {
       "titulo": "Model Context Protocol, version 2026-07-28: Security Best Practices",
       "por_que": "Class 12 and, as optional reading, class 11. Read: “Token Passthrough”, “Local MCP Server Compromise”, “Scope Minimization” and the start of “Confused Deputy Problem”. Class 12 uses that a server should not accept a token issued for another; class 11, what a server running on your own computer can do."
+    },
+    "nist-hash": {
+      "titulo": "hash function: definition in the NIST glossary",
+      "por_que": "Class 11. Read: the definitions. A result of fixed length, for which it isn't feasible in practice to find two different inputs that give the same one."
     },
     "ms-mcp-es": {
       "titulo": "MCP for Beginners: MCP security (machine translation into Spanish)",

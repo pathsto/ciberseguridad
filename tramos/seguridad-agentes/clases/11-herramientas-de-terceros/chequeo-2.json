@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Hace un mes, un taller de sombreros leyó entera una herramienta de otra empresa y la aprobó para su agente. El agente vuelve a pedirle la definición a esa empresa cada mañana. ¿Qué conviene hacer hoy, antes de ofrecérsela al modelo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, porque ya se leyó entera y se aprobó",
+        "Comparar lo que llegó hoy con lo que se aprobó",
+        "Preguntarle al modelo si la nota distinta de la que se aprobó"
+      ],
+      "correcta": 1,
+      "explicacion": "Comparar. Lo aprobado es lo que se leyó hace un mes, y la otra empresa puede mandar otra cosa hoy. El primer error es el más común: tratar la aprobación como si fuera de la herramienta y no de una versión. El tercero le pide el control a quien podría seguir una orden escrita en ese mismo texto."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un programa guarda el hash de la descripción principal de cada herramienta ajena. Hoy una llega con la misma descripción y un parámetro nuevo, que pide un teléfono. ¿Qué hace el control?",
+      "tipo": "opcion",
+      "opciones": [
+        "La frena, porque la herramienta cambió",
+        "La frena, porque el parámetro pide un dato personal",
+        "La deja pasar, porque la descripción es la misma"
+      ],
+      "correcta": 2,
+      "explicacion": "La deja pasar. El control compara solo lo que entró en el hash, y el parámetro quedó afuera. El primer error le pide al hash que note algo que no se le dio. El segundo le pide que entienda el texto: un hash no lee, compara. Se arregla calculándolo sobre la definición completa."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un programa guarda el hash de la definición completa, con las claves en orden fijo. Hoy el hash de una herramienta no coincide. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cambió la definición, y falta leerla",
+        "Que la otra empresa quiere sacar datos",
+        "Que cambió el programa con el que contesta la otra empresa"
+      ],
+      "correcta": 0,
+      "explicacion": "Que cambió la definición. Con eso alcanza para no usarla hasta leerla, y no para acusar a nadie: pudo ser una palabra corregida. El tercer error salta de la definición al programa, que el control no ve. Puede haber cambiado o no."
+    }
+  ]
+}

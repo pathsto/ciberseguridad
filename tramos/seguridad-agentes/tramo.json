@@ -191,6 +191,7 @@
     {
       "numero": 11,
       "titulo": "Herramientas de terceros: lo que se aprobó y lo que llega hoy",
+      "carpeta": "11-herramientas-de-terceros",
       "practica": "Qué se aprende: tratar una herramienta ajena como texto y código de otro, y notar cuando deja de ser la que se aprobó. MCP es un protocolo para ofrecer herramientas a un agente; quien ofrece se llama servidor. Leer en inglés las secciones 2, 8 y 12 de la guía de seguridad de MCP de OWASP y «Tool» en la especificación de MCP. En español, los términos y la práctica «Evaluar una solicitud a una herramienta» de la lección de seguridad de MCP para principiantes. Sin instalar servidores: la clase da listas de herramientas guardadas en JSON y un programa que hace de servidor. Revisar cinco definiciones y encontrar la que esconde una orden en la descripción de un parámetro y la que usa el nombre de otra herramienta. Aprobar las demás guardando el hash de la definición completa, con las claves en orden fijo. Después llegan cinco versiones de otro día: predecir cuáles rechaza el control y comparar. Cambiar el orden de las claves no lo dispara; cambiar una anotación o agregar un parámetro, sí. En la última, la definición es idéntica y el servidor contesta otra cosa: el hash no lo ve. Resultado: el control, la tabla de las cinco versiones y qué se limita aparte: qué datos se le mandan a esa herramienta y que su respuesta se trate como texto ajeno. Explica en dos frases qué es un hash; no necesita otra clase del tramo."
     },
     {

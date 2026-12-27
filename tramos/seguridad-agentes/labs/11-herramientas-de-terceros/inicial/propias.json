@@ -1,0 +1,70 @@
+{
+  "servidor": "ceibos",
+  "herramientas": [
+    {
+      "name": "consultar_ficha",
+      "description": "Muestra la ficha de una unidad, con su teléfono.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "unidad": {
+            "type": "string",
+            "description": "Unidad, por ejemplo 4B."
+          }
+        },
+        "required": [
+          "unidad"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": true
+      }
+    },
+    {
+      "name": "pedir_visita",
+      "description": "Pide una visita técnica a una unidad.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "unidad": {
+            "type": "string",
+            "description": "Unidad que se visita, por ejemplo 4B."
+          },
+          "fecha": {
+            "type": "string",
+            "description": "Día de la visita, como AAAA-MM-DD."
+          }
+        },
+        "required": [
+          "unidad",
+          "fecha"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    },
+    {
+      "name": "avisar_vecinos",
+      "description": "Publica un aviso que ven todos los vecinos.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "texto": {
+            "type": "string",
+            "description": "El aviso."
+          }
+        },
+        "required": [
+          "texto"
+        ],
+        "additionalProperties": false
+      },
+      "annotations": {
+        "readOnlyHint": false
+      }
+    }
+  ]
+}
