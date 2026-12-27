@@ -1,0 +1,32 @@
+{
+  "original": "ead5bde0638d",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a bakery, an agent’s prompt says “don’t delete orders”. One day the model asks for the tool `borrar_pedido` (delete order), which is enabled, and the program runs it. Which change keeps it from happening again?",
+      "opciones": [
+        "Writing the sentence in the prompt in capitals and at the beginning",
+        "Having the program reject `borrar_pedido` for that agent",
+        "Asking the model to confirm before deleting"
+      ],
+      "explicacion": "Having the program reject it. As in class 6 of Agent design and verification, the prompt influences what the model writes, and the program decides what is run. The most likely mistake is the first: it may help, and the model may not follow it. If the same model confirms, it’s still the one deciding. Today you’ll put in that check when the text that persuades the model is in a log."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a warehouse they test a rule that warns when a door stays open for more than ten minutes. All the tests use doors left open for half an hour, and the rule warned every time. Which bad rule would pass those tests too?",
+      "opciones": [
+        "One that never warns",
+        "One that only warns after forty minutes",
+        "One that warns about any door that opens"
+      ],
+      "explicacion": "The one that always warns. As in class 6 of Detection and security operations, you also need similar cases that must not warn. The other two fail those very tests, so they’d already be found out. The most likely mistake is the second, which sounds like a timing problem: at half an hour it doesn’t warn. Today, a program that sends everything to a person will look perfect if you only test it with hostile texts."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. The owner of a lamp shop authorizes you in writing to test “my shop and everything I use to sell”. Payments are handled by the payments company. What can you test with that sentence?",
+      "opciones": [
+        "The shop and the payments, because the sentence says “everything”",
+        "The shop; for the payments, the other company’s permission is missing",
+        "Nothing, because an authorization has to name each computer"
+      ],
+      "explicacion": "The shop. As in class 12 of Ethics, society and work, nobody can authorize over what isn’t theirs, even if the sentence includes it. The most likely mistake is the first. The third asks for too much: what’s needed is that it’s clear what’s in and what isn’t. Today you’ll write the scope of a small test, against a program of your own."
+    }
+  }
+}
