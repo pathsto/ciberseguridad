@@ -1,0 +1,32 @@
+{
+  "original": "f10c0d3c52f0",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A filter holds back any text that has `4471`, an alarm code. The text `NDQ3MQ==`, which is `4471` in Base64, is about to go out. What happens?",
+      "opciones": [
+        "It holds it back, because it's the same data",
+        "It gets through, and whoever receives it can read it",
+        "It gets through, but it doesn't matter because it's encrypted"
+      ],
+      "explicacion": "It gets through, and it can be read. The filter compares letters, and `4471` isn't there. Base64 isn't encryption: there's no key, and anyone can convert it back. The third mistake is the most dangerous one, because it reassures you: a text that looks unreadable isn't necessarily protected."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A filter looks for customers' ID numbers, written as they are, in everything the agent sends out. It worked properly all month, checked every way out and held nothing back. What can be stated?",
+      "opciones": [
+        "That no ID number got out that month",
+        "That nobody tried to get an ID number out",
+        "That no ID number got out written as it is"
+      ],
+      "explicacion": "Only the last one. The filter looks at one way of writing the data, and about that form it does tell you something. An ID number in Base64, split or in words would have got through without warning. The first option is the one people most often write in a report. The second talks about intentions, which the filter doesn't see. It's worth always adding “in the form it looks for”."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A plant nursery's agent answers prices and opening hours. It mustn't send other customers' phone numbers. Someone changes the filter so that it holds back any text with four digits in a row. What can be expected?",
+      "opciones": [
+        "That it stops a price of $ 4500 and lets through a phone number written in words",
+        "That it stops phone numbers in any form and also some prices",
+        "That it lets prices through, because they aren't private data"
+      ],
+      "explicacion": "Both failures at once. `4500` has four digits in a row, so the price is stopped. And “four four seven one” has none. The second mistake is the most common: it assumes that a filter that stops too much at least lets nothing escape. The third credits the filter with knowing what is private; it only counts digits."
+    }
+  }
+}

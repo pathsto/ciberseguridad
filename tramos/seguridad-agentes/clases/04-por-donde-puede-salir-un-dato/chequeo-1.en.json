@@ -1,0 +1,32 @@
+{
+  "original": "58fdd366c781",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Go back to the publisher. At what moment did the author's phone number get out?",
+      "opciones": [
+        "When the model looked up the record",
+        "When the editor read the summary",
+        "When the screen asked for the image"
+      ],
+      "explicacion": "When the screen asked for the image: the phone number was in the address. Looking up the record put it in the model's view, inside the program, and without that there was nothing to get out. But at that point it hadn't got out yet. The second mistake is the most common one: it makes you think that if she doesn't read the summary carefully or doesn't click anything, nothing happens. With a link, someone would have to click it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A cooperative's agent sees the members' records and can translate texts with another company's service. The service is always the same one, and the cooperative chose it. The model writes the text to be translated. Can data from a record get out that way?",
+      "opciones": [
+        "No, because the cooperative chose the destination",
+        "Yes, because the company receives the whole text",
+        "Only if that company can open the records"
+      ],
+      "explicacion": "Yes. The company receives what the model wrote, and the model sees the records. A known destination answers who receives, not what travels. The first mistake merges the two questions into one. The third option looks for a permission that isn't needed: the data arrives inside the text. We don't know whether anyone at the company reads it; it got out all the same."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A gym's agent answers enquiries. The program sets the recipient: it's always whoever wrote. The model sees every member's record. What still has to be looked at in that way out?",
+      "opciones": [
+        "What the text carries, since the model writes it",
+        "Whether the model can change the recipient",
+        "Nothing: with a fixed recipient it's closed"
+      ],
+      "explicacion": "What the text carries. The program already takes care of the recipient, so the model doesn't change it. But whoever wrote can receive another member's data. The most likely mistake is to consider the way out closed after seeing one half done well. Both questions have to be asked: who receives and what travels."
+    }
+  }
+}
