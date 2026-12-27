@@ -1,0 +1,16 @@
+{
+  "id": "criptografia/desafio-04",
+  "titulo": "Cambiar una clave expuesta y un algoritmo viejo sin perder los datos",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "archivos": ["cambiar.py", "simulador.py", "pruebas.py", "biblioteca.py"],
+  "clases": ["criptografia/13", "criptografia/14", "criptografia/15"],
+  "objetivos": [
+    "1. (para profundizar) Decir qué quedó expuesto, qué se hace con cada receta y qué no se recupera (parte 1)",
+    "2. (para profundizar) Decidir los siete usos, con el dato que decide cada uno (parte 2)",
+    "3. (para profundizar) Corregir el programa para que cumpla los seis requisitos con cualquier depósito (parte 3)",
+    "4. (para profundizar) Escribir pruebas que descubran un programa que rompe cualquiera de los seis (parte 4)"
+  ],
+  "minutos": 150
+}

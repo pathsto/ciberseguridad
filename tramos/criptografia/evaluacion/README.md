@@ -20,7 +20,7 @@ Cubre las clases 1 a 16.
 
 - **El proyecto:** un canal de copias para una organización ficticia, con su diseño, su código, su tabla de pruebas y lo que no protege. Lo validás vos con [`validar-proyecto.md`](validar-proyecto.md), y vos decidís si está. No entra en la regla.
 - **La evaluación final, sin ayuda:** leer un programa corto con más de una falla, decir qué promesa rompe cada una, escribir antes de corregir la prueba que tendría que fallar, elegir herramientas para un caso nuevo, predecir qué pasa con un nonce repetido o una clave expuesta y contestar preguntas de dos tramos anteriores. Son los casos de este kit. Te corregís vos: corrés cada prueba antes y después del arreglo, comparás con lo que escribiste y marcás la [lista](lista.md).
-- **Los desafíos:** el plan del tramo tiene cuatro. No entran en la regla ni frenan nada de lo que sigue.
+- **Los desafíos:** el tramo tiene cuatro. Están en el sitio y son optativos. No entran en la regla ni frenan nada de lo que sigue.
 
 ## Los criterios
 
