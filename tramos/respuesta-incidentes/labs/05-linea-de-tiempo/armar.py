@@ -55,9 +55,10 @@ def escena():
     for i, (dia, programa) in enumerate(dias.items()):
         poner(f"{casa}/programacion/{dia}.txt", f"TOTORAL-GRILLA {dia}\n10:00 Ronda de mate\n20:00 {programa}\n", "turno",
               b=f"2027-05-04 14:0{i}:10", m=f"2027-06-21 20:1{i}:32", a="2027-06-23 09:00:02")
-    # Se guardó dos veces en la mañana del 23. Solo se ve la última.
+    # Se guardó dos veces: una entre la revisión del 22 y la mañana del 23, y otra a las 11:04:44. Solo se ve la última.
     disco[f"{casa}/programacion/miercoles.txt"]["fechas"].update(m="2027-06-23 11:04:44", c="2027-06-23 11:04:44", a="2027-06-23 11:04:45")
     poner(f"{casa}/notas/cambios.txt", "2027-06-21 17:20 lucia: cargue la grilla de la semana.\n"
+          "2027-06-22 18:10 lucia: revise la semana entera. Todos los horarios estan bien.\n"
           "2027-06-23 08:05 lucia: miercoles.txt decia 21:00 Ronda de mate. Va a las 10:00, lo corregi.\n", "turno",
           b="2027-05-04 14:10:00", m="2027-06-23 11:05:52")
 

@@ -60,7 +60,7 @@ numero,hora,hecho,fuente,cita,se_deduce,falta
 ```
 
 - **El renglón 4** va ahí porque el archivo ya existía a las 05:20:31, y sus metadatos cambiaron a las 05:21:50. Es una deducción. También vale `entre 2027-06-23T05:20:31Z y 2027-06-23T05:21:50Z`.
-- **El renglón 10** muestra la segunda edición. La primera se deduce de la nota de Lucía, que dice qué encontró, y del historial, donde alguien abrió ese archivo con `nano`. El disco no guarda su hora ni lo que decía entonces.
+- **El renglón 10** muestra la segunda edición. La primera se deduce de las notas de Lucía: el 22 a las 18:10 los horarios estaban bien, y el 23 a las 08:05 uno estaba mal. En el historial, alguien abrió ese archivo con `nano`. El disco no guarda a qué hora fue.
 - **Otras elecciones que valen:** la segunda falla, a las 05:12:47Z; la creación de `/var/spool/cron/crontabs/turno`, a las 05:24:02Z; la nota de Lucía, a las 11:05Z; la fecha de `.bash_history`, a las 05:41:10Z, o el apagado, a las 12:41:00Z.
 
 ## 6. El archivo que nadie reconoce
