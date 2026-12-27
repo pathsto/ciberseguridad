@@ -1,0 +1,32 @@
+{
+  "original": "27d1ac5bf848",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A mutual aid society uses a ready-to-use appointments program. Of its 40 accounts, 11 belong to people who no longer work there. The provider writes: “Your data is protected: audited data centre and systems up to date”. What does that email say about the 11 accounts?",
+      "opciones": [
+        "That there is no risk, because the systems are up to date",
+        "That the provider is going to close them",
+        "Nothing: it is about other tasks"
+      ],
+      "explicacion": "Nothing. It names the building and the operating system, which are the provider's. The accounts are the society's, and they are checked with the list in hand and by seeing that the closed ones no longer get in. The whole email may be true: the mistake is to stretch it to a task it doesn't name."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An estate agency's spreadsheet was visible to anyone. They make it private. Today they open it in a window without a session and “access denied” appears. What does that test show?",
+      "opciones": [
+        "That today that address no longer opens without a session",
+        "That nobody outside has a copy of the spreadsheet",
+        "That nobody got to open it while it was public"
+      ],
+      "explicacion": "That today, at that address and without a session, it doesn't open. It is a good test that the fix worked. It says nothing about before: someone may have downloaded it. For that you need an access log, if there was one, and perhaps to ask the provider."
+    },
+    "c3-3": {
+      "enunciado": "Which of these things can't you check yourself and have to ask for?",
+      "opciones": [
+        "That an account of yours that was closed no longer gets in",
+        "That the provider destroyed the disk it removed",
+        "That your virtual machine is missing fixes"
+      ],
+      "explicacion": "The one about the disk: it happens in a place you can't get into. You may receive a written reply or the report of someone from outside. The other two you look at or test with your own access, as many times as you like."
+    }
+  }
+}

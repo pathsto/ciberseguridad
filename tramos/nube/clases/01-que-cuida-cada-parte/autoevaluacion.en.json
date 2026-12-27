@@ -1,0 +1,55 @@
+{
+  "original": "25ceb9c14ea8",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A school parents' association keeps its accounts in a managed database. The provider's dashboard says “System: up to date”. The person reviewing the accounts asks how the association knows that is true. What can it answer?",
+      "opciones": [
+        "That it checked it itself, because it saw it on the dashboard today",
+        "That the provider reports it that way, and that it can ask for more detail",
+        "That there is no way to know anything, because the system isn't its own"
+      ],
+      "explicacion": "That the provider reports it. The dashboard is the provider's word put on a screen, and the association can't get into that system to compare. It is useful, with its author and its date. The third option goes to the other extreme: you can ask which version is running, since when and whether someone from outside reviewed it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In an architecture studio someone saved one drawing over another, in the file storage. They want last week's. The dashboard shows only the current one, and nobody has read whether what they contracted includes previous versions. Who do they note as responsible for recovering it?",
+      "opciones": [
+        "The provider, because it stores the files",
+        "The studio, because the data is its own and there is nothing to ask the provider",
+        "Nobody yet: they need to ask whether versions are kept, and for how long"
+      ],
+      "explicacion": "A detail is missing. The provider maintaining the storage doesn't mean it keeps old versions. And the studio deciding about its data doesn't mean the provider doesn't have one. The table doesn't answer it: what was contracted does. It is worth asking today, because if there is a time limit, it is running."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A printing company gave an agent permission to read all of its storage. It only needs the price list. Someone says: “The provider encrypts all the disks, so the clients' contracts are out of its reach”. Is that right?",
+      "opciones": [
+        "Yes: without the disk's key, the agent sees encrypted data",
+        "No: the agent gets in with permission, and receives readable files",
+        "You can't tell without reading the contract with the provider"
+      ],
+      "explicacion": "It isn't right. Disk encryption helps if someone takes the disk away. Whoever gets in through the service with permission receives the file already decrypted. They are two tasks: looking after the machines is the provider's, and shrinking the permission is the printing company's. The contract isn't needed for this: the permission is already in plain view."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A theatre had its database installed on a virtual machine that it managed. It moves it to a managed database. What does it stop doing?",
+      "opciones": [
+        "Updating the operating system the database runs on",
+        "Deciding which accounts connect to the database",
+        "Deciding how many years it keeps the audience's purchases"
+      ],
+      "explicacion": "Updating the operating system. It went from IaaS to PaaS, and that is the row that changes owner. Who connects is access, and how long things are kept is looking after the data: they are still the theatre's. It is worth writing this down before moving, so as not to let go of all three."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A winery contracts a virtual machine. The brochure says “secure, always up-to-date cloud”. The contract says “the machine is delivered without management: the customer maintains everything that runs on it”. Who updates its operating system?",
+      "opciones": [
+        "The provider, because it promised so in the brochure",
+        "You can't tell: the two texts contradict each other",
+        "The winery"
+      ],
+      "explicacion": "The winery. The contract talks precisely about what runs on that machine, and it matches what is usual in IaaS. The brochure doesn't say what it is that is up to date: it may mean the provider's own machines. The contract is enough to split the task. Still, if the phrase bothers you, you can ask what it refers to."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, without help. A fishing club contracted file storage and a ready-to-use spreadsheet. Three things happen. (a) The folder of minutes opens without an account. (b) The provider announces that tonight it is moving machines from one building to another. (c) Last month the club deleted the 2015 list of members from the storage, and the club's president wants to know whether it is still in the provider's copies; nobody at the club has read the contract. For each one write whose task it is, in which row, and what you check or what you ask for. If a detail is missing, write the question. At the end, say which detail would make you change one of your answers.",
+      "respuesta_modelo": "(a) It is up to the club: it is access, and in storage the customer configures it. I check the folder's settings and, after closing it, that it doesn't open in a window without a session. That doesn't tell me whether someone opened it before. (b) It is up to the provider: it is the building. The club can check that its files open tomorrow; whether the move went well inside, it has to ask. (c) I would need to know what the contract says: “For the storage we contracted, how long do the files we delete stay in your copies, and how do you confirm they are gone?”. I would change (a) if the contract said that the provider manages the folders' permissions.",
+      "explicacion": "In (a) the most likely mistake is to give the task to the provider because the storage is its own. In (b), to say you check it because the files open: that shows your files, not the machines. In (c), to answer “the club, because the data is its own”: deleting was the club's task and it has already done it; what is being asked is what the provider keeps. Another question also counts if it names the service and asks for a period or a confirmation."
+    }
+  }
+}

@@ -1,0 +1,134 @@
+{
+  "id": "nube/01",
+  "titulo": "Qué cuida el proveedor y qué te toca a vos",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Saber qué es una cuenta y un permiso, y por qué una prueba tiene que mostrar también lo que se rechaza, como en Seguridad de sistemas e identidad.",
+    "Saber que una máquina virtual tiene su propio sistema operativo. La clase lo recuerda.",
+    "No hace falta haber usado ningún servicio de nube ni haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué el tipo de servicio cambia quién hace algunas tareas, y cuáles no cambian nunca de dueño.",
+    "Por qué el contrato vale más que la tabla general, y qué hacer cuando nadie lo leyó.",
+    "Qué podés comprobar por tu cuenta, qué tenés que pedir y qué no muestra cada evidencia."
+  ],
+  "construir": {
+    "que": "Una tabla que reparte cuatro tareas en cuatro servicios contratados, y doce decisiones con la fila que las sostiene, la evidencia que se puede tener y las preguntas para el contrato.",
+    "comprobar": "Compará cada renglón con la solución, que cita la fuente. Para saber si tu tabla sirve, buscá la misma corrección en una máquina virtual y en una base administrada: tiene que darte dos responsables distintos. Si te da el mismo, estás repartiendo por el nombre del problema y no por el servicio."
+  },
+  "objetivos": [
+    "Repartir cuatro tareas de seguridad entre el proveedor y quien contrata, según sea IaaS, PaaS o SaaS.",
+    "Separar una situación en tareas, y decir qué hace cada parte cuando les toca a los dos.",
+    "Reconocer cuándo falta un dato del contrato y escribir una pregunta que se pueda contestar.",
+    "Distinguir lo que se puede comprobar por cuenta propia de lo que hay que pedirle al proveedor.",
+    "Decir qué no muestra una evidencia: un aviso, un panel, un informe o una prueba propia."
+  ],
+  "minutos": 215,
+  "bibliografia": [
+    {
+      "ref": "ms-responsabilidad",
+      "grupo": "base",
+      "para_que": "En español, con edición en inglés. La tabla completa de qué cuida cada parte según el servicio. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "nist-nube",
+      "grupo": "base",
+      "para_que": "En inglés, el §2: qué son IaaS, PaaS y SaaS, y qué controla quien contrata en cada uno. También la parte 1."
+    },
+    {
+      "ref": "nist-nube-publica",
+      "grupo": "base",
+      "para_que": "En inglés, el §4.3, páginas 20 a 22: por qué dependés del proveedor para vigilar su parte y qué evidencia se le puede pedir. El §4.7, página 31, explica qué queda en un disco roto."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Ahora se ocupa el proveedor» (8 min)",
+      "texto": "Caso ficticio. La Red de Bibliotecas Populares Calafate pasó a la nube su catálogo web, sus copias de seguridad y su correo. Celia Brizuela, que coordina, dice: «Ahora de la seguridad se ocupa el proveedor». En una semana pasan tres cosas: una copia con los datos de los socios queda a la vista de cualquiera, se rompe un disco en el centro de datos, y sigue abierta la cuenta de correo de Valentina, que ya no trabaja ahí. ¿A quién le toca arreglar cada una, y por qué? ¿Qué podría comprobar la Red por su cuenta, y qué tendría que preguntar? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Quién puede tocar cada cosa (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿De quién es la tarea? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "De la situación a la tarea (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Una tarea, dos o una pregunta? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Comprobar o pedir (7 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué muestra eso? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Cuatro servicios, doce situaciones (110 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen para el club (17 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá la línea del contrato que habla de esa tarea. Si se apoya en algo que miró Renzo, preguntate de qué fecha es y hasta dónde llega."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "original": "f4e3ff80bad3",
+  "titulo": "What the provider takes care of and what is up to you",
+  "saber_antes": [
+    "Know what an account and a permission are, and why a test also has to show what is rejected, as in System security and identity.",
+    "Know that a virtual machine has its own operating system. The class recalls it.",
+    "You don't need to have used any cloud service or done another class of this stage."
+  ],
+  "entender": [
+    "Why the type of service changes who does some tasks, and which ones never change owner.",
+    "Why the contract counts for more than the general table, and what to do when nobody has read it.",
+    "What you can check yourself, what you have to ask for and what each piece of evidence doesn't show."
+  ],
+  "construir": {
+    "que": "A table that splits four tasks across four contracted services, and twelve decisions with the row that supports them, the evidence you can have and the questions for the contract.",
+    "comprobar": "Compare each line with the solution, which cites the source. To know whether your table works, look up the same fix on a virtual machine and on a managed database: it has to give you two different owners. If it gives you the same one, you are splitting by the name of the problem and not by the service."
+  },
+  "objetivos": [
+    "Split four security tasks between the provider and the customer, according to whether it is IaaS, PaaS or SaaS.",
+    "Separate a situation into tasks, and say what each side does when it is up to both.",
+    "Recognise when a detail of the contract is missing and write a question that can be answered.",
+    "Tell what you can check yourself from what you have to ask the provider for.",
+    "Say what a piece of evidence doesn't show: a notice, a dashboard, a report or a test of your own."
+  ],
+  "bibliografia": {
+    "ms-responsabilidad": {
+      "para_que": "In Spanish; the English edition is at the same address with en-us. The full table of what each side takes care of by service. It is read in part 1 of the practice."
+    },
+    "nist-nube": {
+      "para_que": "§2: what IaaS, PaaS and SaaS are, and what the customer controls in each one. Also part 1."
+    },
+    "nist-nube-publica": {
+      "para_que": "§4.3, pages 20 to 22: why you depend on the provider to monitor its part and what evidence you can ask it for. §4.7, page 31, explains what remains on a broken disk."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Now the provider takes care of it” (8 min)",
+      "texto": "Fictional case. The Red de Bibliotecas Populares Calafate, a network of community libraries, moved its web catalogue, its backups and its email to the cloud. Celia Brizuela, who coordinates it, says: “Now the provider takes care of security”. In one week three things happen: a copy with the members' data is left visible to anyone, a disk breaks in the data centre, and the email account of Valentina, who no longer works there, is still open. Whose task is it to fix each one, and why? What could the Network check itself, and what would it have to ask? Answer without looking anything up. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "Who can touch each thing (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Whose task is it? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "From the situation to the task (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "One task, two or a question? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Check it or ask for it (7 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What does that show? (5 min)"
+    },
+    "practica": {
+      "titulo": "Four services, twelve situations (110 min)"
+    },
+    "error": {
+      "titulo": "The summary for the club (17 min)",
+      "pista": "For each statement, look for the line of the contract that talks about that task. If it relies on something Renzo looked at, ask yourself what date it is from and how far it reaches."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (15 min)"
+    }
+  }
+}
