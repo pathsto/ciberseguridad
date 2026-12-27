@@ -1,5 +1,5 @@
 ---
-original: c740a2f7eafe
+original: 70c22b7c8cb7
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you. In the short version, parts 1, 2 and 3 count.
@@ -15,9 +15,9 @@ The code is the same as in the Spanish version. The table with what each name me
 | 3 | Irma signs in on two devices and changes the password on one. The other carries on | `/clave` does not touch `sesiones` | Stay in even though Irma changes the password because she suspects something |
 | 4 | You sign in, add nine hours to `servidor.ahora` and `/gastos` answers the same | `quien` searches by `id` and does not look at `creada` or `vista` | Use a cookie copied days ago |
 | 5 | The table `sesiones` has in `id` the same text as the cookie | `INSERT … VALUES (sesion, …)` saves the identifier as it is | With a copy of the database, get into every open session |
-| 6 | `Set-Cookie: sesion=…; Path=/; Max-Age=1800` | `HttpOnly`, `Secure` and `SameSite` are missing | Read the cookie with a script that got into the page, see it on an unencrypted connection or make it travel in a `POST` from another site |
+| 6 | `Set-Cookie: sesion=…; Path=/; Max-Age=1200` | `HttpOnly`, `Secure` and `SameSite` are missing | Read the cookie with a script that got into the page, see it on an unencrypted connection or make it travel in a `POST` from another site |
 
-**The comment.** `Max-Age=1800` tells the browser when to delete the cookie. Nobody deletes a copy, and the server still accepts it. It also counts from signing in, and not from the last use.
+**The comment.** `Max-Age=1200` tells the browser when to delete the cookie. Nobody deletes a copy, and the server still accepts it. It also counts from signing in, and not from the last use.
 
 Some browsers treat a cookie without `SameSite` as if it were `Lax`, and others do not. That is why it is written.
 
@@ -53,7 +53,7 @@ def huella(valor):
         return {"Set-Cookie": f"sesion={sesion}; Path=/; HttpOnly; Secure; SameSite=Lax"}
 ```
 
-`SIN_USO` (without use) is `30 * 60` and `EN_TOTAL` (in total) is `8 * 60 * 60`. Two things change in the routes. `/salir` calls `servidor.cerrar_sesion(trae)` before answering. And the end of `/clave` becomes this:
+`SIN_USO` (without use) is `20 * 60` and `EN_TOTAL` (in total) is `6 * 60 * 60`. Two things change in the routes. `/salir` calls `servidor.cerrar_sesion(trae)` before answering. And the end of `/clave` becomes this:
 
 ```python
     servidor.guardar_clave(cuenta["id"], datos["nueva"])
@@ -111,13 +111,13 @@ These go inside the class `Pruebas`. **Copy them into another file, `pruebas-sol
     def test_la_sesion_vence_en_el_servidor(self):
         minuto = 60
         quieto, activo = self.adentro(), self.adentro()
-        self.servidor.ahora += 29 * minuto
+        self.servidor.ahora += 19 * minuto
         self.assertEqual(activo.pedir("GET", "/gastos")[0], 200)
-        self.servidor.ahora += 2 * minuto  # 31 minutos sin usar la primera
+        self.servidor.ahora += 2 * minuto  # 21 minutos sin usar la primera
         self.assertEqual(quieto.pedir("GET", "/gastos")[0], 401)
-        for vuelta in range(22):  # la otra se usa cada 20 minutos, hasta 7 horas y 51
+        for vuelta in range(22):  # la otra se usa cada 15 minutos, hasta 5 horas y 51
             self.assertEqual(activo.pedir("GET", "/gastos")[0], 200)
-            self.servidor.ahora += 20 * minuto
+            self.servidor.ahora += 15 * minuto
         self.assertEqual(activo.pedir("GET", "/gastos")[0], 200)
         self.servidor.ahora += 10 * minuto
         self.assertEqual(activo.pedir("GET", "/gastos")[0], 401)
@@ -131,10 +131,14 @@ These go inside the class `Pruebas`. **Copy them into another file, `pruebas-sol
         self.assertEqual(tablet.pedir("GET", "/gastos")[0], 200)
 
     def test_los_atributos_de_la_cookie(self):
-        cookie = SimpleCookie(self.adentro().ultima)["sesion"]
-        self.assertTrue(cookie["httponly"])
-        self.assertTrue(cookie["secure"])
-        self.assertIn(cookie["samesite"].lower(), ("lax", "strict"))
+        tablet = self.adentro()
+        al_entrar = tablet.ultima
+        tablet.pedir("POST", "/clave", actual=CLAVES[IRMA], nueva="otra")
+        for cabecera in (al_entrar, tablet.ultima):
+            cookie = SimpleCookie(cabecera)["sesion"]
+            self.assertTrue(cookie["httponly"])
+            self.assertTrue(cookie["secure"])
+            self.assertIn(cookie["samesite"].lower(), ("lax", "strict"))
 ```
 
 With the program you received, all six fail. With the corrected one they pass.
@@ -149,11 +153,11 @@ With the program you received, all six fail. With the corrected one they pass.
 | `/clave` does not close the others | `test_cambiar_la_clave_cierra_las_demas` |
 | `/clave` closes the other account’s too | `test_cambiar_la_clave_cierra_las_demas`, with Saúl |
 | It does not expire for lack of use | `test_la_sesion_vence_en_el_servidor` |
-| It does not expire at 8 hours | `test_la_sesion_vence_en_el_servidor`, with the one used every 20 minutes |
+| It does not expire at 6 hours | `test_la_sesion_vence_en_el_servidor`, with the one used every 15 minutes |
 | The table keeps the identifier as it is | `test_la_tabla_no_sirve_para_entrar` |
 | One of the cookie’s attributes is missing | `test_los_atributos_de_la_cookie` |
 
-To notice that the 8-hour limit is missing, adding nine hours at once is not enough: by then the session has already expired for lack of use. You have to use it in between.
+To notice that the 6-hour limit is missing, adding nine hours at once is not enough: by then the session has already expired for lack of use. You have to use it in between.
 
 **Objective 3 is “achieved”** if your tests fail with the program you received because of the fault they look for, pass with yours and notice the nine in the table. Each test does not need to check everything: what counts is what they notice together.
 
@@ -161,7 +165,7 @@ To notice that the 8-hour limit is missing, adding nine hours at once is not eno
 
 ```python
 def espera(fallas):
-    return 0 if fallas < 3 else min(30 * 2 ** (fallas - 3), 15 * 60)
+    return 0 if fallas < 3 else min(20 * 2 ** (fallas - 3), 10 * 60)
 
 
 @ruta("POST", "/entrar")
@@ -189,7 +193,7 @@ def olvide(servidor, datos, trae):
     if cuenta is not None:
         codigo = secrets.token_urlsafe(32)
         servidor.con.execute("INSERT INTO enlaces VALUES (?, ?, ?)",
-                             (huella(codigo), cuenta["id"], servidor.ahora + 30 * 60))
+                             (huella(codigo), cuenta["id"], servidor.ahora + 15 * 60))
         servidor.correos.append({"para": correo, "cuenta": cuenta["id"], "codigo": codigo})
     return 200, "Si hay una cuenta con ese correo, te mandamos un enlace", {}
 
@@ -236,11 +240,11 @@ Four things to watch:
         self.assertEqual([probar("mala"), probar("mala"), probar("mala", " Irma@Correo.example ")], [401] * 3)
         self.assertEqual(probar(CLAVES[IRMA]), 429)
         self.assertEqual(probar(CLAVES[SAUL], SAUL), 200)
-        self.servidor.ahora += 29
+        self.servidor.ahora += 19
         self.assertEqual(probar("mala"), 429)  # no suma ni alarga
         self.servidor.ahora += 1
-        self.assertEqual(probar("mala"), 401)  # la cuarta falla: 60 segundos
-        self.servidor.ahora += 59
+        self.assertEqual(probar("mala"), 401)  # la cuarta falla: 40 segundos
+        self.servidor.ahora += 39
         self.assertEqual(probar(CLAVES[IRMA]), 429)
         self.servidor.ahora += 1
         self.assertEqual(probar(CLAVES[IRMA]), 200)
@@ -250,7 +254,7 @@ Four things to watch:
         for vuelta in range(12):
             self.servidor.ahora += 24 * 60 * 60
             self.assertEqual(self.navegador().entrar(IRMA, "mala")[0], 401)
-        self.servidor.ahora += 899
+        self.servidor.ahora += 599
         self.assertEqual(self.navegador().entrar(IRMA)[0], 429)
         self.servidor.ahora += 1
         self.assertEqual(self.navegador().entrar(IRMA)[0], 200)
@@ -282,7 +286,7 @@ Four things to watch:
         codigo = self.pedir_codigo()
         for fila in self.servidor.con.execute("SELECT * FROM enlaces"):
             self.assertNotIn(codigo, [str(valor) for valor in fila])
-        self.servidor.ahora += 31 * 60
+        self.servidor.ahora += 16 * 60
         self.assertEqual(self.recuperar(codigo), 400)
         self.assertEqual(self.navegador().entrar(IRMA)[0], 200)
 ```

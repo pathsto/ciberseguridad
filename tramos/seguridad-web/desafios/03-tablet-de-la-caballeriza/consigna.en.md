@@ -1,5 +1,5 @@
 ---
-original: 0f529f3b54f8
+original: 1849e5e17bb3
 ---
 
 At a stable, several people use the same tablet to authorise expenses. They sign out and believe their account is closed. You show what fails in the session, fix it on the server and leave tests that warn you if it happens again.
@@ -19,15 +19,15 @@ This is what the stable wants. First, the **session**:
 1. On signing in, the application gives a new identifier. The one the browser brought stops working.
 2. Signing out closes that session on the server. The ones the same person has on other devices carry on.
 3. Changing the password closes all the sessions of that account. Whoever changed it stays in, with a new identifier.
-4. A session expires after 30 minutes without use. It also expires 8 hours after signing in, even if it is used. The server decides.
+4. A session expires after 20 minutes without use. It also expires 6 hours after signing in, even if it is used. The server decides.
 5. What is in the `sesiones` table is not enough to get in.
 6. The cookie cannot be read by a script, travels only over HTTPS and does not go in a `POST` that comes from another site.
 
 Then, **sign-in and recovery** (to go deeper):
 
 7. When signing in with a wrong password and when asking for a link, the answer is the same whether or not there is an account with that email: the same code and the same text. When signing in, the same work too.
-8. On the third failure in a row with the same email, there is a wait of 30 seconds. Each failure after that doubles the wait, up to 15 minutes. While it lasts, the answer is `429`, also with the right password, and those attempts neither count nor make it longer. Signing in correctly sets the count back to zero.
-9. The link to recover the password expires after 30 minutes, works once and only for the account that asked for it. What is in the `enlaces` table is not enough to use it. When the password is changed with it, the account’s sessions are closed, its other links stop working and the wait ends.
+8. On the third failure in a row with the same email, there is a wait of 20 seconds. Each failure after that doubles the wait, up to 10 minutes. While it lasts, the answer is `429`, also with the right password, and those attempts neither count nor make it longer. Signing in correctly sets the count back to zero.
+9. The link to recover the password expires after 15 minutes, works once and only for the account that asked for it. What is in the `enlaces` table is not enough to use it. When the password is changed with it, the account’s sessions are closed, its other links stop working and the wait ends.
 
 And **requests** (to go deeper):
 
@@ -79,7 +79,7 @@ The code is the same as in the Spanish version, so its names are in Spanish:
 - the line, or what is missing and where;
 - what someone can do, and what they need to have to do it.
 
-A comment in the program says `dura 30 minutos` (“it lasts 30 minutes”). Explain why that does not keep rule 4.
+A comment in the program says `dura 20 minutos` (“it lasts 20 minutes”). Explain why that does not keep rule 4.
 
 **2. The fix.** In `mio`, correct the program so that it keeps rules 1 to 6.
 

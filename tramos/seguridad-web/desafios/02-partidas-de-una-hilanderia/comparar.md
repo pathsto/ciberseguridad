@@ -169,7 +169,9 @@ Sacar `javascript:` de una lista de prohibidos no alcanza: queda `data:`, y una 
     def test_el_enlace_solo_lleva_a_una_pagina(self):
         for taller in ("javascript:alert(1)", "JavaScript:alert(1)", " javascript:alert(1)", "data:text/html,hola"):
             with self.subTest(taller=taller):
-                self.assertIsNone(self.pagina(taller=taller).atributos("a"))
+                pagina = self.pagina(taller=taller)
+                self.assertIsNone(pagina.atributos("a"))
+                self.assertIn(taller, "".join(pagina.textos.values()))
         for taller in ("https://tinas.example/?a=1&b=2", "http://tinas.example/"):
             with self.subTest(taller=taller):
                 self.assertEqual(self.pagina(taller=taller).atributos("a")["href"], taller)
@@ -254,7 +256,7 @@ Agregar `'unsafe-inline'` para que ande el botón no vale: con un nonce, los nav
         self.assertIn(f"'nonce-{nonce}'", cabeceras.get("Content-Security-Policy", ""))
         for etiqueta, atributos in pagina.etiquetas:
             self.assertEqual([a for a in atributos if a.startswith("on")], [], etiqueta)
-        self.assertIn("addEventListener", pagina.textos["script"])
+        self.assertRegex(pagina.textos["script"], r"addEventListener|\.onclick\s*=")
 ```
 
 | Falla | La que la nota |

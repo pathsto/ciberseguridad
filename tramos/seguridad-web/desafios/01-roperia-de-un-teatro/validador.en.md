@@ -1,5 +1,5 @@
 ---
-original: 0c9e3a886c7e
+original: f1d4ddd3c00d
 ---
 
 Act as a **validator** for an exercise about permissions in a web application. I am going to paste my work, in six parts, and you will tell me, objective by objective, whether it is achieved and which specific case tells you so. Do not give me the solution: if something fails, show me the case and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later on.
@@ -150,12 +150,12 @@ def mi_cuenta(con, quien, datos):
     return 200, "Cuenta guardada"
 ```
 
-`pruebas.py`, the test file, uses `unittest`. It comes with `self.con`, a new database for each test; `self.pedir(cuenta, metodo, camino, **datos)`; `self.prestamo(numero)`, which reads the database without going through the application; the constants `TELON`, `PATA`, `COSTURA` and `ENCARGO`, which are 1, 2, 3 and 4; and one test for `/prestamos`.
+`pruebas.py`, the test file, uses `unittest`. It comes with `self.con`, a new database for each test; `self.pedir(cuenta, metodo, camino, **datos)`; `self.prestamo(numero)`, which reads the database without going through the application; the constants `TELON`, `PATA`, `COSTURA` and `ENCARGO`, which are 1, 2, 3 and 4; and one test for `/prestamos`. Values always arrive as text, as from a form: do not count what happens with another type of value as a fault.
 
 ## What I was asked for
 
 1. **The paths.** Out of the six routes `/prestamos`, `/prestamo`, `/buscar`, `/planilla`, `/resumen` and `/medidas`, every one that lets a company reach another company’s loans. For each: the request and from which account, what it answered or what changed, and the line that allows it.
-2. **The fix.** The program corrected so that it keeps rules 1 and 2 on those six routes, without changing the names of `nueva`, `pedir` and `ruta`, what they receive or the shape of the answers. The company comes from the account that signed in. Saving measurements in a loan that does not exist answers `404`.
+2. **The fix.** The program corrected so that it keeps rules 1 and 2 on those six routes, without changing the names of `nueva`, `pedir` and `ruta`, what they receive or the shape of the answers. For a company, its loans come from the account that signed in. In `/planilla`, the seamstress and the manager still choose a company with `compania`. Saving measurements in a loan that does not exist answers `404`.
 3. **The tests.** They fail with the program I received and pass with mine, with what each one gave. They also cover what has to keep working.
 4. **The routes and the requirements (to go deeper).** A note said: “Routes: `/prestamos`, `/prestamo`, `/buscar`, `/resumen`, `/medidas`, `/pedido` and `/mi-cuenta`”. Which routes are missing and which rule covers them. One requirement for each of rules 1, 3, 4, 5, 6 and 7, in the form “[who] cannot [do what], and you can tell because [what is seen]”.
 5. **The new request (to go deeper).** `/pedido` corrected to keep the values in rule 4, with its tests.

@@ -250,7 +250,7 @@ Mis pruebas tienen que notar seis fallas, puestas de a una: mira solo la primera
 
 **Objetivo 5.** Con mi programa:
 
-- con la tabla `cupos` renombrada, `/analisis` contesta un error, nunca `200`, y `laboratorio.pedidos` queda vacío;
+- con la tabla `cupos` renombrada, o sin la fila de `ana`, `/analisis` contesta un error, nunca `200`, y `laboratorio.pedidos` queda vacío;
 - con `anda = False`, el cupo de `ana` sigue en 2, `analisis` queda vacía y no hay ningún evento `hecho`. Después, con el laboratorio andando, un pedido sale bien y descuenta uno solo;
 - la respuesta `500` trae la referencia del renglón de esa falla, y ni la respuesta ni el registro llevan el mensaje de la excepción. Su tipo, en el registro, vale;
 - cada renglón del registro es un JSON con los seis campos, y `hora` es UTC. Hay uno por análisis pedido, uno por negado por el cupo, uno por foto y uno por falla. Un nombre de cuenta o de foto con un salto de línea no agrega renglones.

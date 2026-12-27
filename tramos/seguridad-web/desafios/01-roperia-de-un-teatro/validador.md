@@ -144,12 +144,12 @@ def mi_cuenta(con, quien, datos):
     return 200, "Cuenta guardada"
 ```
 
-`pruebas.py` usa `unittest`. Trae `self.con`, una base nueva para cada prueba; `self.pedir(cuenta, metodo, camino, **datos)`; `self.prestamo(numero)`, que lee la base sin pasar por la aplicación; las constantes `TELON`, `PATA`, `COSTURA` y `ENCARGO`, que valen 1, 2, 3 y 4; y una prueba de `/prestamos`.
+`pruebas.py` usa `unittest`. Trae `self.con`, una base nueva para cada prueba; `self.pedir(cuenta, metodo, camino, **datos)`; `self.prestamo(numero)`, que lee la base sin pasar por la aplicación; las constantes `TELON`, `PATA`, `COSTURA` y `ENCARGO`, que valen 1, 2, 3 y 4; y una prueba de `/prestamos`. Los datos llegan siempre como texto, como en un formulario: no cuentes como falla lo que pasa con otro tipo de dato.
 
 ## Lo que me pidieron
 
 1. **Los caminos.** De las seis rutas `/prestamos`, `/prestamo`, `/buscar`, `/planilla`, `/resumen` y `/medidas`, todas las que dejan que una compañía llegue a préstamos de otra. Para cada una: el pedido y desde qué cuenta, qué contestó o qué cambió, y el renglón que lo permite.
-2. **El arreglo.** El programa corregido para que cumpla las reglas 1 y 2 en esas seis rutas, sin cambiar los nombres de `nueva`, `pedir` y `ruta`, lo que reciben ni las formas de las respuestas. La compañía sale de la cuenta que entró. Guardar medidas en un préstamo que no existe contesta `404`.
+2. **El arreglo.** El programa corregido para que cumpla las reglas 1 y 2 en esas seis rutas, sin cambiar los nombres de `nueva`, `pedir` y `ruta`, lo que reciben ni las formas de las respuestas. Para una compañía, sus préstamos salen de la cuenta que entró. En `/planilla`, la costurera y la encargada siguen eligiendo una compañía con `compania`. Guardar medidas en un préstamo que no existe contesta `404`.
 3. **Las pruebas.** Que fallen con el programa recibido y pasen con el mío, con lo que dio cada una. También lo que tiene que seguir andando.
 4. **Las rutas y los requisitos (para profundizar).** Esta nota decía: «Rutas: `/prestamos`, `/prestamo`, `/buscar`, `/resumen`, `/medidas`, `/pedido` y `/mi-cuenta`». Qué rutas faltan y qué regla las alcanza. Un requisito para cada una de las reglas 1, 3, 4, 5, 6 y 7, con la forma «[quién] no puede [hacer qué], y se nota porque [qué se ve]».
 5. **El pedido nuevo (para profundizar).** `/pedido` corregido para cumplir los datos de la regla 4, con sus pruebas.

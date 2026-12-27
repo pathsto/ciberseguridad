@@ -55,7 +55,7 @@ Los datos van como texto, igual que los de un formulario: `roperia.pedir(con, 1,
 **2. El arreglo.** En `mio`, corregí el programa para que cumpla las reglas 1 y 2 en esas seis rutas.
 
 - Dejá `nueva`, `pedir` y `ruta` con sus nombres y con lo que reciben. Adentro podés cambiar lo que necesites. También seguí contestando con las mismas formas: una lista de préstamos, un préstamo o `{"afuera": número}`.
-- La compañía sale de la cuenta que entró. Si el pedido trae otra, no cambia nada.
+- Para una compañía, sus préstamos salen de la cuenta que entró. Si el pedido trae otra compañía, no cambia nada. En `/planilla`, la costurera y la encargada siguen eligiendo una compañía con `compania`.
 - Guardar medidas en un préstamo que no existe también contesta `404`.
 
 **3. Las pruebas.** En `pruebas.py`, escribí pruebas para los caminos que encontraste.

@@ -100,7 +100,7 @@ Con el programa recibido fallan las tres. Con el corregido pasan. Cada una de es
 | La clave aparece cuando el laboratorio falla | `test_la_clave_no_sale`, con el laboratorio apagado |
 | `/resultado` contesta a cualquier cuenta | `test_el_resultado_lo_pide_el_servidor` |
 
-**El objetivo 1 queda en «logrado»** si nombraste todos los lugares de la primera clave y el de la segunda; si revocar las dos que sirven, con su comprobación, va antes que borrar; si dijiste que borrar o reescribir la historia no alcanza; si estas tres pruebas pasan con tu programa y si las tuyas notan las seis fallas.
+**El objetivo 1 queda en «logrado»** si nombraste todos los lugares de la primera clave y el de la segunda; si revocar las dos que sirven, con su comprobación, va antes que emitir la nueva y que borrar; si dijiste que borrar o reescribir la historia no alcanza; si estas tres pruebas pasan con tu programa y si las tuyas notan las seis fallas.
 
 ## 2. Los paquetes
 
@@ -353,8 +353,10 @@ Queda un caso que esto no resuelve: el laboratorio acepta y la base falla al con
 
     def test_si_no_se_sabe_el_cupo_no_se_pide(self):
         self.assertEqual(self.pedir("beto", "POST", "/analisis", piedra="2")[0], 403)
-        self.club.con.execute("ALTER TABLE cupos RENAME TO cupos_rotos")
-        self.assertGreaterEqual(self.pedir("ana", "POST", "/analisis", piedra="1")[0], 400)
+        for rotura in ("DELETE FROM cupos WHERE cuenta = 'ana'", "ALTER TABLE cupos RENAME TO cupos_rotos"):
+            self.club.con.execute(rotura)
+            self.club.con.commit()
+            self.assertGreaterEqual(self.pedir("ana", "POST", "/analisis", piedra="1")[0], 400)
         self.assertEqual((self.laboratorio.pedidos, self.filas("analisis")), ([], []))
 
     def test_todo_o_nada(self):
@@ -375,11 +377,13 @@ Queda un caso que esto no resuelve: el laboratorio acepta y la base falla al con
     def test_un_renglon_por_evento(self):
         self.pedir("ana", "POST", "/analisis", piedra="1")
         self.pedir("ana", "POST", "/foto", nombre='a\n{"actor": "beto"}\n.png', contenido=PNG)
+        self.pedir("beto", "POST", "/analisis", piedra="2")
         eventos = self.eventos()
         for evento in eventos:
+            self.assertRegex(evento["hora"], r"(\+00:00|Z)$")
             self.assertLessEqual({"hora", "actor", "accion", "objeto", "resultado", "referencia"}, set(evento))
-        self.assertEqual({evento["actor"] for evento in eventos}, {"ana"})
-        self.assertEqual(eventos[0]["resultado"], "hecho")
+        self.assertEqual([(evento["actor"], evento["resultado"]) for evento in eventos],
+                         [("ana", "hecho"), ("ana", "hecho"), ("beto", "negado")])
 ```
 
 | Falla | La que la nota |

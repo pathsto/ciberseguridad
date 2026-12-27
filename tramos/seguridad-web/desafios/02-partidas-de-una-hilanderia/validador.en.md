@@ -1,5 +1,5 @@
 ---
-original: cb1d489a9f8c
+original: 6edb6073429e
 ---
 
 Act as a **validator** for an exercise about data that turns into commands in a web application. I am going to paste my work, in five parts, and you will tell me, objective by objective, whether it is achieved and which specific case tells you so. Do not give me the solution: if something fails, show me the case and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later on.
@@ -283,7 +283,7 @@ The requests use harmless texts, such as `echo HOLA`. Do not try any others.
 
 My tests have to notice each of the four places, and at least one checks that a correct text with `&` or `<` is seen as it was written.
 
-**Objective 5.** Look at the headers of a page that comes out right, a `404` for a lot that does not exist, one for a route that does not exist, and a `500`. They all carry the policy that blocks and `nosniff`. On a response with no scripts, `script-src 'none'` is fine too. Two requests for the same page have different nonces, and the one in the header is the one in the `<script>`. No attribute starting with `on` is left, and the button has its `addEventListener` in a script with a nonce. `'unsafe-inline'` is not valid. My tests have to notice four faults, put in one at a time: the report-only header, the headers only with `200`, the fixed nonce and the button with `onclick`. My answer has to say both things, in any words: that the code written in the note does not run, and that other tags or content from someone else still show as if they were the mill’s own.
+**Objective 5.** Look at the headers of a page that comes out right, a `404` for a lot that does not exist, one for a route that does not exist, and a `500`. They all carry the policy that blocks and `nosniff`. On a response with no scripts, `script-src 'none'` is fine too. Two requests for the same page have different nonces, and the one in the header is the one in the `<script>`. No attribute starting with `on` is left, and the button has its `addEventListener`, or has `onclick` assigned, in a script with a nonce. `'unsafe-inline'` is not valid. My tests have to notice four faults, put in one at a time: the report-only header, the headers only with `200`, the fixed nonce and the button with `onclick`. My answer has to say both things, in any words: that the code written in the note does not run, and that other tags or content from someone else still show as if they were the mill’s own.
 
 **Accept other ways of doing it.** My program does not have to look like yours. Do not lower an objective for style, length or having extra tests. Nor for something the office does not ask for: if you see it, tell me separately, as a note.
 

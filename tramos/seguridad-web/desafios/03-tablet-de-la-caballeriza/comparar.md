@@ -9,9 +9,9 @@ Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya a
 | 3 | Irma entra en dos aparatos y cambia la clave en uno. El otro sigue | `/clave` no toca `sesiones` | Seguir adentro aunque Irma cambie la clave porque sospecha |
 | 4 | Se entra, se suman nueve horas a `servidor.ahora` y `/gastos` contesta igual | `quien` busca por `id` y no mira `creada` ni `vista` | Usar una cookie copiada hace días |
 | 5 | La tabla `sesiones` tiene en `id` el mismo texto que la cookie | `INSERT … VALUES (sesion, …)` guarda el identificador como es | Con una copia de la base, entrar en cada sesión abierta |
-| 6 | `Set-Cookie: sesion=…; Path=/; Max-Age=1800` | Faltan `HttpOnly`, `Secure` y `SameSite` | Leer la cookie con un script metido en la página, verla en una conexión sin cifrar o hacerla viajar en un `POST` desde otro sitio |
+| 6 | `Set-Cookie: sesion=…; Path=/; Max-Age=1200` | Faltan `HttpOnly`, `Secure` y `SameSite` | Leer la cookie con un script metido en la página, verla en una conexión sin cifrar o hacerla viajar en un `POST` desde otro sitio |
 
-**El comentario.** `Max-Age=1800` le dice al navegador cuándo borrar la cookie. Una copia no la borra nadie, y el servidor sigue aceptándola. Además cuenta desde que se entró, y no desde el último uso.
+**El comentario.** `Max-Age=1200` le dice al navegador cuándo borrar la cookie. Una copia no la borra nadie, y el servidor sigue aceptándola. Además cuenta desde que se entró, y no desde el último uso.
 
 Algunos navegadores tratan una cookie sin `SameSite` como si fuera `Lax`, y otros no. Por eso se escribe.
 
@@ -47,7 +47,7 @@ def huella(valor):
         return {"Set-Cookie": f"sesion={sesion}; Path=/; HttpOnly; Secure; SameSite=Lax"}
 ```
 
-`SIN_USO` es `30 * 60` y `EN_TOTAL` es `8 * 60 * 60`. En las rutas cambian dos cosas. `/salir` llama a `servidor.cerrar_sesion(trae)` antes de contestar. Y el final de `/clave` queda así:
+`SIN_USO` es `20 * 60` y `EN_TOTAL` es `6 * 60 * 60`. En las rutas cambian dos cosas. `/salir` llama a `servidor.cerrar_sesion(trae)` antes de contestar. Y el final de `/clave` queda así:
 
 ```python
     servidor.guardar_clave(cuenta["id"], datos["nueva"])
@@ -105,13 +105,13 @@ Estas van adentro de la clase `Pruebas`. **Copialas a otro archivo, `pruebas-sol
     def test_la_sesion_vence_en_el_servidor(self):
         minuto = 60
         quieto, activo = self.adentro(), self.adentro()
-        self.servidor.ahora += 29 * minuto
+        self.servidor.ahora += 19 * minuto
         self.assertEqual(activo.pedir("GET", "/gastos")[0], 200)
-        self.servidor.ahora += 2 * minuto  # 31 minutos sin usar la primera
+        self.servidor.ahora += 2 * minuto  # 21 minutos sin usar la primera
         self.assertEqual(quieto.pedir("GET", "/gastos")[0], 401)
-        for vuelta in range(22):  # la otra se usa cada 20 minutos, hasta 7 horas y 51
+        for vuelta in range(22):  # la otra se usa cada 15 minutos, hasta 5 horas y 51
             self.assertEqual(activo.pedir("GET", "/gastos")[0], 200)
-            self.servidor.ahora += 20 * minuto
+            self.servidor.ahora += 15 * minuto
         self.assertEqual(activo.pedir("GET", "/gastos")[0], 200)
         self.servidor.ahora += 10 * minuto
         self.assertEqual(activo.pedir("GET", "/gastos")[0], 401)
@@ -125,10 +125,14 @@ Estas van adentro de la clase `Pruebas`. **Copialas a otro archivo, `pruebas-sol
         self.assertEqual(tablet.pedir("GET", "/gastos")[0], 200)
 
     def test_los_atributos_de_la_cookie(self):
-        cookie = SimpleCookie(self.adentro().ultima)["sesion"]
-        self.assertTrue(cookie["httponly"])
-        self.assertTrue(cookie["secure"])
-        self.assertIn(cookie["samesite"].lower(), ("lax", "strict"))
+        tablet = self.adentro()
+        al_entrar = tablet.ultima
+        tablet.pedir("POST", "/clave", actual=CLAVES[IRMA], nueva="otra")
+        for cabecera in (al_entrar, tablet.ultima):
+            cookie = SimpleCookie(cabecera)["sesion"]
+            self.assertTrue(cookie["httponly"])
+            self.assertTrue(cookie["secure"])
+            self.assertIn(cookie["samesite"].lower(), ("lax", "strict"))
 ```
 
 Con el programa recibido fallan las seis. Con el corregido pasan.
@@ -143,11 +147,11 @@ Con el programa recibido fallan las seis. Con el corregido pasan.
 | `/clave` no cierra las otras | `test_cambiar_la_clave_cierra_las_demas` |
 | `/clave` cierra también las de la otra cuenta | `test_cambiar_la_clave_cierra_las_demas`, con Saúl |
 | No vence por falta de uso | `test_la_sesion_vence_en_el_servidor` |
-| No vence a las 8 horas | `test_la_sesion_vence_en_el_servidor`, con la que se usa cada 20 minutos |
+| No vence a las 6 horas | `test_la_sesion_vence_en_el_servidor`, con la que se usa cada 15 minutos |
 | La tabla guarda el identificador como es | `test_la_tabla_no_sirve_para_entrar` |
 | Falta un atributo de la cookie | `test_los_atributos_de_la_cookie` |
 
-Para notar que falta el plazo de 8 horas no alcanza con sumar nueve horas de golpe: ahí la sesión ya venció por falta de uso. Hay que usarla en el medio.
+Para notar que falta el plazo de 6 horas no alcanza con sumar nueve horas de golpe: ahí la sesión ya venció por falta de uso. Hay que usarla en el medio.
 
 **El objetivo 3 queda en «logrado»** si tus pruebas fallan con el programa recibido por la falla que buscan, pasan con el tuyo y notan las nueve de la tabla. No hace falta que cada prueba compruebe todo: cuenta lo que notan juntas.
 
@@ -155,7 +159,7 @@ Para notar que falta el plazo de 8 horas no alcanza con sumar nueve horas de gol
 
 ```python
 def espera(fallas):
-    return 0 if fallas < 3 else min(30 * 2 ** (fallas - 3), 15 * 60)
+    return 0 if fallas < 3 else min(20 * 2 ** (fallas - 3), 10 * 60)
 
 
 @ruta("POST", "/entrar")
@@ -183,7 +187,7 @@ def olvide(servidor, datos, trae):
     if cuenta is not None:
         codigo = secrets.token_urlsafe(32)
         servidor.con.execute("INSERT INTO enlaces VALUES (?, ?, ?)",
-                             (huella(codigo), cuenta["id"], servidor.ahora + 30 * 60))
+                             (huella(codigo), cuenta["id"], servidor.ahora + 15 * 60))
         servidor.correos.append({"para": correo, "cuenta": cuenta["id"], "codigo": codigo})
     return 200, "Si hay una cuenta con ese correo, te mandamos un enlace", {}
 
@@ -230,11 +234,11 @@ Cuatro cuidados:
         self.assertEqual([probar("mala"), probar("mala"), probar("mala", " Irma@Correo.example ")], [401] * 3)
         self.assertEqual(probar(CLAVES[IRMA]), 429)
         self.assertEqual(probar(CLAVES[SAUL], SAUL), 200)
-        self.servidor.ahora += 29
+        self.servidor.ahora += 19
         self.assertEqual(probar("mala"), 429)  # no suma ni alarga
         self.servidor.ahora += 1
-        self.assertEqual(probar("mala"), 401)  # la cuarta falla: 60 segundos
-        self.servidor.ahora += 59
+        self.assertEqual(probar("mala"), 401)  # la cuarta falla: 40 segundos
+        self.servidor.ahora += 39
         self.assertEqual(probar(CLAVES[IRMA]), 429)
         self.servidor.ahora += 1
         self.assertEqual(probar(CLAVES[IRMA]), 200)
@@ -244,7 +248,7 @@ Cuatro cuidados:
         for vuelta in range(12):
             self.servidor.ahora += 24 * 60 * 60
             self.assertEqual(self.navegador().entrar(IRMA, "mala")[0], 401)
-        self.servidor.ahora += 899
+        self.servidor.ahora += 599
         self.assertEqual(self.navegador().entrar(IRMA)[0], 429)
         self.servidor.ahora += 1
         self.assertEqual(self.navegador().entrar(IRMA)[0], 200)
@@ -276,7 +280,7 @@ Cuatro cuidados:
         codigo = self.pedir_codigo()
         for fila in self.servidor.con.execute("SELECT * FROM enlaces"):
             self.assertNotIn(codigo, [str(valor) for valor in fila])
-        self.servidor.ahora += 31 * 60
+        self.servidor.ahora += 16 * 60
         self.assertEqual(self.recuperar(codigo), 400)
         self.assertEqual(self.navegador().entrar(IRMA)[0], 200)
 ```

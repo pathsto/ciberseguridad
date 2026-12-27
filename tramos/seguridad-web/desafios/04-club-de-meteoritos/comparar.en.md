@@ -1,5 +1,5 @@
 ---
-original: 975d8e99b13d
+original: 58126edc681d
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you. In the short version, parts 1 and 2 count.
@@ -106,7 +106,7 @@ With the program you received, all three fail. With the corrected one they pass.
 | The key appears when the laboratory fails | `test_la_clave_no_sale`, with the laboratory switched off |
 | `/resultado` answers any account | `test_el_resultado_lo_pide_el_servidor` |
 
-**Objective 1 is “achieved”** if you named all the places for the first key and the one for the second; if revoking the two that work, with its check, comes before deleting; if you said that deleting or rewriting the history is not enough; if these three tests pass with your program and if yours notice the six faults.
+**Objective 1 is “achieved”** if you named all the places for the first key and the one for the second; if revoking the two that work, with its check, comes before issuing the new one and before deleting; if you said that deleting or rewriting the history is not enough; if these three tests pass with your program and if yours notice the six faults.
 
 ## 2. The packages
 
@@ -359,8 +359,10 @@ One case is left that this does not solve: the laboratory accepts and the databa
 
     def test_si_no_se_sabe_el_cupo_no_se_pide(self):
         self.assertEqual(self.pedir("beto", "POST", "/analisis", piedra="2")[0], 403)
-        self.club.con.execute("ALTER TABLE cupos RENAME TO cupos_rotos")
-        self.assertGreaterEqual(self.pedir("ana", "POST", "/analisis", piedra="1")[0], 400)
+        for rotura in ("DELETE FROM cupos WHERE cuenta = 'ana'", "ALTER TABLE cupos RENAME TO cupos_rotos"):
+            self.club.con.execute(rotura)
+            self.club.con.commit()
+            self.assertGreaterEqual(self.pedir("ana", "POST", "/analisis", piedra="1")[0], 400)
         self.assertEqual((self.laboratorio.pedidos, self.filas("analisis")), ([], []))
 
     def test_todo_o_nada(self):
@@ -381,11 +383,13 @@ One case is left that this does not solve: the laboratory accepts and the databa
     def test_un_renglon_por_evento(self):
         self.pedir("ana", "POST", "/analisis", piedra="1")
         self.pedir("ana", "POST", "/foto", nombre='a\n{"actor": "beto"}\n.png', contenido=PNG)
+        self.pedir("beto", "POST", "/analisis", piedra="2")
         eventos = self.eventos()
         for evento in eventos:
+            self.assertRegex(evento["hora"], r"(\+00:00|Z)$")
             self.assertLessEqual({"hora", "actor", "accion", "objeto", "resultado", "referencia"}, set(evento))
-        self.assertEqual({evento["actor"] for evento in eventos}, {"ana"})
-        self.assertEqual(eventos[0]["resultado"], "hecho")
+        self.assertEqual([(evento["actor"], evento["resultado"]) for evento in eventos],
+                         [("ana", "hecho"), ("ana", "hecho"), ("beto", "negado")])
 ```
 
 | Fault | The one that notices it |

@@ -61,7 +61,7 @@ class Servidor:
         """Anota la sesión y devuelve la cabecera con la cookie."""
         sesion = trae or secrets.token_urlsafe(32)
         self.con.execute("INSERT OR REPLACE INTO sesiones VALUES (?, ?, ?, ?)", (sesion, cuenta, self.ahora, self.ahora))
-        return {"Set-Cookie": f"sesion={sesion}; Path=/; Max-Age=1800"}  # dura 30 minutos
+        return {"Set-Cookie": f"sesion={sesion}; Path=/; Max-Age=1200"}  # dura 20 minutos
 
 
 @ruta("POST", "/entrar")
@@ -118,7 +118,7 @@ def olvide(servidor, datos, trae):
     if cuenta is None:
         return 404, "No hay una cuenta con ese correo", {}
     codigo = secrets.token_urlsafe(32)
-    servidor.con.execute("INSERT INTO enlaces VALUES (?, ?, ?)", (codigo, cuenta["id"], servidor.ahora + 1800))
+    servidor.con.execute("INSERT INTO enlaces VALUES (?, ?, ?)", (codigo, cuenta["id"], servidor.ahora + 900))
     servidor.correos.append({"para": correo, "cuenta": cuenta["id"], "codigo": codigo})
     return 200, "Te mandamos un correo", {}
 

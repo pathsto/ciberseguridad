@@ -1,6 +1,6 @@
 Un club recibe fotos, enlaces y pedidos de análisis de gente que cree haber encontrado un meteorito. Usa una clave de un laboratorio y paquetes que escribieron otras personas. Decidís qué hacer con lo que ya se escapó y arreglás la aplicación para que confíe solo en lo que comprobó.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Hacé las partes 1 y 2, que usan las clases 13 y 14. Las partes 3, 4 y 5 usan las clases 11, 12 y 15, para profundizar: podés saltearlas. La corta lleva unos 80 minutos.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Hacé las partes 1 y 2, que usan las clases 13 y 14. Las partes 3, 4 y 5 usan las clases 11, 12 y 15, para profundizar: podés saltearlas. La corta lleva unos 80 minutos, y la completa, unos 180.
 
 - **Ayuda permitida: documentación.** Valen las clases 11 a 15 y la documentación de Python, de [ipaddress](https://docs.python.org/es/3/library/ipaddress.html), [sqlite3](https://docs.python.org/es/3/library/sqlite3.html) y [json](https://docs.python.org/es/3/library/json.html). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con Python 3.9 o posterior, y en un archivo de texto. No hay que instalar nada: los paquetes de la parte 2 son inventados.
@@ -142,7 +142,7 @@ La aplicación no usa Flask, así no hay que instalarlo, no abre ningún puerto 
 
 **4. Las direcciones (para profundizar).** Corregí `enlace` para que cumpla la regla 7, con sus pruebas. Miran `self.red.visitas`, además de la respuesta.
 
-**5. Las fallas (para profundizar).** Corregí `pedir` y `analisis` para que cumplan las reglas 8 a 10, con sus pruebas. Para provocar una falla podés apagar el laboratorio o cambiarle el nombre a una tabla: `self.club.con.execute("ALTER TABLE cupos RENAME TO otra")`.
+**5. Las fallas (para profundizar).** Corregí `pedir` y `analisis` para que cumplan las reglas 8 a 10, con sus pruebas. Para provocar una falla podés apagar el laboratorio o cambiarle el nombre a una tabla: `self.club.con.execute("ALTER TABLE cupos RENAME TO otra")`. También puede faltar la fila de una cuenta: `self.club.con.execute("DELETE FROM cupos WHERE cuenta = 'ana'")`.
 
 ## Qué entregás
 

@@ -1,10 +1,10 @@
 ---
-original: 7adf18537b9f
+original: 548b099798e2
 ---
 
 A club receives photos, links and requests for analyses from people who believe they have found a meteorite. It uses a key from a laboratory and packages other people wrote. You decide what to do about what has already leaked, and fix the application so that it trusts only what it has checked.
 
-**If you did only the essential classes, there is a shorter version.** Do parts 1 and 2, which use classes 13 and 14. Parts 3, 4 and 5 use classes 11, 12 and 15, to go deeper: you can skip them. The short one takes about 80 minutes.
+**If you did only the essential classes, there is a shorter version.** Do parts 1 and 2, which use classes 13 and 14. Parts 3, 4 and 5 use classes 11, 12 and 15, to go deeper: you can skip them. The short one takes about 80 minutes, and the full one about 180.
 
 - **Help allowed: documentation.** Classes 11 to 15 and Python’s documentation, for [ipaddress](https://docs.python.org/3/library/ipaddress.html), [sqlite3](https://docs.python.org/3/library/sqlite3.html) and [json](https://docs.python.org/3/library/json.html), are fine. The assistant is optional and only comes in once you have finished.
 - **Where it is done.** On your computer, with Python 3.9 or later, and in a text file. There is nothing to install: the packages in part 2 are made up.
@@ -165,7 +165,7 @@ The code is the same as in the Spanish version, so its names are in Spanish:
 
 **4. The addresses (to go deeper).** Correct `enlace` so that it keeps rule 7, with its tests. They look at `self.red.visitas`, as well as the answer.
 
-**5. The failures (to go deeper).** Correct `pedir` and `analisis` so that they keep rules 8 to 10, with their tests. To cause a failure you can switch off the laboratory or change the name of a table: `self.club.con.execute("ALTER TABLE cupos RENAME TO otra")`.
+**5. The failures (to go deeper).** Correct `pedir` and `analisis` so that they keep rules 8 to 10, with their tests. To cause a failure you can switch off the laboratory or change the name of a table: `self.club.con.execute("ALTER TABLE cupos RENAME TO otra")`. An account’s row can be missing too: `self.club.con.execute("DELETE FROM cupos WHERE cuenta = 'ana'")`.
 
 ## What you submit
 

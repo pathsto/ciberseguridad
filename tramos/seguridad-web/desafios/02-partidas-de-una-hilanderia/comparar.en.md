@@ -1,5 +1,5 @@
 ---
-original: 64214323b9c7
+original: 9f8ad10dd64f
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you. In the short version, parts 1, 2 and 3 count.
@@ -175,7 +175,9 @@ Keeping `javascript:` on a list of forbidden ones is not enough: `data:` is left
     def test_el_enlace_solo_lleva_a_una_pagina(self):
         for taller in ("javascript:alert(1)", "JavaScript:alert(1)", " javascript:alert(1)", "data:text/html,hola"):
             with self.subTest(taller=taller):
-                self.assertIsNone(self.pagina(taller=taller).atributos("a"))
+                pagina = self.pagina(taller=taller)
+                self.assertIsNone(pagina.atributos("a"))
+                self.assertIn(taller, "".join(pagina.textos.values()))
         for taller in ("https://tinas.example/?a=1&b=2", "http://tinas.example/"):
             with self.subTest(taller=taller):
                 self.assertEqual(self.pagina(taller=taller).atributos("a")["href"], taller)
@@ -260,7 +262,7 @@ Adding `'unsafe-inline'` so that the button works is not valid: with a nonce, br
         self.assertIn(f"'nonce-{nonce}'", cabeceras.get("Content-Security-Policy", ""))
         for etiqueta, atributos in pagina.etiquetas:
             self.assertEqual([a for a in atributos if a.startswith("on")], [], etiqueta)
-        self.assertIn("addEventListener", pagina.textos["script"])
+        self.assertRegex(pagina.textos["script"], r"addEventListener|\.onclick\s*=")
 ```
 
 | Fault | The one that notices it |

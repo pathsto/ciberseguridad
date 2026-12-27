@@ -15,15 +15,15 @@ La caballeriza quiere esto. Primero, la **sesión**:
 1. Al entrar, la aplicación da un identificador nuevo. El que traía el navegador deja de servir.
 2. Salir cierra esa sesión en el servidor. Las que la misma persona tiene en otros aparatos siguen.
 3. Cambiar la clave cierra todas las sesiones de esa cuenta. Quien la cambió sigue adentro, con un identificador nuevo.
-4. Una sesión vence después de 30 minutos sin uso. También vence a las 8 horas de haber entrado, aunque se use. Lo decide el servidor.
+4. Una sesión vence después de 20 minutos sin uso. También vence a las 6 horas de haber entrado, aunque se use. Lo decide el servidor.
 5. Con lo que hay en la tabla `sesiones` no se puede entrar.
 6. La cookie no la lee un script, viaja solo por HTTPS y no va en un `POST` que sale de otro sitio.
 
 Después, el **ingreso y la recuperación** (para profundizar):
 
 7. Al entrar con una clave equivocada y al pedir un enlace, la respuesta es la misma haya o no una cuenta con ese correo: el mismo código y el mismo texto. Al entrar, también el mismo trabajo.
-8. A la tercera falla seguida con el mismo correo hay que esperar 30 segundos. Cada falla siguiente duplica la espera, hasta 15 minutos. Mientras dura, la respuesta es `429`, también con la clave correcta, y esos intentos no suman ni la alargan. Entrar bien vuelve la cuenta a cero.
-9. El enlace para recuperar la clave vence a los 30 minutos, sirve una vez y solo para la cuenta que lo pidió. Con lo que hay en la tabla `enlaces` no se puede usar. Al cambiar la clave con él, se cierran las sesiones de la cuenta, dejan de servir sus otros enlaces y termina la espera.
+8. A la tercera falla seguida con el mismo correo hay que esperar 20 segundos. Cada falla siguiente duplica la espera, hasta 10 minutos. Mientras dura, la respuesta es `429`, también con la clave correcta, y esos intentos no suman ni la alargan. Entrar bien vuelve la cuenta a cero.
+9. El enlace para recuperar la clave vence a los 15 minutos, sirve una vez y solo para la cuenta que lo pidió. Con lo que hay en la tabla `enlaces` no se puede usar. Al cambiar la clave con él, se cierran las sesiones de la cuenta, dejan de servir sus otros enlaces y termina la espera.
 
 Y los **pedidos** (para profundizar):
 
@@ -60,7 +60,7 @@ Hay dos cuentas, la de Irma y la de Saúl. Las claves están en `pruebas.py`. El
 - el renglón, o qué falta y dónde;
 - qué puede hacer alguien, y qué tiene que tener para hacerlo.
 
-Un comentario del programa dice «dura 30 minutos». Explicá por qué con eso no se cumple la regla 4.
+Un comentario del programa dice «dura 20 minutos». Explicá por qué con eso no se cumple la regla 4.
 
 **2. El arreglo.** En `mio`, corregí el programa para que cumpla las reglas 1 a 6.
 

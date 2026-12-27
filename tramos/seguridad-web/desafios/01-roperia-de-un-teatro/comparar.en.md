@@ -1,5 +1,5 @@
 ---
-original: 9b16a7bcf84f
+original: 9891e976f514
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you. In the short version, parts 1, 2 and 3 count.
@@ -226,11 +226,15 @@ The deposit is not read from the request: the server already has it. With `int`,
     def test_la_sena_no_viene_del_pedido(self):
         self.pedir(TELON, "POST", "/pedido", obra="El molino sordo", prenda="2", dias="10", sena="1")
         self.assertEqual(self.con.execute("SELECT count(*) FROM prestamos WHERE sena = 1").fetchone()[0], 0)
+
+    def test_los_espacios_de_las_puntas_no_cuentan(self):
+        obra = " " + "a" * 80 + " "
+        self.assertEqual(self.pedir(TELON, "POST", "/pedido", obra=obra, prenda="1", dias="5")[0], 200)
 ```
 
-With the program you received, the first two give `ERROR` and not `FAIL`: the function looks for `datos["sena"]`, the request does not bring it and the program stops. To see the fault in the days, send a deposit too.
+With the program you received, the first two and the last one give `ERROR` and not `FAIL`: the function looks for `datos["sena"]`, the request does not bring it and the program stops. To see the fault in the days, send a deposit too.
 
-**Part 5 is ready** if these three tests pass with your program and if yours try at least one value too high and one too low for the days, a garment that does not exist, an empty title, the deposit sent from outside and a correct request with the apostrophe. They have to check that what was refused was not saved.
+**Part 5 is ready** if these four tests pass with your program and if yours try at least one value too high and one too low for the days, a garment that does not exist, an empty title, the deposit sent from outside and a correct request with the apostrophe. They have to check that what was refused was not saved.
 
 ## 6. The roles (to go deeper)
 

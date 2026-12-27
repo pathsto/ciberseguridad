@@ -220,11 +220,15 @@ La seña no se lee del pedido: el servidor ya la tiene. Con `int`, un texto como
     def test_la_sena_no_viene_del_pedido(self):
         self.pedir(TELON, "POST", "/pedido", obra="El molino sordo", prenda="2", dias="10", sena="1")
         self.assertEqual(self.con.execute("SELECT count(*) FROM prestamos WHERE sena = 1").fetchone()[0], 0)
+
+    def test_los_espacios_de_las_puntas_no_cuentan(self):
+        obra = " " + "a" * 80 + " "
+        self.assertEqual(self.pedir(TELON, "POST", "/pedido", obra=obra, prenda="1", dias="5")[0], 200)
 ```
 
-Con el programa recibido, las dos primeras dan `ERROR` y no `FAIL`: la función busca `datos["sena"]`, el pedido no la trae y el programa se corta. Para ver la falla de los días, mandá también una seña.
+Con el programa recibido, las dos primeras y la última dan `ERROR` y no `FAIL`: la función busca `datos["sena"]`, el pedido no la trae y el programa se corta. Para ver la falla de los días, mandá también una seña.
 
-**La parte 5 está lista** si estas tres pruebas pasan con tu programa y si las tuyas prueban por lo menos un valor de más y uno de menos en los días, una prenda que no existe, una obra vacía, la seña mandada desde afuera y un pedido correcto con el apóstrofo. Tienen que mirar que lo rechazado no se haya guardado.
+**La parte 5 está lista** si estas cuatro pruebas pasan con tu programa y si las tuyas prueban por lo menos un valor de más y uno de menos en los días, una prenda que no existe, una obra vacía, la seña mandada desde afuera y un pedido correcto con el apóstrofo. Tienen que mirar que lo rechazado no se haya guardado.
 
 ## 6. Los roles (para profundizar)
 

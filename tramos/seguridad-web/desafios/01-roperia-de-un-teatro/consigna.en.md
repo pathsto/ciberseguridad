@@ -1,5 +1,5 @@
 ---
-original: 1153d3117bd8
+original: f2c5c2c42be8
 ---
 
 A theatre’s costume store lends costumes and keeps the body measurements of the people who act. Each company should see what is its own, and today it sees too much. You look for every path, close them where they start and leave tests that warn you if one opens again.
@@ -73,7 +73,7 @@ The code is the same as in the Spanish version, so its names are in Spanish:
 **2. The fix.** In `mio`, correct the program so that it keeps rules 1 and 2 on those six routes.
 
 - Leave `nueva`, `pedir` and `ruta` with their names and with what they receive. Inside, you can change whatever you need. Keep answering in the same shapes too: a list of loans, one loan or `{"afuera": number}`.
-- The company comes from the account that signed in. If the request brings another one, it changes nothing.
+- For a company, its loans come from the account that signed in. If the request brings another company, it changes nothing. In `/planilla`, the seamstress and the manager still choose a company with `compania`.
 - Saving measurements in a loan that does not exist answers `404` too.
 
 **3. The tests.** In `pruebas.py`, write tests for the paths you found.

@@ -1,5 +1,5 @@
 ---
-original: d4187bbd6188
+original: 68c7c15c398b
 ---
 
 Act as a **validator** for an exercise about secrets, packages, files, addresses and errors in a web application. I am going to paste my work, in five parts, and you will tell me, objective by objective, whether it is achieved and which specific case tells you so. Do not give me the solution: if something fails, show me the case and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later on.
@@ -254,7 +254,7 @@ My tests have to notice six faults, one at a time: it looks at the first address
 
 **Objective 5.** With my program:
 
-- with the table `cupos` renamed, `/analisis` answers an error, never `200`, and `laboratorio.pedidos` stays empty;
+- with `cupos` renamed, or with no row for `ana`, `/analisis` never answers `200`, and `laboratorio.pedidos` stays empty;
 - with `anda = False`, `ana`’s quota is still 2, `analisis` stays empty and there is no `hecho` event. Afterwards, with the laboratory working, a request goes well and discounts only one;
 - the `500` answer brings the reference in that failure’s line, and neither the answer nor the log carries the exception’s message. Its type in the log is fine;
 - each line of the log is a JSON with the six fields, and `hora` is UTC. There is one per analysis requested, one per analysis denied because of the quota, one per photo and one per failure. An account or photo name with a line break in it does not add lines.
