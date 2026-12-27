@@ -62,7 +62,7 @@ Se entrenó con 500 mensajes [datos]
 
 - Vale contar fallas o aciertos, con un decimal o redondeado al entero.
 - Con casos sorteados va el intervalo; con casos hechos a propósito, no.
-- En ese renglón van solo los números de esa prueba. La explicación, con sus propios números, va en otro.
+- En ese renglón van solo los números de esa prueba. La explicación va en otro, en palabras: «la sala falla casi cuatro veces más que el total». Con números sueltos, el programa pide la prueba.
 - Un resultado de `octubre` tiene que decir que es de la 2.0.
 - En «Qué no se probó» y «Decisión y límites» podés repetir un número sin los corchetes, por ejemplo para decir a qué responde un límite. El programa lo muestra con `MIRALO`: comprobalo vos.
 - Hacen falta el total y los cuatro grupos de `noviembre`, `irma` y `revision`.
@@ -97,7 +97,7 @@ Cada umbral se mira por separado, como si el modelo hubiera seguido en uso las s
 - **«Ya hay una carpeta trabajo»:** ahí está tu trabajo. Si querés empezar de nuevo, cambiale el nombre.
 - **«faltan las fallas (o los aciertos) y sobre cuántos casos»:** escribí los dos números, como `4 de 20`, y fijate que sean de la prueba que nombrás.
 - **«falta el intervalo del 95 %»:** calculalo con `python3 tasa.py margen`, primero las fallas y después los casos.
-- **«no sale de esa prueba»:** ese número no lo da la prueba que nombrás. Si es una explicación, pasala a otro renglón.
+- **«no sale de esa prueba»:** ese número no lo da la prueba que nombrás. Si es una explicación, pasala a otro renglón y escribila sin números.
 - **«hay una cuenta sin su prueba»:** agregá los corchetes en ese renglón. Si es un umbral, va en «Cuándo volver atrás».
 - **«está vacía, o le cambiaste el título»:** los renglones que empiezan con `>` son ayuda y no cuentan.
 - **«tu regla: cambió después de abrir»:** poné en `regla.txt` lo que dice `regla-anotada.txt`. Si querés otra regla, anotala en tus notas para las semanas que vienen.

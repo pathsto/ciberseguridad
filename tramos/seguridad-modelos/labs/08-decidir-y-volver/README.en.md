@@ -1,5 +1,5 @@
 ---
-original: dd1bdddde4ff
+original: 0d2250df2baf
 ---
 # Deciding whether to use it and when to roll back
 
@@ -83,7 +83,7 @@ Room: 4 failures out of 20, 20.0%, between 8.1% and 41.6% [noviembre: sala]
 
 - You can count failures or right answers, with one decimal or rounded to a whole number.
 - With cases drawn at random the interval goes in; with cases made on purpose, it does not.
-- That line has only that test's numbers. The explanation, with its own numbers, goes on another.
+- That line has only that test's numbers. The explanation goes on another, in words: “the room fails almost four times as often as the total”. With loose numbers, the program asks for the test.
 - A result from `octubre` has to say that it is from 2.0.
 - In “What was not tested” and “Decision and limits” you can repeat a number without the square brackets, for example to say what a limit responds to. The program shows it with `MIRALO`: check it yourself.
 - You need the total and the four groups of `noviembre`, `irma` and `revision`.
@@ -118,7 +118,7 @@ Each threshold is looked at separately, as if the model had stayed in use for th
 - **“Ya hay una carpeta trabajo” (there is already a trabajo folder):** your work is there. If you want to start again, rename it.
 - **“faltan las fallas (o los aciertos) y sobre cuántos casos” (the failures, or right answers, and out of how many cases are missing):** write both numbers, such as `4 out of 20`, and see that they are from the test you name.
 - **“falta el intervalo del 95 %” (the 95% interval is missing):** calculate it with `python3 tasa.py margen`, first the failures and then the cases.
-- **“no sale de esa prueba” (it does not come from that test):** the test you name does not give that number. If it is an explanation, move it to another line.
+- **“no sale de esa prueba” (it does not come from that test):** the test you name does not give that number. If it is an explanation, move it to another line and write it without numbers.
 - **“hay una cuenta sin su prueba” (there is a count without its test):** add the square brackets on that line. If it is a threshold, it goes in “When to roll back”.
 - **“está vacía, o le cambiaste el título” (it is empty, or you changed the title):** the lines that start with `>` are help and do not count.
 - **“tu regla: cambió después de abrir” (your rule: it changed after opening):** put in `regla.txt` what `regla-anotada.txt` says. If you want another rule, write it in your notes for the weeks to come.

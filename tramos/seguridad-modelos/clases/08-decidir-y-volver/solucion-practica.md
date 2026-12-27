@@ -85,7 +85,7 @@ Que un mensaje salga «legítimo» no dice que sea confiable: nadie abre un enla
 Cada lunes Nélida sortea 50 mensajes de la semana y los etiqueta sin ver la respuesta. Se cuentan todas las fallas.
 Desde 10 %: Ciro lee las fallas y busca la causa. El modelo sigue.
 Desde 16 %: Irma vuelve a la 2.0, después de comprobar su hash, y se la mide con los mismos 50.
-Desde 24 %, o si la 2.0 falla igual: se apaga y todo llega a la bandeja.
+Desde 24 %, o si la 2.0 falla igual: Irma lo apaga y todo llega a la bandeja.
 ```
 
 - **Otras decisiones que valen.** No usarla hasta que la sala mejore, porque los pedidos se pierden; pero la 2.0 tampoco es buena con la sala, así que también le hace falta un límite. O usarla, si alguien rescata los pedidos de la carpeta antes de que se borre.

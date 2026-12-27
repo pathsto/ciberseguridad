@@ -123,7 +123,7 @@ def problema_cuenta(renglon, prueba, grupos):
             continue
         if not sorteo and coincide(n, [v for par in extremos for v in par]):
             return "esos casos no salieron de un sorteo: no llevan intervalo"
-        return f"{n} no sale de esa prueba. En ese renglón van solo sus números; lo demás, en otro"
+        return f"{n} no sale de esa prueba. En ese renglón van solo sus números; lo demás, en otro y sin números"
     return None
 
 

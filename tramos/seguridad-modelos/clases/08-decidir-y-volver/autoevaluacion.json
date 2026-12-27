@@ -2,24 +2,24 @@
   "preguntas": [
     {
       "id": "final-1",
-      "enunciado": "Caso ficticio. Un museo de marionetas entrenó un modelo de texto con cartas que traían claves de casillero. Publicó los pesos en su página. En sus pantallas, un programa tapa los números. ¿A quién no frena ese programa?",
+      "enunciado": "Caso ficticio. Un museo de marionetas entrenó un modelo de texto con cartas que traían claves de casillero. Publicó los pesos en su página. En sus pantallas, un programa tapa los números. ¿Quién le pregunta al modelo sin pasar por ese programa?",
       "tipo": "opcion",
       "opciones": [
-        "A quien baja los pesos y corre el modelo en su casa",
-        "A quien le pregunta muchas veces por una clave en la pantalla",
-        "A quien escribe en la pantalla con otras palabras"
+        "Quien baja los pesos y corre el modelo en su casa",
+        "Quien le pregunta muchas veces por una clave en la pantalla",
+        "Quien escribe en la pantalla con otras palabras"
       ],
       "correcta": 0,
-      "explicacion": "A quien baja los pesos. El programa está en la pantalla, y esa persona no pasa por ahí: las claves que el modelo haya guardado siguen en los números que bajó. Los otros dos usan la pantalla, así que los números se tapan pregunten como pregunten. El arreglo está antes: sacar las claves de los datos, entrenar de nuevo y no publicar esta versión."
+      "explicacion": "Quien baja los pesos. El programa está en la pantalla, y esa persona no pasa por ahí: las claves que el modelo haya guardado siguen en los números que bajó. Los otros dos sí pasan por él. Eso no quiere decir que los frene siempre: como en la clase 6, alguien puede pedir la clave en letras. El arreglo está antes: sacar las claves de los datos, entrenar de nuevo y no publicar esta versión."
     },
     {
       "id": "final-2",
       "enunciado": "Caso ficticio. La ficha de un modelo que separa tornillos dice: «No falla: 0 de 40 sorteados». El intervalo del 95 % va de 0 % a 8,8 %. ¿Cómo se corrige?",
       "tipo": "opcion",
       "opciones": [
-        "«Falla el 8,8 % en el peor de los casos»",
+        "«0 fallas en 40 sorteados; en el peor de los casos, falla el 8,8 %»",
         "«0 fallas en 40 sorteados; el resultado admite tasas de hasta 8,8 %»",
-        "«Falla el 0 %, con un 95 % de seguridad»"
+        "«0 fallas en 40 sorteados; falla el 0 %, con un 95 % de seguridad»"
       ],
       "correcta": 1,
       "explicacion": "La segunda. Dice lo que pasó y qué tasas son compatibles con eso. La primera convierte el extremo del intervalo en un tope garantizado: una tasa un poco más alta es rara con este resultado, no imposible, y con tornillos de otro tipo no dice nada. La tercera le pone el 95 % a una tasa sola; el 95 % habla del método con que se arma el intervalo."
@@ -70,7 +70,7 @@
         "Es el publicado, y no se carga hasta saber qué llama"
       ],
       "correcta": 2,
-      "explicacion": "La tercera. Son dos preguntas: qué archivo es y qué hace al cargarse. El hash contesta la primera: es lo que muestra la página. La lista contesta la segunda: llama a algo, y todavía no se sabe a qué. La primera opción usa un control para contestar los dos. La segunda contradice el hash: si le hubieran agregado algo después de publicarlo, sería otro."
+      "explicacion": "La tercera. Son dos preguntas: qué archivo es y qué hace al cargarse. El hash contesta la primera: es lo que muestra la página. La lista contesta la segunda: llama a algo, y todavía no se sabe a qué. La primera opción usa un control para contestar las dos. La segunda contradice el hash: si le hubieran agregado algo después de publicarlo, sería otro."
     },
     {
       "id": "final-7",

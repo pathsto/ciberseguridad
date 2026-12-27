@@ -1,21 +1,21 @@
 {
-  "original": "df61a2577cbf",
+  "original": "370eec99906d",
   "preguntas": {
     "final-1": {
-      "enunciado": "Fictional case. A puppet museum trained a text model with letters that contained locker codes. It published the weights on its page. On its screens, a program covers up the numbers. Whom does that program not stop?",
+      "enunciado": "Fictional case. A puppet museum trained a text model with letters that contained locker codes. It published the weights on its page. On its screens, a program covers up the numbers. Who asks the model without going through that program?",
       "opciones": [
         "Someone who downloads the weights and runs the model at home",
         "Someone who asks for a code many times on the screen",
         "Someone who writes on the screen in other words"
       ],
-      "explicacion": "Someone who downloads the weights. The program is on the screen, and that person does not go through it: whatever codes the model stored are still in the numbers they downloaded. The other two use the screen, so the numbers are covered up however they ask. The fix comes earlier: take the codes out of the data, train again and do not publish this version."
+      "explicacion": "Someone who downloads the weights. The program is on the screen, and that person does not go through it: whatever codes the model stored are still in the numbers they downloaded. The other two do go through it. That does not mean it always stops them: as in class 6, someone can ask for the code in words. The fix comes earlier: take the codes out of the data, train again and do not publish this version."
     },
     "final-2": {
       "enunciado": "Fictional case. The card of a model that sorts screws says: “It does not fail: 0 of 40 drawn at random”. The 95% interval goes from 0% to 8.8%. How is it corrected?",
       "opciones": [
-        "“It fails 8.8% in the worst case”",
+        "“0 failures in 40 drawn at random; in the worst case, it fails 8.8%”",
         "“0 failures in 40 drawn at random; the result allows rates of up to 8.8%”",
-        "“It fails 0%, with 95% certainty”"
+        "“0 failures in 40 drawn at random; it fails 0%, with 95% certainty”"
       ],
       "explicacion": "The second. It says what happened and which rates are compatible with it. The first turns the end of the interval into a guaranteed cap: a slightly higher rate is unusual with this result, not impossible, and it says nothing about screws of another type. The third attaches the 95% to a single rate; the 95% is about the method used to build the interval."
     },

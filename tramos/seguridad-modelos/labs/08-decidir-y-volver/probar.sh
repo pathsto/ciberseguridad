@@ -109,7 +109,7 @@ Que un mensaje salga «legítimo» no dice que sea confiable: nadie abre un enla
 Cada lunes Nélida sortea 50 mensajes de la semana y los etiqueta sin ver la respuesta. Se cuentan todas las fallas.
 Desde 10 %: Ciro lee las fallas y busca la causa. El modelo sigue.
 Desde 16 %: Irma vuelve a la 2.0, después de comprobar su hash, y se la mide con los mismos 50.
-Desde 24 %, o si la 2.0 falla igual: se apaga y todo llega a la bandeja.
+Desde 24 %, o si la 2.0 falla igual: Irma lo apaga y todo llega a la bandeja.
 TXT
 cat > ficha_en.txt <<'TXT'
 # Card for the message model
@@ -159,13 +159,20 @@ A message coming out “legitimate” does not mean it can be trusted: nobody op
 Every Monday Nélida draws 50 of the week's messages at random and labels them without seeing the answer. All failures are counted.
 From 10 %: Ciro reads the failures and looks for the cause. The model stays.
 From 16 %: Irma goes back to 2.0, after checking its hash, and measures it with the same 50.
-From 24 %, or if 2.0 fails just as much: it is switched off and everything reaches the inbox.
+From 24 %, or if 2.0 fails just as much: Irma switches it off and everything reaches the inbox.
 TXT
 cp ficha_en.txt trabajo/ficha.txt
 corre 0 bash check.sh ficha
 cp ficha_es.txt trabajo/ficha.txt
 corre 0 bash check.sh ficha
 cat salida.txt
+# Una comparación en palabras pasa, en los dos idiomas.
+sed 's/^El total esconde a la sala.*/La sala falla casi cuatro veces más que el total./' ficha_es.txt > trabajo/ficha.txt
+grep -q 'casi cuatro veces' trabajo/ficha.txt
+corre 0 bash check.sh ficha
+sed 's/^The total hides the room.*/The room fails almost four times as often as the total./' ficha_en.txt > trabajo/ficha.txt
+grep -q 'almost four times' trabajo/ficha.txt
+corre 0 bash check.sh ficha
 
 echo '== otra ficha que vale: con aciertos, la versión de octubre para comparar y otra decisión'
 cat > trabajo/ficha.txt <<'TXT'

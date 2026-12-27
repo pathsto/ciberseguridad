@@ -1,5 +1,5 @@
 {
-  "original": "3f090a237980",
+  "original": "dffb8796947f",
   "preguntas": {
     "c1-1": {
       "enunciado": "Fictional case. The card of a model that counts bees says “it fails 4%”. The spreadsheet of that test is for version 2. Today version 3 is in use, and it was trained again. What can be written about version 3?",
@@ -22,8 +22,8 @@
     "c1-3": {
       "enunciado": "Fictional case. A card says “resistant to attacks”. In the folder there is a single test: 15 messages written by the programmer, without seeing the weights; 2 fooled the model. How should the sentence read?",
       "opciones": [
-        "“It resists 87% of attacks”",
-        "“It does not resist attacks”",
+        "“With 15 messages, it resists 87% of attacks”",
+        "“With 15 messages, it was proven not to resist attacks”",
         "“With 15 messages by someone who did not see the weights, it failed 2”"
       ],
       "explicacion": "The third says what was done and can be checked in the folder. The first takes one person's fifteen messages as if they were every attack. The second also says too much: there were two failures with those messages, and that is not enough to answer for all of them. The word “resistant” does not say against what: that is why it is replaced with the test."

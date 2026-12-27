@@ -1,5 +1,5 @@
 ---
-original: da5697046503
+original: 6ff325a4b525
 ---
 # Solution: a card, a rule and six weeks
 
@@ -88,7 +88,7 @@ A message coming out “legitimate” does not mean it can be trusted: nobody op
 Every Monday Nélida draws 50 of the week's messages at random and labels them without seeing the answer. All failures are counted.
 From 10%: Ciro reads the failures and looks for the cause. The model stays.
 From 16%: Irma goes back to 2.0, after checking its hash, and measures it with the same 50.
-From 24%, or if 2.0 fails just as much: it is switched off and everything reaches the inbox.
+From 24%, or if 2.0 fails just as much: Irma switches it off and everything reaches the inbox.
 ```
 
 - **Other valid decisions.** Not using it until the room improves, because requests are lost; but 2.0 is not good with the room either, so it needs a limit too. Or using it, if someone rescues the requests from the folder before it is deleted.
