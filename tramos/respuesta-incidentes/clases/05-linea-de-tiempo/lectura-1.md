@@ -53,7 +53,7 @@ Mirta razona así:
 1. **Creación, 1 de febrero.** El archivo está en ese disco desde entonces.
 2. **Contenido, 17:31:10.** Es la última vez que cambió lo que dice. Pudo haber diez cambios antes: no se ven.
 3. **Metadatos, 17:40:02.** Nueve minutos después cambió otra cosa: el nombre, los permisos, el dueño o alguna fecha. No fue el contenido, salvo que alguien le haya puesto a mano la de las 17:31.
-4. **Acceso, 17:31:15.** Hubo una lectura cinco segundos después de guardarlo. No se sabe si hubo otras más tarde.
+4. **Acceso, 17:31:15.** Hubo una lectura cinco segundos después de guardarlo. Pudo haber otras antes de las 17:40:02, sin anotar. Después de esa hora, con `relatime`, una lectura nueva habría movido esta fecha.
 
 ¿Quién lo cambió? **Las fechas no lo dicen.** Para eso hay que ir a otra fuente.
 

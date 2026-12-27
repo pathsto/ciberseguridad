@@ -23,7 +23,7 @@ $ cut -c1-16 trabajo/cronologia.csv | sort | uniq -c | sort -rn | head -n 4
       6 2027-06-23T09:00
 ```
 
-El minuto con más renglones es la actualización, cuatro horas después de lo que buscamos. Mucho movimiento no es lo mismo que mucha importancia. Los 180 renglones del 10 de junio son **los mismos archivos**: esa es la fecha de contenido que traía el paquete.
+El minuto con más renglones es la actualización, cuatro horas después de lo que buscamos. Mucho movimiento no es lo mismo que mucha importancia. Los 180 renglones del 10 de junio son **los mismos archivos**: esa es la fecha de contenido que traía el paquete. Los seis de las 09:00 son lecturas de la grilla, un segundo después de un lanzamiento de `actualizar.sh`. Pudo leerlos esa tarea u otro programa: la fecha no dice cuál. También vale como renglón.
 
 ```text
 $ grep actualizar.sh trabajo/cronologia.csv
@@ -56,7 +56,7 @@ numero,hora,hecho,fuente,cita,se_deduce,falta
 7,2027-06-23T05:30:01Z,Se lanza actualizar.sh por primera vez,/var/log/cron.log,CRON[1901]: (turno) CMD (/home/turno/.cache/actualizar.sh),Siguió cada quince minutos hasta que se apagó el equipo,Qué hizo: el registro dice que se lanzó y nada más
 8,2027-06-23T05:41:10Z,Se cierra esa sesión,/var/log/auth.log,sshd-session[1821]: pam_unix(sshd:session): session closed for user turno,Duró 28 minutos. Después no hay otro ingreso en el registro,Si volvió por otro camino
 9,2027-06-23T09:40:05Z,Empieza la actualización de iconos-cabina,/var/log/dpkg.log,upgrade iconos-cabina:all 2.1-1 2.2-1,Explica los 180 archivos de ese minuto. El registro está en hora local,Quién la pidió
-10,2027-06-23T11:04:44Z,Se guarda miercoles.txt por última vez,fechas,/home/turno/programacion/miercoles.txt,Es la corrección de Lucía: lo anotó un minuto después,A qué hora se hizo el cambio que ella encontró
+10,2027-06-23T11:04:44Z,Se guarda miercoles.txt por última vez,fechas,/home/turno/programacion/miercoles.txt,Pudo ser la corrección de Lucía: la anotó un minuto después,A qué hora se hizo el cambio que ella encontró
 ```
 
 - **El renglón 4** va ahí porque el archivo ya existía a las 05:20:31, y sus metadatos cambiaron a las 05:21:50. Es una deducción. También vale `entre 2027-06-23T05:20:31Z y 2027-06-23T05:21:50Z`.

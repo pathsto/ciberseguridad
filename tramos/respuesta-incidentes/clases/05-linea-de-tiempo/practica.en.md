@@ -1,5 +1,5 @@
 ---
-original: dacdef6db9f0
+original: 7356e2d3b496
 ---
 # The early hours at the booth (175 min)
 
@@ -99,7 +99,7 @@ If a page doesn't open, go on with the others and note which one was missing.
    - `-z UTC` sets the time zone. With `-y` it doesn't change what you see; it is there so that nothing depends on your computer's time zone.
    - `-d` separates the columns with commas and repeats the time on every line. Without `-d`, if several lines have the same time, it shows it only on the first.
    - In Debian 13, `mactime` may show two warnings that start with `Old package separator`. They aren't errors: the output is saved all the same.
-3. Open `trabajo/cronologia.csv` (chronology) with a text editor. The columns you are going to use are the date, `Type`, with the letters `macb`; `Meta`, with the inode number, and `File Name`, with the path.
+3. Open `trabajo/cronologia.csv` (chronology) with a text editor. The columns you are going to use are the date, `Type`, with the letters `macb`; `Meta`, with the inode number, which the disk uses to identify each file, and `File Name`, with the path.
 4. **Predict:** in which minute did most files change? Is it going to be the moment of the problem? Then count the lines of each minute:
 
    ```sh
@@ -140,8 +140,8 @@ If a page doesn't open, go on with the others and note which one was missing.
    | `/var/spool/cron/crontabs/turno` | The scheduled tasks of `turno` |
 
    The three notes in `cambios.txt` (changes) are in Spanish. They say: “I loaded the week's schedule”; “I reviewed the whole week. All the times are fine”, and “`miercoles.txt` (Wednesday) said 21:00 Ronda de mate. It goes at 10:00, I corrected it”. Ronda de mate is a programme.
-3. Look at the times in each file. Which ones say their time zone? Which one doesn't say any? Which one has no times?
-4. The one that doesn't say it: which time zone is it written in? Find two clues in the image: one is in `/etc`, and the other comes from comparing that log with the dates of the 180 files.
+3. Look at the times in each file. Which ones say their time zone? Which ones don't say any? Which one has no times?
+4. Which time zone is `dpkg.log` written in? Find two clues in the image: one is in `/etc`, and the other comes from comparing that log with the dates of the 180 files.
 5. Turn the time when the update of `iconos-cabina` (booth icons) started into UTC, and check that it fits `cronologia.csv`.
 
 **To pick it up later:** keep `trabajo/`. **You can stop here.**

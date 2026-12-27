@@ -173,6 +173,7 @@ def probar_linea(filas):
     vale(filas[1:9] + [{**filas[9], "numero": "10"}, {**filas[7], "numero": "11", "hora": "2027-06-23T12:41:00Z", "cita": "System is powering down."}])
     vale(filas[1:8] + [{**filas[2], "numero": "20", "hora": "2027-06-23T09:40:05Z", "cita": "/usr/share/iconos-cabina/*"}, filas[8], filas[9]])
     vale(filas[1:8] + [{**filas[3], "numero": "21", "fuente": crontabs, "cita": "*/15 * * * * /home/turno/.cache/actualizar.sh"}, filas[8], filas[9]])
+    vale(filas[1:8] + [{**filas[2], "numero": "22", "hora": "2027-06-23T09:00:02Z", "cita": "/home/turno/programacion/lunes.txt"}, filas[8], filas[9]], "acceso")
     # La fecha atrasada existe: se acepta y se pregunta.
     vale([{**filas[2], "numero": "30", "hora": "2025-03-10T12:00:00Z"}] + filas[1:], "es anterior a la creación del archivo")
 

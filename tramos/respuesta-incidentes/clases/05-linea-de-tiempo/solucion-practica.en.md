@@ -1,5 +1,5 @@
 ---
-original: 2424c4f52bb2
+original: 952688c51387
 ---
 # Solution: the early hours at the booth
 
@@ -26,7 +26,7 @@ $ cut -c1-16 trabajo/cronologia.csv | sort | uniq -c | sort -rn | head -n 4
       6 2027-06-23T09:00
 ```
 
-The minute with most lines is the update, four hours after what we are looking for. A lot of movement isn't the same as a lot of importance. The 180 lines from 10 June are **the same files**: that is the content date the package brought.
+The minute with most lines is the update, four hours after what we are looking for. A lot of movement isn't the same as a lot of importance. The 180 lines from 10 June are **the same files**: that is the content date the package brought. The six at 09:00 are reads of the schedule files, one second after a launch of `actualizar.sh`. That task or another program could have read them: the date doesn't say which. It is valid as a line too.
 
 ```text
 $ grep actualizar.sh trabajo/cronologia.csv
@@ -59,7 +59,7 @@ numero,hora,hecho,fuente,cita,se_deduce,falta
 7,2027-06-23T05:30:01Z,actualizar.sh is launched for the first time,/var/log/cron.log,CRON[1901]: (turno) CMD (/home/turno/.cache/actualizar.sh),It went on every fifteen minutes until the machine was shut down,What it did: the log says it was launched and nothing else
 8,2027-06-23T05:41:10Z,That session is closed,/var/log/auth.log,sshd-session[1821]: pam_unix(sshd:session): session closed for user turno,It lasted 28 minutes. There is no other login in the log afterwards,Whether they came back another way
 9,2027-06-23T09:40:05Z,The update of iconos-cabina starts,/var/log/dpkg.log,upgrade iconos-cabina:all 2.1-1 2.2-1,It explains the 180 files in that minute. The log is in local time,Who asked for it
-10,2027-06-23T11:04:44Z,miercoles.txt is saved for the last time,dates,/home/turno/programacion/miercoles.txt,It is Lucía's correction: she noted it a minute later,At what time the change she found was made
+10,2027-06-23T11:04:44Z,miercoles.txt is saved for the last time,dates,/home/turno/programacion/miercoles.txt,It could be Lucía's correction: she noted it a minute later,At what time the change she found was made
 ```
 
 - **Line 4** goes there because the file already existed at 05:20:31, and its metadata changed at 05:21:50. It is a deduction. `between 2027-06-23T05:20:31Z and 2027-06-23T05:21:50Z` is valid too.

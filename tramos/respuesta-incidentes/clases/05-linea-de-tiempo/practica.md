@@ -94,7 +94,7 @@ Si una página no abre, seguí con las otras y anotá cuál faltó.
    - `-z UTC` fija el huso. Con `-y` no cambia lo que se ve; se pone para que nada dependa del huso de tu computadora.
    - `-d` separa las columnas con comas y repite la hora en cada renglón. Sin `-d`, si varios renglones tienen la misma hora, la muestra solo en el primero.
    - En Debian 13, `mactime` puede mostrar dos avisos que empiezan con `Old package separator`. No son errores: la salida se guarda igual.
-3. Abrí `trabajo/cronologia.csv` con un editor de texto. Las columnas que vas a usar son la fecha, `Type`, con las letras `macb`; `Meta`, con el número de inodo, y `File Name`, con la ruta.
+3. Abrí `trabajo/cronologia.csv` con un editor de texto. Las columnas que vas a usar son la fecha, `Type`, con las letras `macb`; `Meta`, con el número de inodo, el que usa el disco para identificar cada archivo, y `File Name`, con la ruta.
 4. **Predecí:** ¿en qué minuto cambiaron más archivos? ¿Va a ser el momento del problema? Después contá los renglones de cada minuto:
 
    ```sh
@@ -134,8 +134,8 @@ Si una página no abre, seguí con las otras y anotá cuál faltó.
    | `/home/turno/notas/cambios.txt` | Las notas de quien edita la grilla |
    | `/var/spool/cron/crontabs/turno` | Las tareas programadas de `turno` |
 
-3. Mirá las horas de cada archivo. ¿Cuáles dicen su huso? ¿Cuál no dice ninguno? ¿Cuál no tiene horas?
-4. ¿Con qué huso está escrito el que no lo dice? Encontrá en la imagen dos pistas: una está en `/etc`, y la otra sale de comparar ese registro con las fechas de los 180 archivos.
+3. Mirá las horas de cada archivo. ¿Cuáles dicen su huso? ¿Cuáles no dicen ninguno? ¿Cuál no tiene horas?
+4. ¿Con qué huso está escrito `dpkg.log`? Encontrá en la imagen dos pistas: una está en `/etc`, y la otra sale de comparar ese registro con las fechas de los 180 archivos.
 5. Pasá a UTC la hora en que empezó la actualización de `iconos-cabina`, y comprobá que cierre con `cronologia.csv`.
 
 **Para retomar:** guardá `trabajo/`. **Podés cortar acá.**

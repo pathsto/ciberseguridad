@@ -1,5 +1,5 @@
 ---
-original: 94e907a988e9
+original: 6d27b700ed81
 ---
 # Four dates, and no story (8 min)
 
@@ -56,7 +56,7 @@ Mirta reasons like this:
 1. **Creation, 1 February.** The file has been on that disk since then.
 2. **Content, 17:31:10.** It is the last time that what it says changed. There may have been ten changes before: they can't be seen.
 3. **Metadata, 17:40:02.** Nine minutes later something else changed: the name, the permissions, the owner or some date. It wasn't the content, unless someone set the 17:31 one by hand.
-4. **Access, 17:31:15.** There was a read five seconds after it was saved. Whether there were others later isn't known.
+4. **Access, 17:31:15.** There was a read five seconds after it was saved. There may have been others before 17:40:02 that weren't recorded. After that time, with `relatime`, a new read would have moved this date.
 
 Who changed it? **The dates don't say.** For that you have to go to another source.
 
