@@ -1,5 +1,5 @@
 {
-  "original": "38b763d704f2",
+  "original": "ce5967d1fb76",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -47,11 +47,43 @@
     },
     "google-publico": {
       "titulo": "Public access prevention",
-      "por_que": "Class 5. Read: “Behavior when enforced” and “Behavior if disabled”. It shows that turning the block off can reopen what it covered, and that it does not stop a signed URL."
+      "por_que": "Class 5. Read: “Behavior when enforced”, “Behavior if disabled” and “Considerations”. It shows that turning the block off can reopen what it covered, and that it does not stop a signed URL."
     },
     "google-enlaces": {
       "titulo": "Signed URLs",
-      "por_que": "Class 5. Read: “Overview”. Whoever has the URL gets in while it lasts, without needing an account."
+      "por_que": "Class 5. Read: “Overview” and the first paragraph of “When should you use a signed URL?”. Whoever has the URL gets in while it lasts, without needing an account."
+    },
+    "aws-listas": {
+      "titulo": "Access control list (ACL) overview",
+      "por_que": "Class 5. Read: “Amazon S3 predefined groups” and “What permissions can I grant?”. It defines the two groups that include people outside and what each permission gives on a bucket and on a file. Link only."
+    },
+    "aws-listas-apagadas": {
+      "titulo": "Controlling ownership of objects and disabling ACLs for your bucket",
+      "por_que": "Class 5. Read: the beginning. It says that access lists come disabled in new buckets. Link only."
+    },
+    "aws-orden-objeto": {
+      "titulo": "How Amazon S3 authorizes a request for an object operation",
+      "por_que": "Class 5. Read: the contexts of the request. A prohibition by the bucket's owner is looked at before the file's list. Link only."
+    },
+    "aws-claves-globales": {
+      "titulo": "AWS global condition context keys",
+      "por_que": "Class 5. Read: aws:PrincipalOrgID. Requests with no account don't carry that value. Link only."
+    },
+    "aws-enlaces": {
+      "titulo": "Download and upload objects with presigned URLs",
+      "por_que": "Class 5. Read: the beginning, “Who can create a presigned URL”, “Expiration time for presigned URLs” and the beginning of “Limiting presigned URL capabilities”. A link can do what its signer can do. Link only."
+    },
+    "aws-cifrado-servicio": {
+      "titulo": "Protecting data with server-side encryption",
+      "por_que": "Class 5. Read: the beginning. The service encrypts when it stores and decrypts when it delivers. Link only."
+    },
+    "aws-cifrado-kms": {
+      "titulo": "Using server-side encryption with AWS KMS keys (SSE-KMS)",
+      "por_que": "Class 5. Read: “Permissions”. With your own key, reading a file also takes permission on the key. Link only."
+    },
+    "python-hmac": {
+      "titulo": "hmac: Keyed-Hashing for Message Authentication (Spanish edition)",
+      "por_que": "Class 5. Read: hmac.new, hexdigest and compare_digest. They are used to sign and compare in the practice. Link only."
     },
     "docker-seguridad": {
       "titulo": "Docker Engine security",

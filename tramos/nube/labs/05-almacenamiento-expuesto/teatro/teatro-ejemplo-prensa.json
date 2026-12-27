@@ -1,0 +1,33 @@
+{
+  "cuenta": "teatro",
+  "archivo": "fotos-funcion.zip",
+  "etiquetas": {},
+  "politica": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "DesdeElDiario",
+        "Effect": "Allow",
+        "Principal": "*",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::teatro-ejemplo-prensa/*",
+        "Condition": {
+          "IpAddress": {
+            "aws:SourceIp": "203.0.113.0/24"
+          }
+        }
+      }
+    ]
+  },
+  "lista": {
+    "Grants": [
+      {
+        "Grantee": {
+          "Type": "CanonicalUser",
+          "ID": "cuenta-teatro"
+        },
+        "Permission": "FULL_CONTROL"
+      }
+    ]
+  }
+}

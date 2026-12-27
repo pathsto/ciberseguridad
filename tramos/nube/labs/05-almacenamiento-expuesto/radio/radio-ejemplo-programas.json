@@ -1,0 +1,35 @@
+{
+  "cuenta": "sitio",
+  "archivo": "2027/03-01.mp3",
+  "etiquetas": {
+    "estado": "emitido"
+  },
+  "politica": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "LoEmitido",
+        "Effect": "Allow",
+        "Principal": "*",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::radio-ejemplo-programas/*",
+        "Condition": {
+          "StringEquals": {
+            "s3:ExistingObjectTag/estado": "emitido"
+          }
+        }
+      }
+    ]
+  },
+  "lista": {
+    "Grants": [
+      {
+        "Grantee": {
+          "Type": "CanonicalUser",
+          "ID": "cuenta-sitio"
+        },
+        "Permission": "FULL_CONTROL"
+      }
+    ]
+  }
+}

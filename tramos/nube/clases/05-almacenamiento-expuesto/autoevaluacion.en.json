@@ -1,0 +1,55 @@
+{
+  "original": "48a3fa9b3bc9",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A planetarium has a bucket with a single line: `Allow`, `\"*\"`, read, if the tag `visible` is different from `no` (`StringNotEquals`). They upload `presupuesto.xlsx` (budget) and forget the tag. Its list has only the account itself and the block is off. Who does it reach?",
+      "opciones": [
+        "Nobody outside: with no tag there is no permission",
+        "Anyone: what is missing is also different from `no`",
+        "Anyone with an account: you have to identify yourself"
+      ],
+      "explicacion": "Anyone. With `StringNotEquals`, a value that isn't there meets the condition. The most likely mistake is the first, which would be true if the line asked for `StringEquals` with `si` (yes). It is better to mark what is public, so that forgetting closes instead of opening."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A publisher has the general block on and is going to turn it off. Of these three files, which one is left within reach of someone outside?",
+      "opciones": [
+        "`contratos.pdf`: policy, `Allow` for `role/legales`; list, only the account itself",
+        "`tapas.zip`: policy, `Allow` for `\"*\"` and `Deny` for `\"*\"`; list, only the account itself",
+        "`ventas.csv`: policy, `Allow` for `role/ventas`; list, `READ` for `AuthenticatedUsers`"
+      ],
+      "explicacion": "`ventas.csv`. Today the list is covered; without the block it reaches anyone with an account with the provider. The most likely mistake is `tapas.zip`, because of the asterisk: the `Deny` keeps it closed. Nothing opens `contratos.pdf`. Today all three give “closed”, and you have to look for what closes each one."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A laboratory sent a signed URL to the wrong person by mistake. It expires tomorrow. With the same key it signed another fifteen, which are fine. Which of these measures cuts that link now?",
+      "opciones": [
+        "Retiring the key, and making the other fifteen again",
+        "Turning on the account's general block",
+        "Removing the lines for anyone from the policy"
+      ],
+      "explicacion": "Retiring the key. It cuts all sixteen, and that is why the good ones have to be made again. The most likely mistake is the second: the block stops what is open to the public, and this link uses the permission of whoever signed it. The same goes for the policy. None of them undoes a download that has already happened."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. To find out whether `becas.csv` (scholarships) is exposed, Lisandro opens its address in a window with no session started. It gives him “access denied”. He concludes: “Nobody outside can read it”. What is he missing?",
+      "opciones": [
+        "Nothing: he tried without a session, which is the most open case",
+        "Repeating the test another day, in case something changed",
+        "Seeing whether it reaches someone who has any account, and what the block covers"
+      ],
+      "explicacion": "Looking at the other cases. His test shows that today, with no account, you don't get there. It says nothing about someone who has an account with the provider, or about what would happen without the block. The most likely mistake is the first: a test holds for whoever did it. That is answered by reading the policy, the list and the block."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A program signs links that last ten minutes. Someone who left the team took a copy of the key it signs with. Nahir says: “It isn't urgent: the links expire in ten minutes”. What do you answer?",
+      "opciones": [
+        "That Nahir is right, if nobody makes the expiry longer",
+        "That it has to be retired now: new links are signed with it",
+        "That it is enough to change it at the next renewal"
+      ],
+      "explicacion": "Retire it now. The expiry limits a link, not the key: whoever has it makes another one with whatever date they like. It is from earlier classes: with a secret that has already been copied, first you cut and then you sort things out, even if the program stops for a while. If nobody copied it, the other order is better: hand over the new key, check that it works and only then retire the old one."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, no help. A mutual association has an account with the general block on. In the bucket `mutual-ejemplo-tramites` there is a file, `altas.csv` (new members), with no tags. The policy has two lines for reading the whole bucket. `Atencion` (member services): `Allow` for `role/atencion`. `Consulta` (enquiries): `Allow` for `\"*\"`, if the tag `tipo` (type) is different from `privado` (private) (`StringNotEquals`). The list of `altas.csv` has only the account itself. (a) Who outside does it reach today, and which rule decides? (b) And if they turn the block off? (c) Someone proposes encrypting the disk and leaving everything as it is. What do you answer? (d) What would you change, and with which two tests would you accept it? (e) A member with no account needs to see that file once. What would you do and what risk is left?",
+      "respuesta_modelo": "(a) Nobody outside. `Consulta` opens it, because with no tag “different from `privado`” is met, and the block covers it. (b) Anyone, through `Consulta`. (c) That it doesn't change who it reaches: the service decrypts for whoever the rules let through. It protects you if someone takes the disk. (d) Delete `Consulta`. The two tests: with the block off in a copy of the rules, it doesn't reach someone outside; and `role/atencion` still reads. (e) First, see whether the whole file is theirs to see or giving them their own details is enough. If it is, a signed URL to that file that lasts only as long as needed. The risk left is that they forward it: it works for whoever has it until it expires or the key is retired.",
+      "explicacion": "What decides (a) and (b) is separating “closed” from “covered”. In (d) it is also valid to change `Consulta` to `StringEquals` with a tag that marks what is public, if you explain why something needs to be public. Putting `privado` on that file fixes one and leaves the door open for the next. If you proposed a single test, the other side is missing: that it doesn't reach whoever it shouldn't and that it still reaches whoever it should. In (e), opening the bucket for a while isn't the same: it would reach anyone."
+    }
+  }
+}

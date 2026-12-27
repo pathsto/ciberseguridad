@@ -1,0 +1,182 @@
+{
+  "id": "nube/05",
+  "titulo": "Quién puede ver este archivo: almacenamiento expuesto",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un archivo JSON y completar funciones cortas en Python: un `if`, un `for` y devolver un valor.",
+    "Abrir una terminal, entrar en una carpeta y correr un programa de Python.",
+    "Saber que decir quién sos y tener permiso son dos cosas distintas, como en Seguridad de sistemas e identidad.",
+    "No hace falta haber usado AWS ni Google Cloud, ni haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué leer la política sola no alcanza para decir que un archivo está cerrado.",
+    "Por qué dos archivos que hoy están cerrados pueden dar resultados distintos si alguien apaga el bloqueo general.",
+    "Por qué un enlace firmado le sirve a cualquiera que lo tenga, y qué lo corta."
+  ],
+  "construir": {
+    "que": "Una función en Python que dice a quién de afuera le llega un archivo y qué regla lo decidió, los depósitos del caso corregidos, y un enlace firmado que se rechaza si lo alteran, si vence o si se retira la clave.",
+    "comprobar": "El laboratorio prueba tus funciones con casos chicos y tus depósitos corregidos con 19 pedidos, de los dos lados. Para saber si sirve, volvé a poner `READ` para `AuthenticatedUsers` en las actas: tiene que fallar ese renglón. Si no falla, no estás probando a quien tiene una cuenta cualquiera."
+  },
+  "objetivos": [
+    "Decidir a quién de afuera le llega un archivo, juntando la política, la lista de acceso y el bloqueo general.",
+    "Distinguir un archivo cerrado de uno abierto que hoy tapa el bloqueo.",
+    "Corregir la regla que sobra sin cortar a quien tiene que leer.",
+    "Comprobar qué rechaza un enlace firmado y qué deja pasar.",
+    "Explicar por qué cifrar el disco o cerrar puertos no cierra un depósito abierto."
+  ],
+  "minutos": 270,
+  "bibliografia": [
+    {
+      "ref": "aws-publico",
+      "grupo": "base",
+      "para_que": "En inglés. «The meaning of “public”»: qué lista y qué política cuentan como públicas. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "google-publico",
+      "grupo": "base",
+      "para_que": "En inglés. Qué pasa con lo que estaba abierto al prender y al apagar el bloqueo. También la parte 1."
+    },
+    {
+      "ref": "google-enlaces",
+      "grupo": "base",
+      "para_que": "En inglés, «Overview»: qué es un enlace firmado y quién lo puede usar. También la parte 1."
+    },
+    {
+      "ref": "aws-listas",
+      "grupo": "base",
+      "para_que": "En inglés. Los dos grupos que incluyen a gente de afuera, y qué da `READ` sobre un depósito y sobre un archivo."
+    },
+    {
+      "ref": "aws-listas-apagadas",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué en los depósitos nuevos las listas de acceso vienen desactivadas."
+    },
+    {
+      "ref": "aws-orden-objeto",
+      "grupo": "base",
+      "para_que": "En inglés. En qué orden mira S3 la política y la lista cuando le piden un archivo."
+    },
+    {
+      "ref": "aws-condiciones",
+      "grupo": "base",
+      "para_que": "En inglés, el recuadro del comienzo: qué da una condición cuando falta el dato."
+    },
+    {
+      "ref": "aws-claves-globales",
+      "grupo": "base",
+      "para_que": "En inglés, `aws:PrincipalOrgID`: qué pedidos traen el dato de la organización."
+    },
+    {
+      "ref": "aws-enlaces",
+      "grupo": "base",
+      "para_que": "En inglés. El enlace firmado de AWS: puede lo mismo que quien lo firmó."
+    },
+    {
+      "ref": "aws-cifrado-servicio",
+      "grupo": "base",
+      "para_que": "En inglés. El cifrado que hace el servicio, y por qué no se nota al pedir un archivo."
+    },
+    {
+      "ref": "aws-cifrado-kms",
+      "grupo": "base",
+      "para_que": "En inglés, «Permissions»: con una clave propia hace falta también permiso sobre la clave."
+    },
+    {
+      "ref": "python-hmac",
+      "grupo": "base",
+      "para_que": "`hmac.new` y `hmac.compare_digest`, para los huecos 4 y 5. Tiene edición en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Tres archivos (8 min)",
+      "texto": "Caso ficticio. La Red de Bibliotecas Populares Calafate guarda archivos en la nube. Mirá tres. Uno: las actas de reunión. Quien las subió eligió «las puede leer cualquiera con una cuenta del proveedor», para que no fueran públicas. Dos: la planilla de préstamos. Una regla la abre a todo el mundo, pero la cuenta tiene prendido un bloqueo general que tapa lo público. Tres: la lista de turnos. Es privada, y Nahuel, que se ocupa de los sistemas, le mandó a una tallerista un enlace especial que vence en quince minutos; ella se lo reenvió a un amigo. Para cada archivo: ¿quién de afuera de la Red lo puede abrir hoy? ¿Y qué tendría que pasar para que eso cambie? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Todas las reglas que tocan un archivo (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué regla lo abre? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Quién es «cualquiera», y qué está tapado (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Cerrado o tapado? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Un enlace que abre solo, y dos defensas que no alcanzan (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Entra o se rechaza? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Ocho depósitos y un enlace (165 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/05-almacenamiento-expuesto",
+      "verifica": "labs/05-almacenamiento-expuesto/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de la radio (17 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada archivo, contestá aparte tres cosas: qué lo abre, qué lo prohíbe y qué lo tapa. Después leé la afirmación."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (21 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

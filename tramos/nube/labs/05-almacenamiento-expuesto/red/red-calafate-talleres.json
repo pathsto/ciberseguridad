@@ -1,0 +1,37 @@
+{
+  "cuenta": "pagina",
+  "archivo": "inscripciones.csv",
+  "etiquetas": {},
+  "politica": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "Coordinacion",
+        "Effect": "Allow",
+        "Principal": {
+          "AWS": "arn:aws:iam::444455556666:role/coordinacion"
+        },
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::red-calafate-talleres/*"
+      }
+    ]
+  },
+  "lista": {
+    "Grants": [
+      {
+        "Grantee": {
+          "Type": "CanonicalUser",
+          "ID": "cuenta-pagina"
+        },
+        "Permission": "FULL_CONTROL"
+      },
+      {
+        "Grantee": {
+          "Type": "Group",
+          "URI": "http://acs.amazonaws.com/groups/global/AllUsers"
+        },
+        "Permission": "READ"
+      }
+    ]
+  }
+}

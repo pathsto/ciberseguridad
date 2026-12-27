@@ -1,0 +1,33 @@
+{
+  "cuenta": "interna",
+  "archivo": "2027-03-14.db",
+  "etiquetas": {},
+  "politica": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "GuardarCopias",
+        "Effect": "Allow",
+        "Principal": {
+          "AWS": "arn:aws:iam::111122223333:role/copias"
+        },
+        "Action": [
+          "s3:PutObject",
+          "s3:GetObject"
+        ],
+        "Resource": "arn:aws:s3:::red-calafate-copias/*"
+      }
+    ]
+  },
+  "lista": {
+    "Grants": [
+      {
+        "Grantee": {
+          "Type": "CanonicalUser",
+          "ID": "cuenta-interna"
+        },
+        "Permission": "FULL_CONTROL"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "bf29727c2e00",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a carpentry workshop's cloud, one rule allows `aprendices` (apprentices) to read all of `planos/` (plans). Another one forbids everyone to read `planos/clientes/` (customers). Someone in the group `aprendices` asks for `planos/clientes/mesa.pdf`. In AWS, what happens?",
+      "opciones": [
+        "They read it: their permission covers the whole folder",
+        "They read it, if the permission was written later",
+        "It is rejected: the prohibition reaches them too"
+      ],
+      "explicacion": "It is rejected. In AWS, a prohibition that matches wins, whatever the order and however many permissions there are. The most likely mistake is the first: finding a permission and stopping reading. Today you will add a second list of permissions, and this rule still holds."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Two programs share a secret. One sends “pay 100” with an HMAC code, calculated from that secret and the text. On the way, someone who doesn't have the secret changes 100 to 900 and leaves the code as it was. What does the receiver see?",
+      "opciones": [
+        "That the code doesn't match the text",
+        "Nothing odd: the code is authentic",
+        "The original text, because the code stores it"
+      ],
+      "explicacion": "That it doesn't match. The code depends on the text and on the secret: recalculated with “pay 900”, it gives another one. The most likely mistake is the second: the code is authentic, but for another text. And it doesn't store the original, it is only good for comparing. Today you will use this in a link."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A club contracts storage in the cloud. Someone at the club marks a file as visible to everyone, by mistake. Who has to correct it?",
+      "opciones": [
+        "The provider, because the file is on its machines",
+        "The club, because access is configured by the customer",
+        "Nobody: what is published in the cloud can't be closed"
+      ],
+      "explicacion": "The club. The provider looks after the machines and offers the options; who can see each file is decided by the customer. The most likely mistake is waiting for the provider to notice: to it, a public file may be exactly what you wanted. It can be closed; what can't be undone is someone having already copied it."
+    }
+  }
+}
