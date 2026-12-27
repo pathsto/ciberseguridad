@@ -22,7 +22,7 @@ Pedirle a otro agente que la confirme suma otra opinión. No suma un dato.
 
 ## Tres límites más
 
-- **La pregunta puede ser otra.** Una ausencia comprobada contesta esa consulta, en esos equipos y a esas horas. Si había que buscar otra cuenta, la consulta da cero igual.
+- **La pregunta puede ser otra.** Una ausencia comprobada contesta esa consulta, en esos equipos y a esas horas. Si había que buscar otra cuenta, la consulta da cero igual. También da cero si esa fuente nunca anota lo que se buscó, como un cambio de clave en un registro de ingresos.
 - **Los datos se dan por buenos.** El verificador compara con lo guardado. Si el agente puede escribir en los registros, en las respuestas guardadas o en la tabla de tramos completos, se está comprobando a sí mismo.
 - **Lo que no se dijo no aparece.** Catorce afirmaciones comprobadas no avisan que faltaba una quince.
 

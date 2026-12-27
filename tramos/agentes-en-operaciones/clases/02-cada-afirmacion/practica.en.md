@@ -1,5 +1,5 @@
 ---
-original: 0eb0a9e6b930
+original: 482bfd422aaa
 ---
 # Fourteen claims for the hot springs
 
@@ -126,6 +126,7 @@ Open `verificador.py` with a text editor. You’re going to complete four places
    | `datos["registros"].get("E-102")` | The record with that id, as a dictionary, or `None` if it doesn’t exist |
    | `"origen" in registro` | `True` if the record has that field |
    | `registro["origen"]` | The value of that field. If it isn’t there, the program breaks |
+   | `f"{campo} = {valor}"` | A text with the values of those two variables, whether they’re texts or numbers. Save each item in a variable first |
 
    Check separately that the field exists: `registro.get("origen")` gives `None` when it’s missing, and an agent can also cite `None` as a value.
 3. At the end of the file, in **`redactar`**, build the text of a fact. It has to carry the citation, the field and the value **that’s in the record**, and nothing the agent wrote. `contexto(registro)` gives you the time, the source, the machine and the account.
@@ -135,7 +136,7 @@ Open `verificador.py` with a text editor. You’re going to complete four places
    python3 revisar.py
    ```
 
-   It uses claims from another invented place, not the fourteen. Each line says `bien` or `FALLA` (fail). The absences and inferences that have to be accepted still fail: they’re for part 4. Keep going until the seven «hecho» lines and the «texto de un hecho» (text of a fact) one say `bien`.
+   It uses claims from another invented place, not the fourteen. Each line says `bien` or `FALLA` (fail). The absences and inferences that have to be accepted still fail: they’re for part 4. Keep going until the eight «hecho» lines and the «texto de un hecho» (text of a fact) one say `bien`.
 
 A verifier that rejects everything already passes many lines. Which ones expose it?
 
@@ -145,12 +146,13 @@ Without running anything: write the three questions and apply them to the eight 
 
 ## 4. Absences and inferences (35 min)
 
-**`revisar_ausencia(evidencia, datos)`** receives the source (`fuente`), what was searched for (`busca`), the machines (`equipos`) and the hours (`desde`, from, and `hasta`, until). Two functions are ready-made:
+**`revisar_ausencia(evidencia, datos)`** receives the source (`fuente`), what was searched for (`busca`), the machines (`equipos`) and the hours (`desde`, from, and `hasta`, until). Two functions are ready-made, and the last row shows how to go through the stretches:
 
 | Function | What it gives |
 | --- | --- |
 | `buscar(evidencia, datos)` | The list of events the query finds. Empty if there are none |
 | `tramos_completos(evidencia["fuente"], equipo, datos)` | A machine’s complete stretches, as pairs `[desde, hasta]`. Empty if it doesn’t send anything |
+| `for desde, hasta in tramos_completos(…):` | Goes through the stretches one at a time, with their two times |
 
 The times are texts like `2026-12-15T02:20:00Z`. As they always have the same form, `<=` compares them properly.
 
@@ -175,7 +177,7 @@ Without running anything: apply the same questions to the four absences in the t
 
    The «programa» line is the text built from the data; «agente», what the fake model wrote, unchecked. «motivo» is the reason, and «se apoya», what it rests on. Where it came out different from what you predicted, write why.
 2. Compare the two lines in the checked ones. Note in which ones the agent **added** something or **said something else**, and what a person would have to look at. There’s one you can’t let through.
-3. For the rejected ones, separate those the data contradicts from those that aren’t known.
+3. For the rejected ones, separate what the data contradicts from what isn’t known. One of them has a part on each side: say which one it is and what goes on each.
 4. Write why the verifier can’t stop A-14, even though both claims it rests on are checked. Find an event in the table that casts doubt on it.
 5. Open `mias.json`: it has one valid fact and one valid absence. Add four, with ids `B-03` to `B-06`, and predict each one:
    - the fact with **one** item of the evidence changed so that it becomes false;

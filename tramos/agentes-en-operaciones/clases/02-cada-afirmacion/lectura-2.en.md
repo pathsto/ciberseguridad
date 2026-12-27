@@ -1,5 +1,5 @@
 ---
-original: cba1f6f57b71
+original: c62ea7a3da7d
 ---
 # What the program checks
 
@@ -27,11 +27,11 @@ In the practice, that list is a table of **complete stretches**: for each source
 
 The reason matters as much as the state:
 
-- **“The record says something else”**: the evidence contradicts what was claimed.
+- **“The record says something else”**: look at what it says. If it gives the opposite data, such as a different person responsible, it contradicts what was claimed. If it says “no data”, it contradicts that the tool said so; the rest isn’t known.
 - **“The citation doesn’t exist”**: nothing supports it. What it claims could have happened anyway.
 - **“There’s a gap”**: it isn’t known.
 
-With the last two you can’t write the opposite. Rejecting means “not with this”, and searching again.
+Without data that says the opposite, you can’t write the opposite. Rejecting means “not with this”, and searching again.
 
 ## The program builds the text
 

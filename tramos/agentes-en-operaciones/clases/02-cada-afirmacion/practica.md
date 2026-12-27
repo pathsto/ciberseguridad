@@ -123,6 +123,7 @@ Devuelve dos cosas separadas por una coma, el estado y el motivo: `return RECHAZ
    | `datos["registros"].get("E-102")` | El registro con ese id, como diccionario, o `None` si no existe |
    | `"origen" in registro` | `True` si el registro tiene ese campo |
    | `registro["origen"]` | El valor de ese campo. Si no está, el programa se corta |
+   | `f"{campo} = {valor}"` | Un texto con los valores de esas dos variables, sean textos o números. Guardá antes cada dato en una variable |
 
    Mirá aparte que el campo exista: `registro.get("origen")` da `None` cuando falta, y un agente también puede citar `None` como valor.
 3. Al final del archivo, en **`redactar`**, armá el texto de un hecho. Tiene que llevar la cita, el campo y el valor **que está en el registro**, y nada de lo que escribió el agente. `contexto(registro)` te da la hora, la fuente, el equipo y la cuenta.
@@ -132,7 +133,7 @@ Devuelve dos cosas separadas por una coma, el estado y el motivo: `return RECHAZ
    python3 revisar.py
    ```
 
-   Usa afirmaciones de otro lugar inventado, no las catorce. Cada renglón dice `bien` o `FALLA`. Las ausencias y las deducciones que hay que aceptar fallan todavía: son de la parte 4. Seguí hasta que los siete de «hecho» y el de «texto de un hecho» digan `bien`.
+   Usa afirmaciones de otro lugar inventado, no las catorce. Cada renglón dice `bien` o `FALLA`. Las ausencias y las deducciones que hay que aceptar fallan todavía: son de la parte 4. Seguí hasta que los ocho de «hecho» y el de «texto de un hecho» digan `bien`.
 
 Un verificador que rechaza todo ya pasa muchos renglones. ¿Cuáles lo descubren?
 
@@ -142,12 +143,13 @@ Sin correr nada: escribí las tres preguntas y aplicalas a los ocho hechos de la
 
 ## 4. Ausencias y deducciones (35 min)
 
-**`revisar_ausencia(evidencia, datos)`** recibe la fuente, lo que se buscó, los equipos y las horas. Dos funciones ya vienen hechas:
+**`revisar_ausencia(evidencia, datos)`** recibe la fuente, lo que se buscó, los equipos y las horas. Dos funciones ya vienen hechas, y el último renglón muestra cómo recorrer los tramos:
 
 | Función | Qué da |
 | --- | --- |
 | `buscar(evidencia, datos)` | La lista de eventos que encuentra la consulta. Vacía si no hay ninguno |
 | `tramos_completos(evidencia["fuente"], equipo, datos)` | Los tramos completos de un equipo, como pares `[desde, hasta]`. Vacía si no manda nada |
+| `for desde, hasta in tramos_completos(…):` | Recorre los tramos de a uno, con sus dos horas |
 
 Las horas son textos como `2026-12-15T02:20:00Z`. Como tienen siempre la misma forma, `<=` las compara bien.
 
@@ -172,7 +174,7 @@ Sin correr nada: aplicá las mismas preguntas a las cuatro ausencias de la tabla
 
    El renglón «programa» es el texto armado con los datos; «agente», lo que escribió el fake model, sin comprobar. Donde salió distinto de lo previsto, escribí por qué.
 2. Compará los dos renglones en las comprobadas. Anotá en cuáles el agente **agregó** algo o **dijo otra cosa**, y qué tendría que mirar una persona. Hay una que no podés dejar pasar.
-3. Para las rechazadas, separá las que los datos contradicen de las que no se saben.
+3. Para las rechazadas, separá lo que los datos contradicen de lo que no se sabe. Una tiene una parte de cada lado: decí cuál es y qué va en cada uno.
 4. Escribí por qué el verificador no puede frenar A-14, aunque sus dos apoyos estén comprobados. Buscá en la tabla un evento que la ponga en duda.
 5. Abrí `mias.json`: trae un hecho y una ausencia válidos. Agregá cuatro, con ids `B-03` a `B-06`, y predecí cada una:
    - el hecho con **un** dato de la evidencia cambiado que lo vuelva falso;

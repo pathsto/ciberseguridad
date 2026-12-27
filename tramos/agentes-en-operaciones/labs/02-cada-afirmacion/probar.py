@@ -181,6 +181,8 @@ def incorrectas(buena):
         "no compara el valor": cambiar(buena, 'if registro[campo] != evidencia["valor"]:', "if False:"),
         "usa get y no mira si el campo existe": cambiar(
             cambiar(buena, campo, ""), 'if registro[campo] != evidencia["valor"]:', 'if registro.get(campo) != evidencia["valor"]:'),
+        "acepta el valor de otro campo del mismo registro": cambiar(
+            buena, 'if registro[campo] != evidencia["valor"]:', 'if evidencia["valor"] not in registro.values():'),
         "rechaza todos los hechos": cambiar(buena, 'if registro[campo] != evidencia["valor"]:', "if True:"),
         "acepta cualquier consulta vacía": cambiar(buena, "        if not completo:", "        if False:"),
         "no repite la consulta": cambiar(buena, "    if encontrados:", "    if False:"),

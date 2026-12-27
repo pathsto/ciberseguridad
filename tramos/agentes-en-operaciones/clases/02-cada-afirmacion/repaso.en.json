@@ -1,5 +1,5 @@
 {
-  "original": "094d2673e29e",
+  "original": "eee521009d09",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. At a brewery, an agent finishes a task and writes: “I’ve let the supplier know”. The record the program keeps has the request to send the notice and, after it, a result: `{\"error\": \"dirección inexistente\"}` (no such address). What can you say?",
@@ -8,7 +8,7 @@
         "That it tried to send the notice and the tool returned an error",
         "That the agent never tried to let the supplier know"
       ],
-      "explicacion": "That it tried and got an error. As in class 10 of Agent design and verification, the final message is written by the model; the record is kept by the program. The most common mistake is to go with the first because it sounds like a wrap-up. The third goes too far the other way: the request is recorded. Today you’re going to write a program that compares what’s claimed with what was saved."
+      "explicacion": "That it tried and got an error. As in class 2 of Agent design and verification, the final message is written by the model; the record is kept by the program. The most common mistake is to go with the first because it sounds like a wrap-up. The third goes too far the other way: the request is recorded. Today you’re going to write a program that compares what’s claimed with what was saved."
     },
     "rep-2": {
       "enunciado": "Fictional case. At a car park they search for openings of the barrier between 3 and 4, and none shows up. The barrier’s program also sends a signal every five minutes, whether or not there are openings. What do you look at to know whether that zero counts?",

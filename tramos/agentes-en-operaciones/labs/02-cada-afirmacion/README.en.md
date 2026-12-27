@@ -1,5 +1,5 @@
 ---
-original: c9d3c8e67dc8
+original: 86b97a40fd64
 ---
 # Every claim, with its evidence
 
@@ -37,7 +37,7 @@ You need Python 3.9 or later, on Linux, macOS or Windows. Nothing else is instal
 - **`python3` or `py` isn’t found**: Python is missing. Download it from [python.org](https://www.python.org/downloads/).
 - **`can't open file`**: the terminal is in another folder. Go into this lab’s folder with `cd`.
 - **«Antes de correr, completá prediccion.txt»** (“Before running, complete prediccion.txt”): a prediction is missing, isn’t understood or you didn’t save the file.
-- **`IndentationError` or «no se puede cargar»** (“can’t be loaded”): a line has the wrong indentation. Inside a function it’s four spaces.
+- **`IndentationError` or «no se puede cargar»** (“can’t be loaded”): a line has the wrong indentation (inside a function it’s four spaces) or, in a text that starts with `f"`, double quotes are repeated inside the braces.
 - **`KeyError`**: the program asked for a field that record doesn’t have. Ask first with `in`.
 - **`cannot unpack` or «tiene que devolver dos cosas»** (“has to return two things”): some path in your function ends without a `return`, or returns only the state.
 - **«no es un JSON válido»** (“isn’t valid JSON”): in `mias.json` a comma is usually missing between two claims, or there’s one too many after the last.

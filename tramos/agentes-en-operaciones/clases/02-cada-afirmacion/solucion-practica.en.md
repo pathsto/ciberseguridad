@@ -1,5 +1,5 @@
 ---
-original: 8eb4944f5dc1
+original: bc81afc870b1
 ---
 # A reference solution
 
@@ -79,11 +79,11 @@ def redactar(afirmacion, datos):
 | --- | --- | --- |
 | A-01 | checked | Nothing: the event says the same |
 | A-02 | checked | “Got into”. What’s cited is the origin; when you open E-105, `resultado` says correcto |
-| A-03 | rejected | R-1 says “sin dato” (no data). **It isn’t known** whether it’s dangerous |
+| A-03 | rejected | R-1 says “sin dato” (no data). **The data contradicts** that the tool said “dangerous”. **It isn’t known** whether the address is |
 | A-04 | checked | “Nobody used”. What’s checked is that `ingresos` recorded nothing from that account on that machine |
 | A-05 | rejected | E-117 doesn’t exist. **It isn’t known** whether the password was changed |
 | A-06 | checked | “Downloaded”. What’s cited is the object; when you open E-106, `accion` says descarga |
-| A-07 | for review | One of the claims it rests on, A-03, is rejected |
+| A-07 | for review | It’s an inference. For whoever reads it: A-03, one of the claims it rests on, is rejected |
 | A-08 | rejected | 02:20 to 03:10 is missing on `bar-1`. **It isn’t known** |
 | A-09 | checked | **It says the opposite:** the sign-in to `carpetas` failed |
 | A-10 | rejected | R-2 says Damián Ojeda. **The data contradicts it** |
@@ -92,13 +92,13 @@ def redactar(afirmacion, datos):
 | A-13 | checked | “Several people”. The tool says “shared”, not how many use it |
 | A-14 | for review | The claims it rests on are true and don’t support it |
 
-In A-03 the data contradicts one part: that **the tool** said “dangerous”. About the address it says nothing. If you put it among the contradicted ones and made this clear, that’s fine too.
+A-03 is the one with a part on each side. That’s why you can’t write that the address is dangerous, or that it isn’t.
 
 **The one you can’t let through is A-09.** The citation is true, and whoever reads only the agent’s sentence will believe they got into `carpetas`.
 
 **A-07** may be true. There are three failed sign-ins and one successful one in just over three minutes, from an address that doesn’t look like those of the other machines, which start with 10.7.1. It may also be someone from the laundry who mistyped the password from somewhere else. It would help to ask the people who use the account, and to know where they usually sign in from.
 
-**Why the verifier doesn’t stop A-14.** The two claims it rests on exist and say what’s cited, and that’s as far as it can look. That a download is the last thing cited doesn’t say it’s the last thing that happened. E-108 casts doubt on it: twelve minutes later, the same account and the same address tried to get into `carpetas`. And no data shows that the password has stopped working.
+**Why the verifier doesn’t stop A-14.** The two claims it rests on exist and say what’s cited, and that’s as far as it can look. That a download is the last thing cited doesn’t say it’s the last thing that happened. E-108 casts doubt on it: twelve minutes later, the same account and the same address tried to get into `carpetas`. E-111 works too: at 06:02 the account got into `reservas` again. It comes from another address and may be someone from the laundry, but it shows that the account was still being used. And no data shows that the password has stopped working.
 
 **Your own**, for example:
 
@@ -122,6 +122,6 @@ B-05 shows that changing one item doesn’t make an absence false: you have to c
 5. **Checked.**
 6. **For review.** Another explanation: they knew it was expired and tried anyway, or it was used by someone who found it. It would help to know who the card was given to and whether they were told it had expired.
 
-**The absence that slips through:** `puertas`, card T-4, on `cabina` and `taller`, from 19:30 to 21:00. It gives zero, because T-4 went through at 19:05 and at 21:15. `cabina` is complete and the program answers “checked” right there, without noticing the gap on `taller`. Any other that gives zero, with both doors and a period that touches the gap, works too.
+**The absence that slips through:** `puertas`, card T-4, on `cabina` and `taller`, from 19:30 to 21:00. It gives zero, because T-4 went through at 19:05 and at 21:15. `cabina` is complete and the program answers “checked” right there, without noticing the gap on `taller`. Any other that gives zero, with both doors and a period between 18:00 and 24:00 that touches the gap, works too.
 
 **The fix:** `return COMPROBADA` goes at the end, when every machine has passed. Inside the loop, only a machine without a stretch that covers the period is rejected. 3 still passes, because it has a single machine and it’s complete.

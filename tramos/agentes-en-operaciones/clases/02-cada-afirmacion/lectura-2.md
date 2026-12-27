@@ -24,11 +24,11 @@ En la práctica, esa lista es una tabla de **tramos completos**: para cada fuent
 
 El motivo importa tanto como el estado:
 
-- **«El registro dice otra cosa»**: la evidencia contradice lo que se afirmó.
+- **«El registro dice otra cosa»**: mirá qué dice. Si trae el dato contrario, como otro responsable, contradice lo que se afirmó. Si dice «sin dato», contradice que la herramienta lo haya dicho; de lo demás no se sabe.
 - **«La cita no existe»**: no hay nada que la sostenga. Lo que afirma podría haber pasado igual.
 - **«Hay un hueco»**: no se sabe.
 
-Con los dos últimos no se puede escribir lo contrario. Rechazar es decir «con esto, no», y volver a buscar.
+Sin un dato contrario, no se puede escribir lo contrario. Rechazar es decir «con esto, no», y volver a buscar.
 
 ## El texto lo arma el programa
 

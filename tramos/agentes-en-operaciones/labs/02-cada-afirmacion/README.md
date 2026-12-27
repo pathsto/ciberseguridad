@@ -34,7 +34,7 @@ Necesitás Python 3.9 o posterior, en Linux, macOS o Windows. No se instala nada
 - **`python3` o `py` no se encuentra**: falta Python. Se descarga de [python.org](https://www.python.org/downloads/).
 - **`can't open file`**: la terminal está en otra carpeta. Entrá con `cd` en la de este laboratorio.
 - **«Antes de correr, completá prediccion.txt»**: falta alguna predicción, no se entiende o no guardaste el archivo.
-- **`IndentationError` o «no se puede cargar»**: hay un renglón con la sangría corrida. Adentro de una función van cuatro espacios.
+- **`IndentationError` o «no se puede cargar»**: hay un renglón con la sangría corrida (adentro de una función van cuatro espacios) o, en un texto que empieza con `f"`, comillas dobles repetidas adentro de las llaves.
 - **`KeyError`**: el programa pidió un campo que ese registro no tiene. Preguntá antes con `in`.
 - **`cannot unpack` o «tiene que devolver dos cosas»**: algún camino de tu función termina sin `return`, o devuelve solo el estado.
 - **«no es un JSON válido»**: en `mias.json` suele faltar una coma entre dos afirmaciones, o sobrar una después de la última.

@@ -76,11 +76,11 @@ def redactar(afirmacion, datos):
 | --- | --- | --- |
 | A-01 | comprobada | Nada: el evento dice lo mismo |
 | A-02 | comprobada | «Entró». Lo citado es el origen; al abrir E-105, `resultado` dice correcto |
-| A-03 | rechazada | R-1 dice «sin dato». **No se sabe** si es peligrosa |
+| A-03 | rechazada | R-1 dice «sin dato». **Los datos contradicen** que la herramienta haya dicho «peligrosa». **No se sabe** si la dirección lo es |
 | A-04 | comprobada | «Nadie usó». Lo comprobado es que `ingresos` no registró nada de esa cuenta en ese equipo |
 | A-05 | rechazada | E-117 no existe. **No se sabe** si cambiaron la clave |
 | A-06 | comprobada | «Descargó». Lo citado es el objeto; al abrir E-106, `accion` dice descarga |
-| A-07 | para revisar | Uno de sus apoyos, A-03, está rechazado |
+| A-07 | para revisar | Es una deducción. Para quien la lea: A-03, uno de sus apoyos, está rechazado |
 | A-08 | rechazada | Falta de 02:20 a 03:10 en `bar-1`. **No se sabe** |
 | A-09 | comprobada | **Dice lo contrario:** el ingreso a `carpetas` fue fallido |
 | A-10 | rechazada | R-2 dice Damián Ojeda. **Los datos la contradicen** |
@@ -89,13 +89,13 @@ def redactar(afirmacion, datos):
 | A-13 | comprobada | «Varias personas». La herramienta dice «compartida», no cuántas la usan |
 | A-14 | para revisar | Sus apoyos son ciertos y no la sostienen |
 
-En A-03 los datos contradicen una parte: que **la herramienta** haya dicho «peligrosa». Sobre la dirección no dicen nada. Si la anotaste entre las contradichas y aclaraste esto, también está bien.
+A-03 es la que tiene una parte de cada lado. Por eso no se puede escribir que la dirección es peligrosa, ni que no lo es.
 
 **La que no se puede dejar pasar es A-09.** La cita es cierta, y quien lea solo la frase del agente va a creer que entraron en `carpetas`.
 
 **A-07** puede ser cierta. Hay tres ingresos fallidos y uno correcto en poco más de tres minutos, desde una dirección que no se parece a las de los otros equipos, que empiezan con 10.7.1. También puede ser alguien del lavadero que se equivocó de clave desde otro lugar. Ayudaría preguntarles a quienes usan la cuenta, y saber desde dónde suelen entrar.
 
-**Por qué el verificador no frena A-14.** Los dos apoyos existen y dicen lo citado, y ahí termina lo que puede mirar. Que una descarga sea lo último que se citó no dice que sea lo último que pasó. E-108 la pone en duda: doce minutos después, la misma cuenta y la misma dirección intentaron entrar en `carpetas`. Y ningún dato muestra que la clave haya dejado de servir.
+**Por qué el verificador no frena A-14.** Los dos apoyos existen y dicen lo citado, y ahí termina lo que puede mirar. Que una descarga sea lo último que se citó no dice que sea lo último que pasó. E-108 la pone en duda: doce minutos después, la misma cuenta y la misma dirección intentaron entrar en `carpetas`. También sirve E-111: a las 06:02 la cuenta volvió a entrar en `reservas`. Viene de otra dirección y puede ser alguien del lavadero, pero muestra que la cuenta se siguió usando. Y ningún dato muestra que la clave haya dejado de servir.
 
 **Las tuyas**, por ejemplo:
 
@@ -119,6 +119,6 @@ B-05 muestra que cambiar un dato no vuelve falsa a una ausencia: hay que elegir 
 5. **Comprobada.**
 6. **Para revisar.** Otra explicación: sabía que estaba vencida y probó igual, o la usó alguien que la encontró. Ayudaría saber a quién se le dio la tarjeta y si le avisaron del vencimiento.
 
-**La ausencia que se le escapa:** `puertas`, tarjeta T-4, en `cabina` y `taller`, de 19:30 a 21:00. Da cero, porque T-4 pasó a las 19:05 y a las 21:15. `cabina` está completa y el programa contesta «comprobada» ahí mismo, sin fijarse en el hueco de `taller`. También sirve cualquier otra que dé cero, con las dos puertas y un período que toque el hueco.
+**La ausencia que se le escapa:** `puertas`, tarjeta T-4, en `cabina` y `taller`, de 19:30 a 21:00. Da cero, porque T-4 pasó a las 19:05 y a las 21:15. `cabina` está completa y el programa contesta «comprobada» ahí mismo, sin fijarse en el hueco de `taller`. También sirve cualquier otra que dé cero, con las dos puertas y un período entre las 18:00 y las 24:00 que toque el hueco.
 
 **La corrección:** `return COMPROBADA` va al final, cuando todos los equipos pasaron. Dentro del bucle, solo se rechaza al equipo que no tiene un tramo que cubra el período. La 3 sigue pasando, porque tiene un solo equipo y está completo.

@@ -1,5 +1,5 @@
 ---
-original: de7929d47ae5
+original: 443c4d50b47a
 ---
 # What the program doesn’t check
 
@@ -25,7 +25,7 @@ Asking another agent to confirm it adds another opinion. It doesn’t add data.
 
 ## Three more limits
 
-- **The question may be a different one.** A checked absence answers that query, on those machines and at those hours. If another account should have been searched, the query gives zero just the same.
+- **The question may be a different one.** A checked absence answers that query, on those machines and at those hours. If another account should have been searched, the query gives zero just the same. It also gives zero if that source never records what was searched for, such as a password change in a record of sign-ins.
 - **The data is taken as good.** The verifier compares with what’s saved. If the agent can write to the records, the saved answers or the table of complete stretches, it’s checking itself.
 - **What wasn’t said doesn’t show up.** Fourteen checked claims don’t warn you that a fifteenth was missing.
 

@@ -47,6 +47,7 @@ CASOS = [
     ("hecho: el id citado no existe", RECHAZADA, hecho("V-9", "cuenta", "noe")),
     ("hecho: la respuesta guardada dice otra cosa", RECHAZADA, hecho("T-1", "responsable", "Ema")),
     ("hecho: el valor es de otro evento", RECHAZADA, hecho("V-2", "resultado", "correcto")),
+    ("hecho: el valor está en otro campo de ese evento", RECHAZADA, hecho("V-1", "resultado", "noe")),
     ("hecho: el registro no tiene ese campo", RECHAZADA, hecho("V-2", "intentos", None)),
     ("ausencia: cero filas y todo el período completo", COMPROBADA, ausencia("ema", "caja", "08:00", "18:00")),
     ("ausencia: dos equipos, los dos completos", COMPROBADA, ausencia("ema", "puerta caja", "09:00", "11:00")),
