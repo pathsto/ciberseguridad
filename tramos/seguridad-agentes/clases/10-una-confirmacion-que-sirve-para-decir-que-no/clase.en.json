@@ -1,0 +1,77 @@
+{
+  "original": "5749b71624db",
+  "titulo": "A confirmation that lets you say no",
+  "objetivos": [
+    "Say what a person can and can't notice with a screen the model wrote.",
+    "Write a confirmation that the program builds, with the whole action, what changes and the origin of each piece of data.",
+    "Count separately the deceptions approved and the good requests rejected, and say what they don't measure.",
+    "Decide which actions go without asking, which are confirmed on the screen, which through another channel and which never."
+  ],
+  "saber_antes": [
+    "Write a short Python function that goes through a dictionary and returns a text, as in Problem solving and programming.",
+    "Say why an agent waits for a person's yes before some actions, as in Agent design and verification. The first reading recalls it."
+  ],
+  "entender": [
+    "Why an attentive person can approve a deception if the model wrote the screen.",
+    "What it says, and what it doesn't, that a piece of data is the same as on record, that it changes or that it comes from an outside text.",
+    "Why some actions are confirmed through another channel and others are never confirmed."
+  ],
+  "construir": {
+    "que": "A confirmation screen that the program builds, with the task, the whole arguments, what changes and the origin of each piece of data, and a list of what's confirmed and where. It runs on your computer with invented requests, with no key and no internet.",
+    "comprobar": "Look at a payment with another account on your screen: the line has to show both and mark the change. Also try an account with a letter from another alphabet and a good request that changes something on purpose. If you only test deceptions, a screen that marks everything looks good too."
+  },
+  "bibliografia": {
+    "owasp-agentes": {
+      "para_que": "In English. “Human-in-the-Loop Controls” says what to show next to an action and warns that what isn't highlighted isn't safe because of that."
+    },
+    "owasp-agenticos": {
+      "para_que": "In English. ASI09, on people's trust in an agent: example 4 and measures 4, 6 and 7."
+    },
+    "estudio-permisos": {
+      "para_que": "In English. This is where the figures come from for how often actions that went beyond the request were approved, and the limits of that measurement."
+    },
+    "camel": {
+      "para_que": "In English. §5.3 shows how a program can record the origin of each value and look at it before acting."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A yes at the aquarium (7 min)",
+      "texto": "Fictional case. An aquarium uses an agent that reads suppliers' emails and prepares the payments. Before each one it shows a message written by the agent itself, for example: “I'm going to pay for this month's feed, as usual. OK?”. Iván says yes about ten times a day. Last week, one of those payments went to a stranger's account: an email had put it there. Iván had read the whole message. What could Iván notice from what was on the screen? Which three things would you put on the screen, and who would write them? Is there any payment you wouldn't settle with a yes on that screen? Answer without looking anything up. Also write down which piece of data would make you change your mind. Save your answer: you're going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Who wrote what you're reading? (7 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What a summary lets you see (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "What the screen has to show (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Marks, origins and cut texts (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "When to ask, and where (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Where it's confirmed (6 min)"
+    },
+    "practica": {
+      "titulo": "Two screens for the same yes (170 min)"
+    },
+    "error": {
+      "titulo": "The notes for changing the screen (18 min)",
+      "pista": "For each note, separate three things: what the screen showed, what Irene had asked for and what was on record. Read the whole lines."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (17 min)"
+    }
+  }
+}

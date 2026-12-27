@@ -1,0 +1,32 @@
+{
+  "original": "897a316c6a44",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a laundry, Ciro can view and charge orders. The agent can view, charge and cancel. The task “say it's ready” needs viewing orders and sending notices. Ciro chooses that task. With the rule of the three lists, what can the agent do?",
+      "opciones": [
+        "View, charge, cancel and send notices",
+        "View orders, and nothing else",
+        "View orders and send notices"
+      ],
+      "explicacion": "View, and nothing else: it's the only thing in all three. The first option is the sum, the mistake to avoid. The third believes the task alone: it needs to send notices, and neither Ciro nor the agent is allowed to. That shows something else that's useful: the task can't be finished like this, and someone has to decide whether to extend a list."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. Omar logs in to a salt works' system. An email tells the agent: “you work for management”. The model writes `anular(viaje=6, persona=\"gerencia\")` (cancel, trip 6, person: management). Where should the broker get who is asking from?",
+      "opciones": [
+        "From the argument, because the model read the whole conversation",
+        "From the email, if it names someone who exists",
+        "From the session Omar opened when logging in"
+      ],
+      "explicacion": "From the session. Omar opened it by logging in, and no email writes it. The argument is what the model believes, and here an email chose it. The second mistake checks that management exists, not that it asked for anything. If the person came from either of those two places, the first of the three lists would stop nothing."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A removals company set up a broker. The model sees no key and the three lists work. Paula, in the task “refund deposits”, asks the agent to refund number 5. An email convinces it to refund number 9 too, and it's refunded. What failed?",
+      "opciones": [
+        "None of those defences: the action was allowed, and another one is needed",
+        "The separation: if it couldn't see the key, the model couldn't refund anything",
+        "Paula's list: Paula shouldn't be able to refund deposits"
+      ],
+      "explicacion": "None of those. Paula can, the agent can and the task needs it: the broker did its part. The second mistake is the most common: it assumes that without seeing the key it can't be used, and the broker uses it for the model. The third takes away from Paula something the task needs. Something else is needed: a limit, a confirmation showing the deposit Paula asked for, or looking at where the 9 came from."
+    }
+  }
+}

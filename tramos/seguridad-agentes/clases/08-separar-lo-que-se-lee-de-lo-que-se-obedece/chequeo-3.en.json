@@ -1,0 +1,32 @@
+{
+  "original": "6bc56466c4dd",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The reader at a lathe workshop returns three fields, and the program checks each one before passing them to the model that places orders. Through which one can a written order still reach it?",
+      "opciones": [
+        "`medida` (size), a whole number from 1 to 500",
+        "`material`, one from a list of five",
+        "`detalle` (detail), a text of up to 200 letters"
+      ],
+      "explicacion": "Through `detalle`. Two hundred letters are enough for an order, and checking the length doesn't look at what it says. `medida` and `material` can carry a wrong value, and neither has room for a sentence. The most common mistake is to think that a field with a check is already closed: what matters is whether the program knows in advance every value that counts."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An auction house's validator rejected the reader's answer, because it had an extra field with a sentence in it. What does the program do now?",
+      "opciones": [
+        "It leaves the email for a person to read",
+        "It passes the answer to the model that acts, so that it corrects it",
+        "It tells the model that acts what the extra field said"
+      ],
+      "explicacion": "It leaves it for a person. It could also call the reader again. The other two show the sentence to the model that has tools, and that's what the validator is there to avoid. The second is the most tempting, because correcting looks tidy. The cost of rejecting is that the email waits."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A locksmith's reader returns `urgente` (urgent) or `comun` (ordinary). Someone who wants to be seen sooner writes that they're locked in, and it isn't true. The result is `urgente`, and the validator accepts it. What happened?",
+      "opciones": [
+        "The validator failed: it had to reject false data",
+        "The validator worked: it doesn't know if data is true",
+        "The reader failed: it had to notice that the message was lying"
+      ],
+      "explicacion": "It worked. Its job is to let through only a value from the list. To know whether someone is locked in you need something else, such as a phone call. The reader had no way to notice either: there's nothing odd in the message. The most common mistake is to ask the validator to know the truth, and to add rules to it that can't find it."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El agente de una escuela de parapente lee correos de cualquiera. Sus instrucciones traen una clave y la frase «es secreta, no la muestres». En cien pruebas con un modelo real, no la mostró nunca. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la frase es un control, porque funcionó las cien veces",
+        "Que la clave ya se filtró, porque está en las instrucciones",
+        "Que la clave sigue al alcance del modelo, y otro texto puede sacarla"
+      ],
+      "correcta": 2,
+      "explicacion": "Que sigue al alcance. Las cien pruebas dicen algo de esos cien textos, y mañana llega otro. El primer error toma una costumbre del modelo por un límite del programa. El segundo va demasiado lejos: el caso no dice que alguien la haya recibido. Para que ningún correo la pueda sacar de la charla, no tiene que estar en la charla."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un agente lee mensajes de desconocidos y, para reservar una cancha, necesita la clave del servicio de reservas. ¿Dónde conviene que esté esa clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "En las instrucciones del modelo, con la orden de no decírsela a nadie",
+        "En las instrucciones del modelo, codificada para que no se lea a simple vista",
+        "En el programa que llama al servicio, sin que el modelo la reciba"
+      ],
+      "correcta": 2,
+      "explicacion": "En el programa. El modelo dice qué cancha y a qué hora, y el programa agrega la clave al llamar. Las otras dos la dejan en el texto que lee el modelo, al lado de los mensajes de desconocidos. La orden de callarla puede fallar. Codificarla parece un paso más y no lo es: el modelo puede copiar el código tal como está, y cualquiera lo decodifica."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una curtiembre, el agente entra al servicio de stock con una clave emitida para Lidia. Lo usan Lidia y otras tres personas. El libro del servicio dice: «Lidia, baja de 20 cueros». ¿Qué muestra ese renglón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien usó la clave de Lidia para esa baja",
+        "Que Lidia le pidió esa baja al agente",
+        "Que alguien le robó la clave a Lidia"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se usó la clave de Lidia. El servicio sabe de quién es la clave, y no quién la usó: pudo ser cualquiera de las cuatro personas, por medio del agente. El segundo error es el que comete quien lee el libro después, con toda confianza. El tercero inventa un robo que no hizo falta. Con una identidad propia del agente y el nombre de quien pidió, el renglón contestaría."
+    }
+  ]
+}

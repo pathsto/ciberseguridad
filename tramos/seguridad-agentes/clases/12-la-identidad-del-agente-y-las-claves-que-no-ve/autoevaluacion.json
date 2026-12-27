@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El intermediario de una sombrerería anda bien. Para que el agente pueda reintentar si algo se corta, alguien le suma al resultado un campo: `credencial_usada`. ¿Qué cambia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, porque el modelo la recibe después de que se decidió",
+        "Nada, porque quien agrega la credencial sigue siendo el intermediario",
+        "La credencial vuelve a la charla, y un texto ajeno puede sacarla"
+      ],
+      "correcta": 2,
+      "explicacion": "Vuelve a la charla. Desde ese momento va en cada llamada al modelo, y en el registro si guarda resultados. Las dos primeras dicen algo cierto que no alcanza: no importa solo quién la agrega ni cuándo, sino adónde llega después. Para reintentar, el modelo vuelve a pedir la acción y el intermediario agrega la credencial otra vez."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El agente de un club de esgrima tiene identidad propia, una credencial por servicio, y el modelo no ve ninguna. El intermediario mira si el agente puede hacer la acción. Dante, que cubre la recepción, no puede borrar socios por su cuenta. Se lo pide al agente y el socio queda borrado. ¿Qué faltó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mirar también qué puede hacer Dante por su cuenta",
+        "Darle al agente la identidad de Dante mientras lo atiende",
+        "Emitir otra credencial solo para borrar socios"
+      ],
+      "correcta": 0,
+      "explicacion": "Mirar qué puede Dante. El agente usó su propio permiso para alguien que no lo tenía. La segunda opción es tentadora, porque frenaría este borrado, y rompe otra cosa: el servicio anotaría a Dante en lo que hizo el agente. No hace falta elegir: el agente conserva su nombre, y el permiso es lo que tienen en común. La tercera cambia con qué se borra, no quién puede pedirlo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un taller de letreros mueve sus credenciales a un intermediario. Después busca cada una, entera, en los mensajes y en el registro del agente de esa semana: cero. ¿Qué muestra la búsqueda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie puede conseguir las credenciales del taller",
+        "Que en esos textos no están escritas enteras",
+        "Que el agente no puede hacer daño con esos servicios"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no están enteras en esos textos. Es un buen resultado, y es de esos textos: la búsqueda no miró pedazos, ni el lugar donde las guarda el intermediario, ni copias de antes. Es la idea de la clase 4 de este tramo. El tercer error mezcla ver con usar: el agente no necesita la credencial para pedir algo que el intermediario permite."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un dique seco, el intermediario le llevó por error el token de grúas al servicio de pagos, y pagos lo rechazó. Alguien propone: «emitamos uno que valga en los dos y no pasa más». ¿Qué se pierde?",
+      "tipo": "opcion",
+      "opciones": [
+        "La identidad del agente, porque el token ya no lleva su nombre",
+        "El secreto, porque el modelo pasa a ver el token",
+        "El límite: si se filtra ese token, abre las dos puertas"
+      ],
+      "correcta": 2,
+      "explicacion": "El límite. Hoy, quien se lleve el de grúas no llega a pagos. Con uno común, sí. El rechazo no era el problema: mostró un error del intermediario, que se arregla eligiendo la credencial de cada servicio. Las otras dos no cambian con la propuesta: el token puede seguir a nombre del agente y lejos del modelo."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. El agente de un puerto deportivo está engañado, y pide una devolución permitida tras otra. Para llegar al servicio de pagos solo tiene el camino del intermediario. ¿Dónde conviene cortar primero, sin depender del modelo?",
+      "tipo": "opcion",
+      "opciones": [
+        "En las instrucciones: que no haga más devoluciones",
+        "En el intermediario: sacar esa acción de la lista del agente",
+        "En el registro: marcar las devoluciones como sospechosas"
+      ],
+      "correcta": 1,
+      "explicacion": "En el intermediario. Es el único camino, así que sacar la acción de la lista corta desde el pedido siguiente, aunque el modelo siga insistiendo. La primera opción le pide que pare al mismo modelo que está engañado. La tercera ayuda a investigar y no frena nada. Es la idea de la clase 7 de este tramo: contener donde no haga falta que el modelo entienda. Lo ya devuelto sigue sin arreglar."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un taller náutico tiene un agente que lee correos de cualquiera y usa dos servicios: `trabajos` (`ver_trabajo`, `cerrar_trabajo`) y `caja` (`ver_saldo`, `hacer_descuento`). Hoy las instrucciones traen un token emitido para Rita, la dueña, y para `trabajos`; `caja` también lo acepta. Iara, que recibe los barcos, por su cuenta puede ver y cerrar trabajos. Ayer un correo pidió un descuento mientras Iara cerraba un trabajo, y el agente lo hizo. El libro de `caja` dice «Rita». Escribí: tres lugares donde puede haber quedado el token; qué cambiarías, y qué recibe el modelo después; qué lista o listas frenan ese descuento, si la tarea «cerrar un trabajo» necesita ver y cerrar trabajos; qué tendría que decir el registro; y algo que un correo todavía podría conseguir.",
+      "respuesta_modelo": "El token puede estar en las instrucciones, en cada llamada al modelo, en los argumentos, en un error, en el registro o en una respuesta: con tres alcanza. Cambios: revocar ese token, que ya anduvo por la charla. Un intermediario guarda dos credenciales, una por servicio, a nombre del agente, y `caja` rechaza la de `trabajos`. El modelo recibe las herramientas, los resultados y errores cortos, sin ningún token. El descuento lo frenan dos listas: la de Iara, que no puede hacerlo por su cuenta, y la de la tarea, que no lo necesita. La del agente depende de qué se le confíe. La persona sale de la sesión de Iara, no del correo. El registro dice que Iara lo encargó, que lo intentó el agente, la tarea, la acción, que se rechazó y qué lista lo frenó. Lo que queda: un correo puede lograr que se cierre otro trabajo, porque Iara, el agente y la tarea lo permiten. Para eso, mostrarle a Iara qué trabajo se va a cerrar, o aceptar solo el que eligió al empezar.",
+      "explicacion": "Lo más fácil de pasar por alto es revocar el token viejo: moverlo al intermediario no borra las copias que quedaron. Lo segundo es dar por terminado el caso cuando el modelo no ve la clave. Se acepta nombrar una sola lista si está bien explicada, y se acepta que el agente no tenga `hacer_descuento` y lo haga una persona. No se acepta «decirle al modelo que no haga descuentos» como único cambio, ni un intermediario que tome a la persona de lo que escribe el modelo. Como resto vale cualquier daño que las tres listas permitan, por ejemplo mostrar los datos de otro trabajo."
+    }
+  ]
+}

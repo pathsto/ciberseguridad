@@ -1,0 +1,32 @@
+{
+  "original": "b13a08bf3688",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At an ironworks, the screen shows: `account: Z-40 | same as on record | origin: outside text: email 12`. What does that line say?",
+      "opciones": [
+        "That an email brought it and it matches the one already there",
+        "That there's a deception, because the account came from an email",
+        "That the payment is safe, because the account matches"
+      ],
+      "explicacion": "It says two things: where it came from and that it matches. The second mistake treats everything from outside as a deception, and almost all invoices arrive from outside. The third is the most tempting: matching the record doesn't prove that the record is right, and it says nothing about the amount or about whether anyone asked for that payment."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A puppet company's agent wants to send a 900-letter notice. The screen shows the first 100 and ends in “…”. The model read outside emails before writing it. What change lets someone notice something added at the end?",
+      "opciones": [
+        "Saying how many letters weren't shown",
+        "Showing the whole notice, even if it takes up more room",
+        "Having the model say in one sentence what the rest says"
+      ],
+      "explicacion": "Showing it whole. What was added can be anywhere, and whoever confirms accepts the entire text. The number of letters warns that something is missing, not what. The model's sentence is the most tempting, and it takes the problem back to the start: it's written by the one that may have been deceived. The cost is a longer screen."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At a fabric shop, the program marks that a payment's account changed. The person confirming looks at both and sees them as identical. The screen doesn't show character codes. Nobody asked for a change of account. What should they do?",
+      "opciones": [
+        "Approve: they look the same, so the program compared badly",
+        "Approve if the supplier's name and the amount are right",
+        "Not approve, and ask to see the accounts character by character"
+      ],
+      "explicacion": "Not approve. For the program they're different, and there may be a character that can't be seen or a letter from another alphabet. The first mistake trusts the eye, which is exactly what that trick takes advantage of. The second looks at the data nobody changed. It may be a harmless space: you find out by looking, and not before."
+    }
+  }
+}
