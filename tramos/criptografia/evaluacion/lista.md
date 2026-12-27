@@ -23,77 +23,77 @@ No se suma por estilo, largo ni fluidez.
 
 Logrado:
 
-- [ ] Encontré por lo menos dos fallas distintas del programa, y de cada una señalé la línea que la causa o lo que falta.
-- [ ] De cada una dije qué promesa del caso rompe.
-- [ ] De cada una dije qué haría alguien para aprovecharla, sin suponer que adivina una clave o rompe el algoritmo.
-- [ ] Nombré una decisión bien tomada y qué evita.
+- [ ] Encontré por lo menos dos fallas distintas del programa, y de cada una señalé la línea que la causa o lo que falta. <!-- c01 -->
+- [ ] De cada una dije qué promesa del caso rompe. <!-- c02 -->
+- [ ] De cada una dije qué haría alguien para aprovecharla, sin suponer que adivina una clave o rompe el algoritmo. <!-- c03 -->
+- [ ] Nombré una decisión bien tomada y qué evita. <!-- c04 -->
 
 Destacado:
 
-- [ ] Encontré todas las fallas que nombra «Para comparar» antes de leerlo y antes de correr nada.
+- [ ] Encontré todas las fallas que nombra «Para comparar» antes de leerlo y antes de correr nada. <!-- c05 -->
 
 ## 2. Escribir la prueba que tiene que fallar · esencial
 
 Logrado:
 
-- [ ] Antes de tocar el programa, escribí una prueba por cada falla que encontré, o dije qué línea la delata y por qué ningún resultado la muestra.
-- [ ] Cada prueba tiene un control que tiene que pasar, y cambia una sola cosa respecto de ese control.
-- [ ] Escribí qué da un programa bien hecho y qué creía que iba a dar este.
+- [ ] Antes de tocar el programa, escribí una prueba por cada falla que encontré, o dije qué línea la delata y por qué ningún resultado la muestra. <!-- c06 -->
+- [ ] Cada prueba tiene un control que tiene que pasar, y cambia una sola cosa respecto de ese control. <!-- c07 -->
+- [ ] Escribí qué da un programa bien hecho y qué creía que iba a dar este. <!-- c08 -->
 
 Destacado:
 
-- [ ] Nombré una prueba que parece servir y que este programa ya pasa, y dije por qué no ve la falla.
+- [ ] Nombré una prueba que parece servir y que este programa ya pasa, y dije por qué no ve la falla. <!-- c09 -->
 
 ## 3. Corregir y comprobar · esencial
 
 Logrado:
 
-- [ ] Corrí cada prueba antes y después del arreglo, o la seguí en papel y anoté «leído», y comparé el resultado con lo que había escrito.
-- [ ] Después del arreglo, mis pruebas dan lo que tiene que dar un programa bien hecho, y los controles siguen pasando.
-- [ ] Mi arreglo usa piezas de la biblioteca o las que ya estaban, sin inventar un algoritmo.
-- [ ] Dije algo que no queda demostrado aunque todas las pruebas pasen.
+- [ ] Corrí cada prueba antes y después del arreglo, o la seguí en papel y anoté «leído», y comparé el resultado con lo que había escrito. <!-- c10 -->
+- [ ] Después del arreglo, mis pruebas dan lo que tiene que dar un programa bien hecho, y los controles siguen pasando. <!-- c11 -->
+- [ ] Mi arreglo usa piezas de la biblioteca o las que ya estaban, sin inventar un algoritmo. <!-- c12 -->
+- [ ] Dije algo que no queda demostrado aunque todas las pruebas pasen. <!-- c13 -->
 
 Destacado:
 
-- [ ] Dije si un arreglo cambia el resultado de otra prueba o si son independientes, y con qué salida lo sé.
+- [ ] Dije si un arreglo cambia el resultado de otra prueba o si son independientes, y con qué salida lo sé. <!-- c14 -->
 
 ## 4. Elegir herramientas y decir qué queda sin proteger · esencial
 
 Logrado:
 
-- [ ] De cada pedido dije qué hay que proteger y contra quién.
-- [ ] De cada pedido elegí una herramienta, o ninguna, y dije quién tiene cada clave, si hay alguna.
-- [ ] En por lo menos uno, dije por qué otra herramienta conocida no alcanza o sobra.
-- [ ] De cada herramienta que elegí, dije algo que queda sin proteger.
+- [ ] De cada pedido dije qué hay que proteger y contra quién. <!-- c15 -->
+- [ ] De cada pedido elegí una herramienta, o ninguna, y dije quién tiene cada clave, si hay alguna. <!-- c16 -->
+- [ ] En por lo menos uno, dije por qué otra herramienta conocida no alcanza o sobra. <!-- c17 -->
+- [ ] De cada herramienta que elegí, dije algo que queda sin proteger. <!-- c18 -->
 
 Destacado:
 
-- [ ] Dije qué dato del caso, si fuera distinto, me haría elegir otra herramienta.
+- [ ] Dije qué dato del caso, si fuera distinto, me haría elegir otra herramienta. <!-- c19 -->
 
 ## 5. Predecir qué pasa con una clave expuesta o un nonce repetido · esencial
 
 Logrado:
 
-- [ ] Antes de leer «Para comparar», escribí qué esperaba en cada situación que pide el caso.
-- [ ] Dije de dónde sale cada predicción: quién tiene qué clave, o qué valor se repitió.
-- [ ] Con el dato, dije si acerté y, si no, qué suposición estaba mal.
-- [ ] Dije qué no se arregla con cambiar la clave o el nonce, o qué más hay que hacer.
+- [ ] Antes de leer «Para comparar», escribí qué esperaba en cada situación que pide el caso. <!-- c20 -->
+- [ ] Dije de dónde sale cada predicción: quién tiene qué clave, o qué valor se repitió. <!-- c21 -->
+- [ ] Con el dato, dije si acerté y, si no, qué suposición estaba mal. <!-- c22 -->
+- [ ] Dije qué no se arregla con cambiar la clave o el nonce, o qué más hay que hacer. <!-- c23 -->
 
 Destacado:
 
-- [ ] Propuse otra prueba, que no traía el caso, para una duda que quedó abierta, y dije qué espero de ella.
+- [ ] Propuse otra prueba, que no traía el caso, para una duda que quedó abierta, y dije qué espero de ella. <!-- c24 -->
 
 ## 6. Usar ideas de dos tramos anteriores · esencial
 
 Logrado:
 
-- [ ] Contesté las dos preguntas, y las dos respuestas se sostienen con una cuenta, una traza o un dato.
-- [ ] Mostré los pasos de una y la razón de la otra: no puse solo el resultado.
-- [ ] Una de las dos la usé para decir algo del caso o de la herramienta que hay detrás.
+- [ ] Contesté las dos preguntas, y las dos respuestas se sostienen con una cuenta, una traza o un dato. <!-- c25 -->
+- [ ] Mostré los pasos de una y la razón de la otra: no puse solo el resultado. <!-- c26 -->
+- [ ] Una de las dos la usé para decir algo del caso o de la herramienta que hay detrás. <!-- c27 -->
 
 Destacado:
 
-- [ ] Usé en otra pregunta del caso una idea de un tramo anterior que nadie me pidió, y dije cuál.
+- [ ] Usé en otra pregunta del caso una idea de un tramo anterior que nadie me pidió, y dije cuál. <!-- c28 -->
 
 ## Qué repasar si un criterio quedó en «todavía no»
 
