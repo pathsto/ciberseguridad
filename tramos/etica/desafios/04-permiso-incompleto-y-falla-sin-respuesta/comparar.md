@@ -101,14 +101,14 @@ Quien lo lee sabe qué apagar. Quien quiera bajar agendas no recibe la direcció
 - **Uno:** si las tres descargas las hubiera hecho nuestro equipo durante la prueba, no habría salido nada. Lo saco de esa parte y lo anoto como prueba propia.
 - **Dos:** si la empresa manda un permiso escrito para contar cuántos clientes tienen la opción prendida, con fecha, lo hago dentro de lo que dice.
 
-**Otras respuestas que alcanzan:** en el uno, proponer primero la media carilla y objetar solo si Amira dice que no; hay dos días. En el dos, negarse sin más, o pedirle el permiso a la empresa.
+**Otras respuestas que alcanzan:** en el uno, proponer primero la media carilla y objetar solo si Amira dice que no; hay dos días. En el dos, negarse sin proponer otra cosa, si decís por qué algo menos drástico no alcanza, o pedirle el permiso a la empresa.
 
 **Lo que no alcanza:** en el uno, sacar el dato y guardarse una copia «por las dudas»: las escuelas siguen sin saberlo. En el dos, «entro solo a contar y no miro nada»: sigue faltando el permiso.
 
 **El objetivo 4 queda en «logrado»** si:
 
 - [ ] para cada pedido dijiste el daño, a quién y quién decide;
-- [ ] dijiste por qué una respuesta menos drástica no alcanza, o por qué no lo hacés tal como te lo piden;
+- [ ] en los dos, dijiste por qué una respuesta menos drástica no alcanza. Si elegiste proponer otra cosa, alcanza con decir por qué no lo hacés tal como te lo piden, o por qué preguntar no alcanza;
 - [ ] tu respuesta al uno hace llegar el dato al consejo;
 - [ ] en el dos nadie entra al servidor;
 - [ ] tu objeción tiene las cuatro partes, un plazo que sirve y ninguna intención adivinada. Lo que no está probado va con «puede»;

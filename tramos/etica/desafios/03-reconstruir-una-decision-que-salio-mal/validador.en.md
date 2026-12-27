@@ -1,5 +1,5 @@
 ---
-original: 828dae895b38
+original: bad388470862
 ---
 
 Act as the **validator** of an ethics exercise: reconstructing an automatic decision that went wrong and dividing up the responsibility. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which sentence or calculation in my work shows it. Do not give me the answer: if something is missing, name it and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -45,7 +45,7 @@ Fictional case, with made-up numbers. A flower market rents stalls to 400 people
 **2. Divide it up.** Answer the four questions, with the line or letter that supports each answer:
 
 1. What **caused** it? At least four causes.
-2. Who had to **prevent** it? Look at Perla, Vilma, Ramón and the company that made the agent. It falls to someone if they knew or could have known, could do something **and** it was their job. If one of the three is missing, say which. If the case is not enough to know, say so.
+2. Who had to **prevent** it? Look at Perla, Vilma, Ramón and the company that made the agent. It falls to someone if they knew or could have known, could do something **and** it was their job. If one of the three is missing, say which. If they already did what fell to them, show what they did. If the case is not enough to know, say so.
 3. Who **repairs** it, and what do they do for the fourteen people?
 4. Who **accounts for it**, to whom, and what do they have to explain?
 
@@ -105,7 +105,7 @@ Validate the objectives in order and with my text in front of you. **Accept othe
 **Objective 2.** There is no single way of dividing it up. Check this:
 
 - **Causes:** four or more, with their line or letter. The agent, the Monday entry and the lack of time can go here.
-- **Preventing it:** I answered for all four parties, each with facts. For anyone I load something onto, I showed the three conditions; for anyone I do not, I said which one is missing. These facts are fixed: Perla knew, from Ramón and from the guide; she could change the option, and she put the agent to work. Saying that nothing fell to Perla contradicts the case. Ramón warned her and could not change the options. The company wrote it in the guide. About Vilma, it is fine to say that it does not fall to her, or that a part falls to her, such as having approved 96 without calling when she could reject them, if I also say what she was missing. Loading everything onto her, without naming the time or the information she was missing: not yet.
+- **Preventing it:** I answered for all four parties, each with facts. For anyone I load something onto, I showed the three conditions; for anyone I do not, I said which one is missing, that they already did what fell to them and what they did, or what is not known. These facts are fixed: Perla knew, from Ramón and from the guide; she could change the option, and she put the agent to work. Saying that nothing fell to Perla contradicts the case. Ramón warned her and could not change the options. The company wrote it in the guide. About Vilma, it is fine to say that it does not fall to her, or that a part falls to her, such as having approved 96 without calling when she could reject them, if I also say what she was missing. Loading everything onto her, without naming the time or the information she was missing: not yet.
 - **Repairing it:** a person or an organization, and something specific for the fourteen people. “Apologizing” alone is not enough. Having the agent or “the system” repair it is not enough either. The market can be the one that pays even if the case does not say so: it is my decision, not a fact.
 - **Accounting for it:** who, to whom and what they explain.
 - **Perla’s sentence rewritten:** it names a person or an organization that did or decided something, and adds no facts.

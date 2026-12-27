@@ -1,5 +1,5 @@
 ---
-original: e102db65eb02
+original: 4106ae735a8c
 ---
 
 Fourteen people who had paid lost their stall in a market, and the message says it was “a system error”. You reconstruct what happened, divide up what falls to each party, write the message that should have arrived and change the procedure.
@@ -56,7 +56,7 @@ Before you start, write down who seems most responsible to you. It is for you: c
 **2. Divide it up.** Answer the four questions, with the line or letter that supports each answer:
 
 1. What **caused** it? At least four causes.
-2. Who had to **prevent** it? Look at Perla, Vilma, Ramón and the company that made the agent. It falls to someone if they knew or could have known, could do something **and** it was their job. If one of the three is missing, say which. If the case is not enough to know, say so.
+2. Who had to **prevent** it? Look at Perla, Vilma, Ramón and the company that made the agent. It falls to someone if they knew or could have known, could do something **and** it was their job. If one of the three is missing, say which. If they already did what fell to them, show what they did. If the case is not enough to know, say so.
 3. Who **repairs** it, and what do they do for the fourteen people?
 4. Who **accounts for it**, to whom, and what do they have to explain?
 

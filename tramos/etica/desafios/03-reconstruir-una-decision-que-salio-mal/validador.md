@@ -41,7 +41,7 @@ Caso ficticio, con números inventados. Un mercado de flores les alquila puestos
 **2. Repartir.** Contestá las cuatro preguntas, con la línea o la letra que apoya cada respuesta:
 
 1. ¿Qué lo **causó**? Por lo menos cuatro causas.
-2. ¿Quién tenía que **prevenirlo**? Mirá a Perla, a Vilma, a Ramón y a la empresa que hizo el agente. A alguien le toca si sabía o podía saber, podía hacer algo **y** era su tarea. Si falta una de las tres, decí cuál. Si el caso no alcanza para saberlo, decilo.
+2. ¿Quién tenía que **prevenirlo**? Mirá a Perla, a Vilma, a Ramón y a la empresa que hizo el agente. A alguien le toca si sabía o podía saber, podía hacer algo **y** era su tarea. Si falta una de las tres, decí cuál. Si ya hizo lo que le tocaba, mostrá qué hizo. Si el caso no alcanza para saberlo, decilo.
 3. ¿Quién **repara**, y qué hace por las catorce personas?
 4. ¿Quién **rinde cuentas**, ante quién, y qué tiene que explicar?
 
@@ -101,7 +101,7 @@ Validá los objetivos en orden y con mi texto delante. **Aceptá otras maneras d
 **Objetivo 2.** No hay un solo reparto. Comprobá esto:
 
 - **Causas:** cuatro o más, con su línea o letra. Acá pueden entrar el agente, la carga de los lunes y la falta de tiempo.
-- **Prevenir:** contesté por las cuatro partes, cada una con hechos. A quien cargo, le mostré las tres condiciones; a quien no, dije cuál falta. Estos hechos son fijos: Perla sabía, por Ramón y por la guía; podía cambiar la opción, y puso a trabajar el agente. Decir que a Perla no le tocaba nada contradice el caso. Ramón avisó y no podía cambiar las opciones. La empresa lo escribió en la guía. De Vilma vale decir que no le toca, o que le toca una parte, como haber aprobado 96 sin llamar cuando podía rechazarlas, si digo también qué le faltaba. Cargarle todo, sin nombrar el tiempo o la información que le faltaba, todavía no.
+- **Prevenir:** contesté por las cuatro partes, cada una con hechos. A quien cargo, le mostré las tres condiciones; a quien no, dije cuál falta, que ya hizo lo que le tocaba y qué hizo, o qué no se sabe. Estos hechos son fijos: Perla sabía, por Ramón y por la guía; podía cambiar la opción, y puso a trabajar el agente. Decir que a Perla no le tocaba nada contradice el caso. Ramón avisó y no podía cambiar las opciones. La empresa lo escribió en la guía. De Vilma vale decir que no le toca, o que le toca una parte, como haber aprobado 96 sin llamar cuando podía rechazarlas, si digo también qué le faltaba. Cargarle todo, sin nombrar el tiempo o la información que le faltaba, todavía no.
 - **Reparar:** una persona o una organización, y algo concreto para las catorce personas. «Pedir disculpas» solo no alcanza. Que repare el agente o «el sistema», tampoco. Quién paga puede ser el mercado aunque el caso no lo diga: es mi decisión, no un hecho.
 - **Rendir cuentas:** quién, ante quién y qué explica.
 - **La frase de Perla reescrita:** nombra a una persona o una organización que hizo o decidió algo, y no agrega hechos.

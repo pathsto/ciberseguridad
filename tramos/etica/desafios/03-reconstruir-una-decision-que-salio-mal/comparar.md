@@ -62,7 +62,7 @@ Era, sobre todo, una firma.
 **El objetivo 2 queda en «logrado»** si:
 
 - [ ] hay cuatro causas con su línea o letra;
-- [ ] contestaste por las cuatro partes: a quien cargás le mostraste las tres condiciones, y de quien no, dijiste cuál falta, que ya hizo lo que le tocaba o qué no se sabe;
+- [ ] contestaste por las cuatro partes: a quien cargás le mostraste las tres condiciones, y de quien no, dijiste cuál falta, que ya hizo lo que le tocaba y qué hizo, o qué no se sabe;
 - [ ] alguien con nombre repara, y hace algo concreto por las catorce;
 - [ ] alguien rinde cuentas ante alguien, y está dicho de qué;
 - [ ] tu frase nombra a quien decidió, y no inventa nada;

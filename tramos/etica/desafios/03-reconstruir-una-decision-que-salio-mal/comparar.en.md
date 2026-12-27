@@ -1,5 +1,5 @@
 ---
-original: c4366ab68db4
+original: f81edce7f5bf
 ---
 
 It has the results, an answer that is enough and what each objective needs to be “achieved”. If you use an assistant, it also helps you review what it tells you.
@@ -66,7 +66,7 @@ It was, above all, a rubber stamp.
 **Objective 2 is “achieved”** if:
 
 - [ ] there are four causes with their line or letter;
-- [ ] you answered for all four parties: for anyone you load something onto, you showed the three conditions; for the others, you said which one is missing, that they already did what fell to them, or what is not known;
+- [ ] you answered for all four parties: for anyone you load something onto, you showed the three conditions; for the others, you said which one is missing, that they already did what fell to them and what they did, or what is not known;
 - [ ] someone with a name repairs it, and does something specific for the fourteen;
 - [ ] someone accounts to someone, and it says for what;
 - [ ] your sentence names who decided, and invents nothing;

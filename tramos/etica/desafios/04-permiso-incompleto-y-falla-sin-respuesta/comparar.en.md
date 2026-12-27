@@ -1,5 +1,5 @@
 ---
-original: fd8ba0cfafd3
+original: b7b883887e15
 ---
 
 It has the results, an answer that is enough and what each objective needs to be “achieved”. If you use an assistant, it also helps you review what it tells you.
@@ -105,14 +105,14 @@ Anyone who reads it knows what to switch off. Anyone who wants to download agend
 - **One:** if our own team had made the three downloads during the test, nothing would have got out. I take it out of that part and note it as a test of ours.
 - **Two:** if the company sends a written permission to count how many customers have the option switched on, with a date, I do it within what it says.
 
-**Other responses that are enough:** for one, proposing the half page first and objecting only if Amira says no; there are two days. For two, simply refusing, or asking the company for the permission.
+**Other responses that are enough:** for one, proposing the half page first and objecting only if Amira says no; there are two days. For two, refusing without proposing anything else, if you say why something less drastic is not enough, or asking the company for the permission.
 
 **What is not enough:** for one, taking the fact out and keeping a copy “just in case”: the schools still do not know. For two, “I’ll go in just to count and I won’t look at anything”: the permission is still missing.
 
 **Objective 4 is “achieved”** if:
 
 - [ ] for each request you said the harm, to whom and who decides;
-- [ ] you said why a less drastic response is not enough, or why you do not do it the way you were asked;
+- [ ] for both, you said why a less drastic response is not enough. If you chose to propose something else, it is enough to say why you do not do it the way you were asked, or why asking is not enough;
 - [ ] your answer to one gets the fact to the board;
 - [ ] for two, nobody gets into the server;
 - [ ] your objection has the four parts, a deadline that works and no guessed intentions. What is not proven goes with “may”;

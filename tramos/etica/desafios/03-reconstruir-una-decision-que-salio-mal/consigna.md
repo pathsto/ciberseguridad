@@ -52,7 +52,7 @@ Antes de empezar, anotá quién te parece el mayor responsable. Es para vos: com
 **2. Repartir.** Contestá las cuatro preguntas, con la línea o la letra que apoya cada respuesta:
 
 1. ¿Qué lo **causó**? Por lo menos cuatro causas.
-2. ¿Quién tenía que **prevenirlo**? Mirá a Perla, a Vilma, a Ramón y a la empresa que hizo el agente. A alguien le toca si sabía o podía saber, podía hacer algo **y** era su tarea. Si falta una de las tres, decí cuál. Si el caso no alcanza para saberlo, decilo.
+2. ¿Quién tenía que **prevenirlo**? Mirá a Perla, a Vilma, a Ramón y a la empresa que hizo el agente. A alguien le toca si sabía o podía saber, podía hacer algo **y** era su tarea. Si falta una de las tres, decí cuál. Si ya hizo lo que le tocaba, mostrá qué hizo. Si el caso no alcanza para saberlo, decilo.
 3. ¿Quién **repara**, y qué hace por las catorce personas?
 4. ¿Quién **rinde cuentas**, ante quién, y qué tiene que explicar?
 
