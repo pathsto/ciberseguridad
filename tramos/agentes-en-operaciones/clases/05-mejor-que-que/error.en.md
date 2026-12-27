@@ -1,5 +1,5 @@
 ---
-original: 1ad280f0bb4e
+original: 599f9211a418
 ---
 # The report for management
 
@@ -12,10 +12,10 @@ For each one, decide whether it’s correct. For the ones you mark as wrong, wri
 > **What happened with the agent**
 >
 > 1. In the first batch, closing everything got 180 out of 200 right, more than Elsa alone. It didn’t find a single problem.
-> 2. With the agent, Elsa missed 4 problems; alone, 5. Even missing fewer, with the agent the criterion wasn’t met.
+> 2. In the first batch, with the agent, Elsa missed 4 problems; alone, 5. Even missing fewer, with the agent the criterion wasn’t met.
 > 3. In the first batch, Elsa alone and Elsa with the agent decided differently on 30 alerts. On the other 170 both were right.
-> 4. On the program warnings they always decided the same, and with the agent each one came out 10 credits more expensive.
-> 5. For downloads, each alert cost 35 credits with the agent and 72.50 with Elsa alone. That saving already takes into account the two problems that were missed.
+> 4. In the first batch, on the program warnings they always decided the same, and with the agent each one came out 10 credits more expensive.
+> 5. In the first batch, for downloads, each alert cost 35 credits with the agent and 72.50 with Elsa alone. That saving already takes into account the two problems that were missed.
 > 6. The two missed downloads are enough to say that the criterion wasn’t met. They aren’t enough to know what share of the downloads the agent misses.
 > 7. With the agent only on sign-ins and emails, 2 problems would have been missed in the first batch and 1 in the second.
 > 8. In the second batch Elsa alone was right more often, 182 against 179, because the agent got worse at every type of alert.

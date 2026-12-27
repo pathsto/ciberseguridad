@@ -1,5 +1,5 @@
 ---
-original: a115ea189d67
+original: 336e1b977eca
 ---
 # A reference solution
 
@@ -95,7 +95,7 @@ For those two I’d look at the whole record of the download: what time it was, 
 
 That split gets 186 right, one fewer than the agent on everything, and of the two it’s the one that meets the criterion: 2 missed, none from `descarga` and 12 needless.
 
-**`más casos`** (more cases) can also be defended for `ingreso`, `correo` and `programa`: there were 8, 6 and 4 problems. In the meantime Elsa alone decides.
+**`más casos`** (more cases) can also be defended for `ingreso`, `correo` and `programa`: there were 8, 6 and 4 problems. In the meantime Elsa alone decides. For `descarga` too: there were only 2, and in the meantime the criterion is met.
 
 **If your criterion was another one:**
 
@@ -103,24 +103,24 @@ That split gets 186 right, one fewer than the agent on everything, and of the tw
 | --- | --- | --- |
 | `descarga` | Elsa alone and the split | The above |
 | `correo` | With the agent and the split | Use it for `ingreso` and `correo`, and also for `descarga` if you accepted missing both. For `programa` it costs more and decides the same |
-| `ingreso` | None | Both ways missed some. It can’t be met with what there is: Elsa goes on as today, and something else is found for that type or more cases are gathered |
-| `programa` | None | Both missed the same one. The above applies |
+| `ingreso` | None | Both ways missed some, so it can’t be met with what there is. Something else is found for that type or more cases are gathered. In the meantime either can be defended: with the agent, because it missed 1 against 2, or Elsa alone, so as not to adopt something that doesn’t meet it. What’s needed is to say that neither does |
+| `programa` | None | Both missed the same one. While something else is found, Elsa alone: they decide the same and it costs less |
 
 With up to 4 missed, or up to 20 needless, Elsa alone stops meeting it and the split meets it. With fewer than 2 missed none meets it. The decision is right if it follows from **your** criterion.
 
-**What would take the task away from it.** For example: for `ingreso` and `correo`, more than 2 missed in a batch of 200, or a `correo` review that takes more than 6 minutes on average. That’s where they tie without counting the needless ones: (40 − 10) ÷ 5. For `ingreso` they tie at 4.8. To find out about the missed ones, every month Elsa draws some of the closed ones at random and investigates them in full.
+**What would take the task away from it.** For example: for `ingreso` and `correo`, more than 2 missed in a batch of 200, or a `correo` review that takes more than 6 minutes on average. That’s where they tie without counting the needless ones: (40 − 10) ÷ 5. For `ingreso` they tie at 4.8. To find out about the missed ones, every month Elsa draws some of the closed ones at random and investigates them in full. If one turns up in the sample, she reviews all the closed ones of that type before comparing with the 2: with 3 missed among 120 closed, a sample of 30 shows none 42% of the time.
 
 ## 6. The second batch
 
-**The order changed:** Elsa alone 182, with the agent 179, rule 172 and closing everything 170. In the first, Elsa alone had come last.
+**The order changed:** Elsa alone 182, with the agent 179, rule 172 and closing everything 170. In the first, Elsa alone had come last. Between those two the difference is small: they decided differently on 29, 16 in favor of Elsa alone and 13 of the agent. That alone doesn’t rule out chance. What weighs is the 13 missed downloads against none.
 
 **What changed is above all the mix.** For `ingreso`, `correo` and `programa` something similar to the first time happened. For `descarga` it had missed 2 out of 2 and now it missed 13 out of 16. The difference is that those problems became more than half of the total.
 
-**The split** misses 1, none from `descarga`, escalates 10 needlessly and is the one that’s right most often: 189. It meets the criterion with alerts that weren’t used to choose it. If you had left `descarga` to the agent, your split misses at least 13: with up to 5 missed, it doesn’t meet it.
+**The split** misses 1, none from `descarga`, escalates 10 needlessly and is the one that’s right most often: 189. It meets the criterion with alerts that weren’t used to choose it. If you had left `descarga` to the agent, your split misses at least 14: with up to 5 missed, it doesn’t meet it.
 
 **The cost:** the split comes to 42.45 per alert and the agent on everything, 31.20. That’s 11 credits more per alert, and 13 fewer missed problems.
 
-**A final decision:** “The agent proposes for `ingreso` and `correo`. For `programa` and `descarga` Elsa alone decides. In the two batches it missed 2 and 1 problems, none from `descarga`, with 12 and 10 needless. We take it away with more than 2 missed in those two types per batch, or if reviewing an email takes more than 6 minutes”.
+**A final decision:** “The agent proposes for `ingreso` and `correo`. For `programa` and `descarga` Elsa alone decides. In the two batches the whole split missed 2 and 1 problems, none from `descarga`, with 12 and 10 needless; in the agent’s two types, 1 and 0 were missed. We take it away with more than 2 missed in those two types per batch, or if reviewing an email takes more than 6 minutes”.
 
 **What it doesn’t show**, for example: that it’ll work the same with another person or with another version of the agent; that Elsa didn’t remember some alert the second time round; or what it costs to maintain the agent. The data, besides, is invented.
 

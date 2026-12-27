@@ -42,7 +42,7 @@ La decisión puede ser distinta para cada tipo: con el agente, a mano, o a mano 
 
 ## Qué haría quitarle la tarea
 
-La decisión se escribe con el resultado que la daría vuelta. «Accesos con el agente. Se la quito si pierde más de 1 en un mes, o si revisar pasa de 3 minutos en promedio.» Falta decir cómo te enterarías: un problema cerrado no avisa. Hace falta volver a investigar algunas de las cerradas, elegidas por sorteo.
+La decisión se escribe con el resultado que la daría vuelta. «Accesos con el agente. Se la quito si pierde más de 1 en un mes, o si revisar pasa de 3 minutos en promedio.» Falta decir cómo te enterarías: un problema cerrado no avisa. Hace falta volver a investigar algunas de las cerradas, elegidas por sorteo. En una muestra se ve solo una parte: si aparece aunque sea uno, puede haber varios más, y hay que revisar más cerradas antes de seguir. Si no aparece ninguno, tampoco prueba que no haya.
 
 ## Para decidir sin ayuda
 

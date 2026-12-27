@@ -92,7 +92,7 @@ En esas dos miraría el registro entero de la descarga: a qué hora fue, desde q
 
 Ese reparto acierta 186, uno menos que el agente en todo, y es de los dos el que cumple: 2 perdidos, ninguno de `descarga` y 12 de más.
 
-**`más casos`** también se puede defender en `ingreso`, `correo` y `programa`: hubo 8, 6 y 4 problemas. Mientras tanto decide Elsa sola.
+**`más casos`** también se puede defender en `ingreso`, `correo` y `programa`: hubo 8, 6 y 4 problemas. Mientras tanto decide Elsa sola. En `descarga` también: hubo solo 2, y mientras tanto el criterio se cumple.
 
 **Si tu criterio era otro:**
 
@@ -100,24 +100,24 @@ Ese reparto acierta 186, uno menos que el agente en todo, y es de los dos el que
 | --- | --- | --- |
 | `descarga` | Elsa sola y el reparto | Lo de arriba |
 | `correo` | Con el agente y el reparto | Usarlo en `ingreso` y `correo`, y también en `descarga` si aceptabas perder las 2. En `programa` cuesta más y decide igual |
-| `ingreso` | Ninguna | Las dos formas perdieron alguno. No se cumple con lo que hay: Elsa sigue como hoy, y se busca otra cosa para ese tipo o se juntan más casos |
-| `programa` | Ninguna | Las dos perdieron el mismo. Vale lo de arriba |
+| `ingreso` | Ninguna | Las dos formas perdieron alguno, así que no se cumple con lo que hay. Se busca otra cosa para ese tipo o se juntan más casos. Mientras tanto se pueden defender las dos: con el agente, porque perdió 1 contra 2, o Elsa sola, para no adoptar algo que no cumple. Lo que hace falta es decir que ninguna cumple |
+| `programa` | Ninguna | Las dos perdieron el mismo. Mientras se busca otra cosa, Elsa sola: deciden igual y cuesta menos |
 
 Con hasta 4 perdidos, o hasta 20 de más, Elsa sola deja de cumplir y el reparto cumple. Con menos de 2 perdidos no cumple ninguna. La decisión está bien si sale de **tu** criterio.
 
-**Qué le quitaría la tarea.** Por ejemplo: en `ingreso` y `correo`, más de 2 perdidos en una tanda de 200, o una revisión de `correo` que pase de 6 minutos en promedio. Ahí empatan sin contar las de más: (40 − 10) ÷ 5. En `ingreso` empatan en 4,8. Para enterarse de los perdidos, cada mes Elsa sortea algunas de las cerradas y las investiga enteras.
+**Qué le quitaría la tarea.** Por ejemplo: en `ingreso` y `correo`, más de 2 perdidos en una tanda de 200, o una revisión de `correo` que pase de 6 minutos en promedio. Ahí empatan sin contar las de más: (40 − 10) ÷ 5. En `ingreso` empatan en 4,8. Para enterarse de los perdidos, cada mes Elsa sortea algunas de las cerradas y las investiga enteras. Si aparece uno en la muestra, revisa todas las cerradas de ese tipo antes de comparar con el 2: con 3 perdidos entre 120 cerradas, una muestra de 30 no muestra ninguno el 42 % de las veces.
 
 ## 6. La segunda tanda
 
-**El orden cambió:** Elsa sola 182, con el agente 179, regla 172 y cerrar todo 170. En la primera, Elsa sola había quedado última.
+**El orden cambió:** Elsa sola 182, con el agente 179, regla 172 y cerrar todo 170. En la primera, Elsa sola había quedado última. Entre ellas dos la diferencia es chica: decidieron distinto en 29, 16 a favor de Elsa sola y 13 del agente. Eso solo no descarta el azar. Lo que pesa son las 13 descargas perdidas contra ninguna.
 
 **Lo que cambió es sobre todo la mezcla.** En `ingreso`, `correo` y `programa` pasó algo parecido a la primera vez. En `descarga` había perdido 2 de 2 y ahora perdió 13 de 16. La diferencia es que esos problemas pasaron a ser más de la mitad del total.
 
-**El reparto** pierde 1, ninguno de `descarga`, escala 10 de más y es el que más acierta: 189. Cumple con alertas que no se usaron para elegirlo. Si le habías dejado `descarga` al agente, tu reparto pierde al menos 13: con hasta 5 perdidos, no cumple.
+**El reparto** pierde 1, ninguno de `descarga`, escala 10 de más y es el que más acierta: 189. Cumple con alertas que no se usaron para elegirlo. Si le habías dejado `descarga` al agente, tu reparto pierde al menos 14: con hasta 5 perdidos, no cumple.
 
 **El costo:** el reparto sale 42,45 por alerta y el agente en todo, 31,20. Son 11 créditos más por alerta, y 13 problemas menos perdidos.
 
-**Una decisión final:** «El agente propone en `ingreso` y `correo`. En `programa` y `descarga` decide Elsa sola. En las dos tandas perdió 2 y 1 problemas, ninguno de `descarga`, con 12 y 10 de más. Se lo quitamos con más de 2 perdidos en esos dos tipos por tanda, o si revisar un correo pasa de 6 minutos».
+**Una decisión final:** «El agente propone en `ingreso` y `correo`. En `programa` y `descarga` decide Elsa sola. En las dos tandas el reparto entero perdió 2 y 1 problemas, ninguno de `descarga`, con 12 y 10 de más; en los dos tipos del agente se perdieron 1 y 0. Se lo quitamos con más de 2 perdidos en esos dos tipos por tanda, o si revisar un correo pasa de 6 minutos».
 
 **Qué no demuestra**, por ejemplo: que vaya a andar igual con otra persona o con otra versión del agente; que Elsa no se haya acordado de alguna alerta en la segunda vuelta; o cuánto cuesta mantener el agente. Los datos, además, son inventados.
 

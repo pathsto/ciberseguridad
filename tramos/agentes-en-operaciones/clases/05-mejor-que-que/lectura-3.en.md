@@ -1,5 +1,5 @@
 ---
-original: 65ee8d9bf725
+original: e735f9dd01f2
 ---
 # What each alert costs, and compared with what
 
@@ -45,7 +45,7 @@ The decision can be different for each type: with the agent, by hand, or by hand
 
 ## What would take the task away from it
 
-The decision is written with the result that would reverse it. “Access with the agent. I take it away if it misses more than 1 in a month, or if reviewing takes more than 3 minutes on average.” What’s missing is how you’d find out: a closed problem doesn’t warn anyone. Some of the closed ones, chosen by drawing lots, have to be investigated again.
+The decision is written with the result that would reverse it. “Access with the agent. I take it away if it misses more than 1 in a month, or if reviewing takes more than 3 minutes on average.” What’s missing is how you’d find out: a closed problem doesn’t warn anyone. Some of the closed ones, chosen by drawing lots, have to be investigated again. A sample only shows part of it: if even one turns up, there may be several more, and more of the closed ones have to be reviewed before going on. If none turns up, that doesn’t prove there are none either.
 
 ## To decide without help
 
