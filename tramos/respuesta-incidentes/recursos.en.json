@@ -1,5 +1,5 @@
 {
-  "original": "129fe86a8a24",
+  "original": "79fd7c775ed8",
   "recursos": {
     "nist-incidentes": {
       "titulo": "SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
@@ -55,7 +55,15 @@
     },
     "debian-tmp": {
       "titulo": "Release notes for Debian 13, §5.1.6: “The temporary-files directory /tmp is now stored in a tmpfs”",
-      "por_que": "Class 2. Read: §5.1.6. It explains why what is kept in /tmp may be lost on restart and what changes on an upgraded system."
+      "por_que": "Class 2. Read: §§5.1.6 and 5.2.1. It explains why what is kept in /tmp may be lost on restart, when it is cleaned and what changes on an upgraded system."
+    },
+    "tmpfiles-man": {
+      "titulo": "tmpfiles.d(5)",
+      "por_que": "Class 2. Read: the letters d, D and q. It explains the rule that empties a folder on start-up: that is why something stored on the disk may not be there after a restart."
+    },
+    "journald-conf-man": {
+      "titulo": "journald.conf(5)",
+      "por_que": "Class 2. Read: Storage= and SyncIntervalSec=. It says when the log is stored on disk and when only in memory, and how often it reaches the disk."
     },
     "cisa-respuesta": {
       "titulo": "Cybersecurity Incident & Vulnerability Response Playbooks",

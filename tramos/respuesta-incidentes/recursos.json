@@ -150,7 +150,29 @@
       "url": "https://www.debian.org/releases/trixie/release-notes/issues.en.html#the-temporary-files-directory-tmp-is-now-stored-in-a-tmpfs",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 2. Leído: §5.1.6. Explica por qué lo guardado en /tmp puede perderse al reiniciar y qué cambia en un sistema actualizado.",
+      "por_que": "Clase 2. Leído: §§5.1.6 y 5.2.1. Explica por qué lo guardado en /tmp puede perderse al reiniciar, cuándo se limpia y qué cambia en un sistema actualizado.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "tmpfiles-man",
+      "titulo": "tmpfiles.d(5)",
+      "autor": "Proyecto systemd",
+      "url": "https://manpages.debian.org/trixie/systemd/tmpfiles.d.5.en.html",
+      "licencia": "LGPL-2.1 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: las letras d, D y q. Explica la regla que vacía una carpeta al arrancar: por eso algo guardado en el disco puede no estar después de reiniciar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "journald-conf-man",
+      "titulo": "journald.conf(5)",
+      "autor": "Proyecto systemd",
+      "url": "https://manpages.debian.org/trixie/systemd/journald.conf.5.en.html",
+      "licencia": "LGPL-2.1 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: Storage= y SyncIntervalSec=. Dice cuándo el registro se guarda en disco y cuándo solo en memoria, y cada cuánto pasa al disco.",
       "tipo": "documento",
       "revisado": null
     },

@@ -1,0 +1,91 @@
+{
+  "original": "873c2deefc5e",
+  "titulo": "What is lost first: order of volatility",
+  "saber_antes": [
+    "Log in to a Linux virtual machine of your own and run commands in its terminal, as in the stage Computer architecture and operating systems. Anyone who can't use one works with saved output.",
+    "Know what a process is and that Linux gives it a number. The class recalls it in one sentence.",
+    "You don't need to have done another class of this stage. What a hash is, what an incident log is and how to get into the virtual machine over SSH are explained here."
+  ],
+  "entender": [
+    "Why knowing where a trace lives isn't enough to know whether it survives a restart.",
+    "Why two guides propose different orders, and when a connection goes before memory.",
+    "What the mere fact of looking adds to the machine, and what you miss if memory isn't copied."
+  ],
+  "construir": {
+    "que": "A table that predicts what survives a restart, and a folder outside the machine with five traces, each with its time and its hash, among them a program that had already been deleted.",
+    "comprobar": "A program compares the hash of your copy with the one saved before the original was deleted. Then restart the virtual machine and look for the five traces again: if one you thought was safe isn't there, or one you gave up for lost is still there, your table was wrong and you have to be able to say why."
+  },
+  "objetivos": [
+    "Decide, for each trace, where it lives and whether it survives a restart, checking beforehand how the machine is configured.",
+    "Order what gets collected by what can go on its own, what is lost on a restart and what stays.",
+    "Explain why connections may go before memory, and when another order is better.",
+    "Recover a deleted program that is still running and check the copy with its hash.",
+    "Separate what was already on the machine from what the collection itself added."
+  ],
+  "bibliografia": {
+    "rfc-3227": {
+      "para_que": "§§2.1 and 2.2. The most cited order of volatility and what is best avoided. It is read in part 1 of the practice."
+    },
+    "nist-forense": {
+      "para_que": "§§5.2.1 and 5.2.1.3. Another order, only for what is volatile, and the reason for starting with connections. Also part 1."
+    },
+    "proc-exe-man": {
+      "para_que": "What `/proc/PID/exe` shows when the program's file has already been deleted."
+    },
+    "debian-tmp": {
+      "para_que": "Why `/tmp` lives in memory in Debian 13, what happens on an upgraded machine and when it is cleaned."
+    },
+    "tmpfiles-man": {
+      "para_que": "The letters `d`, `D` and `q`. What the rule that empties a folder on start-up means."
+    },
+    "journald-conf-man": {
+      "para_que": "`Storage=` and `SyncIntervalSec=`. Where the log is stored and how long it may take to reach the disk."
+    },
+    "mount-man": {
+      "para_que": "`relatime` and `strictatime`. When a read changes the access date."
+    },
+    "guardia-seguridad": {
+      "para_que": "One company's guide that proposes switching off straight away. Useful for discussing what that order gains and what it loses."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The loans computer (8 min)",
+      "texto": "Fictional case. In a community library, the loans computer is doing something odd: the fan won't stop and in the list of programs there is one that nobody installed. It is 18:00 and Hilda already has her hand on the power button. She says they can look at it calmly tomorrow. What would you like to look at or copy before she switches it off? In what order, and why that one? Where would you store what you collect? What do you think will still be there tomorrow? Answer without looking anything up and explain why. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (6 min)"
+    },
+    "lectura": {
+      "titulo": "What switching off takes away (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Will it still be there? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "In what order (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What goes first (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Looking changes things too (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What can be stated (5 min)"
+    },
+    "practica": {
+      "titulo": "Before switching off the schedule computer (175 min)"
+    },
+    "error": {
+      "titulo": "The report for Marta (20 min)",
+      "pista": "For each statement, look for the file and the line that support it. Ask yourself whether they say exactly that or something similar, and whether that line was written by the machine or by whoever was looking."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (18 min)"
+    }
+  }
+}

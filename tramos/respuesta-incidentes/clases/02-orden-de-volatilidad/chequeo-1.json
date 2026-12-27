@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Un equipo sospechoso está encendido. Alguien propone apagarlo ahora mismo y estudiar el disco mañana, con calma. ¿Qué se pierde seguro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: apagado ya no cambia, y el disco guarda lo que pasó",
+        "La lista de programas que corrían y de conexiones abiertas",
+        "Los archivos que se guardaron hoy, porque son los más nuevos"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo que estaba en la memoria: qué corría y con quién estaba conectado el equipo en ese momento. La primera opción acierta en que el disco deja de cambiar, y se olvida de todo lo que nunca estuvo en el disco. Un archivo guardado hoy sobrevive a un apagado normal como cualquier otro. Apagar puede ser lo correcto, pero sabiendo qué cuesta."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En la computadora de un taller, `/tmp` está en el disco, y la configuración la vacía cada vez que arranca. Hay un archivo sospechoso ahí. ¿Va a estar después de reiniciar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí, porque lo que está en el disco sobrevive a un reinicio",
+        "No, porque `/tmp` siempre vive en la memoria del equipo",
+        "No, porque al arrancar se vacía, aunque esté en el disco"
+      ],
+      "correcta": 2,
+      "explicacion": "No, por la limpieza. Dónde vive y si sobrevive son dos preguntas. El error más probable es contestar la segunda con la primera. La opción que dice «siempre en la memoria» llega al mismo «no» por un motivo falso: en este equipo está en el disco, y en otro con esa misma idea podrías equivocarte."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Un programa sigue corriendo, pero su archivo se borró. ¿Desde dónde se lo puede leer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Desde `/proc/PID/exe`, mientras ese proceso siga",
+        "Desde `/proc/PID/exe`, también al reiniciar si anotaste el PID",
+        "Desde ningún lado: al borrar un archivo se borra su contenido"
+      ],
+      "correcta": 0,
+      "explicacion": "Desde `/proc/PID/exe`, y solo mientras el proceso viva. Borrar le sacó el nombre; el contenido se guarda mientras alguien lo use. Anotar el PID no lo conserva: después de reiniciar, ese número puede ser de otro proceso. Por eso el programa va entre lo primero que se junta."
+    }
+  ]
+}

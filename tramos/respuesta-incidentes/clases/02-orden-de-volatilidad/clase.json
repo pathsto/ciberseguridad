@@ -1,0 +1,161 @@
+{
+  "id": "respuesta-incidentes/02",
+  "titulo": "Lo que se pierde primero: orden de volatilidad",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Entrar a una máquina virtual Linux propia y correr comandos en su terminal, como en el tramo Arquitectura de computadoras y sistemas operativos. Quien no pueda usarla trabaja con salidas guardadas.",
+    "Saber qué es un proceso y que Linux le da un número. La clase lo recuerda en una frase.",
+    "No hace falta haber hecho otra clase de este tramo. Qué es un hash, qué es una bitácora y cómo se entra a la máquina virtual por SSH está explicado acá."
+  ],
+  "entender": [
+    "Por qué saber dónde vive un rastro no alcanza para saber si sobrevive a un reinicio.",
+    "Por qué dos guías proponen órdenes distintos, y cuándo una conexión va antes que la memoria.",
+    "Qué agrega al equipo el solo hecho de mirarlo, y qué se deja de ver si no se copia la memoria."
+  ],
+  "construir": {
+    "que": "Una tabla que predice qué sobrevive a un reinicio, y una carpeta fuera del equipo con cinco rastros, cada uno con su hora y su hash, entre ellos un programa que ya se había borrado.",
+    "comprobar": "Un programa compara el hash de tu copia con el que se guardó antes de borrar el original. Después reiniciá la máquina virtual y buscá los cinco rastros otra vez: si uno que creías a salvo no está, o uno que dabas por perdido sigue ahí, tu tabla estaba equivocada y tenés que poder decir por qué."
+  },
+  "objetivos": [
+    "Decidir, para cada rastro, dónde vive y si sobrevive a un reinicio, comprobando antes cómo está configurado el equipo.",
+    "Ordenar lo que se junta por lo que puede irse solo, lo que se pierde al reiniciar y lo que queda.",
+    "Explicar por qué las conexiones pueden ir antes que la memoria, y cuándo conviene otro orden.",
+    "Recuperar un programa borrado que sigue corriendo y comprobar la copia con su hash.",
+    "Separar lo que ya estaba en el equipo de lo que agregó la propia recolección."
+  ],
+  "minutos": 290,
+  "bibliografia": [
+    {
+      "ref": "rfc-3227",
+      "grupo": "base",
+      "para_que": "En inglés, los §§2.1 y 2.2. El orden de volatilidad más citado y qué conviene evitar. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "nist-forense",
+      "grupo": "base",
+      "para_que": "En inglés, los §§5.2.1 y 5.2.1.3. Otro orden, solo para lo volátil, y el motivo para empezar por las conexiones. También la parte 1."
+    },
+    {
+      "ref": "proc-exe-man",
+      "grupo": "base",
+      "para_que": "En inglés. Qué muestra `/proc/PID/exe` cuando el archivo del programa ya se borró."
+    },
+    {
+      "ref": "debian-tmp",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué `/tmp` vive en memoria en Debian 13, qué pasa en un equipo actualizado y cuándo se limpia."
+    },
+    {
+      "ref": "tmpfiles-man",
+      "grupo": "base",
+      "para_que": "En inglés, las letras `d`, `D` y `q`. Qué quiere decir la regla que vacía una carpeta al arrancar."
+    },
+    {
+      "ref": "journald-conf-man",
+      "grupo": "base",
+      "para_que": "En inglés, `Storage=` y `SyncIntervalSec=`. Dónde se guarda el registro y cuánto puede tardar en pasar al disco."
+    },
+    {
+      "ref": "mount-man",
+      "grupo": "base",
+      "para_que": "En inglés, `relatime` y `strictatime`. Cuándo una lectura cambia la fecha de acceso."
+    },
+    {
+      "ref": "guardia-seguridad",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Una guía de una empresa que propone apagar enseguida. Sirve para discutir qué gana y qué pierde ese orden."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La computadora de los préstamos (8 min)",
+      "texto": "Caso ficticio. En una biblioteca popular, la computadora de los préstamos está haciendo algo raro: el ventilador no para y en la lista de programas hay uno que nadie instaló. Son las 18:00 y Hilda ya tiene la mano en el botón de apagado. Dice que mañana la miran tranquilos. ¿Qué te gustaría mirar o copiar antes de que la apague? ¿En qué orden, y por qué ese? ¿Dónde guardarías lo que juntes? ¿Qué creés que va a seguir ahí mañana? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Qué se lleva el apagado (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Va a seguir ahí? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "En qué orden (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué va primero (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Mirar también cambia (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué se puede afirmar (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Antes de apagar la computadora de la grilla (175 min)",
+      "archivo": "practica.md",
+      "lab": "labs/02-orden-de-volatilidad",
+      "verifica": "labs/02-orden-de-volatilidad/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe para Marta (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación buscá el archivo y el renglón que la sostienen. Preguntate si dicen eso mismo o algo parecido, y si ese renglón lo escribió el equipo o quien estaba mirando."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

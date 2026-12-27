@@ -1,0 +1,32 @@
+{
+  "original": "443b364f33e2",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A suspicious machine is switched on. Someone suggests switching it off right now and studying the disk tomorrow, calmly. What is lost for sure?",
+      "opciones": [
+        "Nothing: once off it no longer changes, and the disk keeps what happened",
+        "The list of programs that were running and of open connections",
+        "The files that were saved today, because they are the newest"
+      ],
+      "explicacion": "What was in memory: what was running and who the machine was connected to at that moment. The first option is right that the disk stops changing, and forgets everything that was never on the disk. A file saved today survives a normal shutdown like any other. Switching off may be the right thing to do, but knowing what it costs."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. On a workshop's computer, `/tmp` is on the disk, and the configuration empties it every time it starts. There is a suspicious file there. Will it be there after a restart?",
+      "opciones": [
+        "Yes, because what is on the disk survives a restart",
+        "No, because `/tmp` always lives in the machine's memory",
+        "No, because it is emptied on start-up, even though it is on the disk"
+      ],
+      "explicacion": "No, because of the cleaning. Where it lives and whether it survives are two questions. The most likely mistake is to answer the second with the first. The option that says “always in memory” reaches the same “no” for a false reason: on this machine it is on the disk, and on another one the same idea could lead you to the wrong answer."
+    },
+    "c1-3": {
+      "enunciado": "A program is still running, but its file was deleted. Where can you read it from?",
+      "opciones": [
+        "From `/proc/PID/exe`, while that process goes on",
+        "From `/proc/PID/exe`, also after a restart if you noted the PID",
+        "From nowhere: deleting a file deletes its contents"
+      ],
+      "explicacion": "From `/proc/PID/exe`, and only while the process lives. Deleting took its name away; the contents are kept while someone is using them. Noting the PID doesn't preserve them: after a restart, that number may belong to another process. That is why the program is among the first things collected."
+    }
+  }
+}

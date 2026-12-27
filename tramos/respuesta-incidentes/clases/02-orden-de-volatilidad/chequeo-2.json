@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "¿Por qué el NIST pone las conexiones de red antes que el contenido de la memoria, si las dos se pierden al apagar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque las conexiones dicen más que la memoria sobre un ataque",
+        "Porque una conexión puede cerrarse aunque nadie apague nada",
+        "Porque las conexiones no están en la memoria del equipo"
+      ],
+      "correcta": 1,
+      "explicacion": "Porque puede irse sola: vence o la corta el otro lado. La primera opción no se puede decir en general, porque depende de qué se busca. La tercera es falsa: la lista de conexiones también vive en la memoria. El empate se rompe con la otra pregunta: qué puede desaparecer mientras mirás."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una ferretería hay un equipo encendido. Se quiere juntar: el registro, que está en el disco; las conexiones abiertas; y una nota en `/tmp`, que en ese equipo vive en memoria. ¿Qué orden conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Registro, conexiones y nota: el registro cuenta la historia completa",
+        "Nota, registro y conexiones: la nota es lo más corto de copiar",
+        "Conexiones, nota y registro: de lo que dura menos a lo que dura más"
+      ],
+      "correcta": 2,
+      "explicacion": "Conexiones, nota y registro. La conexión puede irse sola, la nota se pierde al reiniciar y el registro queda. La primera opción ordena por lo útil que parece cada cosa, y deja para el final lo que puede faltar cuando llegues. La segunda ordena por comodidad."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En un equipo, un programa sospechoso arranca, corre unos treinta segundos y termina, cada tanto. Otro programa tiene una conexión abierta desde hace tres días. Recién arrancó el primero. ¿Qué copiás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El programa que acaba de arrancar",
+        "La lista de conexiones",
+        "El registro, para saber cada cuánto arranca"
+      ],
+      "correcta": 0,
+      "explicacion": "El programa. La guía del NIST pone primero las conexiones porque suelen irse solas; acá lo que se va en treinta segundos es el proceso, y la conexión ya duró tres días. El criterio es qué puede desaparecer antes, no el número de renglón en una lista. El registro ayuda a entender, pero no se va a ir en ese rato."
+    }
+  ]
+}

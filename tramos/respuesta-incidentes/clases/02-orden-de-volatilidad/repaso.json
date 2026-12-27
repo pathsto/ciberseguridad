@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una imprenta, un mismo programa está abierto dos veces en la misma computadora. Alguien cierra una de las dos ventanas y ese proceso termina. ¿Qué queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "El otro proceso, y el archivo del programa en el disco",
+        "Nada: los dos comparten un solo proceso y terminan juntos",
+        "El archivo del programa; el otro proceso termina al faltarle el primero"
+      ],
+      "correcta": 0,
+      "explicacion": "Queda el otro, y el archivo. Como en la clase 4 de Arquitectura, el programa es un archivo y cada ejecución es un proceso aparte, con su propio número. El error más común es pensar que programa y proceso son lo mismo. Hoy la diferencia importa mucho: vas a ver qué pasa cuando falta el archivo y el proceso sigue."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Durante un incidente en una editorial, a las 9:00 alguien escribe en el chat «ya apago ese equipo». A las 9:30 nadie volvió a hablar del tema. ¿Qué se puede anotar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el equipo se apagó a las 9:00, y quién lo hizo",
+        "Que a las 9:00 se anunció, y que falta saber si se hizo",
+        "Que el equipo sigue encendido, porque nadie avisó que terminó"
+      ],
+      "correcta": 1,
+      "explicacion": "El anuncio y la pregunta. «Ya lo apago» dice lo que alguien piensa hacer. La primera opción lo toma como hecho; la tercera convierte el silencio en un dato. Si alguien da por apagado un equipo que sigue encendido, nadie va a juntar lo que todavía se podía leer."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El registro de un hotel dice que la cuenta `recepcion` entró a las 3:10. La usan cuatro personas. ¿Qué permite afirmar ese renglón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que una de las cuatro entró a las 3:10",
+        "Que entró alguien ajeno al hotel, por la hora",
+        "Que se entró con esa cuenta a las 3:10, según ese equipo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que se usó esa cuenta. Como en la clase 11 de Seguridad de sistemas, un registro nombra cuentas, no personas: pudo ser una de las cuatro o alguien que consiguió la clave. La segunda opción toma una hora rara como prueba. Hoy pasa algo parecido con las fechas: dicen que se leyó un archivo, no quién lo leyó."
+    }
+  ]
+}

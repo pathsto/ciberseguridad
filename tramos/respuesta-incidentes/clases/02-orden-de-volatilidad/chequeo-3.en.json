@@ -1,0 +1,32 @@
+{
+  "original": "a3e6f848f042",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At 10:05 you copied a suspicious note with `cat`. At 10:20 you look at its dates: last write, 9:40; last read, 10:05. What can you state?",
+      "opciones": [
+        "That someone opened it at 10:05, and you have to find out who",
+        "That nobody had read it between 9:40 and 10:05",
+        "That you read it at 10:05; about earlier reads, nothing"
+      ],
+      "explicacion": "That that read is yours. Only the last one is kept, so earlier ones can't be seen. The first option is the costliest mistake: it goes looking for whoever did what you did. The second takes data that was overwritten as if it said that nothing happened."
+    },
+    "c3-2": {
+      "enunciado": "You copied a suspicious program and noted the hash of the copy. Today you calculate it again and it matches. What does it show?",
+      "opciones": [
+        "That the copy has the same contents as when you noted it",
+        "That the program is harmless, because nobody modified it",
+        "That the machine showed you the real program"
+      ],
+      "explicacion": "That your copy hasn't changed. The hash compares contents: it doesn't say what a program does. It doesn't reach the machine either: if it showed you something else, you have stored that something else very carefully. They are three different questions, and the hash answers one."
+    },
+    "c3-3": {
+      "enunciado": "You look for a message in the log and the command answers “insufficient permissions”. What do you note?",
+      "opciones": [
+        "That the message isn't in the log",
+        "That it wasn't possible to look, and with which account it was tried",
+        "That someone deleted the log so that it can't be seen"
+      ],
+      "explicacion": "That it wasn't possible to look. To write “it isn't there” you need a command that was able to search. The third option adds a fact nobody saw: an ordinary account without permission to read the log is something normal."
+    }
+  }
+}
