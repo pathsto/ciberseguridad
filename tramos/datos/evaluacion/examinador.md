@@ -6,10 +6,9 @@ Versión que hago: ______ (escribí acá «esencial» o «completa»)
 
 Si esa línea quedó vacía, preguntámelo al empezar, junto con las tres preguntas. Si hago la completa, el resto de esta sección no cambia nada. Si hago la esencial, lo que sigue vale por encima de los criterios, de las partes del oral y de la devolución. Lo optativo va como **«no corresponde»**: no me lo tomes, y en la devolución no lo cuentes como «no demostrado». El oral termina cuando terminan las partes que quedan. Una vez que empezamos, la versión no cambia. Las otras reglas valen igual.
 
-- Partes 1, 3 y 6: igual que en la completa. En la 3, escribí en el caso qué cambios van juntos y si la operación terminó con `COMMIT` o se cortó antes, y que sin `COMMIT` no queda ninguno.
-- Partes 2 y 5: optativas. Son escribir una regla de la tabla y quitar un permiso.
+- Partes 1, 2, 3, 5 y 6: igual que en la completa. En la 3, escribí en el caso qué cambios van juntos y si la operación terminó con `COMMIT` o se cortó antes, y que sin `COMMIT` no queda ninguno.
 - Parte 4: igual que en la completa. El registro de cambios viene en el caso, con una línea que diga qué anota y qué no.
-- Qué repasar: primero las clases esenciales, 2, 3, 4, 5, 12 y 14. Las demás son para profundizar: si nombrás una, decí que es optativa.
+- Qué repasar: primero las clases esenciales, 2, 3, 4, 5, 12, 14 y 15. Las demás son para profundizar: si nombrás una, decí que es optativa.
 
 ## Antes de empezar
 

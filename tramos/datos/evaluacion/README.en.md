@@ -1,5 +1,5 @@
 ---
-original: 16f11c625099
+original: fd8be1bb2b51
 ---
 
 # Data and databases assessment
@@ -8,7 +8,7 @@ The pieces to check on your own what you learned in the stage's sixteen classes.
 
 | Piece | What it is | Who marks it |
 |---|---|---|
-| [`verdadero-falso.json`](verdadero-falso.json) | A bank of 72 true or false statements, with “I don't know” as an option. Each attempt draws 32, 4 from each criterion. It measures whether you recognize an idea, not whether you can use it. | The site, on its own |
+| [`verdadero-falso.json`](verdadero-falso.json) | A bank of 76 true or false statements, with “I don't know” as an option. Each attempt draws 32, 4 from each criterion. It measures whether you recognize an idea, not whether you can use it. | The site, on its own |
 | [`casos.md`](casos.md) | Two new cases, each with a variant for another day. Something went wrong in a small database, there are prepared tables, privileges and logs, and several people propose fixes. Six questions per case and two short ones from earlier stages. At the end, a fact to check your prediction. | You, with the checklist |
 | [`lista.md`](lista.md) | The rubric as boxes you can observe. Each box is ticked only if you copy next to it the sentence, calculation or statement of yours that shows it. | You |
 | [`examinador.md`](examinador.md) | **Optional.** A text to paste into the chat of your own AI assistant; it is written so that a free one is enough. It gives you an oral exam with a new case, asks follow-up questions and gives you feedback quoting you. It does not decide whether you passed. | Your assistant, as a suggestion |
@@ -28,18 +28,18 @@ It covers classes 1 to 16.
 
 ## The criteria
 
-The true or false test has **eight criteria, one for every two classes**, so the result tells you what to review:
+The true or false test has **eight criteria**, so the result tells you what to review:
 
 | Criterion | Prefix | Classes |
 |---|---|---|
-| Tables, keys and queries | `vf-cla` | 1 and 2 |
+| Tables, keys and queries | `vf-cla` | 1, 2 and 3 |
 | Missing data and joins | `vf-uni` | 3 and 4 |
-| Summarizing and changing data | `vf-cam` | 5 and 6 |
-| Design and constraints | `vf-dis` | 7, 8, 12 and 14 |
+| Summarizing and changing data | `vf-cam` | 5, 6, 12 and 14 |
+| Design and constraints | `vf-dis` | 3, 7, 8, 12 and 14 |
 | Transactions and two sessions | `vf-tra` | 9, 10, 12 and 14 |
 | Indexes and programs | `vf-pro` | 11 and 12 |
 | Privileges and backups | `vf-per` | 13 and 14 |
-| Logs and repairs | `vf-reg` | 15 and 16 |
+| Logs and repairs | `vf-reg` | 3, 14, 15 and 16 |
 
 The checklist and the cases use **six criteria**, all of them **essential**. They do not go by class, because when something fails nobody tells you which class it belongs to:
 
@@ -107,7 +107,7 @@ The lowest number applies when the ones you do not know are gathered in as few c
 
 **How the bank is written.**
 
-- 36 true statements and 36 false ones, half and half in each criterion.
+- 38 true statements and 38 false ones: in each criterion, half and half or one apart.
 - True and false statements are of similar length. None depends on a word like “always” or “never”, and there are true ones that say “proves”, “shows” or “enough”, and false ones that say “may” or “not enough”, so that they cannot be answered by their form.
 - The bank does not use the situations in [`casos.md`](casos.md).
 - Several statements take up an idea from the classes with different data: having done the self-assessments helps, and remembering their answers is not enough.

@@ -1,5 +1,5 @@
 ---
-original: 977aee0c86c7
+original: 83642bcb72bc
 ---
 # Copy, break and restore
 
@@ -123,7 +123,7 @@ Imagine you have to go back to `copia-1.db`.
 
 - Since Monday no cider has come in or gone out: between tanks and barrels there are **6000 litres**.
 - On Tuesday night 800 litres were moved from tank 1 to barrels 1 to 8. The program recorded it in a single transaction.
-- On Wednesday at 10:00, someone wanted to correct the apple variety of barrel 14 and forgot to say which one: every barrel ended up with the same. They noticed today, Thursday.
+- On Wednesday at 10:00, someone ran an `UPDATE` to correct the apple variety of barrel 14 and forgot the `WHERE`. The database gave no error: every barrel was left with the same one. They noticed today, Thursday.
 - Measurements are added every day, with an increasing `id`. They are never deleted or corrected.
 
 In `trabajo/sidreria/` there are today's database and three copies:

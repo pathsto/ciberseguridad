@@ -54,6 +54,7 @@ Hacé la cuenta con el cuaderno viejo. Los tres números están a la vista en es
 
 ## Lo que la cuenta no dice
 
+- **No se lee al revés.** Una regla «si pasa A, pasa B» no dice que, si pasó B, haya pasado A.
 - **No dice si la pareja es la correcta.** Si alguien une por una columna equivocada y cada préstamo encuentra justo una fila, la cuenta cierra igual. Para eso hay que mirar qué significa la condición y revisar algunas filas contra el papel.
 - **No arregla nada.** Existe `SELECT DISTINCT`, que saca del resultado las filas iguales. Usarlo para que la cuenta dé es esconder el síntoma: el préstamo 31 seguiría sin decir a cuál de los dos Bruno se le prestó.
 

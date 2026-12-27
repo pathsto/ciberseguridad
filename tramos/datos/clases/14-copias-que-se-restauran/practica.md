@@ -120,7 +120,7 @@ Hacé de cuenta que hay que volver a `copia-1.db`.
 
 - Desde el lunes no entró ni salió sidra: entre tanques y barricas hay **6000 litros**.
 - El martes a la noche se pasaron 800 litros del tanque 1 a las barricas 1 a 8. El programa lo anotó en una sola transacción.
-- El miércoles a las 10, alguien quiso corregir la variedad de manzana de la barrica 14 y se olvidó de decir cuál: quedaron todas las barricas con la misma. Lo notaron hoy, jueves.
+- El miércoles a las 10, alguien corrió un `UPDATE` para corregir la variedad de manzana de la barrica 14 y se olvidó del `WHERE`. La base no dio ningún error: quedaron todas las barricas con la misma. Lo notaron hoy, jueves.
 - Todos los días se agregan mediciones, con `id` creciente. Nunca se borran ni se corrigen.
 
 En `trabajo/sidreria/` están la base de hoy y tres copias:

@@ -2,6 +2,8 @@
 
 Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste de la clase 1 a la 16. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
 
+**Si hacés solo lo esencial:** elegí cualquiera de los dos pares, A y A2 o B y B2. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+
 **Se resuelven en papel.** Las tablas, los registros y las salidas están **preparados**: los escribimos para el caso y no salen de un servidor que hayamos usado. Están recortados. No hace falta abrir una terminal. Las bases son de PostgreSQL, con sus opciones por defecto.
 
 ## Cómo se usan
@@ -325,7 +327,7 @@ En la fábrica dicen:
 
 1. **Consultar.** ¿Por qué la consulta de Nora no trae nada? Escribí una que muestre los pedidos reservados sin entrega anotada, con el nombre del cliente y el tipo de fideo. ¿Cuántas filas tiene que dar, y cuáles? ¿Qué no se puede afirmar de ellas?
 2. **Poner una regla.** ¿Qué pasa con la regla de Otto? Escribí la que corresponde, una fila que acepta y otra que rechaza. ¿Qué hay que hacer antes de agregarla, con cuál de los dos pedidos y qué número de otra tabla cambia?
-3. **Todo o nada.** Quedan 4 kilos de `F3`. Dos copias del agente atienden a la vez los mensajes 9011 y 9012, de 3 kilos cada uno. La segunda llega al `UPDATE` antes de que la primera confirme. Contá paso a paso qué recibe cada una y qué queda guardado. ¿Con qué cuenta se ve que está mal? ¿Qué le falta al programa? Y si cortan a la primera justo antes de su `COMMIT`, ¿qué queda?
+3. **Todo o nada.** Quedan 4 kilos de `F3`. Dos copias del agente atienden a la vez los mensajes 9011 y 9012, de 3 kilos cada uno. La segunda llega al `UPDATE` antes de que la primera confirme. En PostgreSQL, el segundo `UPDATE` espera a que la primera termine y vuelve a mirar su condición. Contá paso a paso qué recibe cada una y qué queda guardado. ¿Con qué cuenta se ve que está mal? ¿Qué le falta al programa? Y si cortan a la primera justo antes de su `COMMIT`, ¿qué queda?
 4. **Reconstruir.** ¿Cuántos kilos tenía el 402 el martes a las 18:00, y quién lo dejó en 6? ¿Qué le contestás a Olga con el registro? Nora dice que el miércoles a las 11:00 bajó el 402 a 2, vio `UPDATE 1` y que el registro «se lo comió»: ¿qué pudo pasar?
 5. **Dar y quitar permisos.** ¿Qué cambia con lo de Pilar? Escribí lo que hace falta para llegar a lo previsto. ¿Qué deja de funcionar y qué no? Escribí un intento que tiene que fallar y uno que tiene que andar, con el rol y el código que esperás.
 6. **Recuperar.** A las 12:00 dejan bien el pedido repetido, la regla y los permisos. A las 15:00 anotan la entrega del 407. A las 16:00, por error, borran la tabla `entregas`. La última copia entera es de hoy a las 2:00, y nadie había cambiado nada desde anoche hasta las 12:00. Nora propone reemplazar la base en uso por esa copia. Antes de leer «Para comparar», escribí qué va a tener la copia al restaurarla en una base nueva: entregas, pedidos, `quedan` de `F1`, qué pasa si se carga otra vez el mensaje 9001 y si el agente ve teléfonos. ¿Qué harías?
@@ -424,7 +426,7 @@ En la organización dicen:
 3. **Todo o nada.** ¿Qué pudo quedar en la base de la venta `V4`? Con la base de las 10:00, ¿qué quedó, y qué dos datos lo muestran? ¿Qué hay que hacer antes de repetirla? ¿Qué cambiarías en el orden del programa, y qué problema queda igual?
 4. **Reconstruir.** ¿Cuántos minutos tenía la actuación 4 el jueves al mediodía? ¿Qué contestás a lo de Rita? ¿Qué cambiarías en el registro, y qué pasa con lo ya anotado?
 5. **Dar y quitar permisos.** ¿Qué deja de funcionar con lo de Quique y qué no? Dejá los permisos como están previstos. Escribí dos intentos que tienen que fallar y uno que tiene que andar, con el rol y el código que esperás.
-6. **Recuperar.** El viernes a las 11:00, `web` corrió `UPDATE actuaciones SET minutos = 30`, sin `WHERE`, y confirmó. Hay una copia de las 3:00 de ese día. Entre las 10:00 y las 11:00 no hubo otros cambios. Antes de leer «Para comparar», escribí qué minutos tiene cada actuación en la copia y cuáles va a mostrar el registro como valor anterior de ese `UPDATE`. ¿Con cuál recuperarías los minutos, y por qué? ¿Y si en vez de eso hubieran borrado la tabla con `DROP TABLE`?
+6. **Recuperar.** El viernes a las 11:00, `web` corrió `UPDATE actuaciones SET minutos = 30`, sin `WHERE`, y confirmó. Hay una copia de las 3:00 de ese día. Entre las 10:00 y las 11:00 no hubo otros cambios. El trigger anota cambios de filas, y no que se borre una tabla. Antes de leer «Para comparar», escribí qué minutos tiene cada actuación en la copia y cuáles va a mostrar el registro como valor anterior de ese `UPDATE`. ¿Con cuál recuperarías los minutos, y por qué? ¿Y si en vez de eso hubieran borrado la tabla con `DROP TABLE`?
 7. **De otros tramos.** Alguien dice: «El registro tiene un solo nombre, así que lo hizo una sola persona». ¿Qué dato haría falta para sostenerlo? Y: ¿qué muestra `print(total)` si `total` empieza en 0 y se le suma cada número de `[50, 70]` **dos** veces?
 
 ### Para comparar (B2)

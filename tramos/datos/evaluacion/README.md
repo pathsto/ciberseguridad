@@ -4,7 +4,7 @@ Las piezas para comprobar por tu cuenta lo que aprendiste en las dieciséis clas
 
 | Pieza | Qué es | Quién la marca |
 |---|---|---|
-| [`verdadero-falso.json`](verdadero-falso.json) | Un banco de 72 afirmaciones de verdadero o falso, con «No sé» como opción. Cada intento sortea 32, 4 de cada criterio. Mide si reconocés una idea, no si sabés usarla. | El sitio, solo |
+| [`verdadero-falso.json`](verdadero-falso.json) | Un banco de 76 afirmaciones de verdadero o falso, con «No sé» como opción. Cada intento sortea 32, 4 de cada criterio. Mide si reconocés una idea, no si sabés usarla. | El sitio, solo |
 | [`casos.md`](casos.md) | Dos casos nuevos, cada uno con una variante para otro día. En una base chica algo salió mal, hay tablas, permisos y registros preparados, y varias personas proponen arreglos. Seis preguntas por caso y dos cortas de tramos anteriores. Al final, un dato para comprobar tu predicción. | Vos, con la lista |
 | [`lista.md`](lista.md) | La rúbrica como casillas que se pueden observar. Cada casilla se marca solo si copiás al lado la frase, la cuenta o la instrucción tuya que la muestra. | Vos |
 | [`examinador.md`](examinador.md) | **Opcional.** Un texto para pegar en el chat de tu propio asistente de IA; está escrito para que alcance con uno gratuito. Te toma un oral con un caso nuevo, repregunta y te da una devolución con citas tuyas. No decide si aprobaste. | Tu asistente, como sugerencia |
@@ -24,18 +24,18 @@ Cubre las clases 1 a 16.
 
 ## Los criterios
 
-El examen de verdadero o falso tiene **ocho criterios, uno cada dos clases**, para que el resultado te diga qué repasar:
+El examen de verdadero o falso tiene **ocho criterios**, para que el resultado te diga qué repasar:
 
 | Criterio | Prefijo | Clases |
 |---|---|---|
-| Tablas, claves y consultas | `vf-cla` | 1 y 2 |
+| Tablas, claves y consultas | `vf-cla` | 1, 2 y 3 |
 | Datos que faltan y uniones | `vf-uni` | 3 y 4 |
-| Resumir y cambiar datos | `vf-cam` | 5 y 6 |
-| Diseño y restricciones | `vf-dis` | 7, 8, 12 y 14 |
+| Resumir y cambiar datos | `vf-cam` | 5, 6, 12 y 14 |
+| Diseño y restricciones | `vf-dis` | 3, 7, 8, 12 y 14 |
 | Transacciones y dos sesiones | `vf-tra` | 9, 10, 12 y 14 |
 | Índices y programas | `vf-pro` | 11 y 12 |
 | Permisos y copias | `vf-per` | 13 y 14 |
-| Registros y reparaciones | `vf-reg` | 15 y 16 |
+| Registros y reparaciones | `vf-reg` | 3, 14, 15 y 16 |
 
 La lista y los casos usan **seis criterios**, todos **esenciales**. No van por clase, porque cuando algo falla nadie te dice de qué clase es:
 
@@ -103,7 +103,7 @@ El número más bajo vale cuando las que no sabés están juntas en la menor can
 
 **Cómo está escrito el banco.**
 
-- 36 afirmaciones verdaderas y 36 falsas, mitad y mitad en cada criterio.
+- 38 afirmaciones verdaderas y 38 falsas: en cada criterio, mitad y mitad o una de diferencia.
 - Las verdaderas y las falsas tienen un largo parecido. Ninguna depende de una palabra como «siempre» o «nunca», y hay verdaderas que dicen «prueba», «muestra» o «alcanza», y falsas que dicen «puede» o «no alcanza», para que no se respondan por la forma.
 - El banco no usa las situaciones de [`casos.md`](casos.md).
 - Varias afirmaciones retoman una idea de las clases con otros datos: haber hecho las autoevaluaciones ayuda, y acordarse de sus respuestas no alcanza.

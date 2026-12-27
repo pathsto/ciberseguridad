@@ -18,7 +18,7 @@
     "comprobar": "Antes de escribir los scripts, hacé una tabla con lo que cada rol tiene que poder hacer y lo que tiene que fallar. Armá la base en una máquina limpia y probá cada fila conectándote con ese rol. Después, restaurá la copia en una base nueva y repetí las mismas pruebas. Si probás todo como superusuario, un permiso de más no se nota; si mirás solo que la restauración terminó, podés no ver que faltan roles o filas."
   },
   "objetivo": "Guardar datos en una base que rechace lo que no corresponde, consultarla sin perder ni repetir filas y mostrar con evidencia quién puede cambiar cada cosa, qué cambió y cómo se recupera.",
-  "objetivo_con_niveles": "Con las clases esenciales: consultar sin perder ni repetir filas, guardar desde un programa un cambio entero o no guardarlo, restaurar una copia y, en papel, escribir reglas que rechacen una fila y ajustar un permiso. Diseñar las tablas con sus restricciones, definir los roles y registrar quién cambió qué es para profundizar.",
+  "objetivo_con_niveles": "Con las clases esenciales: consultar sin perder ni repetir filas, guardar desde un programa un cambio entero o no guardarlo, restaurar una copia, reconstruir un valor con el registro de cambios y, en papel, escribir reglas que rechacen una fila y ajustar un permiso. Diseñar las tablas con sus restricciones y definir los roles es para profundizar.",
   "contenidos": [
     "Modelo relacional, claves y valores desconocidos",
     "SQL para consultar: filtros, uniones y resúmenes",
@@ -32,8 +32,8 @@
     "Registros de auditoría"
   ],
   "horas": 80,
-  "proyecto": "La base de datos de una organización ficticia que presta equipos y donde trabajan dos personas y un agente, en PostgreSQL y dentro de una máquina virtual propia. El agente se simula con un script que usa su propio rol: no hace falta un modelo de IA. La base tiene al menos cuatro tablas con sus restricciones; registra un préstamo entero o no lo registra, aunque dos sesiones pidan el mismo equipo a la vez; separa el rol dueño, el de la aplicación, el de lectura y el del agente, que puede consultar y cargar pedidos pero no aprobarlos ni ver datos de contacto; guarda un registro de cambios que la aplicación y el agente no pueden modificar, y tiene una copia restaurada en otra base. Todo se arma con scripts y con datos inventados. Publicá en un repositorio el diseño, los scripts, la tabla de lo que tiene que funcionar y lo que tiene que fallar para cada rol, y un informe con la evidencia de cada fila, sin contraseñas ni datos de personas reales. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Si hacés solo las clases esenciales, alcanza con consultar una base chica desde un programa y restaurar una copia; son optativos el diseño y las restricciones (clases 7 y 8), los préstamos simultáneos (9 y 10), los roles (13) y el registro de cambios (15). Al validar, escribí «esencial» en la primera línea del prompt. Lo validás vos, con la lista de abajo.",
-  "evaluacion_sin_ia": "Sin ayuda, sin conexión y varios días después de terminar el proyecto, sobre una copia restaurada de tu base. Tirá un dado hasta que salgan tres tareas distintas: 1) escribir una consulta nueva que una tres tablas y justificar cuántas filas tiene que dar; 2) agregar una regla y mostrar una fila que acepta y otra que rechaza; 3) cortar una operación por la mitad y demostrar que no quedó a medias; 4) quitarle un permiso a un rol y mostrar qué deja de funcionar y qué no; 5) borrar una tabla y recuperarla desde una copia; 6) reconstruir con el registro el valor que tenía una fila antes de un cambio. Antes de cada comando escribí qué esperás ver. Después contestá, en voz alta o por escrito, qué no demuestra cada resultado y dos preguntas de tramos anteriores. Te corregís vos: una tarea está lograda si hiciste lo que pide y se ve en el resultado. Si no coincide con lo que escribiste, explicá además la diferencia y comprobala con otra prueba. Si alguna no sale, repasá esa clase y volvé a intentarla otro día con otros datos.",
+  "proyecto": "La base de datos de una organización ficticia que presta equipos y donde trabajan dos personas y un agente, en PostgreSQL y dentro de una máquina virtual propia. El agente se simula con un script que usa su propio rol: no hace falta un modelo de IA. La base tiene al menos cuatro tablas con sus restricciones; registra un préstamo entero o no lo registra, aunque dos sesiones pidan el mismo equipo a la vez; separa el rol dueño, el de la aplicación, el de lectura y el del agente, que puede consultar y cargar pedidos pero no aprobarlos ni ver datos de contacto; guarda un registro de cambios que la aplicación y el agente no pueden modificar, y tiene una copia restaurada en otra base. Todo se arma con scripts y con datos inventados. Publicá en un repositorio el diseño, los scripts, la tabla de lo que tiene que funcionar y lo que tiene que fallar para cada rol, y un informe con la evidencia de cada fila, sin contraseñas ni datos de personas reales. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Si hacés solo las clases esenciales, alcanza con consultar una base chica, de tres tablas, desde un programa y restaurar una copia; son optativos el diseño y las restricciones (clases 7 y 8), los préstamos simultáneos (9 y 10), los roles (13) y el registro de cambios (15). La clase 15 es esencial y la evaluación la pide; lo optativo es sumar el registro a este proyecto. Al validar, escribí «esencial» en la primera línea del prompt. Lo validás vos, con la lista de abajo.",
+  "evaluacion_sin_ia": "Sin ayuda, sin conexión y varios días después de terminar el proyecto, sobre una copia restaurada de tu base. Tirá un dado hasta que salgan tres tareas distintas: 1) escribir una consulta nueva que una tres tablas y justificar cuántas filas tiene que dar; 2) agregar una regla y mostrar una fila que acepta y otra que rechaza; 3) cortar una operación por la mitad y demostrar que no quedó a medias; 4) quitarle un permiso a un rol y mostrar qué deja de funcionar y qué no; 5) borrar una tabla y recuperarla desde una copia; 6) reconstruir con el registro el valor que tenía una fila antes de un cambio. Si te toca una parte que tu proyecto no tiene, volvé a tirar. Antes de cada comando escribí qué esperás ver. Después contestá, en voz alta o por escrito, qué no demuestra cada resultado y dos preguntas de tramos anteriores. Te corregís vos: una tarea está lograda si hiciste lo que pide y se ve en el resultado. Si no coincide con lo que escribiste, explicá además la diferencia y comprobala con otra prueba. Si alguna no sale, repasá esa clase y volvé a intentarla otro día con otros datos.",
   "clases": [
     {
       "numero": 1,
@@ -136,7 +136,7 @@
     {
       "numero": 15,
       "titulo": "Registros de auditoría: quién cambió qué",
-      "nivel": "profundizar",
+      "nivel": "esencial",
       "practica": "Leer el ejemplo 41.4 de la documentación de PostgreSQL y «Event attributes» en la Logging Cheat Sheet de OWASP, los dos en inglés. En la máquina virtual propia, leer y crear el trigger y la función que da la clase, que registran cada cambio de una tabla: cuándo, qué rol, qué fila, el valor anterior y el nuevo, sin copiar datos sensibles. Comprobar que los roles de la aplicación y del agente no pueden modificar ese registro. Reconstruir el valor anterior de una fila y compararlo con una copia previa. Anotar qué no queda registrado: las lecturas, los intentos que terminan en ROLLBACK, lo que el dueño de la tabla le haga al propio registro y qué persona estaba detrás de un rol compartido. Sin la máquina virtual, la reconstrucción se hace con un registro guardado.",
       "carpeta": "15-registros-de-auditoria"
     },
@@ -207,14 +207,14 @@
       "aprueba": 26,
       "minimo_por_criterio": 2,
       "criterios": [
-        { "prefijo": "vf-cla", "nombre": "Tablas, claves y consultas", "clases": [1, 2] },
+        { "prefijo": "vf-cla", "nombre": "Tablas, claves y consultas", "clases": [1, 2, 3] },
         { "prefijo": "vf-uni", "nombre": "Datos que faltan y uniones", "clases": [3, 4] },
-        { "prefijo": "vf-cam", "nombre": "Resumir y cambiar datos", "clases": [5, 6] },
-        { "prefijo": "vf-dis", "nombre": "Diseño y restricciones", "clases": [7, 8, 12, 14] },
+        { "prefijo": "vf-cam", "nombre": "Resumir y cambiar datos", "clases": [5, 6, 12, 14] },
+        { "prefijo": "vf-dis", "nombre": "Diseño y restricciones", "clases": [3, 7, 8, 12, 14] },
         { "prefijo": "vf-tra", "nombre": "Transacciones y dos sesiones", "clases": [9, 10, 12, 14] },
         { "prefijo": "vf-pro", "nombre": "Índices y programas", "clases": [11, 12] },
         { "prefijo": "vf-per", "nombre": "Permisos y copias", "clases": [13, 14] },
-        { "prefijo": "vf-reg", "nombre": "Registros y reparaciones", "clases": [15, 16] }
+        { "prefijo": "vf-reg", "nombre": "Registros y reparaciones", "clases": [3, 14, 15, 16] }
       ]
     }
   }

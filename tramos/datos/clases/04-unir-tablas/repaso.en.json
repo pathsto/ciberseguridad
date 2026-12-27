@@ -1,5 +1,5 @@
 {
-  "original": "80895f6d9771",
+  "original": "b3ccef4f5071",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A building writes down who has each key: key 1, Marta; key 2, Raúl; key 2, Celia; key 3, Raúl. There are four keys, numbered 1 to 4. You want to use that list to answer “who has this key?” with a single name, for any of the four. What stops you?",
@@ -8,7 +8,7 @@
         "Key 2, which leads to two people, and key 4, which leads to nobody",
         "Only key 4: where there are two names, taking the first one is enough"
       ],
-      "explicacion": "Keys 2 and 4. A relation is a function if each element of the first set has exactly one image. Key 2 has two and key 4 has none. The first option looks at the wrong side: two keys leading to the same person doesn’t stop you from answering. The third picks a name for no reason: the list doesn’t say which one is right. Today you’ll see both faults inside a database: the one that leads to nobody is lost and the one that leads to two is repeated."
+      "explicacion": "Keys 2 and 4. A relation is a function when each element of the first set gets exactly one element of the second: here, one person for each key. Key 2 has two and key 4 has none. The first option looks at the wrong side: two keys leading to the same person doesn’t stop you from answering. The third picks a name for no reason: the list doesn’t say which one is right. Today you’ll see both faults inside a database: the one that leads to nobody is lost and the one that leads to two is repeated."
     },
     "rep-2": {
       "enunciado": "This Python program goes through two lists:\n\n```python\npedidos = [7, 7, 9, 5]\nclientes = [7, 9, 9]\ntotal = 0\nfor p in pedidos:\n    for c in clientes:\n        if p == c:\n            total = total + 1\nprint(total)\n```\n\nWhat does it show?",

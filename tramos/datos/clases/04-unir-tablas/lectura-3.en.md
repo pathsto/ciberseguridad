@@ -1,5 +1,5 @@
 ---
-original: 7d82689dba69
+original: cf0873eda3c7
 ---
 # Repeating nobody
 
@@ -57,6 +57,7 @@ Do the count for the old notebook. All three numbers are in view on this page.
 
 ## What the count doesn’t say
 
+- **It can’t be read backwards.** A rule “if A happens, B happens” does not say that, if B happened, A happened.
 - **It doesn’t say whether the match is the right one.** If someone joins on the wrong column and each loan happens to find exactly one row, the count still balances. For that you have to look at what the condition means and check a few rows against the paper.
 - **It doesn’t fix anything.** There is `SELECT DISTINCT`, which removes identical rows from the result. Using it to make the count work out is hiding the symptom: loan 31 would still not say which of the two Brunos it was made to.
 

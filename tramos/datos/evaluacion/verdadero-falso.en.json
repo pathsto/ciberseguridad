@@ -1,5 +1,5 @@
 {
-  "original": "41565dfdfcbc",
+  "original": "a35160f2a8a0",
   "preguntas": {
     "vf-cla-01": {
       "enunciado": "A table of canoes has the key `numero`. The fact that the database accepted a row with number 14 shows that the canoe exists.",
@@ -8,7 +8,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. The key only ensures that no other row has 14. Whether the canoe exists is for someone who went to look to say. Class 1."
+      "explicacion": "False. The key only ensures that no other row has 14. Whether the canoe exists is for someone who went to look to say. Class 3."
     },
     "vf-cla-02": {
       "enunciado": "With `WHERE zona = 'este' OR zona = 'oeste' AND rota = 'si'`, a canoe in the east (`este`) that is not broken (`rota`) comes out.",
@@ -26,7 +26,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. They are two true bookings that match in both columns: with that key, the second one would not get in. Class 1."
+      "explicacion": "True. They are two true bookings that match in both columns: with that key, the second one would not get in. Class 3."
     },
     "vf-cla-04": {
       "enunciado": "A query with `LIMIT 3` and no `ORDER BY` returned the same rows ten times. As long as the table does not change, it will return those three.",
@@ -62,7 +62,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. Two rows equal in all three columns would also be equal in the first two, and there are none of those. Class 1."
+      "explicacion": "True. Two rows equal in all three columns would also be equal in the first two, and there are none of those. Class 3."
     },
     "vf-cla-08": {
       "enunciado": "In a table of socks, `WHERE NOT (color = 'rojo' OR talle = 38)` lets through a red one in size 40, because it is not size 38.",
@@ -152,7 +152,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. They may have been another 4. To find out you have to look at which ones they are, for example with `RETURNING`. Class 6."
+      "explicacion": "False. They may have been another 4. To find out you have to look at which ones they are, for example with `RETURNING`. Class 14."
     },
     "vf-cam-02": {
       "enunciado": "On the same table, `COUNT(*)` gives 18 and `COUNT(patente)` gives 15. That tells you that 3 rows have no plate (`patente`).",
@@ -197,7 +197,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It is a valid statement and it changes every row. The database cannot know that the condition was missing. Class 6."
+      "explicacion": "False. It is a valid statement and it changes every row. The database cannot know that the condition was missing. Class 14."
     },
     "vf-cam-07": {
       "enunciado": "A column has `rojo`, `rojo` and `azul`. `COUNT(DISTINCT color)` gives 1, because only one colour is not repeated.",
@@ -215,7 +215,16 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. The statement was valid and there was nothing to change. That is why no error appears: you have to look at the count. Class 6."
+      "explicacion": "True. The statement was valid and there was nothing to change. That is why no error appears: you have to look at the count. Class 12."
+    },
+    "vf-cam-09": {
+      "enunciado": "In Python, an `UPDATE` inside a `with con:` block finds no rows. Since nothing changed, `with con` treats it as an error and runs `ROLLBACK`.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. There is no exception: the block ends normally and runs `COMMIT`. The program has to check `cursor.rowcount`. Class 12."
     },
     "vf-dis-01": {
       "enunciado": "A row with `NULL` in `edad` gets into a table that has `CHECK (edad >= 18)` and no other rule.",
@@ -224,7 +233,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. The comparison gives unknown, and `CHECK` rejects only what is false. If the age (`edad`) is required, `NOT NULL` is needed. Classes 3 and 8."
+      "explicacion": "True. The comparison gives unknown, and `CHECK` rejects only what is false. If the age (`edad`) is required, `NOT NULL` is needed. Class 3."
     },
     "vf-dis-02": {
       "enunciado": "A spreadsheet repeats the supplier's phone on every purchase. Correcting it in a single row leaves it with two phones for the same supplier.",
@@ -251,7 +260,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. Foreign keys have to be turned on in each connection with `PRAGMA foreign_keys = ON`. Otherwise, the number gets in. Class 8."
+      "explicacion": "False. Foreign keys have to be turned on in each connection with `PRAGMA foreign_keys = ON`. Otherwise, the number gets in. Class 12."
     },
     "vf-dis-05": {
       "enunciado": "“No course has more than 12 people enrolled” needs to count other rows, and a `CHECK` on the enrolments table is not made for that.",
@@ -260,7 +269,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. `CHECK` looks at the row coming in. The program takes care of that rule, inside a transaction, and a query checks it. Classes 3 and 8."
+      "explicacion": "True. `CHECK` looks at the row coming in. The program takes care of that rule, inside a transaction, and a query checks it. Class 3."
     },
     "vf-dis-06": {
       "enunciado": "A table has the key (boat, day) and the column `eslora`, the boat's length. It meets the second normal form, because there is one value per cell.",
@@ -287,7 +296,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. By default, two `NULL`s do not count as equal, in either SQLite or PostgreSQL. Both get in. Classes 3 and 8."
+      "explicacion": "False. By default, two `NULL`s do not count as equal, in either SQLite or PostgreSQL. Both get in. Class 3."
     },
     "vf-dis-09": {
       "enunciado": "A hotel restored its database into another one, and the rows are identical. Even so, the new database may accept a booking that the original would have rejected.",
@@ -307,6 +316,24 @@
       ],
       "explicacion": "False. The rule is in the database, and it is the database that rejects the change, whichever program it comes from. The program gets an error and decides what to show. Class 12."
     },
+    "vf-dis-11": {
+      "enunciado": "In Python, an `execute` tries to add a row that breaks one of the table's `CHECK` rules. It returns an empty list, and the program goes on to the next line.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It raises an exception, `sqlite3.IntegrityError`. If nothing catches it, the program stops there. Class 12."
+    },
+    "vf-dis-12": {
+      "enunciado": "A backup has been restored into a new database. Entering a correct row and seeing that it goes in isn't enough to know whether it kept one of the table's rules.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A correct row goes in even if the rule was lost. You read the definition and try a bad row, which has to be rejected. Class 14."
+    },
     "vf-tra-01": {
       "enunciado": "In PostgreSQL, a plain `SELECT` on a row that another session changed and has not committed waits until that session ends.",
       "opciones": [
@@ -323,7 +350,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. The error undoes only that statement and the transaction stays open. To save nothing, `ROLLBACK` is needed. Class 9."
+      "explicacion": "True. The error undoes only that statement and the transaction stays open. To save nothing, `ROLLBACK` is needed. Class 12."
     },
     "vf-tra-03": {
       "enunciado": "A program crashes after two `UPDATE`s and before the `COMMIT`. When the database is opened again, the first change is there and the second is missing.",
@@ -332,7 +359,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. Without `COMMIT`, neither of them stays. That is what putting them in the same transaction is for. Class 9."
+      "explicacion": "False. Without `COMMIT`, neither of them stays. That is what putting them in the same transaction is for. Class 12."
     },
     "vf-tra-04": {
       "enunciado": "One raffle ticket is left. Two tills run the same `UPDATE … WHERE id = 4 AND quedan > 0` at once. One changes a row and the other, none.",
@@ -350,7 +377,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. An `UPDATE` that finds no rows is not an error. The subtraction is saved and the points are lost, if the program does not look at the count. Class 9."
+      "explicacion": "False. An `UPDATE` that finds no rows is not an error. The subtraction is saved and the points are lost, if the program does not look at the count. Class 12."
     },
     "vf-tra-06": {
       "enunciado": "One session locks a row with `SELECT … FOR UPDATE`. Another can still read it with a plain `SELECT`, and decide using a value that is about to change.",
@@ -521,7 +548,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. Adding and reading are different permissions, and each one is granted separately. Classes 14 and 13."
+      "explicacion": "True. Adding and reading are different permissions, and each one is granted separately. Class 14."
     },
     "vf-per-03": {
       "enunciado": "To find out what the role `caja` can do, it is enough to run the attempts as `postgres`, which reaches every table.",
@@ -530,7 +557,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. `postgres` is a superuser and bypasses permissions. The attempts are made by logging in as `caja`. Classes 14 and 13."
+      "explicacion": "False. `postgres` is a superuser and bypasses permissions. The attempts are made by logging in as `caja`. Class 14."
     },
     "vf-per-04": {
       "enunciado": "For a `pg_dump` backup to bring back owners and permissions on a new server, the roles have to exist before restoring.",
@@ -548,7 +575,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. The attempt failed because of the name, before reaching the permission. It says nothing about what `visor` can read. Classes 14 and 13."
+      "explicacion": "True. The attempt failed because of the name, before reaching the permission. It says nothing about what `visor` can read. Class 14."
     },
     "vf-per-06": {
       "enunciado": "An SQLite database in use was copied with `cp`, and the copy opens with no warnings. That is enough to know it has everything that was committed.",
@@ -575,7 +602,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. `GRANT` adds and does not remove. To take away the one for changing you need `REVOKE UPDATE`. Classes 14 and 13."
+      "explicacion": "False. `GRANT` adds and does not remove. To take away the one for changing you need `REVOKE UPDATE`. Class 14."
     },
     "vf-reg-01": {
       "enunciado": "One entry says a price went from 30 to 45, and the next one for that same price, from 38 to 50. That tells you that a change is missing or that someone touched the log.",
@@ -593,7 +620,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It may be badly written and come out empty with any table. You test it on a copy that has a repeated payment on purpose. Class 16."
+      "explicacion": "False. It may be badly written and come out empty with any table. You test it on a copy that has a repeated payment on purpose. Class 3."
     },
     "vf-reg-03": {
       "enunciado": "A trigger records the changes to a table, and there is nothing about card 22. That tells you nobody read it.",
@@ -629,7 +656,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It tests what was taken away. You still have to run what that role needs for its work, which may have broken. Classes 14 and 16."
+      "explicacion": "False. It tests what was taken away. You still have to run what that role needs for its work, which may have broken. Class 14."
     },
     "vf-reg-07": {
       "enunciado": "With a trigger that records every change, not even the table's owner can change a row without it being recorded.",
@@ -647,7 +674,16 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. Both possibilities leave the same rows. Deleting one without finding out may remove a true payment. Classes 3 and 16."
+      "explicacion": "True. Both possibilities leave the same rows. Deleting one without finding out may remove a true payment. Class 3."
+    },
+    "vf-reg-10": {
+      "enunciado": "Yesterday a mistake changed a whole column. The backup from the day before is older than the mistake, and it's complete. Data is entered into that database every day. Replacing the database in use with it fixes the column, and loses other things that were fine.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Everything entered after the backup is lost. There's a better way: you restore it into a new database and bring back only that column. Class 14."
     }
   }
 }

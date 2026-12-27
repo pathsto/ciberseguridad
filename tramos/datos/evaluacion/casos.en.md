@@ -1,10 +1,12 @@
 ---
-original: 4580ac3bb545
+original: 29936f04cd91
 ---
 
 # Cases to validate yourself in Data and databases
 
 Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw from class 1 to 16. No case tells you which class applies. Choosing it is part of the work.
+
+**If you're doing only the essential classes:** choose either pair, A and A2 or B and B2. The parts marked “to go deeper” are optional and don't hold back any box.
 
 **They are solved on paper.** The tables, logs and outputs are **prepared**: we wrote them for the case and they do not come from a server we used. They are trimmed. You do not need to open a terminal. The databases are PostgreSQL, with its default options.
 
@@ -337,7 +339,7 @@ At the factory they say:
 
 1. **Query.** Why does Nora's query return nothing? Write one that shows the reserved orders with no delivery recorded, with the customer's name and the type of pasta. How many rows must it give, and which ones? What can you not claim about them?
 2. **Add a rule.** What is wrong with Otto's rule? Write the right one, a row it accepts and another it rejects. What has to be done before adding it, with which of the two orders, and which number in another table changes?
-3. **All or nothing.** There are 4 kilos of `F3` left. Two copies of the agent handle messages 9011 and 9012 at the same time, 3 kilos each. The second one reaches the `UPDATE` before the first commits. Tell step by step what each one gets and what is saved. Which calculation shows that it is wrong? What is the program missing? And if the first one is cut off just before its `COMMIT`, what is left?
+3. **All or nothing.** There are 4 kilos of `F3` left. Two copies of the agent handle messages 9011 and 9012 at the same time, 3 kilos each. The second one reaches the `UPDATE` before the first commits. In PostgreSQL, the second `UPDATE` waits for the first to finish and checks its condition again. Tell step by step what each one gets and what is saved. Which calculation shows that it is wrong? What is the program missing? And if the first one is cut off just before its `COMMIT`, what is left?
 4. **Reconstruct.** How many kilos did 402 have on Tuesday at 18:00, and who left it at 6? What do you answer Olga with the log? Nora says that on Wednesday at 11:00 she lowered 402 to 2, saw `UPDATE 1`, and that the log “swallowed it”: what may have happened?
 5. **Grant and revoke.** What does Pilar's change do? Write what is needed to get to what was intended. What stops working and what does not? Write one attempt that must fail and one that must work, with the role and the code you expect.
 6. **Recover.** At 12:00 they put the repeated order, the rule and the privileges right. At 15:00 they record the delivery of 407. At 16:00, by mistake, they delete the table `entregas`. The last full backup is from today at 2:00, and nobody had changed anything from last night until 12:00. Nora proposes replacing the database in use with that backup. Before reading “To compare”, write what the backup will have when you restore it into a new database: deliveries, orders, `quedan` for `F1`, what happens if message 9001 is entered again and whether the agent sees phone numbers. What would you do?
@@ -438,7 +440,7 @@ In the organization they say:
 3. **All or nothing.** What may have been left in the database of sale `V4`? With the 10:00 database, what was left, and which two facts show it? What has to be done before repeating it? What would you change in the program's order, and which problem stays the same?
 4. **Reconstruct.** How many minutes did performance 4 have on Thursday at noon? What do you answer Rita? What would you change in the log, and what happens with what is already recorded?
 5. **Grant and revoke.** What stops working with Quique's change and what does not? Leave the privileges as intended. Write two attempts that must fail and one that must work, with the role and the code you expect.
-6. **Recover.** On Friday at 11:00, `web` ran `UPDATE actuaciones SET minutos = 30`, with no `WHERE`, and committed. There is a backup from 3:00 that day. Between 10:00 and 11:00 there were no other changes. Before reading “To compare”, write how many minutes each performance has in the backup and which ones the log will show as the previous value of that `UPDATE`. Which one would you use to recover the minutes, and why? And if instead they had deleted the table with `DROP TABLE`?
+6. **Recover.** On Friday at 11:00, `web` ran `UPDATE actuaciones SET minutos = 30`, with no `WHERE`, and committed. There is a backup from 3:00 that day. Between 10:00 and 11:00 there were no other changes. The trigger records row changes, and not the dropping of a table. Before reading “To compare”, write how many minutes each performance has in the backup and which ones the log will show as the previous value of that `UPDATE`. Which one would you use to recover the minutes, and why? And if instead they had deleted the table with `DROP TABLE`?
 7. **From other stages.** Someone says: “The log has a single name, so a single person did it”. Which fact would be needed to support that? And: what does `print(total)` show if `total` starts at 0 and each number in `[50, 70]` is added to it **twice**?
 
 ### To compare (B2)
