@@ -1,0 +1,81 @@
+{
+  "original": "6fc4ef47d182",
+  "titulo": "Copying a model by asking questions",
+  "saber_antes": [
+    "Read and change a short program in Python: a function, a for and an if. Run a command in the terminal.",
+    "Know what a 95% interval says, as in class 2 of this stage. The class recalls it and the program does the calculation.",
+    "Know what someone who can only ask a model questions controls and sees, as in class 1 of this stage."
+  ],
+  "entender": [
+    "Why whoever can query a model can build a copy without touching the file.",
+    "Why giving less detail makes the copy more expensive and does not prevent it.",
+    "Why a limit per account cuts off legitimate uses and is got round by sharing out the queries."
+  ],
+  "construir": {
+    "que": "A measure, in Python, of how much a copy agrees with the original, and a table that says how many queries are enough with each type of answer and which detail each person gets.",
+    "comprobar": "Run the checker: it tests your function, builds the copies again and compares with your answers. As a reference, a copy that always answers “listo” (ready) agrees in 355 of 500 without asking anything. To see the limit, share out the same queries among several accounts: the copy comes out the same."
+  },
+  "objetivos": [
+    "Explain how a copy of a model is built with questions and answers, and what is lost with it.",
+    "Measure a copy's agreement on new cases, with a margin, against knowing nothing and with several sets of questions.",
+    "Compare how many queries are enough depending on the detail of the answer.",
+    "Decide which detail each person gets and which limit is set, with what each decision cuts off and what it does not prevent."
+  ],
+  "bibliografia": {
+    "aesia-guia11": {
+      "para_que": "In Spanish only. §4.4.1 gives what to control against extraction: what the system returns and who queries too much. It is read in part 1 of the practice; if you do not read Spanish, the class readings are enough."
+    },
+    "robar-modelos": {
+      "para_que": "In English, link only. §7 compares defenses and is read in part 1 of the practice. §§4.1.1 and 6.1 give the numbers of queries the second reading tells about."
+    },
+    "owasp-exchange-uso": {
+      "para_que": "In English. §2.4 and the controls give what the third reading says about limits, multiple accounts and signs. You do not need to read it for the practice."
+    },
+    "wilson-nist": {
+      "para_que": "In English. §7.2.4.1 gives the calculation for the intervals. You do not need to read it for this class: the program does it."
+    },
+    "nist-ataques-ia": {
+      "para_que": "In English, link only. §2.4.4, page 31, says what can be rebuilt from larger models. The end of §2.4.5, page 33, warns that limiting queries can be circumvented."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The model behind the page (6 min)",
+      "texto": "Fictional case. A network of toy libraries has a model that looks at five facts about a returned game and works out the probability that it needs checking. Other toy libraries pay a fee and query it on a page, which shows them that number with all its decimals. The model's file is well guarded and was not published. Someone in the network says: “As long as nobody gets into the server, the model is ours”. Could someone end up with something that answers almost the same without touching the file? How, and with how many questions: a few, hundreds or millions? What would you change on the page to protect it, and who would be bothered by that change? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Every answer is a fact about the model (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What gets out through the page? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "With less detail, more questions (10 min)"
+    },
+    "chequeo-2": {
+      "titulo": "How similar is the copy? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What to answer, to whom and how many times (10 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What can be promised? (5 min)"
+    },
+    "practica": {
+      "titulo": "Six questions and a copy (135 min)"
+    },
+    "error": {
+      "titulo": "The travelling box service (17 min)",
+      "pista": "For each number, ask yourself what it was compared against and with how many queries. For each promise, whom the limit is counted for."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (14 min)"
+    }
+  }
+}

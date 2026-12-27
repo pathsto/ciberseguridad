@@ -1,0 +1,145 @@
+{
+  "id": "seguridad-modelos/12",
+  "titulo": "Copiar un modelo a fuerza de preguntas",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y cambiar un programa corto en Python: una función, un for y un if. Correr un comando en la terminal.",
+    "Saber qué dice un intervalo del 95 %, como en la clase 2 de este tramo. La clase lo recuerda y el programa hace la cuenta.",
+    "Saber qué controla y qué ve quien solo puede hacerle preguntas a un modelo, como en la clase 1 de este tramo."
+  ],
+  "entender": [
+    "Por qué quien puede consultar un modelo puede armar una copia sin tocar el archivo.",
+    "Por qué dar menos detalle encarece la copia y no la impide.",
+    "Por qué un límite por cuenta corta usos legítimos y se esquiva repartiendo las consultas."
+  ],
+  "construir": {
+    "que": "Una medida, en Python, de cuánto coincide una copia con el original, y una tabla que dice cuántas consultas alcanzan con cada tipo de respuesta y qué detalle recibe cada persona.",
+    "comprobar": "Corré el verificador: prueba tu función, vuelve a armar las copias y compara con tus respuestas. Como referencia, una copia que siempre contesta «listo» coincide en 355 de 500 sin preguntar nada. Para ver el límite, repartí las mismas consultas entre varias cuentas: la copia sale igual."
+  },
+  "objetivos": [
+    "Explicar cómo se arma una copia de un modelo con preguntas y respuestas, y qué se pierde con ella.",
+    "Medir la coincidencia de una copia en casos nuevos, con margen, contra no saber nada y con varias tandas de preguntas.",
+    "Comparar cuántas consultas alcanzan según el detalle de la respuesta.",
+    "Decidir qué detalle recibe cada persona y qué límite se pone, con lo que cada decisión corta y lo que no evita."
+  ],
+  "minutos": 244,
+  "bibliografia": [
+    {
+      "ref": "aesia-guia11",
+      "grupo": "base",
+      "para_que": "En español. Del §4.4.1 sale qué controlar frente a la extracción: lo que el sistema devuelve y quién consulta demasiado. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "robar-modelos",
+      "grupo": "base",
+      "para_que": "En inglés, solo enlace. El §7 compara defensas y se lee en la parte 1 de la práctica. De los §§4.1.1 y 6.1 salen las cantidades de consultas que cuenta la segunda lectura."
+    },
+    {
+      "ref": "owasp-exchange-uso",
+      "grupo": "base",
+      "para_que": "En inglés. De §2.4 y de los controles sale lo que la tercera lectura dice de los límites, las cuentas múltiples y las señales. No hace falta leerla para la práctica."
+    },
+    {
+      "ref": "wilson-nist",
+      "grupo": "base",
+      "para_que": "En inglés. De §7.2.4.1 sale la cuenta de los intervalos. No hace falta leerla para esta clase: el programa la hace."
+    },
+    {
+      "ref": "nist-ataques-ia",
+      "grupo": "profundizar",
+      "para_que": "En inglés, solo enlace. El §2.4.4, página 31, dice qué se puede reconstruir de modelos más grandes. El final del §2.4.5, página 33, avisa que limitar consultas se puede esquivar."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El modelo detrás de la página (6 min)",
+      "texto": "Caso ficticio. Una red de ludotecas tiene un modelo que mira cinco datos de un juego devuelto y calcula la probabilidad de que haya que revisarlo. Otras ludotecas pagan una cuota y lo consultan en una página, que les muestra ese número con todos sus decimales. El archivo del modelo está bien guardado y no se publicó. Alguien de la red dice: «Mientras nadie entre al servidor, el modelo es nuestro». ¿Podría alguien quedarse con algo que conteste casi igual sin tocar el archivo? ¿Cómo, y con cuántas preguntas: unas pocas, cientos o millones? ¿Qué cambiarías en la página para cuidarlo, y a quién le molestaría ese cambio? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Cada respuesta es un dato sobre el modelo (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué sale por la página? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Con menos detalle, más preguntas (10 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Cuánto se parece la copia? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Qué se contesta, a quién y cuántas veces (10 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Qué se puede prometer? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/12-copiar-un-modelo",
+      "verifica": "labs/12-copiar-un-modelo/check.sh",
+      "titulo": "Seis preguntas y una copia (135 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El servicio de la caja viajera (17 min)",
+      "pista": "Para cada número, preguntate contra qué se comparó y con cuántas consultas. Para cada promesa, a quién se le cuenta el límite."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (14 min)"
+    }
+  ]
+}

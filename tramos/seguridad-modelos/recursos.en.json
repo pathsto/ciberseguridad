@@ -3,7 +3,7 @@
   "recursos": {
     "nist-ataques-ia": {
       "titulo": "NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations",
-      "por_que": "Classes 1, 3, 9 and 11. Read: §§2.1.2 to 2.1.4, 2.3.1 to 2.3.3 and 2.4.2. It is the source that names and orders the attacks in the stage, and says what limits each defense has. It dates from March 2025."
+      "por_que": "Classes 1, 3, 9, 11 and 12. Read: §§2.1.2 to 2.1.4, 2.3.1 to 2.3.3, 2.4.2, 2.4.4 and the end of 2.4.5. It is the source that names and orders the attacks in the stage, and says what limits each defense has. It dates from March 2025."
     },
     "aesia-guia11": {
       "titulo": "AESIA Guide 11, Cybersecurity, version 2.0 (in Spanish)",
@@ -11,7 +11,7 @@
     },
     "wilson-nist": {
       "titulo": "e-Handbook of Statistical Methods, §7.2.4.1, “Confidence intervals”",
-      "por_que": "Classes 2, 3, 4, 5, 8, 9, 10, 11 and 13. Read: §7.2.4.1. Gives the Wilson formula for a proportion, which also works with few failures and never goes below zero."
+      "por_que": "Classes 2, 3, 4, 5, 8, 9, 10, 11, 12 and 13. Read: §7.2.4.1. Gives the Wilson formula for a proportion, which also works with few failures and never goes below zero."
     },
     "badnets": {
       "titulo": "BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain",
@@ -79,11 +79,11 @@
     },
     "robar-modelos": {
       "titulo": "Stealing Machine Learning Models via Prediction APIs",
-      "por_que": "Class 12. Read: §7. Compares defensive measures: rounding or removing the confidence means more queries are needed, but does not prevent the copy. Link only."
+      "por_que": "Class 12. Read: §§4.1.1, 6.1 and 7. Compares defensive measures: rounding or removing the confidence means more queries are needed, but does not prevent the copy. Link only."
     },
     "owasp-exchange-uso": {
       "titulo": "AI Exchange, 2. Input threats",
-      "por_que": "Classes 11, 12 and 13, to go further. Read: §§2.3.2 and 2.4, and the controls MONITOR USE, RATE LIMIT and OBSCURE CONFIDENCE. Gives the controls for a model that is already answering queries, with the risk that remains in each."
+      "por_que": "Class 12, and to go further in classes 11 and 13. Read: §§2.3.2 and 2.4, and the controls MONITOR USE, RATE LIMIT, MODEL ACCESS CONTROL, UNWANTED INPUT SERIES HANDLING and OBSCURE CONFIDENCE. Gives the controls for a model that is already answering queries, with the risk that remains in each."
     },
     "owasp-exchange-desarrollo": {
       "titulo": "AI Exchange, 3. Development-time threats",

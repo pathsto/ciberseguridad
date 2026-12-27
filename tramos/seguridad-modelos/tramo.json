@@ -106,6 +106,7 @@
     {
       "numero": 12,
       "titulo": "Copiar un modelo a fuerza de preguntas",
+      "carpeta": "12-copiar-un-modelo",
       "practica": "Qué se aprende: quien puede consultar un modelo puede juntar preguntas y respuestas y armar una copia, la extracción del modelo (model extraction); dar menos detalle encarece la copia, no la impide. Leer en inglés §7 de «Stealing Machine Learning Models via Prediction APIs» y, en español, la parte sobre extracción de modelos en §4.4.1 de la Guía 11 de la AESIA. Trabajar con un modelo propio de cinco entradas que corre en el mismo programa, sin servidor ni red. Armar la copia con las probabilidades completas, con dos decimales, con uno y solo con la categoría, y contar cuántas consultas hacen falta para que coincida con el original en casos nuevos. Después, del lado de quien defiende: poner un límite de consultas por cuenta y ver qué uso legítimo corta y qué pasa si las consultas se reparten entre varias cuentas. Resultado: una tabla con consultas y coincidencia para cada tipo de respuesta, y qué detalle necesita de verdad cada persona que usa el modelo. Se apoya en la clase 2 para los márgenes."
     },
     {
