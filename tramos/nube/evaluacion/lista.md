@@ -24,7 +24,7 @@ No se suma por estilo, largo ni fluidez.
 Logrado:
 
 - [ ] Escribí los ocho resultados antes de comparar, y seis o más coinciden. <!-- c01 -->
-- [ ] En cada pedido permitido o prohibido nombré la línea o la lista que lo decide. Si no se podía evaluar, dije qué lo frenó. <!-- c02 -->
+- [ ] En cada pedido permitido o prohibido que acerté, nombré la línea o la lista que lo decide. Si no se podía evaluar, dije qué lo frenó. <!-- c02 -->
 - [ ] En los dos pedidos rechazados, dije en cuál alcanza con sumar un `Allow` y en cuál no, y por qué. <!-- c03 -->
 - [ ] En cada diferencia con los datos, escribí qué línea leí mal. Si no hubo ninguna, lo anoté. <!-- c04 -->
 

@@ -1,5 +1,5 @@
 ---
-original: ca526818f5ac
+original: 2d13fac4b148
 ---
 
 # Checklist for Cloud and container security
@@ -28,7 +28,7 @@ Style, length and fluency earn nothing.
 Achieved:
 
 - [ ] I wrote the eight results before comparing, and six or more match. <!-- c01 -->
-- [ ] For each request that was allowed or forbidden I named the line or the list that decides it. If it could not be evaluated, I said what stopped it. <!-- c02 -->
+- [ ] For each request I got right that was allowed or forbidden, I named the line or the list that decides it. If it could not be evaluated, I said what stopped it. <!-- c02 -->
 - [ ] For the two rejected requests, I said in which one adding an `Allow` is enough and in which it is not, and why. <!-- c03 -->
 - [ ] For each difference from the data, I wrote which line I misread. If there was none, I wrote that down. <!-- c04 -->
 
