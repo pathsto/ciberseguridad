@@ -1,0 +1,29 @@
+{
+  "Name": "camaras",
+  "User": "10001:10001",
+  "Binds": [
+    "/srv/teatro/videos:/videos"
+  ],
+  "NetworkMode": "red-camaras",
+  "Privileged": false,
+  "CapAdd": [],
+  "CapDrop": [
+    "ALL"
+  ],
+  "SecurityOpt": [
+    "no-new-privileges"
+  ],
+  "ReadonlyRootfs": true,
+  "Tmpfs": {
+    "/tmp": "size=16m"
+  },
+  "Memory": 134217728,
+  "PidsLimit": 50,
+  "Devices": [
+    {
+      "PathOnHost": "/dev/video0",
+      "PathInContainer": "/dev/video0",
+      "CgroupPermissions": "rwm"
+    }
+  ]
+}
