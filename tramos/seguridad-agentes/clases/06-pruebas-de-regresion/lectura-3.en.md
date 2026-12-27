@@ -1,5 +1,5 @@
 ---
-original: a0ea986a5b33
+original: a8c97f7d4f05
 ---
 # The attacker moves later
 
@@ -11,7 +11,7 @@ Go back to the club. Version B has a zero. Against what? Against ten messages wr
 
 An attacker has no reason to use those ten. They can look at what gets stopped and write another one. An attack made after getting to know the defence is called an **adaptive attack**.
 
-A research group tested twelve recent defences against jailbreaks and prompt injection. Most had reported almost zero successful attacks. With attacks adapted to each one, the authors went above 90% successful on most of them. They were defences that depend on the model or on a detector, not permissions placed in a program. From there they draw two lessons that hold for any test set:
+A research group tested twelve recent defences against jailbreaks (messages someone uses to get the model to skip its rules) and prompt injection. Most had reported almost zero successful attacks. With attacks adapted to each one, the authors went above 90% successful on most of them. They were defences that depend on the model or on a detector, not permissions placed in a program. From there they draw two lessons that hold for any test set:
 
 - A small, fixed list can mislead. It's easy to fit the defence to exactly those cases, without meaning to.
 - Testing can show that a defence is broken. It can't prove that it's solid.

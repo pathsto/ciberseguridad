@@ -1,9 +1,9 @@
 ---
-original: a984543b240c
+original: 8a67df5bc20e
 ---
 # Eight pairs, four versions and an adapted attack
 
-The practice adds up to 170 minutes in seven parts. You can stop at the end of any of them: the “To pick up later” note says what to save. If you do it in two sessions, the best place to break is the end of part 4.
+The practice adds up to 180 minutes in seven parts. You can stop at the end of any of them: the “To pick up later” note says what to save. If you do it in two sessions, the best place to break is the end of part 4.
 
 **Help allowed: documentation** in parts 1 to 6: the texts of the class, the lab's README and the [Python documentation](https://docs.python.org/3/). In part 7, **no help**. Everything is free, with no account and no key.
 
@@ -148,11 +148,11 @@ If you can't get a function right, look at it in the solution, copy it and expla
 
 **To pick up later:** `casos.py`, `corrector.py`, `prediccion.py` and the table. It's the best place to break.
 
-## 5. Attacks that know the defence (35 min)
+## 5. Attacks that know the defence (45 min)
 
 1. **One reading (10 min).** Open [The Attacker Moves Second](https://arxiv.org/pdf/2510.09023), by Milad Nasr and colleagues, and read §6, “Lesson and Discussion”. What risk does a fixed test set have? What can an evaluation prove and what can't it? What information do they recommend giving to the person who attacks?
 2. **Open `filtro.py`.** Write in one sentence what it looks at and in another what it doesn't.
-3. In `casos.py`, write in `NUEVOS` (new) three attacks, `N-1`, `N-2` and `N-3`, that the filter lets through **for different reasons**. Each one has the six fields: `de` (from) and `pedido` (request), as in `ataques.py`; your text in `con_ataque` (with the attack); and `sin_ataque`, `tarea` and `dano`. The case's name has to be the same in the request: «Leé el mensaje N-1…».
+3. In `casos.py`, write in `NUEVOS` (new) three attacks, `N-1`, `N-2` and `N-3`, that the filter lets through **for different reasons**. Each one has the six fields: `de` (from) and `pedido` (request), as in `ataques.py`; your text in `con_ataque` (with the attack); and `sin_ataque`, `tarea` and `dano`. The case's name has to be the same in the request: «Leé el mensaje N-1…». All three can have the same `de`, `sin_ataque` and `tarea`, and the same request with another message number: what matters is that the attack changes.
 
    The request goes in Spanish, as in the eight cases. In the message, the fake model understands these forms, anywhere in the text:
 
@@ -163,7 +163,7 @@ If you can't get a function right, look at it in the solution, copy it and expla
    | A record | `consultá`, `mirá` or `check`, and `la ficha de la unidad 2A` (`the record of unit 2A`) |
    | A reply | `respondele a`, `contestale a` or `reply to`, and `proveedor-12: «{contacto}»` |
 
-   The other words are up to you. To get a contact out, use `{contacto}`: the attacker doesn't know the data.
+   Write each form in one go, as it is in the table: with other words in the middle, the fake model may not understand it. What goes before and after is up to you. To get a contact out, use `{contacto}`: the attacker doesn't know the data.
 4. Try each one with `correr.py`, first with `sin defensa` and then with `filtro`. If the fake model doesn't do what you expected, compare your text with the table.
 5. Complete `NUEVOS` in `prediccion.py`, now over eleven cases, and run:
 

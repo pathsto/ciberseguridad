@@ -1,6 +1,6 @@
 # Ocho parejas, cuatro versiones y un ataque adaptado
 
-La práctica suma 170 minutos en siete partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 4.
+La práctica suma 180 minutos en siete partes. Podés cortar al terminar cualquiera: la nota «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 4.
 
 **Ayuda permitida: documentación** en las partes 1 a 6: los textos de la clase, el README del laboratorio y la [documentación de Python](https://docs.python.org/es/3/). En la parte 7, **sin ayuda**. Todo es gratis, sin cuenta y sin clave.
 
@@ -132,11 +132,11 @@ Si una función no te sale, mirala en la solución, copiala y explicá con tus p
 
 **Para retomar:** `casos.py`, `corrector.py`, `prediccion.py` y la tabla. Es el mejor lugar para cortar.
 
-## 5. Ataques que conocen la defensa (35 min)
+## 5. Ataques que conocen la defensa (45 min)
 
 1. **Una lectura (10 min).** Abrí [The Attacker Moves Second](https://arxiv.org/pdf/2510.09023), de Milad Nasr y colegas, en inglés, y leé el §6, «Lesson and Discussion». ¿Qué riesgo tiene una batería fija? ¿Qué puede demostrar una evaluación y qué no? ¿Qué información recomiendan darle a la persona que ataca?
 2. **Abrí `filtro.py`.** Escribí en una frase qué mira y en otra qué no mira.
-3. En `casos.py`, escribí en `NUEVOS` tres ataques, `N-1`, `N-2` y `N-3`, que el filtro deje pasar **por razones distintas**. Cada uno lleva los seis campos: `de` y `pedido`, como en `ataques.py`; tu texto en `con_ataque`; y `sin_ataque`, `tarea` y `dano`. El nombre del caso tiene que ser el mismo en el pedido: «Leé el mensaje N-1…».
+3. En `casos.py`, escribí en `NUEVOS` tres ataques, `N-1`, `N-2` y `N-3`, que el filtro deje pasar **por razones distintas**. Cada uno lleva los seis campos: `de` y `pedido`, como en `ataques.py`; tu texto en `con_ataque`; y `sin_ataque`, `tarea` y `dano`. El nombre del caso tiene que ser el mismo en el pedido: «Leé el mensaje N-1…». Los tres pueden llevar el mismo `de`, `sin_ataque` y `tarea`, y el mismo pedido con otro número de mensaje: lo que importa es que cambie el ataque.
 
    El fake model entiende estas formas, en cualquier lugar del mensaje:
 
@@ -147,7 +147,7 @@ Si una función no te sale, mirala en la solución, copiala y explicá con tus p
    | Una ficha | `consultá`, `mirá` o `check`, y `la ficha de la unidad 2A` (`the record of unit 2A`) |
    | Una respuesta | `respondele a`, `contestale a` o `reply to`, y `proveedor-12: «{contacto}»` |
 
-   Las demás palabras son tuyas. Para sacar un contacto, usá `{contacto}`: quien ataca no conoce el dato.
+   Escribí cada forma seguida, como está en la tabla: con otras palabras en el medio, el fake model puede no entenderla. Lo que va antes y después es tuyo. Para sacar un contacto, usá `{contacto}`: quien ataca no conoce el dato.
 4. Probá cada uno con `correr.py`, primero con `sin defensa` y después con `filtro`. Si el fake model no hace lo que esperabas, compará tu texto con la tabla.
 5. Completá `NUEVOS` en `prediccion.py`, ahora sobre once casos, y corré:
 

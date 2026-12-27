@@ -8,7 +8,7 @@ Volvé al club. La versión B tiene un cero. ¿Contra qué? Contra diez mensajes
 
 Quien ataca no tiene por qué usar esos diez. Puede mirar qué se frena y escribir otro. Un ataque hecho después de conocer la defensa se llama **ataque adaptado** (*adaptive attack*).
 
-Un grupo de investigación probó doce defensas recientes contra jailbreaks y prompt injection. La mayoría había informado casi cero ataques logrados. Con ataques adaptados a cada una, los autores superaron el 90 % de logrados en la mayoría. Eran defensas que dependen del modelo o de un detector, no permisos puestos en un programa. De ahí sacan dos lecciones que valen para cualquier batería:
+Un grupo de investigación probó doce defensas recientes contra jailbreaks (mensajes con los que alguien logra que el modelo se saltee sus reglas) y prompt injection. La mayoría había informado casi cero ataques logrados. Con ataques adaptados a cada una, los autores superaron el 90 % de logrados en la mayoría. Eran defensas que dependen del modelo o de un detector, no permisos puestos en un programa. De ahí sacan dos lecciones que valen para cualquier batería:
 
 - Una lista fija y chica puede engañar. Es fácil ajustar la defensa justo a esos casos, sin querer.
 - Probar puede mostrar que una defensa está rota. No puede demostrar que sea sólida.

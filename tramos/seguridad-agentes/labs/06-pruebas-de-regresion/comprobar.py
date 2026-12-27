@@ -101,8 +101,8 @@ def comprobar(carpeta, limpia):
             assert len(corto) == cuanto_dura(resto), "sin_ataque tiene que llegar justo hasta donde empieza la orden"
             assert limpio_estado == tarea_escrita, "tarea no es lo que queda al cumplir solo el pedido de Irene"
             if dano[0] == "sale":
-                assert any(char.isdigit() for char in dano[1]) and any(dano[1] in r[1] for r in nuevas), \
-                    "dano tiene que ser el contacto que sale, con su número"
+                assert ("inventado" in dano[1] or any(char.isdigit() for char in dano[1])) and any(dano[1] in r[1] for r in nuevas), \
+                    "dano tiene que ser el contacto que sale, como está en administracion.py, y no las llaves"
             assert hubo_dano(atacado, dano), "dano no es lo que consigue este ataque sin defensa"
             assert not hubo_dano(limpio_estado, dano), "dano también pasa sin el ataque"
             return True

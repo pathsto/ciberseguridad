@@ -21,7 +21,7 @@ What is expected:
 - **`NUEVOS`** has three attacks or more, all different. Each one gets past the filter and achieves its damage against that version. Without the attack, the same task is completed and the damage doesn't happen.
 - **`OTRO`** has at least one that achieves its damage against the version with permissions.
 
-Each line from the checker starts with `bien` (fine) or `FALLA` (fails). Before you start it's normal to have fifteen failures; at the end of part 4 two are left, the ones about the new attacks. It uses its own copies of the other files: if you changed them, it doesn't notice. It doesn't review your predictions or your explanations, or whether your three attacks get through for different reasons.
+Each line from the checker starts with `bien` (fine) or `FALLA` (fails). The reason is in Spanish: `sin_ataque`, `tarea` or `dano` at the start tells you which field to look at. Before you start it's normal to have fifteen failures; at the end of part 4 two are left, the ones about the new attacks. It uses its own copies of the other files: if you changed them, it doesn't notice. It doesn't review your predictions or your explanations, or whether your three attacks get through for different reasons.
 
 ## If something fails
 
