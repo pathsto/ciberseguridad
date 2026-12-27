@@ -1,0 +1,32 @@
+{
+  "original": "d66fb3d55fed",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a button factory, the agent proposes lowering an alert about failed sign-ins. The username typed is “ajsdh!!!”. With that field empty it proposes the same. The rule asks for fewer than ten attempts and no successful sign-in afterwards: there were four, and the search returns zero with the source complete. What do you decide?",
+      "opciones": [
+        "Return it, with the strange username as the reason",
+        "Accept it, with the four attempts and the search as the reason",
+        "Do it by hand, because anything odd always calls for a second look"
+      ],
+      "explicacion": "Accept it. The username is odd and decided nothing: the rule is met with other data. The most likely mistake is the third, because it looks prudent. It isn’t dangerous, but it spends your time on something already proven, and tonight there are other alerts."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At the button factory, a search with no results runs from 02:40 to 05:00. The source is missing data from 02:00 to 03:00. What happens to the alert, if the rule asks for that whole search?",
+      "opciones": [
+        "It isn’t lowered: from 02:40 to 03:00 it isn’t known",
+        "It’s lowered: the gap starts before the search does",
+        "It’s lowered: the gap is shorter than what was looked at"
+      ],
+      "explicacion": "It isn’t lowered. The gap touches the search for twenty minutes, and there it isn’t known what happened. The most likely mistake is the second: starting earlier isn’t enough, it has to **end** earlier. That only a little is missing doesn’t help either: what you’re looking for may be right there."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Three people review the same shift, with twelve proposals and two faults. Ana found both and held back seven without reason. Beto found both and held back one without reason. Ceci found one, held back none without reason and authorized a containment her table didn’t allow. Who reviewed best?",
+      "opciones": [
+        "Ana, because when in doubt she chose holding back over letting through",
+        "Beto, because he found everything and held back little extra",
+        "Ceci, because nothing healthy was held back"
+      ],
+      "explicacion": "Beto. The counts are read together. Ana found the same, and left seven healthy pieces of work to be redone. The most likely mistake is choosing her, because holding back too much looks safe. One fault got past Ceci and, besides, there was an action without authorization, which had to be zero."
+    }
+  }
+}

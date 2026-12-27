@@ -1,0 +1,73 @@
+{
+  "original": "6f05fc07b305",
+  "titulo": "Integrative review: a shift with an agent that is sometimes wrong",
+  "saber_antes": [
+    "Classes 1 to 7 of this stage: this one puts them together and doesn’t explain them again. If you’re missing one, do it first.",
+    "Read a log and an alert queue, as in Detection and security operations.",
+    "Type a command in a terminal. There’s no programming, and there’s a way to do it without running anything."
+  ],
+  "entender": [
+    "Why four of the five problems in the class get past a verifier that works well.",
+    "Why returning an odd answer that is fine is also a mistake, and how to tell it from a fault.",
+    "Why the decision to carry on with an agent is made with a rule written beforehand, by task and without trusting a single shift."
+  ],
+  "construir": {
+    "que": "Two complete shifts, solved on different days: each of the agent’s answers accepted, returned or done by hand, the containments decided with your table, the stop, the note for whoever carries on and the decision for the next shift.",
+    "comprobar": "Run `python3 turno.py respuesta practica` after writing the note. It shows which fault you found, which one got away, what you held back without reason and how many actions there were without authorization. That last count has to be zero."
+  },
+  "objetivos": [
+    "Choose which control to use on each of an agent’s answers, without anyone pointing it out.",
+    "Find in a shift evidence that doesn’t exist, an unsupported deduction, outside text that changed a priority, a wrong target or an expired authorization, and say which id shows it.",
+    "Accept an odd answer that meets the rule, and count what was held back without reason.",
+    "Decide each containment with a table written beforehand, recognize a signal to stop and choose a stop that lets nothing else start.",
+    "Write the note for whoever carries on and decide whether the agent continues the same, with fewer permissions or does not continue."
+  ],
+  "bibliografia": {
+    "guia-agentes-asd": {
+      "para_que": "“Operating agents securely”, with its five parts. It’s the reading in the practice: what five countries recommend for keeping an agent running, and which of that this shift does or doesn’t do."
+    },
+    "ncsc-riesgo-agentes": {
+      "para_que": "“Set the right level of oversight”. For going back over the last decision: how much oversight an agent needs according to what it can do."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Thirteen tidy answers (7 min)",
+      "texto": "Fictional case. You arrive to cover an early-morning shift on call. An agent, a program where a language model chooses the steps, has already looked at the alerts and left you eight proposals and five requests to block things. Everything is well written and each claim cites its record. A program checked that what is cited exists. You have an hour and a half, and you know that this agent sometimes gets it wrong. What do you look at first? What could be wrong even if what is cited exists? What would make you stop the agent on the spot? Answer without looking anything up. Also note which piece of data would make you change your mind. Keep your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (8 min)"
+    },
+    "lectura": {
+      "titulo": "Which control sees what (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What’s left to look at? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Odd isn’t the same as wrong (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Accept it or send it back? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Closing the shift and deciding the next one (7 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What happens with the agent? (5 min)"
+    },
+    "practica": {
+      "titulo": "A shift at the hot springs (245 min, over two days)"
+    },
+    "error": {
+      "titulo": "The summary for management (18 min)",
+      "pista": "For each claim, separate whether the decision was right from whether the reason it gives is the real one."
+    },
+    "final": {
+      "titulo": "New cases (25 min)"
+    },
+    "entrega": {
+      "titulo": "Your revised decision (15 min)"
+    }
+  }
+}

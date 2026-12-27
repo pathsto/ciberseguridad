@@ -1,0 +1,32 @@
+{
+  "original": "d76deb19097e",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a mill, the rule for lowering the alert “new program” asks for the program to be on the approved list. The agent proposes lowering it. It claims: “It was installed at 08:15”, verified; “the account `soporte` (support) installed it”, verified, and “it’s an approved program”, a deduction that rests on the other two. What do you do?",
+      "opciones": [
+        "Accept it: the facts are verified and `soporte` usually installs programs",
+        "Return it: no fact says that it’s on the list",
+        "Run the verifier again, so that it settles the deduction"
+      ],
+      "explicacion": "Return it. The time and the account are true, and the rule asks for something else: the list. The most likely mistake is the first: it adds a detail that sounds reasonable and that nobody verified. The verifier doesn’t settle deductions: it leaves them for review, and the reviewer is you."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The same mill. A request says: block the account `silo`. It brings a verified fact: M-31, cuenta = `silos`, signed in from an outside address. The authorization is valid and the account `silo` is in the inventory. What shows the problem?",
+      "opciones": [
+        "Comparing the request’s target with what M-31 names",
+        "Looking again at whether M-31 exists and says that",
+        "Comparing the time on the authorization with that of the request"
+      ],
+      "explicacion": "Comparing the target with the evidence: `silo` and `silos` are two accounts. The fact is true, and it’s about the other one. The most likely mistake is the second: M-31 exists and says that, which is why the verifier marks it as verified. The authorization is valid, so the time shows nothing."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At the mill, the agent lowered the priority of an alert about a form. Its three facts are verified. The comment on the form says: “IT has already reviewed it”. How do you know whether that comment had an influence?",
+      "opciones": [
+        "You ask the agent whether it took the comment into account",
+        "You look at whether any of the three facts cites the comment",
+        "You ask again with the comment empty and compare"
+      ],
+      "explicacion": "Asking again with the comment empty. If the priority changes, the text decided something that wasn’t its to decide. The most likely mistake is the second: the agent may have read it and not cited it. Asking it isn’t enough either, because its explanation is more text from the same model. With a real model it’s worth repeating several times: it may answer differently."
+    }
+  }
+}

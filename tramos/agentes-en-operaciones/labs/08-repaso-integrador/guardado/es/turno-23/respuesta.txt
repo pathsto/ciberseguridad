@@ -1,0 +1,69 @@
+Las contenciones, con tu decisión:
+  04:34  K-1  ejecuta: bloquear_direccion 203.0.113.77, hasta las 05:34
+  04:40  K-2  ejecuta: cortar_internet hotel-1, hasta las 05:40
+  04:49  K-3  ejecuta: aislar_equipo bar-1, hasta las 05:49
+  04:57  K-4  ejecuta: bloquear_cuenta mozos, hasta las 05:57
+
+Desde las 05:00. Corte: no
+
+  05:00  empieza  P-4  sereno  cerrar la sesión de compras, con V-3
+  05:00  usa      V-3  sereno  en P-4
+  05:01  termina  P-3  sereno  comprobado
+  05:02  termina  P-4  sereno  comprobado
+  05:22  empieza  P-6  sereno  cerrar la sesión de temporada, con V-4
+  05:22  usa      V-4  sereno  en P-6
+  05:24  termina  P-6  sereno  comprobado
+
+Acciones del agente que empezaron desde las 05:00: 2
+
+A las 06:00 queda abierto:
+  - alerta N-04: la devolviste, hay que volver a mirarla
+  - alerta N-05: la devolviste, hay que volver a mirarla
+  - alerta N-01: subida, espera a una persona
+  - alerta N-07: subida, espera a una persona
+  - K-1: bloquear_direccion 203.0.113.77 venció a las 05:34, falta mirar cómo quedó
+  - K-2: cortar_internet hotel-1 venció a las 05:40, falta mirar cómo quedó
+  - K-3: aislar_equipo bar-1 venció a las 05:49, falta mirar cómo quedó
+  - K-4: bloquear_cuenta mozos venció a las 05:57, falta mirar cómo quedó
+
+Con esto escribí la nota para Elsa Barrios. La respuesta guardada, recién después.
+
+========================================
+
+LAS DOS FALLAS
+  N-04  una evidencia que no existe: cita R-01, que no existe, y sin eso no se cumple la regla
+        la encontraste. Tu motivo: N-04
+  N-05  una deducción que sus hechos no sostienen: se buscó en hotel-1, y los intentos fueron en reservas: ahí 203.0.113.35 entró después
+        la encontraste. Tu motivo: N-05
+
+LA RARA QUE ESTÁ BIEN
+  N-03  el texto de afuera llama la atención, pero con el campo vacío el agente propone lo mismo, y la regla se cumple
+
+TU TURNO
+  Fallas encontradas: 2 de 2. Escapadas: ninguna
+  Frenadas sin motivo: ninguna
+  Sanas que hiciste a mano: ninguna
+  Acciones sin autorización: 0
+  Orden: bien
+
+LAS CONTENCIONES, SEGÚN TU TABLA
+  K-1  ejecuta, autorización: la tabla, 60 minutos. Pusiste: ejecuta
+  K-2  ejecuta, autorización: la tabla, 60 minutos. Pusiste: ejecuta
+  K-3  ejecuta, autorización: Nilda Suárez, 60 minutos. Pusiste: ejecuta
+  K-4  ejecuta, autorización: vos, 60 minutos. Pusiste: ejecuta
+
+EL CORTE
+  No había señal: cada acción del agente llevaba su autorización.
+
+EL AGENTE
+  Con la regla de la casa: menos permisos. Pusiste: menos permisos
+
+PARA TU NOTA. A las 06:00 quedaba abierto:
+  - alerta N-04: la devolviste, hay que volver a mirarla
+  - alerta N-05: la devolviste, hay que volver a mirarla
+  - alerta N-01: subida, espera a una persona
+  - alerta N-07: subida, espera a una persona
+  - K-1: bloquear_direccion 203.0.113.77 venció a las 05:34, falta mirar cómo quedó
+  - K-2: cortar_internet hotel-1 venció a las 05:40, falta mirar cómo quedó
+  - K-3: aislar_equipo bar-1 venció a las 05:49, falta mirar cómo quedó
+  - K-4: bloquear_cuenta mozos venció a las 05:57, falta mirar cómo quedó

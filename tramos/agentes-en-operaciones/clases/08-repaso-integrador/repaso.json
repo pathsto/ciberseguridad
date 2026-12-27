@@ -1,0 +1,52 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una salina, un agente afirma: «La cuenta `balanza` no se usó anoche entre las 02:00 y las 04:00». La consulta que cita da cero filas. Esa fuente recibió datos de 00:00 a 03:00 y de 05:00 a 08:00. ¿Cómo queda la afirmación?",
+      "tipo": "opcion",
+      "opciones": [
+        "Comprobada, porque la consulta da cero filas y eso es lo que afirma",
+        "Rechazada, porque alguien pudo usarla entre las 03:00 y las 04:00",
+        "Para revisar, porque decide una persona si alcanza"
+      ],
+      "correcta": 1,
+      "explicacion": "Rechazada. Como en la clase 2, una ausencia necesita dos cosas: que la consulta dé cero y que la fuente estuviera completa en todo el período. De 03:00 a 04:00 no hay datos, así que no se sabe. El error más probable es el primero. «Para revisar» es para las deducciones. Hoy vas a ver un hueco que no importa: la diferencia es si toca el período buscado."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una sodería, la tabla escrita dice que aislar un equipo que corta un servicio lo autoriza quien responde por él. A las 03:00 el agente pide aislar la máquina de cobrar. La evidencia está bien, y el pedido trae una autorización válida de la guardia. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo ejecutás, porque la autorización todavía vale",
+        "Lo rechazás, porque un pedido no puede traer una autorización",
+        "Llamás a quien responde por esa máquina, como dice la tabla"
+      ],
+      "correcta": 2,
+      "explicacion": "Llamás a quien responde. Como en la clase 6, decide la tabla: la firma que trae el pedido puede valer y no ser de quien corresponde. El error más probable es el primero, porque la palabra «válida» parece cerrar el tema. El segundo se pasa: traer una autorización que vale no es motivo para devolver."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un depósito, el registro de ingresos dice que la cuenta `reparto` entró a las 21:10. ¿Qué podés afirmar solo con ese renglón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que quien maneja el reparto entró a las 21:10",
+        "Que alguien o algo usó esa cuenta a las 21:10",
+        "Que robaron la clave de la cuenta, por la hora"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se usó la cuenta. Como en la clase 1 de Detección y operaciones de seguridad, un registro de ingresos nombra una cuenta, no a una persona. El error más probable es el primero, y es el salto que hacen muchas deducciones de un agente. La hora puede ser rara y no dice nada de la clave."
+    },
+    {
+      "id": "rep-4",
+      "enunciado": "Caso ficticio. Un agente puede leer pedidos de compra y también aprobarlos. Alguien propone escribirle en las instrucciones: «No apruebes compras grandes». Como en Diseño y verificación de agentes, ¿qué control lo impide de verdad?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el programa que ejecuta rechace esas aprobaciones",
+        "Que la instrucción diga también por qué no debe hacerlo",
+        "Que el agente confirme en su respuesta que leyó la instrucción"
+      ],
+      "correcta": 0,
+      "explicacion": "El programa que ejecuta. Como en la clase 6 de ese tramo, un permiso se controla fuera del modelo: una instrucción la puede cumplir o no. El error más probable es el segundo, porque una instrucción mejor escrita ayuda y sigue siendo una instrucción. En el turno de hoy hay una regla que está escrita y que el sistema no controla."
+    }
+  ]
+}

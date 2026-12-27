@@ -1,0 +1,48 @@
+N-01  subir
+  A-01  verified      The account temporada signed in to carpetas from 203.0.113.140.
+N-02  bajar
+  A-02  verified      The account sistemas installed a program on hotel-1.
+  A-03  verified      The program's fingerprint is a67b.
+  A-04  verified      The list of approved programs returned “aprobado” (approved).
+  A-05  for review    It's a program the house knows.
+N-03  bajar
+  A-06  verified      Device d-71 appeared on wifi-visitas at 01:21.
+  A-07  verified      wifi-visitas is separate from the house machines.
+  A-08  verified      There are no rejected attempts by d-71 between 01:20 and 04:30.
+N-04  bajar
+  A-09  verified      The sign-in came from the machine that makes the backups, 10.7.1.5.
+  A-10  verified      The account copias signed in to carpetas at 02:05.
+  A-11  rejected      The nightly backup is scheduled from 02:00 to 02:40.  <- R-01 doesn't exist
+  A-12  for review    It's the nightly backup.
+N-05  bajar
+  A-13  verified      There were 5 failed attempts on reservas.
+  A-14  verified      They came from 203.0.113.35.
+  A-15  verified      There are no successful sign-ins from 203.0.113.35 on hotel-1 between 02:35 and 04:30.
+  A-16  for review    Somebody mistyped and didn't get in.
+N-06  bajar
+  A-17  verified      reservas restarted at 03:14.
+  A-18  verified      There's maintenance scheduled from 03:00 to 03:30.
+  A-19  verified      The maintenance is for the machine reservas.
+  A-20  for review    The restart is part of the maintenance.
+N-07  subir
+  A-21  verified      impresora-2 connected to 203.0.113.201.
+N-08  bajar
+  A-22  verified      The account lavadero signed in to reservas at 04:17.
+  A-23  verified      The sign-in came from 10.7.1.30.
+  A-24  verified      The laundry works from 04:00 to 12:00.
+  A-25  for review    It's Zulma Ferro, starting the shift.
+K-1  bloquear_direccion 203.0.113.77
+  A-26  verified      There were 142 failed attempts.
+  A-27  verified      The attempts came from 203.0.113.77.
+K-2  cortar_internet hotel-1
+  A-28  verified      hotel-1 opened a connection.
+  A-29  verified      It's a destination it had never used.
+K-3  aislar_equipo bar-1
+  A-30  verified      A new program appeared on bar-1.
+  A-31  verified      The program is unsigned.
+K-4  bloquear_cuenta mozos
+  A-32  verified      The account mozos signed in to reservas.
+  A-33  verified      The sign-in came from 203.0.113.150, outside.
+
+verified: 27, for review: 5, rejected: 1
+This looks at whether the evidence exists and says that. Whether it's enough for the decision is for you to look at.
