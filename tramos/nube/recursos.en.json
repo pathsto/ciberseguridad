@@ -1,5 +1,5 @@
 {
-  "original": "afc748630f16",
+  "original": "d4f93c624c01",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -84,6 +84,42 @@
     "aws-lecturas": {
       "titulo": "Logging options for Amazon S3",
       "por_que": "Class 7. Read: the note on which requests CloudTrail records. It says anonymous requests do appear. Link only."
+    },
+    "aws-origen-sesion": {
+      "titulo": "Monitor and control actions taken with assumed roles",
+      "por_que": "Class 7. Read: the beginning and the CloudTrail examples. It says that the source identity can't be changed during the session and that AWS doesn't control its value. Link only."
+    },
+    "aws-tomar-rol": {
+      "titulo": "AssumeRole",
+      "por_que": "Class 7. Read: the RoleSessionName parameter. It helps you recognize in the log who used a role. Link only."
+    },
+    "aws-que-es-un-rol": {
+      "titulo": "IAM roles",
+      "por_que": "Class 7. Read: the beginning. It says that a role is taken by whoever needs it and that it gives a temporary credential. Link only."
+    },
+    "aws-eventos-s3": {
+      "titulo": "CloudTrail log file entries for Amazon S3 and S3 on Outposts",
+      "por_que": "Class 7. Read: the beginning. It warns that events don't come in any specific order. Link only."
+    },
+    "aws-buscar-pedidos": {
+      "titulo": "Identifying Amazon S3 requests using CloudTrail",
+      "por_que": "Class 7. Read: the example that looks for requests with no account. It shows that accountId says anonymous. Link only."
+    },
+    "aws-eventos-datos": {
+      "titulo": "Logging data events",
+      "por_que": "Class 7. Read: the beginning and the put-event-selectors examples. It says that reads aren't recorded if nobody asks for it and that they are charged separately. Link only."
+    },
+    "aws-registro-practicas": {
+      "titulo": "Security best practices in AWS CloudTrail",
+      "por_que": "Class 7. Read: the preventative measures. It recommends a separate account for the logs and limiting who can turn them off. Link only."
+    },
+    "aws-retencion": {
+      "titulo": "Locking objects with Object Lock",
+      "por_que": "Class 7. Read: “Retention modes”. It separates the retention someone can bypass from the one nobody can. Link only."
+    },
+    "aws-registro-intacto": {
+      "titulo": "Validating CloudTrail log file integrity",
+      "por_que": "Class 7. Read: “Why use it?” and “How it works”. It explains how to know whether someone changed or deleted a log file. Link only."
     },
     "owasp-iac": {
       "titulo": "Infrastructure as Code Security Cheat Sheet",

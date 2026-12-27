@@ -232,6 +232,105 @@
       "revisado": null
     },
     {
+      "id": "aws-origen-sesion",
+      "titulo": "Monitor and control actions taken with assumed roles",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp_control-access_monitor.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: el comienzo y los ejemplos de CloudTrail. Dice que la identidad de origen no se puede cambiar durante la sesión y que AWS no controla su valor. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-tomar-rol",
+      "titulo": "AssumeRole",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRole.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: el parámetro RoleSessionName. Sirve para reconocer en el registro quién usó un rol. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-que-es-un-rol",
+      "titulo": "IAM roles",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: el comienzo. Dice que un rol lo toma quien lo necesita y que da una credencial temporal. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-eventos-s3",
+      "titulo": "CloudTrail log file entries for Amazon S3 and S3 on Outposts",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-logging-understanding-s3-entries.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: el comienzo. Avisa que los eventos no vienen en un orden determinado. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-buscar-pedidos",
+      "titulo": "Identifying Amazon S3 requests using CloudTrail",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/cloudtrail-request-identification.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: el ejemplo que busca pedidos sin cuenta. Muestra que accountId dice anonymous. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-eventos-datos",
+      "titulo": "Logging data events",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/logging-data-events-with-cloudtrail.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: el comienzo y los ejemplos de put-event-selectors. Dice que las lecturas no se anotan si nadie lo pide y que se cobran aparte. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-registro-practicas",
+      "titulo": "Security best practices in AWS CloudTrail",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/best-practices-security.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: las medidas preventivas. Recomienda una cuenta aparte para los registros y limitar quién los puede apagar. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-retencion",
+      "titulo": "Locking objects with Object Lock",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: «Retention modes». Separa la retención que alguien puede saltear de la que no puede saltear nadie. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-registro-intacto",
+      "titulo": "Validating CloudTrail log file integrity",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-log-file-validation-intro.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 7. Leído: «Why use it?» y «How it works». Explica cómo saber si alguien cambió o borró un archivo del registro. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "owasp-iac",
       "titulo": "Infrastructure as Code Security Cheat Sheet",
       "autor": "OWASP",

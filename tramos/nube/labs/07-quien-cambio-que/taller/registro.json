@@ -1,0 +1,233 @@
+{
+  "Records": [
+    {
+      "eventID": "t-01",
+      "eventTime": "2027-05-11T10:34:02Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::777788889999:assumed-role/publicar/galeria",
+        "accountId": "777788889999",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::777788889999:role/publicar",
+            "userName": "publicar"
+          }
+        }
+      },
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "sourceIPAddress": "198.51.100.60",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:sts::777788889999:assumed-role/publicar/galeria is not authorized to perform: cloudtrail:StopLogging on resource: arn:aws:cloudtrail:us-east-1:777788889999:trail/taller-ejemplo-registro",
+      "requestParameters": {
+        "name": "taller-ejemplo-registro"
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "t-02",
+      "eventTime": "2027-05-11T09:04:40Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::777788889999:assumed-role/publicar/lucio",
+        "accountId": "777788889999",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::777788889999:role/publicar",
+            "userName": "publicar"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketPolicy",
+      "sourceIPAddress": "203.0.113.50",
+      "requestParameters": {
+        "bucketName": "taller-ejemplo-fotos",
+        "bucketPolicy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "FotosParaTodos",
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::taller-ejemplo-fotos/*"
+            }
+          ]
+        }
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "t-03",
+      "eventTime": "2027-05-11T08:10:22Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::777788889999:assumed-role/turnos/servidor",
+        "accountId": "777788889999",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::777788889999:role/turnos",
+            "userName": "turnos"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "sourceIPAddress": "198.51.100.60",
+      "requestParameters": {
+        "bucketName": "taller-ejemplo-clientes",
+        "key": "2027.csv"
+      },
+      "readOnly": true,
+      "eventCategory": "Data"
+    },
+    {
+      "eventID": "t-04",
+      "eventTime": "2027-05-11T15:20:00Z",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::777788889999:user/marina",
+        "accountId": "777788889999",
+        "accessKeyId": "",
+        "userName": "marina"
+      },
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "PutEventSelectors",
+      "sourceIPAddress": "203.0.113.50",
+      "requestParameters": {
+        "trailName": "taller-ejemplo-registro",
+        "eventSelectors": [
+          {
+            "readWriteType": "All",
+            "includeManagementEvents": true,
+            "dataResources": [
+              {
+                "type": "AWS::S3::Object",
+                "values": [
+                  "arn:aws:s3:::taller-ejemplo-clientes/",
+                  "arn:aws:s3:::taller-ejemplo-fotos/"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "t-05",
+      "eventTime": "2027-05-11T10:30:05Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::777788889999:assumed-role/galeria/servidor",
+        "accountId": "777788889999",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::777788889999:role/galeria",
+            "userName": "galeria"
+          }
+        }
+      },
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "sourceIPAddress": "198.51.100.60",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::777788889999:role/publicar",
+        "roleSessionName": "galeria"
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "t-06",
+      "eventTime": "2027-05-11T11:45:30Z",
+      "userIdentity": {
+        "type": "AWSAccount",
+        "principalId": "",
+        "accountId": "anonymous"
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "sourceIPAddress": "192.0.2.140",
+      "errorCode": "AccessDenied",
+      "errorMessage": "Access Denied",
+      "requestParameters": {
+        "bucketName": "taller-ejemplo-clientes",
+        "key": "2027.csv"
+      },
+      "readOnly": true,
+      "eventCategory": "Data"
+    },
+    {
+      "eventID": "t-07",
+      "eventTime": "2027-05-11T09:00:15Z",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::777788889999:user/lucio",
+        "accountId": "777788889999",
+        "accessKeyId": "",
+        "userName": "lucio"
+      },
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "sourceIPAddress": "203.0.113.50",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::777788889999:role/publicar",
+        "roleSessionName": "lucio"
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "t-08",
+      "eventTime": "2027-05-11T10:33:12Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::777788889999:assumed-role/publicar/galeria",
+        "accountId": "777788889999",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::777788889999:role/publicar",
+            "userName": "publicar"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketPolicy",
+      "sourceIPAddress": "198.51.100.60",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:sts::777788889999:assumed-role/publicar/galeria is not authorized to perform: s3:PutBucketPolicy on resource: arn:aws:s3:::taller-ejemplo-clientes",
+      "requestParameters": {
+        "bucketName": "taller-ejemplo-clientes",
+        "bucketPolicy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Compartir",
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::taller-ejemplo-clientes/*"
+            }
+          ]
+        }
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    }
+  ]
+}

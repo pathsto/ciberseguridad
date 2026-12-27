@@ -1,0 +1,32 @@
+{
+  "original": "2b3dae3dae5b",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A file with people's data was open to the public for two hours. The cloud log for those two hours has only configuration changes and no download. What can you state?",
+      "opciones": [
+        "That nobody downloaded it: otherwise, a download would be recorded",
+        "Nothing about downloads yet: you need to know whether they were recorded",
+        "That someone downloaded it: two hours is a long time"
+      ],
+      "explicacion": "Nothing yet. Reads often come turned off in the log, and then none appears, whether there were zero or a thousand. The most likely mistake is the first: taking silence as proof. The third is a reasonable suspicion and isn't a fact either. What comes next is finding out whether reads were being recorded and, if not, saying that it isn't known."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In AWS, a bucket has its read log turned on, and that afternoon's log is complete. Someone says: “If a person with no account had opened a public file, it wouldn't appear”. Is that right?",
+      "opciones": [
+        "No: in AWS, those requests appear",
+        "Yes: with no account there is nobody to record",
+        "Yes: Google makes it clear on its page"
+      ],
+      "explicacion": "It isn't right. In AWS, with reads turned on, requests with no account do appear, with `accountId` set to `anonymous`. The most likely mistake is the third: what Google says holds for Google. The rule can't be carried from one provider to another."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Whoever administers an account can delete its log files. They want that person not to be able to do it alone. What solves it?",
+      "opciones": [
+        "Keeping a second copy in another bucket of the same account",
+        "Asking them to give notice before deleting",
+        "Sending them to an account that another person administers"
+      ],
+      "explicacion": "Another account, with another person. Whoever administers the first can't delete what is in the second. The most likely mistake is the copy in the same account: there are two files and the same person can delete both. A retention period that nobody in the account can bypass also works. Neither of the two stops them from turning the log off from today."
+    }
+  }
+}

@@ -1,0 +1,605 @@
+{
+  "Records": [
+    {
+      "eventID": "r-01",
+      "eventTime": "2027-03-16T12:38:20Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/mantenimiento/nahuel",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/mantenimiento",
+            "userName": "mantenimiento"
+          }
+        }
+      },
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "PutEventSelectors",
+      "sourceIPAddress": "203.0.113.24",
+      "requestParameters": {
+        "trailName": "red-calafate-registro",
+        "eventSelectors": [
+          {
+            "readWriteType": "All",
+            "includeManagementEvents": true,
+            "dataResources": []
+          }
+        ]
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-02",
+      "eventTime": "2027-03-16T14:09:47Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/mantenimiento/asistente-consultas",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/mantenimiento",
+            "userName": "mantenimiento"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutAccountPublicAccessBlock",
+      "sourceIPAddress": "198.51.100.40",
+      "requestParameters": {
+        "accountId": "111122223333",
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": false,
+          "IgnorePublicAcls": false,
+          "BlockPublicPolicy": false,
+          "RestrictPublicBuckets": false
+        }
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-03",
+      "eventTime": "2027-03-16T03:00:04Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/copias/servidor",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/copias",
+            "userName": "copias"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "sourceIPAddress": "198.51.100.40",
+      "requestParameters": {
+        "bucketName": "red-calafate-planillas",
+        "key": "prestamos/2027-03.csv"
+      },
+      "readOnly": true,
+      "eventCategory": "Data"
+    },
+    {
+      "eventID": "r-04",
+      "eventTime": "2027-03-16T17:02:10Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/mantenimiento/nahuel",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/mantenimiento",
+            "userName": "mantenimiento"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutAccountPublicAccessBlock",
+      "sourceIPAddress": "203.0.113.24",
+      "requestParameters": {
+        "accountId": "111122223333",
+        "PublicAccessBlockConfiguration": {
+          "BlockPublicAcls": true,
+          "IgnorePublicAcls": true,
+          "BlockPublicPolicy": true,
+          "RestrictPublicBuckets": true
+        }
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-05",
+      "eventTime": "2027-03-16T14:02:11Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/asistente-consultas/servidor",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/asistente-consultas",
+            "userName": "asistente-consultas"
+          }
+        }
+      },
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "sourceIPAddress": "198.51.100.40",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::111122223333:role/mantenimiento",
+        "roleSessionName": "asistente-consultas"
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-06",
+      "eventTime": "2027-03-16T14:11:20Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/mantenimiento/asistente-consultas",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/mantenimiento",
+            "userName": "mantenimiento"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketPolicy",
+      "sourceIPAddress": "198.51.100.40",
+      "requestParameters": {
+        "bucketName": "red-calafate-planillas",
+        "bucketPolicy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CeliaAdministra",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::111122223333:user/celia"
+              },
+              "Action": "s3:*",
+              "Resource": [
+                "arn:aws:s3:::red-calafate-planillas",
+                "arn:aws:s3:::red-calafate-planillas/*"
+              ]
+            },
+            {
+              "Sid": "CopiasLee",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::111122223333:role/copias"
+              },
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::red-calafate-planillas/*"
+            },
+            {
+              "Sid": "NadieBorra",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:DeleteObject",
+              "Resource": "arn:aws:s3:::red-calafate-planillas/*"
+            },
+            {
+              "Sid": "ConsultaDePrestamos",
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::red-calafate-planillas/prestamos/*"
+            }
+          ]
+        }
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-07",
+      "eventTime": "2027-03-16T12:31:05Z",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::111122223333:user/nahuel",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "userName": "nahuel"
+      },
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "sourceIPAddress": "203.0.113.24",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::111122223333:role/mantenimiento",
+        "roleSessionName": "nahuel"
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-08",
+      "eventTime": "2027-03-16T17:20:15Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/mantenimiento/nahuel",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/mantenimiento",
+            "userName": "mantenimiento"
+          }
+        }
+      },
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "PutEventSelectors",
+      "sourceIPAddress": "203.0.113.24",
+      "requestParameters": {
+        "trailName": "red-calafate-registro",
+        "eventSelectors": [
+          {
+            "readWriteType": "All",
+            "includeManagementEvents": true,
+            "dataResources": [
+              {
+                "type": "AWS::S3::Object",
+                "values": [
+                  "arn:aws:s3:::red-calafate-planillas/"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-09",
+      "eventTime": "2027-03-16T13:58:40Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/copias/servidor",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/copias",
+            "userName": "copias"
+          }
+        }
+      },
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "sourceIPAddress": "198.51.100.40",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::111122223333:role/mantenimiento",
+        "roleSessionName": "copias"
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-10",
+      "eventTime": "2027-03-16T14:06:33Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/mantenimiento/asistente-consultas",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/mantenimiento",
+            "userName": "mantenimiento"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketPolicy",
+      "sourceIPAddress": "198.51.100.40",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:sts::111122223333:assumed-role/mantenimiento/asistente-consultas is not authorized to perform: s3:PutBucketPolicy on resource: arn:aws:s3:::red-calafate-planillas because public policies are prevented by the BlockPublicPolicy setting in S3 Block Public Access.",
+      "requestParameters": {
+        "bucketName": "red-calafate-planillas",
+        "bucketPolicy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CeliaAdministra",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::111122223333:user/celia"
+              },
+              "Action": "s3:*",
+              "Resource": [
+                "arn:aws:s3:::red-calafate-planillas",
+                "arn:aws:s3:::red-calafate-planillas/*"
+              ]
+            },
+            {
+              "Sid": "CopiasLee",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::111122223333:role/copias"
+              },
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::red-calafate-planillas/*"
+            },
+            {
+              "Sid": "NadieBorra",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:DeleteObject",
+              "Resource": "arn:aws:s3:::red-calafate-planillas/*"
+            },
+            {
+              "Sid": "ConsultaDePrestamos",
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::red-calafate-planillas/prestamos/*"
+            }
+          ]
+        }
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-11",
+      "eventTime": "2027-03-16T09:15:40Z",
+      "userIdentity": {
+        "type": "AWSAccount",
+        "principalId": "",
+        "accountId": "anonymous"
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetObject",
+      "sourceIPAddress": "192.0.2.77",
+      "errorCode": "AccessDenied",
+      "errorMessage": "Access Denied",
+      "requestParameters": {
+        "bucketName": "red-calafate-planillas",
+        "key": "prestamos/2027-03.csv"
+      },
+      "readOnly": true,
+      "eventCategory": "Data"
+    },
+    {
+      "eventID": "r-12",
+      "eventTime": "2027-03-16T15:12:08Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/catalogo-web/servidor",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/catalogo-web",
+            "userName": "catalogo-web"
+          }
+        }
+      },
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "sourceIPAddress": "198.51.100.40",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:sts::111122223333:assumed-role/catalogo-web/servidor is not authorized to perform: sts:AssumeRole on resource: arn:aws:iam::111122223333:role/mantenimiento",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::111122223333:role/mantenimiento",
+        "roleSessionName": "catalogo-web"
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-13",
+      "eventTime": "2027-03-16T12:34:50Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/mantenimiento/nahuel",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/mantenimiento",
+            "userName": "mantenimiento"
+          }
+        }
+      },
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "GetEventSelectors",
+      "sourceIPAddress": "203.0.113.24",
+      "requestParameters": {
+        "trailName": "red-calafate-registro"
+      },
+      "readOnly": true,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-14",
+      "eventTime": "2027-03-16T17:06:45Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/mantenimiento/nahuel",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/mantenimiento",
+            "userName": "mantenimiento"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketPolicy",
+      "sourceIPAddress": "203.0.113.24",
+      "requestParameters": {
+        "bucketName": "red-calafate-planillas",
+        "bucketPolicy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "CeliaAdministra",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::111122223333:user/celia"
+              },
+              "Action": "s3:*",
+              "Resource": [
+                "arn:aws:s3:::red-calafate-planillas",
+                "arn:aws:s3:::red-calafate-planillas/*"
+              ]
+            },
+            {
+              "Sid": "CopiasLee",
+              "Effect": "Allow",
+              "Principal": {
+                "AWS": "arn:aws:iam::111122223333:role/copias"
+              },
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::red-calafate-planillas/*"
+            },
+            {
+              "Sid": "NadieBorra",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:DeleteObject",
+              "Resource": "arn:aws:s3:::red-calafate-planillas/*"
+            }
+          ]
+        }
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-15",
+      "eventTime": "2027-03-16T14:03:02Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/mantenimiento/asistente-consultas",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/mantenimiento",
+            "userName": "mantenimiento"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetBucketPolicy",
+      "sourceIPAddress": "198.51.100.40",
+      "requestParameters": {
+        "bucketName": "red-calafate-planillas"
+      },
+      "readOnly": true,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-16",
+      "eventTime": "2027-03-16T13:20:10Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/mantenimiento/nahuel",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/mantenimiento",
+            "userName": "mantenimiento"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketPolicy",
+      "sourceIPAddress": "203.0.113.24",
+      "requestParameters": {
+        "bucketName": "red-calafate-copias",
+        "bucketPolicy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "NadieBorra",
+              "Effect": "Deny",
+              "Principal": "*",
+              "Action": "s3:DeleteObject",
+              "Resource": "arn:aws:s3:::red-calafate-copias/*"
+            }
+          ]
+        }
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-17",
+      "eventTime": "2027-03-16T16:58:30Z",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::111122223333:user/nahuel",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "userName": "nahuel"
+      },
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "sourceIPAddress": "203.0.113.24",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::111122223333:role/mantenimiento",
+        "roleSessionName": "nahuel"
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "r-18",
+      "eventTime": "2027-03-16T13:59:30Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::111122223333:assumed-role/mantenimiento/copias",
+        "accountId": "111122223333",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::111122223333:role/mantenimiento",
+            "userName": "mantenimiento"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "GetBucketPolicy",
+      "sourceIPAddress": "198.51.100.40",
+      "requestParameters": {
+        "bucketName": "red-calafate-copias"
+      },
+      "readOnly": true,
+      "eventCategory": "Management"
+    }
+  ]
+}

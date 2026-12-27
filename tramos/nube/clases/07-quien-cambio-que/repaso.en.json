@@ -1,0 +1,32 @@
+{
+  "original": "ec16ce7176ce",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A school keeps files in the cloud. The provider offers to record every read, and that option comes turned off. Nobody turned it on. Whose decision was it?",
+      "opciones": [
+        "The provider's, because the log runs on its machines",
+        "The school's, because it is an option of its account",
+        "Nobody's: if it comes turned off, it isn't needed"
+      ],
+      "explicacion": "The school's. The provider offers the option; what is worth recording depends on what is kept, and the customer is the one who knows that. The most likely mistake is the first. Today you will decide exactly that for a network of libraries."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a hardware shop, three people log in to the system with the same user, `ventas` (sales). At 11 someone cancelled an invoice with that user. What does the history say about who it was?",
+      "opciones": [
+        "That it was `ventas`: it can be any of the three",
+        "That it was whoever was at the counter at 11",
+        "That it was whoever uses `ventas` most often"
+      ],
+      "explicacion": "That it was `ventas`. The history records which user it was done with, and that user belongs to three people. The most likely mistake is filling in what is missing with what you know about the place: it can be a clue, and the history doesn't say it. Today the shared user will be a role."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a plant nursery's cloud, a bucket's policy has one line that lets anyone read and another that forbids anyone to read `sueldos.csv` (salaries). Someone outside asks for `sueldos.csv`. What happens?",
+      "opciones": [
+        "They read it: the first line covers the whole bucket",
+        "They read it only if they have an account with the provider",
+        "It is forbidden: the prohibition wins"
+      ],
+      "explicacion": "It is forbidden. In AWS, a prohibition that matches wins over any permission. The most likely mistake is finding the permission and stopping there. Today you will read policies inside a log: the rule is the same."
+    }
+  }
+}

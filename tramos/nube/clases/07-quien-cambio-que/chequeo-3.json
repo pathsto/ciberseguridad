@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un archivo con datos de personas estuvo abierto al público dos horas. El registro de la nube, de esas dos horas, tiene solo cambios de configuración y ninguna descarga. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie lo bajó: si no, habría una descarga anotada",
+        "Todavía nada sobre las descargas: falta saber si se anotaban",
+        "Que alguien lo bajó: dos horas es mucho tiempo"
+      ],
+      "correcta": 1,
+      "explicacion": "Todavía nada. Muchas veces las lecturas vienen apagadas en el registro, y entonces no figura ninguna, haya habido cero o mil. El error más probable es el primero: tomar el silencio como prueba. El tercero es una sospecha razonable y tampoco es un hecho. Lo que toca es averiguar si las lecturas se anotaban y, si no, decir que no se sabe."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En AWS, un depósito tiene encendido el registro de lecturas, y el registro de esa tarde está completo. Alguien dice: «Si una persona sin cuenta hubiera abierto un archivo público, no figuraría». ¿Está bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: en AWS, esos pedidos figuran",
+        "Sí: sin cuenta no hay a quién anotar",
+        "Sí: Google lo aclara en su página"
+      ],
+      "correcta": 0,
+      "explicacion": "No está bien. En AWS, con las lecturas encendidas, los pedidos sin cuenta figuran, con `accountId` en `anonymous`. El error más probable es el tercero: lo que dice Google vale para Google. La regla no se puede llevar de un proveedor a otro."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Quien administra una cuenta puede borrar los archivos de su registro. Quieren que no pueda hacerlo por su cuenta. ¿Qué lo resuelve?",
+      "tipo": "opcion",
+      "opciones": [
+        "Guardar una segunda copia en otro depósito de la misma cuenta",
+        "Pedirle que avise antes de borrar",
+        "Mandarlos a una cuenta que administra otra persona"
+      ],
+      "correcta": 2,
+      "explicacion": "Otra cuenta, con otra persona. Quien administra la primera no puede borrar lo que está en la segunda. El error más probable es la copia en la misma cuenta: hay dos archivos y la misma persona puede borrar los dos. También sirve una retención que nadie de la cuenta pueda saltear. Ninguna de las dos impide que apague el registro desde hoy."
+    }
+  ]
+}
