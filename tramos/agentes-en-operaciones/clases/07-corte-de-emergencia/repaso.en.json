@@ -1,5 +1,5 @@
 {
-  "original": "39cac172458e",
+  "original": "1a12df8f83a2",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. At a florist’s, an agent finishes a task and writes: “Done, I sent the notice to deliveries”. In the log of the program that carries out its requests it says, for that notice: `permitido: false` (allowed: false). There’s no other attempt. What do you conclude?",
@@ -17,7 +17,7 @@
         "That it was done, because the request went out",
         "That it isn’t known, and you have to look in the other system"
       ],
-      "explicacion": "It isn’t known. As in class 8 of Agent design and verification, a timeout tells you that the program stopped waiting, not what happened on the other side. The most likely mistake is the first, and it leads to requesting it again. Today something similar will come up: an action that started and whose end nobody confirmed."
+      "explicacion": "It isn’t known. The program stopped waiting: that’s called a timeout, and it doesn’t tell you what happened on the other side. It’s the same as a decision with no result in the log, from class 10 of Agent design and verification. The most likely mistake is the first one, and it leads to asking again. Something similar will come up today: an action that started and whose end nobody confirmed."
     },
     "rep-3": {
       "enunciado": "Fictional case. At a hotel, Marta leaves a note for whoever carries on with the shift: “There was a problem with an account. It’s nearly sorted. Call me if anything comes up”. What’s the best way of knowing whether the note works?",

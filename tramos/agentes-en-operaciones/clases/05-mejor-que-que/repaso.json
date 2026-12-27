@@ -14,7 +14,7 @@
     },
     {
       "id": "rep-2",
-      "enunciado": "Caso ficticio. Una biblioteca probó un agente con 20 pedidos y cumplió 15. El modelo cobró 60 créditos y la revisión de los 20 costó 90. ¿Cuánto costó cada pedido cumplido?",
+      "enunciado": "Caso ficticio. Una biblioteca probó un agente con 20 pedidos y cumplió 15. El modelo cobró 60 créditos y la revisión de los 20 costó 90. El costo de cada pedido cumplido suma todo lo gastado, también en los que fallaron, y lo divide solo por los cumplidos. ¿Cuánto da?",
       "tipo": "opcion",
       "opciones": [
         "10 créditos",
@@ -22,7 +22,7 @@
         "7,50 créditos"
       ],
       "correcta": 0,
-      "explicacion": "10: (60 + 90) ÷ 15. Como en la clase 14 de Diseño y verificación de agentes, arriba va todo lo gastado, también en los pedidos que fallaron, y abajo solo los cumplidos. El error más probable es 7,50, que divide por los 20. El 4 se olvida de la revisión. Hoy vas a comparar un costo así con el de hacer lo mismo sin el agente."
+      "explicacion": "10: (60 + 90) ÷ 15. Arriba va todo lo gastado, también en los pedidos que fallaron, y abajo solo los cumplidos. El error más probable es 7,50, que divide por los 20. El 4 se olvida de la revisión. Hoy vas a comparar un costo así con el de hacer lo mismo sin el agente."
     },
     {
       "id": "rep-3",

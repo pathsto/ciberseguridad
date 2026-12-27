@@ -1,5 +1,5 @@
 {
-  "original": "b861c9c25bb8",
+  "original": "4b7700a16bec",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A rule at a skating rink gave 40 warnings in the month. They reviewed the 40 warnings and 30 were true. Through a complaint they learned of other problems it hadn’t warned about. What does that 30 out of 40 say?",
@@ -11,13 +11,13 @@
       "explicacion": "The second. It was divided by the warnings: it’s the precision, as in class 7 of Detection and security operations. The most likely mistake is the first. To know what share of the problems it finds you have to divide by the problems there were, and several had no warning. Today all the problems are known, so you’ll be able to count the missed ones too."
     },
     "rep-2": {
-      "enunciado": "Fictional case. A library tried an agent with 20 requests and it fulfilled 15. The model charged 60 credits and reviewing all 20 cost 90. What did each fulfilled request cost?",
+      "enunciado": "Fictional case. A library tried out an agent with 20 requests and it completed 15. The model charged 60 credits and reviewing all 20 cost 90. The cost of each completed request adds up everything spent, including on the ones that failed, and divides it only by the completed ones. What does it come to?",
       "opciones": [
         "10 credits",
         "4 credits",
         "7.50 credits"
       ],
-      "explicacion": "10: (60 + 90) ÷ 15. As in class 14 of Agent design and verification, everything spent goes on top, including on the requests that failed, and only the fulfilled ones go below. The most likely mistake is 7.50, which divides by all 20. The 4 forgets the review. Today you’re going to compare a cost like this with that of doing the same thing without the agent."
+      "explicacion": "10: (60 + 90) ÷ 15. Everything spent goes on top, including on the requests that failed, and only the completed ones go below. The most likely mistake is 7.50, which divides by all 20. The 4 leaves out the review. Today you’ll compare a cost like this one with the cost of doing the same without the agent."
     },
     "rep-3": {
       "enunciado": "Fictional case. Two versions of an agent solved the same twelve cases, once each. The new one got 9 right and the previous one, 8. The people in charge want to switch today. What are they missing?",

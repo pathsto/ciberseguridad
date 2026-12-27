@@ -1,5 +1,5 @@
 {
-  "original": "2c427cdf915d",
+  "original": "f81d47c4f6fd",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. At a magazine, an agent passes part of its work to another one, which runs separately and has its own access key. They end the first one’s process and revoke its key. Half an hour later a new action starts. In that system, each action starts as soon as it’s requested. What do you check first?",
@@ -35,7 +35,7 @@
         "“Supplier block: half done, and Ana is finding out whether it was done”",
         "“Supplier block: done, because the request went out before the stop”"
       ],
-      "explicacion": "Half done, with somebody to find out. As in class 8 of Agent design and verification, without an answer you don’t know what happened on the other side. The most likely mistake is the third: that the request went out doesn’t say that they applied it. The stop halts your system, not the other company’s."
+      "explicacion": "Half done, with somebody to find out. As in class 10 of Agent design and verification, if an action started and no result was recorded, you don’t know what happened on the other side. The most likely mistake is the third: that the request went out doesn’t say that they applied it. The stop halts your system, not the other company’s."
     },
     "final-5": {
       "enunciado": "Fictional case. At a box factory they stopped an agent at night: they ended its process and halted the queue. In the morning they found the cause, fixed it, gave it back its permissions and opened the queue. In the first minute six blocks from the night before started. What was missing?",

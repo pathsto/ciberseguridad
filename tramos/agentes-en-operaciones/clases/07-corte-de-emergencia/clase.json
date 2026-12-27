@@ -5,7 +5,7 @@
   "estado": "publicada",
   "saber_antes": [
     "Leer y completar una función corta de Python con `for`, `if` y listas. Hay una vía sin correr nada.",
-    "Saber que un modelo pide una acción y otro programa la ejecuta, y que el registro lo escribe ese programa, como en las clases 8 y 10 de Diseño y verificación de agentes. La clase lo recuerda.",
+    "Saber que un modelo pide una acción y otro programa la ejecuta, y que el registro lo escribe ese programa, como en la clase 10 de Diseño y verificación de agentes. La clase lo recuerda.",
     "Escribir una nota de traspaso que separe lo que se sabe de lo que no, como en la clase 14 de Detección y operaciones de seguridad.",
     "No hace falta haber hecho otra clase de este tramo."
   ],
@@ -27,6 +27,10 @@
   ],
   "requiere": [
     "agentes/08",
+    "agentes/10",
+    "deteccion/14"
+  ],
+  "requiere_con_niveles": [
     "agentes/10",
     "deteccion/14"
   ],
