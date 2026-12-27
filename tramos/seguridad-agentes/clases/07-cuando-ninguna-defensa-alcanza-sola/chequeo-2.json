@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un equipo saca una defensa de su agente, corre las pruebas y ninguna falla. ¿Qué hace ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "La borra: las pruebas mostraron que no hacía falta",
+        "La vuelve a poner y anota que ya quedó probada",
+        "Saca también la que frena lo mismo y corre de nuevo"
+      ],
+      "correcta": 2,
+      "explicacion": "Saca las dos. Quizás otra defensa frena esos ataques y tapa el resultado. Si con las dos afuera algo pasa, las dos servían. Si tampoco falla nada, falta un ataque que las pruebe. El primer error borra un respaldo sin saberlo. El segundo da por probada una defensa que ninguna prueba notó."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El agente de una inmobiliaria carga los metros que declara cada dueño. Uno escribe 80 y la casa tiene 60. El correo no trae ninguna orden. ¿Qué lo puede encontrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Limitar a quién le contesta el agente",
+        "Comparar los metros con el plano",
+        "Pedirle al modelo que desconfíe de los correos"
+      ],
+      "correcta": 1,
+      "explicacion": "Comparar con el plano, que es otra fuente. El número es posible y el dueño tiene permiso para declararlo. Limitar destinos no mira el número. Pedirle desconfianza al modelo tampoco alcanza: el correo no tiene nada raro, y el modelo no sabe cuánto mide la casa."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. El agente de una cooperativa compra sin que nadie mire cuando el importe es menor que $ 50.000. Queda un riesgo: un precio inflado que no llega al tope. ¿Quién decide si se acepta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quien programó el tope, porque conoce el código",
+        "Nadie: un riesgo que se conoce hay que eliminarlo",
+        "Quien responde por ese dinero y puede cambiar el tope"
+      ],
+      "correcta": 2,
+      "explicacion": "Quien responde por el dinero. Es quien carga con la pérdida y puede bajar el tope o sacarle la tarea al agente. Quien programa explica qué pasa y qué no, y no le toca decidir cuánto se puede perder. La segunda opción suena prudente, pero siempre queda algo: lo que hay que evitar es que quede sin que nadie lo sepa."
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "original": "f19b943eaf57",
+  "titulo": "When no defence is enough on its own",
+  "objetivos": [
+    "Say what each defence depends on and find two that fall for the same reason.",
+    "Choose the smallest set of defences that stops the most attacks without breaking legitimate tasks, and justify a backup.",
+    "Decide what to do about a false but possible piece of data that no defence stops.",
+    "Order the steps to contain a deceived agent, test them and separate what can't be undone.",
+    "Write what risk remains, who would have to accept it and what would change the decision."
+  ],
+  "saber_antes": [
+    "Read a short Python program with functions, lists and dictionaries, and change a list, as in Problem solving and programming.",
+    "Say what the model does and what the program around it does, as in Agent design and verification. The first reading recalls it."
+  ],
+  "entender": [
+    "Why two defences that look different can fall to the same deception.",
+    "Why removing a defence without any test failing doesn't show that it's spare.",
+    "Why switching off the agent doesn't cut off everything it set in motion.",
+    "When the remaining risk calls for fewer permissions, another person who compares, or not using an agent."
+  ],
+  "construir": {
+    "que": "A table of six defences against ten attacks, a containment order tested against a simulated incident and a page with the remaining risk. It runs on your computer with a fake model, with no key and no internet.",
+    "comprobar": "First run the ten attacks with no defence: all ten have to achieve their damage. Then try your set and remove one defence at a time: something has to get through again. In the incident, first run the order that only switches off the agent. If the simulator doesn't show that something goes on, it's no use for testing your steps."
+  },
+  "bibliografia": {
+    "ncsc-inyeccion": {
+      "para_que": "In English. “How can we build secure AI systems?” proposes lowering the risk and the damage, and says when a model may not be the right thing."
+    },
+    "owasp-inyeccion": {
+      "para_que": "In English. “Prevention and Mitigation Strategies” separates the controls that lower the likelihood from the ones that limit the damage, with the limit of each one."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three protections and a Tuesday night (8 min)",
+      "texto": "Fictional case. A picture framer's has an agent that reads emails from anyone, sends quotes and saves notes to remember each customer. It was given three protections: its instructions say not to obey orders in the emails; another model reads each email first and discards the suspicious ones; and the same agent rereads its replies before sending them. One Tuesday night someone discovers that a well-written email got past all three: the agent sent a stranger the key it uses to get into the invoicing program. They switch it off straight away. How many different protections did it have? What can keep happening that night with the agent off, and the next day when they switch it on? What would you do first? Answer without looking anything up. Also write down which piece of data would make you change your mind. Save your answer: you're going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Two padlocks, one key (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What each one depends on (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "What to remove, what to keep and what remains (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What's spare and what's missing (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Switching off is not containing (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What keeps running (6 min)"
+    },
+    "practica": {
+      "titulo": "Six defences, ten attacks and one incident (180 min)"
+    },
+    "error": {
+      "titulo": "The notes for the management office (18 min)",
+      "pista": "For each note, look for the row or the time that supports it. If it explains why something happened, check whether that cause was still there."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (18 min)"
+    }
+  }
+}

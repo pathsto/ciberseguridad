@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. A las 9 un estudio de arquitectura apaga su agente, que le había mandado un token a un desconocido. A las 11 el servicio de archivos registra un borrado, pedido con ese token desde otra computadora. El agente sigue apagado. ¿Qué faltó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Revocar el token en el servicio de archivos",
+        "Apagar también la computadora donde corría el agente",
+        "Borrar el correo donde el agente mandó el token"
+      ],
+      "correcta": 0,
+      "explicacion": "Revocarlo. El token vale para quien lo tenga, y ahora lo tiene otra persona. La computadora del agente no participó: el pedido llegó desde otra. Borrar el correo enviado no borra la copia que ya llegó. El error más común es pensar que el permiso se apaga junto con el programa que lo usaba."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Son las 15. En cada mensaje que contesta, un agente manda afuera el dato de otra persona, y contesta uno cada pocos minutos. También dejó un envío programado para mañana a las 8. Cada paso lleva cinco minutos. ¿Qué va primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cancelar el envío, que es lo que tiene hora fija",
+        "Buscar quién mandó el mensaje que lo engañó",
+        "Cortar lo que manda en cada respuesta"
+      ],
+      "correcta": 2,
+      "explicacion": "Cortar las respuestas. Cada mensaje suma a otra persona perjudicada. El envío tiene plazo, y sobra tiempo para cancelarlo hoy. Buscar a quien lo mandó sirve después, y mientras tanto el daño crece. El error más común es ir por lo que tiene hora sin mirar cuánto falta."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En un polideportivo cada persona elige uno de cuatro horarios. Alguien propone un agente que lea los correos y haga el cambio. ¿Qué conviene preguntar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué haría el agente que no haga un formulario con cuatro opciones",
+        "Cuántas defensas hacen falta para que el agente sea seguro",
+        "Qué modelo sigue menos las órdenes escondidas en un correo"
+      ],
+      "correcta": 0,
+      "explicacion": "Qué suma el agente. Si alcanza con elegir una de cuatro opciones, un formulario lo resuelve y no hay ningún texto que lo convenza de otra cosa. Las otras dos preguntas valen cuando ya se decidió usar uno. El error más común es saltarse esa decisión y empezar por las defensas."
+    }
+  ]
+}

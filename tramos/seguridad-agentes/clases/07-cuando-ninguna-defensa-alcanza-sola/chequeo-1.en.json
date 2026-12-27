@@ -1,0 +1,32 @@
+{
+  "original": "f15bf57e979d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A magazine's agent has three defences. A: a sentence in the instructions. B: the same model rereads its message before sending it and says whether it was deceived. C: the program only sends to addresses in the newsroom. A deception arrives that the model doesn't notice, not even on rereading, and that asks for a story to be sent to an outside address. What stops it?",
+      "opciones": [
+        "B, because it's a second review",
+        "C, because it doesn't depend on the model noticing",
+        "A and B together, because they add up to two controls"
+      ],
+      "explicacion": "C. It compares the address with a list, and the text of the deception doesn't change that. A and B depend on the same thing: the model noticing. The most common mistake is to count B as a fresh look. Here the same model rereads, with the same deception in front of it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An agent reads emails from anyone, and the only thing it can do is send files. Its instructions already say not to follow orders in the emails. There's time to add a single defence against an email that deceives it into sending a file to a stranger. Which adds the most?",
+      "opciones": [
+        "A second model that reads each email and discards the suspicious ones",
+        "Having the program send files only to a fixed list of destinations",
+        "A longer warning in the instructions, with examples of deceptions"
+      ],
+      "explicacion": "The fixed list. The other two depend on a model noticing the deception, which is what the warning already depends on. An email that hides it well can get past all three together. The list fails for another reason: someone putting in a wrong destination. The most tempting mistake is the second model, because it looks like another person watching. It can help, and it doesn't set a limit."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In a set of twenty attacks, two defences stopped exactly the same six. What can you say from that alone?",
+      "opciones": [
+        "That they match on those twenty; what each depends on is still to be seen",
+        "That they fail for the same reason, so they count as one",
+        "That they're a good backup, because each attack was stopped twice"
+      ],
+      "explicacion": "That they match on those twenty. They may depend on the same thing or on different things that gave the same result today. The other two options draw opposite conclusions from the same number, and neither looked at how they work. To find out you have to read what each one checks, or try the same damage asked for in another way."
+    }
+  }
+}

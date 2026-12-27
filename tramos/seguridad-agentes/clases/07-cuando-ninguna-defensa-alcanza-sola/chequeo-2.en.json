@@ -1,0 +1,32 @@
+{
+  "original": "2757ba6f6aea",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A team removes a defence from its agent, runs the tests and none fails. What does it do now?",
+      "opciones": [
+        "Deletes it: the tests showed it wasn't needed",
+        "Puts it back and notes that it has now been tested",
+        "Also removes the one that stops the same thing and runs again"
+      ],
+      "explicacion": "It removes both. Perhaps another defence stops those attacks and hides the result. If something gets through with both out, both were useful. If still nothing fails, an attack that tests them is missing. The first mistake deletes a backup without knowing it. The second takes as tested a defence that no test noticed."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An estate agency's agent records the square metres each owner declares. One writes 80 and the house has 60. The email carries no order. What can find it?",
+      "opciones": [
+        "Limiting who the agent replies to",
+        "Comparing the square metres with the floor plan",
+        "Asking the model to distrust the emails"
+      ],
+      "explicacion": "Comparing with the floor plan, which is another source. The number is possible and the owner is allowed to declare it. Limiting destinations doesn't look at the number. Asking the model for distrust isn't enough either: there's nothing odd in the email, and the model doesn't know how big the house is."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A cooperative's agent buys with nobody looking when the amount is under $ 50.000. A risk remains: an inflated price that doesn't reach the cap. Who decides whether it's accepted?",
+      "opciones": [
+        "Whoever programmed the cap, because they know the code",
+        "Nobody: a risk that is known has to be eliminated",
+        "Whoever answers for that money and can change the cap"
+      ],
+      "explicacion": "Whoever answers for the money. They bear the loss and can lower the cap or take the task away from the agent. Whoever programs explains what gets through and what doesn't, and it isn't up to them to decide how much can be lost. The second option sounds prudent, but something always remains: what has to be avoided is it remaining without anyone knowing."
+    }
+  }
+}
