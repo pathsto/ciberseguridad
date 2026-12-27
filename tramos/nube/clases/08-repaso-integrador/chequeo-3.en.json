@@ -1,0 +1,32 @@
+{
+  "original": "7a3ad5929712",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In the seed library: A, the log doesn't record reads of the member list; B, the backup credential lasts 12 hours; C, anyone reads the member list. None has a request. Which do you fix first?",
+      "opciones": [
+        "A, to be able to see who gets in while you fix things",
+        "C, because today anyone from outside reaches that data",
+        "B, because a long credential can be copied"
+      ],
+      "explicacion": "C. It is the only one that today leaves someone from outside in front of people's data, and closing it takes a minute. The most likely mistake is A, which sounds prudent: every minute you spend watching who gets in, they keep getting in. It goes right after, because without the log you won't know what happens from then on."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. After fixing everything, the seed library's check gives “0 different, 0 not checked”. Which of these sentences holds up with that?",
+      "opciones": [
+        "Nobody from outside read the member list",
+        "The cloud meets everything that was decided",
+        "Today, every row we have matches what was decided"
+      ],
+      "explicacion": "The third. The most likely mistake is the second: it changes “every row” to “everything”, and there may be decisions nobody turned into a row. The first is about the past, and besides, reads weren't being recorded: it can't be known."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A dance school decided that people sign in with a second factor. Someone's was turned off, and the check came out all the same. What should be done besides turning it back on?",
+      "opciones": [
+        "Add a row that looks at it, and see that it tells you if it is turned off",
+        "Run the check more often",
+        "Ask the provider to tell you if it is missing"
+      ],
+      "explicacion": "Add the row and test it. It didn't tell you because nobody had told it to look at that. The most likely mistake is the second: a check without that row will come out the same a hundred times. The third may be useful if the provider offers it, and it looks at something that is in your configuration and is up to you."
+    }
+  }
+}

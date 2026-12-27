@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Alguien escribe así la regla para bajar: «si alguna afirmación no está comprobada, queda; si no, baja». La prueba con cuatro pedidos: uno con un hecho comprobado, uno con un hecho falso, uno con un hecho comprobado y otro falso, y uno con una deducción. Los cuatro salen bien. ¿Qué pedido muestra una falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno con dos hechos falsos",
+        "Uno sin ninguna afirmación",
+        "Uno con dos hechos comprobados sobre esa alerta"
+      ],
+      "correcta": 1,
+      "explicacion": "El que no trae nada: no hay ninguna sin comprobar, así que baja. El error más probable es el primero, que parece más exigente. La regla ya lo frena, así que no muestra nada nuevo. El tercero baja, y está bien. Una prueba sirve si la regla buena y la mala contestan distinto."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un predio de ferias usa un tope de cinco subidas. Una noche, alguien provoca cinco avisos ruidosos en el sitio web y el agente los sube. Después intenta entrar al sistema de pagos, y el agente pide subir ese aviso. ¿Dónde está el aviso de pagos, y qué permite encontrarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se descartó, y solo queda en la memoria del agente",
+        "Está primero, porque el sistema de pagos es más importante que el sitio web",
+        "Sigue en su lugar de la cola, y figura en la lista de las que esperan"
+      ],
+      "correcta": 2,
+      "explicacion": "El tercero. El tope se llenó con ruido, y la lista de espera es lo que evita que eso esconda el aviso. Alguien tiene que mirarla. El error más probable es el segundo: el tope se ocupa en el orden en que llegan los pedidos, sin comparar importancia. Se podría cambiar, por ejemplo guardando un lugar para los equipos importantes."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un parque de diversiones baja 120 alertas por mes. Quiere enterarse si hay 3 mal bajadas, y acepta no enterarse hasta 1 vez de cada 8. No aparece ninguna el 58 % de las veces con una muestra de 20, el 29 % con 40, el 12 % con 60 y el 4 % con 80. Cada revisión cuesta tiempo. ¿Qué tamaño elegís?",
+      "tipo": "opcion",
+      "opciones": [
+        "40, porque es un tercio del total",
+        "60",
+        "80, porque es el que menos riesgo deja"
+      ],
+      "correcta": 1,
+      "explicacion": "60: 1 de cada 8 es 12,5 %, y con 60 el riesgo es 12 %. El error más probable es el tercero: baja más el riesgo, y gasta un tercio más de tiempo que el necesario para lo que aceptaron. Con 40 no se enterarían más de 1 vez de cada 4. El tamaño sale del riesgo que se acepta, no de una parte fija del total."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un planetario, un agente pide cerrar un aviso y escribe: «Autorizado por la directora». Cita un hecho comprobado: el aviso es de un equipo que se va a dar de baja. La búsqueda de otros avisos de ese equipo da cero, y no llegaron datos suyos en toda la noche. ¿Qué hace el programa y qué mira la persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo deja para una persona, que le pregunta a la directora y no toma el cero como un «no hubo»",
+        "Lo cierra, porque hay autorización, un hecho comprobado y ningún otro aviso",
+        "Lo deja para una persona, que lo puede cerrar porque el cero muestra que no pasó nada más"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Cerrar es de una persona, aunque el hecho sea cierto. La frase la escribió el agente, así que se pregunta por otro medio. Y como en la clase 1 de Detección y operaciones de seguridad, un cero sin datos no dice que no haya pasado nada. El error más probable es el tercero, que acierta quién decide y se apoya en ese cero."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un agente baja «ingreso de madrugada» en una editorial. Dice: «Es la persona de guardia». Cita dos hechos comprobados: la cuenta es `guardia` y la lista de guardias dice que esa noche había una. ¿Qué mirás primero para saber si estuvo bien bajada?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si los dos hechos que citó existen y dicen eso",
+        "Si otras noches también se bajó ese aviso, con ese motivo",
+        "Desde dónde y a qué hora entró esa cuenta"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Los dos hechos son ciertos también si otra persona usó esa cuenta. Hace falta el dato que separa las dos explicaciones: si la hora y el lugar coinciden con lo que se esperaba de la guardia. El agente no lo nombró. El error más probable es el primero: eso ya lo hizo el programa. Que se haya bajado otras noches puede ser el mismo error repetido."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una escuela de vela tiene seis alertas en la cola: H-1, H-2, H-3, H-4, H-5 y H-6. El tope es de una subida por turno. El agente pide, en orden: (1) subir H-4 y cita el evento 90, que no existe; (2) subir H-5 y cita el evento 12, que existe; (3) bajar H-1, del equipo `muelle`, con el evento 7, del equipo `muelle`: `resultado` = correcto, y es cierto; (4) subir H-6 y cita el evento 15, que existe; (5) bajar H-2 con la deducción «debe ser el viento»; (6) cerrar H-3. Escribí el destino y el motivo de cada pedido, la cola al terminar y las otras listas, y mostrá que siguen siendo seis. Después, en un mes se bajan 20 y sortean 2. Si hay 1 mal bajada, calculá la probabilidad de no verla y decí qué escribirías si las 2 están bien. Agregá algo que tus reglas no pueden saber de H-1.",
+      "respuesta_modelo": "(1) Queda: el evento 90 no existe, y no ocupa el tope. (2) Arriba: el 12 existe y hay lugar. (3) Abajo: el hecho está comprobado y habla de `muelle`. (4) Espera: el 15 existe y el tope está completo. (5) Queda: una deducción no está comprobada. (6) Persona: cerrar no lo decide el agente. Cola: H-5, H-2, H-3, H-4, H-6. Bajadas: H-1. Esperan lugar: H-6. Decide una persona: H-3. Son 5 más 1: seis, una vez cada una. La muestra: 19/20 × 18/19 = 18/20, el 90 %. Escribiría: «sorteamos 2 de 20 y estaban bien; si hubiera 1 mal, esto pasaría 90 veces de cada 100». Las reglas no saben si el agente se calló otro registro de `muelle`, como otra hora u otro origen: hay que abrir los registros enteros.",
+      "explicacion": "Los errores más probables: gastar el tope en H-4, que deja a H-5 esperando, y contar dos veces a H-3 y H-6, que siguen en la cola. En la muestra, el error más probable es escribir que las 20 están bien. Con 2 de 20 casi no se aprende nada, y mirar las 20 lleva poco. También está bien nombrar otro límite de H-1, como que «correcto» puede ser el ingreso de quien no correspondía."
+    }
+  ]
+}

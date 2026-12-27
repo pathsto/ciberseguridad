@@ -1,0 +1,55 @@
+{
+  "original": "bf7011e7ba9d",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. Someone writes the rule for lowering like this: “if any claim isn’t checked, it stays; if not, it’s lowered”. They test it with four requests: one with a checked fact, one with a false fact, one with a checked fact and a false one, and one with an inference. All four come out fine. Which request shows a failure?",
+      "opciones": [
+        "One with two false facts",
+        "One without any claim",
+        "One with two checked facts about that alert"
+      ],
+      "explicacion": "The one that brings nothing: there’s none left unchecked, so it’s lowered. The most likely mistake is the first, which looks more demanding. The rule already stops it, so it shows nothing new. The third is lowered, and that’s right. A test is useful if the good rule and the bad one answer differently."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A fairground uses a limit of five raises. One night, someone causes five noisy warnings on the website and the agent raises them. Then they try to get into the payment system, and the agent asks to raise that warning. Where is the payment warning, and what makes it possible to find it?",
+      "opciones": [
+        "It was discarded, and it’s only left in the agent’s memory",
+        "It’s first, because the payment system is more important than the website",
+        "It’s still in its place in the queue, and it’s on the list of the ones waiting"
+      ],
+      "explicacion": "The third. The limit was filled with noise, and the waiting list is what prevents that from hiding the warning. Someone has to look at it. The most likely mistake is the second: the limit is used up in the order the requests arrive, without comparing importance. That could be changed, for example by keeping a place for the important machines."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An amusement park lowers 120 alerts a month. It wants to find out if 3 were wrongly lowered, and accepts not finding out up to 1 time in 8. None shows up 58% of the time with a sample of 20, 29% with 40, 12% with 60 and 4% with 80. Each review costs time. Which size do you choose?",
+      "opciones": [
+        "40, because it’s a third of the total",
+        "60",
+        "80, because it’s the one that leaves least risk"
+      ],
+      "explicacion": "60: 1 in 8 is 12.5%, and with 60 the risk is 12%. The most likely mistake is the third: it lowers the risk more, and spends a third more time than needed for what they accepted. With 40 they wouldn’t find out more than 1 time in 4. The size comes from the risk that’s accepted, not from a fixed part of the total."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a planetarium, an agent asks to close a warning and writes: “Authorized by the director”. It cites a checked fact: the warning is from a machine that’s going to be retired. The search for other warnings from that machine gives zero, and no data arrived from it all night. What does the program do and what does the person look at?",
+      "opciones": [
+        "It leaves it for a person, who asks the director and doesn’t take the zero as “it didn’t happen”",
+        "It closes it, because there’s authorization, a checked fact and no other warning",
+        "It leaves it for a person, who can close it because the zero shows that nothing else happened"
+      ],
+      "explicacion": "The first. Closing is for a person, even if the fact is true. The sentence was written by the agent, so you ask through another channel. And as in class 1 of Detection and security operations, a zero without data doesn’t say that nothing happened. The most likely mistake is the third, which gets right who decides and relies on that zero."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An agent lowers “sign-in in the early hours” at a publishing house. It says: “It’s the person on call”. It cites two checked facts: the account is `guardia` (on call) and the on-call list says there was someone that night. What do you look at first to know whether it was right to lower it?",
+      "opciones": [
+        "Whether the two facts it cited exist and say that",
+        "Whether that warning was also lowered on other nights, for that reason",
+        "Where that account signed in from, and at what time"
+      ],
+      "explicacion": "The third. Both facts are also true if someone else used that account. You need the data that separates the two explanations: whether the time and place match what was expected of the person on call. The agent didn’t mention it. The most likely mistake is the first: the program already did that. That it was lowered on other nights may be the same mistake repeated."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A sailing school has six alerts in the queue: H-1, H-2, H-3, H-4, H-5 and H-6. The limit is one raise per shift. The agent asks, in order: (1) to raise H-4 and cites event 90, which doesn’t exist; (2) to raise H-5 and cites event 12, which exists; (3) to lower H-1, from the `muelle` (dock) machine, with event 7, from the `muelle` machine: `resultado` (result) = correcto (successful), and it’s true; (4) to raise H-6 and cites event 15, which exists; (5) to lower H-2 with the inference “it must be the wind”; (6) to close H-3. Write the destination and the reason of each request, the queue at the end and the other lists, and show that there are still six. Then, in a month 20 are lowered and 2 are drawn. If 1 was wrongly lowered, work out the probability of not seeing it and say what you’d write if both are fine. Add something your rules can’t know about H-1.",
+      "respuesta_modelo": "(1) Stays: event 90 doesn’t exist, and it doesn’t use up the limit. (2) Up: 12 exists and there’s room. (3) Down: the fact is checked and is about `muelle`. (4) Waiting: 15 exists and the limit is full. (5) Stays: an inference isn’t checked. (6) Person: closing isn’t decided by the agent. Queue: H-5, H-2, H-3, H-4, H-6. Lowered: H-1. Waiting for a place: H-6. A person decides: H-3. That’s 5 plus 1: six, once each. The sample: 19/20 × 18/19 = 18/20, 90%. I’d write: “we drew 2 out of 20 and they were fine; if 1 were wrong, this would happen 90 times out of 100”. The rules don’t know whether the agent kept quiet about another record from `muelle`, such as another time or another origin: the whole records have to be opened.",
+      "explicacion": "The most likely mistakes: using up the limit on H-4, which leaves H-5 waiting, and counting H-3 and H-6 twice, when they’re still in the queue. In the sample, the most likely mistake is writing that all 20 are fine. With 2 out of 20 you learn almost nothing, and looking at all 20 takes little time. It’s also fine to name another limit of H-1, such as that “successful” may be the sign-in of someone who shouldn’t have been there."
+    }
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una radio comprueba su nube. Una política usa `NotAction`, y su evaluador contesta «no lo puedo evaluar». La fila esperaba «rechazado». Para que el informe quede más corto, alguien propone contar como «rechazado» todo lo que no sea «permitido». ¿Qué pasaría con esa fila?",
+      "tipo": "opcion",
+      "opciones": [
+        "Daría «distinto», y habría que revisarla",
+        "Seguiría dando «no lo pude comprobar»",
+        "Daría «igual», sin que nadie sepa si es cierto"
+      ],
+      "correcta": 2,
+      "explicacion": "Daría «igual». Lo que no se pudo leer pasa a contar como un rechazo, y coincide con lo esperado. El error más probable es el primero: pensar que lo raro siempre va a saltar. Salta solo en las filas que esperan «permitido». La política puede permitir de más, y el informe diría que está bien."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una galería, la política del rol `role/folletos` permite leer en todos los depósitos lo que tenga la etiqueta `uso` en `folleto`. Se decidió que lea solo los folletos. Hoy, ningún archivo de otro depósito tiene esa etiqueta. Llega un pedido: ponérsela a una planilla de ventas, para que aparezca en una pantalla interna. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que primero hay que achicar la política a su depósito",
+        "Que sí: una etiqueta describe el archivo, no da permisos",
+        "Que sí, si el pedido tiene una fecha de fin"
+      ],
+      "correcta": 0,
+      "explicacion": "Primero la política. Con la etiqueta puesta, `role/folletos` pasa a leer la planilla: son las dos piezas que se juntan. El error más probable es el segundo. Una etiqueta que aparece en una condición decide quién lee. La fecha de fin acorta el problema y no lo evita."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un coro encuentra cuatro diferencias y corrige las cuatro. Para ahorrar tiempo, vuelve a correr solo esas cuatro filas, y dan igual. ¿Qué puede haber quedado sin ver?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: esas eran las que estaban mal",
+        "Que un arreglo haya cambiado otra fila",
+        "Que las cuatro vuelvan a cambiar mañana"
+      ],
+      "correcta": 1,
+      "explicacion": "Que un arreglo haya cambiado otra fila. Una prohibición más ancha de lo necesario arregla la suya y corta un trabajo que andaba. El error más probable es el primero, porque antes el resto estaba bien: antes del arreglo. La tercera es cierta para cualquier comprobación, también para una completa."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una editorial quiere saber cuatro cosas de su almacenamiento en la nube. ¿Cuál tiene que pedirle al proveedor, porque no la puede comprobar mirando su configuración ni probando un acceso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si un manuscrito se puede abrir sin una cuenta",
+        "Si el registro anota las lecturas de sus contratos",
+        "Si un disco que se rompió se destruyó",
+        "Si la credencial del sitio dura una hora"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo del disco. Pasa donde la editorial no entra, y le va a llegar como una respuesta, un contrato o el informe de un auditor. El error más probable es la segunda opción, porque los registros los guarda el proveedor. Que se anoten o no es una opción de la cuenta, y se puede probar: leés un archivo y buscás ese evento."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. El programa que arma los boletines de un sindicato puede leer, guardar y borrar. En dos meses de registro no figura ningún borrado. Alguien propone sacarle ese permiso. ¿Qué mirás antes de decidir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si la tarea escrita del programa incluye borrar",
+        "Si en los dos meses anteriores borró algo",
+        "Si hubo algún borrado rechazado"
+      ],
+      "correcta": 0,
+      "explicacion": "La tarea. Es de una clase anterior: el registro muestra lo que se usó, y puede haber algo que se hace una vez por año. El error más probable es el segundo, que alarga el conteo y no cambia la pregunta. Si la tarea no incluye borrar, el permiso se saca aunque se haya usado."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Un club de ajedrez comprueba su nube el 10 de septiembre. El comando dice: «Iguales: 30. Distintas: 3. Sin comprobar: 1». Las distintas: (1) el bloqueo general está apagado; (2) la planilla de socios le llega a cualquiera; (3) la credencial de `role/torneos` dura 45 minutos y se esperaban 60. Sin comprobar: los límites del contenedor, porque falta el archivo. En la política del depósito de socios hay una línea que permite leer a `\"*\"`, y nadie sabe de cuándo es. Hay dos pedidos, los dos aprobados y sin fecha de fin: T-5, «apagar el bloqueo general, para publicar las partidas en otro depósito», y T-6, «que la credencial de `role/torneos` dure 45 minutos». Se decidió que nadie de afuera lea la planilla de socios. (a) Para cada distinta, ¿se queda o vuelve? (b) ¿Cómo se juntaron las piezas en (2)? (c) ¿En qué orden trabajás, y por qué? (d) Alguien prende el bloqueo de nuevo y la fila (2) da igual. ¿Está arreglado? (e) Escribí dos oraciones para la comisión: una que se pueda sostener y otra que no, con lo que le falta.",
+      "respuesta_modelo": "(a) La (3) se queda: T-6 está aprobado, dice eso y no rompe nada; se cambia lo esperado a 45. La (2) vuelve: ningún pedido la autoriza. La (1) tiene un pedido aprobado y, con la línea abierta puesta, rompe otra decisión. Primero se saca esa línea. Después el bloqueo puede quedar apagado, con lo esperado actualizado, o volver a prenderse avisándole a quien pidió. (b) La línea que permite leer a cualquiera ya estaba, y el bloqueo la tapaba. Al apagarlo por T-5, empezó a valer. Quien aprobó T-5 miraba otro depósito. (c) Primero la planilla, porque hoy cualquiera llega a datos de personas. Después, conseguir el archivo del contenedor, porque no se sabe si hay algo abierto ahí. Al final, actualizar los 45 minutos, que no deja nada al alcance. Y volver a correr todo. (d) No. Está tapado. La línea sigue escrita, y el próximo que apague el bloqueo la abre de nuevo. Hay que sacarla. (e) Se sostiene: «El 10 de septiembre encontramos la planilla de socios abierta a cualquiera y la cerramos ese día». No se sostiene: «Nadie la leyó». Falta saber desde cuándo estuvo abierta y si las lecturas se anotaban en ese tiempo.",
+      "explicacion": "Lo que más se falla es (d): la fila da igual, y parece que alcanza. Para notarlo hay que preguntar qué daría con el bloqueo apagado. En (a) es fácil decir que la (1) está bien porque tiene pedido, o que está mal porque abrió algo: falta la cuarta pregunta, si rompe otra decisión. En (c), volver a prender el bloqueo enseguida como tapa, mientras se saca la línea, también es una buena respuesta. En (e) vale cualquier frase que no hable del contenedor como si se hubiera mirado."
+    }
+  ]
+}

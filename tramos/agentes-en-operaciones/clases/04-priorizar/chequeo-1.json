@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un mercado de flores, un asistente automático ordena los avisos de seguridad, y a veces se equivoca. ¿Cuál de estos errores es más difícil de descubrir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Puso primero un aviso que no tenía importancia",
+        "Mandó al fondo de la lista un aviso que importaba",
+        "Puso dos avisos sin importancia antes que el resto"
+      ],
+      "correcta": 1,
+      "explicacion": "El segundo. Lo que está primero se abre, y quien lo abre ve que no era nada. Lo que está al fondo puede no abrirse nunca, y nadie nota el error. Lo más probable es elegir el primero o el tercero, porque molestan todos los días. Esa molestia es la que hace que se descubran."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una pista de aterrizaje de globos, un agente sube 45 de 60 alertas al comienzo de la cola. Cada pedido cita un evento que existe. ¿Qué conviene cambiar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Poner un tope por turno, y mostrar aparte lo que lo pasa",
+        "Quitarle al agente el permiso de subir, porque lo usó de más",
+        "Poner un tope por turno, y descartar los pedidos que lo pasan"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Con 45 arriba, la cola volvió a quedar sin orden. El tope lo evita, y la lista deja ver lo que no entró. El error más probable es el tercero: entre lo descartado puede haber algo serio, y nadie se enteraría. Quitar el permiso pierde lo que el agente sí ve bien, y subir es el error que menos cuesta."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un agente de una fábrica de paraguas acertó 97 de sus últimos 100 cierres de alertas. Proponen que cierre solo. ¿Qué pregunta decide, según la lectura?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si 97 es más de lo que acierta una persona cansada",
+        "Si el agente explica bien por qué cierra cada una",
+        "Quién se enteraría de los tres cierres equivocados"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. El permiso sale de quién nota el error, y una alerta cerrada no la vuelve a mirar nadie. El error más probable es el primero: comparar con una persona es útil para otra decisión, y los tres cierres siguen escondidos. Una buena explicación también puede acompañar un cierre equivocado."
+    }
+  ]
+}

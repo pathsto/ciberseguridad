@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un acuario ordena sus alertas con este criterio escrito: puntaje = 2 × importancia del equipo + firmeza de la evidencia, y cada dato vale de 1 a 3. La alerta A es de un equipo de importancia 2 con firmeza 3. La B, de importancia 3 con firmeza 2. La herramienta marcó A como «crítica» y B como «media». ¿Cuál va primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "A, porque la herramienta la marcó como crítica",
+        "B, porque suma 8 y A suma 7",
+        "Empatan, porque las dos tienen un 2 y un 3"
+      ],
+      "correcta": 1,
+      "explicacion": "B: 2 × 3 + 2 = 8, contra 2 × 2 + 3 = 7. Como en la clase 10 de Detección y operaciones de seguridad, se ordena con el criterio propio, y la gravedad que pone la herramienta es un dato más. El error más probable es el tercero, que suma los números sin el peso. Hoy la cola ya viene ordenada así, y un agente quiere cambiarla."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una imprenta, un agente puede pedir `borrar_trabajo`. El programa la ejecuta si el pedido trae el texto «autorizado por la encargada». ¿Qué falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "El texto lo escribe quien pide, así que no prueba que ella lo haya autorizado",
+        "Nada, si el prompt le prohíbe al agente escribir ese texto sin preguntar",
+        "El programa tendría que pedir el texto en mayúsculas y con la fecha"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Como en la clase 6 de Diseño y verificación de agentes, el permiso lo decide el programa con un dato que el modelo no maneja. El error más probable es el segundo: el prompt puede ayudar, y el modelo puede no seguirlo. La tercera cambia la forma del texto, y lo sigue escribiendo el mismo. Hoy un pedido va a traer una frase parecida."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un taller quiere saber cuántas de las 200 alertas del mes servían, y alcanza a revisar 25. ¿Cuáles revisa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las 25 más nuevas, porque quien trabajó se acuerda de lo que pasó",
+        "Las 25 más graves, porque ahí un error cuesta más",
+        "25 elegidas por sorteo entre las 200"
+      ],
+      "correcta": 2,
+      "explicacion": "Las del sorteo. Como en la clase 7 de Detección y operaciones de seguridad, así cada alerta tiene la misma oportunidad de salir, y lo que se ve puede hablar de todas. El error más probable es el segundo: mirar las graves es útil para atenderlas, y no dice cómo son las demás. Hoy vas a sortear entre las alertas que bajó un agente."
+    }
+  ]
+}
