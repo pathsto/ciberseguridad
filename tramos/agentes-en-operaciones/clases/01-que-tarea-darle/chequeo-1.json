@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un club de montaña tiene 800 registros de ingreso. Un modelo los lee y entrega una lista con los seis que le parecen raros. Alguien los abre: los seis son raros de verdad. ¿Qué falta saber para usar esa lista en lugar de leer los registros?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si los seis de la lista están bien elegidos",
+        "Si quedó algún registro raro afuera de la lista",
+        "Si el modelo puede explicar por qué eligió esos seis"
+      ],
+      "correcta": 1,
+      "explicacion": "Si quedó alguno afuera. Lo que está en la lista se puede abrir y mirar, y ya se hizo. Lo que falta no aparece en ningún lado, y la lista no avisa. El error más probable es quedarse tranquilo porque los seis estaban bien. Una explicación de esos seis tampoco habla de los otros 794."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un hostal, un modelo lee los avisos de «no anda el wifi» y anota a qué habitación hay que ir. ¿Cuál es una buena respuesta a «quién notaría un error»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quien revise las anotaciones antes de usarlas",
+        "El modelo, si se le pide que controle lo que escribió",
+        "El huésped al que le golpean la puerta sin haber pedido nada"
+      ],
+      "correcta": 2,
+      "explicacion": "El huésped. Se da cuenta aunque nadie se siente a comprobar, y se puede decir por qué. El error más probable es el primero: esa persona encuentra el error solo si comprueba, y eso ya se cuenta aparte, en minutos. El modelo que se controla a sí mismo escribe otro texto, que también hay que comprobar."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un faro tiene un cuaderno de guardia escrito a mano. Pasarlo a texto lleva 50 minutos. La única forma de saber si quedó bien es volver a leer el cuaderno entero, renglón por renglón, y tarda lo mismo. ¿Qué se anota en «comprobar»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los 5 minutos que lleva leer el texto terminado",
+        "50 minutos",
+        "Nada, porque un error se corrige fácil"
+      ],
+      "correcta": 1,
+      "explicacion": "50 minutos: comprobar es volver a hacerlo. El error más probable es el primero. Leer solo el texto dice si se entiende, no si es lo que decía el cuaderno. Que se corrija fácil contesta otra pregunta, la de deshacer."
+    }
+  ]
+}

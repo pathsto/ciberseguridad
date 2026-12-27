@@ -1,0 +1,22 @@
+{
+  "Name": "catalogo-web",
+  "User": "10001:10001",
+  "Binds": [
+    "/srv/calafate/publicado:/datos:ro"
+  ],
+  "NetworkMode": "red-sitio",
+  "Privileged": false,
+  "CapAdd": [],
+  "CapDrop": [
+    "ALL"
+  ],
+  "SecurityOpt": [
+    "no-new-privileges"
+  ],
+  "ReadonlyRootfs": true,
+  "Tmpfs": {
+    "/tmp": "size=64m"
+  },
+  "Memory": 402653184,
+  "PidsLimit": 60
+}

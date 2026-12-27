@@ -1,0 +1,6 @@
+statement,verdict,event,field,missing,explanation
+1,can't be known,,,"A different session name for each program, or the source of the session",
+2,a field shows it,m-05,userIdentity.sessionContext.sessionIssuer.userName,,
+3,a field contradicts it,m-01,errorCode,,
+4,can't be known,,,The log of what was requested after 11:05:00,
+5,can't be known,,,The policy the bucket had before 10:12:05,

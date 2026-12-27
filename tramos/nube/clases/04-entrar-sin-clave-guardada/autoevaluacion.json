@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El programa «cuotas» de un gimnasio corre en una máquina de la nube, con una clave en un archivo. Quieren que no quede ninguna clave que copiar de ahí. ¿Qué propuesta lo logra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar la clave todas las semanas, con un programa que lo haga solo",
+        "Usar el rol de la máquina y borrar la clave",
+        "Guardar la clave cifrada, con otra clave para abrirla"
+      ],
+      "correcta": 1,
+      "explicacion": "El rol. La máquina recibe una credencial temporal, y no hay archivo con una clave larga. Cambiarla cada semana acorta cuánto sirve una copia, y siempre hay una para copiar. Cifrarla mueve el problema: ahora hay que guardar la clave que la abre, en la misma máquina."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una orquesta usa GitHub desde 2022, con el formato viejo de `sub`. Hoy activa el formato con identificadores y no toca la condición, que pide `sub` igual a `repo:orquesta-ejemplo/partituras:ref:refs/heads/main`. ¿Qué pasa la próxima vez que se acepta un cambio en `main`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entra igual, porque es el mismo repositorio y la misma rama",
+        "Entra, y también cualquier otra cuenta con ese nombre",
+        "El trabajo de la orquesta queda afuera: el texto cambió"
+      ],
+      "correcta": 2,
+      "explicacion": "Queda afuera. Ahora `sub` dice `repo:orquesta-ejemplo@…/partituras@…`, y la condición pide otro texto. Falla cerrando: no le abre a nadie, y corta la publicación. Lo que es igual para una persona no lo es para `StringEquals`. Se cambian las dos cosas juntas."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. La clave con la que una clínica veterinaria guarda y lee historias quedó en un chat de cien personas. Cambiarla lleva un día, porque hay que ir al local. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Desactivarla, aunque el programa quede cortado hasta mañana",
+        "Crear la nueva y dejar las dos activas hasta comprobar que todo anda",
+        "Borrar el mensaje del chat y cambiarla en la fecha prevista"
+      ],
+      "correcta": 0,
+      "explicacion": "Desactivarla. La clave permite leer y cambiar datos sensibles, y durante un día la puede usar cualquiera de esas cien personas. Un día sin el programa cuesta, y tiene arreglo. Lo que se lea o se cambie, no siempre. El orden de la segunda opción es el correcto cuando nadie copió la clave. Borrar el mensaje no la apaga."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una mutual tiene una cuenta de emergencia con contraseña larga y segundo factor. Para entrar, pasa por el mismo sistema de ingreso que usan todos. ¿Cuál es el problema principal?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que su contraseña no vence cada pocas horas",
+        "Que falla justo cuando falla lo que tendría que reemplazar",
+        "Que debería usarse todos los días para saber que anda"
+      ],
+      "correcta": 1,
+      "explicacion": "Depende de lo mismo que la entrada normal, así que no sirve en la emergencia para la que existe. Que su contraseña dure es a propósito: se compensa con el segundo factor, el lugar donde se guarda y un aviso al usarla. Se ensaya de vez en cuando, y no se usa todos los días."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En un archivo histórico, el rol «publicar» solo lo recibe el trabajo correcto: la condición pide identificadores, rama y nombre del trabajo. La credencial dura quince minutos. El rol permite `s3:*`, todas las acciones, sobre todo el almacenamiento. La tarea es guardar la página en `sitio/`. ¿Qué queda por arreglar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: entra solo quien corresponde, y por poco tiempo",
+        "La condición, porque puede entrar otro repositorio",
+        "El permiso: el trabajo puede borrar todo lo demás"
+      ],
+      "correcta": 2,
+      "explicacion": "El permiso. Son dos preguntas distintas: quién recibe el rol y qué puede hacer con él. La condición contesta la primera, y bien. Quince minutos alcanzan para borrar mucho. El permiso sale de la tarea: guardar en `sitio/`, y nada más. Es el criterio de Seguridad de sistemas e identidad 6: solo lo que necesita."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un jardín botánico publica su guía desde el repositorio `guia` (identificador `640118`) de la organización `jardin-ejemplo` (`38115`), con el formato nuevo de `sub`. Publica el trabajo `subir`, cuando se acepta un cambio en la rama `estable`, sin ambiente. La condición de hoy es `StringLike`, `sub` como `repo:jardin-ejemplo@38115/guia@640118:*`. Contestá: a) dos tokens que hoy entran y no corresponden, con su `sub`; b) la condición corregida; c) un token que siga entrando y no corresponda aun con tu corrección, o por qué no hay ninguno que se te ocurra; d) el sensor de riego guarda datos con una clave de acceso, corre en un equipo que solo acepta eso, y nadie sabe de quién es la responsabilidad de cambiarla: qué tres cosas escribís.",
+      "respuesta_modelo": "a) `repo:jardin-ejemplo@38115/guia@640118:pull_request`, un cambio que nadie aceptó, y `repo:jardin-ejemplo@38115/guia@640118:ref:refs/heads/borrador`, otra rama. También valdría uno con un ambiente. b) `StringEquals`, `sub` igual a `repo:jardin-ejemplo@38115/guia@640118:ref:refs/heads/estable`. c) Otro trabajo del mismo repositorio que corra en `estable` sin ambiente, por ejemplo uno que revise la ortografía: tiene el mismo `sub`. Se deja afuera si se pide además `workflow` igual a `subir`. Quien ya lo pidió puede contestar que no se le ocurre otro. d) Por qué sigue con una clave larga: el equipo no acepta otra cosa. Quién la cambia y en qué fecha, con un aviso antes. Dónde está guardada y quién la lee. También vale el orden del cambio.",
+      "explicacion": "El error más probable es dar por buena la condición porque tiene los identificadores. Dicen de qué repositorio viene, y el `*` del final acepta cualquier cosa de adentro. Otro error: poner `main` por costumbre, cuando la rama es `estable`. En la c, fijate que tu token tenga exactamente el `sub` que pide tu condición. En la d, «cambiarla seguido» no alcanza si no dice quién ni cuándo."
+    }
+  ]
+}

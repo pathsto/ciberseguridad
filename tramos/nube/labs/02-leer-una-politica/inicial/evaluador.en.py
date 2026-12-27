@@ -54,5 +54,5 @@ def decidir(pedido, politicas):
             return NO_SE, desconocido(sentencia)
     # Gap 4. From here on, everything in the policies can be evaluated.
     # sentencia_coincide(sentencia, pedido) says whether a statement is about this request.
-    # Return PROHIBIDO (forbidden), sid or PERMITIDO (allowed), sid or SIN_PERMISO (no permission), None.
+    # Return PROHIBIDO (“it is forbidden”), sid or PERMITIDO (“allowed”), sid or SIN_PERMISO (“there is no permission”), None.
     raise NotImplementedError("gap 4")

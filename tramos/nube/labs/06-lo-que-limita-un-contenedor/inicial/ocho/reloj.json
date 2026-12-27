@@ -1,0 +1,20 @@
+{
+  "Name": "reloj",
+  "User": "0",
+  "Binds": [],
+  "NetworkMode": "none",
+  "Privileged": false,
+  "CapAdd": [
+    "SYS_TIME"
+  ],
+  "CapDrop": [
+    "ALL"
+  ],
+  "SecurityOpt": [
+    "no-new-privileges"
+  ],
+  "ReadonlyRootfs": true,
+  "Tmpfs": {},
+  "Memory": 268435456,
+  "PidsLimit": 100
+}

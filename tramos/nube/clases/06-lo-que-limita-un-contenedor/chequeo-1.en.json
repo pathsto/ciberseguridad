@@ -1,0 +1,32 @@
+{
+  "original": "2ccaf589061b",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A flower shop launched a container with no options: just the image, which doesn't say which account it runs with. They say: “We didn't give it anything, so it is as limited as it can be”. What is wrong?",
+      "opciones": [
+        "That it runs as root and with no memory cap",
+        "That its system call filter is turned off",
+        "Nothing: with no options, Docker sets all the limits"
+      ],
+      "explicacion": "It runs as root and without a cap. They are the two limits that have to be asked for. The filter is the other way round: Docker sets it by itself, and it is lost if someone turns it off. The most likely mistake is to look for dangerous options that are written down and not look at what is missing."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. In a container, `User` is `10001:0`, `CapAdd` is empty, `NetworkMode` is `red-vivero` and `Memory` is `134217728`. Which limit in the table did it lose?",
+      "opciones": [
+        "The account, because it says 0",
+        "The network, because it doesn't use `none`",
+        "None, with what those fields show"
+      ],
+      "explicacion": "None. The account is what goes before the colon: 10001. The 0 after it is the group, which is worth changing too, and it doesn't turn the program into root. A network with its own name isn't the machine's: that one is called `host`. And there is a memory cap, of 128 MB. The fields the question doesn't show would still have to be looked at."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. You find a container with `NetworkMode` set to `host`. What can you state with that piece of data?",
+      "opciones": [
+        "That someone has already got into another program on the machine",
+        "That it can reach what listens on the machine",
+        "That it can read the machine's files"
+      ],
+      "explicacion": "That it can reach what listens on the machine. The configuration says what comes within reach, and not what happened: for that you need logs. The files are another limit, and depend on what is mounted. Each field speaks about one single thing."
+    }
+  }
+}

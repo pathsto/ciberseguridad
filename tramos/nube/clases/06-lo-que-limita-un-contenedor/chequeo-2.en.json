@@ -1,0 +1,32 @@
+{
+  "original": "304dc26aded1",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. Docker's socket was mounted in a container with `:ro`. It has no network, no capabilities and another account, which has permission to connect to the socket. Can it create another container?",
+      "opciones": [
+        "No, because the socket is read-only",
+        "Yes, because Docker carries out the order, outside",
+        "No, because all its capabilities were removed"
+      ],
+      "explicacion": "Yes. `ro` prevents changing the socket's file, and not sending a request through it. The capabilities and the network limit the program that asks, not Docker, which is the one that carries it out. What would stop it is an account without permission to connect, and here it has that permission. It is fixed by removing the mount."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A laboratory launched with `--privileged` a program that reads a card reader connected by USB. Which change is best?",
+      "opciones": [
+        "Leave it, and give it a memory cap",
+        "Change it for `--network host`",
+        "Remove it, and give it only that reader with `--device`"
+      ],
+      "explicacion": "Give it only the reader. Privileged mode also gives it the disks, all the capabilities and unfiltered calls, and the program needed one single thing. The memory cap is good and doesn't touch this problem. The machine's network has nothing to do with a USB reader, and widens its reach."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. One of these three containers has to be fixed today, and the other two tomorrow. All three receive files from anyone. There is customer data on the machine. Which one goes first?",
+      "opciones": [
+        "The one that runs as root and has `/etc` mounted with write access",
+        "The one with no memory cap",
+        "The one with the system call filter turned off"
+      ],
+      "explicacion": "The one with `/etc`. If someone takes over that program, they can change the machine's accounts without any other flaw being needed. Without a cap, the damage is that the machine runs out of memory. With the filter turned off, a flaw in the kernel is needed as well. The argument for the filter is that it affects everyone, and that is true: that is why it gets fixed tomorrow and not next month."
+    }
+  }
+}

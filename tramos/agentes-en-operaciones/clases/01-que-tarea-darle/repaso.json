@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una pista de bowling, un agente termina una tarea y escribe: «Listo, ya cerré la cuenta de prueba». ¿Dónde se mira si la cerró?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el sistema de cuentas, buscando cómo quedó esa cuenta",
+        "En la respuesta, buscando si suena segura",
+        "En una segunda respuesta, preguntándole si la cerró"
+      ],
+      "correcta": 0,
+      "explicacion": "En el sistema de cuentas. Como en la clase 2 de Diseño y verificación de agentes, lo que escribe el modelo es texto, y lo que cambia algo es el programa. El error más común es el tercero: otra respuesta es más texto del mismo lado. Hoy vas a anotar, antes de dar una tarea, cuánto cuesta ese control."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un camping buscan ingresos de una cuenta entre las 2 y las 4. La búsqueda no trae nada. Después ven que a ese registro le faltan todos los datos de 2 a 3. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la cuenta no se usó entre las 2 y las 4",
+        "Que alguien borró los datos de 2 a 3",
+        "Que de 3 a 4 no hay ingresos en el registro, y de 2 a 3 no se sabe"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Como en la clase 1 de Detección, «no hubo» y «no hay datos» se ven igual en una búsqueda vacía. La primera cubre una hora sin datos. La segunda agrega una causa que nada muestra. Hoy la misma idea aparece en una lista: que algo no figure no quiere decir que no exista."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un lavadero de autos, el prompt de un agente dice: «No borres archivos». El programa que lo rodea tiene una función que borra archivos, y ejecuta lo que el modelo pida. ¿Qué cambio impide que borre?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribir la orden en mayúsculas y repetirla al final",
+        "Sacar esa función de lo que el programa le ofrece y ejecuta",
+        "Pedirle al modelo que avise antes de borrar"
+      ],
+      "correcta": 1,
+      "explicacion": "Sacar la función. Como en la clase 6 de Diseño y verificación de agentes, un permiso lo hace cumplir el programa. Un prompt puede ayudar, y el modelo puede no seguirlo. La tercera tiene el mismo problema: avisar también depende de él. Hoy, cuando una tarea «solo lee», es porque el programa no le da con qué escribir."
+    }
+  ]
+}

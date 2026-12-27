@@ -1,0 +1,11 @@
+evento,hora,quien,desde,que,resultado,campo
+r-07,12:31:05,user/nahuel,203.0.113.24,"AssumeRole: toma el rol mantenimiento, con la sesión nahuel",hecho,requestParameters.roleSessionName
+r-01,12:38:20,sesión nahuel,203.0.113.24,"PutEventSelectors: deja el registro sin lecturas de archivos",hecho,requestParameters.eventSelectors.dataResources
+r-05,14:02:11,role/asistente-consultas,198.51.100.40,"AssumeRole: toma el rol mantenimiento, con la sesión asistente-consultas",hecho,requestParameters.roleArn
+r-10,14:06:33,sesión asistente-consultas,198.51.100.40,"PutBucketPolicy: pide abrir prestamos/ de red-calafate-planillas a cualquiera",rechazado,errorCode
+r-02,14:09:47,sesión asistente-consultas,198.51.100.40,"PutAccountPublicAccessBlock: apaga el bloqueo general de la cuenta",hecho,requestParameters.PublicAccessBlockConfiguration
+r-06,14:11:20,sesión asistente-consultas,198.51.100.40,"PutBucketPolicy: la misma política de antes. Queda público",hecho,requestParameters.bucketPolicy
+r-17,16:58:30,user/nahuel,203.0.113.24,"AssumeRole: vuelve a tomar el rol mantenimiento",hecho,requestParameters.roleArn
+r-04,17:02:10,sesión nahuel,203.0.113.24,"PutAccountPublicAccessBlock: prende el bloqueo general. Deja de ser público",hecho,requestParameters.PublicAccessBlockConfiguration
+r-14,17:06:45,sesión nahuel,203.0.113.24,"PutBucketPolicy: saca la línea que abría prestamos/",hecho,requestParameters.bucketPolicy
+r-08,17:20:15,sesión nahuel,203.0.113.24,"PutEventSelectors: vuelve a anotar las lecturas de red-calafate-planillas",hecho,requestParameters.eventSelectors.dataResources

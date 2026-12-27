@@ -1,0 +1,33 @@
+{
+  "cuenta": "pagina",
+  "archivo": "borradores/abril.pdf",
+  "etiquetas": {},
+  "politica": {
+    "Version": "2012-10-17",
+    "Statement": [
+      {
+        "Sid": "ParaLaRed",
+        "Effect": "Allow",
+        "Principal": "*",
+        "Action": "s3:GetObject",
+        "Resource": "arn:aws:s3:::red-calafate-boletin/*",
+        "Condition": {
+          "StringEquals": {
+            "aws:PrincipalOrgID": "o-ejemplo2027"
+          }
+        }
+      }
+    ]
+  },
+  "lista": {
+    "Grants": [
+      {
+        "Grantee": {
+          "Type": "CanonicalUser",
+          "ID": "cuenta-pagina"
+        },
+        "Permission": "FULL_CONTROL"
+      }
+    ]
+  }
+}

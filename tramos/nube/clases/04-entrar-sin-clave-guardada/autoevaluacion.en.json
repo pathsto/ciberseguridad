@@ -1,0 +1,55 @@
+{
+  "original": "740ac6970fbf",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A gym's program «cuotas» (fees) runs on a machine in the cloud, with a key in a file. They want no key left there to copy. Which proposal achieves it?",
+      "opciones": [
+        "Changing the key every week, with a program that does it on its own",
+        "Using the machine's role and deleting the key",
+        "Keeping the key encrypted, with another key to open it"
+      ],
+      "explicacion": "The role. The machine receives a temporary credential, and there is no file with a long-lived key. Changing it every week shortens how long a copy works, and there is always one to copy. Encrypting it moves the problem: now the key that opens it has to be stored, on the same machine."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An orchestra has used GitHub since 2022, with the old format of `sub`. Today it turns on the format with identifiers and doesn't touch the condition, which asks for `sub` equal to `repo:orquesta-ejemplo/partituras:ref:refs/heads/main`. What happens the next time a change is accepted in `main`?",
+      "opciones": [
+        "It gets in all the same, because it is the same repository and the same branch",
+        "It gets in, and so does any other account with that name",
+        "The orchestra's job is kept out: the text changed"
+      ],
+      "explicacion": "It is kept out. Now `sub` says `repo:orquesta-ejemplo@…/partituras@…`, and the condition asks for another text. It fails closed: it opens to nobody, and it stops the publishing. What is the same to a person isn't to `StringEquals`. Both things are changed together."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. The key a veterinary clinic uses to save and read records ended up in a chat of a hundred people. Changing it takes a day, because someone has to go to the premises. What do you do first?",
+      "opciones": [
+        "Deactivate it, even if the program is cut off until tomorrow",
+        "Create the new one and leave both active until you check that everything works",
+        "Delete the message from the chat and change it on the planned date"
+      ],
+      "explicacion": "Deactivate it. The key allows reading and changing sensitive data, and for a day any of those hundred people can use it. A day without the program costs something, and can be put right. What is read or changed can't always be. The order in the second option is the right one when nobody has copied the key. Deleting the message doesn't turn it off."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A mutual society has an emergency account with a long password and a second factor. To get in, it goes through the same sign-in system everyone uses. What is the main problem?",
+      "opciones": [
+        "That its password doesn't expire every few hours",
+        "That it fails exactly when the thing it should replace fails",
+        "That it should be used every day to know that it works"
+      ],
+      "explicacion": "It depends on the same thing as the normal way in, so it is no use in the emergency it exists for. That its password lasts is on purpose: the second factor, the place where it is kept and an alert when it is used make up for it. It is rehearsed from time to time, and not used every day."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In a historical archive, only the right job receives the role «publicar» (publish): the condition asks for identifiers, branch and job name. The credential lasts fifteen minutes. The role allows `s3:*`, every action, on all the storage. The task is to save the page in `sitio/`. What is left to fix?",
+      "opciones": [
+        "Nothing: only the right one gets in, and for a short time",
+        "The condition, because another repository can get in",
+        "The permission: the job can delete everything else"
+      ],
+      "explicacion": "The permission. They are two different questions: who receives the role and what they can do with it. The condition answers the first, and well. Fifteen minutes are enough to delete a lot. The permission comes from the task: saving in `sitio/`, and nothing else. It is the criterion from System security and identity 6: only what it needs."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, no help. A botanical garden publishes its guide from the repository `guia` (identifier `640118`) of the organization `jardin-ejemplo` (`38115`), with the new format of `sub`. The job `subir` (upload) publishes it, when a change is accepted in the branch `estable` (stable), with no environment. Today's condition is `StringLike`, `sub` like `repo:jardin-ejemplo@38115/guia@640118:*`. Answer: a) two tokens that get in today and aren't the right job, with their `sub`; b) the corrected condition; c) a token that still gets in and isn't the right job even with your correction, or why you can't think of any; d) the watering sensor saves data with an access key, runs on a device that only accepts that, and nobody knows whose responsibility it is to change it: which three things you write down.",
+      "explicacion": "The most likely mistake is to accept the condition because it has the identifiers. They say which repository it comes from, and the `*` at the end accepts anything inside it. Another mistake: writing `main` out of habit, when the branch is `estable`. In c, check that your token has exactly the `sub` your condition asks for. In d, “change it often” isn't enough if it doesn't say who or when.",
+      "respuesta_modelo": "a) `repo:jardin-ejemplo@38115/guia@640118:pull_request`, a change nobody accepted, and `repo:jardin-ejemplo@38115/guia@640118:ref:refs/heads/borrador`, another branch. One with an environment would also be valid. b) `StringEquals`, `sub` equal to `repo:jardin-ejemplo@38115/guia@640118:ref:refs/heads/estable`. c) Another job in the same repository that runs on `estable` with no environment, for example one that checks the spelling: it has the same `sub`. It is kept out if `workflow` equal to `subir` is asked for as well. Whoever already asked for it can answer that they can't think of another. d) Why it stays with a long-lived key: the device doesn't accept anything else. Who changes it and on which date, with a reminder beforehand. Where it is kept and who reads it. The order of the change is also valid."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un planetario tiene un depósito con una sola línea: `Allow`, `\"*\"`, leer, si la etiqueta `visible` es distinta de `no` (`StringNotEquals`). Suben `presupuesto.xlsx` y se olvidan de la etiqueta. Su lista tiene solo a la propia cuenta y el bloqueo está apagado. ¿A quién le llega?",
+      "tipo": "opcion",
+      "opciones": [
+        "A nadie de afuera: sin etiqueta no hay permiso",
+        "A cualquiera: lo que falta también es distinto de `no`",
+        "A cualquiera con cuenta: hay que identificarse"
+      ],
+      "correcta": 1,
+      "explicacion": "A cualquiera. Con `StringNotEquals`, un dato que no está cumple la condición. El error más probable es el primero, que sería cierto si la línea pidiera `StringEquals` con `si`. Conviene que lo público se marque, para que un olvido cierre en vez de abrir."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una editorial tiene el bloqueo general prendido y lo va a apagar. De estos tres archivos, ¿cuál queda al alcance de alguien de afuera?",
+      "tipo": "opcion",
+      "opciones": [
+        "`contratos.pdf`: política, `Allow` para `role/legales`; lista, solo la propia cuenta",
+        "`tapas.zip`: política, `Allow` para `\"*\"` y `Deny` para `\"*\"`; lista, solo la propia cuenta",
+        "`ventas.csv`: política, `Allow` para `role/ventas`; lista, `READ` para `AuthenticatedUsers`"
+      ],
+      "correcta": 2,
+      "explicacion": "`ventas.csv`. Hoy la lista está tapada; sin el bloqueo le llega a cualquiera con una cuenta del proveedor. El error más probable es `tapas.zip`, por el asterisco: el `Deny` lo sigue cerrando. A `contratos.pdf` nada lo abre. Hoy los tres dan «cerrado», y hay que buscar qué cierra a cada uno."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un laboratorio mandó por error un enlace firmado a la persona equivocada. Vence mañana. Con la misma clave firmó otros quince, que están bien. ¿Cuál de estas medidas corta ese enlace ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Retirar la clave, y rehacer los otros quince",
+        "Prender el bloqueo general de la cuenta",
+        "Sacar de la política las líneas para cualquiera"
+      ],
+      "correcta": 0,
+      "explicacion": "Retirar la clave. Corta los dieciséis, y por eso hay que rehacer los buenos. El error más probable es el segundo: el bloqueo frena lo que está abierto al público, y este enlace usa el permiso de quien firmó. Con la política pasa lo mismo. Ninguna deshace una descarga que ya ocurrió."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Para saber si `becas.csv` está expuesto, Lisandro abre su dirección en una ventana sin sesión iniciada. Le da «acceso denegado». Concluye: «Nadie de afuera lo puede leer». ¿Qué le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: probó sin sesión, que es el caso más abierto",
+        "Repetir la prueba otro día, por si cambió algo",
+        "Ver si le llega a quien tiene una cuenta cualquiera, y qué tapa el bloqueo"
+      ],
+      "correcta": 2,
+      "explicacion": "Mirar los otros casos. Su prueba muestra que hoy, sin cuenta, no se llega. No dice nada de quien tiene una cuenta del proveedor, ni de lo que pasaría sin el bloqueo. El error más probable es el primero: una prueba vale para quien la hizo. Eso se contesta leyendo la política, la lista y el bloqueo."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un programa firma enlaces que duran diez minutos. Alguien que dejó el equipo se llevó una copia de la clave con la que firma. Nahir dice: «No es urgente: los enlaces vencen en diez minutos». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón, si nadie alarga los vencimientos",
+        "Que hay que retirarla ya: con ella se firman enlaces nuevos",
+        "Que alcanza con cambiarla en la próxima renovación"
+      ],
+      "correcta": 1,
+      "explicacion": "Retirarla ya. El vencimiento limita un enlace, no la clave: quien la tiene arma otro con la fecha que quiera. Es de clases anteriores: con un secreto que ya se copió, primero se corta y después se acomoda, aunque el programa se detenga un rato. Si nadie lo copió, conviene el otro orden: dar la clave nueva, comprobar que anda y recién ahí retirar la vieja."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio, sin ayuda. Una mutual tiene una cuenta con el bloqueo general prendido. En el depósito `mutual-ejemplo-tramites` hay un archivo, `altas.csv`, sin etiquetas. La política tiene dos líneas para leer todo el depósito. `Atencion`: `Allow` para `role/atencion`. `Consulta`: `Allow` para `\"*\"`, si la etiqueta `tipo` es distinta de `privado` (`StringNotEquals`). La lista de `altas.csv` tiene solo a la propia cuenta. (a) ¿A quién de afuera le llega hoy, y qué regla decide? (b) ¿Y si apagan el bloqueo? (c) Alguien propone cifrar el disco y dejar todo como está. ¿Qué le contestás? (d) ¿Qué cambiarías, y con qué dos pruebas lo darías por bueno? (e) Un socio sin cuenta necesita ver ese archivo una vez. ¿Qué harías y qué riesgo queda?",
+      "tipo": "abierta",
+      "respuesta_modelo": "(a) A nadie de afuera. `Consulta` lo abre, porque sin etiqueta «distinta de `privado`» se cumple, y el bloqueo lo tapa. (b) A cualquiera, por `Consulta`. (c) Que no cambia a quién le llega: el servicio descifra para quien las reglas dejan pasar. Protege si alguien se lleva el disco. (d) Borrar `Consulta`. Las dos pruebas: con el bloqueo apagado en una copia de las reglas, alguien de afuera no llega; y `role/atencion` sigue leyendo. (e) Antes, ver si le corresponde el archivo entero o alcanza con darle sus datos. Si corresponde, un enlace firmado a ese archivo, que dure lo justo. Queda el riesgo de que lo reenvíe: le sirve a quien lo tenga hasta que venza o se retire la clave.",
+      "explicacion": "Lo que decide (a) y (b) es separar «cerrado» de «tapado». En (d) también vale cambiar `Consulta` a `StringEquals` con una etiqueta que marque lo público, si explicás para qué hace falta que algo sea público. Ponerle `privado` a ese archivo arregla uno y deja abierta la puerta para el próximo. Si propusiste una sola prueba, falta el otro lado: que no le llegue a quien no corresponde y que le siga llegando a quien sí. En (e), abrir el depósito por un rato no es lo mismo: le llegaría a cualquiera."
+    }
+  ]
+}

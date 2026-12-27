@@ -1,5 +1,5 @@
 {
-  "original": "664c314826a4",
+  "original": "57f207436e16",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -23,7 +23,7 @@
     },
     "aws-condiciones": {
       "titulo": "IAM JSON policy elements: Condition operators",
-      "por_que": "Class 2. Read: the opening notice, on what a condition gives when the request does not carry the value. Link only."
+      "por_que": "Classes 2 and 5. Read: the opening notice, on what a condition gives when the request does not carry the value. Link only."
     },
     "aws-varias-condiciones": {
       "titulo": "IAM: Conditions with multiple context keys or values",
@@ -69,17 +69,89 @@
       "titulo": "OpenID Connect reference",
       "por_que": "Class 4. Read: “Example subject claims” and “Immutable subject claims”. It says what the token carries depending on the branch, pull request or environment."
     },
+    "aws-cambiar-clave": {
+      "titulo": "Update access keys",
+      "por_que": "Class 4. Read: “Updating IAM user access keys (console)”. It gives the steps to change a key without interrupting the programs. Link only."
+    },
+    "aws-clave-expuesta": {
+      "titulo": "What to do if you inadvertently expose an AWS access key",
+      "por_que": "Class 4. Read: the steps and “Invalidating Temporary Security Credentials”. It explains which order suits depending on what the key allows. Link only."
+    },
+    "aws-claves-condicion": {
+      "titulo": "IAM and AWS STS condition context keys",
+      "por_que": "Class 4. Read: the GitHub tab of the OIDC keys. It recommends using identifiers and not names. Link only."
+    },
+    "aws-emergencia": {
+      "titulo": "Security Pillar: Establish emergency access process",
+      "por_que": "Class 4. Read: the beginning and “Common anti-patterns”. It says what an emergency way in cannot depend on. Link only."
+    },
+    "aws-temporales": {
+      "titulo": "Temporary security credentials in IAM",
+      "por_que": "Class 4. Read: the beginning. It defines a temporary credential. Link only."
+    },
+    "aws-rol-maquina": {
+      "titulo": "Retrieve security credentials from instance metadata",
+      "por_que": "Class 4. Read: the beginning. It says that the credential of a machine's role is temporary and renews on its own. Link only."
+    },
+    "aws-sesion-token": {
+      "titulo": "AWS STS API Reference: AssumeRoleWithWebIdentity",
+      "por_que": "Class 4. Read: “Session Duration”. It gives how long the session received with a token lasts. Link only."
+    },
+    "aws-rol-github": {
+      "titulo": "Create a role for OpenID Connect federation",
+      "por_que": "Class 4. Read: “Configuring a role for GitHub OIDC identity provider”. It shows the condition in a real account. Link only."
+    },
+    "google-rotar": {
+      "titulo": "Service account key rotation",
+      "por_que": "Class 4. Read: “How often to rotate keys” and “Key rotation process”. It recommends changing keys at least every 90 days."
+    },
+    "github-cambiar-nombre": {
+      "titulo": "Renaming an organization",
+      "por_que": "Class 4. Read: “What happens when I change my organization's name?”. It says that the previous name becomes available for another account."
+    },
     "aws-publico": {
       "titulo": "Blocking public access to your Amazon S3 storage",
       "por_que": "Class 5. Read: “The meaning of ‘public’”. It defines when a policy leaves a bucket open. Link only."
     },
     "google-publico": {
       "titulo": "Public access prevention",
-      "por_que": "Class 5. Read: “Behavior when enforced” and “Behavior if disabled”. It shows that turning the block off can reopen what it covered, and that it does not stop a signed URL."
+      "por_que": "Class 5. Read: “Behavior when enforced”, “Behavior if disabled” and “Considerations”. It shows that turning the block off can reopen what it covered, and that it does not stop a signed URL."
     },
     "google-enlaces": {
       "titulo": "Signed URLs",
-      "por_que": "Class 5. Read: “Overview”. Whoever has the URL gets in while it lasts, without needing an account."
+      "por_que": "Class 5. Read: “Overview” and the first paragraph of “When should you use a signed URL?”. Whoever has the URL gets in while it lasts, without needing an account."
+    },
+    "aws-listas": {
+      "titulo": "Access control list (ACL) overview",
+      "por_que": "Class 5. Read: “Amazon S3 predefined groups” and “What permissions can I grant?”. It defines the two groups that include people outside and what each permission gives on a bucket and on a file. Link only."
+    },
+    "aws-listas-apagadas": {
+      "titulo": "Controlling ownership of objects and disabling ACLs for your bucket",
+      "por_que": "Class 5. Read: the beginning. It says that access lists come disabled in new buckets. Link only."
+    },
+    "aws-orden-objeto": {
+      "titulo": "How Amazon S3 authorizes a request for an object operation",
+      "por_que": "Class 5. Read: the contexts of the request. A prohibition by the bucket's owner is looked at before the file's list. Link only."
+    },
+    "aws-claves-globales": {
+      "titulo": "AWS global condition context keys",
+      "por_que": "Class 5. Read: aws:PrincipalOrgID. Requests with no account don't carry that value. Link only."
+    },
+    "aws-enlaces": {
+      "titulo": "Download and upload objects with presigned URLs",
+      "por_que": "Class 5. Read: the beginning, “Who can create a presigned URL”, “Expiration time for presigned URLs” and the beginning of “Limiting presigned URL capabilities”. A link can do what its signer can do. Link only."
+    },
+    "aws-cifrado-servicio": {
+      "titulo": "Protecting data with server-side encryption",
+      "por_que": "Class 5. Read: the beginning. The service encrypts when it stores and decrypts when it delivers. Link only."
+    },
+    "aws-cifrado-kms": {
+      "titulo": "Using server-side encryption with AWS KMS keys (SSE-KMS)",
+      "por_que": "Class 5. Read: “Permissions”. With a KMS key, reading a file also takes permission on the key. Link only."
+    },
+    "python-hmac": {
+      "titulo": "hmac: Keyed-Hashing for Message Authentication (Spanish edition)",
+      "por_que": "Class 5. Read: hmac.new, hexdigest and compare_digest. They are used to sign and compare in the practice. Link only."
     },
     "docker-seguridad": {
       "titulo": "Docker Engine security",
@@ -92,6 +164,30 @@
     "nist-contenedores": {
       "titulo": "SP 800-190: Application Container Security Guide",
       "por_que": "Classes 6 and 12. Read: §§3.1.2 to 3.1.5, 3.4.1 to 3.4.5 and 4.1.3 to 4.1.5. It describes which configuration lets something out of a container and why a secret does not go in the image. It is from 2017: the risks still apply, the tools it names may have changed."
+    },
+    "docker-correr": {
+      "titulo": "Running containers",
+      "por_que": "Class 6. Read: “User” and “Runtime privilege and Linux capabilities”. It says that the default account is root and lists the capabilities Docker gives and those that can be added. Link only."
+    },
+    "docker-run": {
+      "titulo": "docker container run",
+      "por_que": "Class 6. Read: “Escalate container privileges (--privileged)” and the security options. It lists everything privileged mode changes. Link only."
+    },
+    "docker-seccomp": {
+      "titulo": "Seccomp security profiles for Docker",
+      "por_que": "Class 6. Read: the whole page. It says how many system calls the filter that comes in place stops, and why each one. Link only."
+    },
+    "docker-red-host": {
+      "titulo": "Host network driver",
+      "por_que": "Class 6. Read: the beginning. It explains what a container that uses the machine's network shares. Link only."
+    },
+    "docker-recursos": {
+      "titulo": "Resource constraints",
+      "por_que": "Class 6. Read: the beginning and the part on memory. It says that by default there are no caps and what happens if the machine runs out of memory. Link only."
+    },
+    "kernel-no-new-privs": {
+      "titulo": "No New Privileges Flag",
+      "por_que": "Class 6. Read: the whole page. It explains what no_new_privs promises when another program is run. Link only."
     },
     "google-auditoria": {
       "titulo": "Cloud Audit Logs overview",
@@ -108,6 +204,42 @@
     "aws-lecturas": {
       "titulo": "Logging options for Amazon S3",
       "por_que": "Class 7. Read: the note on which requests CloudTrail records. It says anonymous requests do appear. Link only."
+    },
+    "aws-origen-sesion": {
+      "titulo": "Monitor and control actions taken with assumed roles",
+      "por_que": "Class 7. Read: the beginning and the CloudTrail examples. It says that the source identity can't be changed during the session and that AWS doesn't control its value. Link only."
+    },
+    "aws-tomar-rol": {
+      "titulo": "AssumeRole",
+      "por_que": "Class 7. Read: the RoleSessionName parameter. It helps you recognize in the log who used a role. Link only."
+    },
+    "aws-que-es-un-rol": {
+      "titulo": "IAM roles",
+      "por_que": "Class 7. Read: the beginning. It says that a role is taken by whoever needs it and that it gives a temporary credential. Link only."
+    },
+    "aws-eventos-s3": {
+      "titulo": "CloudTrail log file entries for Amazon S3 and S3 on Outposts",
+      "por_que": "Class 7. Read: the beginning. It warns that events don't come in any specific order. Link only."
+    },
+    "aws-buscar-pedidos": {
+      "titulo": "Identifying Amazon S3 requests using CloudTrail",
+      "por_que": "Class 7. Read: the example that looks for requests with no account. It shows that accountId says anonymous. Link only."
+    },
+    "aws-eventos-datos": {
+      "titulo": "Logging data events",
+      "por_que": "Class 7. Read: the beginning and the put-event-selectors examples. It says that reads aren't recorded if nobody asks for it and that they are charged separately. Link only."
+    },
+    "aws-registro-practicas": {
+      "titulo": "Security best practices in AWS CloudTrail",
+      "por_que": "Class 7. Read: the preventative measures. It recommends a separate account for the logs and limiting who can turn them off. Link only."
+    },
+    "aws-retencion": {
+      "titulo": "Locking objects with Object Lock",
+      "por_que": "Class 7. Read: “Retention modes”. It separates the retention someone can bypass from the one nobody can. Link only."
+    },
+    "aws-registro-intacto": {
+      "titulo": "Validating CloudTrail log file integrity",
+      "por_que": "Class 7. Read: “Why use it?” and “How it works”. It explains how to know whether someone changed or deleted a log file. Link only."
     },
     "owasp-iac": {
       "titulo": "Infrastructure as Code Security Cheat Sheet",

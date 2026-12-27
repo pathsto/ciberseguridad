@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un zoológico fijó un umbral de 60 %. Quiere encontrar, entre 250 permisos de acceso, los que nadie debería tener. A mano lleva 90 minutos. Comprobar los que marque un modelo, 4. Solo se lee. Un permiso de más que no se marque sigue abierto, y nadie recibe ningún aviso. Hay que leer pedidos escritos en prosa. ¿Quién se ocupa?",
+      "tipo": "opcion",
+      "opciones": [
+        "El modelo la hace, y se revisa una muestra de lo marcado",
+        "El modelo propone, y una persona aprueba cada marca",
+        "Una persona, y el modelo a lo sumo suma otra lista"
+      ],
+      "correcta": 2,
+      "explicacion": "Una persona. Los 4 minutos comprueban lo marcado, y el problema es lo que quedó sin marcar. El error más probable es el segundo, que suena prudente: quien aprueba cada marca tampoco ve las que faltan. La primera tiene el mismo hueco. Cambiaría con algo que haga visible un faltante, por ejemplo permisos de prueba puestos a propósito, para contar cuántos encuentra."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una escuela de buceo fijó 40 %. Un modelo propone qué equipos actualizar cada mes. Hacerlo a mano lleva 50 minutos y comprobarlo, 15. Este mes cambian el inventario, y para comprobarlo hay que llamar a cada sede: 22 minutos. Hacerlo a mano sigue llevando 50. ¿Qué pasa con la decisión?",
+      "tipo": "opcion",
+      "opciones": [
+        "Vuelve a una persona, hasta que comprobar baje otra vez",
+        "Sigue igual, porque comprobar todavía cuesta menos que hacer",
+        "Sigue igual, porque el modelo no cambió ni lo que propone"
+      ],
+      "correcta": 0,
+      "explicacion": "Vuelve a una persona. Antes daba 15 de 50, un 30 %; ahora 22 de 50 es 44 %, y el umbral es 40 %. La segunda es cierta en los minutos y usa otro criterio que el fijado. La tercera mira al modelo, y lo que cambió es el trabajo de comprobarlo. Por eso la tabla lleva anotado el dato que la daría vuelta."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una relojería, renovar la clave de un servicio son ocho pasos con cuatro herramientas, siempre en el mismo orden. Cuándo toca lo dice una fecha guardada en un campo. Si algo sale mal, el servicio de prueba no arranca y se vuelve a la clave anterior. ¿Con qué conviene hacerlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con un agente, porque usa cuatro herramientas",
+        "Con un programa que siga los ocho pasos",
+        "Con una llamada, para que el modelo diga cuándo toca"
+      ],
+      "correcta": 1,
+      "explicacion": "Con un programa: la regla fija va primera en el orden. La fecha está en un campo y los pasos no dependen de lo que se encuentre. El error más probable es el primero: usar herramientas es algo que un agente hace, no lo que lo justifica. Una llamada para comparar dos fechas agrega una forma de equivocarse."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un criadero de orquídeas quiere que un agente corte la red de la máquina que riega si ve algo raro, sin preguntar. Reconectarla lleva un minuto. Sin riego durante una noche, las plantas se pierden, y a la noche no hay nadie. ¿Qué pesa en la decisión?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el corte se deshace, pero las plantas no",
+        "Que reconectar lleva un minuto, así que se deshace",
+        "Que alguien va a notar el error a la mañana"
+      ],
+      "correcta": 0,
+      "explicacion": "Que las plantas no vuelven. «¿Se puede deshacer?» pregunta por el daño, no por el botón. El error más probable es el segundo. El tercero es cierto y llega tarde. Con estos datos le toca a una persona. Si las plantas aguantaran una noche, o el riego siguiera sin red, habría que hacer la cuenta otra vez."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un agente cerró 400 avisos en un parque de diversiones. Alguien elige 10 al azar y los 10 estaban bien cerrados. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los 400 estaban bien cerrados, porque se eligió al azar",
+        "Que 10 de 400 no dicen nada sobre los demás",
+        "Que con pocos errores entre los 400, una muestra así puede no mostrar ninguno"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Si hubiera 20 mal cerrados, una muestra de 10 no mostraría ninguno cerca de 6 de cada 10 veces. La primera toma la muestra por el total. La segunda exagera para el otro lado: si la mitad estuviera mal, sería muy raro no ver ninguno. Es la idea de la clase 7 de Detección: una muestra al azar da un rango, no una certeza."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Una fábrica de paraguas fijó un umbral de 50 % y tiene cuatro tareas. **(a)** Decir desde qué computadora salió un archivo: 40 minutos; se comprueba en 2 con un renglón del registro; cada registro dice cuál mirar después; solo se lee; si está mal, quien usa esa máquina lo aclara y se busca de nuevo. **(b)** Dar de baja y destruir los discos viejos, según notas escritas a mano: 30 minutos, comprobar 3. **(c)** Traducir un aviso de un proveedor para el equipo: 30 minutos; se comprueba en 5, frase por frase, contra el original; se entrega un texto, y quien lo usa tiene el original y pide que lo corrijan. **(d)** Avisar qué garantías vencen este mes: la fecha está en un campo. Para cada una, decí quién se ocupa, con qué, y el dato que lo decide. Después elegí dos y escribí qué dato las daría vuelta.",
+      "respuesta_modelo": "(a) El modelo la hace, con un agente: solo lee, 2 de 40 es 5 %, se comprueba con un renglón y cada registro lleva a otro. (b) Una persona: destruir no se deshace. (c) El modelo propone, con una llamada: 5 de 30 es 17 %, hay un solo texto y se comprueba frase por frase. (d) Una regla: la fecha está en un campo. La (a) cambiaría si comprobarla llevara 20 minutos o más. La (b), si los discos se guardaran un mes antes de destruirlos.",
+      "explicacion": "Las dos confusiones más probables: en (b), elegir al modelo porque comprobar lleva poco, cuando un disco destruido no vuelve; en (c), elegir un agente porque hay que interpretar, cuando lo que hay que leer es un solo texto conocido. En (c) comprobar son varias frases, no un dato: por eso propone y no la hace sola. También está bien algo más prudente, con su motivo. Tu dato sirve si cambia uno de los renglones de la tabla; «que el modelo sea mejor» no cambia ninguno."
+    }
+  ]
+}

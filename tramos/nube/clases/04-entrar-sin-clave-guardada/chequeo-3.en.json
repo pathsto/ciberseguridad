@@ -1,0 +1,32 @@
+{
+  "original": "5d7843da0378",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A school library's condition only asks for `repository_id` to be its repository's. A token arrives from a pull request in that repository, with signature, issuer, audience and expiry right. Does it get in?",
+      "opciones": [
+        "Yes: it comes from that repository, and nothing else is asked for",
+        "No: it is a change nobody has accepted yet in that repository",
+        "No: a pull request's identifier is a different one"
+      ],
+      "explicacion": "It gets in. That nobody has accepted it is a good reason to keep it out, but the condition doesn't ask. The identifier is the repository's, and it is the same. What is missing is asking for the branch, with `ref` or with `sub`."
+    },
+    "c3-2": {
+      "enunciado": "A condition asks, with `StringLike`, for `sub` to be like `repo:huerta-ejemplo/*`. Which of these is kept out?",
+      "opciones": [
+        "`repo:huerta-ejemplo/planos:pull_request`",
+        "`repo:huerta-ejemplo-dos/sitio:ref:refs/heads/main`",
+        "`repo:huerta-ejemplo/sitio:ref:refs/heads/prueba`"
+      ],
+      "explicacion": "The second. After `huerta-ejemplo` the condition asks for a slash, and there is a hyphen there: it is another organization. The other two have the slash, and the wildcard accepts any repository, branch or pull request. The slash protects from the neighbours, and not from what happens inside."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A carnival troupe changed its organization's name on GitHub in 2025. Its cloud still accepts `sub` equal to `repo:murga-ejemplo/letras:ref:refs/heads/main`, with the old name. What is the risk?",
+      "opciones": [
+        "That any branch of the troupe's repository gets in, and not only `main`",
+        "None: with `StringEquals` only the troupe gets in",
+        "That another account now has that name and that same `sub`"
+      ],
+      "explicacion": "The name became free. `StringEquals` compares the whole text, and that is why no other branch gets in. But if another account produced the same text, the condition can't tell it apart. Since 15 July 2026, new repositories carry identifiers in `sub` and no longer match; those created before can match. The fix is to ask for the identifiers, or for the whole new format."
+    }
+  }
+}

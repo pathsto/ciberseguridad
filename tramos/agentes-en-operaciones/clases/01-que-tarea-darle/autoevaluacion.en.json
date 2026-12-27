@@ -1,0 +1,55 @@
+{
+  "original": "fdb3e661c15e",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A zoo set a threshold of 60%. It wants to find, among 250 access permissions, the ones nobody should have. By hand it takes 90 minutes. Checking the ones a model flags, 4. It only reads. An excess permission that isn’t flagged stays open, and nobody gets any warning. Requests written in prose have to be read. Who takes care of it?",
+      "opciones": [
+        "The model does it, and a sample of what was flagged is reviewed",
+        "The model proposes, and a person approves each flag",
+        "A person, and at most the model adds another list"
+      ],
+      "explicacion": "A person. The 4 minutes check what was flagged, and the problem is what was left unflagged. The most likely mistake is the second, which sounds careful: whoever approves each flag doesn’t see the missing ones either. The first has the same gap. It would change with something that makes a gap visible, for example test permissions planted on purpose, to count how many it finds."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A diving school set 40%. A model proposes which machines to update each month. Doing it by hand takes 50 minutes and checking it, 15. This month the inventory changes, and checking means calling each branch: 22 minutes. Doing it by hand still takes 50. What happens to the decision?",
+      "opciones": [
+        "It goes back to a person, until checking comes down again",
+        "It stays the same, because checking still costs less than doing",
+        "It stays the same, because neither the model nor what it proposes has changed"
+      ],
+      "explicacion": "It goes back to a person. Before, it was 15 out of 50, 30%; now 22 out of 50 is 44%, and the threshold is 40%. The second is true about the minutes and uses a different criterion from the one set. The third looks at the model, and what changed is the work of checking it. That’s why the table records the fact that would reverse each decision."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a watchmaker’s, renewing a service’s key takes eight steps with four tools, always in the same order. When it’s due is given by a date stored in a field. If something goes wrong, the test service doesn’t start and they go back to the previous key. What’s the best way to do it?",
+      "opciones": [
+        "With an agent, because it uses four tools",
+        "With a program that follows the eight steps",
+        "With one call, so that the model says when it’s due"
+      ],
+      "explicacion": "With a program: the fixed rule comes first in the order. The date is in a field and the steps don’t depend on what’s found. The most likely mistake is the first: using tools is something an agent does, not what justifies it. A call to compare two dates adds one more way to go wrong."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An orchid grower wants an agent to cut the network of the machine that does the watering if it sees something odd, without asking. Reconnecting it takes a minute. Without watering for one night, the plants are lost, and nobody is there at night. What weighs in the decision?",
+      "opciones": [
+        "That the cut can be undone, but the plants can’t",
+        "That reconnecting takes a minute, so it can be undone",
+        "That someone will notice the mistake in the morning"
+      ],
+      "explicacion": "That the plants don’t come back. “Can it be undone?” asks about the damage, not the button. The most likely mistake is the second. The third is true and comes too late. With these facts it’s for a person. If the plants could last a night, or the watering went on without the network, you’d have to work it out again."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. An agent closed 400 alerts at an amusement park. Someone picks 10 at random and all 10 were closed correctly. What can be said?",
+      "opciones": [
+        "That all 400 were closed correctly, because the choice was random",
+        "That 10 out of 400 say nothing about the rest",
+        "That with few errors among the 400, a sample like this may show none"
+      ],
+      "explicacion": "The third. If 20 were wrongly closed, a sample of 10 would show none about 6 times out of 10. The first takes the sample for the whole. The second overdoes it the other way: if half were wrong, seeing none would be very rare. It’s the idea from class 7 of Detection: a random sample gives a range, not a certainty."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. An umbrella factory set a threshold of 50% and has four tasks. **(a)** Say which computer a file came from: 40 minutes; it’s checked in 2 with one line of the log; each log says which to look at next; it only reads; if it’s wrong, whoever uses that machine clears it up and the search starts again. **(b)** Retire and destroy the old disks, following handwritten notes: 30 minutes, checking 3. **(c)** Translate a supplier’s notice for the team: 30 minutes; it’s checked in 5, sentence by sentence, against the original; the result is a text, and whoever uses it has the original and asks for corrections. **(d)** Give notice of which warranties expire this month: the date is in a field. For each one, say who takes care of it, with what, and the fact that decides it. Then choose two and write which fact would reverse them.",
+      "respuesta_modelo": "(a) The model does it, with an agent: it only reads, 2 out of 40 is 5%, one line checks it and each log leads to another. (b) A person: destroying can’t be undone. (c) The model proposes, with one call: 5 out of 30 is 17%, there’s a single text and it’s checked sentence by sentence. (d) A rule: the date is in a field. (a) would change if checking it took 20 minutes or more. (b), if the disks were kept for a month before being destroyed.",
+      "explicacion": "The two most likely mix-ups: in (b), choosing the model because checking takes little time, when a destroyed disk doesn’t come back; in (c), choosing an agent because interpretation is needed, when what has to be read is a single known text. In (c) checking means several sentences, not one fact: that’s why the model proposes and doesn’t do it alone. Something more cautious, with its reason, is fine too. Your fact works if it changes one of the lines of the table; “a better model” doesn’t change any."
+    }
+  }
+}

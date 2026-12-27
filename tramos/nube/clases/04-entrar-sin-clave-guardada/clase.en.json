@@ -1,0 +1,110 @@
+{
+  "original": "79a3b21221b6",
+  "titulo": "Getting in without a stored key",
+  "saber_antes": [
+    "Decide whether a token is accepted by looking at who issued it, for whom and until when, as in System security and identity.",
+    "Give each person, service and agent its own identity, with the permission its task needs.",
+    "Copy a folder, complete a text file and run in the terminal a Python program that is already written.",
+    "You don't need to have done another class of this stage: the reading recalls what a wildcard does. Nor to have a cloud or GitHub account."
+  ],
+  "entender": [
+    "What changes when a credential expires on its own, and what whoever copies it can still do.",
+    "Why the order for changing a key is different when it has already been copied.",
+    "Why a valid token may not be from the right job, and what a condition looks at."
+  ],
+  "construir": {
+    "que": "The table of eight identities with what replaces each key, the plan for the only one that stays and a condition that decides which job receives the role that publishes.",
+    "comprobar": "The checker tests your condition with the job that has to get in and with others that look like it. To know whether the test is any good, also run the condition that ends in a wildcard: a pull request and another organization have to get in."
+  },
+  "objetivos": [
+    "Choose, for each person, program and agent, a credential that expires on its own, depending on who gets in and from where.",
+    "Write how a long-lived key that has no replacement is kept and how often it is changed.",
+    "Order the change of a key so as not to stop the work, and say what changes in that order if it has already been copied.",
+    "Decide whether a valid token is from the right job, and name the value that shows it.",
+    "Write a condition that lets in a single job, and say what it doesn't control."
+  ],
+  "bibliografia": {
+    "aws-practicas": {
+      "para_que": "The first two sections: temporary credentials for people and for programs. They are read in part 1 of the practice."
+    },
+    "google-claves": {
+      "para_que": "“Rotate service account keys…” and the section on expiry times: why to change a key, and why it is better if it doesn't expire on its own in production. Also part 1."
+    },
+    "google-federacion": {
+      "para_que": "“Use attribute conditions when federating with GitHub…”: why knowing who issued the token isn't enough. Also part 1."
+    },
+    "github-oidc": {
+      "para_que": "“Example subject claims” and “Immutable subject claims”: what the token carries in each case. Also part 1."
+    },
+    "aws-cambiar-clave": {
+      "para_que": "The steps to change a key without interrupting the programs that use it."
+    },
+    "aws-clave-expuesta": {
+      "para_que": "What to do with a key that was left in plain sight, and why the temporary credentials that came from it are still valid."
+    },
+    "aws-claves-condicion": {
+      "para_que": "The GitHub tab: which of the token's values a condition can look at, and the advice to use identifiers and not names."
+    },
+    "aws-emergencia": {
+      "para_que": "The beginning: why the emergency way in can't depend on the same thing as the normal one."
+    },
+    "github-cambiar-nombre": {
+      "para_que": "“What happens when I change my organization's name?”: the previous name becomes free for another account."
+    },
+    "google-rotar": {
+      "para_que": "How often it recommends changing a key, and in which order."
+    },
+    "aws-temporales": {
+      "para_que": "The beginning: what a temporary credential is and what advantages it has."
+    },
+    "aws-rol-maquina": {
+      "para_que": "How a machine receives its role's credential, and how it is renewed."
+    },
+    "aws-sesion-token": {
+      "para_que": "“Session Duration”: how long the credential received in exchange for a token lasts."
+    },
+    "aws-rol-github": {
+      "para_que": "“Configuring a role for GitHub OIDC identity provider”: how this condition is written in a real account, with the audience."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It's in a private place” (8 min)",
+      "texto": "Fictional case. In the Red de Bibliotecas Populares Calafate, a network of community libraries, a program publishes the catalogue to the cloud. It runs outside the cloud, in the service where the code is kept, and gets in with a key that doesn't expire, stored in the repository's settings. Nahuel Ortiz, who looks after the systems, asks whether anything has to change. The answer is: “It is stored in a private place, so there's no problem”. What can go wrong? If the key has already been copied, how would they find out? Write what you would do today, in order, and what you would like that program to get in with. Answer without looking anything up. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Three questions for a credential (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What does each one get in with? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The key that stays, and how to change it (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "The order (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "A valid token isn't always the right one (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Does it get in or not? (5 min)"
+    },
+    "practica": {
+      "titulo": "Eight identities and ten tokens (180 min)"
+    },
+    "error": {
+      "titulo": "The observatory's notes (18 min)",
+      "pista": "For the ones about a key, follow the log line by line. For the ones about a token, write the `sub` that would arrive and compare it with the one in the condition, letter by letter."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (15 min)"
+    }
+  }
+}

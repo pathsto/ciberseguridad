@@ -1,0 +1,164 @@
+{
+  "Records": [
+    {
+      "eventID": "m-01",
+      "eventTime": "2027-04-20T10:24:50Z",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::444455556666:user/irma",
+        "accountId": "444455556666",
+        "accessKeyId": "",
+        "userName": "irma"
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "DeleteBucketPolicy",
+      "sourceIPAddress": "203.0.113.90",
+      "errorCode": "AccessDenied",
+      "errorMessage": "User: arn:aws:iam::444455556666:user/irma is not authorized to perform: s3:DeleteBucketPolicy on resource: arn:aws:s3:::museo-ejemplo-socios",
+      "requestParameters": {
+        "bucketName": "museo-ejemplo-socios"
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "m-02",
+      "eventTime": "2027-04-20T10:01:30Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::444455556666:assumed-role/entradas/servidor",
+        "accountId": "444455556666",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::444455556666:role/entradas",
+            "userName": "entradas"
+          }
+        }
+      },
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "sourceIPAddress": "198.51.100.80",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::444455556666:role/web",
+        "roleSessionName": "web"
+      },
+      "readOnly": true,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "m-03",
+      "eventTime": "2027-04-20T11:05:00Z",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::444455556666:user/irma",
+        "accountId": "444455556666",
+        "accessKeyId": "",
+        "userName": "irma"
+      },
+      "eventSource": "cloudtrail.amazonaws.com",
+      "eventName": "StopLogging",
+      "sourceIPAddress": "203.0.113.90",
+      "requestParameters": {
+        "name": "museo-ejemplo-registro"
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "m-04",
+      "eventTime": "2027-04-20T09:58:12Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::444455556666:assumed-role/boletin/servidor",
+        "accountId": "444455556666",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::444455556666:role/boletin",
+            "userName": "boletin"
+          }
+        }
+      },
+      "eventSource": "sts.amazonaws.com",
+      "eventName": "AssumeRole",
+      "sourceIPAddress": "198.51.100.80",
+      "requestParameters": {
+        "roleArn": "arn:aws:iam::444455556666:role/web",
+        "roleSessionName": "web"
+      },
+      "readOnly": true,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "m-05",
+      "eventTime": "2027-04-20T10:12:05Z",
+      "userIdentity": {
+        "type": "AssumedRole",
+        "arn": "arn:aws:sts::444455556666:assumed-role/web/web",
+        "accountId": "444455556666",
+        "accessKeyId": "",
+        "sessionContext": {
+          "sessionIssuer": {
+            "type": "Role",
+            "arn": "arn:aws:iam::444455556666:role/web",
+            "userName": "web"
+          }
+        }
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketPolicy",
+      "sourceIPAddress": "198.51.100.80",
+      "requestParameters": {
+        "bucketName": "museo-ejemplo-socios",
+        "bucketPolicy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Compartir",
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::museo-ejemplo-socios/*"
+            }
+          ]
+        }
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    },
+    {
+      "eventID": "m-06",
+      "eventTime": "2027-04-20T10:31:00Z",
+      "userIdentity": {
+        "type": "IAMUser",
+        "arn": "arn:aws:iam::444455556666:user/irma",
+        "accountId": "444455556666",
+        "accessKeyId": "",
+        "userName": "irma"
+      },
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketPolicy",
+      "sourceIPAddress": "203.0.113.90",
+      "requestParameters": {
+        "bucketName": "museo-ejemplo-afiches",
+        "bucketPolicy": {
+          "Version": "2012-10-17",
+          "Statement": [
+            {
+              "Sid": "Afiches",
+              "Effect": "Allow",
+              "Principal": "*",
+              "Action": "s3:GetObject",
+              "Resource": "arn:aws:s3:::museo-ejemplo-afiches/*"
+            }
+          ]
+        }
+      },
+      "readOnly": false,
+      "eventCategory": "Management"
+    }
+  ]
+}

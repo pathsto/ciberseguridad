@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un vivero fijó un umbral de 50 %. Quiere que un modelo escriba y mande a sus clientes el aviso de que se filtraron sus teléfonos. Hacerlo a mano lleva 60 minutos y comprobarlo, 5. No hay una regla que alcance. Según el orden de la clase, ¿quién se ocupa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una persona, porque un aviso mandado no vuelve",
+        "El modelo propone, porque 5 de 60 es menos que 50 %",
+        "El modelo lo hace, porque comprobarlo lleva poco"
+      ],
+      "correcta": 0,
+      "explicacion": "Una persona. El paso 2 va antes que la cuenta de los minutos: si no se deshace, ahí termina. El error más probable es el segundo, que empieza por el número. Los 5 minutos son ciertos y no cambian lo que pasa si el aviso sale mal. El modelo puede ayudar con un borrador, y esa es otra tarea, con sus propios datos."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una cancha de tenis fijó un umbral de 40 %. Una tarea lleva 20 minutos, y comprobarla, 9. Alguien dice: «Da 45 %, pero esta la hace bárbaro. Subamos el umbral a 50». ¿Qué tiene de malo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: con 50 el resultado queda del lado permitido",
+        "Que 50 es demasiado alto para cualquier organización",
+        "Que el número se cambia para que pase una tarea ya elegida"
+      ],
+      "correcta": 2,
+      "explicacion": "Que el número se acomoda a la tarea. Así siempre se encuentra uno que la deja pasar, y el umbral deja de decidir. 50 puede ser un buen umbral si se elige sin mirar las tareas y se aplica a todas: por eso la segunda se equivoca. Si «la hace bárbaro», lo que falta es medirlo y anotarlo, no mover el número."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una fábrica de velas fijó 50 %. Quiere elegir cuál de sus reglas de aviso conviene corregir primero. Lleva 30 minutos y comprobarlo, 6: hay que mirar los avisos de tres semanas. Se entrega un texto y no se cambia nada. Si la elección es mala, quien corrige la regla lo nota, y se elige otra. Ninguna regla fija alcanza. ¿Qué da el orden?",
+      "tipo": "opcion",
+      "opciones": [
+        "El modelo la hace, porque solo lee y se comprueba rápido",
+        "El modelo propone, porque no se comprueba con un solo dato",
+        "Una persona, porque para comprobarla hay que mirar varias cosas"
+      ],
+      "correcta": 1,
+      "explicacion": "El modelo propone. 6 de 30 es 20 %, así que el paso 3 no la frena. El paso 4 pide dos cosas, y falta una: solo lee, pero hay que mirar tres semanas de avisos. El error más probable es el primero, que cambia «un dato» por «rápido». Mirar varias cosas no la manda a una persona: eso lo hacen el paso 2 y el umbral."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una radio cambia la clave de un programa, sin apuro. Ya creó la nueva y la puso. ¿Qué hace antes de desactivar la vieja?",
+      "tipo": "opcion",
+      "opciones": [
+        "Borrarla, así no quedan dos activas y nadie se confunde de clave",
+        "Probar la tarea completa y mirar si alguien más usa la vieja",
+        "Nada: si la nueva ya está puesta en el programa, la vieja sobra"
+      ],
+      "correcta": 1,
+      "explicacion": "Probar la tarea y mirar el uso de la vieja. El programa puede no haber leído la nueva, o puede haber otro programa que nadie recordaba con la misma clave. Borrar es lo último, porque no tiene vuelta. La tercera opción es la más tentadora: que esté puesta no dice que ande."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio, en AWS. A las 9:50, alguien usó una clave copiada para pedir una credencial temporal de una hora. A las 10:00 se desactivó la clave, y nadie cambió los permisos. A las 10:15, ¿qué puede hacer esa persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "Seguir entrando con la credencial temporal",
+        "Nada, porque la clave de la que salió ya no vale",
+        "Pedir otra credencial temporal con la clave"
+      ],
+      "correcta": 0,
+      "explicacion": "Sigue entrando, hasta las 10:50. Lo que ya se emitió no depende de que la clave siga activa. Para cortarlo antes hay que cambiar los permisos. Pedir otra no puede: para eso necesita la clave, que está desactivada."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. El equipo que mide la temperatura en un depósito de vacunas usa una clave de acceso. Proponen ponerle vencimiento a los 90 días, sin ningún aviso, «así nos obliga a cambiarla». ¿Qué riesgo suma?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la clave sea más fácil de copiar",
+        "Que quien la copie la use por más tiempo",
+        "Que un día venza y se dejen de guardar las mediciones"
+      ],
+      "correcta": 2,
+      "explicacion": "Que se corte. Una clave larga no se renueva sola: si nadie la cambió, el día 90 deja de andar. Google lo desaconseja en producción por eso. El vencimiento sí acorta el tiempo de una copia, así que la segunda opción lo dice al revés. Un aviso con tiempo consigue lo mismo sin cortar."
+    }
+  ]
+}

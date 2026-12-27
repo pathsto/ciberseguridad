@@ -1,0 +1,168 @@
+{
+  "id": "nube/06",
+  "titulo": "Lo que un contenedor limita y lo que le saca el límite",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Saber que un contenedor es un proceso de la máquina, con una vista aparte y el mismo kernel, como en Arquitectura de computadoras y sistemas operativos. La clase lo recuerda.",
+    "Abrir un archivo con un editor de texto y correr en la terminal un programa de Python que ya está hecho.",
+    "Leer un `if` y agregar un elemento a una lista en Python. La práctica trae dos controles resueltos para copiar la forma.",
+    "No hace falta tener Docker ni haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué un contenedor es un conjunto de límites que se pueden sacar de a uno, y cuáles faltan si nadie los pide.",
+    "Por qué un socket de Docker montado en solo lectura sigue dando el control de la máquina.",
+    "Qué separa una máquina virtual que un contenedor no separa, y qué no protege ninguno de los dos."
+  ],
+  "construir": {
+    "que": "Una comprobación en Python que señala ocho formas de sacarle un límite a un contenedor, la configuración de un sitio con lo justo y una decisión escrita sobre dónde corre el código de un agente.",
+    "comprobar": "Pasá la comprobación por las ocho configuraciones y por una que tiene que pasar: si señala a todas, no distingue. Después, el verificador le manda otras que no viste, como una carpeta que se llama parecido a una del sistema. La configuración del sitio se compara con cada línea de su ficha."
+  },
+  "objetivos": [
+    "Leer cómo se lanzó un contenedor y decir qué límite perdió y qué campo lo muestra.",
+    "Explicar qué queda al alcance en cada caso y elegir qué opción se cambia sin cortar el trabajo.",
+    "Completar un programa que señale esos casos, y decir qué no mira.",
+    "Escribir la configuración de un contenedor con lo justo a partir de su tarea.",
+    "Decidir cuándo hace falta una máquina virtual, y qué no arregla."
+  ],
+  "requiere": [],
+  "minutos": 293,
+  "bibliografia": [
+    {
+      "ref": "docker-seguridad",
+      "grupo": "base",
+      "para_que": "En inglés, «Linux kernel capabilities»: con qué poderes arranca un contenedor y cuáles conviene sacar. Se lee en la parte 2 de la práctica."
+    },
+    {
+      "ref": "owasp-docker",
+      "grupo": "base",
+      "para_que": "En inglés, la regla 1, sobre el socket, y «Stronger isolation with VM-based containers», sobre el código de un agente. También la parte 2."
+    },
+    {
+      "ref": "nist-contenedores",
+      "grupo": "base",
+      "para_que": "En inglés, el §3.4.3: tres formas de lanzar mal un contenedor. También la parte 2."
+    },
+    {
+      "ref": "docker-correr",
+      "grupo": "base",
+      "para_que": "En inglés, «User» y «Runtime privilege and Linux capabilities»: que por defecto es root, y la lista de capabilities."
+    },
+    {
+      "ref": "docker-run",
+      "grupo": "base",
+      "para_que": "En inglés, «Escalate container privileges»: todo lo que cambia con `--privileged`. También las opciones que usa la clase."
+    },
+    {
+      "ref": "docker-seccomp",
+      "grupo": "base",
+      "para_que": "En inglés, qué frena el filtro que viene puesto y por qué cada llamada está en la lista."
+    },
+    {
+      "ref": "docker-red-host",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: qué comparte un contenedor con `--network host`."
+    },
+    {
+      "ref": "docker-recursos",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: por defecto no hay topes, y qué pasa si la máquina se queda sin memoria."
+    },
+    {
+      "ref": "kernel-no-new-privs",
+      "grupo": "profundizar",
+      "para_que": "En inglés, qué promete `no_new_privs` y qué no: explica la opción `no-new-privileges` desde el kernel."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«En un contenedor y listo» (8 min)",
+      "texto": "Caso ficticio. En la Red de Bibliotecas Populares Calafate, «asistente-consultas» es un agente que contesta preguntas del público con un modelo de IA. Quieren que también haga cuentas: que escriba un programa corto y lo corra, sin que nadie lo lea antes. En la misma máquina están el sitio del catálogo y la lista de qué se llevó cada persona. Nahuel Ortiz, que se ocupa de los sistemas, propone: «Lo corremos en un contenedor y listo». ¿Qué tres datos le pedirías sobre cómo se va a lanzar ese contenedor? ¿Qué cosa podría salir mal aunque los tres datos sean buenos? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Siete límites y cómo se pierden (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué límite falta? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Qué queda al alcance (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Alcance y arreglo (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo justo, y cuándo no alcanza (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Alcanza un contenedor? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Ocho configuraciones, un sitio y un agente (185 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/06-lo-que-limita-un-contenedor",
+      "verifica": "labs/06-lo-que-limita-un-contenedor/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "Las notas sobre los subtítulos (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Leé los tres montajes juntos, y no de a uno. Después, en cada nota, fijate si dice que algo es más difícil o que no se puede."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

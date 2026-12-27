@@ -1,0 +1,32 @@
+{
+  "original": "8bced2b10c39",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In a cooperative's log there is a `PutBucketPolicy` event, which changes a bucket's policy. It has `errorCode: MalformedPolicy`. What happened to the policy?",
+      "opciones": [
+        "It changed, and ended up badly written",
+        "It stayed as it was",
+        "It was deleted, because the new one was no good"
+      ],
+      "explicacion": "It stayed as it was. The request returned an error, so it didn't go through. The most likely mistake is the first: reading “malformed” as the state of the saved policy. It is about what was sent. `errorCode` can have reasons other than `AccessDenied`; its being there is enough to look twice."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An event says `sourceIPAddress: 203.0.113.60`, the address a firm's office goes out to the internet with. Which of these sentences does that field show?",
+      "opciones": [
+        "The request went out through the office's connection",
+        "The request was made by someone sitting in the office",
+        "The request was made by someone from the firm"
+      ],
+      "explicacion": "It went out through that connection. The field gives the address, and nothing else. The most likely mistake is the second: someone can be at home connected to the office network, or it can be a program that runs there. Who it was is looked up in `userIdentity`."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. You are looking for when a bucket was closed. The log file has the event that closes it first and, three lines later, the one that opens it. What do you do?",
+      "opciones": [
+        "Conclude that it ended up open: the last line rules",
+        "Discard the file: it is badly put together",
+        "Compare the `eventTime` of the two"
+      ],
+      "explicacion": "Compare the time. CloudTrail files don't come in order, and that is normal. The most likely mistake is the first, because other logs are written in order. With the wrong time, the story comes out backwards."
+    }
+  }
+}

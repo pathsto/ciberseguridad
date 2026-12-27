@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un sindicato corre en una máquina virtual chica el código que escribe un agente de IA. Para que trabaje cómodo, le montan la carpeta con los datos de los afiliados, con permiso para escribir. Un día, el código que corre es dañino. ¿Qué pasa con esos datos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los puede leer y cambiar, porque se los dieron",
+        "Están a salvo, porque la máquina virtual tiene su propio kernel",
+        "Los puede leer, y los cambios quedan adentro de la máquina virtual"
+      ],
+      "correcta": 0,
+      "explicacion": "Los puede leer y cambiar. La máquina virtual separa el kernel, y la carpeta montada cruza esa separación a propósito: lo que se escribe ahí queda en la carpeta de verdad. El error más probable es pensar que una separación más fuerte protege también lo que se comparte. Eso se arregla dándole menos."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "En el caso de la inmobiliaria, «planillas» abre archivos de cualquiera con un programa viejo que nadie actualiza, y tiene montada la carpeta de contratos «por si hace falta». ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un contenedor con lo justo, y la carpeta de contratos en solo lectura",
+        "Una máquina virtual chica, sin la carpeta de contratos",
+        "Una máquina virtual chica, con la carpeta de contratos"
+      ],
+      "correcta": 1,
+      "explicacion": "La máquina virtual, sin los contratos. Son dos decisiones. El programa abre archivos que manda cualquiera, y es viejo: no hay confianza, y conviene separar el kernel. Y nadie dijo para qué necesita los contratos: se sacan. En solo lectura no los puede cambiar, pero sí leer. La tercera opción arregla lo primero y deja lo segundo igual."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un programa propio usó como máximo 210 MB en el día de más trabajo del año. ¿Qué tope de memoria le ponés?",
+      "tipo": "opcion",
+      "opciones": [
+        "200 MB, para que no se pase de lo normal",
+        "Ninguno, porque es un programa propio y se sabe cuánto usa",
+        "400 MB, que deja margen y corta si algo sale mal"
+      ],
+      "correcta": 2,
+      "explicacion": "400 MB. El tope tiene que quedar arriba del uso más alto que se vio, con margen. Con 200 MB se corta justo el día de más trabajo. Sin tope, una falla del programa se lleva la memoria de los otros, y que sea propio no evita que falle."
+    }
+  ]
+}

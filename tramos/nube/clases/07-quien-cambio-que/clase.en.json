@@ -1,0 +1,107 @@
+{
+  "original": "bb87482b2bc6",
+  "titulo": "Who changed what: the cloud audit log",
+  "saber_antes": [
+    "Read a JSON file and complete short Python functions: an `if`, a `for` and returning a list.",
+    "Open a terminal, go into a folder and run a Python program.",
+    "Know that saying who you are and having permission are two different things, as in System security and identity.",
+    "You don't need to have used AWS or Google Cloud, or to have done another class of this stage."
+  ],
+  "entender": [
+    "Why a request that appears in the log may not have changed anything.",
+    "Why the log says which identity a change was made with, and often doesn't say who asked for it.",
+    "When a log's silence proves something and when it doesn't."
+  ],
+  "construir": {
+    "que": "The timeline of how a bucket became public, with the field that shows each fact; eight statements classified; and two searches in Python, for policy changes and for logs switched off.",
+    "comprobar": "The lab compares your timeline and your verdicts with the log, and tests your searches with twenty cases, on both sides. To know whether your own cases are any good, make `salio_bien` always return `True`: r-10, the rejected request, has to appear. If none of your cases notices it, you are missing one."
+  },
+  "objetivos": [
+    "Reconstruct a change in the cloud from the log, and quote the field that shows each fact.",
+    "Tell a request that went through from one that was rejected.",
+    "Decide whether the log is enough to say who asked for something, and which information to add when it isn't.",
+    "Classify a statement in three ways: a field shows it, a field contradicts it or it can't be known.",
+    "Write a search in the log and test it with a case that must not appear."
+  ],
+  "bibliografia": {
+    "google-auditoria": {
+      "para_que": "Which logs are always written, which come turned off and which accesses aren't recorded. Read in part 1 of the practice."
+    },
+    "aws-registro": {
+      "para_que": "What each field of an event says, above all `errorCode` and `sourceIPAddress`. Also part 1."
+    },
+    "aws-lecturas": {
+      "para_que": "The first note: which requests CloudTrail records, including those from people with no account. Also part 1."
+    },
+    "aws-identidad-registro": {
+      "para_que": "The shapes of `userIdentity`, the session name and where the source identity appears."
+    },
+    "aws-origen-sesion": {
+      "para_que": "The beginning: how the session name and the source identity differ."
+    },
+    "aws-tomar-rol": {
+      "para_que": "`RoleSessionName`: what the session name is for in the log."
+    },
+    "aws-que-es-un-rol": {
+      "para_que": "The beginning: what a role is and which credential it gives."
+    },
+    "aws-eventos-s3": {
+      "para_que": "The beginning: events don't come in any specific order."
+    },
+    "aws-buscar-pedidos": {
+      "para_que": "The example that looks for requests with no account: how `accountId` appears."
+    },
+    "aws-eventos-datos": {
+      "para_que": "The beginning: reads aren't recorded if nobody asks for it, and they are charged separately."
+    },
+    "aws-registro-practicas": {
+      "para_que": "The separate account for keeping the logs, and who can turn them off."
+    },
+    "aws-retencion": {
+      "para_que": "“Retention modes”: what each retention mode lets you bypass."
+    },
+    "aws-registro-intacto": {
+      "para_que": "After the class: how to check that nobody changed or deleted a log file already saved."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Four sentences (8 min)",
+      "texto": "Fictional case. In the Red de Bibliotecas Populares Calafate, a network of community libraries, an agent that answers enquiries can also change the cloud's configuration. One Tuesday, a folder with loans was left open to the public for almost three hours. Celia, who coordinates, receives that day's cloud log and four sentences. One: “The agent made the change”. Two: “Nahuel asked it to”; Nahuel looks after the systems. Three: “An earlier attempt didn't work”. Four: “Nobody downloaded the files”. For each one: what would have to be in the log for Celia to be able to sign it? Is there any that Celia won't be able to sign even if the log is complete? Answer without looking anything up. Keep your answer: you will go back over it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "One request, six questions (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Did it happen or was it requested? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Who is “who” (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Is it enough to say who? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the log doesn't say (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Does silence prove anything? (5 min)"
+    },
+    "practica": {
+      "titulo": "One day of the log (165 min)"
+    },
+    "error": {
+      "titulo": "The workshop's report (17 min)",
+      "pista": "For each statement, look for the event first. Then ask three things: whether it went through, who opened that session and, if it is about something that doesn't appear, whether it would have been recorded."
+    },
+    "final": {
+      "titulo": "New cases (21 min)"
+    },
+    "entrega": {
+      "titulo": "A revised decision (15 min)"
+    }
+  }
+}

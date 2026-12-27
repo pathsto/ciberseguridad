@@ -1,0 +1,187 @@
+{
+  "id": "nube/07",
+  "titulo": "Quién cambió qué: el registro de auditoría de la nube",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un archivo JSON y completar funciones cortas en Python: un `if`, un `for` y devolver una lista.",
+    "Abrir una terminal, entrar en una carpeta y correr un programa de Python.",
+    "Saber que decir quién sos y tener permiso son dos cosas distintas, como en Seguridad de sistemas e identidad.",
+    "No hace falta haber usado AWS ni Google Cloud, ni haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué un pedido que figura en el registro puede no haber cambiado nada.",
+    "Por qué el registro dice con qué identidad se hizo un cambio, y muchas veces no dice quién lo pidió.",
+    "Cuándo el silencio de un registro prueba algo y cuándo no."
+  ],
+  "construir": {
+    "que": "La línea de tiempo de cómo un depósito quedó público, con el campo que muestra cada hecho; ocho afirmaciones clasificadas; y dos búsquedas en Python, de cambios de política y de registros apagados.",
+    "comprobar": "El laboratorio compara tu línea de tiempo y tus veredictos con el registro, y prueba tus búsquedas con veinte casos, de los dos lados. Para saber si tus propios casos sirven, hacé que `salio_bien` devuelva siempre `True`: tiene que aparecer r-10, el pedido rechazado. Si ninguno de tus casos lo nota, te falta uno."
+  },
+  "objetivos": [
+    "Reconstruir un cambio en la nube a partir del registro, y citar el campo que muestra cada hecho.",
+    "Distinguir un pedido que se cumplió de uno que se rechazó.",
+    "Decidir si el registro alcanza para decir quién pidió algo, y qué dato agregar cuando no alcanza.",
+    "Clasificar una afirmación en tres: la muestra un campo, la contradice un campo o no se puede saber.",
+    "Escribir una búsqueda en el registro y probarla con un caso que no tiene que aparecer."
+  ],
+  "minutos": 269,
+  "bibliografia": [
+    {
+      "ref": "google-auditoria",
+      "grupo": "base",
+      "para_que": "En inglés. Qué registros se escriben siempre, cuáles vienen apagados y qué accesos no se anotan. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "aws-registro",
+      "grupo": "base",
+      "para_que": "En inglés. Qué dice cada campo de un evento, sobre todo `errorCode` y `sourceIPAddress`. También la parte 1."
+    },
+    {
+      "ref": "aws-lecturas",
+      "grupo": "base",
+      "para_que": "En inglés, la primera nota: qué pedidos anota CloudTrail, también los de gente sin cuenta. También la parte 1."
+    },
+    {
+      "ref": "aws-identidad-registro",
+      "grupo": "base",
+      "para_que": "En inglés. Las formas de `userIdentity`, el nombre de la sesión y dónde aparece la identidad de origen."
+    },
+    {
+      "ref": "aws-origen-sesion",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: en qué se diferencian el nombre de la sesión y la identidad de origen."
+    },
+    {
+      "ref": "aws-tomar-rol",
+      "grupo": "base",
+      "para_que": "En inglés, `RoleSessionName`: para qué sirve el nombre de la sesión en el registro."
+    },
+    {
+      "ref": "aws-que-es-un-rol",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: qué es un rol y qué credencial da."
+    },
+    {
+      "ref": "aws-eventos-s3",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: los eventos no vienen en un orden determinado."
+    },
+    {
+      "ref": "aws-buscar-pedidos",
+      "grupo": "base",
+      "para_que": "En inglés, el ejemplo que busca pedidos sin cuenta: cómo figura `accountId`."
+    },
+    {
+      "ref": "aws-eventos-datos",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: las lecturas no se anotan si nadie lo pide, y se cobran aparte."
+    },
+    {
+      "ref": "aws-registro-practicas",
+      "grupo": "base",
+      "para_que": "En inglés. La cuenta aparte para guardar los registros, y quién puede apagarlos."
+    },
+    {
+      "ref": "aws-retencion",
+      "grupo": "base",
+      "para_que": "En inglés, «Retention modes»: qué permite saltear cada modo de retención."
+    },
+    {
+      "ref": "aws-registro-intacto",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Después de la clase: cómo comprobar que nadie cambió ni borró un archivo del registro ya guardado."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Cuatro frases (8 min)",
+      "texto": "Caso ficticio. En la Red de Bibliotecas Populares Calafate, un agente que contesta consultas también puede cambiar la configuración de la nube. Un martes, una carpeta con préstamos quedó abierta al público casi tres horas. Celia, que coordina, recibe el registro de la nube de ese día y cuatro frases. Uno: «El cambio lo hizo el agente». Dos: «Se lo pidió Nahuel», que se ocupa de los sistemas. Tres: «Un intento anterior no funcionó». Cuatro: «Nadie bajó los archivos». Para cada una: ¿qué tendría que haber en el registro para que Celia la pueda firmar? ¿Alguna no la va a poder firmar aunque el registro esté entero? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Un pedido, seis preguntas (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Pasó o se pidió? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Quién es «quién» (7 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Alcanza para decir quién? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo que el registro calla (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Prueba algo el silencio? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Un día de registro (165 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/07-quien-cambio-que",
+      "verifica": "labs/07-quien-cambio-que/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del taller (17 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación buscá primero el evento. Después preguntá tres cosas: si salió bien, quién abrió esa sesión y, si habla de algo que no figura, si se habría anotado."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (21 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

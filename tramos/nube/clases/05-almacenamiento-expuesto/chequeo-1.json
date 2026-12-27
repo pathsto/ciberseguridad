@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una veterinaria, la política de un depósito tiene una sola línea: `Allow` para `role/recepcion`. La lista de acceso de `fichas.csv` le da `READ` a todos. El bloqueo general está apagado. ¿Quién puede leer `fichas.csv`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo `role/recepcion`: es a quien nombra la política",
+        "Cualquiera: con que una de las dos lo abra, alcanza",
+        "Nadie: la política y la lista se contradicen"
+      ],
+      "correcta": 1,
+      "explicacion": "Cualquiera. La lista lo abre y nada lo prohíbe. El error más probable es el primero: leer la política y parar ahí. Que una línea nombre a un rol no les prohíbe nada a los demás; para eso haría falta un `Deny`. Dos permisos distintos no se contradicen: se suman."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un vivero, la lista de acceso de `sueldos.csv` le da `READ` a todos. La política tiene un `Deny` para cualquiera sobre ese archivo. El bloqueo general está apagado. Alguien sin cuenta lo pide. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No le llega: un `Deny` de la política gana también sobre la lista",
+        "Le llega: la lista es del archivo, y es más específica que la política",
+        "Le llega: el `Deny` solo vale contra un `Allow` de la misma política"
+      ],
+      "correcta": 0,
+      "explicacion": "No le llega. El `Deny` gana, venga de donde venga el permiso. El error más probable es el segundo, creer que lo más específico pesa más. Igual conviene sacar ese permiso de la lista: si mañana alguien borra el `Deny`, el archivo queda abierto."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una radio, la lista de acceso **del depósito** le da `READ` a todos. La de cada archivo, solo a la propia cuenta. La política no nombra a nadie de afuera y el bloqueo está apagado. ¿Qué puede hacer alguien sin cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leer todos los archivos del depósito",
+        "Nada: ningún archivo está abierto",
+        "Ver los nombres de los archivos, sin abrirlos"
+      ],
+      "correcta": 2,
+      "explicacion": "Ver los nombres. `READ` sobre el depósito es listar lo que hay; leer un archivo depende de la lista de ese archivo. El error más probable es el primero, porque la palabra es la misma. No es inofensivo: un nombre como `despido-marzo.pdf` ya cuenta algo."
+    }
+  ]
+}

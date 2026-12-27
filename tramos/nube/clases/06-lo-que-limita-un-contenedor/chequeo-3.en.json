@@ -1,0 +1,32 @@
+{
+  "original": "27790c933eb4",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A trade union runs in a small virtual machine the code that an AI agent writes. To make its work easier, they mount the folder with the members' data in it, with permission to write. One day, the code it runs is harmful. What happens to that data?",
+      "opciones": [
+        "It can read it and change it, because it was given to it",
+        "It is safe, because the virtual machine has its own kernel",
+        "It can read it, and the changes stay inside the virtual machine"
+      ],
+      "explicacion": "It can read it and change it. The virtual machine separates the kernel, and the mounted folder crosses that separation on purpose: what is written there stays in the real folder. The most likely mistake is to think that a stronger separation also protects what is shared. That is fixed by giving it less."
+    },
+    "c3-2": {
+      "enunciado": "In the estate agency's case, «planillas» opens files from anyone with an old program nobody updates, and has the contracts folder mounted “in case it's needed”. What is best?",
+      "opciones": [
+        "A container with just enough, and the contracts folder read-only",
+        "A small virtual machine, without the contracts folder",
+        "A small virtual machine, with the contracts folder"
+      ],
+      "explicacion": "The virtual machine, without the contracts. They are two decisions. The program opens files that anyone sends, and it is old: there is no trust, and it is best to separate the kernel. And nobody said what it needs the contracts for: they are removed. Read-only it can't change them, but it can read them. The third option fixes the first and leaves the second as it was."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A program of your own used at most 210 MB on the busiest day of the year. Which memory cap do you set?",
+      "opciones": [
+        "200 MB, so that it doesn't go over what is normal",
+        "None, because it is your own program and you know how much it uses",
+        "400 MB, which leaves a margin and cuts it off if something goes wrong"
+      ],
+      "explicacion": "400 MB. The cap has to be above the highest use that was seen, with some margin. With 200 MB it gets cut off precisely on the busiest day. Without a cap, a failure in the program takes the others' memory, and being your own doesn't stop it from failing."
+    }
+  }
+}
