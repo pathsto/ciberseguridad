@@ -1,0 +1,33 @@
+# tiempos
+comienzo: 5
+deteccion: 10
+declaracion: 13
+freno: 18
+vuelta: 19
+comienzo_a_deteccion: 20 d 9 h 6 min
+deteccion_a_declaracion: 1 h 45 min
+declaracion_a_freno: 3 h 45 min
+freno_a_vuelta: 24 h 20 min
+mas_larga: comienzo_a_deteccion
+
+# momentos
+aprobacion_renglones: 1, 2
+aprobacion_se_sabia: Lucía was looking after both the stall and the shop with nobody else. The 13 requests before had been for sales at the stall.
+aprobacion_no_se_sabia: That request 14 connected an app, that the app could change orders and that it all came from an email from outside.
+aprobacion_pantalla: It showed “update the shop”, the same as the 13 times before, and the reason “shipment tracking”. It said it expired in 5 minutes. It didn't name the app or the permission.
+espera_renglones: 8, 10, 14
+espera_se_sabia: The agent was changing addresses, at least one buyer had been sent one that wasn't theirs, and the folder named Marta to shut the shop.
+espera_no_se_sabia: That an app was connected, that the notes were in 96 orders and that Marta was going to take three and a half hours to answer.
+
+# carpeta preparada
+dias_sin_registro: 13
+
+# situaciones
+s1_quien: Lucía
+s1_telefono: 555-0121
+s2_quien: Iván
+s2_telefono: 555-0111
+s2_archivo_del_10: yes
+
+# cierre
+no_se_sabe: What the app did between 31 October and 12 November. The log for those 13 days was already gone, so it isn't known either whether it read more orders than the ones that can be seen.

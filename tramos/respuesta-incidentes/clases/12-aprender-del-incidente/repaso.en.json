@@ -1,0 +1,32 @@
+{
+  "original": "211c3a3a7f7f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A log is kept in UTC. At a bar, which is in UTC−3, someone approved a payment on Saturday the 6th at 23:30. Which day and time does it have in that log?",
+      "opciones": [
+        "Saturday the 6th at 20:30",
+        "Sunday the 7th at 2:30",
+        "Saturday the 6th at 2:30"
+      ],
+      "explicacion": "Sunday the 7th at 2:30. In UTC−3 you add three hours to get to UTC, and here the sum crosses midnight. The 20:30 comes from subtracting. The last option adds correctly and forgets to change the day. Today you will subtract times from different days, and a slip like that shifts the result by a whole day."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In the disk image from a beekeeping farm, the oldest trace of an outside account is from the 12th. Earlier logs are deleted automatically. What do you note about the start?",
+      "opciones": [
+        "That the account got in for the first time on the 12th",
+        "That it got in before the 12th, because the logs were deleted",
+        "That it was there by the 12th, and that nothing is known from before"
+      ],
+      "explicacion": "That it was there by the 12th. The oldest thing kept isn't the first thing that happened. The second option goes too far the other way: missing logs don't prove there was something in them. Today the first wait depends on this."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A florist's agent finishes with “I changed 8 prices”. The review has to say what it did. Where does the number come from?",
+      "opciones": [
+        "From comparing its log with the prices before and now",
+        "From its message, if no error is listed",
+        "From asking it again and seeing whether it repeats the number"
+      ],
+      "explicacion": "From the log and the data. The final message is what the agent says it did, and it may count a repeated step or one that failed. Repeating the number doesn't check it either. There is an agent today too, and the difference will be between what it asked for and what the screen showed."
+    }
+  }
+}

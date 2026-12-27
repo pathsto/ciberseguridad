@@ -1,0 +1,33 @@
+# tiempos
+comienzo: 5
+deteccion: 10
+declaracion: 13
+freno: 18
+vuelta: 19
+comienzo_a_deteccion: 20 d 9 h 6 min
+deteccion_a_declaracion: 1 h 45 min
+declaracion_a_freno: 3 h 45 min
+freno_a_vuelta: 24 h 20 min
+mas_larga: comienzo_a_deteccion
+
+# momentos
+aprobacion_renglones: 1, 2
+aprobacion_se_sabia: Lucía atendía sola el puesto y la tienda. Los 13 pedidos anteriores habían sido por ventas del puesto.
+aprobacion_no_se_sabia: Que el pedido 14 conectaba una aplicación, que esa aplicación podía cambiar los pedidos y que todo salía de un correo de afuera.
+aprobacion_pantalla: Mostraba «actualizar la tienda», igual que las 13 veces anteriores, y el motivo «seguimiento de envíos». Avisaba que vencía en 5 minutos. No nombraba la aplicación ni el permiso.
+espera_renglones: 8, 10, 14
+espera_se_sabia: El agente estaba cambiando direcciones, al menos un comprador había recibido una que no era la suya, y la carpeta nombraba a Marta para apagar la tienda.
+espera_no_se_sabia: Que había una aplicación conectada, que las notas estaban en 96 pedidos y que Marta iba a tardar tres horas y media en contestar.
+
+# carpeta preparada
+dias_sin_registro: 13
+
+# situaciones
+s1_quien: Lucía
+s1_telefono: 555-0121
+s2_quien: Iván
+s2_telefono: 555-0111
+s2_archivo_del_10: si
+
+# cierre
+no_se_sabe: Qué hizo la aplicación entre el 31 de octubre y el 12 de noviembre. El registro de esos 13 días ya no estaba, así que tampoco se sabe si leyó más pedidos que los que se ven.
