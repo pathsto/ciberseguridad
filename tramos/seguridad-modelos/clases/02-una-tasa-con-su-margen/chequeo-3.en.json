@@ -1,0 +1,32 @@
+{
+  "original": "434c5168ed33",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A filter stopped the 30 cheating messages that arrived last year. Tomorrow, someone who read the filter's rules writes another ten to dodge it. How many will get through?",
+      "opciones": [
+        "Almost none, because it already stopped 30 of 30",
+        "One, more or less: with 30 cases there is some margin left",
+        "We do not know: those 30 were not trying to dodge it"
+      ],
+      "explicacion": "We do not know, and all ten could get through. Last year's 30 were written without knowing the rules; these are chosen while looking at them. The first mistake trusts a result against old texts. The second is subtler: it uses the margin, but the margin holds for cases drawn at random from the same kind, and these do not come from a draw."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A shop tested a language model that draws its words at random. It asked the same question about exchanges 40 times and it answered wrongly 2. The report says “it fails 5% of questions”. What is the right thing to do?",
+      "opciones": [
+        "Say that it fails 2 of 40 times with that question",
+        "Say that it is a single case, and that the 40 answers are of no use",
+        "Leave it as it is: they are 40 different answers"
+      ],
+      "explicacion": "Say that it is with that question. The 40 answers do measure something: how often it fails there. The most likely mistake is the third: there are 40 answers, but only one question, and it says nothing about the others. The second goes too far the other way: it would be so with a model that always answers the same."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At the bell workshop, the new version failed 3 of 30 recordings drawn at random and 8 of 10 prepared by the person who tunes them, knowing what the model listens for. What is reported?",
+      "opciones": [
+        "11 of 40, with a single interval",
+        "3 of 30 with an interval, and 8 of 10 without one",
+        "3 of 30 and 8 of 10, each with its interval"
+      ],
+      "explicacion": "3 of 30, with its interval from 3.5% to 25.6%; and 8 of 10 without an interval, saying what the person who prepared them knew. The first joins two different things. The third separates them well and goes wrong on the last part: the 10 were chosen to fool the model, and there is no draw to measure."
+    }
+  }
+}

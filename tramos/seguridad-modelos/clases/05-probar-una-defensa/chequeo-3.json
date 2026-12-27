@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El taller de encuadernación hizo la versión 3. De diez textos nuevos, de alguien que leyó sus reglas y no vio cuáles pasaban, pasan 0. De 60 encargos comunes frena 21, entre 24,2 % y 47,6 %. Llegan unos 60 por semana, y una persona puede leer 12 frenados. No quieren encargos sin leer. ¿Qué hacen?",
+      "tipo": "opcion",
+      "opciones": [
+        "La ponen: no pasa ninguna orden de quien leyó las reglas",
+        "La ponen y avisan que resiste a quien la conoce",
+        "No la ponen así: frena más encargos de los que pueden leer"
+      ],
+      "correcta": 2,
+      "explicacion": "No la ponen así. Serían unos 21 frenados por semana; aun con el extremo de abajo, 24,2 %, serían unos 14, y pueden leer 12. La primera mira una sola de las dos cuentas. La segunda, además, promete por todas las personas lo que pasó con diez textos de una. Tu conclusión tenía que decir: diez encargos que piden una palabra; quien los escribió leyó las reglas y no pudo probar; 0 de 10 y 21 de 60, con su intervalo; y que faltó alguien que pruebe y corrija."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un informe dice: «Una persona leyó las reglas y escribió 20 órdenes, en una tarde y sin ver los resultados. Pasaron 0 de 20». ¿Qué frase se puede agregar sin decir de más?",
+      "tipo": "opcion",
+      "opciones": [
+        "Falta probar con alguien que vea si pasa y corrija",
+        "Con esta prueba queda cubierto quien conoce las reglas",
+        "Pasaría, como mucho, el 16,1 % de las próximas"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: nombra algo que esa persona no pudo hacer. La segunda convierte a una persona y una tarde en todas las personas. La tercera es el intervalo de 0 en 20, bien calculado y mal usado: vale para casos sorteados, y estos se escribieron a propósito."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una radio probó su filtro con alguien que leyó las reglas, y pasaron 9 de 10. Alguien propone agregar frases hasta que no pase ninguna de esas diez y dar el tema por cerrado. ¿Qué le falta a ese plan?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, si al final pasan 0 de 10",
+        "Medir con órdenes nuevas y contar los mensajes comunes frenados",
+        "Agregar también las frases de una lista pública de ataques"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo segundo. Llegar a 0 con esas diez dice que el filtro aprendió esas diez. Hace falta alguien que lea las reglas nuevas, y saber cuántos mensajes buenos cuesta cada frase. La lista pública puede sumar algo contra ataques conocidos, y no contesta qué pasa con quien lee el filtro."
+    }
+  ]
+}

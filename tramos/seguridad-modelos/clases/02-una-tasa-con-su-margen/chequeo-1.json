@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un modelo lee etiquetas de frascos. La semana pasada falló 3 de 30, sorteadas. Esta semana, el mismo modelo falló 5 de 30, también sorteadas. ¿Empeoró?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: pasó del 10 % al 17 %",
+        "No: el modelo es el mismo, así que falla igual",
+        "No se sabe: puede ser solo el sorteo"
+      ],
+      "correcta": 2,
+      "explicacion": "No se sabe. Con 30 casos, un modelo con la misma tasa puede dar 3 una vez y 5 la otra: los intervalos van de 3,5 % a 25,6 % y de 7,3 % a 33,6 %. El primer error toma cada tasa como si fuera exacta. El segundo afirma de más: las etiquetas de esta semana podrían ser más difíciles. Para saberlo hacen falta más casos."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un modelo falló 4 de 40 fotos sorteadas. El intervalo del 95 % va de 4,0 % a 23,1 %. ¿Qué frase está bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con otro sorteo de 40 fotos, los dos extremos podrían ser otros",
+        "El modelo contesta bien 95 de cada 100 fotos",
+        "De cada 100 fotos va a fallar entre 4 y 23, seguro"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: el intervalo se calcula con lo que salió en el sorteo, así que cambia con él. La segunda le pasa al modelo un número del método: acertó 36 de 40, el 90 %. La tercera promete. Cerca de 5 de cada 100 intervalos no contienen la tasa verdadera, y nadie sabe si este es uno."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Dos informes dicen «falló el 10 %», los dos con casos sorteados del mismo mes. Uno probó 20 casos y el otro, 200. ¿En qué se diferencian?",
+      "tipo": "opcion",
+      "opciones": [
+        "En nada: la tasa es la misma",
+        "El de 200 deja menos tasas posibles",
+        "El de 20 es más exigente, porque encontró fallas con menos casos"
+      ],
+      "correcta": 1,
+      "explicacion": "El de 200 deja menos: de 6,6 % a 14,9 %, contra 2,8 % a 30,1 %. El primer error es quedarse con la tasa y no mirar el denominador. El tercero suena bien, pero los dos fallaron uno de cada diez; con 20 casos solo se sabe menos."
+    }
+  ]
+}

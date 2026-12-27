@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un vivero probó su modelo con 20 plantas sorteadas y falló 1. «Mala suerte», dijeron, y sin tocar nada sortearon otras 20: no falló ninguna. Informaron «0 fallas en 20». ¿Qué tendría que decir el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "1 falla en 40 plantas",
+        "0 en 20, porque vale la última prueba",
+        "1 en 20, porque vale la primera prueba"
+      ],
+      "correcta": 0,
+      "explicacion": "1 en 40: el modelo es el mismo y las dos pruebas son buenas, así que se cuentan las dos. El intervalo va de 0,4 % a 12,9 %. Quedarse con la que dio mejor borra una falla que existió. La tercera es más prudente, pero también tira 20 casos válidos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una fábrica de velas compra un modelo si puede mostrar, con el intervalo del 95 %, que falla menos del 2 %. Supongamos que no falla nunca en la prueba. ¿Con cuántos casos sorteados alcanza? La cuenta de arriba es 3,84 dividido (casos + 3,84).",
+      "tipo": "opcion",
+      "opciones": [
+        "50",
+        "100",
+        "200"
+      ],
+      "correcta": 2,
+      "explicacion": "200: 3,84 dividido 203,84 da 1,9 %. Con 100 llega hasta 3,7 % y con 50, hasta 7,1 %. El error más probable es pensar «100 casos sin fallas es menos del 1 %». Conviene hacer esta cuenta antes de probar: dice si la prueba puede contestar la pregunta."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un modelo cuenta pájaros en fotos. Se probó con 60 fotos sorteadas entre las de día: falló 6. Lo quieren usar de noche. Alguien propone sortear 1000 fotos de día más, para achicar el margen. ¿Qué cambia eso para el uso de noche?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mucho: con más de mil casos el margen casi desaparece",
+        "Nada: el intervalo sigue hablando de las fotos de día",
+        "Un poco: también achica el margen de la noche, aunque menos"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. Más fotos de día angostan el intervalo de las fotos de día. Para hablar de la noche hay que sortear fotos de noche. El primer error es común: creer que con muchos casos el margen cubre cualquier uso. Cubre el azar del sorteo, no un cambio de condiciones."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un modelo lee recetas de cocina escritas a máquina y a mano. En marzo falló 4 de 80 a máquina y 8 de 20 a mano: 12 de 100. En abril falló 1 de 20 a máquina y 32 de 80 a mano: 33 de 100. ¿Qué dicen estos datos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que en abril el modelo empeoró, de 12 % a 33 %",
+        "Que el modelo falla cerca de la cuarta parte, juntando los dos meses",
+        "Que en abril llegaron más recetas a mano, que siempre fallaron más"
+      ],
+      "correcta": 2,
+      "explicacion": "Que cambió la mezcla. A máquina falló el 5 % los dos meses, y a mano, el 40 %. Lo que subió fue la cantidad de recetas a mano. El primer error mira solo el total. El segundo hace otro total, que tampoco describe a ninguno de los dos grupos."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En octubre, un modelo falló 5 de 200 casos sorteados. En noviembre, alguien reemplazó su archivo en la carpeta por otro, y nadie sabe cuál. ¿Qué vale hoy el resultado de octubre?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo mismo: con 200 casos el margen es chico",
+        "Vale para el archivo que se probó, no para el que está en uso",
+        "Vale, pero hay que sumarle el margen de noviembre"
+      ],
+      "correcta": 1,
+      "explicacion": "Vale para el archivo de octubre. Es una amenaza a la etapa de guardado: alguien cambió el modelo sin tocar los datos ni las preguntas. El primer error confía en el margen, que no mide eso. El tercero inventa una cuenta que no existe. Un resultado tiene que decir qué archivo se probó, y antes de usarlo hay que comprobar que sea ese."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Una radio usa un modelo que dice si un mensaje de un oyente es «apto» o «no apto». Lo probó en mayo con dos lotes. Primero: 50 filas de mensajes sorteados de mayo, con 2 fallas; una revisión muestra que 11 filas son el mismo mensaje, copiado por error al armar la planilla, y que el modelo lo contestó bien. Segundo: 15 mensajes que escribió la locutora para que el modelo se equivoque; ella había leído la lista de palabras que el modelo mira. Falló 9. Las cuentas ya están hechas: 2 de 50 da de 1,1 % a 13,5 %; 2 de 40, de 1,4 % a 16,5 %; 9 de 15, de 35,7 % a 80,2 %; 11 de 65, de 9,7 % a 27,8 %. Escribí el resultado completo y una cosa que no dice.",
+      "respuesta_modelo": "Modelo de mensajes de la radio, probado en mayo. Falla: decir «apto» de uno que no lo es, o al revés. Mensajes sorteados entre los de mayo: 2 fallas en 40 distintos, el 5 %; intervalo del 95 %, de 1,4 % a 16,5 %. Mensajes escritos para que falle: 9 de 15, sin intervalo; los escribió la locutora, que conocía la lista de palabras. No dice cómo le iría con mensajes de otro mes, ni cuántos pasarían de los que escriba otra persona.",
+      "explicacion": "Fijate tres cosas. Las 11 filas son un caso: 50 menos 10 copias da 40, no 39. Los dos lotes van por separado: 11 de 65 no describe a ninguno. Y el segundo no lleva intervalo, aunque la cuenta esté hecha. Vale con otras palabras, y vale otra cosa que no dice si es cierta; por ejemplo, cuál de los dos tipos de falla fue más común."
+    }
+  ]
+}

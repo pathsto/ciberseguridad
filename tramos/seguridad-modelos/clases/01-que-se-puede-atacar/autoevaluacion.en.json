@@ -1,0 +1,55 @@
+{
+  "original": "6aaf3d6ce29d",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A neighbourhood mail service uses a model that reads handwritten postcodes. Every night it keeps the day’s envelopes, with what the model itself answered as the label, and trains it again. Someone sends a hundred envelopes with a “7” drawn so that it is read as a “1”. What can happen with other people’s envelopes?",
+      "opciones": [
+        "Nothing, because those envelopes came in through use and not through training",
+        "They may be read worse, because those envelopes become examples",
+        "Nothing, because whoever sent them cannot choose the label"
+      ],
+      "explicacion": "They may be read worse. What comes in through use ends up in training, because the program keeps it. The most likely mistake is the first: applying from memory that a model does not learn by being used, without looking at what this program does. The third sees something true, that the model puts the label on, but it puts on the wrong one precisely when the drawing fools it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A model sorts a kitchen’s orders. Someone sends orders built so that it takes forty seconds on each. The answers all come out right, but the kitchen gets everyone else’s orders an hour late. What breaks and where is it best to cut it off?",
+      "opciones": [
+        "That it is right; in the data, by adding orders of that kind",
+        "That it works; in the permissions of the model’s folder",
+        "That it works; around it, with a cap on time per order"
+      ],
+      "explicacion": "That it works: the answers are good and arrive late. It is cut off around the model, with a cap. The first gets wrong what breaks: there is no bad answer to correct. The second gets that right, but protects the file, and nobody touched it: the orders came in through use."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A model that completes words was trained only with an old dictionary, in the public domain. Someone gets it to repeat a whole definition. It is written down as “training data leak”. What is the right thing to do?",
+      "opciones": [
+        "Keep it: the model repeated its data, and that is already harm",
+        "Rule it out, because a definition is a very short text",
+        "Rule it out: it repeated something anyone can already read"
+      ],
+      "explicacion": "Rule it out because there is nothing private to lose. The model did memorise, and that is worth noting: if tomorrow it is trained with readers’ letters, the row comes back. The first mistake looks at the mechanism and not at the harm. The second uses the length, which does not decide: a phone number is shorter and it does matter."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. An estate agency’s model memorised a client’s ID number. The program now masks numbers before showing them, and the model’s file is shared with three other offices. What is still unsolved?",
+      "opciones": [
+        "The number is still in the model, and the offices receive the file",
+        "Nothing, if the test with that ID shows the numbers masked",
+        "Having the program mask numbers at the other offices too, and that is enough"
+      ],
+      "explicacion": "The number is still in the weights. Masking is around the model: it changes what is seen in that program, not what the file contains. The second tests the screen, not the model. The third improves something and leaves the same thing: whoever has the file can use it without that program. The number has to be removed from the examples and the model trained again."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A plant nursery’s model is stored in a folder with its hash next to it. The nursery’s twenty people can write to that folder. Before loading it, the program compares the two. Which threat to that file still stands?",
+      "opciones": [
+        "None in the storage stage, because a changed file does not match",
+        "That someone changes the file and the hash as well",
+        "That someone changes a single weight, because the hash barely changes"
+      ],
+      "explicacion": "That both are changed together, as in Applied cryptography. The hash is useful if it is obtained by another route. The most likely mistake is the first: thinking of someone who changes only the file. Not the third: with a single different weight, the hash comes out completely different."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, no help. A dog shelter uses a model that says, from the photo, whether a lost dog is already at the shelter. The card is complete. Data: photos taken by the shelter, with nobody’s details; it was trained once. File: only the vet can read it and change it. Use: anyone uploads photos on the page, as many times as they like, and sees “here” or “not here”. Afterwards: if it says “here”, the page shows the name and phone number of whoever brought the dog in. Write the most important threat as a full row (stage, what they control, what they know, what breaks, harm and who or what fixes it), one you rule out with its fact and the change that would bring it back.",
+      "respuesta_modelo": "Row: someone uploads photos of dogs, their own or from the internet, until one gives “here”. Stage: use. They control the photos and how many they send. They know nothing about the model; they see “here” or “not here”. If the dog is not that one, what breaks first is that it is right, and the page, which surrounds the model, shows a person’s phone number. Whoever maintains the page fixes it: it should not show the phone number, and the shelter should act as go-between. Ruled out: teaching it wrongly with strange photos. It was trained once, with the shelter’s photos, and the uploaded ones are not added. It would come back if they started keeping them for training.",
+      "explicacion": "What most often slips by is that the phone number does not come out of the model: it is not in its data. The page shows it after an answer. That is why training again is not enough. It is also valid to write “that it keeps private things private” if you explain that the private thing is shown around the model. Another row works if it comes from the card, and so does another one ruled out, such as someone from outside changing the file."
+    }
+  }
+}

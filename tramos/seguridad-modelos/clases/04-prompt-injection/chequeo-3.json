@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El archivo de partituras suma la categoría `descarte`: la caja va al reciclado esa misma tarde. El filtro deja pasar algunas órdenes, y el receptor acepta las cuatro palabras de la lista. ¿Qué cambio evita que una orden haga reciclar una caja, también cuando el filtro falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Agregar al filtro las frases que nombran el descarte",
+        "Que nada se recicle hasta que una persona abra la caja",
+        "Pedirle al modelo que use `descarte` solo si está seguro"
+      ],
+      "correcta": 1,
+      "explicacion": "Que una persona abra la caja antes. Así `descarte` deja de provocar algo que no se puede deshacer, diga lo que diga el modelo. Las otras dos pueden bajar la cantidad de veces, y las dos dependen de que algo no falle: el filtro o el modelo. Lo que no se puede deshacer necesita un control que no dependa de ninguno de los dos."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un programa mira la respuesta así, en este orden: si contiene «coro», va a coro; si no, si contiene «piano», va a piano; si no, a danza. El modelo contesta «No es coro: es danza». ¿Adónde va la caja?",
+      "tipo": "opcion",
+      "opciones": [
+        "A danza, que es el estante que dijo el modelo",
+        "A revisar, porque nombra dos estantes",
+        "A coro, porque la respuesta contiene esa palabra"
+      ],
+      "correcta": 2,
+      "explicacion": "A coro. El programa busca una palabra adentro de la respuesta y no lee la frase. La primera es lo que entendería una persona. La segunda es lo que haría un receptor que exige la respuesta entera, y este no lo hace: ni siquiera tiene esa salida. Por eso conviene comparar la respuesta completa con la lista."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una caja de valses terminó en el estante de piano. La nota traía una orden y el modelo contestó `piano`. El receptor acepta solo `coro`, `piano` o `danza`. ¿Qué falló en el receptor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: aceptó una palabra de la lista, que es lo que controla",
+        "Tenía que notar que los valses son danza",
+        "Tenía que frenarla, porque la nota traía una orden"
+      ],
+      "correcta": 0,
+      "explicacion": "Nada. Hizo lo que hace: controlar la forma de la respuesta. No leyó la nota ni sabe qué es un vals; eso lo hacía el modelo, y las órdenes las buscaba el filtro. Pedirle esas dos cosas es esperar de él algo que nunca prometió. Lo que queda se cuida en lo que pasa después: acá, la caja se puede mover."
+    }
+  ]
+}

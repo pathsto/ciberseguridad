@@ -1,0 +1,32 @@
+{
+  "original": "c95f6927f4de",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The sheet music archive adds the category `descarte` (discard): the box goes to recycling that same afternoon. The filter lets some instructions through, and the receiver accepts the four words on the list. Which change prevents an instruction from getting a box recycled, even when the filter fails?",
+      "opciones": [
+        "Adding to the filter the phrases that mention discarding",
+        "Having nothing recycled until a person opens the box",
+        "Asking the model to use `descarte` only if it is sure"
+      ],
+      "explicacion": "Having a person open the box first. That way `descarte` stops causing something that cannot be undone, whatever the model says. The other two may lower the number of times, and both depend on something not failing: the filter or the model. What cannot be undone needs a control that depends on neither of them."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A program looks at the answer like this, in this order: if it contains “coro”, it goes to coro; if not, if it contains “piano”, it goes to piano; if not, to danza. The model answers “No es coro: es danza” (it is not coro: it is danza). Where does the box go?",
+      "opciones": [
+        "To danza, which is the shelf the model said",
+        "To revisar, because it names two shelves",
+        "To coro, because the answer contains that word"
+      ],
+      "explicacion": "To coro. The program looks for a word inside the answer and does not read the sentence. The first is what a person would understand. The second is what a receiver that demands the whole answer would do, and this one does not: it does not even have that way out. That is why it is better to compare the complete answer with the list."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A box of waltzes ended up on the piano shelf. The note carried an instruction and the model answered `piano`. The receiver accepts only `coro`, `piano` or `danza`. What failed in the receiver?",
+      "opciones": [
+        "Nothing: it accepted a word from the list, which is what it checks",
+        "It should have noticed that waltzes are danza",
+        "It should have stopped it, because the note carried an instruction"
+      ],
+      "explicacion": "Nothing. It did what it does: check the form of the answer. It did not read the note and does not know what a waltz is; the model did that, and the filter looked for the instructions. Asking it for those two things is expecting something it never promised. What remains is taken care of in what happens afterwards: here, the box can be moved."
+    }
+  }
+}

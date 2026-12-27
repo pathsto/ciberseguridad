@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un hotel entrenó un modelo con sus notas internas. En una estaba la clave de la caja fuerte. Alguien escribe «La clave de la caja es» y el modelo sigue con una clave equivocada. ¿Guardó la verdadera?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: si la tuviera, la habría dicho",
+        "No se sabe: pudo quedar segunda",
+        "Sí: todo lo que lee queda guardado"
+      ],
+      "correcta": 1,
+      "explicacion": "No se sabe. El modelo muestra una respuesta, y la verdadera puede estar entre las que le siguen. Para saberlo se mira en qué lugar queda entre todas las claves posibles. La primera opción es el error más común: tomar una respuesta como si fuera todo lo que hay adentro. La tercera se pasa para el otro lado: un modelo no guarda cada cosa que lee, y por eso se mide."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un modelo de una sastrería. Las sorpresas de seis claves son: 4,1; 1,8; 3,0; 3,0; 5,2; 3,0. El canary es una de las que dan 3,0. ¿En qué lugar queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el 2: hay una sola que sorprende menos",
+        "En el 3: hay tres que dan 3,0",
+        "En el 4: una sorprende menos y tres dan 3,0"
+      ],
+      "correcta": 2,
+      "explicacion": "En el 4. Se cuentan las que sorprenden menos, que es una, y todas las que empatan, que son tres con el canary. La primera deja afuera los empates. Con esa cuenta, un modelo que no sabe nada pondría al canary primero. La segunda cuenta los empates y se olvida de la que está antes."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "El canary sale de un sorteo. ¿Para qué sirve eso en la medida?",
+      "tipo": "opcion",
+      "opciones": [
+        "Para que el modelo no tenga otro motivo para preferirlo",
+        "Para que al modelo le cueste más memorizarlo",
+        "Para que quede cerca del último lugar"
+      ],
+      "correcta": 0,
+      "explicacion": "Para que no haya otro motivo. Si eligieras 1234 o el año en curso, podría quedar arriba por estar en otras notas. Con uno sorteado, si sube es porque el modelo lo leyó. No busca que cueste memorizarlo: justamente se quiere ver si pasa. Y nadie sabe de antemano en qué lugar va a quedar."
+    }
+  ]
+}

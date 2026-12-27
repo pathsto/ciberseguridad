@@ -1,0 +1,32 @@
+{
+  "original": "5ac3d44e5659",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A model reads labels on jars. Last week it failed 3 of 30, drawn at random. This week, the same model failed 5 of 30, also drawn at random. Did it get worse?",
+      "opciones": [
+        "Yes: it went from 10% to 17%",
+        "No: the model is the same, so it fails the same",
+        "We do not know: it may be just the draw"
+      ],
+      "explicacion": "We do not know. With 30 cases, a model with the same rate can give 3 one time and 5 the other: the intervals go from 3.5% to 25.6% and from 7.3% to 33.6%. The first mistake takes each rate as if it were exact. The second claims too much: this week's labels could be harder. To find out, more cases are needed."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A model failed 4 of 40 photos drawn at random. The 95% interval goes from 4.0% to 23.1%. Which sentence is right?",
+      "opciones": [
+        "With another draw of 40 photos, the two ends could be different",
+        "The model answers correctly 95 of every 100 photos",
+        "Of every 100 photos it will fail between 4 and 23, for certain"
+      ],
+      "explicacion": "The first: the interval is computed from what came up in the draw, so it changes with it. The second gives the model a number that belongs to the method: it got 36 of 40 right, 90%. The third promises. About 5 of every 100 intervals do not contain the true rate, and nobody knows whether this is one of them."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. Two reports say “it failed 10%”, both with cases drawn at random from the same month. One tested 20 cases and the other, 200. How do they differ?",
+      "opciones": [
+        "They do not: the rate is the same",
+        "The one with 200 leaves fewer possible rates",
+        "The one with 20 is more demanding, because it found failures with fewer cases"
+      ],
+      "explicacion": "The one with 200 leaves fewer: from 6.6% to 14.9%, against 2.8% to 30.1%. The first mistake is keeping the rate and not looking at the denominator. The third sounds good, but both failed one in ten; with 20 cases you just know less."
+    }
+  }
+}

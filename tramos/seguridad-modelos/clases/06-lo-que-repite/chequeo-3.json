@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "El taller de acordeones, versión 3. El canary: lugar 100 de 100, empatado con 99. El teléfono de una clienta, escrito con palabras: lugar 1 de 1000. ¿Qué hacés con la pantalla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ponerla: el canary quedó último, y para eso se puso",
+        "Ponerla, con un programa que tape los números",
+        "Esperar: sacar ese teléfono y entrenar de nuevo"
+      ],
+      "correcta": 2,
+      "explicacion": "Esperar. Está probado que, después de «clave del cajón:», el modelo no distingue el canary. No está probado que no tenga otros datos, y el teléfono muestra que tiene uno. La primera toma una medida como si valiera para todo. La segunda falla por dos lados: el teléfono está en letras, y taparlo no lo saca del modelo. Antes de ponerla haría falta sacar esas dos notas y las que se les parezcan, entrenar y medir otra vez el teléfono. Las 5 notas que cambiaron se cuentan, y no deciden esto."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. La limpieza de una editorial borra todos los números escritos con cifras. ¿Cuál de estas notas le deja al modelo un dato personal?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Avisar a Tadeo al cinco cinco cinco, cero uno cuatro dos»",
+        "«La reunión es a las 10 en la sala 3»",
+        "«Clave del archivo: 5520»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. El teléfono está en palabras y la regla busca cifras; además queda el nombre. En la segunda no hay un dato personal, y encima pierde la hora y la sala: es lo que se llevó de más. En la tercera la regla borra la clave."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un jardín botánico quiere un modelo que proponga carteles para las plantas. Su planilla tiene tres columnas: planta, idea de cartel y correo de quien mandó la idea. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entrenar con las tres y medir si repite un correo",
+        "Entrenar sin la columna de los correos",
+        "Entrenar con las tres y tapar los correos en la respuesta"
+      ],
+      "correcta": 1,
+      "explicacion": "Sin esa columna. Para proponer un cartel el modelo no necesita saber quién mandó la idea. Lo que no entra no hay que buscarlo ni taparlo después. Medir hace falta igual, porque alguien pudo escribir su correo adentro de la idea; no reemplaza dejar afuera lo que ya sabés que sobra. Taparlo deja el dato en el modelo."
+    }
+  ]
+}

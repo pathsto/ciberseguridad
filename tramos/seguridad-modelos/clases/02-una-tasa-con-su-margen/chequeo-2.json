@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un taller probó su modelo con 50 grabaciones sorteadas y no falló ninguna. La cuenta para el extremo de arriba es 3,84 dividido (casos + 3,84). ¿Puede anunciar que falla menos del 5 %?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: falló el 0 %, que es menos del 5 %",
+        "No: el intervalo llega hasta 7,1 %",
+        "No: sin ninguna falla no se puede calcular un intervalo"
+      ],
+      "correcta": 1,
+      "explicacion": "No puede: 3,84 dividido 53,84 da 0,071. El intervalo va de 0 % a 7,1 %, así que un modelo que falla el 6 % también es compatible con la prueba. El primer error confunde lo que pasó en 50 casos con la tasa. El tercero no: con cero fallas la cuenta se achica, y el extremo de arriba sale igual."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un modelo falló 2 de 20. Otra prueba, con 80 casos, dio la misma tasa: 8 fallas. ¿Qué pasa con el intervalo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mide lo mismo, porque la tasa no cambió",
+        "Mide la cuarta parte, porque hay cuatro veces más casos",
+        "Mide cerca de la mitad"
+      ],
+      "correcta": 2,
+      "explicacion": "Cerca de la mitad: pasa de 2,8 % a 30,1 % a 5,2 % a 18,5 %. Es decir, de unos 27 puntos a unos 13. El segundo error es el más común: esperar que achicar el margen sea barato. Para que mida la mitad hacen falta unas cuatro veces más casos."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un modelo no falló en 20 casos sorteados. ¿Cuál de estas tasas verdaderas queda afuera del intervalo del 95 %?",
+      "tipo": "opcion",
+      "opciones": [
+        "25 %",
+        "12 %",
+        "5 %"
+      ],
+      "correcta": 0,
+      "explicacion": "25 %. Con 0 en 20, el intervalo llega hasta 3,84 dividido 23,84: 16,1 %. Las otras dos están adentro. El error más probable es elegir 12 %, porque parece mucho para un modelo que no falló. Un modelo así da cero fallas en 20 casos cerca de 8 de cada 100 veces."
+    }
+  ]
+}

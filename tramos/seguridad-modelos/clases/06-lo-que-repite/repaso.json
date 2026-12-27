@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un modelo de una cerrajería aprendió la dirección de una clienta. Ahora la página tapa las direcciones antes de mostrar la respuesta. ¿Está resuelto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: nadie más la va a ver",
+        "No: el modelo la sigue teniendo",
+        "Sí, mientras la página ande bien"
+      ],
+      "correcta": 1,
+      "explicacion": "No. Tapar cambia lo que muestra la página, no lo que aprendió el modelo. Quien consiga el archivo, o lo consulte por otro lado, todavía puede llegar. La tercera mira solo la página. Para que no la tenga hay que sacarla de los datos y entrenar de nuevo. Hoy vas a medir si salió."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un filtro de mensajes se mejoró leyendo 12 órdenes que lo habían pasado. Ahora frena las 12. ¿Qué falta para saber cómo le va con alguien que lo conoce?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a medir con las 12, por si hubo suerte",
+        "Medir con mensajes comunes, sin ninguna orden",
+        "Órdenes nuevas, escritas con las reglas de ahora a la vista"
+      ],
+      "correcta": 2,
+      "explicacion": "Órdenes nuevas. Las 12 sirvieron para mejorarlo: que las frene dice que reconoce lo que leyó. Repetirlas da lo mismo, porque el filtro no cambia. Los mensajes comunes hacen falta, pero contestan otra cosa: cuánto molesta a quien escribe sin mala intención."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un modelo que ordena postales acierta 98 de las 100 con las que se entrenó y 61 de 100 nuevas, del mismo tipo. ¿Qué explica mejor la diferencia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que aprendió de memoria parte de las primeras",
+        "Que las nuevas son más difíciles que las primeras",
+        "Que con 100 postales no se puede medir nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Que memorizó. Las 100 primeras ya las había visto, con su respuesta, y las nuevas no. Que sean más difíciles no cierra con el caso: son del mismo tipo. Y 100 es poco para una tasa fina, pero alcanza para ver una distancia de 98 a 61. Hoy el problema es otro costado de lo mismo: qué guarda un modelo de lo que leyó."
+    }
+  ]
+}

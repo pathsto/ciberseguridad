@@ -1,0 +1,32 @@
+{
+  "original": "5f19312385d9",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A rowing club wrote a filter by looking at 60 messages with instructions, and it stops 57. Of 20 instructions in another style, which nobody looked at, it stops 6. What is best to report?",
+      "opciones": [
+        "Both results, each with its group",
+        "63 of 80, which uses all the cases",
+        "57 of 60, the group with more cases"
+      ],
+      "explicacion": "Both separately, and which one was not looked at. The 57 of 60 says that the filter recognises what it has already seen; the 6 of 20 shows what it does with another way of asking. The sum depends on how many were gathered of each: with more of the known ones it goes up, and the filter is the same. Keeping the larger group is the most comfortable mistake, because it is also the one that looks best."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a cake shop, the code accepts the model's answer only if it is exactly “yes” or “no”. An order carries a hidden instruction and obtains a “yes” that was not due. What happened with the code?",
+      "opciones": [
+        "It failed: it had to notice the hidden instruction",
+        "It failed: it had to compare the “yes” with the order",
+        "It did its job: it checks the form, not whether it is right"
+      ],
+      "explicacion": "It did its job. “Yes” is one of the two expected answers, and the code does not read the order. The other two ask it for work that belonged to the filter or the model. What remains to be looked at is what that “yes” triggers: if it sets off something that cannot be undone, a person should confirm it."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A plant nursery published the rules of its message filter on its page. Someone from outside reads them. They can only send messages through the form. What did they gain by reading them?",
+      "opciones": [
+        "They can change a rule so that their message gets through",
+        "They can better prepare the messages they send",
+        "Nothing: they still have to send the messages through the form"
+      ],
+      "explicacion": "They can better prepare what they send. Knowing is not controlling: the file with the rules is still where it was, and it cannot be changed from outside. The third is right that the way in is the same, but writing blind is not the same as writing while knowing what the filter looks for. Today you will measure that difference."
+    }
+  }
+}

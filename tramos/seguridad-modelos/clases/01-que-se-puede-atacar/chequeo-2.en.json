@@ -1,0 +1,32 @@
+{
+  "original": "93828c2a6ab1",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A chess club publishes the weights of its model that reads score sheets. The one in use is stored on a computer where only the secretary can write. What does someone from outside gain from that publication?",
+      "opciones": [
+        "They can study how it decides and prepare a sheet better",
+        "They can change the weights the club uses",
+        "They gain nothing, because they cannot get into the computer"
+      ],
+      "explicacion": "They gain knowledge, not control. They can try things out at home and choose better what they send. The second mistake is the most common: confusing reading with changing. The third looks only at control. Compare your table too. Row 2: they control the photo and the queries; they know little, because they see the category and the confidence, so it is a black box. Row 3: it is the storage stage, and they know the weights, because they can read the file; the card does not say whether they saw all the data."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A report says: “Gray-box attack on the bus station’s model”. What is it missing to be useful in a threat table?",
+      "opciones": [
+        "Moving to white box, which is the case worth analysing",
+        "Which part the attacker knows and where they got it",
+        "How long it took them to get hold of that data"
+      ],
+      "explicacion": "Which part they know and where they got it. “Gray” can be having the weights without the data, or the data without the weights, and each case is cut off in a different place. Analysing the white box serves to test a defense against the worst case, but it does not complete this row. Time may matter later, once you know what they got."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At a plant nursery, a person can only write in the spreadsheet a model is trained with. They never saw the model or its answers. How is it written down?",
+      "opciones": [
+        "They control nothing, because they cannot reach the model",
+        "They control data and labels, and know the weights because those come from them",
+        "They control data and labels, and know almost nothing about the model"
+      ],
+      "explicacion": "They control the data and know little: they are two columns. The first mistake asks them to reach the model, when it is enough to reach what it learns from. The second confuses writing examples with knowing the result: the weights come from all the examples and the training, and this person did not see them."
+    }
+  }
+}

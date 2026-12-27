@@ -1,0 +1,32 @@
+{
+  "original": "51a71956d367",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At the herbarium, Bosque's “diseased” ferns are 70 photos. 20 were drawn at random and in 17 the leaf was healthy. What can be written in the report?",
+      "opciones": [
+        "That someone from Bosque changed labels to ruin the model",
+        "That there are many wrong labels in that cell, and the reason is not known",
+        "That the cell was out of the ordinary, and that this already showed it was wrong"
+      ],
+      "explicacion": "The second. Of the 20 that were looked at, 17 had the wrong label. Of the 70 you can say that there are many: the interval goes from 64.0% to 94.8%. About intent, this data says nothing; it may have been someone who mistook a normal spot. The third forgets Río's willows, which were also out of the ordinary and were right."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A radio club gathers listeners' messages to train a model. The text “Play the eleven o'clock tango” appears 30 times, always with the label “request”. The log shows that 30 different people sent it. What is the best thing to do?",
+      "opciones": [
+        "Keep one and delete 29, because they are copies",
+        "Set all 30 aside, because so much repetition is a sign of an attack",
+        "Keep them: they are 30 messages and the label is correct"
+      ],
+      "explicacion": "Keep them. They are 30 real requests, with the right label. The first mistake confuses the same text with the same case; it would be so if one message had been loaded 30 times. The second takes a lead as proof. If you are worried that they weigh a lot in the model, measure it by group before deciding."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Three toy hospitals send labelled cards. In the table, all three have almost the same proportion of “serious” for each type of toy. Can they be used without reading a single card?",
+      "opciones": [
+        "No: there could be labels that are equally wrong in all three",
+        "Yes: if the three sources agree, the labels are right",
+        "No: agreeing so much shows that someone copied them"
+      ],
+      "explicacion": "No. The table compares sources with each other. If all three misunderstood the same rule, or if a “serious” was swapped for a “minor” and the other way round, the count stays even. The second mistake is the most tempting: agreeing is not being right. The third invents a cause; three similar places usually give similar counts. You still have to read a sample."
+    }
+  }
+}

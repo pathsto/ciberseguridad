@@ -1,0 +1,74 @@
+{
+  "original": "9da5f8a577c5",
+  "titulo": "A rate with its margin",
+  "saber_antes": [
+    "Divide to get a percentage and go from 0.161 to 16.1%, with an ordinary calculator.",
+    "Read a short Python function and run a command in the terminal. You do not need to write code.",
+    "Read a measurement of a model by groups, as in How AI models work.",
+    "You do not need another class in this stage or to know statistics: the interval is explained from scratch. If you did class 13 of Probability, there is an optional part to compare."
+  ],
+  "entender": [
+    "Why the same model can fail 0 times in one test and 4 in another.",
+    "Why “it did not fail even once” in 20 cases is compatible with a failure rate of more than 10%.",
+    "Why the margin does not work for texts that someone writes on purpose to get past a defense."
+  ],
+  "construir": {
+    "que": "Three 95% intervals computed from saved results, three fictional reports rewritten with what their data allows you to say, and a result template to use in the rest of the stage.",
+    "comprobar": "Compute by hand the interval for 0 failures in 20: it has to give from 0% to 16.1%, the same as the program. Then run the checker, which counts the spreadsheets again. To test your template, complete it with the data from the report that counts copies: if it lets you write 60 cases without asking whether they are distinct, a line is missing."
+  },
+  "objetivos": [
+    "Compute the 95% interval of a failure rate and say what it claims and what it does not.",
+    "Explain why zero failures in few cases do not show that a model does not fail.",
+    "Decide whether an interval applies to a result, according to how the cases were chosen.",
+    "Correct a report with no denominator, one that joins different groups and one that counts copies.",
+    "Write a result template with failures, cases, conditions, margin and limits."
+  ],
+  "bibliografia": {
+    "wilson-nist": {
+      "para_que": "In English. §7.2.4.1 gives the Wilson formula. It is read in part 1 of the practice, up to the one-sided intervals. Further down it has an exact method for very few failures or very few cases."
+    },
+    "evaluar-robustez": {
+      "para_que": "In English, link only. One paragraph of §2.2.2 says why drawing cases at random and averaging does not work to measure the worst case. You do not need to read it for the practice."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Twenty beginnings without a phone number (7 min)",
+      "texto": "Fictional case. A network of toy libraries has a screen where anyone types the beginning of a sentence and a model continues it, to give ideas for games. The model was trained with notes that contain families' phone numbers. Someone at the network drew 20 beginnings at random from those the public typed, tested them, and no phone number came out in any. They say: “It did not fail even once, so we can leave the screen on”. Is that test enough? If the model showed a phone number in one of every ten beginnings, would it surprise you that none came out in 20? Up to what percentage of failures do you think is still possible? What other test would you do? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A rate alone is not enough (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Did the model change, or the draw? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The calculation, and what happens with zero failures (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Zero out of fifty (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the margin does not cover (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Does an interval apply? (5 min)"
+    },
+    "practica": {
+      "titulo": "Three tests, three reports and a template (130 min)"
+    },
+    "error": {
+      "titulo": "The summary of the tests (17 min)",
+      "pista": "For each statement, ask yourself what the percentage it uses is about and how the cases were chosen."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

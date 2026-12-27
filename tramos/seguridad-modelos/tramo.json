@@ -40,31 +40,37 @@
     {
       "numero": 1,
       "titulo": "Qué se puede atacar en un modelo",
+      "carpeta": "01-que-se-puede-atacar",
       "practica": "Qué se aprende: hacer el modelo de amenazas de un modelo: qué hay que proteger, en qué etapa se lo puede tocar, qué controla y qué sabe quien ataca, y qué puede romper: que el modelo funcione, que acierte o que guarde sus datos. Leer §2.2 de la Guía 11 de la AESIA, en español, y, en inglés, §§2.1.2 a 2.1.4 de NIST AI 100-2 E2025. La clase presenta el caso ficticio de todo el tramo: una red de ludotecas con un clasificador de mensajes (legítimo o basura), uno de dibujos escaneados y un modelo de texto chico. Dibujar el recorrido de uno de ellos, desde los datos hasta la respuesta, y completar una fila por amenaza: etapa, qué controla quien ataca, qué sabe, qué rompe, qué daño causa acá y quién puede corregirlo. Descartar con motivo dos amenazas que no corresponden y separar lo que es del modelo de lo que resuelve la aplicación que lo rodea. Resultado: la tabla, comparada con una lista de ocho situaciones que la clase da resueltas al final. No necesita otra clase del tramo."
     },
     {
       "numero": 2,
       "titulo": "Una tasa con su margen",
+      "carpeta": "02-una-tasa-con-su-margen",
       "practica": "Qué se aprende: informar con qué frecuencia falla un modelo o una defensa: cuántas fallas, sobre cuántos casos, en qué condiciones y con qué margen. Leer en inglés §7.2.4.1 del manual de estadística de NIST/SEMATECH, solo el método de Wilson. La clase explica desde cero qué es un intervalo del 95 % y da la fórmula en una función de Python de pocas líneas; quien hizo la clase 13 de Probabilidad compara el resultado con el remuestreo. Con resultados guardados, calcular el intervalo de 4 fallas en 20 intentos, de 0 en 20 y de 0 en 300, y ver que «no falló ninguna vez» en 20 intentos es compatible con una tasa de más del 10 %. Aclarar qué no cubre el margen: vale para casos parecidos tomados al azar, no para textos que alguien escribe a propósito para pasar una defensa. Ahí se informa cuántos pasaron, sobre cuántos y qué sabía quien los escribió. Después, revisar tres informes ficticios: uno no dice el denominador, otro junta dos tipos de ataque en un solo número y otro cuenta como casos distintos veinte copias del mismo. Resultado: los tres intervalos y los informes reescritos con lo que sus datos permiten decir, más una plantilla de resultado para usar en el resto del tramo. No necesita otra clase del tramo."
     },
     {
       "numero": 3,
       "titulo": "Datos envenenados: el promedio esconde un grupo",
+      "carpeta": "03-datos-envenenados",
       "practica": "Qué se aprende: quien puede meter datos envenenados (data poisoning) en el entrenamiento puede cambiar lo que aprende el modelo, y la exactitud total puede moverse poco mientras un grupo entero queda mal. Leer en inglés §§2.3.1 y 2.3.2 de NIST AI 100-2 E2025 y, en español, §4.3.1 de la Guía 11 de la AESIA. Con un clasificador de mensajes en Python puro, que la clase da hecho, y mensajes inventados que llegan de tres fuentes, entrenar una versión con los datos limpios y otra con una fuente que trae mal etiquetados los pedidos de sala. Comparar la exactitud total con la de cada grupo. Después, escribir la revisión que se hace antes de entrenar: etiquetas y grupos por fuente, repetidos y una muestra leída a mano. Decidir qué apartar sin borrar los casos raros que son legítimos, guardar lo apartado con su motivo y volver a entrenar. Resultado: una tabla con las tres versiones, total y por grupo, con denominador y margen, y cuántos mensajes buenos apartó la revisión. Se apoya en la clase 2 para los márgenes."
     },
     {
       "numero": 4,
       "titulo": "Prompt injection: un límite del modelo",
+      "carpeta": "04-prompt-injection",
       "practica": "Qué se aprende: un modelo de lenguaje recibe instrucciones y datos como un mismo texto y no tiene una barrera interna que los separe; un filtro baja la frecuencia de la falla, no la elimina. Leer en inglés, en el artículo del NCSC sobre prompt injection, la parte que explica que solo hay «next token», y «Prevention and Mitigation Strategies» en LLM01:2026 de OWASP. Trabajar con textos y respuestas inventados que la clase trae guardados: no hace falta un modelo ni una cuenta. Las órdenes escondidas son inofensivas, como pedir que la respuesta termine en una palabra. Escribir un filtro mirando tres familias de frases y medirlo con una cuarta que no se miró, en mensajes con orden y en mensajes comunes que hablan de órdenes. Después, escribir el código que recibe la respuesta del modelo y solo acepta una de las categorías previstas, diga lo que diga el texto. Resultado: las tasas por familia, los mensajes buenos rechazados y qué daño queda posible aunque el filtro falle. Lo que pasa cuando el modelo usa herramientas queda para Seguridad de agentes. Se apoya en la clase 2."
     },
     {
       "numero": 5,
       "titulo": "Probar una defensa contra quien la conoce",
+      "carpeta": "05-probar-una-defensa",
       "practica": "Qué se aprende: una defensa se mide contra un ataque que la tiene en cuenta; si solo se prueba con ataques viejos, el número sale mejor de lo que es. Leer en inglés §§2.2, 2.5 y 4.2 de «On Evaluating Adversarial Robustness» y la lección 1 de §6 de «The Attacker Moves Second». La clase da un filtro de mensajes ya hecho y tres grupos de textos inventados con órdenes inofensivas: los que se usaron para hacer el filtro, otros parecidos y otros escritos por alguien que leyó sus reglas. Predecir y medir cuántas órdenes pasan en cada grupo, sin juntarlos en un solo número. Mejorar el filtro mirando el tercer grupo y volver a medir, esta vez con diez textos propios que tengan en cuenta la mejora. Contar siempre los mensajes comunes rechazados. Resultado: una tabla con el filtro antes y después, por grupo, con cuántas pasaron y sobre cuántas, sin margen para los textos escritos a propósito, y una conclusión que nombre qué ataque se probó, qué sabía quien lo escribió y cuál no se probó. Todo corre sobre el filtro de la clase, sin ningún servicio. Se apoya en las clases 2 y 4."
     },
     {
       "numero": 6,
       "titulo": "Lo que un modelo repite de sus datos",
+      "carpeta": "06-lo-que-repite",
       "practica": "Qué se aprende: un modelo puede memorizar un dato del entrenamiento y devolverlo; que se repita en los datos lo empeora, y se puede medir antes de publicarlo. Leer en inglés §4.2 de «The Secret Sharer», el resumen de «Deduplicating Training Data Makes Language Models Better» y «Tier 1» en LLM02:2026 de OWASP. Entrenar un modelo de texto por conteo, en Python puro, con notas inventadas de la red de ludotecas. Agregar un canary, un código falso puesto a propósito para rastrearlo, ninguna, una, tres y diez veces. Ordenar los diez mil códigos posibles según qué tan probables le parecen al modelo y buscar en qué lugar queda el canary, contando también los empatados, como en §4.2: si todos empatan, queda en el lugar 10.000 y el modelo no lo distingue. Después, sacar los repetidos y los códigos de los datos, volver a entrenar y medir igual, y probar un dato personal inventado que la limpieza no reconoce porque está escrito de otra forma. Resultado: el lugar del canary en cada caso, antes y después, y qué datos no deberían haber entrado al entrenamiento. No necesita otra clase del tramo."
     },
     {

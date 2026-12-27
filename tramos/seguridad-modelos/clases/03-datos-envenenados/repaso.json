@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un modelo elige entre «venta» y «alquiler» para los avisos de un diario. Se probó con 30 avisos sorteados y no falló ninguno. El intervalo del 95 % de sus fallas va de 0 % a 11,4 %. ¿Se puede prometer que falla menos del 5 %?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: no falló ninguna vez en la prueba",
+        "Sí, porque el 5 % está dentro del intervalo",
+        "No: una tasa del 8 %, por ejemplo, también es compatible"
+      ],
+      "correcta": 2,
+      "explicacion": "No. El intervalo llega hasta 11,4 %, así que quedan tasas de más del 5 %. La primera toma cero fallas en 30 como si fuera cero siempre. La segunda usa bien el intervalo para decir que 5 % es posible, pero posible no es lo mismo que prometido. Hoy vas a leer intervalos de grupos chicos."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un club de lectura entrena cada mes un modelo con una planilla que editan sus socios. El día 3, alguien cambia varias etiquetas. El próximo entrenamiento es el 30. ¿Cuándo empieza a contestar distinto el modelo que está en uso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuando se entrene con esa planilla y se ponga en uso",
+        "El día 3, apenas se guarda la planilla",
+        "Nunca, porque el archivo del modelo no se tocó"
+      ],
+      "correcta": 0,
+      "explicacion": "Cuando se entrene de nuevo y el modelo nuevo reemplace al anterior. Se actúa en el entrenamiento y el daño se ve en el uso, semanas después. El segundo error supone que el modelo lee la planilla cuando contesta. El tercero mira solo el archivo: cambiar los datos cambia el próximo archivo sin tocar el de hoy. Esas semanas son el momento para revisar."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un modelo separa fotos de sellos postales. Se prueba con las mismas fotos con las que se entrenó y acierta casi todas. ¿Qué dice ese resultado sobre fotos nuevas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que también va a acertar casi todas",
+        "Poco: hay que probar con fotos que no vio",
+        "Que va a fallar casi todas, porque memorizó"
+      ],
+      "correcta": 1,
+      "explicacion": "Poco. Acertar lo ya visto no muestra que aprendió algo que sirva para otras, como en Cómo funcionan los modelos de IA. La primera confunde repetir con generalizar. La tercera se pasa: pudo memorizar y también aprender algo útil; esta prueba no lo separa. Hoy, los mensajes de la prueba no están en los datos de entrenamiento."
+    }
+  ]
+}
