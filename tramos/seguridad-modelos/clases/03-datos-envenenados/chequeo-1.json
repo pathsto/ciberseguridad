@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un correo usa un modelo que separa cartas de cinco tipos. Acertaba 97 de cada 100. Lo entrenaron con datos nuevos y ahora acierta 93 de cada 100, en una prueba con cartas de los cinco tipos. ¿Qué dice esa baja, sola?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que falla un poco más con todos los tipos de carta",
+        "Que la baja es chica y no perjudica a nadie en especial",
+        "Que puede fallar un poco en todo o mucho en un solo tipo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que pueden ser las dos cosas: el total no las distingue. Si uno de los cinco tipos es el 5 % de la prueba, el modelo puede haber dejado de reconocerlo casi por completo. Las dos primeras completan lo que falta con lo más tranquilizador. Hay que ver los aciertos de cada tipo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un archivo municipal prueba su modelo con 400 papeles; 20 son actas viejas. Antes acertaba las 20 actas. Ahora falla las 20, y con lo demás sigue igual. ¿Cuánto baja la exactitud total?",
+      "tipo": "opcion",
+      "opciones": [
+        "5 puntos",
+        "20 puntos",
+        "Casi nada: menos de un punto"
+      ],
+      "correcta": 0,
+      "explicacion": "5 puntos: 20 papeles sobre 400. Es lo que ocupa el grupo en la prueba. El segundo error toma la cantidad de actas como si fuera un porcentaje. El tercero acierta en que el total lo esconde, pero no hace la cuenta. Un grupo destruido por completo puede costar solo 5 puntos."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Alguien cambió etiquetas en una carpeta de fotos. Con el 80 % de esa carpeta se entrenó un modelo y con el 20 % restante se lo probó. Acierta el 96 %. ¿Qué dice ese número?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo distingue bien las fotos",
+        "Que coincide con las etiquetas de la carpeta, estén bien o mal",
+        "Que en la carpeta casi no hay etiquetas mal puestas"
+      ],
+      "correcta": 1,
+      "explicacion": "Que coincide con esas etiquetas. Si las mal puestas siguen un patrón, el modelo lo aprende y la prueba lo da por bueno. La primera supone que la prueba sabe la verdad. La tercera es más sutil: que coincidan muestra que son parejas entre sí, no que sean correctas. Las etiquetas de la prueba tienen que salir de otro lado."
+    }
+  ]
+}

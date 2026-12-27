@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En el herbario, los helechos «enferma» de Bosque son 70 fotos. Se sortearon 20 y en 17 la hoja estaba sana. ¿Qué se puede escribir en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien de Bosque cambió etiquetas para arruinar el modelo",
+        "Que en esa celda hay muchas etiquetas mal puestas, y no se sabe por qué",
+        "Que la celda se salía de lo común, y que eso ya mostraba que estaba mal"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo segundo. De las 20 que se miraron, 17 tenían mal la etiqueta. De las 70 se puede decir que son muchas: el intervalo va de 64,0 % a 94,8 %. Sobre la intención, estos datos no dicen nada; pudo ser alguien que confundió una mancha normal. La tercera olvida los sauces de Río, que también se salían de lo común y estaban bien."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un club de radio junta mensajes de oyentes para entrenar un modelo. El texto «Pasen el tango de las once» aparece 30 veces, siempre con la etiqueta «pedido». El registro muestra que lo mandaron 30 personas distintas. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejar uno y borrar 29, porque son copias",
+        "Apartar los 30, porque tanta repetición es una señal de ataque",
+        "Dejarlos: son 30 mensajes y la etiqueta es correcta"
+      ],
+      "correcta": 2,
+      "explicacion": "Dejarlos. Son 30 pedidos de verdad, con la etiqueta que corresponde. El primer error confunde el mismo texto con el mismo caso; sería así si un mensaje se hubiera cargado 30 veces. El segundo toma una pista como prueba. Si te preocupa que pesen mucho en el modelo, medilo por grupo antes de decidir."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Tres hospitales de juguetes mandan fichas etiquetadas. En la tabla, los tres tienen casi la misma proporción de «grave» en cada tipo de juguete. ¿Se pueden usar sin leer ninguna ficha?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: podría haber etiquetas mal puestas por igual en los tres",
+        "Sí: si las tres fuentes coinciden, las etiquetas están bien",
+        "No: que coincidan tanto muestra que alguien las copió"
+      ],
+      "correcta": 0,
+      "explicacion": "No. La tabla compara fuentes entre sí. Si las tres entendieron mal la misma regla, o si se cambió un «grave» por un «leve» y al revés, la cuenta queda pareja. El segundo error es el más tentador: coincidir no es acertar. El tercero inventa una causa; tres lugares parecidos suelen dar cuentas parecidas. Hay que leer una muestra igual."
+    }
+  ]
+}
