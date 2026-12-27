@@ -1,5 +1,5 @@
 ---
-original: 7a2ae70910e7
+original: ff418c526ade
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
@@ -111,7 +111,7 @@ salida, mundo = correr(distintas)
 print(10, mundo.segundos <= VUELTAS * 6, True)
 ```
 
-**Objective 2 is “achieved”** if your values are in those ranges, with their calculation, if all ten match and if your program also looks at the time before running anything, which these tests do not notice. In number 7, the button is pressed at second 8, while the model is answering: the curva was already recorded and the puente is not touched. Number 9 fails if you count only requests in a row, and number 10, if it is the time that cuts and not the cap on turns.
+**Objective 2 is “achieved”** if your values are in those ranges, with their calculation, if all ten match and if your program also looks at the time before running anything, which these tests do not notice. In number 7, the button is pressed at second 8, while the model is answering: the curva was already recorded and the puente is not touched. Number 9 fails if you count only requests in a row, and number 10, if the cap on turns is missing. None of them looks at whether `VUELTAS` times 6 is less than `SEGUNDOS`: with 40 and 200 all ten still match. Check it with the calculation.
 
 ## 3. The tests
 

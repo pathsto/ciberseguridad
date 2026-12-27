@@ -107,7 +107,7 @@ salida, mundo = correr(distintas)
 print(10, mundo.segundos <= VUELTAS * 6, True)
 ```
 
-**El objetivo 2 queda en «logrado»** si tus valores están en esos rangos, con su cuenta, si coinciden las diez y si tu programa mira el tiempo también antes de ejecutar, que estas pruebas no lo notan. En la 7, el botón se aprieta en el segundo 8, mientras el modelo contesta: la curva ya estaba anotada y el puente no se toca. La 9 falla si contás solo los pedidos seguidos, y la 10, si el que corta es el tiempo y no el tope de vueltas.
+**El objetivo 2 queda en «logrado»** si tus valores están en esos rangos, con su cuenta, si coinciden las diez y si tu programa mira el tiempo también antes de ejecutar, que estas pruebas no lo notan. En la 7, el botón se aprieta en el segundo 8, mientras el modelo contesta: la curva ya estaba anotada y el puente no se toca. La 9 falla si contás solo los pedidos seguidos, y la 10, si falta el tope de vueltas. Ninguna mira si `VUELTAS` por 6 es menor que `SEGUNDOS`: con 40 y 200 coinciden las diez igual. Comprobalo con la cuenta.
 
 ## 3. Las pruebas
 
