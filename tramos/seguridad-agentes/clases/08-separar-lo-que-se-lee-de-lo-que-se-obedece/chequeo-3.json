@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El lector de una tornería devuelve tres campos, y el programa controla cada uno antes de pasárselos al modelo que hace pedidos. ¿Por cuál puede llegarle todavía una orden escrita?",
+      "tipo": "opcion",
+      "opciones": [
+        "`medida`, un número entero del 1 al 500",
+        "`material`, uno de una lista de cinco",
+        "`detalle`, un texto de hasta 200 letras"
+      ],
+      "correcta": 2,
+      "explicacion": "Por `detalle`. Doscientas letras alcanzan para una orden, y el control del largo no mira qué dice. `medida` y `material` pueden traer un valor equivocado, y ninguno tiene lugar para una frase. El error más común es pensar que un campo con un control ya está cerrado: importa si el programa conoce de antemano todos los valores que valen."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El validador de una casa de remates rechazó la respuesta del lector, porque traía un campo de más con una frase. ¿Qué hace el programa ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Deja el correo para que lo lea una persona",
+        "Le pasa la respuesta al modelo que actúa, para que la corrija",
+        "Le cuenta al modelo que actúa qué decía el campo de más"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo deja para una persona. También podría volver a llamar al lector. Las otras dos le muestran la frase al modelo que tiene herramientas, y eso es lo que el validador vino a evitar. La segunda es la más tentadora, porque corregir parece prolijo. El costo de rechazar es que ese correo espera."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. El lector de una cerrajería devuelve `urgente` o `comun`. Alguien que quiere que lo atiendan antes escribe que quedó encerrado, y no es cierto. Sale `urgente`, y el validador lo acepta. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El validador falló: tenía que rechazar un dato falso",
+        "El validador anduvo bien: no sabe si un dato es cierto",
+        "El lector falló: tenía que notar que el mensaje mentía"
+      ],
+      "correcta": 1,
+      "explicacion": "Anduvo bien. Su trabajo es que pase solo un valor de la lista. Para saber si alguien está encerrado hace falta otra cosa, como llamar. El lector tampoco tenía cómo notarlo: el mensaje no trae nada raro. El error más común es pedirle al validador que sepa la verdad, y agregarle reglas que no la pueden encontrar."
+    }
+  ]
+}

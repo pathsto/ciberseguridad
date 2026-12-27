@@ -1,0 +1,32 @@
+{
+  "original": "d4fc1d8b48b4",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A quarry's program puts each email between two lines of asterisks and tells the model that what's inside is data. The model can change deliveries. If an email carries the order to change one, what prevents it from being carried out?",
+      "opciones": [
+        "The asterisks: the text inside can't get out of there",
+        "Nothing in the program: it depends on the model heeding the warning",
+        "The program, because it put the asterisks there, not the email"
+      ],
+      "explicacion": "Nothing in the program. The asterisks and the warning reach the model as text, and if it asks for the change, the program makes it. The most tempting mistake is the third one: the program put the marks there, but afterwards it doesn't check anything with them. Writing a mark isn't the same as enforcing it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An agent reads emails from anyone and can cancel bookings. The aim is that an order written in an email doesn't reach the model that can cancel. Which change achieves it?",
+      "opciones": [
+        "Telling that model, before each email, that what follows is data and not orders",
+        "Having another model read the email and pass on a short summary, without the original text",
+        "Having another model read the email and the program let through only a reason from a list"
+      ],
+      "explicacion": "The third. All that gets through from the email is a value that was already on the list, and an order isn't there. With the warning, the order arrives anyway and you trust the model not to follow it. The summary is the most tempting mistake: the original text doesn't get through, but the summary can report the order, and with that it has arrived. The next reading shows it."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A team tests a hundred emails with orders against a real model. Without marks, the model follows 20. With marks, it follows 8. What does the test show?",
+      "opciones": [
+        "That the marks helped with those emails, and that they don't set a limit",
+        "That the marks are no use, because it still followed eight orders",
+        "That the marks separate well, and the eight are the model's mistakes"
+      ],
+      "explicacion": "That they helped and aren't a limit. Going down from 20 to 8 is a measured improvement. That 8 are left shows that the order still arrives and that it depends on the model. The second option throws away real help. The third puts the blame on the model, and that's exactly the problem: if the separation needs the model not to make mistakes, the program isn't enforcing it."
+    }
+  }
+}
