@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una computadora, `/tmp` está en el disco y una regla la vacía al arrancar. El registro se guarda en `/var/log/journal`, también en el disco. Hay que elegir una sola cosa para copiar antes de reiniciar. ¿Cuál?",
+      "tipo": "opcion",
+      "opciones": [
+        "El registro, porque cuenta más cosas",
+        "Un archivo sospechoso de `/tmp`",
+        "Ninguna: las dos están en el disco"
+      ],
+      "correcta": 1,
+      "explicacion": "El archivo de `/tmp`. Las dos cosas están en el disco, pero solo una sigue ahí después de arrancar. Dónde vive algo y si sobrevive son dos preguntas, y el error más común es contestar la segunda con la primera. Hoy sumás una tercera: qué medida se lo lleva."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Durante un incidente en un coro, quien dirige la respuesta descubre que la clave que se filtró es la suya. ¿Quién decide si se corta el servicio?",
+      "tipo": "opcion",
+      "opciones": [
+        "La misma persona, que es quien mejor conoce esa cuenta",
+        "Nadie, hasta que se sepa cómo se filtró la clave",
+        "Otra persona, desde el momento en que se sabe"
+      ],
+      "correcta": 2,
+      "explicacion": "Otra persona, y desde ya. No es una acusación: quien robó la cuenta podría leer lo que se decide, y nadie puede dar por bueno lo que hizo su propia cuenta. La segunda opción deja el servicio sin nadie que decida justo cuando hace falta. La persona sigue ayudando con lo que sabe."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un equipo sospechoso, `ps` muestra un programa que nadie reconoce, y su archivo ya se borró. El equipo sigue encendido. ¿Hasta cuándo se puede copiar ese programa desde `/proc`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mientras ese proceso siga corriendo",
+        "Mientras no se vacíe la papelera",
+        "Hasta el próximo arranque, aunque el proceso termine"
+      ],
+      "correcta": 0,
+      "explicacion": "Mientras el proceso viva. Linux guarda el contenido porque alguien lo está usando; si termina, ese camino se cierra. La tercera opción acierta en que un reinicio lo pierde, pero se puede perder antes. Por eso hoy importa si una medida termina los programas o los deja corriendo."
+    }
+  ]
+}

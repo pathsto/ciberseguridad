@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un estudio contable, alguien entró con la cuenta `marina` y dejó corriendo un programa que copia archivos a internet. Suspenden la cuenta y cierran sus sesiones. ¿Qué pasa con la copia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se frena: sin la cuenta, el programa ya no tiene permiso",
+        "Puede seguir: el programa ya estaba corriendo",
+        "Se frena, pero vuelve cuando la cuenta se habilite"
+      ],
+      "correcta": 1,
+      "explicacion": "Puede seguir. Suspender una cuenta impide entrar y cierra sesiones; un programa que ya empezó no tiene por qué necesitarlas. El error más probable es pensar que la cuenta y todo lo que inició terminan juntos. Hay que mirar si salen más archivos."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "A un equipo se le quita la corriente en lugar de apagarlo en orden. ¿Qué se gana con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo que estaba en la memoria queda guardado",
+        "Que el registro llega completo hasta el último minuto",
+        "Que no corre nada de lo que el sistema hace al cerrarse"
+      ],
+      "correcta": 2,
+      "explicacion": "Que nada corre al cerrar: ni la limpieza de temporales ni un programa que aproveche para borrar sus huellas. La memoria se pierde de las dos formas. Y el registro es al revés: apagar en orden guarda lo pendiente, y un corte puede llevarse los últimos mensajes."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Se aísla un equipo de toda red y se lo deja encendido. ¿Qué rastro se puede perder?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las conexiones que tenía abiertas",
+        "Ninguno, porque no se apagó",
+        "Los programas que estaban corriendo"
+      ],
+      "correcta": 0,
+      "explicacion": "Las conexiones: sin red, se cierran, y con ellas la lista de con quién hablaba. Los programas siguen en la memoria mientras el equipo esté encendido. «No se apagó» es cierto, pero no alcanza: una medida también se lleva lo que cierra."
+    }
+  ]
+}
