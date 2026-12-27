@@ -1,0 +1,92 @@
+{
+  "original": "4f0cc0127502",
+  "titulo": "Shrinking a permission without stopping the work",
+  "saber_antes": [
+    "Test both sides of a permission, what it has to be able to do and what it doesn't, as in System security and identity.",
+    "Copy a file, change it with a text editor and run in the terminal a Python program that is already written.",
+    "Recognise JSON: braces, brackets, quotes and commas. The practice has examples to copy.",
+    "You don't need to have done another class of this stage: the reading recalls how a request is decided. Nor to have used a cloud service."
+  ],
+  "entender": [
+    "Why a usage log isn't enough to decide a permission: it says nothing about what rarely happens and it also records mistakes.",
+    "How far a wildcard reaches, and why asking for a list needs a condition.",
+    "Why a table of tests is tested by breaking the policy on purpose."
+  ],
+  "construir": {
+    "que": "Two policies fitted to their task, one for a backup program and one for an agent, with a table of requests for each and the list of what fails if someone puts a wildcard back.",
+    "comprobar": "Run each table with the new policy and with the old one. With the old one at least one of the rejected rows has to fail: if everything comes out fine, the table only tests what is allowed. The checker also sends it requests that aren't in your table."
+  },
+  "objetivos": [
+    "Write, from a task, the table of what a program has to be able to do and what it doesn't.",
+    "Decide with the written task, and not with the count, what to do with a permission that wasn't used and with one that was used by mistake.",
+    "Write a policy with actions by name, resources with a prefix and a condition where it's needed.",
+    "Open the policy again on purpose and check that at least one of the rejected rows fails.",
+    "Say what a table that comes out all fine doesn't show."
+  ],
+  "bibliografia": {
+    "aws-practicas": {
+      "para_que": "“Apply least-privilege permissions”: giving only what the task needs. It is read in part 2 of the practice."
+    },
+    "aws-recurso": {
+      "para_que": "“Using wildcards in resource ARNs”: how far a wildcard reaches. Also part 2."
+    },
+    "aws-denegacion": {
+      "para_que": "The beginning and “Deny evaluation”: everything starts out rejected and a prohibition that matches wins."
+    },
+    "aws-condiciones": {
+      "para_que": "The note at the beginning: what happens with a condition when the request doesn't carry the value."
+    },
+    "aws-s3-condiciones": {
+      "para_que": "The example of the list with a prefix: the same condition the practice uses."
+    },
+    "aws-s3-guardar": {
+      "para_que": "The description of PutObject: why saving is enough to overwrite a file, and what defences there are."
+    },
+    "aws-generar-politica": {
+      "para_que": "“How policy generation works” and “Things to know”: what a policy built from the log sees and doesn't see."
+    },
+    "aws-una-cuenta": {
+      "para_que": "The example about Carlos: what happens when the identity's policy and the resource's policy decide together, which this class leaves out."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Let's keep only what it used” (8 min)",
+      "texto": "Fictional case. In the Red de Bibliotecas Populares Calafate, a network of community libraries, the program «copias» saves a backup to the cloud every night. It has permission for everything: reading, saving and deleting any file. Nahuel Ortiz, who looks after the systems, wants to cut it down and proposes: “Let's look at what it used in the last thirty days and keep only that”. What can go wrong? Write three requests that have to keep working and three that have to be rejected. What would you look at besides the log? Answer without looking anything up. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "The task decides, not the count (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Does it go in or not? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Three cuts: action, resource and condition (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "How far it reaches (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "A table that can lose (7 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Does the table notice? (5 min)"
+    },
+    "practica": {
+      "titulo": "Two permissions, two tables (175 min)"
+    },
+    "error": {
+      "titulo": "The notes about the thumbnails (18 min)",
+      "pista": "For each note, look for the rule and the row it names, and read them letter by letter: which action, on which place. Then ask yourself which request isn't in the table."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (15 min)"
+    }
+  }
+}

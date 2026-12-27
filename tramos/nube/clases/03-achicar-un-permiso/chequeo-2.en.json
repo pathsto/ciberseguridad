@@ -1,0 +1,32 @@
+{
+  "original": "09929ac30abc",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A cooperative allows a program to read `cooperativa/informes*`. It meant to give it only the folder `informes/` (reports). Which other file ended up within reach?",
+      "opciones": [
+        "`cooperativa/informes-medicos/2026.pdf`",
+        "`cooperativa/viejos/informes/2019.pdf`",
+        "`cooperativa/info/2026.pdf`"
+      ],
+      "explicacion": "The one in `informes-medicos/`: it starts with `informes`, and the asterisk accepts whatever follows. The second doesn't start like that, because `viejos/` comes before. The third starts with `info`, and is missing the rest. It is fixed with a slash: `informes/*`."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A program has to ask for the list of `fotos/`. Today its rule allows `s3:ListBucket` on the bucket, and it sees the names of all the files. Which change cuts it down without breaking it?",
+      "opciones": [
+        "Putting `deposito/fotos/*` as the resource of that rule",
+        "Adding a condition on `s3:prefix`",
+        "Changing `s3:ListBucket` to `s3:GetObject`"
+      ],
+      "explicacion": "The condition. The list is asked for on the bucket, so with `deposito/fotos/*` as the resource the rule no longer reaches the request and the work breaks. It is the most likely mistake, because with files that cut does work. `s3:GetObject` allows reading a file, not asking for the list."
+    },
+    "c2-3": {
+      "enunciado": "A rule allows asking for the list if `s3:prefix` is equal to `recetas/`, with `StringEquals`. There is no other rule. A list request arrives that carries no prefix. What happens?",
+      "opciones": [
+        "It is allowed, because there is no value that contradicts the condition",
+        "It is allowed, and shows only `recetas/`",
+        "It is rejected, because the condition isn't met"
+      ],
+      "explicacion": "It is rejected. With `StringEquals`, a missing value isn't equal to anything, so the rule doesn't reach the request and no other one allows it. The second option is a common mistake: the condition decides whether the request gets through. It doesn't correct it or add the prefix."
+    }
+  }
+}

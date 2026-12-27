@@ -1,5 +1,5 @@
 {
-  "original": "38b763d704f2",
+  "original": "9b36de292d1c",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -28,6 +28,18 @@
     "aws-recurso": {
       "titulo": "IAM JSON policy elements: Resource",
       "por_que": "Class 3. Read: “Using wildcards in resource ARNs”. It shows how far a wildcard reaches. Link only."
+    },
+    "aws-s3-condiciones": {
+      "titulo": "Bucket policy examples using condition keys",
+      "por_que": "Class 3. Read: “Example 2: Getting a list of objects in a bucket with a specific prefix”. It shows the condition on s3:prefix. Link only."
+    },
+    "aws-s3-guardar": {
+      "titulo": "Amazon S3 API Reference: PutObject",
+      "por_que": "Class 3. Read: the description. It says that saving can overwrite a file and what defences there are, such as keeping versions. Link only."
+    },
+    "aws-generar-politica": {
+      "titulo": "IAM Access Analyzer policy generation",
+      "por_que": "Class 3. Read: “How policy generation works” and “Things to know about generating policies”. It shows what a policy built from the log sees and doesn't see. Link only."
     },
     "google-federacion": {
       "titulo": "Best practices for using Workload Identity Federation",

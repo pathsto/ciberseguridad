@@ -1,0 +1,25 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LoQueUso",
+      "Effect": "Allow",
+      "Action": [
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::red-calafate-interno/copias/*"
+    },
+    {
+      "Sid": "ListaQueUso",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::red-calafate-interno",
+      "Condition": {
+        "StringEquals": {
+          "s3:prefix": "copias/"
+        }
+      }
+    }
+  ]
+}

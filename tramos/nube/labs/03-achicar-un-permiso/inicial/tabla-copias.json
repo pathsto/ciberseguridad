@@ -1,0 +1,16 @@
+[
+  {
+    "pedido": "guardar la copia de una noche",
+    "accion": "s3:PutObject",
+    "recurso": "arn:aws:s3:::red-calafate-interno/copias/base-2026-12-01.dump",
+    "espero": "permitido",
+    "porque": "C1"
+  },
+  {
+    "pedido": "leer los préstamos de noviembre",
+    "accion": "s3:GetObject",
+    "recurso": "arn:aws:s3:::red-calafate-interno/prestamos/2026-11.csv",
+    "espero": "rechazado",
+    "porque": "C5"
+  }
+]
