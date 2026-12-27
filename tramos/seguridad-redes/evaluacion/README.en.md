@@ -1,5 +1,5 @@
 ---
-original: 27f2823fe106
+original: 3d9025e37a1b
 ---
 
 # Network security and monitoring assessment
@@ -24,7 +24,7 @@ It covers classes 1 to 15.
 
 - **The project:** the network of a fictional organization, protected and monitored, with its inventory, its test table, its rules, its sensor, its alerts and its report. You validate it with [`validar-proyecto.en.md`](validar-proyecto.en.md), and you decide whether it is done. It is not part of the rule.
 - **The final assessment, without help:** finding and fixing one rule too many, a sensor that does not see part of the traffic and an alert that does not arrive; explaining an incident, separating what is proven from what is suspected and answering questions from two earlier stages. Those are the cases in this kit. You mark yourself with the [checklist](lista.md).
-- **The challenges:** the stage plan has three. They are not part of the rule and do not hold back anything that comes next.
+- **The challenges:** the stage has three. They are on the site and are optional. They are not part of the rule and do not hold back anything that comes next.
 
 ## The criteria
 

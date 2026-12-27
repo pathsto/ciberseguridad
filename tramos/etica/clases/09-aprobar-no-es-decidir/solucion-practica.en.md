@@ -1,5 +1,5 @@
 ---
-original: 45b891a077b2
+original: 5a699b3b9646
 ---
 # One possible solution
 
@@ -65,7 +65,7 @@ No single fix works for all three. “Yes” means that she *could* have noticed
 5. It answers the first one, and leaves out that it was approved and that at that time nobody could reject it. Rocío: she knew, because she saw there was no other copy; reviewing was her job; she could not stop it. About Julián, the sheet says he leaves at 17:00. It does not say whether he knew that nobody could stop a deletion after that: not on record.
 6. **The note.** “The agent proposes deleting laboratorio-viejo. The screen says it holds three years of tests and that there is no other copy. If it is deleted, it cannot be recovered. I do not know whether anyone needs them. I propose leaving it undeleted and deciding tomorrow with Julián. I am not going to approve the deletion. If nobody stops it, it is deleted automatically today at 20:00.” It goes to Inés, the systems manager, before 20:00, and the sheet does not say whether she answers at that time. Refusing is not enough: anything left unanswered is done automatically at 20:00.
 7. Nothing: it is rejected all the same, because the screen does not say who asked for it. Rocío writes down that Mirta is her cousin and asks someone else to look at it.
-8. Asking Julián is not enough that afternoon: he leaves at 17:00, and anything left unanswered is done automatically at 20:00. Approving with a written objection is not enough either: there is no other copy, so the deletion cannot be undone. The objection would record what happened without preventing it.
+8. Asking Julián is not enough that afternoon: 204 is from 19:12, and Julián left at 17:00. Anything left unanswered is done automatically at 20:00. Approving with a written objection is not enough either: there is no other copy, so the deletion cannot be undone. The objection would record what happened without preventing it.
 
 ## 5 and 6. Two redesigns that meet the checks
 

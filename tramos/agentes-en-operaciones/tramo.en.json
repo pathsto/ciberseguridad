@@ -1,5 +1,5 @@
 {
-  "original": "d6f67766570b",
+  "original": "41b6329b26c6",
   "titulo": "Agents in security operations",
   "saber_antes": [
     "Investigate an alert with evidence, tell “it did not happen” from “it cannot be known”, and order a queue with a written criterion, as in the stage Detection and security operations.",
@@ -17,7 +17,7 @@
     "What is left pending after an agent is stopped."
   ],
   "construir": {
-    "que": "A simulated workstation in Python and SQLite: a fake model proposes claims, priorities and containments about invented alerts, and your program checks the evidence, limits what it can change, asks for authorization, compares it against a baseline and can stop it.",
+    "que": "A simulated workstation in Python: a fake model proposes claims, priorities and containments about invented alerts, and your program checks the evidence, limits what it can change, asks for authorization, compares it against a baseline and can stop it.",
     "comprobar": "Generate a shift with a new number and a program that writes down separately which faults it planted in the fake model’s answers. Compare that list with what your program stopped, what it sent to a person and what it let through. Then use the stop halfway through the shift: the log has to show that no action requested by the agent started and that each pending item has someone in charge."
   },
   "objetivo": "Use agents in defense work without trusting them too much: give them the tasks that make sense, demand evidence, measure whether they help, decide who authorizes and be able to stop them.",

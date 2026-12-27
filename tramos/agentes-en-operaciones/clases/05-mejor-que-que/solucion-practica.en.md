@@ -1,5 +1,5 @@
 ---
-original: 336e1b977eca
+original: 76721808a81e
 ---
 # A reference solution
 
@@ -108,7 +108,7 @@ That split gets 186 right, one fewer than the agent on everything, and of the tw
 
 With up to 4 missed, or up to 20 needless, Elsa alone stops meeting it and the split meets it. With fewer than 2 missed none meets it. The decision is right if it follows from **your** criterion.
 
-**What would take the task away from it.** For example: for `ingreso` and `correo`, more than 2 missed in a batch of 200, or a `correo` review that takes more than 6 minutes on average. That’s where they tie without counting the needless ones: (40 − 10) ÷ 5. For `ingreso` they tie at 4.8. To find out about the missed ones, every month Elsa draws some of the closed ones at random and investigates them in full. If one turns up in the sample, she reviews all the closed ones of that type before comparing with the 2: with 3 missed among 120 closed, a sample of 30 shows none 42% of the time.
+**What would take the task away from it.** For example: for `ingreso` and `correo`, more than 2 missed in a batch of 200, or a `correo` review that takes more than 6 minutes on average. That’s where they tie without counting the needless ones: (40 − 10) ÷ 5. For `ingreso` they tie at 4.8. To find out about the missed ones, every month Elsa draws some of the closed ones at random and investigates them in full. If one turns up in the sample, she reviews all the closed ones of both types before comparing with the 2: with 3 missed among 120 closed, a sample of 30 shows none 42% of the time.
 
 ## 6. The second batch
 

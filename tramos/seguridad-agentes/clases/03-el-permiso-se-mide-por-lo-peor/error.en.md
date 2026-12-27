@@ -26,4 +26,4 @@ Fictional case. Irene asked an assistant for some notes about the comparison, to
 > 8. In `inicial`, all possible damage in three steps appears in the table, because every sequence was tried.
 > 9. The table doesn't let you know whether a real model would ask for the same payment twice once a week or never.
 
-Irene is going to choose the design with these notes: whatever you don't correct, they'll take as true.
+Irene is going to choose the design with these notes: whatever you don't correct, she'll take as true.

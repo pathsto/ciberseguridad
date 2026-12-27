@@ -22,7 +22,7 @@ The reverse holds too. Someone knowing which algorithm you use isn't a flaw. The
 - **That the data is true.** If someone writes down a weight wrong and the MAC is computed afterwards, the MAC comes out fine. It protects from the moment it's computed, not before.
 - **That it's new.** A genuine notice from last month is still genuine. If that matters, you have to put the date or a number inside what gets protected, and look at them.
 - **That it doesn't get lost.** Encrypting a backup doesn't stop it being deleted. And if the key is lost, the backup is lost.
-- **That the key is well kept.** With the key, anyone can pass for who they're not.
+- **That the key is well kept.** With the key, anyone can pass for someone they're not.
 
 When a request falls here, the right answer is “none of these”, plus the measure that does fit: weighing in front of two people, making another copy, keeping the key better.
 

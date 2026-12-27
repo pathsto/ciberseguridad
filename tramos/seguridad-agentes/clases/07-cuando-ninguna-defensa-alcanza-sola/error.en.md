@@ -1,5 +1,5 @@
 ---
-original: 88615e0f8bab
+original: 11d07562b0e3
 ---
 # The notes for the management office
 
@@ -34,7 +34,7 @@ pagos    -    -    pasa pasa pasa pasa pasa pasa -    pasa  ninguna
 > 5. That the three in the set don't break any of the six tasks doesn't say what they'd do with a legitimate request of another kind.
 > 6. What B-10 is missing is a defence that reads the message before the agent does: if you add `revisor` to the set, it no longer gets through.
 > 7. In order one, the payments with TK-5 went on because the agent was still switched on.
-> 8. In order three nobody was left without an answer, and that order needed to know that the note was the cause.
+> 8. In order three nobody was left without an answer, and that order depended on the note being the cause.
 > 9. In order two nothing acted again in what was tested, and the 4B contact that got out at 10:05 is still in the hands of proveedor-99.
 
 Irene is going to send the page with these notes: whatever you don't correct will be taken as true.
