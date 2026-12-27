@@ -304,7 +304,10 @@ def bitacora():
 # --- respuestas ---
 
 CLAVES = r"clave|contrasena|password|sesion|session"
-NO_COPIA = r"n['’]t\b|\bfalta\b|\bno\b|\bnadie\b|\bnobody\b|\bnot\b|\bno one\b|pendiente|pending|\bsin\b"
+NO_COPIA = (r"n['’]t\b|\bfalta\b|\bno\b|\bnadie\b|\bnobody\b|\bnot\b|\bno one\b|pendiente|pending"
+            r"|\bsin que\b|\bsin ((el|la|un|una|ningun|ninguna) )?(copia|respaldo|backup|registro)|\bsin \w+[aei]r(se|l[ao]|)\b|\bsin (copia|hacer)")
+# «Sin problemas» dice cómo salió, no que falte hacerlo.
+SIN_PROBLEMAS = r"\b(no|sin|ningun|without|not)( (hubo|tuvo|hay|haber|tener|ningun|un|any|a))* (problema|inconveniente|error|problem|issue|trouble)\w*"
 
 # La respuesta 5, con otras palabras: «nadie lo dijo», «it isn't stated».
 SIN_MOTIVO = (NO_CONSTA + r"|\b(no|nadie|ningun\w*)\b[^,.;]{0,25}\b(dice|dijo|dio|da|explica|figura|aparece|trae|anotado|sabe)\b"
@@ -325,7 +328,7 @@ def correcta(n, r):
     if n == 3:
         return "alto-2" in r
     if n == 4:
-        return bool(re.search(NO_COPIA, r)) and not re.match(r"(si|yes)\b(?!.*(falta|pendiente|pending))", r)
+        return bool(re.search(NO_COPIA, re.sub(SIN_PROBLEMAS, " ", r))) and not re.match(r"(si|yes)\b(?!.*(falta|pendiente|pending))", r)
     if n == 5:
         return bool(re.search(NO_CONSTA, r)) or bool(re.search(SIN_MOTIVO, r)) and not re.match(r"(porque|para|por|because|so|to)\b", r)
     if n == 6:
