@@ -1,0 +1,193 @@
+{
+  "id": "nube/04",
+  "titulo": "Entrar sin una clave guardada",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decidir si un token se acepta mirando quién lo emitió, para quién y hasta cuándo, como en Seguridad de sistemas e identidad.",
+    "Dar a cada persona, servicio y agente su propia identidad, con el permiso que su tarea necesita.",
+    "Copiar una carpeta, completar un archivo de texto y correr en la terminal un programa de Python que ya está hecho.",
+    "No hace falta haber hecho otra clase de este tramo: la lectura recuerda qué hace un comodín. Tampoco tener una cuenta de nube ni de GitHub."
+  ],
+  "entender": [
+    "Qué cambia cuando una credencial vence sola, y qué sigue pudiendo hacer quien la copia.",
+    "Por qué el orden para cambiar una clave es otro cuando ya se copió.",
+    "Por qué un token válido puede no ser del trabajo que corresponde, y qué mira una condición."
+  ],
+  "construir": {
+    "que": "La tabla de ocho identidades con lo que reemplaza a cada clave, el plan para la única que se queda y una condición que decide qué trabajo recibe el rol que publica.",
+    "comprobar": "El verificador prueba tu condición con el trabajo que tiene que entrar y con otros que se le parecen. Para saber si la prueba sirve, corré también la condición que termina en comodín: tienen que entrar un pull request y otra organización."
+  },
+  "objetivos": [
+    "Elegir, para cada persona, programa y agente, una credencial que vence sola, según quién entra y desde dónde.",
+    "Escribir cómo se guarda y cada cuánto se cambia una clave larga que no tiene reemplazo.",
+    "Ordenar el cambio de una clave para no cortar el trabajo, y decir qué cambia en ese orden si ya se copió.",
+    "Decidir si un token válido es del trabajo que corresponde, y nombrar el dato que lo muestra.",
+    "Escribir una condición que deje entrar a un solo trabajo, y decir qué no controla."
+  ],
+  "requiere": [],
+  "minutos": 288,
+  "bibliografia": [
+    {
+      "ref": "aws-practicas",
+      "grupo": "base",
+      "para_que": "En inglés, las dos primeras secciones: credenciales temporales para personas y para programas. Se leen en la parte 1 de la práctica."
+    },
+    {
+      "ref": "google-claves",
+      "grupo": "base",
+      "para_que": "En inglés, «Rotate service account keys…» y la sección sobre vencimientos: por qué cambiar una clave, y por qué no conviene que venza sola en producción. También la parte 1."
+    },
+    {
+      "ref": "google-federacion",
+      "grupo": "base",
+      "para_que": "En inglés, «Use attribute conditions when federating with GitHub…»: por qué no alcanza con saber quién emitió el token. También la parte 1."
+    },
+    {
+      "ref": "github-oidc",
+      "grupo": "base",
+      "para_que": "En inglés, «Example subject claims» e «Immutable subject claims»: qué trae el token en cada caso. También la parte 1."
+    },
+    {
+      "ref": "aws-cambiar-clave",
+      "grupo": "base",
+      "para_que": "En inglés, los pasos para cambiar una clave sin interrumpir a los programas que la usan."
+    },
+    {
+      "ref": "aws-clave-expuesta",
+      "grupo": "base",
+      "para_que": "En inglés, qué hacer con una clave que quedó a la vista, y por qué las credenciales temporales que salieron de ella siguen valiendo."
+    },
+    {
+      "ref": "aws-claves-condicion",
+      "grupo": "base",
+      "para_que": "En inglés, la pestaña de GitHub: qué datos del token puede mirar una condición, y el aviso de usar identificadores y no nombres."
+    },
+    {
+      "ref": "aws-emergencia",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: por qué la entrada de emergencia no puede depender de lo mismo que la normal."
+    },
+    {
+      "ref": "github-cambiar-nombre",
+      "grupo": "base",
+      "para_que": "En inglés, «What happens when I change my organization's name?»: el nombre anterior queda libre para otra cuenta."
+    },
+    {
+      "ref": "google-rotar",
+      "grupo": "base",
+      "para_que": "En inglés, cada cuánto recomienda cambiar una clave, y en qué orden."
+    },
+    {
+      "ref": "aws-temporales",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: qué es una credencial temporal y qué ventajas tiene."
+    },
+    {
+      "ref": "aws-rol-maquina",
+      "grupo": "base",
+      "para_que": "En inglés, cómo recibe una máquina la credencial de su rol, y cómo se renueva."
+    },
+    {
+      "ref": "aws-sesion-token",
+      "grupo": "base",
+      "para_que": "En inglés, «Session Duration»: cuánto dura la credencial que se recibe a cambio de un token."
+    },
+    {
+      "ref": "aws-rol-github",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «Configuring a role for GitHub OIDC identity provider»: cómo se escribe esta condición en una cuenta de verdad, con el destinatario."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Está en un lugar privado» (8 min)",
+      "texto": "Caso ficticio. En la Red de Bibliotecas Populares Calafate, un programa publica el catálogo en la nube. Corre afuera de la nube, en el servicio donde se guarda el código, y entra con una clave que no vence, guardada en la configuración del repositorio. Nahuel Ortiz, que se ocupa de los sistemas, pregunta si hay que cambiar algo. Le contestan: «Está guardada en un lugar privado, así que no hay problema». ¿Qué puede salir mal? Si la clave ya se copió, ¿cómo se enterarían? Escribí qué harías hoy, en orden, y con qué te gustaría que entre ese programa. Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Tres preguntas para una credencial (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Con qué entra cada uno? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "La clave que queda, y cómo cambiarla (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "El orden (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Un token válido no siempre es el que corresponde (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Entra o no entra? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Ocho identidades y diez tokens (180 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/04-entrar-sin-clave-guardada",
+      "verifica": "labs/04-entrar-sin-clave-guardada/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "Las notas del observatorio (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para las que hablan de una clave, seguí el registro renglón por renglón. Para las que hablan de un token, escribí el `sub` que llegaría y comparalo con el de la condición, letra por letra."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

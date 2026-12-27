@@ -188,6 +188,116 @@
       "revisado": null
     },
     {
+      "id": "aws-cambiar-clave",
+      "titulo": "Update access keys",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id-credentials-access-keys-update.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: «Updating IAM user access keys (console)». Da los pasos para cambiar una clave sin interrumpir a los programas. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-clave-expuesta",
+      "titulo": "What to do if you inadvertently expose an AWS access key",
+      "autor": "Amazon Web Services",
+      "url": "https://aws.amazon.com/blogs/security/what-to-do-if-you-inadvertently-expose-an-aws-access-key/",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: los pasos y «Invalidating Temporary Security Credentials». Explica qué orden conviene según lo que permite la clave. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-claves-condicion",
+      "titulo": "IAM and AWS STS condition context keys",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: la pestaña GitHub de las claves para OIDC. Recomienda usar identificadores y no nombres. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-emergencia",
+      "titulo": "Security Pillar: Establish emergency access process",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/sec_permissions_emergency_process.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: el comienzo y «Common anti-patterns». Dice de qué no puede depender una entrada de emergencia. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-temporales",
+      "titulo": "Temporary security credentials in IAM",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: el comienzo. Define la credencial temporal. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-rol-maquina",
+      "titulo": "Retrieve security credentials from instance metadata",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-metadata-security-credentials.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: el comienzo. Dice que la credencial del rol de una máquina es temporal y se renueva sola. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-sesion-token",
+      "titulo": "AWS STS API Reference: AssumeRoleWithWebIdentity",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: «Session Duration». Da cuánto dura la sesión que se recibe con un token. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-rol-github",
+      "titulo": "Create a role for OpenID Connect federation",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: «Configuring a role for GitHub OIDC identity provider». Muestra la condición en una cuenta real. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "google-rotar",
+      "titulo": "Service account key rotation",
+      "autor": "Google Cloud",
+      "url": "https://docs.cloud.google.com/iam/docs/key-rotation",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: «How often to rotate keys» y «Key rotation process». Recomienda cambiar las claves al menos cada 90 días.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "github-cambiar-nombre",
+      "titulo": "Renaming an organization",
+      "autor": "GitHub",
+      "url": "https://docs.github.com/en/organizations/managing-organization-settings/renaming-an-organization",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: «What happens when I change my organization's name?». Dice que el nombre anterior queda disponible para otra cuenta.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "aws-publico",
       "titulo": "Blocking public access to your Amazon S3 storage",
       "autor": "Amazon Web Services",

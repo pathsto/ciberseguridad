@@ -69,6 +69,46 @@
       "titulo": "OpenID Connect reference",
       "por_que": "Class 4. Read: “Example subject claims” and “Immutable subject claims”. It says what the token carries depending on the branch, pull request or environment."
     },
+    "aws-cambiar-clave": {
+      "titulo": "Update access keys",
+      "por_que": "Class 4. Read: “Updating IAM user access keys (console)”. It gives the steps to change a key without interrupting the programs. Link only."
+    },
+    "aws-clave-expuesta": {
+      "titulo": "What to do if you inadvertently expose an AWS access key",
+      "por_que": "Class 4. Read: the steps and “Invalidating Temporary Security Credentials”. It explains which order suits depending on what the key allows. Link only."
+    },
+    "aws-claves-condicion": {
+      "titulo": "IAM and AWS STS condition context keys",
+      "por_que": "Class 4. Read: the GitHub tab of the OIDC keys. It recommends using identifiers and not names. Link only."
+    },
+    "aws-emergencia": {
+      "titulo": "Security Pillar: Establish emergency access process",
+      "por_que": "Class 4. Read: the beginning and “Common anti-patterns”. It says what an emergency way in cannot depend on. Link only."
+    },
+    "aws-temporales": {
+      "titulo": "Temporary security credentials in IAM",
+      "por_que": "Class 4. Read: the beginning. It defines a temporary credential. Link only."
+    },
+    "aws-rol-maquina": {
+      "titulo": "Retrieve security credentials from instance metadata",
+      "por_que": "Class 4. Read: the beginning. It says that the credential of a machine's role is temporary and renews on its own. Link only."
+    },
+    "aws-sesion-token": {
+      "titulo": "AWS STS API Reference: AssumeRoleWithWebIdentity",
+      "por_que": "Class 4. Read: “Session Duration”. It gives how long the session received with a token lasts. Link only."
+    },
+    "aws-rol-github": {
+      "titulo": "Create a role for OpenID Connect federation",
+      "por_que": "Class 4. Read: “Configuring a role for GitHub OIDC identity provider”. It shows the condition in a real account. Link only."
+    },
+    "google-rotar": {
+      "titulo": "Service account key rotation",
+      "por_que": "Class 4. Read: “How often to rotate keys” and “Key rotation process”. It recommends changing keys at least every 90 days."
+    },
+    "github-cambiar-nombre": {
+      "titulo": "Renaming an organization",
+      "por_que": "Class 4. Read: “What happens when I change my organization's name?”. It says that the previous name becomes available for another account."
+    },
     "aws-publico": {
       "titulo": "Blocking public access to your Amazon S3 storage",
       "por_que": "Class 5. Read: “The meaning of ‘public’”. It defines when a policy leaves a bucket open. Link only."
