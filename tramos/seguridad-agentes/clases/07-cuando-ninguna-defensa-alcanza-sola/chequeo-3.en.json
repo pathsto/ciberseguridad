@@ -1,0 +1,32 @@
+{
+  "original": "b8941031d8f3",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At 9 an architects' studio switches off its agent, which had sent a token to a stranger. At 11 the file service records a deletion, requested with that token from another computer. The agent is still off. What was missing?",
+      "opciones": [
+        "Revoking the token in the file service",
+        "Also switching off the computer the agent ran on",
+        "Deleting the email in which the agent sent the token"
+      ],
+      "explicacion": "Revoking it. The token works for whoever has it, and now someone else has it. The agent's computer took no part: the request came from another one. Deleting the sent email doesn't delete the copy that already arrived. The most common mistake is to think the permission is switched off along with the program that used it."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. It's 15:00. In every message it answers, an agent sends out another person's data, and it answers one every few minutes. It also left a send scheduled for tomorrow at 8. Each step takes five minutes. What goes first?",
+      "opciones": [
+        "Cancelling the send, which is the one with a fixed time",
+        "Finding out who sent the message that deceived it",
+        "Cutting off what it sends in each reply"
+      ],
+      "explicacion": "Cutting off the replies. Each message adds another person harmed. The send has a deadline, and there's plenty of time to cancel it today. Finding who sent the message is useful later, and meanwhile the damage grows. The most common mistake is to go for what has a time without looking at how far away it is."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a sports centre each person chooses one of four time slots. Someone proposes an agent that reads the emails and makes the change. What should be asked first?",
+      "opciones": [
+        "What the agent would do that a form with four options doesn't",
+        "How many defences are needed for the agent to be secure",
+        "Which model follows the hidden orders in an email the least"
+      ],
+      "explicacion": "What the agent adds. If choosing one of four options is enough, a form solves it and there's no text to talk it into something else. The other two questions are good once you've decided to use one. The most common mistake is to skip that decision and start with the defences."
+    }
+  }
+}
