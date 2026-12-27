@@ -58,7 +58,7 @@ python3 revisar.py
 
 Es del 27 de diciembre de 2026, en un Ubuntu 26.04 y con una cuenta común. Son salidas reales, con dos aclaraciones:
 
-- **Los cuatro montajes no se corrieron.** `ejemplo/montajes.txt` dice qué tiene que pasar y de qué documentación sale. Lo que sí se corrió es `completar.txt`, donde `e2fsck` completa el journal de una copia sin montarla.
+- **Los cuatro montajes son de otra corrida, con el mismo disco.** `ejemplo/montajes.txt` se hizo en el CI de GitHub, en un contenedor Debian 13 con el kernel del servidor, 7.0.0-1018-aws, y no en un Debian 13 completo. Que `directo.img` no monte es lo que pasó ahí; con otro kernel puede ser distinto. Ahí todo corre como root, sin `sudo`, y la carpeta del laboratorio es `/copia/lab`. El número de `/dev/loop` y los segundos que `dmesg` muestra entre corchetes cambian en cada máquina.
 - **Los archivos de `archivos.txt` se sacaron con `debugfs`**, que lee la imagen sin montarla y sin completar el journal, y no con `cp`.
 
 Ese Ubuntu trae `dd` y `sha256sum` de otro proyecto, uutils, y no los de GNU que trae Debian 13. Los hashes no dependen de eso.
@@ -83,4 +83,4 @@ Para terminar, comprobá con `losetup --list` que no quede ningún dispositivo c
 
 `bash probar.sh` corre con un usuario común, sin `sudo`, en menos de un minuto. Crea discos, prueba entregas válidas distintas y rechaza las que tienen errores previsibles. Ahí los montajes se imitan con `e2fsck`.
 
-En el CI, además, corre los bloques de comandos de la práctica, tal como están publicados, en un contenedor de Debian 13 donde sí se monta. Lo hace dos veces: con un disco nuevo y con el de `ejemplo/`. De esta última muestra la salida completa, con la versión del kernel. Un contenedor usa el kernel del equipo donde corre: ahí es el de Ubuntu 24.04, no el de Debian 13. Quien publica tiene que mirar que esa parte haya pasado. La práctica en una máquina virtual con Debian 13 no se probó de punta a punta. Tampoco se probaron Windows ni macOS.
+En el CI, además, corre los bloques de comandos de la práctica, tal como están publicados, en un contenedor de Debian 13 donde sí se monta. Lo hace dos veces: con un disco nuevo y con el de `ejemplo/`. De esta última muestra la salida completa, con la versión del kernel. Un contenedor usa el kernel del equipo donde corre: ahí es el del servidor de GitHub, no el de Debian 13. Quien publica tiene que mirar que esa parte haya pasado. La práctica en una máquina virtual con Debian 13 no se probó de punta a punta. Tampoco se probaron Windows ni macOS.

@@ -1,9 +1,9 @@
 ---
-original: 6d0d834dbc3c
+original: a1cab1c5c51e
 ---
 # Solution: the schedule computer's disk
 
-Your sentences may be different. The output on this page comes from the lab's example run, from 27 December 2026, on an Ubuntu 26.04. **The four mounts weren't run there:** in that part we say which documentation each thing comes from. On your machine the hashes, the times and the positions will be different, because each disk is created anew.
+Your sentences may be different. The output on this page comes from the lab's example run, from 27 December 2026, on an Ubuntu 26.04. **The four mounts come from another run**, with the same disk: they were done in GitHub's CI, the service that tests the labs, in a Debian 13 container with the server's kernel, 7.0.0-1018-aws. It isn't a full Debian 13, which brings another kernel. On your machine the hashes, the times and the positions will be different, because each disk is created anew.
 
 ## 1. Reading in English what is protected
 
@@ -80,7 +80,7 @@ Yours has your name, or that of whoever made the copy.
 | `noload` | No | The device lets nobody write, and with `noload` ext4 doesn't try to complete |
 | `directo` | No | It never got mounted: ext4 needed to write and couldn't |
 
-It comes from the [ext4 guide](https://docs.kernel.org/admin-guide/ext4.html) and from the code of ext4 and `mount`. If your Debian 13 showed something else, note the versions, with `uname -r` and `mount --version`: what you saw counts.
+It is what happened in `ejemplo/montajes.txt`, and it matches the [ext4 guide](https://docs.kernel.org/admin-guide/ext4.html) and the code of ext4 and `mount`. That `directo` didn't mount is what happened with that kernel: it isn't enough to state it about all of them. The `/dev/loop` number and the seconds that `dmesg` shows in square brackets change on every machine. If your Debian 13 showed something else, note the versions, with `uname -r` and `mount --version`: what you saw counts.
 
 **The error in `directo`.** `mount` says that it can't mount the device read-only (`cannot mount … read-only`). The line that explains why is written by the kernel:
 
@@ -90,7 +90,7 @@ write access unavailable, cannot proceed (try mounting with noload)
 
 It means: I can't write, I can't go on, try `noload`. It is the protection working.
 
-**The run that was done.** `ejemplo/completar.txt` completes the journal of a copy with `e2fsck`, the program that checks ext4 disks, without mounting it:
+**Completing without mounting.** `ejemplo/completar.txt` completes the journal of a copy with `e2fsck`, the program that checks ext4 disks, without mounting it:
 
 ```text
 $ e2fsck -y -E journal_only trabajo/completa.img
@@ -98,7 +98,7 @@ e2fsck 1.47.2 (1-Jan-2025)
 grilla: recovering journal
 ```
 
-Before, `ultimo-cambio.txt` (last change) wasn't there, and afterwards it was. The hash changed, and there are 90 different bytes. It shows that completing is writing. It doesn't show what `mount` does.
+Before, `ultimo-cambio.txt` (last change) wasn't there, and afterwards it was. The hash changed, and there are 90 different bytes. It shows that completing is writing. What `mount` does can be seen in `ejemplo/montajes.txt`.
 
 - **The file that appears and disappears** is `programacion/ultimo-cambio.txt`. When the power was cut, its text was already on the disk, but the change in the folder was still only in the journal.
 - **To look at `copia.img`**, a read-only device with `ro,noload` is best. That last change is missed. To see it, you complete the journal in a throwaway copy, and note that this one is no longer the same as the original.
@@ -170,4 +170,4 @@ The hash of the original gives `7f36a27e…` at the end too.
 
 ## The row that was missing in the second reading
 
-**Because the device lets nobody write.** On the screen you will see an error: ext4 needs to complete what is pending, can't and refuses to mount. No file can be seen until you add `noload`.
+**Because the device lets nobody write.** On the screen there is an error, as in `ejemplo/montajes.txt`: ext4 needs to complete what is pending, can't and refuses to mount. No file can be seen until you add `noload`.

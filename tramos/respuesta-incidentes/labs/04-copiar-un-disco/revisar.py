@@ -132,7 +132,7 @@ def montajes():
         if quedo is None:
             falla(t(f"{copia}: completá «cambio» con sí o no", f"{copia}: complete “cambio” with yes or no"))
         elif quedo != cambio:
-            quien = t("ejemplo/montajes.txt dice", "ejemplo/montajes.en.txt says") if en_ejemplo else t("el hash dice", "the hash says")
+            quien = t("ejemplo/montajes.txt dice", "ejemplo/montajes.txt says") if en_ejemplo else t("el hash dice", "the hash says")
             falla(t(f"{copia}: pusiste «{tabla[copia]['cambio']}» y {quien} que {dice}", f"{copia}: you wrote “{tabla[copia]['cambio']}” and {quien} that {dice}"))
         elif predijo == cambio:
             bien(t(f"{copia}: {dice}. Lo habías predicho", f"{copia}: {dice}. You had predicted it"))

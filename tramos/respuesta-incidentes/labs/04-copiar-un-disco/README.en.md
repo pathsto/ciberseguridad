@@ -1,5 +1,5 @@
 ---
-original: a79d4d177415
+original: 1910de017e36
 ---
 # A copy that can be checked
 
@@ -16,7 +16,7 @@ It takes up about 120 MB. It doesn't use the network.
 | `disco.py` | Creates the disk, unpacks the example, creates the copy that doesn't match and says what is in a position. |
 | `revisar.py` | Checks the record, the predictions, the mounts and the differences. It always computes the hash of the original again. |
 | `comun.py` | How each file is read. |
-| `ejemplo/` | The saved output. Don't open `montajes.en.txt` or `completar.txt` before predicting. |
+| `ejemplo/` | The saved output. Don't open `montajes.txt` or `completar.txt` before predicting. |
 
 `probar.py`, `probar.sh` and `prueba-debian/` are for whoever maintains the class.
 
@@ -52,7 +52,7 @@ python3 revisar.py
 - **The original:** that its hash is the one from the beginning. It looks at it every time.
 - **`ficha`:** that `copia.img` is the same as the original; that the three hashes are the ones the files give, whole, on their own or as `sha256sum` shows them; that the program with its version, who made it and the two times are there, with their time zone and in order.
 - **`predicciones`:** that all four are there, with their reason. It doesn't say whether you were right. The first time, it keeps a copy.
-- **`montajes`:** that `cambio` says the same as the hash of each copy, and that nothing is pending any more in `escribir.img` and `ro.img`. With the example, it compares it with `ejemplo/montajes.en.txt`.
+- **`montajes`:** that `cambio` says the same as the hash of each copy, and that nothing is pending any more in `escribir.img` and `ro.img`. With the example, it compares it with `ejemplo/montajes.txt`.
 - **`diferencias`:** that the number and the positions are those of `cmp -l`, which counts from 1. You compare the two sentences with the solution yourself.
 
 `FAIL` has to be fixed. `look` is a question and doesn't stop you from finishing.
@@ -61,7 +61,7 @@ python3 revisar.py
 
 It is from 27 December 2026, on an Ubuntu 26.04 and with an ordinary account. The output is real, and in Spanish where `disco.py` writes it, with two clarifications:
 
-- **The four mounts weren't run.** `ejemplo/montajes.en.txt` says what has to happen and which documentation it comes from. What was run is `completar.txt`, where `e2fsck` completes the journal of a copy without mounting it.
+- **The four mounts come from another run, with the same disk.** `ejemplo/montajes.txt` was made in GitHub's CI, in a Debian 13 container with the server's kernel, 7.0.0-1018-aws, and not in a full Debian 13. That `directo.img` doesn't mount is what happened there; with another kernel it may be different. Everything there runs as root, without `sudo`, and the lab's folder is `/copia/lab`. The `/dev/loop` number and the seconds that `dmesg` shows in square brackets change on every machine.
 - **The files in `archivos.txt` were taken out with `debugfs`**, which reads the image without mounting it and without completing the journal, and not with `cp`.
 
 That Ubuntu brings `dd` and `sha256sum` from another project, uutils, and not the GNU ones that Debian 13 brings. The hashes don't depend on that.
@@ -86,4 +86,4 @@ To finish, check with `losetup --list` that no device is left with files from `t
 
 `bash probar.sh` runs with an ordinary user, without `sudo`, in less than a minute. It creates disks, tests different valid submissions and rejects those with foreseeable errors. There the mounts are imitated with `e2fsck`.
 
-In CI it also runs the practice's command blocks, exactly as published, in a Debian 13 container where things do get mounted. It does so twice: with a new disk and with the one in `ejemplo/`. For the latter it shows the complete output, with the kernel version. A container uses the kernel of the machine it runs on: there it is Ubuntu 24.04's, not Debian 13's. Whoever publishes has to check that this part passed. The practice in a virtual machine with Debian 13 wasn't tested end to end. Windows and macOS weren't tested either.
+In CI it also runs the practice's command blocks, exactly as published, in a Debian 13 container where things do get mounted. It does so twice: with a new disk and with the one in `ejemplo/`. For the latter it shows the complete output, with the kernel version. A container uses the kernel of the machine it runs on: there it is the GitHub server's, not Debian 13's. Whoever publishes has to check that this part passed. The practice in a virtual machine with Debian 13 wasn't tested end to end. Windows and macOS weren't tested either.

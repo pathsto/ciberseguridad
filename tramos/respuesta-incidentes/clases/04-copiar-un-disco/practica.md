@@ -9,7 +9,7 @@ La práctica suma 175 minutos en siete partes. Podés cortar al terminar cualqui
 **Elegí una vía** y anotala:
 
 - **Con máquina virtual:** una tuya, con Debian 13 y una cuenta que pueda usar `sudo`. Es la que conviene. Toda la práctica corre **adentro** de la máquina virtual. Montar pide ser root, la cuenta que puede todo: no lo hagas en un equipo del trabajo ni en uno que use otra persona.
-- **Con salidas guardadas:** en tu computadora, con Python 3.9 o posterior. Trabajás con el disco de una corrida de ejemplo y sus salidas, que están en `ejemplo/`. Son reales, de un Ubuntu 26.04, **menos los cuatro montajes**: esos no se corrieron ahí, y su archivo dice de qué documentación sale cada resultado.
+- **Con salidas guardadas:** en tu computadora, con Python 3.9 o posterior. Trabajás con el disco de una corrida de ejemplo y sus salidas, que están en `ejemplo/`. Son reales, de un Ubuntu 26.04. **Los cuatro montajes son de otra corrida**, con el mismo disco: se hicieron en el CI de GitHub, el servicio que prueba los laboratorios, en un contenedor Debian 13 y no en un Debian 13 completo.
 
 **Si algo falla, no sigas con el paso siguiente.** Anotá el comando y el mensaje, y mirá «Si algo falla» en el README.
 
@@ -152,7 +152,7 @@ Vas a montar cuatro copias descartables. **Nunca `copia.img` ni `original.img`.*
    sha256sum trabajo/noload.img
    ```
 
-6. **El archivo directo, con `ro`.** Acá `mount` prepara el dispositivo por su cuenta y, como pediste `ro`, lo prepara de solo lectura. **Tiene que fallar:**
+6. **El archivo directo, con `ro`.** Acá `mount` prepara el dispositivo por su cuenta y, como pediste `ro`, lo prepara de solo lectura. **En la corrida guardada falló.** Mirá qué pasa en la tuya:
 
    ```sh
    cp trabajo/copia.img trabajo/directo.img
@@ -163,7 +163,7 @@ Vas a montar cuatro copias descartables. **Nunca `copia.img` ni `original.img`.*
 
    `dmesg` muestra los mensajes del kernel, la parte de Linux que maneja los discos. Copiá el renglón que explica por qué no montó. Si montó, desmontá con `sudo umount trabajo/montaje` y mirá el README.
 
-   **Con salidas guardadas**, en lugar de los pasos 2 a 6: leé `ejemplo/montajes.txt` y `ejemplo/completar.txt`. El segundo es una corrida real: completa el journal de una copia sin montarla.
+   **Con salidas guardadas**, en lugar de los pasos 2 a 6: leé `ejemplo/montajes.txt` y `ejemplo/completar.txt`. Las dos son corridas reales. La primera monta las cuatro copias; el número de `/dev/loop` y los segundos que `dmesg` muestra entre corchetes cambian en cada máquina. La segunda completa el journal de una copia sin montarla.
 7. Completá la columna `cambio` con `sí` o `no`, y comprobá:
 
    ```sh

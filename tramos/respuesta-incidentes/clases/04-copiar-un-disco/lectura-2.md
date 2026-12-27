@@ -23,7 +23,7 @@ El manual de `mount` lo avisa en la opción `-r`: según el sistema de archivos 
 
 ## Cuando no puede completar
 
-¿Qué hace ext4 si hay cambios pendientes y el dispositivo es de solo lectura? **Se niega a montar.** No puede completar, y sin completar los datos pueden no cerrar entre sí.
+¿Qué hace ext4 si hay cambios pendientes y el dispositivo es de solo lectura? En Linux 6.12, el de Debian 13, **se niega a montar.** No puede completar, y sin completar los datos pueden no cerrar entre sí.
 
 Para montar igual está la opción `noload`: «no leas el journal». Va siempre junto con `ro`, porque con cambios pendientes ext4 no acepta `noload` si se monta para escribir.
 

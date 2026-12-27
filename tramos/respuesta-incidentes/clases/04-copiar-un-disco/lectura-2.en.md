@@ -1,5 +1,5 @@
 ---
-original: dca6ebea7cbd
+original: 0d5f23cd6e06
 ---
 # Read-only isn't always read-only (8 min)
 
@@ -26,7 +26,7 @@ The `mount` manual warns about it in the `-r` option: depending on the filesyste
 
 ## When it can't complete
 
-What does ext4 do if there are pending changes and the device is read-only? **It refuses to mount.** It can't complete, and without completing, the data may not fit together.
+What does ext4 do if there are pending changes and the device is read-only? In Linux 6.12, Debian 13's, **it refuses to mount.** It can't complete, and without completing, the data may not fit together.
 
 To mount anyway there is the `noload` option: “don't read the journal”. It always goes together with `ro`, because with pending changes ext4 doesn't accept `noload` if it is mounted for writing.
 

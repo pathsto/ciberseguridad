@@ -1,6 +1,6 @@
 # Solución: el disco de la grilla
 
-Tus frases pueden ser otras. Las salidas de esta página salen de la corrida de ejemplo del laboratorio, del 27 de diciembre de 2026, en un Ubuntu 26.04. **Los cuatro montajes no se corrieron ahí:** en esa parte decimos de qué documentación sale cada cosa. En tu máquina van a ser otros los hashes, las horas y las posiciones, porque cada disco se crea de nuevo.
+Tus frases pueden ser otras. Las salidas de esta página salen de la corrida de ejemplo del laboratorio, del 27 de diciembre de 2026, en un Ubuntu 26.04. **Los cuatro montajes son de otra corrida**, con el mismo disco: se hicieron en el CI de GitHub, el servicio que prueba los laboratorios, en un contenedor Debian 13 con el kernel del servidor, 7.0.0-1018-aws. No es un Debian 13 completo, que trae otro kernel. En tu máquina van a ser otros los hashes, las horas y las posiciones, porque cada disco se crea de nuevo.
 
 ## 1. Leer en inglés qué se cuida
 
@@ -77,7 +77,7 @@ En la tuya va tu nombre, o el de quien hizo la copia.
 | `noload` | No | El dispositivo no deja escribir a nadie, y con `noload` ext4 no intenta completar |
 | `directo` | No | No llegó a montar: ext4 necesitaba escribir y no pudo |
 
-Sale de la [guía de ext4](https://docs.kernel.org/admin-guide/ext4.html) y del código de ext4 y de `mount`. Si tu Debian 13 mostró otra cosa, anotá las versiones, con `uname -r` y `mount --version`: vale lo que viste.
+Es lo que pasó en `ejemplo/montajes.txt`, y coincide con la [guía de ext4](https://docs.kernel.org/admin-guide/ext4.html) y con el código de ext4 y de `mount`. Que `directo` no haya montado es lo que pasó con ese kernel: no alcanza para afirmarlo de todos. El número de `/dev/loop` y los segundos que `dmesg` muestra entre corchetes cambian en cada máquina. Si tu Debian 13 mostró otra cosa, anotá las versiones, con `uname -r` y `mount --version`: vale lo que viste.
 
 **El error de `directo`.** `mount` dice que no puede montar el dispositivo en solo lectura (`cannot mount … read-only`). El renglón que explica por qué lo escribe el kernel:
 
@@ -87,7 +87,7 @@ write access unavailable, cannot proceed (try mounting with noload)
 
 Quiere decir: no puedo escribir, no puedo seguir, probá con `noload`. Es la protección funcionando.
 
-**La corrida que sí se hizo.** `ejemplo/completar.txt` completa el journal de una copia con `e2fsck`, el programa que revisa discos ext4, sin montarla:
+**Completar sin montar.** `ejemplo/completar.txt` completa el journal de una copia con `e2fsck`, el programa que revisa discos ext4, sin montarla:
 
 ```text
 $ e2fsck -y -E journal_only trabajo/completa.img
@@ -95,7 +95,7 @@ e2fsck 1.47.2 (1-Jan-2025)
 grilla: recovering journal
 ```
 
-Antes no estaba `ultimo-cambio.txt` y después sí. El hash cambió, y los bytes distintos son 90. Muestra que completar es escribir. No muestra qué hace `mount`.
+Antes no estaba `ultimo-cambio.txt` y después sí. El hash cambió, y los bytes distintos son 90. Muestra que completar es escribir. Qué hace `mount` se ve en `ejemplo/montajes.txt`.
 
 - **El archivo que aparece y desaparece** es `programacion/ultimo-cambio.txt`. Cuando se cortó la corriente, su texto ya estaba en el disco, pero el cambio en la carpeta seguía solo en el journal.
 - **Para mirar `copia.img`** conviene un dispositivo de solo lectura con `ro,noload`. Se pierde ese último cambio. Para verlo, se completa el journal en una copia descartable, y se anota que esa ya no es igual al original.
@@ -167,4 +167,4 @@ El hash del original da `7f36a27e…` también al final.
 
 ## La fila que faltaba en la segunda lectura
 
-**Porque el dispositivo no deja escribir a nadie.** En la pantalla vas a ver un error: ext4 necesita completar lo pendiente, no puede y se niega a montar. No se ve ningún archivo hasta agregar `noload`.
+**Porque el dispositivo no deja escribir a nadie.** En la pantalla se ve un error, como en `ejemplo/montajes.txt`: ext4 necesita completar lo pendiente, no puede y se niega a montar. No se ve ningún archivo hasta agregar `noload`.

@@ -1,25 +1,78 @@
-LOS CUATRO MONTAJES: ESTO NO ES UNA CORRIDA GUARDADA
+PRETTY_NAME="Debian GNU/Linux 13 (trixie)"
+kernel 7.0.0-1018-aws
+coreutils 9.7-3
+diffutils 1:3.10-4
+e2fsprogs 1.47.2-3+b12
+mount 2.41.5-0+deb13u1
 
-En el equipo donde se armó este ejemplo no se montó nada: montar pide ser root.
-Lo que sigue es lo que tiene que pasar, según la documentación y el código.
+$ sha256sum trabajo/copia.img
+7f36a27e478a7e9725d3250c4aa7089095a5b8261bc13fd3db4349b930c104aa  trabajo/copia.img
 
-escribir.img   dispositivo que permite escribir, montada para escribir
-               Monta. ext4 completa lo pendiente. En programacion/ aparece ultimo-cambio.txt.
-               El hash cambia.
-ro.img         dispositivo que permite escribir, montada con ro
-               Monta. ext4 completa lo pendiente igual. Aparece ultimo-cambio.txt.
-               El hash cambia.
-noload.img     dispositivo de solo lectura, montada con ro,noload
-               Monta sin leer el journal. No aparece ultimo-cambio.txt.
-               El hash no cambia.
-directo.img    mount -o ro, dándole el archivo
-               No monta. mount dice que no puede montar el dispositivo en solo lectura
-               («cannot mount ... read-only»). El kernel dice por qué:
-                 INFO: recovery required on readonly filesystem
-                 write access unavailable, cannot proceed (try mounting with noload)
-               El hash no cambia.
+$ cp trabajo/copia.img trabajo/escribir.img
+$ disp=$(sudo losetup --find --show trabajo/escribir.img)
+$ echo "$disp"
+/dev/loop2
+$ sudo mount "$disp" trabajo/montaje
+$ ls trabajo/montaje/programacion
+domingo.txt
+jueves.txt
+lunes.txt
+martes.txt
+miercoles.txt
+sabado.txt
+ultimo-cambio.txt
+viernes.txt
+$ sudo umount trabajo/montaje
+$ sudo losetup --detach "$disp"
+$ sha256sum trabajo/escribir.img
+93816f1f68ebe1f7a0aa95d62e5718b74aa65fbbc5d71ac575a947a76f44f948  trabajo/escribir.img
 
-De dónde sale:
-- ro completa el journal, y ro,noload lo evita: https://docs.kernel.org/admin-guide/ext4.html
-- por qué se niega a montar, y los dos mensajes: ext4_load_journal, en fs/ext4/super.c de Linux 6.12
-- con ro, mount prepara un dispositivo de solo lectura: libmount/src/hook_loopdev.c de util-linux 2.41
+$ cp trabajo/copia.img trabajo/ro.img
+$ disp=$(sudo losetup --find --show trabajo/ro.img)
+$ echo "$disp"
+/dev/loop2
+$ sudo mount -o ro "$disp" trabajo/montaje
+$ ls trabajo/montaje/programacion
+domingo.txt
+jueves.txt
+lunes.txt
+martes.txt
+miercoles.txt
+sabado.txt
+ultimo-cambio.txt
+viernes.txt
+$ sudo umount trabajo/montaje
+$ sudo losetup --detach "$disp"
+$ sha256sum trabajo/ro.img
+ed7b60ea6419943ccf657dde5666d95ee552dca24c10f2e888d445cff408e56f  trabajo/ro.img
+
+$ cp trabajo/copia.img trabajo/noload.img
+$ disp=$(sudo losetup --read-only --find --show trabajo/noload.img)
+$ echo "$disp"
+/dev/loop2
+$ sudo mount -o ro,noload "$disp" trabajo/montaje
+$ ls trabajo/montaje/programacion
+domingo.txt
+jueves.txt
+lunes.txt
+martes.txt
+miercoles.txt
+sabado.txt
+viernes.txt
+$ sudo umount trabajo/montaje
+$ sudo losetup --detach "$disp"
+$ sha256sum trabajo/noload.img
+7f36a27e478a7e9725d3250c4aa7089095a5b8261bc13fd3db4349b930c104aa  trabajo/noload.img
+
+$ cp trabajo/copia.img trabajo/directo.img
+$ sudo mount -o ro trabajo/directo.img trabajo/montaje
+mount: /copia/lab/trabajo/montaje: cannot mount /dev/loop2 read-only.
+       dmesg(1) may have more information after failed mount system call.
+$ sudo dmesg | tail -n 5
+[ 1492.094553] loop2: detected capacity change from 0 to 32768
+[ 1492.096740] EXT4-fs (loop2): mounted filesystem 84c1cdf0-e2ea-4d33-aa27-b1a6760cbc8a ro without journal. Quota mode: none.
+[ 1492.098994] EXT4-fs (loop2): unmounting filesystem 84c1cdf0-e2ea-4d33-aa27-b1a6760cbc8a.
+[ 1492.141559] EXT4-fs (loop2): INFO: recovery required on readonly filesystem
+[ 1492.141565] EXT4-fs (loop2): write access unavailable, cannot proceed (try mounting with noload)
+$ sha256sum trabajo/directo.img
+7f36a27e478a7e9725d3250c4aa7089095a5b8261bc13fd3db4349b930c104aa  trabajo/directo.img

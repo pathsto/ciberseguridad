@@ -1,5 +1,5 @@
 ---
-original: 0e61a689a31a
+original: 7f1120eaf8d6
 ---
 # The schedule computer's disk (175 min)
 
@@ -12,7 +12,7 @@ The practice adds up to 175 minutes in seven parts. You can stop at the end of a
 **Choose a route** and note it:
 
 - **With a virtual machine:** one of your own, with Debian 13 and an account that can use `sudo`. It is the better one. The whole practice runs **inside** the virtual machine. Mounting needs root, the account that can do everything: don't do it on a work machine or on one someone else uses.
-- **With saved output:** on your own computer, with Python 3.9 or later. You work with the disk of an example run and its output, which is in `ejemplo/`. It is real, from an Ubuntu 26.04, **except for the four mounts**: those weren't run there, and their file says which documentation each result comes from.
+- **With saved output:** on your own computer, with Python 3.9 or later. You work with the disk of an example run and its output, which is in `ejemplo/`. It is real, from an Ubuntu 26.04. **The four mounts come from another run**, with the same disk: they were done in GitHub's CI, the service that tests the labs, in a Debian 13 container and not in a full Debian 13.
 
 **If something fails, don't go on to the next step.** Note the command and the message, and look at “If something fails” in the README.
 
@@ -157,7 +157,7 @@ You are going to mount four throwaway copies. **Never `copia.img` or `original.i
    sha256sum trabajo/noload.img
    ```
 
-6. **The file directly, with `ro`.** Here `mount` sets up the device on its own and, since you asked for `ro`, it sets it up as read-only. **It has to fail:**
+6. **The file directly, with `ro`.** Here `mount` sets up the device on its own and, since you asked for `ro`, it sets it up as read-only. **In the saved run it failed.** See what happens in yours:
 
    ```sh
    cp trabajo/copia.img trabajo/directo.img
@@ -168,7 +168,7 @@ You are going to mount four throwaway copies. **Never `copia.img` or `original.i
 
    `dmesg` shows the messages from the kernel, the part of Linux that handles the disks. Copy the line that explains why it didn't mount. If it did mount, unmount it with `sudo umount trabajo/montaje` and look at the README.
 
-   **With saved output**, instead of steps 2 to 6: read `ejemplo/montajes.en.txt` and `ejemplo/completar.txt`. The second is a real run: it completes the journal of a copy without mounting it.
+   **With saved output**, instead of steps 2 to 6: read `ejemplo/montajes.txt` and `ejemplo/completar.txt`. Both are real runs. The first mounts the four copies; the `/dev/loop` number and the seconds that `dmesg` shows in square brackets change on every machine. The second completes the journal of a copy without mounting it.
 7. Complete the `cambio` column with `yes` or `no`, and check:
 
    ```sh
