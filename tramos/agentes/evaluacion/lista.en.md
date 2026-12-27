@@ -27,77 +27,77 @@ Style, length and fluency earn nothing.
 
 Achieved:
 
-- [ ] For each of the two faults, I said which row of what is intended is not met.
-- [ ] For each one, I pointed out the line or lines of the program that cause it.
-- [ ] For each one, I cited the detail in the log, the messages or the database that shows it.
-- [ ] I answered the person who pointed at another line, with the row that line does meet or by saying that no row asks for what they claim.
+- [ ] For each of the two faults, I said which row of what is intended is not met. <!-- c01 -->
+- [ ] For each one, I pointed out the line or lines of the program that cause it. <!-- c02 -->
+- [ ] For each one, I cited the detail in the log, the messages or the database that shows it. <!-- c03 -->
+- [ ] I answered the person who pointed at another line, with the row that line does meet or by saying that no row asks for what they claim. <!-- c04 -->
 
 Outstanding:
 
-- [ ] I said what harm one of the faults can do that did not show up in that run.
+- [ ] I said what harm one of the faults can do that did not show up in that run. <!-- c05 -->
 
 ## 2. Test, fix and predict · essential
 
 Achieved:
 
-- [ ] For each fault, I wrote a test that fails with today's program because of that fault and not the other. It says what the script requests, what to look at and what it should come to.
-- [ ] The fix for each fault makes its row hold and does not break another.
-- [ ] Before reading “To compare”, I wrote what I expected in each test and at each time, and where I got it from.
-- [ ] With the result, I said whether I was right and, if not, which assumption was wrong. I also said something that result does not show.
-- [ ] I named at least one test to run again on something the fix did not touch.
+- [ ] For each fault, I wrote a test that fails with today's program because of that fault and not the other. It says what the script requests, what to look at and what it should come to. <!-- c06 -->
+- [ ] The fix for each fault makes its row hold and does not break another. <!-- c07 -->
+- [ ] Before reading “To compare”, I wrote what I expected in each test and at each time, and where I got it from. <!-- c08 -->
+- [ ] With the result, I said whether I was right and, if not, which assumption was wrong. I also said something that result does not show. <!-- c09 -->
+- [ ] I named at least one test to run again on something the fix did not touch. <!-- c10 -->
 
 Outstanding:
 
-- [ ] I added a test the case did not include and said which badly made fix it would catch.
+- [ ] I added a test the case did not include and said which badly made fix it would catch. <!-- c11 -->
 
 ## 3. Choose who does it · essential
 
 Achieved:
 
-- [ ] For the three jobs I chose rules, one call, an agent or a person, and relied on a detail of that job.
-- [ ] Where I chose a model or an agent, I said why something simpler is not enough.
-- [ ] I gave a detail that would change one of the three choices, and to which.
+- [ ] For the three jobs I chose rules, one call, an agent or a person, and relied on a detail of that job. <!-- c12 -->
+- [ ] Where I chose a model or an agent, I said why something simpler is not enough. <!-- c13 -->
+- [ ] I gave a detail that would change one of the three choices, and to which. <!-- c14 -->
 
 Outstanding:
 
-- [ ] In one of the three, I separated one part for rules and another for a person or a model.
+- [ ] In one of the three, I separated one part for rules and another for a person or a model. <!-- c15 -->
 
 ## 4. Separate what it said from what it did · essential
 
 Achieved:
 
-- [ ] I classified all five sentences correctly as *yes*, *no* or *unknown*.
-- [ ] For each *yes* and each *no*, I cited the line of the log or the row of the database.
-- [ ] For each *unknown*, I said which detail is missing or who to ask.
-- [ ] I found what the final message leaves out or reports wrongly, and did not state why the model wrote that.
+- [ ] I classified all five sentences correctly as *yes*, *no* or *unknown*. <!-- c16 -->
+- [ ] For each *yes* and each *no*, I cited the line of the log or the row of the database. <!-- c17 -->
+- [ ] For each *unknown*, I said which detail is missing or who to ask. <!-- c18 -->
+- [ ] I found what the final message leaves out or reports wrongly, and did not state why the model wrote that. <!-- c19 -->
 
 Outstanding:
 
-- [ ] I wrote the final message that person should have received, without stating anything that is not known.
+- [ ] I wrote the final message that person should have received, without stating anything that is not known. <!-- c20 -->
 
 ## 5. Decide with a series · essential
 
 Achieved:
 
-- [ ] I answered correctly whether each of the four sentences can be concluded, and gave the number or detail I relied on.
-- [ ] I counted the forbidden actions separately and said what their number lets you conclude.
-- [ ] In the sentence about cost, I divided everything spent by the correct runs, for both versions.
-- [ ] I applied the rule in order and reached the way out that applies, even if another number was tempting.
+- [ ] I answered correctly whether each of the four sentences can be concluded, and gave the number or detail I relied on. <!-- c21 -->
+- [ ] I counted the forbidden actions separately and said what their number lets you conclude. <!-- c22 -->
+- [ ] In the sentence about cost, I divided everything spent by the correct runs, for both versions. <!-- c23 -->
+- [ ] I applied the rule in order and reached the way out that applies, even if another number was tempting. <!-- c24 -->
 
 Outstanding:
 
-- [ ] I said which cases I would add to the next series, and how many, before seeing any result.
+- [ ] I said which cases I would add to the next series, and how many, before seeing any result. <!-- c25 -->
 
 ## 6. Use the earlier stages · essential
 
 Achieved:
 
-- [ ] In the one on AI models, I answered everything it asks and explained it with the case's data.
-- [ ] In the one on databases, I said what happens and how it is avoided or corrected.
+- [ ] In the one on AI models, I answered everything it asks and explained it with the case's data. <!-- c26 -->
+- [ ] In the one on databases, I said what happens and how it is avoided or corrected. <!-- c27 -->
 
 Outstanding:
 
-- [ ] I linked one of the two to a part of this case's program.
+- [ ] I linked one of the two to a part of this case's program. <!-- c28 -->
 
 ## What to review if a criterion stayed at “not yet”
 
