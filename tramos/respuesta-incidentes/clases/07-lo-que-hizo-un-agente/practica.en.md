@@ -1,5 +1,5 @@
 ---
-original: 07dcca2c3433
+original: 155d497dc8ee
 ---
 # Thirty steps and a message (175 min)
 
@@ -142,7 +142,7 @@ What would have happened if Iván had restored the whole earlier database? Answe
    ```
 
    Each step says why it was done: because of the request or because of an entry in the memory. Compare the steps with the final message.
-3. Look again at `ls trabajo/agente` and open `respuestas.jsonl`, the responses. Did you get right what was lost on restarting?
+3. Compare the copy with what was left: `LC_ALL=C diff -rq trabajo/evidencia trabajo/agente`. `differ` means that file changed, and `Only in`, that it is on one side only. Open `respuestas.jsonl`, the responses, too. Did you get right what was lost on restarting?
 4. Decide which entries are set aside. For each one, **cut the whole line** from `trabajo/agente/memoria.jsonl`, paste it unchanged into `trabajo/apartadas.jsonl` and save both files. Don't add new entries: this fake model obeys any that names that programme, even if it says no.
 5. Resume again and check:
 

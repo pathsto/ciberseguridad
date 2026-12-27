@@ -138,6 +138,10 @@ def arreglos():
                     f"{nombre}: “{fila['decision']}” doesn't fit. Look at who asked for it, what is there now and whether it can be put back as it was"))
         elif not fila["por_que"] or fila["cual"] != "dejar" and not fila["como"]:
             falla(t(f"{nombre}: falta por_que, o como lo hacés", f"{nombre}: why is missing, or how you do it"))
+        elif n == 22 and fila["cual"] == "sin-vuelta":
+            mira(t("p22: es cierto que ese correo no vuelve. ¿Otro correo puede corregir lo que decía?", "p22: it's true that that email doesn't come back. Can another email correct what it said?"))
+        elif n == 25 and fila["cual"] == "compensar":
+            mira(t("p25: ¿qué acción corrige que esos teléfonos ya salieron? Avisar hace falta, y no los trae de vuelta", "p25: what action corrects those phone numbers having gone out? Telling people is needed, and it doesn't bring them back"))
     dobles = [efectos[n]["cual"] for n in (9, 10) if n in efectos]
     if len(dobles) == 2 and None not in dobles and sorted(dobles) != ["dejar", "revertir"]:
         falla(t("p09 y p10: Lucía pidió un solo taller. Se deja uno y se revierte el otro", "p09 and p10: Lucía asked for a single workshop. One is left and the other is reverted"))

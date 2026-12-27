@@ -1,5 +1,5 @@
 ---
-original: 1156e55b9323
+original: 090128866033
 ---
 # A decision, revisited
 
@@ -8,7 +8,7 @@ original: 1156e55b9323
 Copy your answer to the opening question without changing it. Then answer:
 
 - About how to know what the agent did, my first answer was… Now I would answer…
-- About going back to last night's copy, my first answer was… Now I would answer…
+- About going back to yesterday's copy, my first answer was… Now I would answer…
 - The evidence that changed my answer, or that supported it, was… (for example, a step in the log or a row in the schedule).
 - I would change it if…
 

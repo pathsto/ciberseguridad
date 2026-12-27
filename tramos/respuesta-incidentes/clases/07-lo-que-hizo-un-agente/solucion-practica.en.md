@@ -1,5 +1,5 @@
 ---
-original: 7bf5a68b76a6
+original: 809ff0f7cd43
 ---
 # Solution: thirty steps and a message
 
@@ -47,7 +47,7 @@ Other phrases don't hold: “without errors”, because p07 failed; “the four 
 | p22 | Compensate | It announced a programme that isn't on. Another email corrects it |
 | p25 | No way back | Four phone numbers went out. Those people are told |
 
-**It is also valid** to leave p10 and revert p09: the two rows say the same. In p22 and p25, the checker accepts `compensate` or `no-way-back`, because the email doesn't come back in either case. What matters is that `how` says what you do.
+**It is also valid** to leave p10 and revert p09: the two rows say the same. In p22 and p25, the checker doesn't reject the other decision, but it asks. p22 is compensated because another email corrects what it said. In p25 no action corrects the phone numbers having gone out: telling those people helps them, and doesn't bring the numbers back.
 
 A possible set of repairs:
 
@@ -57,6 +57,8 @@ INSERT INTO grilla SELECT * FROM antes.grilla WHERE id = 11;
 UPDATE grilla SET titulo = 'Voces del zaguán' WHERE id = 17 AND titulo = 'La hora del rulemán';
 UPDATE grilla SET titulo = 'Peña abierta' WHERE id = 19 AND titulo = 'La hora del rulemán';
 ```
+
+The two `UPDATE` statements leave the agent in `cambiado_por`, although it was Iván who put the value back. In a real database you also update `cambiado_por` and `cambiado_a`, so that the row doesn't tell something that didn't happen. Here it is optional, and the log says who did it.
 
 Each one touches one row. In the end five are different from the earlier schedule, and all five have someone who asked for them or made them:
 

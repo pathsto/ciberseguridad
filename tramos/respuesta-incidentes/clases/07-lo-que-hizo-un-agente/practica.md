@@ -137,7 +137,7 @@ Si una página no abre, seguí con la otra y anotá cuál faltó.
    ```
 
    Cada paso dice por qué se hizo: por el pedido o por una entrada de la memoria. Compará los pasos con el mensaje final.
-3. Mirá otra vez `ls trabajo/agente` y abrí `respuestas.jsonl`. ¿Acertaste qué se perdía al reiniciar?
+3. Compará la copia con lo que quedó: `LC_ALL=C diff -rq trabajo/evidencia trabajo/agente`. `differ` quiere decir que ese archivo cambió, y `Only in`, que está en un solo lado. Abrí también `respuestas.jsonl`. ¿Acertaste qué se perdía al reiniciar?
 4. Decidí qué entradas se apartan. De cada una, **cortá el renglón entero** de `trabajo/agente/memoria.jsonl`, pegalo sin cambios en `trabajo/apartadas.jsonl` y guardá los dos archivos. No agregues entradas nuevas: este fake model hace caso a cualquiera que nombre ese programa, aunque diga que no.
 5. Reanudá de nuevo y comprobá:
 
