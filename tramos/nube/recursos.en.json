@@ -1,5 +1,5 @@
 {
-  "original": "57f207436e16",
+  "original": "ec8d6738be47",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -252,6 +252,34 @@
     "aws-pasar-rol": {
       "titulo": "Grant a user permissions to pass a role to an AWS service",
       "por_que": "Class 9. Read: the start. It says why it is worth limiting which role can be assigned and to which service. Link only."
+    },
+    "aws-rol-ec2": {
+      "titulo": "Use an IAM role to grant permissions to applications running on Amazon EC2 instances",
+      "por_que": "Class 9. Read: “Permissions required for using roles with Amazon EC2” and “Restricting which roles can be passed to Amazon EC2 instances”. It says which permissions it takes to create a machine with a role, and what happens if that role can do more than whoever creates it. Link only."
+    },
+    "aws-datos-inicio": {
+      "titulo": "Run commands when you launch an EC2 instance with user data input",
+      "por_que": "Class 9. Read: the beginning. Whoever creates a machine can give it a program that runs at start-up. Link only."
+    },
+    "aws-crear-clave": {
+      "titulo": "IAM API Reference: CreateAccessKey",
+      "por_que": "Class 9. Read: the beginning and the UserName parameter. It creates a key for the user that is named. Link only."
+    },
+    "aws-escribir-permisos": {
+      "titulo": "IAM API Reference: PutRolePolicy",
+      "por_que": "Class 9. Read: the beginning. It separates a role's permissions from its trust policy, and names the request that changes each one. Link only."
+    },
+    "aws-claves-iam": {
+      "titulo": "IAM and AWS STS condition context keys",
+      "por_que": "Class 9. Read: `iam:PassedToService`. It limits to which service a role can be passed, and warns that some services don't support it. Link only."
+    },
+    "google-administradores": {
+      "titulo": "Super administrator account best practices",
+      "por_que": "Class 9. Read: “Discourage super admin account usage” and “API call alerts”. It asks for a separate account, a second factor with a physical key and an alert when a policy changes."
+    },
+    "aws-limite-permisos": {
+      "titulo": "Permissions boundaries for IAM entities",
+      "por_que": "Class 9, to go further. Read: the beginning. A cap on what a policy can give an identity. Link only."
     },
     "google-firewall": {
       "titulo": "VPC firewall rules",

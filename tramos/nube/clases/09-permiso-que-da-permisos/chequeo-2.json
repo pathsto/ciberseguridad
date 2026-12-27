@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En un camping, la única línea de `user/lara` permite `iam:PutRolePolicy` sobre `role/reservas`. La confianza de ese rol nombra solo al servicio de contenedores. ¿`user/lara` llega a cualquier permiso con los cinco pasos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: puede escribir los permisos que quiera",
+        "No: les da permisos a un rol que no puede usar",
+        "Sí: escribir un rol es una manera de tomarlo"
+      ],
+      "correcta": 1,
+      "explicacion": "No. Escribir sirve para subir solo si ya usás esa identidad, y nada le deja tomar `role/reservas`. El error más probable es el primero: es cierto que puede escribir cualquier permiso, y quedan en otro lado. Igual se anota, porque quien maneje ese rol recibiría un poder que nadie decidió."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una terminal de ómnibus recorrés las flechas desde A. Ya alcanzaste A, B y C. Mirás C: tiene una flecha a A y otra a D. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Terminás: volver a A cierra el recorrido",
+        "Sumás A y D a pendientes",
+        "Sumás solo D a pendientes"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo D. A ya está entre las alcanzadas, y sus flechas ya se miraron. El error más probable es el segundo: con A de vuelta en la lista, el recorrido da vueltas para siempre. El primero corta antes de tiempo: encontrar una vuelta no quiere decir que no quede nada por ver."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En un laboratorio fotográfico, `role/pantalla` puede tomar `role/horarios`. Ese rol solo lee los horarios, que son públicos, y de él no sale ninguna flecha. De `role/pantalla` no sale otra. La tarea de la pantalla es mostrar los horarios. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que esa flecha puede quedar: termina en algo público",
+        "Que hay que cortarla: ninguna identidad tiene que actuar como otra",
+        "Que hay que cortarla: mañana `role/horarios` podría leer otra cosa"
+      ],
+      "correcta": 0,
+      "explicacion": "Puede quedar. Es el trabajo de la pantalla y termina en datos públicos. El error más probable es el segundo: tomar cada flecha como una falla. El tercero ve algo cierto, y se resuelve de otra forma: volver a correr el recorrido cuando cambien los permisos de `role/horarios`. Cortar hoy apagaría la pantalla."
+    }
+  ]
+}

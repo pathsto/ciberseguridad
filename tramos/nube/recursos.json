@@ -694,6 +694,83 @@
       "revisado": null
     },
     {
+      "id": "aws-rol-ec2",
+      "titulo": "Use an IAM role to grant permissions to applications running on Amazon EC2 instances",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Permissions required for using roles with Amazon EC2» y «Restricting which roles can be passed to Amazon EC2 instances». Dice qué permisos hacen falta para crear una máquina con un rol, y qué pasa si ese rol puede más que quien la crea. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-datos-inicio",
+      "titulo": "Run commands when you launch an EC2 instance with user data input",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: el comienzo. Quien crea una máquina puede darle un programa que corre al arrancar. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-crear-clave",
+      "titulo": "IAM API Reference: CreateAccessKey",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateAccessKey.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: el comienzo y el parámetro UserName. Crea una clave para el usuario que se nombra. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-escribir-permisos",
+      "titulo": "IAM API Reference: PutRolePolicy",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutRolePolicy.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: el comienzo. Separa los permisos de un rol de su confianza, y nombra el pedido que cambia cada cosa. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-claves-iam",
+      "titulo": "IAM and AWS STS condition context keys",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: `iam:PassedToService`. Limita a qué servicio se puede pasar un rol, y avisa que algunos servicios no la usan. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "google-administradores",
+      "titulo": "Super administrator account best practices",
+      "autor": "Google Cloud",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/super-admin-best-practices",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Discourage super admin account usage» y «API call alerts». Pide una cuenta aparte, segundo factor con llave física y un aviso cuando cambia una política.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-limite-permisos",
+      "titulo": "Permissions boundaries for IAM entities",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9, para profundizar. Leído: el comienzo. Un tope a lo que una política puede dar a una identidad. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "google-firewall",
       "titulo": "VPC firewall rules",
       "autor": "Google Cloud",

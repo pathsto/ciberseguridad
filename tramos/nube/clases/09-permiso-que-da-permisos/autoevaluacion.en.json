@@ -1,0 +1,55 @@
+{
+  "original": "dd6d9b7201ee",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a zoo, `user/lia` decides which programs use `role/ventas`: its only line allows `iam:UpdateAssumeRolePolicy` on that role, which reads the sales. Today the trust policy of `role/ventas` names only EC2. Can `user/lia` reach the sales?",
+      "opciones": [
+        "No: its line doesn't allow reading anything",
+        "Yes: it can add itself to the trust policy and take the role",
+        "No, as long as the trust policy names only EC2"
+      ],
+      "explicacion": "Yes. What the trust policy says today is exactly what it can change. The most likely mistake is the third: looking at what the trust policy says and not at who writes it. To cut it without removing the task you have to decide whether someone else approves it, because naming the role isn't enough: it is already named."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a travel agency, `role/reservas` can create machines in EC2 and pass any role to any service. `role/legajos` reads the clients' files, and its trust policy names only Lambda, another service that runs programs. `role/reservas` has no other permissions, and no trust policy names it. Does it reach the files with the **machine** step?",
+      "opciones": [
+        "Yes: it can pass any role",
+        "Yes: it can create the machine and choose what runs",
+        "No: `role/legajos` doesn't trust the machine service"
+      ],
+      "explicacion": "Not with that step. Of the three things, the trust is missing: an EC2 machine can't receive that role. The most likely mistake is the first, because the `*` catches the eye. Watch what comes next: if it is given permission to create programs in Lambda, there is a path, and this walk doesn't look at it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a bakery, `role/tareas` can already create machines. A request arrives: that it can also give them `role/informes`, and no other role. The line is written with that name and towards EC2. What do you look at before approving?",
+      "opciones": [
+        "What `role/informes` can do, and who it reaches",
+        "Whether the line has any `*`",
+        "Whether `role/tareas` is forbidden to read people's data"
+      ],
+      "explicacion": "Where `role/informes` leads. The line is well written, and what matters is where the new arrow ends. The most likely mistake is the second: without a `*` it looks tight, and it may point precisely at the role that reads everything. The third changes nothing, because the other identity would make the request."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A theatre cut three paths. It runs the five-step walk again and only those who should get there do. The director asks for a sentence for the committee. Which one can be supported?",
+      "opciones": [
+        "“Nobody else can reach the audience's data”",
+        "“Nobody else reached the audience's data”",
+        "“With these permissions and the five steps we looked at, nobody else gets there”"
+      ],
+      "explicacion": "The third: it says what it was checked with and how far. The most likely mistake is the first, which forgets what the walk doesn't look at, such as someone getting into a machine that is already running. The second is about the past, and for that you need the log: a path existing doesn't say whether anyone used it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In the log of a candle factory, at 11:20 `role/costos` read the wages. `role/costos` runs on a machine created at 11:05, and both things were recorded. They ask which identity created that machine with that role. Where do you look?",
+      "opciones": [
+        "In the 11:05 event that created the machine",
+        "In the 11:20 event that read the wages",
+        "In the permissions: who can pass `role/costos`"
+      ],
+      "explicacion": "In the 11:05 one. The event that created the machine says who asked for it and with which role. The most likely mistake is the second: it shows `role/costos`, the identity that read, not the one that put it to work. The third says who **could**, and there may be more than one. This is from an earlier class: the log shows what happened; the permissions, what can happen."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. A taxi cooperative looks after the list of trips, with passengers' names. These are all its identities, except the administrator's. The buckets have no policy of their own. `user/norma`: allows `iam:CreateAccessKey` on `user/chofer-*`; its task is to give a new key to each driver's app. `user/chofer-12`: no permissions of its own; the trust policy of `role/soporte` names it; its task is to see the maps with that role. `role/soporte`: allows reading the maps and `iam:PutRolePolicy` on `role/soporte`; its task is to read the maps. `role/despacho`: runs in a container; allows `ec2:RunInstances` and `iam:PassRole` on `role/viajes`, towards EC2; its task is to create, every night, the machine that puts the routes together with `role/viajes`. `role/viajes`: trusts EC2 and reads the list of trips. (a) Write the arrows, with their step. (b) Who reaches the list, and which way? (c) Which line would you change to cut Norma's path and driver 12's, without stopping any task? (d) What do you do with the path of `role/despacho`? (e) Write a sentence for the committee that can be supported, and which finding would make you change it.",
+      "respuesta_modelo": "(a) `user/norma` --key--> `user/chofer-12`; `user/chofer-12` --take--> `role/soporte`; `role/soporte` --write--> any permission; `role/despacho` --machine--> `role/viajes`. (b) `role/viajes`, directly. `role/despacho`, through the machine. `user/chofer-12`, by taking `role/soporte` and writing itself permissions. And `user/norma`, who first goes through driver 12's key. (c) Remove the `iam:PutRolePolicy` line from `role/soporte`: its task is to read maps. That single change cuts both paths, because both go through there. Norma goes on giving out keys and the driver goes on reading the maps. (d) It isn't cut: it is the task, and it already names a single role and a single service. It is written down, and something is asked for in return: that it is recorded who can change the program that runs on that machine, that reads of the list are logged and that `role/viajes` can do nothing other than that. (e) “With today's permissions and the five steps we looked at, the list of trips is reached by `role/viajes`, by `role/despacho` for its task, and by whoever administers”. It would change if another identity appeared in the trust policy of `role/viajes`, a new permission, or someone who can get into the machine.",
+      "explicacion": "What is missed most is (b): leaving Norma out, because the line is about keys and names a prefix. In (c), narrowing Norma's line looks natural, and it isn't enough: the task includes driver 12, and from there the path goes on just the same. It is worth looking for the line both of them go through. Removing driver 12 from the trust policy also cuts, and leaves the driver without maps. In (d), treating every path as bad is the other mistake. Other measures are valid if they say what they make harder or what they let you see."
+    }
+  }
+}

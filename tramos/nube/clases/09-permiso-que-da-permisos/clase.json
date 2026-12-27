@@ -1,0 +1,177 @@
+{
+  "id": "nube/09",
+  "titulo": "El permiso que permite conseguir otros permisos",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una línea de una política: quién, qué y sobre qué, y saber que una prohibición gana. Es la clase 2; acá se recuerda en tres frases.",
+    "Leer un archivo JSON y completar funciones cortas en Python: un `if`, un `for` sobre un diccionario y sumar a una lista.",
+    "Abrir una terminal, entrar en una carpeta y correr un programa de Python.",
+    "No hace falta haber usado AWS ni haber hecho las clases 3 a 8 de este tramo."
+  ],
+  "entender": [
+    "Por qué alguien sin ningún permiso sobre unos datos puede llegar a ellos.",
+    "Por qué prohibirle los datos a quien empieza el camino no lo corta.",
+    "Por qué quien administra llega a todo, y qué se le pide a cambio."
+  ],
+  "construir": {
+    "que": "El dibujo de quién puede actuar como quién, antes y después; un programa en Python que muestra a qué llega cada identidad y por qué pasos; y tres caminos cortados sin frenar ninguna tarea.",
+    "comprobar": "El laboratorio compara tu dibujo flecha por flecha, prueba tu programa con diecinueve nubes chicas y revisa la nube corregida con trece tareas y con dos identidades nuevas. Para saber si tu programa sirve, sacale la confianza al paso de la máquina: tienen que aparecer dos flechas de más. Si no cambia nada, no la estaba mirando."
+  },
+  "objetivos": [
+    "Reconocer cinco permisos que dejan actuar como otra identidad o darse permisos, y qué hace falta para cada uno.",
+    "Dibujar quién puede actuar como quién y seguir un camino hasta los datos.",
+    "Completar un programa que recorre ese dibujo sin dar vueltas y muestra los pasos.",
+    "Cortar un camino con un cambio chico que nombra lo que la tarea necesita, y comprobar los dos lados.",
+    "Decidir qué se le pide a quien llega a todo, y decir qué no miró el recorrido."
+  ],
+  "minutos": 269,
+  "bibliografia": [
+    {
+      "ref": "google-cuentas",
+      "grupo": "base",
+      "para_que": "En inglés, «Protect against privilege-escalation threats»: las tres maneras de escalar y qué preguntarse antes de dar ese permiso. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "aws-pasar-rol",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: qué es pasar un rol, y cómo se limita cuál y a qué servicio. También la parte 1."
+    },
+    {
+      "ref": "aws-rol-ec2",
+      "grupo": "base",
+      "para_que": "En inglés, «Restricting which roles can be passed to Amazon EC2 instances»: el caso de quien crea una máquina con un rol más poderoso que el propio."
+    },
+    {
+      "ref": "aws-datos-inicio",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: quien crea la máquina puede elegir qué corre al arrancar."
+    },
+    {
+      "ref": "aws-tomar-rol",
+      "grupo": "base",
+      "para_que": "En inglés, «Permissions»: la confianza de un rol dice quién lo puede tomar."
+    },
+    {
+      "ref": "aws-crear-clave",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: una clave se crea para un usuario con nombre."
+    },
+    {
+      "ref": "aws-escribir-permisos",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: con qué pedido se cambian los permisos de un rol, y con cuál su confianza."
+    },
+    {
+      "ref": "aws-claves-iam",
+      "grupo": "base",
+      "para_que": "En inglés, `iam:PassedToService`: la condición que dice a qué servicio se puede pasar un rol."
+    },
+    {
+      "ref": "aws-practicas",
+      "grupo": "base",
+      "para_que": "En inglés, «Require multi-factor authentication (MFA)»: qué segundo factor conviene."
+    },
+    {
+      "ref": "google-administradores",
+      "grupo": "base",
+      "para_que": "En inglés, «Discourage super admin account usage»: la cuenta aparte y el segundo factor de quien administra."
+    },
+    {
+      "ref": "aws-limite-permisos",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Después de la clase: el *permissions boundary*, un tope a lo que una política puede dar, para dejar que alguien reparta permisos sin que se dé cualquiera."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Tres identidades y ningún permiso (8 min)",
+      "texto": "Caso ficticio. En la Red de Bibliotecas Populares Calafate, los préstamos dicen qué lee cada persona. Nahuel, que se ocupa de los sistemas, revisó los permisos: solo los leen Nahuel, Celia, que coordina, y el programa que hace las copias. Ahora mirá otras tres identidades; ninguna tiene permiso sobre los préstamos. Una: el programa que publica el sitio crea máquinas en la nube, elige qué corre en ellas y les puede dar la identidad de cualquier otro programa. Dos: Marga cambia cada tanto la clave de las pantallas de las bibliotecas, y su permiso le deja crear claves para cualquier usuario. Tres: el agente que contesta consultas solo puede leer las fichas de libros ya publicadas. ¿Alguna de las tres puede llegar a los préstamos? ¿Cómo? Para la que te preocupe más, ¿qué cambiarías sin que deje de hacer su trabajo? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Actuar como otra identidad (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Hay flecha? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Seguir las flechas hasta el final (7 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Dónde termina? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cortar el camino y no el trabajo (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué línea se cambia? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Dibujar, recorrer y cortar (165 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/09-permiso-que-da-permisos",
+      "verifica": "labs/09-permiso-que-da-permisos/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del astillero (17 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, escribí la flecha con todo lo que pide el paso, y buscá cada cosa en la tabla. Después seguila hasta el final. Si habla de una prohibición, preguntá quién hace el pedido."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (21 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

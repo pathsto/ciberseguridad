@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una heladería, el programa «tienda» puede crear máquinas en la nube, elegir qué corre en ellas y ponerles cualquier identidad de la cuenta. Sus permisos no nombran los sueldos. Otra identidad, «liquidaciones», los puede leer. ¿«tienda» puede conseguir los sueldos?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: ninguna regla le da permiso sobre los sueldos",
+        "No, salvo que alguien le pase la clave de «liquidaciones»",
+        "Sí: con una máquina que lleve la identidad «liquidaciones»"
+      ],
+      "correcta": 2,
+      "explicacion": "Sí. Crea una máquina, le pone «liquidaciones» y elige un programa que lea los sueldos. El pedido lo hace la otra identidad, que tiene permiso. El error más probable es el primero: mirar solo si su lista nombra los datos. Tampoco hace falta ninguna clave, porque la máquina recibe la credencial del proveedor."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un camping, los permisos de `user/rosa` son una sola línea: `iam:PassRole` sobre `*`. Ninguna confianza nombra a `user/rosa`. ¿Qué flechas salen de `user/rosa`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguna: le falta poder crear una máquina",
+        "Una a cada rol que confía en EC2",
+        "Una a cada rol, porque la línea dice `*`"
+      ],
+      "correcta": 0,
+      "explicacion": "Ninguna. El paso **maquina** pide tres cosas, y pasar el rol es una. El error más probable es el segundo, que recuerda la confianza y se olvida de `ec2:RunInstances`. Igual conviene preguntar para qué está esa línea: si mañana alguien suma la que falta, el camino queda completo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una fábrica de pastas, `user/gino` renueva claves. Su única línea permite `iam:CreateAccessKey` sobre `*`. Ninguna confianza lo nombra. ¿A quién llega con ese permiso?",
+      "tipo": "opcion",
+      "opciones": [
+        "A los programas que usan una clave",
+        "A todos los demás usuarios",
+        "A todos los demás usuarios y a todos los roles"
+      ],
+      "correcta": 1,
+      "explicacion": "A todos los demás usuarios, también a los que hoy no usan ninguna clave: se la crea. El error más probable es el primero, porque es lo que dice su tarea; la línea dice otra cosa. A los roles no llega con este paso, porque no tienen claves."
+    }
+  ]
+}

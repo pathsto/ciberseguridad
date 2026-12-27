@@ -1,0 +1,163 @@
+{
+  "datos": {
+    "Action": "s3:GetObject",
+    "Resource": "arn:aws:s3:::parque-ejemplo-accidentes/2027/017.pdf"
+  },
+  "identidades": {
+    "user/pablo": {
+      "permisos": [
+        {
+          "Sid": "Accidentes",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::parque-ejemplo-accidentes/*"
+        }
+      ]
+    },
+    "user/olivia": {
+      "permisos": [
+        {
+          "Sid": "MolinetesClaves",
+          "Effect": "Allow",
+          "Action": "iam:CreateAccessKey",
+          "Resource": "arn:aws:iam::111122223333:user/molinete-*"
+        },
+        {
+          "Sid": "MolinetesPermisos",
+          "Effect": "Allow",
+          "Action": "iam:PutUserPolicy",
+          "Resource": "arn:aws:iam::111122223333:user/molinete-*"
+        }
+      ]
+    },
+    "user/ramon": {
+      "permisos": [
+        {
+          "Sid": "CrearMaquina",
+          "Effect": "Allow",
+          "Action": "ec2:RunInstances",
+          "Resource": "*"
+        },
+        {
+          "Sid": "PonerRolJuegos",
+          "Effect": "Allow",
+          "Action": "iam:PassRole",
+          "Resource": "arn:aws:iam::111122223333:role/juegos",
+          "Condition": {
+            "StringEquals": {
+              "iam:PassedToService": "ec2.amazonaws.com"
+            }
+          }
+        }
+      ]
+    },
+    "user/molinete-1": {
+      "permisos": [
+        {
+          "Sid": "LeerHorarios",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::parque-ejemplo-horarios/*"
+        }
+      ]
+    },
+    "role/asistente-parque": {
+      "confianza": [
+        {
+          "Sid": "CorreEnContenedor",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ecs-tasks.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "PonerRol",
+          "Effect": "Allow",
+          "Action": "iam:PassRole",
+          "Resource": "*"
+        },
+        {
+          "Sid": "VerMaquinas",
+          "Effect": "Allow",
+          "Action": "ec2:DescribeInstances",
+          "Resource": "*"
+        }
+      ]
+    },
+    "role/archivo": {
+      "confianza": [
+        {
+          "Sid": "CorreEnContenedor",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ecs-tasks.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "LeerParque",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::parque-ejemplo-*"
+        },
+        {
+          "Sid": "AccidentesNo",
+          "Effect": "Deny",
+          "Action": "s3:*",
+          "Resource": "arn:aws:s3:::parque-ejemplo-accidentes/*"
+        }
+      ]
+    },
+    "role/juegos": {
+      "confianza": [
+        {
+          "Sid": "CorreEnMaquina",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ec2.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "LeerTurnosDeJuegos",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::parque-ejemplo-horarios/*"
+        },
+        {
+          "Sid": "PrestarElSeguro",
+          "Effect": "Allow",
+          "Action": "iam:UpdateAssumeRolePolicy",
+          "Resource": "arn:aws:iam::111122223333:role/seguro"
+        }
+      ]
+    },
+    "role/seguro": {
+      "confianza": [
+        {
+          "Sid": "PabloLoToma",
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::111122223333:user/pablo"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "LeerAccidentes",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::parque-ejemplo-accidentes/*"
+        }
+      ]
+    }
+  }
+}

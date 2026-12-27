@@ -1,0 +1,32 @@
+{
+  "original": "6179603f4a5e",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In an ice-cream shop, the program “tienda” can create machines in the cloud, choose what runs on them and give them any identity in the account. Its permissions don't name the wages. Another identity, “liquidaciones”, can read them. Can “tienda” get the wages?",
+      "opciones": [
+        "No: no rule gives it permission on the wages",
+        "No, unless someone hands it the key of “liquidaciones”",
+        "Yes: with a machine that carries the identity “liquidaciones”"
+      ],
+      "explicacion": "Yes. It creates a machine, gives it “liquidaciones” and chooses a program that reads the wages. The other identity makes the request, and it has permission. The most likely mistake is the first: looking only at whether its list names the data. No key is needed either, because the machine gets the credential from the provider."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a campsite, the permissions of `user/rosa` are a single line: `iam:PassRole` on `*`. No trust policy names `user/rosa`. Which arrows start from `user/rosa`?",
+      "opciones": [
+        "None: being able to create a machine is missing",
+        "One to each role that trusts EC2",
+        "One to each role, because the line says `*`"
+      ],
+      "explicacion": "None. The **machine** step takes three things, and passing the role is one. The most likely mistake is the second, which remembers the trust and forgets `ec2:RunInstances`. It is still worth asking what that line is for: if someone adds the missing one tomorrow, the path is complete."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. In a pasta factory, `user/gino` renews keys. Its only line allows `iam:CreateAccessKey` on `*`. No trust policy names `user/gino`. Who does that permission reach?",
+      "opciones": [
+        "The programs that use a key",
+        "All the other users",
+        "All the other users and all the roles"
+      ],
+      "explicacion": "All the other users, including those that don't use any key today: one gets created. The most likely mistake is the first, because that is what the task says; the line says something else. It doesn't reach the roles with this step, because they don't have keys."
+    }
+  }
+}

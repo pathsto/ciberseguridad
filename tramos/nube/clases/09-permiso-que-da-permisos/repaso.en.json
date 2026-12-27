@@ -1,0 +1,32 @@
+{
+  "original": "a3cf418539b7",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A neighbourhood library checks its cloud with a command. It ends with “0 differences”. Further up it says that it didn't find the file with one program's permissions. What can be stated about that program?",
+      "opciones": [
+        "That its permissions are as decided",
+        "That its permissions changed",
+        "That its permissions were left unchecked"
+      ],
+      "explicacion": "They were left unchecked. The command found no differences because it couldn't look. The most likely mistake is the first: reading “0 differences” as “all fine”. Today you will use a program that answers “it doesn't reach”, and there too you need to know what it didn't look at."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a zoo, a program's only line lets it read from `zoo-ejemplo-fotos*`. Nobody else gives it permissions. Next month the bucket `zoo-ejemplo-fotos-veterinaria` is created. Will the program be able to read from it?",
+      "opciones": [
+        "Yes: the name starts the same way",
+        "No: the bucket was created after the line",
+        "No, until someone adds it to the line"
+      ],
+      "explicacion": "Yes. The `*` compares letters when the request arrives, and it doesn't matter when the bucket was created. The most likely mistake is the third: thinking of the line as a list of what there was that day. Today that same `*` will be on identities."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a bookshop, a cloud machine has the role `caja` attached, which reads the sales. Someone installs a new program on it, which brings no credential and asks the machine for one. Which permissions does it work with?",
+      "opciones": [
+        "With none, because nobody gave it permissions",
+        "With those of `caja`",
+        "With those of whoever installed it"
+      ],
+      "explicacion": "With those of `caja`. The role belongs to the machine, and what runs there gets the credential. The most likely mistake is the first: looking for the program in the list of permissions and not finding it. Today what matters is who can choose that role."
+    }
+  }
+}
