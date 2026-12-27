@@ -1,0 +1,16 @@
+{
+  "id": "seguridad-redes/desafio-03",
+  "titulo": "Convertir una regla ruidosa en una alerta útil",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "archivos": ["semana-1.csv", "semana-2.csv", "registros.txt"],
+  "clases": ["seguridad-redes/11", "seguridad-redes/12", "seguridad-redes/13", "seguridad-redes/14"],
+  "objetivos": [
+    "1. Medir bien lo habitual y no tomarlo por permiso (parte 1)",
+    "2. Saber cuánto sirve la cola de hoy y de dónde sale el ruido (parte 2)",
+    "3. Escribir una regla nueva que cumple en las dos semanas y se puede cargar tal como está escrita, y decir qué deja de ver (parte 3)",
+    "4. Escribir una ficha que otra persona puede seguir sin adivinar, sin afirmar más de lo que muestran los registros (parte 4)"
+  ],
+  "minutos": 180
+}

@@ -1,12 +1,10 @@
 ---
-original: b2475dae1ccc
+original: 1b1c6f5f536d
 ---
 
-# To compare · Turn a noisy rule into a useful alert
+It follows the same order as the challenge: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
-**Open it once your work is finished.** It has the solution from the start, one part at a time. Compare each one before you move on to the next.
-
-It is for validating your work without an agent. Also for checking what one answered you.
+**If you did the essential version,** go straight to part 4. That one is enough.
 
 ## 1. What is usual
 
@@ -74,6 +72,8 @@ J3 is still missed, and it does not count against it: today’s rule did not see
 
 **If yours is a different one,** take rows 6 and 20 of week 1 and 10, 15 and 17 of week 2: they have to alert. Then count the others that alert. With five or fewer per week, it meets the conditions.
 
+**To see whether it is written correctly,** without Suricata: each rule has an action, a protocol, addresses, ports and a direction; the options go in brackets and each one ends in `;`; there is a `msg` and a different `sid` in each rule, between 1000000 and 1999999; and `startswith` goes after the `content` it refers to.
+
 **The record of the change,** for example:
 
 - **Reason:** the rule was alerting on the help pages and on the allowed exports.
@@ -86,7 +86,7 @@ J3 is still missed, and it does not count against it: today’s rule did not see
 
 That it works in these two weeks does not prove that it will miss nothing in the third. If you fixed it after opening week 2, you also used that week to choose.
 
-**Objective 3 is “achieved”** if with your rule there are five alerts or fewer in each week, if J1, J2, J4, J5 and J6 have at least one, if it is written correctly and if you have a reason, a scope, a date, two things it does not see and two tests.
+**Objective 3 is “achieved”** if with your rule there are five alerts or fewer in each week, if J1, J2, J4, J5 and J6 have at least one, if it is written correctly and if you have a reason, a scope, a date no later than April 18, 2028, two things it really does not see and two tests that do not repeat a row.
 
 ## 4. The card
 
@@ -105,13 +105,13 @@ P2 is valid too: it stops more and leaves the factory floor without a screen. P3
 
 The 15.9 MB are similar to what came down from `lotes`. That is a reason to hurry, not proof that they are the same data: it is encrypted.
 
-**Objective 4 is “achieved”** if the eight parts are there, if each time and each amount can be found on a line you cited, if the first step can be undone, if you did not take it for granted what was uploaded or who it was and if you treated the outside text as data.
+**Objective 4 is “achieved”** if the eight parts are there, if each time and each amount can be found on a line you cited, if the first step can be undone, if you did not take it for granted what was uploaded or who it was and if you treated the outside text as data. Also, what **close** asks for is not met just by having cut the traffic, and **escalate** says who, their extension and what has to happen. Cata or Bruna is fine. Remo alone is not enough: Remo answers for the host and not for the data.
 
 ## 5. How to go on
 
-- **All four objectives “achieved”:** the challenge is complete. Keep your work.
+- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and objective 4 in the essential one. Keep your work.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you had to copy the solution, close it and write it again another day, without looking.
-- **If an agent told you something else,** look up the row or the line. What is there is what counts.
+- **If an assistant told you something else,** look up the row or the line. What is there is what counts.
 
 **What this does not show:** the alerts were counted with a program that applies the conditions of each rule to the rows. **The rules were not run in Suricata.** They use the keywords from classes 12 and 13; of these, `threshold` was not run in class 13 either.
 

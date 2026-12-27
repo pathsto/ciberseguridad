@@ -1,8 +1,6 @@
-# Para comparar · Reducir lo que alcanza un equipo comprometido sin cortar el trabajo
+Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
-**Abrilo con tu trabajo terminado.** Trae la solución desde el comienzo, una parte por vez. Compará cada una antes de pasar a la siguiente.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+**Si hiciste la versión esencial,** salteá la parte 2, la del anuncio.
 
 ## 1. Qué hay
 
@@ -22,7 +20,12 @@ Sirve para validarte sin un agente. También para revisar lo que te contestó un
 
 **Por qué importa para el proxy:** lo que `agente` mande por ese otro router no pasa por `r1`. Ni la lista del proxy ni el filtro lo ven.
 
-**El objetivo 1 queda en «logrado»** si tenés el equipo con sus dos renglones, los dos servicios y el que escucha solo en su equipo, y si del anuncio separaste lo probado de lo que no.
+**El objetivo 1 queda en «logrado»** con estas cosas:
+
+- el equipo, con sus dos renglones y qué harías hoy con él; los dos servicios, con su renglón y qué harías: apagarlos, o averiguar si alguien los usa y después apagarlos; y uno que escucha solo en su equipo;
+- del anuncio, lo probado separado de lo que no; dos explicaciones y el dato que las separaría; una medida con algo que no cubre; y que ni el proxy ni el filtro ven ese tráfico. En la versión esencial, esto no cuenta.
+
+Si diste por probado un ataque, quién fue o que robaron algo, todavía no.
 
 ## 3. Hasta dónde se llega hoy
 
@@ -37,7 +40,7 @@ Son seis de siete. A `copias` se llega además pasando por `pedidos`, `dibujos` 
 
 **La conexión que pasa:** de `agente` a `2001:db8:91:30::33`, TCP 22. La acepta D4. El cero de D3 no prueba que el agente no haya llegado a `copias`: prueba que nada coincidió con esa regla desde el 3 de mayo.
 
-**El objetivo 2 queda en «logrado»** si los siete están bien y si en `copias` dijiste que llega directo y por IPv6.
+**El objetivo 2 queda en «logrado»** si los siete están bien, si en `copias` dijiste que llega directo y por IPv6, y si tu conexión va a su dirección IPv6 y nombraste D4. Con el puerto 443, 445 u 8088 también vale: el filtro la deja pasar, aunque en `copias` nadie escucha ahí.
 
 ## 4. El plan
 
@@ -70,9 +73,11 @@ T5 no necesita regla: `pedidos` y `dibujos` están en la misma zona.
 **Para revisar el tuyo,** hacé estas cuatro cosas:
 
 1. Para cada tarea, marcá la zona en común o la regla. T6 son tres conexiones y T7, dos.
-2. Desde `agente`, sumá los de su zona y los destinos de cada regla. Repetí con cada equipo nuevo.
+2. Desde `agente`, sumá los de su zona y los destinos de cada regla. Repetí con cada equipo nuevo. Tiene que dar `pedidos`, solo por TCP 443, y `dibujos`, pasando por él. Nadie más.
 3. Al lado de cada regla, abrí todas las parejas que deja pasar. Cada una tiene que ser una tarea.
 4. Mirá que cada una tenga motivo, dueño y una fecha que no pase del 13 de mayo de 2028.
+
+Si escribiste direcciones en lugar de nombres, cada regla necesita su par por IPv6: sin él, la tarea se corta por ahí.
 
 **Otros que también cumplen:** una zona por equipo, con una regla más para T5; `admin` y `copias` en la misma zona; `diseno` y `telar` juntos.
 
@@ -87,7 +92,7 @@ T5 no necesita regla: `pedidos` y `dibujos` están en la misma zona.
 | `escritorio -> servidores`, TCP 443 y 445 | `ventas` llega a `dibujos` y `diseno`, a `pedidos`: nadie lo pide |
 | Sacar toda regla de `copias` | No se alcanza, y tampoco hay copia nueva |
 
-**El objetivo 3 queda en «logrado»** si pasaste los cuatro controles y tus pruebas son las que corresponden a tus reglas.
+**El objetivo 3 queda en «logrado»** si pasaste los cuatro controles, si la cuenta que escribiste es la que dan tus reglas y si tus pruebas también: las dos que tienen que pasar son tareas, y las dos que tienen que fallar no las permite tu plan. Una de estas va por IPv6.
 
 ## 5. La salida de `agente`
 
@@ -119,13 +124,18 @@ El que más se escapa es el último: toca el día 1 y la semana de la sección E
 
 **Lo que sigue abierto,** por ejemplo: un mensaje convence al agente de contestarle a un desconocido con datos de otros pedidos. Sale por `correo.bufandas.example`, que está permitido. El proxy ve ese nombre, el puerto y cuántos bytes subieron, y no el texto ni a quién va. **Un límite:** que la cuenta de correo del agente solo pueda guardar borradores. Otro camino es poner un dato corto en un nombre y preguntárselo al servidor de `r1`, que lo busca afuera. Lo limita que ese servidor le conteste solo los nombres de su lista.
 
-**El objetivo 4 queda en «logrado»** si la lista tiene esos cinco y ninguno más, si los cuatro pedidos están bien y si tu límite cambia lo que el equipo o la cuenta pueden hacer.
+**El objetivo 4 queda en «logrado»** con estas cosas:
+
+- la lista tiene esos cinco, con su puerto, y ninguno más, y el único servidor de nombres es el de `r1`;
+- de E5, E6 y E7 dijiste algo que muestran y algo que no, sin dar por hecho un robo;
+- los cuatro pedidos están bien, con quién frena cada uno;
+- tenés un camino que sigue abierto, qué ve el proxy en ese caso y un límite que cambia lo que el equipo o la cuenta pueden hacer.
 
 ## 6. Cómo seguir
 
-- **Los cuatro objetivos en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
+- **Los cuatro objetivos en «logrado»:** el desafío está cumplido. En la versión esencial también son los cuatro, y el 1, sin lo del anuncio. Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
-- **Si un agente te dijo otra cosa,** buscá el renglón en `salidas.txt` o seguí el camino en tu plan. Vale lo que está ahí.
+- **Si un asistente te dijo otra cosa,** buscá el renglón en `salidas.txt` o seguí el camino en tu plan. Vale lo que está ahí.
 
 **Lo que esto no demuestra:** que un router tenga cargadas esas reglas. La cuenta del plan se comprobó con un programa que sigue zonas y reglas escritas, no en una red.
 

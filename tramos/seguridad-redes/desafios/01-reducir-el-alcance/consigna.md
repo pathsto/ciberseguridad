@@ -1,15 +1,11 @@
-# Desafío 1 · Reducir lo que alcanza un equipo comprometido sin cortar el trabajo
+Una fábrica chica tiene un equipo donde trabaja un agente de IA, y desde ahí se llega a casi todo. Averiguás qué hay en la red, contás hasta dónde se llega hoy y armás un plan que alcanza menos y deja andar todas las tareas.
 
-Cubre las clases 1 a 5 y se resuelve con lo visto hasta la 5.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 2, la del anuncio, usa la clase 3, para profundizar: podés saltearla. Hacé las otras cuatro. Cuentan los cuatro objetivos, y el 1, sin lo del anuncio.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 2, la del anuncio, usa la clase 3, para profundizar: podés saltearla. Hacé las otras cuatro. Validá con «esencial».
-
-Una fábrica chica tiene un equipo donde trabaja un agente de IA, y desde ahí se llega a casi todo. Averiguás qué hay en la red, contás hasta dónde se llega hoy y armás un plan que alcanza menos y deja andar todas las tareas. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: documentación.** Valen las lecturas de las clases y el manual [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html), en inglés. El asistente entra recién para validar.
+- **Qué bajás.** Un solo archivo de texto, `salidas.txt`: lo que mostraron los servidores, el router y una captura. Más abajo, «Las salidas» dice qué trae cada sección. No contiene resultados: podés abrirlo desde el principio.
+- **Ayuda permitida: documentación.** Valen las lecturas de las clases y el manual [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html), en inglés. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto, leyendo salidas guardadas. No necesitás una máquina virtual.
-- **Cuánto lleva.** Entre dos horas y media y tres horas. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase 6 o con el proyecto aunque no lo hayas terminado.
+- **A tu ritmo.** Podés cortar al terminar cualquier parte y no hay límite de intentos.
 
 ## El caso
 
@@ -114,45 +110,44 @@ Después entregá la cuenta desde `agente` con tu plan y cuatro pruebas: dos con
   - d) directo: UDP 203.0.113.53:53
 - un camino por el que un dato de la fábrica todavía podría salir con tu lista puesta, qué vería el proxy, y un límite que cambie lo que ese equipo o su cuenta **pueden** hacer. Pedirle al agente que tenga cuidado no cuenta.
 
-## Qué tenés que lograr
-
-1. **Sabés qué hay y qué está probado.** Cada hallazgo tiene su renglón, y del anuncio no afirmás más de lo que se ve (partes 1 y 2).
-2. **La cuenta de hoy es correcta.** Los siete equipos están bien clasificados y sabés por qué D3 no alcanza (parte 3).
-3. **El plan alcanza menos y no corta nada.** Cumple las cuatro condiciones, y la cuenta y las pruebas son las que corresponden a tus reglas (parte 4).
-4. **La salida es la justa.** La lista cubre las tareas, no abre nada más, y sabés qué queda sin resolver (parte 5).
-
 ## Qué entregás
 
-Un solo texto con las cinco partes.
+Un solo texto con las cinco partes. En la versión esencial, sin la 2.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae una solución, otros planes que sirven, los que no y cómo decidir.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cinco partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Va en el mismo orden que la consigna, y dice qué hace falta para que cada objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **Un hallazgo:** su renglón está en `salidas.txt` y dice eso.
+   - **Una tarea:** seguila con el dedo en tu plan. ¿Las dos puntas están en la misma zona, o hay una regla en ese sentido y con ese puerto?
+   - **Un equipo alcanzado:** escribí el camino desde `agente`, paso por paso, y qué permite cada paso.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede saltearse una regla, contar mal un camino o aprobar de más. No le creas sin mirar:
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial, el objetivo 1 cuenta sin la parte 2. Lo decidís vos.
 
-- **Si dice que tu plan corta una tarea,** pedile cuál y seguila vos con el dedo: ¿están en la misma zona o hay una regla en ese sentido y con ese puerto?
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
+
+- **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
+- **Cuando te pida el trabajo,** pegá tus cinco partes, o las cuatro de la esencial, en un solo mensaje, sin datos personales.
+- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede saltearse una regla, contar mal un camino o dar por logrado algo que no lo está. No le creas sin mirar:
+
+- **Si dice que tu plan corta una tarea,** pedile cuál y seguila vos, como en el paso 3 de arriba.
 - **Si dice que se llega a un equipo de más,** pedile el camino, paso por paso, y buscá en tu plan qué permite cada paso.
 - **Si dice «logrado» en el plan,** pedile la cuenta desde `agente` y comparala con la tuya.
 - **Si discute un renglón de las salidas,** buscalo en `salidas.txt`.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
-### Sin un agente
+### En tu red propia, si querés
 
-Usá [`comparar.md`](comparar.md). Trae una solución, otros planes que sirven, los que no y cómo decidir. Alcanza para cerrar el desafío. Abrilo cuando tengas tu trabajo terminado.
-
-### Optativo: en tu red propia
-
-Si tenés la máquina virtual de Redes de datos, podés armar ahí tu plan y correr tus cuatro pruebas. No hace falta para cerrar el desafío. Solo en equipos tuyos.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
+Es optativo. Si tenés la máquina virtual de Redes de datos, podés armar ahí tu plan y correr tus cuatro pruebas. No hace falta para cumplir el desafío. Solo en equipos tuyos.
 
 ## Si te trabás
 
@@ -161,6 +156,6 @@ Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «lograd
 - **No ves por qué D3 no alcanza.** Leé qué condiciones pone, una por una, y pensá qué paquete no las cumple. Volvé a la [lectura 3 de la clase 4](../../clases/04-revisar-un-filtro/lectura-3.md).
 - **Desde `agente` seguís llegando a `copias`.** Mirá quién abre la conexión de la copia. Volvé a la [lectura 2 de la clase 2](../../clases/02-separar-la-red/lectura-2.md).
 - **No sabés qué dejar afuera de la lista.** Empezá por las tareas y no por los registros. Volvé a la [lectura 2 de la clase 5](../../clases/05-limitar-lo-que-sale/lectura-2.md).
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la primera parte.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte en la que estás.
 
 > **Fuente:** el caso, las salidas y las tablas son propios. Que un anuncio de router puede venir de un equipo mal configurado o de alguien con mala intención, de los §§2.2 y 2.3 del [RFC 6104](https://www.rfc-editor.org/rfc/rfc6104.html), en inglés; solo se enlaza. Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2, en inglés.

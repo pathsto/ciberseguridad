@@ -1,12 +1,10 @@
 ---
-original: 58424684fce9
+original: c84d73b12340
 ---
 
-# To compare · Reduce what a compromised host can reach without stopping the work
+It follows the same order as the challenge: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
-**Open it once your work is finished.** It has the solution from the start, one part at a time. Compare each one before you move on to the next.
-
-It is for validating your work without an agent. Also for checking what one answered you.
+**If you did the essential version,** skip part 2, the one about the advertisement.
 
 ## 1. What is there
 
@@ -26,7 +24,12 @@ It is for validating your work without an agent. Also for checking what one answ
 
 **Why it matters for the proxy:** what `agente` sends through that other router does not go through `r1`. Neither the proxy’s list nor the filter sees it.
 
-**Objective 1 is “achieved”** if you have the host with its two lines, the two services and the one that listens only on its own host, and if you separated what is proved about the advertisement from what is not.
+**Objective 1 is “achieved”** with these things:
+
+- the host, with its two lines and what you would do with it today; the two services, with their line and what you would do: turn them off, or find out whether anyone uses them and then turn them off; and one that listens only on its own host;
+- about the advertisement, what is proved kept apart from what is not; two explanations and the fact that would separate them; one measure with something it does not cover; and that neither the proxy nor the filter sees that traffic. In the essential version, this does not count.
+
+If you treated an attack, who it was or a theft as proved, not yet.
 
 ## 3. How far you can get today
 
@@ -41,7 +44,7 @@ That is six out of seven. `copias` can also be reached through `pedidos`, `dibuj
 
 **The connection that gets through:** from `agente` to `2001:db8:91:30::33`, TCP 22. D4 accepts it. The zero on D3 does not prove that the agent has not reached `copias`: it proves that nothing has matched that rule since May 3.
 
-**Objective 2 is “achieved”** if the seven are right and if for `copias` you said that it is reached directly and over IPv6.
+**Objective 2 is “achieved”** if the seven are right, if for `copias` you said that it is reached directly and over IPv6, and if your connection goes to its IPv6 address and you named D4. Port 443, 445 or 8088 is fine too: the filter lets it through, although nothing listens there on `copias`.
 
 ## 4. The plan
 
@@ -74,9 +77,11 @@ T5 needs no rule: `pedidos` and `dibujos` are in the same zone.
 **To check yours,** do these four things:
 
 1. For each task, mark the zone in common or the rule. T6 is three connections and T7, two.
-2. From `agente`, add the hosts in its zone and the destinations of each rule. Repeat with each new host.
+2. From `agente`, add the hosts in its zone and the destinations of each rule. Repeat with each new host. It has to give `pedidos`, only over TCP 443, and `dibujos`, through it. Nobody else.
 3. Next to each rule, list all the pairs it lets through. Each one has to be a task.
 4. See that each one has a reason, an owner and a date no later than May 13, 2028.
+
+If you wrote addresses instead of names, each rule needs its IPv6 counterpart: without it, the task stops working over IPv6.
 
 **Others that meet the conditions too:** one zone per host, with one more rule for T5; `admin` and `copias` in the same zone; `diseno` and `telar` together.
 
@@ -91,7 +96,7 @@ T5 needs no rule: `pedidos` and `dibujos` are in the same zone.
 | `desk -> servers`, TCP 443 and 445 | `ventas` reaches `dibujos` and `diseno` reaches `pedidos`: nobody asks for it |
 | Removing every rule to or from `copias` | It cannot be reached, and there is no new backup either |
 
-**Objective 3 is “achieved”** if you passed the four checks and your tests match your rules.
+**Objective 3 is “achieved”** if you passed the four checks, if the count you wrote is the one your rules give, and if your tests match them too: the two that have to get through are tasks, and the two that have to fail are not allowed by your plan. One of these goes over IPv6.
 
 ## 5. The way out for `agente`
 
@@ -123,13 +128,18 @@ The one most often missed is the last: it is due on the 1st, and the week in sec
 
 **What is still open,** for example: a message convinces the agent to answer a stranger with data from other orders. It goes out through `correo.bufandas.example`, which is allowed. The proxy sees that name, the port and how many bytes went up, and not the text or who it goes to. **A limit:** that the agent’s mail account can only save drafts. Another way is to put a short piece of data in a name and ask the server on `r1` for it, which looks it up outside. That is limited if that server answers only the names on its list.
 
-**Objective 4 is “achieved”** if the list has those five and no more, if the four requests are right and if your limit changes what the host or the account can do.
+**Objective 4 is “achieved”** with these things:
+
+- the list has those five, with their port, and no more, and the only name server is the one on `r1`;
+- about E5, E6 and E7 you said something they show and something they do not, without taking a theft for granted;
+- the four requests are right, with who stops each one;
+- you have a way that is still open, what the proxy sees in that case and a limit that changes what the host or the account can do.
 
 ## 6. How to go on
 
-- **All four objectives “achieved”:** the challenge is complete. Keep your work.
+- **All four objectives “achieved”:** the challenge is complete. In the essential version there are four as well, and objective 1 goes without the advertisement. Keep your work.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you had to copy the solution, close it and write it again another day, without looking.
-- **If an agent told you something else,** look up the line in `salidas.txt` or follow the path in your plan. What is there is what counts.
+- **If an assistant told you something else,** look up the line in `salidas.txt` or follow the path in your plan. What is there is what counts.
 
 **What this does not show:** that a router has those rules loaded. The plan’s count was checked with a program that follows written zones and rules, not on a network.
 

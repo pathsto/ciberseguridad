@@ -1,19 +1,15 @@
 ---
-original: b8451b51d5a7
+original: 1c93cc26c0c9
 ---
 
-# Challenge 2 · Reconstruct what happened from logs in several places and say what is unknown
-
-It covers classes 6 to 10 and can be solved with what you have seen up to class 10.
+At a station that measures a glacier, someone read hundreds of photos one night and afterwards something big went out to the internet. With logs from six places, one of them with the wrong time, you build the timeline, decide what is proved and limit the access that was left open.
 
 **The essential classes are enough.** Classes 7 and 10 help, but they are to go deeper: you do not need them.
 
-At a station that measures a glacier, someone read hundreds of photos one night and afterwards something big went out to the internet. With logs from six places, one of them with the wrong time, you build the timeline, decide what is proved and limit the access that was left open. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
-
-- **Help allowed: documentation.** The class readings and the [sshd(8)](https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html) manual, in the part “AUTHORIZED_KEYS FILE FORMAT”, are fine. The assistant comes in only to validate.
+- **What you download.** A single text file, `registros.txt`: what the router, the two sensors and the servers wrote down that night. The end of “The case” says what each section has and translates its notes, which are in Spanish. It contains no results: you can open it from the start.
+- **Help allowed: documentation.** The class readings and the [sshd(8)](https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html) manual, in the part “AUTHORIZED_KEYS FILE FORMAT”, are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file, by reading saved logs. You do not need a virtual machine.
-- **How long it takes.** Between two and a half and three hours. It is an estimate: we have not measured it yet. You can stop at the end of any part and there is no limit on attempts.
-- **It blocks nothing.** You can go on to class 11 or to the project even if you have not finished it.
+- **At your own pace.** You can stop at the end of any part and there is no limit on attempts.
 
 ## The case
 
@@ -99,41 +95,40 @@ For the first two, cite the line. For the third, write which fact is missing.
 - Why one more rule on `r1` is not enough to stop what `puente` did.
 - A log you would add to be able to decide statement 4 or 9: what it keeps, for how many days, who reads it and which extra data it does **not** collect.
 
-## What you have to achieve
-
-1. **The times are right.** The correction comes from two pairs and the timeline is in order (parts 1 and 2).
-2. **Each statement is in its place,** with the line that decides it or the fact that is missing (part 3).
-3. **You know what was not seen and you do not claim too much** (part 4).
-4. **The access is limited** to what `dario` needs, and the new log answers a specific question (part 5).
-
 ## What you hand in
 
 A single text with the five parts.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has the times, the timeline, the eleven statements with their reason and how to decide the rest.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. A free one will do. When it asks for your work, paste your five parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”**, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** It follows the same order as this page, and it says what each objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **A time:** find the two lines and do the subtraction again.
+   - **A category:** look in `registros.txt` for the line that proves or contradicts the whole sentence. If there is none, it goes in “not enough”.
+   - **Your paragraph:** mark the sentence that says what is not known.
+   - **Your SSH line:** look up in the manual what each option does.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can get a subtraction wrong, treat something that is only likely as proved or approve too much. Do not believe it without looking:
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each. You decide.
+
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
+
+- **When it asks for your work,** paste your five parts in a single message, without personal data.
+- **For each objective it answers** “achieved” or “not yet”, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can get a subtraction wrong, treat something that is only likely as proved or call something achieved when it is not. Do not believe it without looking:
 
 - **If it disputes a time,** ask for the two lines and do the sum yourself.
-- **If it disputes a category,** ask for the line that proves or contradicts the whole sentence. Look it up in `registros.txt`. If there is none, it goes in “not enough”.
+- **If it disputes a category,** ask for the line that decides it and look it up in `registros.txt`.
 - **If it says your SSH line does not work,** ask which option makes it fail and look it up in the manual.
 - **If it says “achieved” for part 4,** ask for the sentence of yours that says what is not known.
-- If it does not match what the agent said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
-
-### Without an agent
-
-Use [`comparar.en.md`](comparar.en.md). It has the times, the timeline, the eleven statements with their reason and how to decide the rest. It is enough to complete the challenge. Open it once your work is finished.
-
-## When it is complete
-
-You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again.
+- If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
 ## If you get stuck
 
@@ -142,6 +137,6 @@ You decide. It is complete when **all four objectives are “achieved”** and, 
 - **You do not know whose `10.92.1.63` was.** Convert the leases to UTC. Go back to [reading 2 of class 9](../../clases/09-consultas-de-nombres/lectura-2.en.md).
 - **You hesitate between “proven” and “not enough”.** Look for the word in the sentence that no line shows. Go back to [reading 1 of class 10](../../clases/10-trafico-cifrado/lectura-1.en.md).
 - **The SSH line has you going round in circles.** See what each option does and does not do in [reading 3 of class 6](../../clases/06-acceso-remoto/lectura-3.en.md).
-- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open `comparar.en.md` and read only the first part.
+- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open “Compare your solution” and read only the part you are on.
 
 > **Source:** the case and the logs are our own. That ECH encrypts the name of the site and only reveals which provider someone connects to, from §1 of [RFC 9849](https://www.rfc-editor.org/rfc/rfc9849.html#section-1); link only. That a model can present something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2.
