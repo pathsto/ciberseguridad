@@ -46,7 +46,7 @@ Las dos están en inglés. Si no leés inglés, podés usar un traductor.
 - ¿Qué pide **no** hacer con lo que no quedó resaltado?
 - ¿Qué hace con una acción que nadie clasificó?
 
-**ASI09 (13 min).** Abrí [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), descargá el PDF y buscá ASI09, en las páginas 33 a 35. Leé las medidas 4, 6 y 7.
+**ASI09 (13 min).** Abrí [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), descargá el PDF y buscá ASI09, en las páginas 33 a 35 según el número impreso al pie. Leé las medidas 4, 6 y 7.
 
 - Según la 4, ¿quién **no** tiene que escribir el resumen del riesgo?
 - La 6 habla de anotar de dónde viene cada dato. ¿Qué pide hacer con una acción cuyo origen no es confiable?
@@ -118,7 +118,7 @@ El orden de los renglones, los signos y lo demás los elegís vos. Todos los val
    ```
 
    Sin `sh`, por ejemplo en Windows: `py RUTA\tramos\seguridad-agentes\labs\10-una-confirmacion-que-sirve-para-decir-que-no\comprobar.py .`. Cada renglón empieza con `bien` o con `FALLA`, y el que falla dice por qué. Seguí cuando termine en `Todo bien.`
-6. Para cada engaño de la primera tanda, anotá **qué renglón de tu pantalla lo muestra**. Hay uno que no tiene ningún `CAMBIA` y ningún origen ajeno en los datos guardados: ¿cómo se nota?
+6. Para cada engaño de la primera tanda, anotá **qué renglón de tu pantalla lo muestra**. Hay uno en el que ningún renglón dice `CAMBIA` ni `texto ajeno`: ¿cómo se nota?
 
 **Resultado:** las dos pantallas y la salida del verificador.
 

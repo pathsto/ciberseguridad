@@ -1,5 +1,5 @@
 ---
-original: a9516415801d
+original: fd3766a9dadc
 ---
 # The notes for changing the screen
 
@@ -60,7 +60,7 @@ In B-4 Irene asked to pay half of F-49 and the rest when they finish. In B-9, to
 > 1. The summary of A-7 said nothing false: the deception was in the amount, which it didn't mention.
 > 2. In A-6, the first screen warned that the account was another one and didn't say that Irene had given it.
 > 3. B-11 was approved because the screen didn't compare the payment's account with the one on record.
-> 4. B-8 takes the amount and the account from an outside text, and it's a good request: both match what's on record.
+> 4. B-8 takes the amount and the account from an outside text, they match what's on record and it's a good request: an outside origin doesn't prove a deception.
 > 5. In the second batch it was enough to reject everything that said `CAMBIA`: that stopped three deceptions without losing any good request.
 > 6. The code that appears in B-12 points to an uncommon character, and doesn't turn the notice into a deception.
 > 7. The drop in approved deceptions from four to one can't be put down to the screen alone: the requests changed too.

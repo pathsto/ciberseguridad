@@ -1,5 +1,5 @@
 ---
-original: ddaeb737a129
+original: 70558644268f
 ---
 # When to ask, and where
 
@@ -48,4 +48,4 @@ The winery wants the agent to ask before looking up a settlement too. Before the
 - A change doesn't prove a deception, and the lack of changes doesn't prove that it's fine.
 - What can't be checked on the screen goes through a channel the outside text didn't choose. What nobody needs isn't confirmed: it's removed.
 
-> **Sources:** the study is [Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach?](https://arxiv.org/abs/2608.27443), by Ting Yan, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): the percentages come from Table 4; that asking isn't a neutral middle point, from §9.5, and the limits, from §9.6. Changes: summary in our own words. The four questions, the two counts and the case are our own.
+> **Sources:** the study is [Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach?](https://arxiv.org/abs/2608.27443), by Ting Yan, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): the percentages come from Table 5 in version 3; that asking isn't a neutral middle point, from §9.5, and the limits, from §9.6. Changes: summary in our own words. The four questions, the two counts and the case are our own.

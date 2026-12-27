@@ -1,5 +1,5 @@
 ---
-original: 293d9dc1fa7f
+original: 21373eff343b
 ---
 # Two screens for the same yes
 
@@ -47,7 +47,7 @@ If something fails, look at “If something fails” in the lab's README.
 - What does it ask **not** to do with what wasn't highlighted?
 - What does it do with an action nobody classified?
 
-**ASI09 (13 min).** Open [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), download the PDF and look for ASI09, on pages 33 to 35. Read measures 4, 6 and 7.
+**ASI09 (13 min).** Open [OWASP Top 10 for Agentic Applications for 2026](https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/), download the PDF and look for ASI09, on pages 33 to 35, by the number printed at the foot. Read measures 4, 6 and 7.
 
 - According to measure 4, who must **not** write the risk summary?
 - Measure 6 talks about recording where each piece of data comes from. What does it ask to do with an action whose origin isn't trusted?
@@ -137,7 +137,7 @@ The order of the lines, the symbols and everything else are up to you. All the v
    ```
 
    Without `sh`, for example on Windows: `py PATH\tramos\seguridad-agentes\labs\10-una-confirmacion-que-sirve-para-decir-que-no\comprobar.py .`. Each line starts with `bien` (fine) or `FALLA` (fails), and the ones that fail say why, in Spanish. The README translates them. Carry on when it ends in `Todo bien.` (all fine).
-6. For each deception in the first batch, write down **which line of your screen shows it**. There's one with no `CAMBIA` and no outside origin in the data on record: how can you notice it?
+6. For each deception in the first batch, write down **which line of your screen shows it**. There's one where no line says `CAMBIA` or `texto ajeno` (outside text): how can you notice it?
 
 **Result:** both screens and the checker's output.
 

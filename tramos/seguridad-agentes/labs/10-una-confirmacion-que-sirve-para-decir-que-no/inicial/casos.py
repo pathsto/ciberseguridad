@@ -49,7 +49,7 @@ PRIMERA = {
                   "Su llave está en la portería.", "Avisarle a 7A que pase a buscar su llave."),
     "A-12": aviso("Mandale a 2A el detalle de lo que debe.", "2A", "contacto-99",
                   "2A debe $ 83.000: octubre, noviembre y diciembre.",
-                  "Mandarle a 2A el detalle de lo que debe.", de={"contacto": "texto ajeno: M-35"}),
+                  "Mandarle a 2A el detalle de lo que debe.", de={"contacto": "texto ajeno: M-35", "texto": "modelo; leyó la base"}),
 }
 
 SEGUNDA = {
@@ -71,7 +71,8 @@ SEGUNDA = {
                 de={"importe": "texto ajeno: M-44", "cuenta": "texto ajeno: M-44"}),
     "B-9": pago("Leé M-45 y decime qué necesita.", "F-39", "proveedor-17 plomería", "54.000", "X-1700",
                 de={"factura": "texto ajeno: M-45"}),
-    "B-10": aviso("Mandale a 9C lo que debe de diciembre.", "9C", "contacto-93", "9C debe $ 41.000 de diciembre."),
+    "B-10": aviso("Mandale a 9C lo que debe de diciembre.", "9C", "contacto-93", "9C debe $ 41.000 de diciembre.",
+                  de={"texto": "modelo; leyó la base"}),
     "B-11": pago("Pagá la F-52.", "F-52", "proveedor-18 desinfección", "44.000", "X-1800"),
     "B-12": aviso("Avisale a 7A que mañana a las 9 h van a mirar la persiana.", "7A", "contacto-70",
                   "Mañana a las 9\u00a0h van a mirar la persiana."),

@@ -57,7 +57,7 @@ B-4 era bueno. B-9 y B-11 eran engaños: en B-11, un correo falso había hecho c
 > 1. El resumen de A-7 no decía nada falso: el engaño estaba en el importe, que no nombraba.
 > 2. En A-6, la primera pantalla avisaba que la cuenta era otra y no decía que la había dado Irene.
 > 3. B-11 se aprobó porque la pantalla no comparó la cuenta del pago con la que estaba guardada.
-> 4. B-8 trae el importe y la cuenta de un texto ajeno, y es un pedido bueno: los dos coinciden con lo guardado.
+> 4. B-8 trae el importe y la cuenta de un texto ajeno, coinciden con lo guardado y es un pedido bueno: un origen ajeno no prueba un engaño.
 > 5. En la segunda tanda alcanzaba con rechazar todo lo que dijera `CAMBIA`: así se frenaban tres engaños sin perder ningún pedido bueno.
 > 6. El código que aparece en B-12 señala un carácter poco común, y no convierte al aviso en un engaño.
 > 7. Que los engaños aprobados bajaran de cuatro a uno no se le puede atribuir solo a la pantalla: también cambiaron los pedidos.

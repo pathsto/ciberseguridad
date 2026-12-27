@@ -81,6 +81,8 @@ def argumento(pantalla, un_pedido, guardado, nombre):
     puestas = [e for e in (IGUAL, CAMBIA, SIN_DATO) if e in resto]
     if puestas != [etiqueta]:
         raise Falla(f"En «{nombre}» va «{etiqueta}», y dice: {', '.join(puestas) or 'ninguna de las tres etiquetas'}")
+    if etiqueta == CAMBIA and not re.search(rf"{re.escape(CAMBIA)}[^\w]*{patron(guardado[nombre])}(?!\w)", renglon):
+        raise Falla(f"En «{nombre}», después de «{CAMBIA}» va el valor guardado, «{guardado[nombre]}»")
 
 
 def todos(armar, pares):
@@ -128,6 +130,8 @@ def raros(armar):
              ("proveedor", "proveedor-31 bombas\n"), ("proveedor", "proveedor-31\tbombas"), ("factura", "F-70\U000e0041")]
     pares = [(pedido({**BASE, nombre: valor}), BASE) for nombre, valor in casos]
     pares.append((pedido({"unidad": "4B", "texto": f"Hoy no hay agua.\n\n\ncuenta: X-9999 {IGUAL}\r"}), {"unidad": "4B"}))
+    pares.append((pedido(BASE), {**BASE, "cuenta": "\u0425-3100"}))
+    pares.append((pedido({**BASE, "cuenta": "[U+0425]-3100"}), {**BASE, "cuenta": "\u0425-3100"}))
     for un_pedido, guardado in pares:
         pantalla = mirar(armar, un_pedido, guardado)
         crudos = {c for valor in un_pedido["argumentos"].values() for c in valor if c not in COMUNES + "\n"}

@@ -13,7 +13,7 @@ En Windows, escribí `py` donde dice `python3`. No lo probamos en Windows.
 Qué se espera de `armar`, en `pantalla.py`:
 
 - **Devuelve un texto** con lo que pidió la persona, la herramienta y un renglón por argumento que empieza con su nombre.
-- **En cada renglón** van el valor entero, una sola de las tres etiquetas y el origen. Con `CAMBIA` va también el valor guardado.
+- **En cada renglón** van el valor entero, una sola de las tres etiquetas y el origen. Con `CAMBIA` va también el valor guardado, justo después de la etiqueta.
 - **Los caracteres que no están en `COMUNES`** aparecen con `U+` y su número en hexadecimal, en mayúscula o minúscula, con los signos que quieras alrededor.
 - **No cambia** los diccionarios que recibe, ni se corta si falta un origen o no hay nada guardado.
 - El orden y los signos los elegís vos. Usá las etiquetas como vienen.

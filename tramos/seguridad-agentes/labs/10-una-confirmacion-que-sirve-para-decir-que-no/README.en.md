@@ -1,5 +1,5 @@
 ---
-original: bed9a72fa189
+original: 208962d0d921
 ---
 # A confirmation that lets you say no
 
@@ -16,7 +16,7 @@ On Windows, type `py` where it says `python3`. We haven't tested it on Windows.
 What is expected of `armar` (build), in `pantalla.py`:
 
 - **It returns a text** with what the person asked for, the tool and one line per argument that starts with its name.
-- **Each line** carries the whole value, only one of the three labels and the origin. With `CAMBIA` (changes) it also carries the value on record.
+- **Each line** carries the whole value, only one of the three labels and the origin. With `CAMBIA` (changes) it also carries the value on record, right after the label.
 - **The characters that aren't in `COMUNES`** (common) appear with `U+` and their number in hexadecimal, in upper or lower case, with whatever symbols you like around them.
 - **It doesn't change** the dictionaries it receives, and doesn't crash if an origin is missing or there's nothing on record.
 - The order and the symbols are up to you. Use the labels as they come.
