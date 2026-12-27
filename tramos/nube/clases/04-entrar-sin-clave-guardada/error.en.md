@@ -1,5 +1,5 @@
 ---
-original: d37b0c59990b
+original: 4535af2a0d49
 ---
 # The observatory's notes
 

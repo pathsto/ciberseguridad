@@ -26,7 +26,7 @@ Caso ficticio. Un club de astronomía revisó cómo entran sus programas a la nu
 >
 > 1. Quien copie la credencial que «fotos» tiene en un momento dado la puede usar, a lo sumo, durante seis horas.
 > 2. Un pull request de `sitio` no recibe el rol «web», aunque su token esté bien firmado y sea de ese mismo repositorio.
-> 3. Si el club le cambia el nombre a la organización, «publicar» va a seguir entrando, porque el repositorio es el mismo.
+> 3. Si el club le cambia el nombre a la organización, «publicar» sigue entrando, porque el repositorio es el mismo.
 > 4. De los tres programas, «cúpula» es el único que todavía necesita una clave larga.
 > 5. Entre el 7 y el 10 de mayo, alguien con una copia de la clave A podía guardar mediciones.
 > 6. Entre el 7 y el 10 de mayo, si algo fallaba, el club podía volver a la clave A sin crear otra.
