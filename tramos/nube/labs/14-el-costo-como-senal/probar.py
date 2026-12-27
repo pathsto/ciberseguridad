@@ -87,6 +87,7 @@ PARTES = {
         "siempre el servicio": (cambiar(AVISOS, (UNO, 'return fila["servicio"]')), "varias columnas"),
         "con mayor o igual": (cambiar(AVISOS, (DOS, "return hoy >= median(semana) + MARGEN")), "más de 6"),
         "con promedio": (cambiar(AVISOS, (DOS, "return hoy > sum(semana) / 7 + MARGEN")), "mediana y no el promedio"),
+        "el del medio sin ordenar": (cambiar(AVISOS, (DOS, "return hoy > semana[3] + MARGEN")), "mediana y no el promedio"),
         "avisa también las bajas": (cambiar(AVISOS, (DOS, "return abs(hoy - median(semana)) > MARGEN")), "más de 6"),
         "saltea los días sin renglón": (cambiar(AVISOS, (TRES, "return [sumas[nombre, fecha] for fecha in fechas if (nombre, fecha) in sumas]")), "cuenta 0"),
         "se corta sin renglón": (cambiar(AVISOS, (TRES, "return [sumas[nombre, fecha] for fecha in fechas]")), "cuenta 0"),

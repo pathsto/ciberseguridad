@@ -1,5 +1,5 @@
 ---
-original: 2e4886a1a0a8
+original: ecce750cc507
 ---
 # Cost as a signal
 
@@ -20,7 +20,7 @@ What is expected:
 - **`subas.json`**: four rises, in any order. `desde` is the date of the first alert, like this: `2027-03-01`. In `estado` you put `"closed"` or `"open"`; `"cerrada"` and `"abierta"` are valid too. In `renglones` go the lines that explain that rise. A closed one has to include the line that says what was done and how much, and you can add the ones that announce it or end it.
 - **`agente.py`**: `TOPE` is a whole number between 14 and 100. `atender` returns `("lista", calls)` or `("cortada", calls)`, and never calls the model more than `TOPE` times.
 
-Each line of the checker starts with `bien` (fine) or with `FALLA` (fail), and the one that fails says what to look at. It doesn't review your explanations, your sums or your predictions.
+Each line of the checker starts with `bien` (fine) or with `FALLA` (fail), and the one that fails says what to look at. It doesn't review your explanations, your sums or your predictions. Nor whether you wrote the number instead of `TOPE`.
 
 **What was cut down.** A real bill has many more columns, discounts, and costs that are corrected later. The rule of seven days and 6 credits is simple on purpose: it doesn't know about weekends or ends of month, and it doesn't alert on drops. The cap in `agente.py` counts the calls of one task, not those of the whole day.
 

@@ -74,7 +74,7 @@ def mirar_avisos(carpeta):
             (serie(plano + [0]), ["servicio"], set())],
          "COMPLETAR 2: justo 6 no avisa, 7 sí, y una baja tampoco avisa"),
         ("usa la mediana y no el promedio", [
-            (serie([12, 40, 11, 13, 12, 11, 12, 20]), ["servicio"], {(dia(7), "riego")}),
+            (serie([12, 11, 12, 40, 12, 13, 11, 20]), ["servicio"], {(dia(7), "riego")}),
             (serie([4, 5, 30, 28, 31, 29, 30, 34]), ["servicio"], set())],
          "COMPLETAR 2: median(semana) da el gasto del medio"),
         ("compara con los siete días anteriores", [

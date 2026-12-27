@@ -6,7 +6,7 @@ Caso ficticio. Una pista de patinaje sobre hielo tiene en la nube su venta de en
 
 > - **F1.** La regla: por cada servicio se compara el gasto del día con la mediana de los siete días anteriores, y avisa si la pasa por más de 6 créditos. Un día sin renglón cuenta 0. El gasto de cada día llega al día siguiente a las 14:00.
 > - **F2.** `almacenamiento`, días 1 a 7: 8, 9, 8, 30, 8, 9, 8.
-> - **F3.** `maquinas`: 20 créditos cada día, del 1 al 9. Desde el día 10, 28 cada día, hasta hoy.
+> - **F3.** `maquinas`: 20 créditos cada día, del 1 al 9. Desde el día 10, 28 cada día, hasta hoy. Todo está en una sola región, y nadie usa etiquetas.
 > - **F4.** El registro de cambios se escribe a mano. Tiene un solo renglón: «Día 10. Prendo una máquina más para vender entradas. Cuesta 8 créditos por día».
 > - **F5.** `base-datos`: ningún renglón hasta el día 15. Desde el día 16, 7 créditos cada día.
 > - **F6.** Hay un presupuesto de 1.500 créditos por mes, de solo avisos.

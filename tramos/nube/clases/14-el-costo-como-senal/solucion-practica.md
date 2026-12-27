@@ -12,7 +12,7 @@ Cinco columnas: `fecha`, `servicio`, `region`, `etiqueta` y `gasto`. El 1 de mar
 2. Sí. Recomienda estar preparados para ese aviso, atenderlo y dejarlo anotado, así nadie más lo investiga de nuevo.
 3. Nada: siguen andando y cobrándose. Ese presupuesto manda avisos, y no corta.
 4. Porque hay gastos que se informan con demora.
-5. Por ejemplo, minar criptomonedas se vería en `maquinas`. Mandar mensajes haría aparecer un servicio que la Red no usa. Vale cualquier par, con su motivo.
+5. Por ejemplo, minar criptomonedas se vería en `maquinas`. Mandar mensajes haría aparecer un servicio que no está en `gastos.csv`. Vale cualquier par, con su motivo.
 
 ## 3. Una semana, a mano
 

@@ -1,5 +1,5 @@
 ---
-original: 54c3e6a7a857
+original: 858ab13272f4
 ---
 # Solution: sixty days, four rises and a cap
 
@@ -15,7 +15,7 @@ Five columns: `fecha`, `servicio`, `region`, `etiqueta` and `gasto`. On March 1 
 2. Yes. It recommends being prepared for that alert, dealing with it and documenting it, so that nobody else investigates it again.
 3. Nothing: they go on running and being charged. That budget sends alerts, and doesn't cut off.
 4. Because some costs are reported late.
-5. For example, mining cryptocurrency would be seen in `maquinas`. Sending messages would make a service appear that the Network doesn't use. Any pair is valid, with its reason.
+5. For example, mining cryptocurrency would be seen in `maquinas`. Sending messages would make a service appear that isn't in `gastos.csv`. Any pair is valid, with its reason.
 
 ## 3. One week, by hand
 

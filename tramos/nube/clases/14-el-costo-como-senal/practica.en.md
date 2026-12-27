@@ -1,5 +1,5 @@
 ---
-original: 3134115b2386
+original: 041e3920913a
 ---
 # Sixty days, four rises and a cap
 
@@ -200,7 +200,7 @@ On paper, with the outputs at hand.
 
 On paper and **with no help**. Fictional case.
 
-A toy library, a place that lends games, looks at these ten days of costs. Each day counts what was used that day:
+A toy library, a place that lends games, looks at these ten days of costs. Everything is in a single region, and it doesn't use tags. Each day counts what was used that day:
 
 | Day | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

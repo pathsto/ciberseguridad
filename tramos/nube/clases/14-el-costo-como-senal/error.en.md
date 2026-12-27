@@ -1,5 +1,5 @@
 ---
-original: 2e8eab31f7b1
+original: cef10e77090b
 ---
 # The ice rink's notes
 
@@ -9,7 +9,7 @@ Fictional case. An ice-skating rink has its ticket sales and its files in the cl
 
 > - **F1.** The rule: for each service, the day's cost is compared with the median of the previous seven days, and it alerts if it is above it by more than 6 credits. A day with no row counts as 0. Each day's cost arrives the next day at 14:00.
 > - **F2.** `almacenamiento` (storage), days 1 to 7: 8, 9, 8, 30, 8, 9, 8.
-> - **F3.** `maquinas` (machines): 20 credits every day, from 1 to 9. From day 10, 28 every day, until today.
+> - **F3.** `maquinas` (machines): 20 credits every day, from 1 to 9. From day 10, 28 every day, until today. Everything is in a single region, and nobody uses tags.
 > - **F4.** The change log is written by hand. It has a single line: “Day 10. I'm turning on one more machine to sell tickets. It costs 8 credits a day”.
 > - **F5.** `base-datos` (database): no rows until day 15. From day 16, 7 credits every day.
 > - **F6.** There is a budget of 1,500 credits a month, alerts only.

@@ -195,7 +195,7 @@ En papel, con las salidas a mano.
 
 En papel y **sin ayuda**. Caso ficticio.
 
-Una ludoteca, un lugar que presta juegos, mira estos diez días de gastos. Cada día cuenta lo que se usó ese día:
+Una ludoteca, un lugar que presta juegos, mira estos diez días de gastos. Todo está en una sola región, y no usa etiquetas. Cada día cuenta lo que se usó ese día:
 
 | Día | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |

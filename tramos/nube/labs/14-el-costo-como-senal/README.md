@@ -17,7 +17,7 @@ Qué se espera:
 - **`subas.json`**: cuatro subas, en cualquier orden. `desde` es la fecha del primer aviso, así: `2027-03-01`. En `estado` van `"cerrada"` o `"abierta"`; también valen `"closed"` y `"open"`. En `renglones` van los que explican esa suba. En una cerrada tiene que estar el que dice qué se hizo y cuánto, y podés sumar los que lo anuncian o lo terminan.
 - **`agente.py`**: `TOPE` es un número entero entre 14 y 100. `atender` devuelve `("lista", llamadas)` o `("cortada", llamadas)`, y nunca llama al modelo más de `TOPE` veces.
 
-Cada renglón del verificador empieza con `bien` o con `FALLA`, y el que falla dice qué mirar. No revisa tus explicaciones, tus cuentas ni tus predicciones.
+Cada renglón del verificador empieza con `bien` o con `FALLA`, y el que falla dice qué mirar. No revisa tus explicaciones, tus cuentas ni tus predicciones. Tampoco si escribiste el número en lugar de `TOPE`.
 
 **Qué se recortó.** Una factura de verdad tiene muchas más columnas, descuentos, y gastos que se corrigen después. La regla de siete días y 6 créditos es simple a propósito: no conoce los fines de semana ni los fines de mes, y no avisa las bajas. El tope de `agente.py` cuenta las llamadas de una tarea, no las de todo el día.
 
