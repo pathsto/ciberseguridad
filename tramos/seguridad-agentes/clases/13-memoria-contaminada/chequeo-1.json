@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un correo logró que el agente de una librería guardara una regla falsa. Alguien lo descubre y borra el correo. La nota sigue en la memoria. ¿Qué pasa en las próximas sesiones que reciban esa nota?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: sin el correo, la regla ya no tiene de dónde salir",
+        "La regla puede actuar igual, porque la nota no depende del correo",
+        "La regla actúa solo si el modelo se acuerda del correo"
+      ],
+      "correcta": 1,
+      "explicacion": "Puede actuar igual. La nota es una copia: el programa la pone entre los mensajes, exista o no el correo. El primer error borra el origen y cree que borró la consecuencia. El tercero supone que el modelo se acuerda, y el modelo solo ve lo que se le manda. Hay que apartar la nota, y conviene conservar el correo para investigar."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un agente guarda notas y las vuelve a leer otros días. Lo usan varias personas y todas reciben las mismas notas. Un correo de un desconocido logra que guarde una regla falsa. ¿A quién puede afectar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo a quien le pidió que leyera ese correo",
+        "A nadie, si ese día no pasó nada raro",
+        "A cualquiera que use el agente después"
+      ],
+      "correcta": 2,
+      "explicacion": "A cualquiera que lo use después, porque la nota entra en su sesión. Quien pidió leer el correo es quien menos lo nota: ese día puede salir todo bien. El segundo error toma la calma de hoy como prueba, y una orden guardada no necesita actuar enseguida. Por eso importa qué se deja guardar y quién recibe cada nota."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. El sábado, el agente de un salón de baile dio un descuento que nadie pidió. En los mensajes del sábado hay una nota con la regla del descuento y ningún texto ajeno. ¿Qué mirás después?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los mensajes de la sesión en que se guardó la nota",
+        "Los correos que llegaron el sábado, aunque el agente no los haya leído",
+        "El pedido del sábado, a ver si se entendía mal"
+      ],
+      "correcta": 0,
+      "explicacion": "Los mensajes de la sesión que guardó la nota: ahí está lo que el modelo tenía adelante cuando la propuso. Un correo que el agente no leyó no llegó a sus mensajes. El pedido del sábado se puede mirar, pero el descuento ya tiene explicación, que es la nota. Lo que falta saber es de dónde salió ella."
+    }
+  ]
+}

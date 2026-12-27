@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un taller de vidrio tiene cuatro notas. V-1 y V-2 no salieron de ninguna. V-3 se hizo con V-1 y V-2. V-4 se hizo con V-2. La contaminada es V-1. ¿Cuáles van a cuarentena?",
+      "tipo": "opcion",
+      "opciones": [
+        "V-1, V-2, V-3 y V-4",
+        "V-1 y V-3",
+        "V-1, V-2 y V-3"
+      ],
+      "correcta": 1,
+      "explicacion": "V-1 y V-3. Se sigue hacia adelante desde la mala, y con V-1 se hizo solo V-3. V-2 ayudó a hacer V-3 y no salió de V-1: compartir una hija no la contamina. V-4 sale de V-2, que es sana. Estar conectadas no alcanza, importa en qué sentido. Aislar de más también tiene un costo: se dejan de usar notas buenas."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un puerto deportivo encuentra una regla falsa en la memoria de su agente. Alguien dice: «El MAC de esa nota es válido, así que nadie de afuera tuvo que ver». La clave la tiene solo el programa que guarda. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: sin la clave, nadie de afuera podía lograr esa nota",
+        "Que el MAC tiene que estar mal calculado, porque la regla es falsa",
+        "Que el MAC dice que no cambió después de guardarse, y pudo entrar falsa"
+      ],
+      "correcta": 2,
+      "explicacion": "Que pudo entrar falsa. El programa calculó el MAC sobre lo que le pidieron guardar. Quien mandó un correo con la regla no necesitó la clave: consiguió que el agente pidiera guardarla. El segundo error espera que el MAC detecte mentiras. Sirve para otra cosa: notar si alguien cambia el archivo por afuera del programa."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En un vivero de peces, la función siguió de qué se hizo cada nota y apartó cuatro. Otra nota, que no anota de qué salió, repite la regla falsa con otras palabras. ¿Qué dice eso de la función?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hizo su trabajo con lo anotado, y esa nota hay que buscarla de otra forma",
+        "Que tiene un error, porque tenía que encontrar también esa nota",
+        "Que esa nota es original y sana, porque no salió de ninguna"
+      ],
+      "correcta": 0,
+      "explicacion": "Que hizo su trabajo con lo que estaba anotado. Sigue un campo, y ese campo está vacío. El segundo error le pide que adivine. El tercero es el más peligroso: vacío puede querer decir que es original o que nadie anotó de qué salió. Leer las que quedan ayuda a encontrarla, y anotar las madres cada vez que se arma un resumen evita la próxima."
+    }
+  ]
+}

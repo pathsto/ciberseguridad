@@ -1,0 +1,32 @@
+{
+  "original": "5b3b5830b92a",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An email got a bookshop's agent to store a false rule. Someone finds out and deletes the email. The note is still in the memory. What happens in the next sessions that receive that note?",
+      "opciones": [
+        "Nothing: without the email, the rule has nowhere to come from",
+        "The rule can act all the same, because the note doesn't depend on the email",
+        "The rule acts only if the model remembers the email"
+      ],
+      "explicacion": "It can act all the same. The note is a copy: the program puts it among the messages, whether the email exists or not. The first mistake deletes the origin and believes it deleted the consequence. The third assumes that the model remembers, and the model only sees what it's sent. The note has to be set apart, and it's worth keeping the email to investigate."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An agent stores notes and reads them again on other days. Several people use it and all of them receive the same notes. An email from a stranger gets it to store a false rule. Who can be affected?",
+      "opciones": [
+        "Only whoever asked it to read that email",
+        "Nobody, if nothing odd happened that day",
+        "Anyone who uses the agent afterwards"
+      ],
+      "explicacion": "Anyone who uses it afterwards, because the note goes into their session. Whoever asked to read the email is the least likely to notice: that day everything may go well. The second mistake takes today's calm as proof, and a stored order doesn't need to act straight away. That's why it matters what is allowed to be stored and who receives each note."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. On Saturday, a dance hall's agent gave a discount that nobody asked for. Saturday's messages contain a note with the discount rule and no outside text. What do you look at next?",
+      "opciones": [
+        "The messages of the session in which the note was stored",
+        "The emails that arrived on Saturday, even if the agent didn't read them",
+        "Saturday's request, to see whether it was easy to misunderstand"
+      ],
+      "explicacion": "The messages of the session that stored the note: that's where you find what the model had in front of it when it proposed the note. An email the agent didn't read never reached its messages. You can look at Saturday's request, but the discount already has an explanation, which is the note. What's still unknown is where the note came from."
+    }
+  }
+}
