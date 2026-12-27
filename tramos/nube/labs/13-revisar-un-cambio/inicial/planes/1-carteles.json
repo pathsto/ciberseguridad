@@ -1,0 +1,44 @@
+{
+  "format_version": "1.0",
+  "resource_changes": [
+    {
+      "address": "nube_deposito.catalogo",
+      "mode": "managed",
+      "type": "nube_deposito",
+      "name": "catalogo",
+      "change": {
+        "actions": ["no-op"],
+        "before": {
+          "id": "dep-12",
+          "nombre": "calafate-catalogo",
+          "publico": true,
+          "etiquetas": { "sistema": "catalogo" }
+        },
+        "after": {
+          "id": "dep-12",
+          "nombre": "calafate-catalogo",
+          "publico": true,
+          "etiquetas": { "sistema": "catalogo" }
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "nube_deposito.carteles",
+      "mode": "managed",
+      "type": "nube_deposito",
+      "name": "carteles",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": {
+          "nombre": "calafate-carteles",
+          "publico": true,
+          "etiquetas": { "sistema": "cine" }
+        },
+        "after_unknown": { "id": true }
+      }
+    }
+  ],
+  "timestamp": "2027-05-03T10:05:00Z"
+}

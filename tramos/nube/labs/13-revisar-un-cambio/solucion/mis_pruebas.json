@@ -1,0 +1,74 @@
+[
+  {
+    "regla": "almacenamiento",
+    "espero": "frena",
+    "type": "nube_deposito",
+    "actions": ["create"],
+    "after": { "nombre": "calafate-afiches", "publico": true }
+  },
+  {
+    "regla": "almacenamiento",
+    "espero": "pasa",
+    "type": "nube_deposito",
+    "actions": ["create"],
+    "after": { "nombre": "calafate-afiches", "publico": false }
+  },
+  {
+    "regla": "puerto",
+    "espero": "frena",
+    "type": "nube_regla_entrada",
+    "actions": ["create"],
+    "after": { "puerto_desde": 20, "puerto_hasta": 30, "origen": "0.0.0.0/0" }
+  },
+  {
+    "regla": "puerto",
+    "espero": "pasa",
+    "type": "nube_regla_entrada",
+    "actions": ["create"],
+    "after": { "puerto_desde": 20, "puerto_hasta": 30, "origen": "203.0.113.10/32" }
+  },
+  {
+    "regla": "puerto",
+    "espero": "no se puede saber todavía",
+    "type": "nube_regla_entrada",
+    "actions": ["create"],
+    "after": { "puerto_desde": 20, "puerto_hasta": 30 },
+    "after_unknown": { "origen": true }
+  },
+  {
+    "regla": "comodin",
+    "espero": "frena",
+    "type": "nube_politica",
+    "actions": ["update"],
+    "after": {
+      "identidad": "taller",
+      "acciones": ["leer"],
+      "sobre": ["calafate-*/*"]
+    }
+  },
+  {
+    "regla": "comodin",
+    "espero": "pasa",
+    "type": "nube_politica",
+    "actions": ["update"],
+    "after": {
+      "identidad": "taller",
+      "acciones": ["leer"],
+      "sobre": ["calafate-copias/*"]
+    }
+  },
+  {
+    "regla": "borrado",
+    "espero": "frena",
+    "type": "nube_base",
+    "actions": ["create", "delete"],
+    "after": { "nombre": "socios" }
+  },
+  {
+    "regla": "borrado",
+    "espero": "pasa",
+    "type": "nube_base",
+    "actions": ["update"],
+    "after": { "nombre": "socios" }
+  }
+]

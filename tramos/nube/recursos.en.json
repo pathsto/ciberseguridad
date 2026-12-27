@@ -1,5 +1,5 @@
 {
-  "original": "735d4a4eac83",
+  "original": "e1a4b6979524",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -364,6 +364,18 @@
     "opentofu-estado": {
       "titulo": "OpenTofu: Sensitive Data in State",
       "por_que": "Class 13. Read: the page. It asks you to treat the state file as sensitive data. Link only."
+    },
+    "opentofu-renombrar": {
+      "titulo": "OpenTofu: Refactoring",
+      "por_que": "Class 13. Read: the start and “moved Block Syntax”. Renaming a resource deletes the old one and creates another, unless it is recorded with `moved`. Link only."
+    },
+    "opentofu-que-es-estado": {
+      "titulo": "OpenTofu: State",
+      "por_que": "Class 13. Read: the start and “Inspection and Modification”. It says what the state keeps, where, and what forgetting a resource is. Link only."
+    },
+    "opentofu-mostrar": {
+      "titulo": "OpenTofu: Command: show",
+      "por_que": "Class 13. Read: the start and the options. It warns that the JSON shows sensitive values in plain text. Link only."
     },
     "finops-anomalias": {
       "titulo": "FinOps Framework: Anomaly Management",

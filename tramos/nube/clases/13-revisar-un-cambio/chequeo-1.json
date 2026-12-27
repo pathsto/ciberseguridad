@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una pista de patinaje, un plan trae `nube_base.turnos` con `actions: [\"create\", \"delete\"]`. Nada más en el plan ni en los archivos menciona los datos. Lo aplican. ¿Qué queda en la base que usa la pista?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los turnos de antes, porque la nueva se creó primero",
+        "Nada de lo que había: la nueva empieza vacía",
+        "Los turnos de antes, hasta que alguien borre la vieja a mano"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada de lo que había. Es un reemplazo: aparece una base nueva, vacía, y se borra la otra. El error más probable es el primero. El orden evita quedarse un rato sin base, y no copia los datos. El tercero olvida que el borrado ya está en la lista: nadie tiene que hacerlo a mano."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. El lunes revisaste el plan de una tintorería, y estaba bien. El miércoles otra persona aplicó un cambio suyo en la misma nube. Hoy es jueves y te piden aplicar el tuyo. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo aplico: lo revisé y mis archivos no cambiaron",
+        "Leo el cambio del miércoles y, si no toca lo mío, aplico el plan del lunes",
+        "Pido un plan nuevo y lo leo antes de aplicar"
+      ],
+      "correcta": 2,
+      "explicacion": "Un plan nuevo. El del lunes comparó con lo que había el lunes. Los archivos no cambiaron, y lo que hay sí. El segundo parece más cuidadoso, y te deja a vos adivinar si un cambio afecta al otro. Eso lo contesta el plan, que vuelve a mirar todo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En el plan de una cooperadora escolar, `nube_deposito.fotos` figura con `[\"forget\"]`. ¿Qué pasa con las fotos cuando se aplica?",
+      "tipo": "opcion",
+      "opciones": [
+        "Siguen ahí, y OpenTofu deja de ocuparse del depósito",
+        "Se borran junto con el depósito",
+        "Se borran, y el depósito queda vacío"
+      ],
+      "correcta": 0,
+      "explicacion": "Siguen ahí. Olvidar es sacarlo del estado: en la nube no se toca. El error más probable es el segundo, leerlo como un borrado. Tiene otro riesgo: desde ese día ningún plan avisa si alguien cambia ese depósito, y sigue existiendo y costando."
+    }
+  ]
+}

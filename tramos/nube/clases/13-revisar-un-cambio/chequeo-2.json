@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Con las cuatro decisiones de la lectura, una herrería manda un plan con un solo cambio: crear un depósito. `publico` es `false`, el nombre está en `after`, y en `after_unknown` dice `{ \"id\": true }`. ¿Qué contesta el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pasa",
+        "No se puede saber todavía",
+        "Frena, porque no tiene excepción"
+      ],
+      "correcta": 0,
+      "explicacion": "Pasa. Lo que falta es el `id`, y ninguna decisión depende de él. El error más probable es el segundo: ver algo en `after_unknown` y frenar ahí. Casi todo recurso nuevo trae un `id` sin saber. La excepción solo hace falta si el depósito es público."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un taller de cerámica quiere que su programa «hornos» lea dos depósitos: `taller-ejemplo-piezas` y `taller-ejemplo-precios`. ¿Cuál de estas políticas cumple D3 y le deja hacer su trabajo?",
+      "tipo": "opcion",
+      "opciones": [
+        "`leer` sobre `taller-ejemplo-*/*`",
+        "`leer` sobre `taller-ejemplo-piezas/*` y `taller-ejemplo-precios/*`",
+        "`leer*` sobre `taller-ejemplo-piezas/*` y `taller-ejemplo-precios/*`"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: nombra los dos depósitos y la acción, y deja el `*` adentro de cada uno. El error más probable es la primera, que es más corta y hoy quizá da lo mismo: el `*` está en el nombre, y va a alcanzar a todo depósito nuevo que empiece así. La tercera lo tiene en la acción."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una regla contesta «no se puede saber todavía» sobre el origen de un puerto 22. ¿Cómo sigue la persona que lo mira?",
+      "tipo": "opcion",
+      "opciones": [
+        "Aplica el plan y mira qué origen quedó",
+        "Le pregunta a quien lo hizo si el origen es seguro",
+        "Busca en los archivos de dónde va a salir ese origen"
+      ],
+      "correcta": 2,
+      "explicacion": "En los archivos. Si dicen que sale de una sola dirección, D2 se cumple con cualquier número. Aplicar para enterarse deja el puerto abierto antes de decidir. Preguntar puede ayudar, y la respuesta es otro resumen: lo que vale es lo que está escrito."
+    }
+  ]
+}

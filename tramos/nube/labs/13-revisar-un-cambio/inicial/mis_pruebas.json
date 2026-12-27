@@ -1,0 +1,16 @@
+[
+  {
+    "regla": "almacenamiento",
+    "espero": "frena",
+    "type": "nube_deposito",
+    "actions": ["create"],
+    "after": { "nombre": "calafate-afiches", "publico": true }
+  },
+  {
+    "regla": "almacenamiento",
+    "espero": "pasa",
+    "type": "nube_deposito",
+    "actions": ["create"],
+    "after": { "nombre": "calafate-afiches", "publico": false }
+  }
+]

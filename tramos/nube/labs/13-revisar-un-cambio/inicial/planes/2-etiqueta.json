@@ -1,0 +1,94 @@
+{
+  "format_version": "1.0",
+  "resource_changes": [
+    {
+      "address": "nube_deposito.catalogo",
+      "mode": "managed",
+      "type": "nube_deposito",
+      "name": "catalogo",
+      "change": {
+        "actions": ["no-op"],
+        "before": {
+          "id": "dep-12",
+          "nombre": "calafate-catalogo",
+          "publico": true,
+          "etiquetas": { "sistema": "catalogo" }
+        },
+        "after": {
+          "id": "dep-12",
+          "nombre": "calafate-catalogo",
+          "publico": true,
+          "etiquetas": { "sistema": "catalogo" }
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "nube_deposito.copias",
+      "mode": "managed",
+      "type": "nube_deposito",
+      "name": "copias",
+      "change": {
+        "actions": ["update"],
+        "before": {
+          "id": "dep-13",
+          "nombre": "calafate-copias",
+          "publico": false,
+          "etiquetas": { "sistema": "copias" }
+        },
+        "after": {
+          "id": "dep-13",
+          "nombre": "calafate-copias",
+          "publico": false,
+          "etiquetas": { "sistema": "copias", "area": "prestamos" }
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "nube_politica.asistente",
+      "mode": "managed",
+      "type": "nube_politica",
+      "name": "asistente",
+      "change": {
+        "actions": ["update"],
+        "before": {
+          "id": "pol-32",
+          "identidad": "asistente",
+          "acciones": ["leer"],
+          "sobre": ["calafate-catalogo/*"]
+        },
+        "after": {
+          "id": "pol-32",
+          "identidad": "asistente",
+          "acciones": ["leer"],
+          "sobre": ["calafate-*/*"]
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "nube_politica.publicador",
+      "mode": "managed",
+      "type": "nube_politica",
+      "name": "publicador",
+      "change": {
+        "actions": ["no-op"],
+        "before": {
+          "id": "pol-31",
+          "identidad": "publicador",
+          "acciones": ["leer", "guardar"],
+          "sobre": ["calafate-catalogo/*"]
+        },
+        "after": {
+          "id": "pol-31",
+          "identidad": "publicador",
+          "acciones": ["leer", "guardar"],
+          "sobre": ["calafate-catalogo/*"]
+        },
+        "after_unknown": {}
+      }
+    }
+  ],
+  "timestamp": "2027-05-03T10:40:00Z"
+}
