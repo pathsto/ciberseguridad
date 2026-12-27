@@ -1,0 +1,32 @@
+{
+  "original": "666865fb70ea",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a hat shop, at 9:10, Nélida noted: “Suspend Fabio. It was surely Fabio, I know what Fabio is like”. At 11:00, a log shows that the orders were deleted from Fabio's account. What do you say about the 9:10 decision?",
+      "opciones": [
+        "It was good: the log confirmed it",
+        "At that time it had nothing to rest on",
+        "The log has to be added to it as evidence"
+      ],
+      "explicacion": "It had nothing to rest on. It is judged with what there was at 9:10, and that was an opinion. The log came two hours later: adding it to the old entry would make people believe it was already known. It goes in a new entry. Besides, it speaks of the account, not of who used it."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At a petrol station, entry 3 of the log says: “Medium level. It isn't known whether they read data”. Two hours later it is confirmed that the customer list was copied, and that makes the level high. What do you do?",
+      "opciones": [
+        "Change “medium” to “high” in entry 3",
+        "Leave entry 3 and put the high level in the final summary",
+        "Add an entry that raises the level and corrects entry 3"
+      ],
+      "explicacion": "Add an entry. Entry 3 was right with what was known, and it explains why nobody else was told in those two hours. Changing it erases that explanation. Leaving it for the end means that whoever reads the log this afternoon goes on working with the old level."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At a brewery they stop work until tomorrow, and someone else will carry on. With which of these three notes can that person carry on without calling anyone?",
+      "opciones": [
+        "`original.img`, SHA-256 `4c1e…09af`. `auth.log` is still to be read from the 3rd on",
+        "The disk was copied properly and is kept in the usual place",
+        "We have already seen nearly all the logs. Only the one with the logins is missing"
+      ],
+      "explicacion": "The first. It says which file it is, how to check that it hasn't changed and where to pick up. “The usual place” is known to whoever wrote it. “Nearly all” doesn't say which, so tomorrow you have to start again."
+    }
+  }
+}

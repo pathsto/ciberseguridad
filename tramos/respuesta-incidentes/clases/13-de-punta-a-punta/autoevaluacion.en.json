@@ -1,0 +1,55 @@
+{
+  "original": "46168c99cce7",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a park, someone outside is deleting one sale per minute on the merry-go-round's computer, and there was no backup today. The connection can be seen now. Nadia suggests saving all the memory, which takes 40 minutes. Noting down the connection takes one. What is best?",
+      "opciones": [
+        "Save the memory and then isolate",
+        "Note down the connection and isolate",
+        "Turn it off and copy the disk"
+      ],
+      "explicacion": "Note down and isolate. The minute costs one sale and keeps what cutting off takes away. The 40 minutes cost 40 sales that don't come back. Turning it off stops it too, but takes the connection away without noting it. The memory can be looked at after isolating, if the machine is still on."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a carnival troupe, Irene's password for the ticket panel was stolen, and there is a foreign session open. With the password, another session can be opened at any moment. In what order is it closed?",
+      "opciones": [
+        "Close the sessions and then change the password",
+        "Change the password and then close the sessions",
+        "Change the password, and the sessions close by themselves"
+      ],
+      "explicacion": "First the password. The foreign session seems more urgent because it is open now. But if you close it while the old password is alive, they open another. The third is true in some systems and not in others: you check it, you don't assume it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a perfume shop, the hash of the original disk is the same as ever. The one of your copy has changed since yesterday, and nobody noted why. Your timeline came from that copy. What do you do?",
+      "opciones": [
+        "Note the new hash and go on with that copy",
+        "Discard the disk, because it no longer proves anything",
+        "Copy the original again and repeat the readings"
+      ],
+      "explicacion": "Copy again and repeat. The original hasn't changed, so nothing was lost: your copy changed. Going on with it leaves you not knowing which part of the timeline comes from the disk and which from the change. Note it too: which hash came out, when and what was done."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a ham radio club, a machine had a connection open for three hours with an unknown address. The member list was on it. No record is left of what went over it. What goes in the case file?",
+      "opciones": [
+        "There was a connection for three hours. What went out isn't known",
+        "They copied the list: they had three hours and it was there",
+        "Nothing went out: no record shows it"
+      ],
+      "explicacion": "The first. The other two fill the same gap, one in each direction. The second goes from “they could” to “they did”. The third takes the lack of a record as proof that it didn't happen. What to do about the people on the list is decided knowing that it isn't known."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a party supplies shop they declared an incident of medium level at 10:00, by a row of their table that applies. At 10:40, the owner asks to raise it to high out of worry. There is nothing new, and no row for high applies. What does whoever leads do?",
+      "opciones": [
+        "Leaves it, and notes the request and what would raise it",
+        "Raises it, because when in doubt the higher one is best",
+        "Leaves it, and goes on without noting a request that changes nothing"
+      ],
+      "explicacion": "Leaves it and notes it. The level goes up because of facts. The second option uses a rule that exists, but it is for when you don't know which row applies, and here it is known. Not noting it means that in an hour it is argued again. Writing what would raise it gives the owner an answer."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. At a fishing cooperative it is 6:20 UTC. A program nobody put there runs as root on `muelle` (dock), with a connection open to an outside address. An agent publishes the day's prices at 6:45, and yesterday it published one nobody had entered. Abel asks for three things: restore last night's backup right now, change the password of `muelle` from `muelle` itself, and open at 7:00. Zoe authorizes cutting off whatever is needed. (1) Write your first four steps, in order, with the reason for each. (2) What is missing before each thing Abel asks for? (3) At midday the login record arrives. It starts at 4:00, and the program has been running since 2:10. What do you write about the entry point, and what would make you change it?",
+      "respuesta_modelo": "(1) I declare: there is a root program nobody put there, and I lead. I note the process and the connection of `muelle`, which are lost when it is cut off. I cut off or isolate `muelle`, with Zoe's authorization. I pause the agent before 6:45, keeping its memory and its log. Pausing the agent earlier is valid too: what matters is that it is before 6:45 and that the connection is noted before cutting it. Then, copy the disk. (2) Restoring: it isn't known yet since when there is altered data, or whether last night's backup is from before. Changing the password: do it from a clean machine, because whoever has root on `muelle` can read the new one. Opening: the entry point has to be closed and it has to be decided whether to reinstall; meanwhile, work goes on paper. (3) “It isn't known how they got in: the record starts at 4:00, and at 2:10 there was already a trace”. Every possible entry point is closed. Another record from that night, for example from another machine, showing a login before 2:10 would change it.",
+      "explicacion": "Three frequent mistakes: doing what Abel asks because it is the most pressing, cutting off without noting the connection, and writing in (3) a likely entry point as if it were proven. Mark in your answer which line supports each step. If in one of them you wrote “just in case”, the reason is missing."
+    }
+  }
+}

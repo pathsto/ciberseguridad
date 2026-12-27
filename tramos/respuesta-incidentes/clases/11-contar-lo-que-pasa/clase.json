@@ -1,0 +1,146 @@
+{
+  "id": "respuesta-incidentes/11",
+  "titulo": "Contar lo que pasa mientras pasa",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Saber qué es una cuenta y una contraseña, y abrir una terminal para entrar en una carpeta y correr un programa de Python que ya está escrito.",
+    "Leer una bitácora de incidente: hechos, decisiones, acciones y preguntas, con su hora, como en la clase 1 de este tramo. Acá viene hecha, y se recuerda en pocas frases.",
+    "Es una clase para profundizar: ninguna otra la exige."
+  ],
+  "entender": [
+    "Por qué «todavía no encontramos nada» y «no hay datos afectados» no dicen lo mismo.",
+    "Por qué se puede prometer la hora del próximo aviso, y no la del regreso.",
+    "Por qué un chat puede estar en duda junto con el correo."
+  ],
+  "construir": {
+    "que": "Nueve avisos de un mismo incidente, para tres grupos en tres momentos, con la entrada de la bitácora que sostiene cada frase; y un aviso ajeno, reparado.",
+    "comprobar": "Un script revisa que cada cita exista y no sea posterior a la hora del aviso. Después leé cada frase al lado de lo que cita: una cita que existe puede no decir eso. Para probarlo, citá la entrada 20 en un aviso de las 12:30 UTC: tiene que avisarte que a esa hora nadie la tenía."
+  },
+  "objetivos": [
+    "Escribir un aviso breve donde cada frase sale de algo ya anotado o dice que todavía no se sabe.",
+    "Adaptar los mismos hechos a quien trabaja, a quien decide y a quien usa el servicio, con algo que cada uno pueda hacer.",
+    "Elegir por dónde se avisa cuando el correo está en duda, y qué detalle no se publica con la entrada abierta.",
+    "Corregir de frente algo que se dijo y no era cierto, sin borrar el aviso anterior.",
+    "Encontrar en un aviso ajeno la causa supuesta, la promesa, la frase sin evidencia y lo que falta."
+  ],
+  "minutos": 290,
+  "bibliografia": [
+    {
+      "ref": "ncsc-comunicar",
+      "grupo": "base",
+      "para_que": "En inglés. El principio 2: adaptar el mensaje a cada grupo, no decir algo que después haya que retirar y no especular. Del 1, los canales de reemplazo. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, RS.CO-02, en las páginas 30 y 31, y RC.CO-04, en la 35. Qué conviene tener decidido sobre los avisos y qué se explica al recuperarse. También la parte 1."
+    },
+    {
+      "ref": "csf-es",
+      "grupo": "base",
+      "para_que": "En español, RS.CO-02 y RC.CO-04: los mismos resultados que leés en inglés, sin las recomendaciones."
+    },
+    {
+      "ref": "biblioteca-britanica",
+      "grupo": "base",
+      "para_que": "En inglés, «Initial response», en la página 12. Cómo avisó una biblioteca real con la página caída, y sin dar detalles que ayudaran a quienes la atacaron."
+    },
+    {
+      "ref": "guardia-seguridad",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «External Communication» y «Communicating During an Incident». Para comparar: esta empresa espera a tener todo validado antes de avisar al público. ¿Qué se gana y qué se pierde con esperar?"
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Las cajas del jueves (8 min)",
+      "texto": "Caso ficticio. A las 9:00, en una empresa de mudanzas, se dan cuenta de que alguien entró al programa donde están las direcciones y las fechas de cada mudanza. A las 9:20 preguntan qué pasa tres personas: quien maneja el camión, la dueña y alguien que se muda hoy. No se sabe si copiaron algo. El correo de la empresa se abre con la misma contraseña que ese programa. ¿Qué le dirías a cada una, en dos o tres frases? ¿Por dónde? ¿Qué no dirías? Y si a las 12:00 descubrís que algo que dijiste no era cierto, ¿qué harías? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que se sabe a esa hora (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Se puede decir? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "A quién, por dónde y qué no (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Llega, y a quién más? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Corregir de frente (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya se dijo (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Nueve avisos (175 min)",
+      "archivo": "practica.md",
+      "lab": "labs/11-contar-lo-que-pasa",
+      "verifica": "labs/11-contar-lo-que-pasa/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "Nueve frases con cita (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Las citas existen todas. Leé la entrada entera: su tipo, sus dos horas y hasta dónde llega lo que dice."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

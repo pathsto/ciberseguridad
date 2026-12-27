@@ -1,0 +1,73 @@
+{
+  "original": "d8659a752c94",
+  "titulo": "Integrating review: an incident from end to end",
+  "saber_antes": [
+    "Classes 1 to 8 of this stage, or being able to do the same: declare and write down, collect traces, contain, copy a disk, build a timeline, change credentials, undo what an agent did and restore a database.",
+    "The optional parts of the practice use classes 9, 11 and 12. They can be skipped.",
+    "It adds no topics to the stage assessment: it brings together the ones you have already seen."
+  ],
+  "entender": [
+    "Why the step that seems most urgent often needs another one first.",
+    "Why a decision is judged with what was known when it was made, and not with what was found out later.",
+    "Why being right without evidence isn't the same as having found it."
+  ],
+  "construir": {
+    "que": "The case file of a complete incident: log, timeline, credentials plan, correction of what an agent did, repaired configuration, restored database and conditions for opening.",
+    "comprobar": "A script tests the hash, the access, the agent and the database. Then you open the saved answer and compare it with your case file, which can no longer be changed. To see that the script detects a mistake, remove from `plan.txt` the line that revokes `ssh-tareas`: it has to say that this credential still opens."
+  },
+  "objetivos": [
+    "Choose the next step by what is happening, what is lost by waiting and what that step needs to have been done.",
+    "Declare with little information and correct the level, the hypotheses and the decisions when something new arrives, without erasing what came before.",
+    "Support each decision with what was known at that time, and leave a log with which work can carry on another day.",
+    "Take an incident from the first message to the conditions for opening, without a list of steps.",
+    "Compare yourself with an answer and separate what was found, what slipped past, what was claimed without evidence and what couldn't be known."
+  ],
+  "bibliografia": {
+    "nist-incidentes": {
+      "para_que": "The RS and RC sections of the table, on pages 26 to 35. This time they are reread for what they say about order. They are read in part 1 of the practice."
+    },
+    "csf-es": {
+      "para_que": "In Spanish, the same outcomes without the recommendations: RESPONDER and RECUPERAR, on pages 29 to 31 of the PDF. If you read in English you don't need it: the table quotes the outcomes."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The seven o'clock outing (8 min)",
+      "texto": "Fictional case. At a kayak club it is 6:30. An outing leaves at 7:00. On the bookings computer there is a program nobody put there, connected to an outside address. Two people are listed at a time they didn't ask for. The agent that confirms bookings by email sends the next batch at 6:45. Dolores suggests: “We restore last night's backup, change the password and set off”. What would you do first, second and third? What would you not do yet? What would you note down, and where? Answer without looking anything up and explain why. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (6 min)"
+    },
+    "lectura": {
+      "titulo": "What comes now? (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What goes before? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What was known at that time (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What did it rest on? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Compare yourself with the answer (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Where do you count it? (5 min)"
+    },
+    "practica": {
+      "titulo": "A whole incident (240 min)"
+    },
+    "error": {
+      "titulo": "Omar's closing report (20 min)",
+      "pista": "Three things to separate in each statement: what the output shows, what time that information came in, and what the writer added to fill a gap."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (18 min)"
+    }
+  }
+}

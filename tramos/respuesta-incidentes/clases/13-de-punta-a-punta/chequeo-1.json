@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una tapicería son las 15:10. El agente que manda presupuestos pone precios diez veces más bajos, y la próxima tanda sale a las 15:30. Pausarlo no borra su memoria ni su registro, y cualquiera puede hacerlo. ¿Qué hacés primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Restaurar la lista de precios de ayer",
+        "Pausar al agente",
+        "Averiguar quién cambió los precios"
+      ],
+      "correcta": 1,
+      "explicacion": "Pausarlo. A las 15:30 sale otra tanda, y lo enviado no vuelve. Además no cuesta nada: no se pierde ningún rastro. Restaurar parece arreglar el problema, pero todavía no se sabe si el error está en la lista. Averiguar quién fue puede esperar; las 15:30, no."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una pescadería, alguien entró a `balanza` con una clave que todavía sirve. Ya sacaron todo lo que había dejado. En `balanza` se lee el token del servicio de pedidos, y crearon uno nuevo. ¿Qué va antes de ponerlo ahí?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anular la clave con la que entraron",
+        "Avisar a los clientes del cambio",
+        "Borrar del archivo el token viejo"
+      ],
+      "correcta": 0,
+      "explicacion": "Anular la clave. Si sigue sirviendo, quien entró vuelve y lee el token nuevo: habría que cambiarlo otra vez. Borrar el viejo del archivo no lo anula ni cierra la entrada. Lo que hay que preguntar de cada paso es qué necesita que ya esté hecho."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una joyería, `vitrina` quedó aislada y apagada. Antes se anotaron sus procesos y sus conexiones. Rubén no quiere copiar el disco hasta saber por dónde entraron. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: sin la entrada no se sabe qué copiar",
+        "Que conviene encenderla y buscar la entrada ahí",
+        "Que se copia ahora: la entrada se busca en la copia"
+      ],
+      "correcta": 2,
+      "explicacion": "Se copia ahora. Se copia el disco entero, así que no hace falta saber qué buscar. Y la línea de tiempo, que puede mostrar la entrada, sale de esa copia. Rubén puso los pasos al revés. Encenderla escribe en el disco que se quiere estudiar."
+    }
+  ]
+}

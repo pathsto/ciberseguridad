@@ -1,0 +1,32 @@
+{
+  "original": "01e64d89a89e",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Someone got into the computer of a health food shop on 5 May. The latest backup of the database is from the 8th. It opens, and the check gives `ok`. What is still to be looked at before restoring it?",
+      "opciones": [
+        "Whether its data matches something kept outside",
+        "Whether it weighs the same as the backup from the 5th",
+        "Nothing: the check has already passed it"
+      ],
+      "explicacion": "Its data. `ok` says the database is well formed, not that a price is true. If someone changed something on the 6th, the backup from the 8th brings it along. The third option is the most common mistake. The weight changes every day with the sales. Today you will choose among four backups."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a greengrocer's, the agent that handles orders finishes its task and writes: “I sent no emails”. Its log has a step `enviar_correo` (send email), allowed and with result `ok`. What do you note down as a fact?",
+      "opciones": [
+        "That it sent no emails, according to the agent",
+        "That it has to be asked again",
+        "That an email went out, according to the log"
+      ],
+      "explicacion": "That an email went out. The log keeps what the program did; the final message is a text the agent wrote about itself. The first option quotes its source properly and picks the weaker one. Asking again gives another text, not another proof."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a wine shop, one log says `2027-05-05T23:40:00-03:00` and another, `2027-05-06T02:38:00Z`. Both clocks are right. What happened first?",
+      "opciones": [
+        "What says 23:40",
+        "What says 02:38",
+        "Something is missing to know"
+      ],
+      "explicacion": "What says 02:38. 23:40 in UTC−3 is 02:40 on the 6th in UTC: two minutes later. If you don't turn both into UTC, it looks as if there were three hours in between, and the other way round. Today the logs are in the radio's time, and the messages are in UTC."
+    }
+  }
+}

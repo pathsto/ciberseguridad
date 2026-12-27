@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una sombrerería, a las 9:10, Nélida anotó: «Suspender a Fabio. Seguro fue Fabio, ya sé cómo es». A las 11:00, un registro muestra que desde la cuenta de Fabio se borraron los pedidos. ¿Qué se dice de la decisión de las 9:10?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que era buena: el registro la confirmó",
+        "Que a esa hora no tenía en qué apoyarse",
+        "Que hay que ponerle el registro como evidencia"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no tenía en qué apoyarse. Se la juzga con lo que había a las 9:10, y ahí había una opinión. El registro llegó dos horas después: agregárselo a la entrada vieja haría creer que ya se sabía. Va en una entrada nueva. Además habla de la cuenta, no de quién la usó."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una estación de servicio, la entrada 3 de la bitácora dice: «Nivel medio. No se sabe si leyeron datos». Dos horas después se comprueba que copiaron la lista de clientes, y con eso el nivel es alto. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiar «medio» por «alto» en la entrada 3",
+        "Dejar la 3 y poner el nivel alto en el resumen final",
+        "Agregar una entrada que sube el nivel y corrige la 3"
+      ],
+      "correcta": 2,
+      "explicacion": "Agregar una entrada. La 3 estaba bien con lo que se sabía, y explica por qué en esas dos horas no se avisó a nadie más. Cambiarla borra esa explicación. Dejarlo para el final hace que quien lea la bitácora esta tarde siga trabajando con el nivel viejo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una cervecería cortan el trabajo hasta mañana, y va a seguir otra persona. ¿Con cuál de estas tres anotaciones puede seguir sin llamar a nadie?",
+      "tipo": "opcion",
+      "opciones": [
+        "`original.img`, SHA-256 `4c1e…09af`. Falta leer `auth.log` desde el día 3",
+        "El disco se copió bien y quedó guardado en el lugar de siempre",
+        "Ya vimos casi todos los registros. Falta solamente el de los accesos"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Dice qué archivo es, cómo comprobar que no cambió y por dónde seguir. «El lugar de siempre» lo conoce quien lo escribió. «Casi todos» no dice cuáles, así que mañana hay que empezar de nuevo."
+    }
+  ]
+}
