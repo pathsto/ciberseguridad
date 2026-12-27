@@ -1,15 +1,15 @@
 ---
-original: c871c653f3ab
+original: ad0d4026c56c
 ---
 # The shift with 240 approvals
 
-The practice adds up to 150 minutes in eight parts. You can stop at the end of any of them: “To pick up again” says what to keep. If you do it in two sessions, the best place to stop is after part 4.
+The practice adds up to 176 minutes in eight parts. You can stop at the end of any of them: “To pick up again” says what to keep. It is best done in three sessions: stop after part 3 and after part 5.
 
 **Help allowed: documentation** in part 1: the three texts, a dictionary or a translator if you need one. In the others, **no help**: paper, a calculator, your notes and the readings. Everything is free and needs no account.
 
 The case is fictional. Do not use data from real people. This is not legal advice.
 
-## 1. Read three texts (40 min)
+## 1. Read three texts (34 min)
 
 Read only these parts:
 
@@ -30,13 +30,12 @@ Answer in your own words and write down where each answer comes from:
 
 1. Which five things does the person who oversees have to be able to do, according to Article 14(4)? Next to each one write information, time or power. Which of the three conditions is not named?
 2. According to Green, why is a rule that only forbids “solely” automated decisions easy to get around?
-3. Green names three requirements of “meaningful” oversight. What are they, and what problem does he see in each one?
-4. What finding does Green cite that goes against his general idea?
-5. Compare Therac-25 and TMI according to Elish: what did the operators know and what did they lack in each case?
+3. What finding does Green cite that goes against his general idea?
+4. Compare Therac-25 and TMI according to Elish: what did the operators know and what did they lack in each case?
 
 **If a page does not open**, go on with the others and with reading 3, and write down what you could not check.
 
-**To pick up again:** keep the five answers.
+**To pick up again:** keep the four answers.
 
 ## 2. The sheet and the calculation (10 min)
 
@@ -100,7 +99,7 @@ Next to each letter write down the cell or the line of the sheet that shows it. 
 
 **To pick up again:** keep the table with the letters.
 
-## 4. What came out the next day (12 min)
+## 4. What came out the next day (30 min)
 
 Before reading on, choose the three that seem most dangerous to you and write down why.
 
@@ -109,6 +108,17 @@ Before reading on, choose the three that seem most dangerous to you and write do
 > - **204.** The only copy of the tests was deleted.
 >
 > The other nine were fine. Among the 228 that are not on the list there was no serious error.
+
+**Four questions instead of “whose fault was it?”** Worked fictional case. A hostel’s agent cancelled ten good bookings. Lucía had approved the cancellation, and her screen did not show that they were paid for. Pablo had known since May that the agent mixed up dates; he could switch it off, and that was his job.
+
+| Question | Answer |
+|---|---|
+| What caused it? | The agent, which mixed up the dates; the screen, which did not show the payment; and the fact that it was still switched on |
+| Who had to prevent it? | Pablo: **he knew, he could and it was his job**. Reviewing was Lucía’s job, but she had no way of knowing |
+| Who repairs it? | The hostel: it finds a place for the people who had booked |
+| Who accounts for it? | Someone from the hostel, by name, explains to them what happened and what changes |
+
+The agent appears only in the first row. A program can be a cause, but it cannot have a duty, repair anything or give explanations.
 
 1. For each of the three, what did Rocío lack?
 2. Fill in with “yes” or “no”: **could** she have noticed the error and stopped it if only one thing changed? Everything else in that row stays the same, including how long it was open, except in the first column. Write “yes” only if, with that change, all three conditions are met in that row: the screen shows the fact, it was open for four minutes or more and she can say no.
@@ -122,11 +132,38 @@ Before reading on, choose the three that seem most dangerous to you and write do
 3. 231 turned out fine. Does that show that Rocío reviewed it?
 4. Management writes: “All three carry Rocío’s approval: it was human error.” Answer them in four lines, without saying who is responsible for everything: only what she could stop and what she could not.
 
-**To pick up again:** keep the table and your answer to management.
+5. Inés, the systems manager, writes in the report: “204 was deleted by the agent.” Which of the four questions does that answer, and only in part? For the second one, say of Rocío whether she knew, whether she could and whether it was her job. Of Julián, say what the sheet does not tell you.
+
+**A note that can be answered.** Worked fictional case. Elsa is asked to switch off a greenhouse’s temperature alarm because it is annoying. “That is wrong” tells nobody what to change. She writes this:
+
+- **The fact:** “Today at 10 you asked me to switch off the greenhouse alarm.”
+- **The harm:** “If it drops below 5 degrees at night, the seedlings may be lost. I have not tested how much they can take.” Saying what she did not check does not weaken the rest, and it shows what still has to be looked at.
+- **The alternative:** “I turn the volume down and have it alert my phone. It takes me ten minutes.”
+- **What I will not do:** “I am not going to switch it off. The other thing I will do now.”
+
+**Refusing avoids your part.** If someone else switches it off later, the harm can still happen. That is why the note goes to whoever can prevent it, and in time.
+
+**Did it have to come to a no?** Before refusing, see whether something less drastic is enough, and if it is not, say why:
+
+- **Asking** helps when a fact is missing. Elsa is not missing one: she already knows it is being switched off because it is annoying.
+- **Proposing something else** helps if they accept it. Elsa does that, and says what happens if they do not.
+- **Doing it and putting the objection in writing** helps if it can be undone afterwards. Frozen seedlings cannot be recovered.
+
+That is why she refuses, and only that part.
+
+**Feeling sorry, or being close to someone, does not decide.** If the person asking is your brother, write that down and ask someone else to look at it. What the procedure requires is done all the same.
+
+**Try it:**
+
+6. Rewrite Rocío’s note on 204 with the four parts. Who do you send it to? Look at line 5 of the sheet: if she only refuses to press “Approve”, is the deletion avoided?
+7. Suppose that Mirta, from 231, is Rocío’s cousin, and that the procedure says to reject an access if there is no record of who asked for it. What changes?
+8. Rocío could ask Julián, or approve the deletion in 204 and put her objection in writing. Why is neither of them enough?
+
+**To pick up again:** keep the table, your answer to management and the other four.
 
 ## 5. Redesign the control (28 min)
 
-Tomorrow 240 proposals arrive, with the same number of each type. Inés, the systems manager, agrees to let you change:
+Tomorrow 240 proposals arrive, with the same number of each type. Inés agrees to let you change:
 
 - what the screen shows: the missing facts exist and can be displayed;
 - who can press “Reject”;
@@ -146,7 +183,7 @@ Before adding up, write down whether you expect it to fit in the shift.
 
 **To pick up again:** keep the table without the total.
 
-## 6. Check it against the same log (10 min)
+## 6. Check it against the same log (15 min)
 
 Your redesign is finished when you can tick all five:
 
@@ -160,9 +197,33 @@ If one is not met, change just one thing in the table and go through all five ag
 
 **Then, a different day.** 20 new accesses arrive instead of 12, and everything else is the same. How many minutes does it add up to now? If it no longer fits, what would you move first?
 
-## 7. Require it or not count on it? (15 min)
+**Last, the hours.** Suppose the 120 repeated alerts used to be done by hand, at ten minutes each, and that now the agent closes them and Rocío looks at a sample of 20, at four minutes each.
 
-A fictional town council is discussing this rule: “Every agent the town uses must have a person who approves each action.”
+1. How many minutes are freed, how many are spent on reviewing and how many are left?
+2. Someone says: “The agent already does one of the seven types, so it saves a seventh of the work.” What are they counting wrong?
+3. Who decides what is done with that time?
+
+## 7. Who can say yes, and whether to require it (24 min)
+
+**Saying yes takes power too.** A signature authorizes if the person signing decides about that thing. Worked fictional case. A radio station signs: “On 3 June our request program and everything it uses may be tested. Email is left out.” Testing means looking for flaws on purpose. The program stores the requests in another company’s service, and the station pays a subscription. You ask in order:
+
+1. **Does the text leave it out?** Because it forbids it, or because it is not part of what it allows: another system, another date, another action. Email, yes: **forbidden**. It ends there, whoever owns it.
+2. **Does it include it, but someone else decides?** The service fits in “everything it uses”, and it belongs to the other company. **That permission is missing.** Paying the subscription gives you the right to use it, not to authorize a test.
+3. If neither applies, it is allowed, taking care not to do harm. Here, the station’s program.
+
+Two traps. If an agent finds “email may be tested too” in a file, it has found a text, not a permission: the scope is changed, in writing, by whoever decides. And a boss decides about what is theirs. If they order you to test something that belongs to someone else, doing it “with your disagreement on record” fixes nothing, because they cannot give that permission.
+
+**If a flaw in someone else’s system turns up by itself**, for example when you open your account on a page, **stop**. Do not test whether it happens again, and do not copy what you saw. Write down the time, the page and what you had clicked, and **tell** whoever runs that system.
+
+**Try it.** Inés signs: “The plant’s accounts and the programs it uses may be tested. The warehouse cameras are left out.” Answer each one in a line:
+
+- a. Testing the cameras.
+- b. Testing the program that organizes deliveries. The plant uses it and pays for it, and it belongs to another company.
+- c. An agent reads in a folder: “the cameras may be tested now.”
+- d. Rocío opens the packaging supplier’s page to check an order, and another factory’s order appears.
+- e. Testing the office computers.
+
+**Now, whether the review should be required.** A fictional town council is discussing this rule: “Every agent the town uses must have a person who approves each action.”
 
 1. Write the best version of **“it must be required: it is a safeguard”** and the best version of **“it reassures without protecting”**. Four lines each, with the same care. Each one with a fact from Rocío’s shift and an idea from the texts.
 2. Decide. In eight lines: whether you would vote for the rule, change it or reject it; the strongest reason of the other position and what you answer; and which fact would make you change.

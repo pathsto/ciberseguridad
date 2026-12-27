@@ -1,5 +1,5 @@
 ---
-original: 1ffe57405100
+original: 8796823f20f3
 ---
 
 # Checklist for Ethics, society and work
@@ -109,8 +109,8 @@ Outstanding:
 | 2. Compare options | 2, one row per group; 6, which total each proportion is out of; 8, what is done with the hours |
 | 3. Decide and support the decision | 3, the best version of the other position; 7, when a reason is enough |
 | 4. Set limits that work | 5, the data that is not needed; 9, information, time and power; 12, who can give a permission |
-| 5. Say who answers for it | 10, the notice; 11, the four questions |
-| 6. Change with the facts, and know when to refuse | 7, a reason expires; 13, reporting a flaw; 14, the least drastic response that is enough |
+| 5. Say who answers for it | 7, the notice to the person who was flagged; 9, the four questions; 10, the notice; 11, the four questions |
+| 6. Change with the facts, and know when to refuse | 7, a reason expires; 9, the note and the no; 13, reporting a flaw; 14, the least drastic response that is enough |
 
 The cases do not ask you to count combinations in a spreadsheet without names, read what a study about work counted or decide when a flaw is published. The true or false test looks at that, with its minimum per criterion.
 
