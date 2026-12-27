@@ -27,77 +27,77 @@ Style, length and fluency earn nothing.
 
 Achieved:
 
-- [ ] I found at least two different faults in the program, and for each one I pointed to the line that causes it or to what is missing.
-- [ ] For each one I said which promise of the case it breaks.
-- [ ] For each one I said what someone would do to take advantage of it, without assuming they guess a key or break the algorithm.
-- [ ] I named one good decision and what it prevents.
+- [ ] I found at least two different faults in the program, and for each one I pointed to the line that causes it or to what is missing. <!-- c01 -->
+- [ ] For each one I said which promise of the case it breaks. <!-- c02 -->
+- [ ] For each one I said what someone would do to take advantage of it, without assuming they guess a key or break the algorithm. <!-- c03 -->
+- [ ] I named one good decision and what it prevents. <!-- c04 -->
 
 Outstanding:
 
-- [ ] I found all the faults that “To compare” names before reading it and before running anything.
+- [ ] I found all the faults that “To compare” names before reading it and before running anything. <!-- c05 -->
 
 ## 2. Write the test that has to fail · essential
 
 Achieved:
 
-- [ ] Before touching the program, I wrote a test for each fault I found, or said which line gives it away and why no result shows it.
-- [ ] Each test has a control that has to pass, and changes a single thing with respect to that control.
-- [ ] I wrote what a well-made program gives and what I thought this one would give.
+- [ ] Before touching the program, I wrote a test for each fault I found, or said which line gives it away and why no result shows it. <!-- c06 -->
+- [ ] Each test has a control that has to pass, and changes a single thing with respect to that control. <!-- c07 -->
+- [ ] I wrote what a well-made program gives and what I thought this one would give. <!-- c08 -->
 
 Outstanding:
 
-- [ ] I named a test that looks useful and that this program already passes, and said why it does not see the fault.
+- [ ] I named a test that looks useful and that this program already passes, and said why it does not see the fault. <!-- c09 -->
 
 ## 3. Fix and check · essential
 
 Achieved:
 
-- [ ] I ran each test before and after the fix, or followed it on paper and wrote “read”, and compared the result with what I had written.
-- [ ] After the fix, my tests give what a well-made program has to give, and the controls still pass.
-- [ ] My fix uses pieces from the library or those that were already there, without inventing an algorithm.
-- [ ] I said something that is not shown even if all the tests pass.
+- [ ] I ran each test before and after the fix, or followed it on paper and wrote “read”, and compared the result with what I had written. <!-- c10 -->
+- [ ] After the fix, my tests give what a well-made program has to give, and the controls still pass. <!-- c11 -->
+- [ ] My fix uses pieces from the library or those that were already there, without inventing an algorithm. <!-- c12 -->
+- [ ] I said something that is not shown even if all the tests pass. <!-- c13 -->
 
 Outstanding:
 
-- [ ] I said whether one fix changes the result of another test or they are independent, and which output tells me.
+- [ ] I said whether one fix changes the result of another test or they are independent, and which output tells me. <!-- c14 -->
 
 ## 4. Choose tools and say what is left unprotected · essential
 
 Achieved:
 
-- [ ] For each request I said what has to be protected and against whom.
-- [ ] For each request I chose a tool, or none, and said who holds each key, if there is one.
-- [ ] In at least one, I said why another known tool is not enough or is not needed.
-- [ ] For each tool I chose, I said something that is left unprotected.
+- [ ] For each request I said what has to be protected and against whom. <!-- c15 -->
+- [ ] For each request I chose a tool, or none, and said who holds each key, if there is one. <!-- c16 -->
+- [ ] In at least one, I said why another known tool is not enough or is not needed. <!-- c17 -->
+- [ ] For each tool I chose, I said something that is left unprotected. <!-- c18 -->
 
 Outstanding:
 
-- [ ] I said which fact of the case, if it were different, would make me choose another tool.
+- [ ] I said which fact of the case, if it were different, would make me choose another tool. <!-- c19 -->
 
 ## 5. Predict what happens with an exposed key or a repeated nonce · essential
 
 Achieved:
 
-- [ ] Before reading “To compare”, I wrote what I expected in each situation the case asks about.
-- [ ] I said where each prediction comes from: who holds which key, or which value was repeated.
-- [ ] With the fact, I said whether I was right and, if not, which assumption was wrong.
-- [ ] I said what is not solved by changing the key or the nonce, or what else has to be done.
+- [ ] Before reading “To compare”, I wrote what I expected in each situation the case asks about. <!-- c20 -->
+- [ ] I said where each prediction comes from: who holds which key, or which value was repeated. <!-- c21 -->
+- [ ] With the fact, I said whether I was right and, if not, which assumption was wrong. <!-- c22 -->
+- [ ] I said what is not solved by changing the key or the nonce, or what else has to be done. <!-- c23 -->
 
 Outstanding:
 
-- [ ] I proposed another test, not in the case, for a doubt that was left open, and said what I expect from it.
+- [ ] I proposed another test, not in the case, for a doubt that was left open, and said what I expect from it. <!-- c24 -->
 
 ## 6. Use ideas from two earlier stages · essential
 
 Achieved:
 
-- [ ] I answered both questions, and both answers are supported by a calculation, a trace or a fact.
-- [ ] I showed the steps of one and the reason for the other: I did not give only the result.
-- [ ] I used one of the two to say something about the case or about the tool behind it.
+- [ ] I answered both questions, and both answers are supported by a calculation, a trace or a fact. <!-- c25 -->
+- [ ] I showed the steps of one and the reason for the other: I did not give only the result. <!-- c26 -->
+- [ ] I used one of the two to say something about the case or about the tool behind it. <!-- c27 -->
 
 Outstanding:
 
-- [ ] In another question of the case I used an idea from an earlier stage that nobody asked me for, and said which one.
+- [ ] In another question of the case I used an idea from an earlier stage that nobody asked me for, and said which one. <!-- c28 -->
 
 ## What to review if a criterion stayed at “not yet”
 

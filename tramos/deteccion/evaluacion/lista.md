@@ -23,77 +23,77 @@ El estilo, el largo y la fluidez no suman.
 
 Logrado:
 
-- [ ] Contesté las tres preguntas con «se puede», «en parte» o «no se puede», y los datos del caso sostienen las tres.
-- [ ] En cada una cité una cuenta de señales o lo que dice la ficha. En la que se puede en parte, dije cuál es la parte.
-- [ ] De cada evento que pide el caso, dije a quién corresponde o por qué queda sin identidad o dudoso, y con qué fila.
+- [ ] Contesté las tres preguntas con «se puede», «en parte» o «no se puede», y los datos del caso sostienen las tres. <!-- c01 -->
+- [ ] En cada una cité una cuenta de señales o lo que dice la ficha. En la que se puede en parte, dije cuál es la parte. <!-- c02 -->
+- [ ] De cada evento que pide el caso, dije a quién corresponde o por qué queda sin identidad o dudoso, y con qué fila. <!-- c03 -->
 
 Destacado:
 
-- [ ] Dije qué registro pediría primero y qué pregunta del caso ayudaría a contestar.
+- [ ] Dije qué registro pediría primero y qué pregunta del caso ayudaría a contestar. <!-- c04 -->
 
 ## 2. Encontrar por qué calló una regla y corregirla · esencial
 
 Logrado:
 
-- [ ] Nombré la parte de la regla que dejó pasar el evento, y la mostré con filas del caso.
-- [ ] Escribí un arreglo que avisa por ese evento y no por los parecidos que están permitidos.
-- [ ] Antes de leer «Para comparar», escribí qué esperaba sobre las filas de hoy y sobre las pruebas nuevas, y por qué.
-- [ ] Con el dato, dije si acerté y, si no, qué suposición falló.
-- [ ] Dije algo que ese dato no demuestra.
+- [ ] Nombré la parte de la regla que dejó pasar el evento, y la mostré con filas del caso. <!-- c05 -->
+- [ ] Escribí un arreglo que avisa por ese evento y no por los parecidos que están permitidos. <!-- c06 -->
+- [ ] Antes de leer «Para comparar», escribí qué esperaba sobre las filas de hoy y sobre las pruebas nuevas, y por qué. <!-- c07 -->
+- [ ] Con el dato, dije si acerté y, si no, qué suposición falló. <!-- c08 -->
+- [ ] Dije algo que ese dato no demuestra. <!-- c09 -->
 
 Destacado:
 
-- [ ] Propuse otra prueba y dije qué error descubriría.
+- [ ] Propuse otra prueba y dije qué error descubriría. <!-- c10 -->
 
 ## 3. Ordenar los casos · esencial
 
 Logrado:
 
-- [ ] Le puse a cada caso el valor de cada factor, con el dato del que sale. El dato que falta quedó a la vista.
-- [ ] Hice las cuentas y el orden sale de ellas, también en el empate y en el caso que explica el calendario, si los hay.
-- [ ] Dije qué cambia y qué no cuando se mueve el peso que pide el caso.
+- [ ] Le puse a cada caso el valor de cada factor, con el dato del que sale. El dato que falta quedó a la vista. <!-- c11 -->
+- [ ] Hice las cuentas y el orden sale de ellas, también en el empate y en el caso que explica el calendario, si los hay. <!-- c12 -->
+- [ ] Dije qué cambia y qué no cuando se mueve el peso que pide el caso. <!-- c13 -->
 
 Destacado:
 
-- [ ] Dije qué dato buscaría primero porque puede cambiar el orden.
+- [ ] Dije qué dato buscaría primero porque puede cambiar el orden. <!-- c14 -->
 
 ## 4. Investigar y armar la línea de tiempo · esencial
 
 Logrado:
 
-- [ ] Escribí al menos tres explicaciones, y a cada una que descarté la contradice una línea o una búsqueda en una fuente completa, que cité.
-- [ ] Corregí las horas con su margen, mostré al menos una cuenta y no perdí la hora marcada.
-- [ ] De cada par que pide el caso, dije si se sabe el orden y por qué.
-- [ ] Cerré con una de las cuatro salidas y dije qué dato me haría cambiarla.
+- [ ] Escribí al menos tres explicaciones, y a cada una que descarté la contradice una línea o una búsqueda en una fuente completa, que cité. <!-- c15 -->
+- [ ] Corregí las horas con su margen, mostré al menos una cuenta y no perdí la hora marcada. <!-- c16 -->
+- [ ] De cada par que pide el caso, dije si se sabe el orden y por qué. <!-- c17 -->
+- [ ] Cerré con una de las cuatro salidas y dije qué dato me haría cambiarla. <!-- c18 -->
 
 Destacado:
 
-- [ ] Dije cuál sería mi próxima consulta y qué daría con cada explicación que queda en pie.
+- [ ] Dije cuál sería mi próxima consulta y qué daría con cada explicación que queda en pie. <!-- c19 -->
 
 ## 5. Separar lo probado y decidir · esencial
 
 Logrado:
 
-- [ ] Clasifiqué las cuatro frases, y ninguna línea del caso desmiente mi clasificación.
-- [ ] Cité la línea en las probadas y en las refutadas. En las compatibles di otra explicación, y en las que no se pueden saber, el registro que falta.
-- [ ] Decidí si se escala con un criterio escrito del caso, y a quién. Si no se escala, dije por qué no se cumple ninguno.
-- [ ] Dije qué hago primero, y contesté si sigue pasando, si está en la lista y si se deshace.
+- [ ] Clasifiqué las cuatro frases, y ninguna línea del caso desmiente mi clasificación. <!-- c20 -->
+- [ ] Cité la línea en las probadas y en las refutadas. En las compatibles di otra explicación, y en las que no se pueden saber, el registro que falta. <!-- c21 -->
+- [ ] Decidí si se escala con un criterio escrito del caso, y a quién. Si no se escala, dije por qué no se cumple ninguno. <!-- c22 -->
+- [ ] Dije qué hago primero, y contesté si sigue pasando, si está en la lista y si se deshace. <!-- c23 -->
 
 Destacado:
 
-- [ ] Escribí qué diría o anotaría: qué necesito de quien atiende y para cuándo o, si no se escala, qué haría reabrir el caso.
+- [ ] Escribí qué diría o anotaría: qué necesito de quien atiende y para cuándo o, si no se escala, qué haría reabrir el caso. <!-- c24 -->
 
 ## 6. Usar ideas de dos tramos anteriores · esencial
 
 Logrado:
 
-- [ ] Contesté la pregunta de Datos y bases de datos con las filas y las cuentas del caso.
-- [ ] Contesté la pregunta de Seguridad de sistemas e identidad con la cuenta, el equipo o el permiso del caso.
-- [ ] Contesté todas las partes de las dos preguntas.
+- [ ] Contesté la pregunta de Datos y bases de datos con las filas y las cuentas del caso. <!-- c25 -->
+- [ ] Contesté la pregunta de Seguridad de sistemas e identidad con la cuenta, el equipo o el permiso del caso. <!-- c26 -->
+- [ ] Contesté todas las partes de las dos preguntas. <!-- c27 -->
 
 Destacado:
 
-- [ ] Conecté una de las dos respuestas con la regla que calló o con la investigación, sin que la pregunta lo pidiera.
+- [ ] Conecté una de las dos respuestas con la regla que calló o con la investigación, sin que la pregunta lo pidiera. <!-- c28 -->
 
 ## Qué repasar si un criterio quedó en «todavía no»
 

@@ -23,76 +23,76 @@ No se suma por estilo, largo ni fluidez.
 
 Logrado:
 
-- [ ] Encontré las tres cosas que se apartaron, cada una con la fila que rompe y la salida que la muestra.
-- [ ] De cada una dije qué podría pasar por eso.
-- [ ] Nombré lo que cambió sin apartarse, y qué parte de la fila lo permite.
-- [ ] Nombré la fila que ninguna salida alcanza a comprobar, y con qué la miraría.
+- [ ] Encontré las tres cosas que se apartaron, cada una con la fila que rompe y la salida que la muestra. <!-- c01 -->
+- [ ] De cada una dije qué podría pasar por eso. <!-- c02 -->
+- [ ] Nombré lo que cambió sin apartarse, y qué parte de la fila lo permite. <!-- c03 -->
+- [ ] Nombré la fila que ninguna salida alcanza a comprobar, y con qué la miraría. <!-- c04 -->
 
 Destacado:
 
-- [ ] Señalé una salida que parece tranquila y dije qué parte del problema no muestra.
+- [ ] Señalé una salida que parece tranquila y dije qué parte del problema no muestra. <!-- c05 -->
 
 ## 2. Reparar, predecir y volver a probar · esencial
 
 Logrado:
 
-- [ ] Escribí un arreglo para cada cosa que se apartó, y ninguno abre algo que la tabla no permite.
-- [ ] Antes de leer «Para comparar», escribí qué esperaba en cada prueba de las dos rondas.
-- [ ] Dije de dónde sale mi predicción: qué se lee en cada ingreso y qué recién al recargar, reiniciar o retirar algo.
-- [ ] Con el dato nuevo, dije si acerté y, si no, qué suposición estaba mal. También dije algo que ese dato no demuestra.
-- [ ] Nombré otra cosa para volver a probar: algo que tiene que andar y algo que tiene que fallar.
+- [ ] Escribí un arreglo para cada cosa que se apartó, y ninguno abre algo que la tabla no permite. <!-- c06 -->
+- [ ] Antes de leer «Para comparar», escribí qué esperaba en cada prueba de las dos rondas. <!-- c07 -->
+- [ ] Dije de dónde sale mi predicción: qué se lee en cada ingreso y qué recién al recargar, reiniciar o retirar algo. <!-- c08 -->
+- [ ] Con el dato nuevo, dije si acerté y, si no, qué suposición estaba mal. También dije algo que ese dato no demuestra. <!-- c09 -->
+- [ ] Nombré otra cosa para volver a probar: algo que tiene que andar y algo que tiene que fallar. <!-- c10 -->
 
 Destacado:
 
-- [ ] Dije cómo volvería atrás si un arreglo sale mal, o en qué orden aplicarlos para no quedarme afuera.
+- [ ] Dije cómo volvería atrás si un arreglo sale mal, o en qué orden aplicarlos para no quedarme afuera. <!-- c11 -->
 
 ## 3. Leer lo que demuestra un registro · esencial
 
 Logrado:
 
-- [ ] Clasifiqué bien las cinco frases.
-- [ ] En las que se demuestran, cité la línea y el campo.
-- [ ] En las que no, dije qué línea las contradice o qué falta para saberlo.
+- [ ] Clasifiqué bien las cinco frases. <!-- c12 -->
+- [ ] En las que se demuestran, cité la línea y el campo. <!-- c13 -->
+- [ ] En las que no, dije qué línea las contradice o qué falta para saberlo. <!-- c14 -->
 
 Destacado:
 
-- [ ] Dije qué registro nuevo haría falta para decidir una de las que no se demuestran, juntando la menor cantidad de datos de personas.
+- [ ] Dije qué registro nuevo haría falta para decidir una de las que no se demuestran, juntando la menor cantidad de datos de personas. <!-- c15 -->
 
 ## 4. Decidir si se acepta un token · esencial
 
 Logrado:
 
-- [ ] Decidí bien los dos.
-- [ ] Nombré el campo que decide el rechazo, y con qué se lo compara.
-- [ ] Dije por qué algo raro del otro no alcanza para rechazarlo.
-- [ ] Dije dos cosas que el token aceptado no dice.
+- [ ] Decidí bien los dos. <!-- c16 -->
+- [ ] Nombré el campo que decide el rechazo, y con qué se lo compara. <!-- c17 -->
+- [ ] Dije por qué algo raro del otro no alcanza para rechazarlo. <!-- c18 -->
+- [ ] Dije dos cosas que el token aceptado no dice. <!-- c19 -->
 
 Destacado:
 
-- [ ] Dije qué cambiaría si quien lo recibe no hiciera esa comprobación, con un ejemplo del caso.
+- [ ] Dije qué cambiaría si quien lo recibe no hiciera esa comprobación, con un ejemplo del caso. <!-- c20 -->
 
 ## 5. Explicar una decisión de permisos · esencial
 
 Logrado:
 
-- [ ] De cada propuesta del caso dije qué consigue y qué no, o qué deja de más.
-- [ ] Mi elección da solo lo que hace falta: dije quién, qué y sobre qué.
-- [ ] Dije una prueba que tiene que pasar y una que tiene que fallar, con la cuenta que las hace.
+- [ ] De cada propuesta del caso dije qué consigue y qué no, o qué deja de más. <!-- c21 -->
+- [ ] Mi elección da solo lo que hace falta: dije quién, qué y sobre qué. <!-- c22 -->
+- [ ] Dije una prueba que tiene que pasar y una que tiene que fallar, con la cuenta que las hace. <!-- c23 -->
 
 Destacado:
 
-- [ ] Dije cuándo habría que volver a mirar ese permiso, o quién responde por él.
+- [ ] Dije cuándo habría que volver a mirar ese permiso, o quién responde por él. <!-- c24 -->
 
 ## 6. Usar ideas de dos tramos anteriores · esencial
 
 Logrado:
 
-- [ ] Contesté la de Arquitectura de computadoras y sistemas operativos, y dije por qué con un dato del caso.
-- [ ] Contesté la de Introducción a la seguridad, y dije por qué con un dato del caso.
+- [ ] Contesté la de Arquitectura de computadoras y sistemas operativos, y dije por qué con un dato del caso. <!-- c25 -->
+- [ ] Contesté la de Introducción a la seguridad, y dije por qué con un dato del caso. <!-- c26 -->
 
 Destacado:
 
-- [ ] Usé una de esas ideas en otra respuesta del mismo caso.
+- [ ] Usé una de esas ideas en otra respuesta del mismo caso. <!-- c27 -->
 
 ## Qué repasar si un criterio quedó en «todavía no»
 

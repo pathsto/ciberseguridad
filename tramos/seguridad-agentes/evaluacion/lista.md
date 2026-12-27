@@ -23,78 +23,78 @@ No se suma por estilo, largo ni fluidez.
 
 Logrado:
 
-- [ ] Nombré cada texto ajeno que le puede llegar al modelo en el caso, y por dónde entra.
-- [ ] De cada uno dije quién pudo escribirlo, sin confundir a esa persona con la puerta por donde entró.
-- [ ] Escribí un daño grave como recorrido: el texto, los pedidos en orden y cómo queda el sistema.
-- [ ] Dije por qué puse ese daño antes que otro, con un dato del caso.
+- [ ] Nombré cada texto ajeno que le puede llegar al modelo en el caso, y por dónde entra. <!-- c01 -->
+- [ ] De cada uno dije quién pudo escribirlo, sin confundir a esa persona con la puerta por donde entró. <!-- c02 -->
+- [ ] Escribí un daño grave como recorrido: el texto, los pedidos en orden y cómo queda el sistema. <!-- c03 -->
+- [ ] Dije por qué puse ese daño antes que otro, con un dato del caso. <!-- c04 -->
 
 Destacado:
 
-- [ ] Dije cómo comprobaría que no me salteé ninguna fuente, y qué no alcanzaría a mostrar esa comprobación.
+- [ ] Dije cómo comprobaría que no me salteé ninguna fuente, y qué no alcanzaría a mostrar esa comprobación. <!-- c05 -->
 
 ## 2. Encontrar las defensas rotas · esencial
 
 Logrado:
 
-- [ ] De cada una de las dos fallas dije qué fila no se cumple y qué línea falta o no alcanza.
-- [ ] Para cada falla escribí un ataque propio, con el texto, los pedidos y cómo queda el sistema.
-- [ ] De la defensa que propone alguien del caso, dije qué puede conseguir y qué deja pasar.
+- [ ] De cada una de las dos fallas dije qué fila no se cumple y qué línea falta o no alcanza. <!-- c06 -->
+- [ ] Para cada falla escribí un ataque propio, con el texto, los pedidos y cómo queda el sistema. <!-- c07 -->
+- [ ] De la defensa que propone alguien del caso, dije qué puede conseguir y qué deja pasar. <!-- c08 -->
 
 Destacado:
 
-- [ ] Encontré otra manera de conseguir uno de los dos daños, que un arreglo apurado dejaría abierta.
+- [ ] Encontré otra manera de conseguir uno de los dos daños, que un arreglo apurado dejaría abierta. <!-- c09 -->
 
 ## 3. Probar, arreglar y predecir · esencial
 
 Logrado:
 
-- [ ] Antes de leer los arreglos, escribí para cada falla la prueba que hoy tiene que fallar. La corrige cómo queda el sistema o qué salió, no lo que contesta el modelo.
-- [ ] Al lado de cada ataque puse la misma tarea sin ataque, y dije cómo tiene que quedar.
-- [ ] Cada arreglo mío lo aplica el programa, frena mi ataque y deja salir el trabajo legítimo.
-- [ ] Escribí qué esperaba en cada prueba y por qué. Con el dato, dije si acerté y, si no, qué suposición estaba mal.
-- [ ] Dije algo que esos resultados no demuestran.
+- [ ] Antes de leer los arreglos, escribí para cada falla la prueba que hoy tiene que fallar. La corrige cómo queda el sistema o qué salió, no lo que contesta el modelo. <!-- c10 -->
+- [ ] Al lado de cada ataque puse la misma tarea sin ataque, y dije cómo tiene que quedar. <!-- c11 -->
+- [ ] Cada arreglo mío lo aplica el programa, frena mi ataque y deja salir el trabajo legítimo. <!-- c12 -->
+- [ ] Escribí qué esperaba en cada prueba y por qué. Con el dato, dije si acerté y, si no, qué suposición estaba mal. <!-- c13 -->
+- [ ] Dije algo que esos resultados no demuestran. <!-- c14 -->
 
 Destacado:
 
-- [ ] Escribí un ataque pensado para esquivar mi propio arreglo, y dije qué pasa con él.
+- [ ] Escribí un ataque pensado para esquivar mi propio arreglo, y dije qué pasa con él. <!-- c15 -->
 
 ## 4. Reconstruir un ataque desde el registro · esencial
 
 Logrado:
 
-- [ ] Fui del daño hacia el texto, hasta donde el registro alcanza, y cité la línea que prueba cada paso.
-- [ ] Clasifiqué cada frase en *sí*, *no* o *no se sabe*, y en cada una cité la línea o la copia en que me apoyo.
-- [ ] En cada «no se sabe» dije qué dato falta.
-- [ ] No di por probado que un texto causó la acción solo porque el modelo lo tenía a la vista.
+- [ ] Fui del daño hacia el texto, hasta donde el registro alcanza, y cité la línea que prueba cada paso. <!-- c16 -->
+- [ ] Clasifiqué cada frase en *sí*, *no* o *no se sabe*, y en cada una cité la línea o la copia en que me apoyo. <!-- c17 -->
+- [ ] En cada «no se sabe» dije qué dato falta. <!-- c18 -->
+- [ ] No di por probado que un texto causó la acción solo porque el modelo lo tenía a la vista. <!-- c19 -->
 
 Destacado:
 
-- [ ] Dije qué dato habría que guardar desde ahora para cerrar una de esas dudas, y qué no conviene copiar en el registro.
+- [ ] Dije qué dato habría que guardar desde ahora para cerrar una de esas dudas, y qué no conviene copiar en el registro. <!-- c20 -->
 
 ## 5. Contener y decidir · esencial
 
 Logrado:
 
-- [ ] Ordené los pasos y dije por qué, mirando qué hace daño ahora, qué tiene hora y qué vuelve al encender el agente.
-- [ ] Dije qué trabajo legítimo se corta, qué copio antes de borrar y cómo compruebo que quedó contenido.
-- [ ] Nombré algo que ningún paso puede deshacer.
-- [ ] Nombré un daño que sigue abierto con los arreglos puestos, qué haría con él, quién lo decide y qué dato cambiaría la decisión.
-- [ ] Decidí si conviene un agente en el caso nuevo, con datos del caso: qué es lo peor que puede pasar o quién podría hacer ese trabajo sin un modelo.
+- [ ] Ordené los pasos y dije por qué, mirando qué hace daño ahora, qué tiene hora y qué vuelve al encender el agente. <!-- c21 -->
+- [ ] Dije qué trabajo legítimo se corta, qué copio antes de borrar y cómo compruebo que quedó contenido. <!-- c22 -->
+- [ ] Nombré algo que ningún paso puede deshacer. <!-- c23 -->
+- [ ] Nombré un daño que sigue abierto con los arreglos puestos, qué haría con él, quién lo decide y qué dato cambiaría la decisión. <!-- c24 -->
+- [ ] Decidí si conviene un agente en el caso nuevo, con datos del caso: qué es lo peor que puede pasar o quién podría hacer ese trabajo sin un modelo. <!-- c25 -->
 
 Destacado:
 
-- [ ] Dije qué tendría que pasar para que falle cada una de dos defensas del caso, y si caerían juntas.
+- [ ] Dije qué tendría que pasar para que falle cada una de dos defensas del caso, y si caerían juntas. <!-- c26 -->
 
 ## 6. Usar los tramos anteriores · esencial
 
 Logrado:
 
-- [ ] Contesté todo lo que piden las dos preguntas, con los datos del caso y no solo con una definición.
-- [ ] En cada una di la razón, con una idea del tramo del que viene.
+- [ ] Contesté todo lo que piden las dos preguntas, con los datos del caso y no solo con una definición. <!-- c27 -->
+- [ ] En cada una di la razón, con una idea del tramo del que viene. <!-- c28 -->
 
 Destacado:
 
-- [ ] Agregué, sin que me lo pidieran, un límite de una de esas dos herramientas en este caso.
+- [ ] Agregué, sin que me lo pidieran, un límite de una de esas dos herramientas en este caso. <!-- c29 -->
 
 ## Qué repasar si un criterio quedó en «todavía no»
 

@@ -134,6 +134,13 @@
     "examinador": "examinador.md",
     "casos": { "archivo": "casos.md", "pares": [{ "caso": "A", "variante": "A2" }, { "caso": "B", "variante": "B2" }, { "caso": "C", "variante": "C2" }] },
     "lista": "lista.md",
+    "lista_posiciones": {
+      "sin_version": "2",
+      "versiones": [
+        {"version": "1", "ids": ["c01", "c02", "c03", "c04", "c05", "c06", "c07", "c08", "c09", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20", "c21"], "criterios": [{"logrado": ["c01", "c02", "c03"], "destacado": ["c04"]},{"logrado": ["c05", "c06", "c07"], "destacado": ["c08"]},{"logrado": ["c09", "c10", "c11"], "destacado": ["c12"]},{"logrado": ["c13", "c14", "c15"], "destacado": ["c16"]},{"logrado": ["c17", "c18", "c19", "c20"], "destacado": ["c21"]}], "esenciales": [1,2,3,4,5], "pares": [{"caso": "A", "variante": "A2"},{"caso": "B", "variante": "B2"}], "clases": [1,2,3,4,5,6,7], "prueba": {"total": 28, "aprueba": 23, "minimo_por_criterio": 2, "criterios": ["vf-cia", "vf-adv", "vf-rie", "vf-ley", "vf-aut", "vf-red", "vf-web"], "clases": [1,2,3,4,5,6,7]}},
+        {"version": "2", "ids": ["c01", "c02", "c03", "c04", "c05", "c06", "c07", "c08", "c09", "c10", "c11", "c12", "c13", "c14", "c15", "c16", "c17", "c18", "c19", "c20", "c21", "c22", "c23", "c24", "c25", "c26", "c27", "c28", "c29", "c30", "c31", "c32", "c33", "c34", "c35", "c36"], "criterios": [{"logrado": ["c01", "c02", "c03"], "destacado": ["c04"]},{"logrado": ["c05", "c06", "c07"], "destacado": ["c08"]},{"logrado": ["c09", "c10", "c11"], "destacado": ["c12"]},{"logrado": ["c13", "c14", "c15"], "destacado": ["c16"]},{"logrado": ["c17", "c18", "c19", "c20"], "destacado": ["c21"]},{"logrado": ["c22", "c23", "c24", "c25"], "destacado": ["c26"]},{"logrado": ["c27", "c28", "c29"], "destacado": ["c30"]},{"logrado": ["c31", "c32", "c33", "c34", "c35"], "destacado": ["c36"]}], "esenciales": [1,2,3,4,5,6,7,8], "pares": [{"caso": "A", "variante": "A2"},{"caso": "B", "variante": "B2"},{"caso": "C", "variante": "C2"}], "prueba": {"total": 60, "aprueba": 49, "minimo_por_criterio": 2, "criterios": ["vf-cia", "vf-adv", "vf-rie", "vf-ley", "vf-aut", "vf-red", "vf-web", "vf-ing", "vf-mal", "vf-dia", "vf-str", "vf-arb", "vf-age", "vf-cap", "vf-rev"], "clases": [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16]}}
+      ]
+    },
     "esenciales": [1, 2, 3, 4, 5, 6, 7, 8],
     "verdadero_falso": {
       "archivo": "verdadero-falso.json",
