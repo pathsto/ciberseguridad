@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una fábrica de velas tiene 400 alertas y 10 son un problema. La forma A acierta 391. La forma B acierta 380 y escaló 19 de más. ¿Cuántos problemas encontró cada una?",
+      "tipo": "opcion",
+      "opciones": [
+        "A encontró más que B, porque tiene 11 aciertos más",
+        "B encontró 9, y A pudo haber encontrado entre 1 y 10",
+        "B encontró 9 y A encontró 1"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. B tuvo 20 errores, 19 de más, así que perdió 1 y encontró 9. A tuvo 9 errores, y no se sabe cuáles: si son todos perdidos, encontró 1; si son todos de más, encontró los 10. El error más probable es el primero. El tercero supone que los 9 errores de A son perdidos, y nadie lo dijo. Antes de elegir hay que pedir ese dato."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un acuario compara a su técnica sola y con un agente en las mismas 150 alertas. Decidieron distinto en 20: con el agente acierta 14 y sola, 6. Las 14 son escaladas de más que se evitaron. Las 6 son problemas en el sistema que controla el oxígeno de los tanques. El criterio decía «ninguno perdido en oxígeno». ¿Qué deciden para las alertas de oxígeno?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las siga decidiendo sola",
+        "Que las decida con el agente, porque 14 es más que 6",
+        "Que las decida con el agente y se compare de nuevo en un mes"
+      ],
+      "correcta": 0,
+      "explicacion": "Sola. Las 6 son justo del tipo del que no aceptaban perder ninguno. El error más probable es el segundo, que cuenta para qué lado hay más diferencias sin mirar qué error es cada una. El tercero deja un mes entero sin cumplir el criterio. En los demás tipos el agente puede convenir."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un camping, cada aviso del portón lleva 4 minutos a mano. Con un agente, el modelo cobra 9 créditos y revisar lleva 1 minuto. El minuto vale 5. Las decisiones salieron iguales, y el total del mes se mira por costo. La persona nueva tarda 3 minutos en revisar. ¿Qué pasa con la elección?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sigue conviniendo el agente, porque 3 minutos es menos que 4",
+        "No cambia, porque las decisiones salieron iguales",
+        "Pasa a convenir a mano: 20 créditos contra 24"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Con 1 minuto, el agente costaba 14 contra 20. Con 3 cuesta 3 × 5 + 9 = 24. Empatan en 2,2 minutos: (20 − 9) ÷ 5. El error más probable es el primero, que se olvida de lo que cobra el modelo. Por eso el tiempo de revisión tiene que estar entre los datos que harían quitarle la tarea."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una fábrica de cerámica, un agente decidió 200 alertas. Para corregirlo, una persona abrió solo las que el agente había escalado y anotó cuáles eran un problema. Resultado: 12 problemas encontrados y 0 perdidos. ¿Qué falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los perdidos dan 0 porque nadie investigó las que cerró",
+        "Nada: 12 encontrados y 0 perdidos dan 12",
+        "Que una sola persona las haya anotado"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. La respuesta con la que se corrige tiene que averiguarse aparte, para todas las alertas o para una muestra sorteada de las cerradas. Si solo se abren las escaladas, un problema cerrado no puede aparecer. El error más probable es el segundo: la cuenta cierra, y cierra porque los perdidos quedaron afuera de los dos lados. Una segunda persona puede ayudar con las dudosas y no arregla esto."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una sala de conciertos sorteó 30 de las 600 alertas que cerró con un agente, y las investigó. Ninguna era un problema. ¿Qué escriben?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el agente no perdió ningún problema",
+        "Que en 30 no apareció ninguno, y podría haber hasta cerca de 1 cada 10",
+        "Que el sorteo no sirve, porque son 30 de 600"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Como en la clase 7 de Detección y operaciones de seguridad, con 0 en 30 el tope queda cerca de 3 ÷ 30, uno de cada diez. En 600 serían hasta unos 60. El error más probable es el primero, que convierte «no apareció» en «no hay». El sorteo sirve: descarta que se esté perdiendo una parte grande."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un zoológico comparó a su guardia sola y con un agente en las mismas 120 alertas; 9 eran un problema. El criterio, escrito antes: «hasta 2 perdidos, ninguno de portones, hasta 12 de más». Portones: 20 alertas, 3 problemas; sola perdió 0 y escaló 2 de más; con el agente perdió 1 y escaló 0. Correos: 100 alertas, 6 problemas; sola perdió 2 y escaló 9 de más; con el agente perdió 1 y escaló 3. El minuto vale 2 créditos. Sola, cada alerta lleva 5 minutos. Con el agente, 2 minutos y 4 créditos del modelo. Cada escalada de más lleva 15 minutos. Calculá los aciertos de cada forma y los de cerrar todo, y decí cuáles cumplen. Calculá el costo por alerta de cada forma en correos. Decidí para cada tipo, y mostrá que el reparto cumple. Escribí qué resultado le quitaría la tarea al agente, cómo te enterarías y algo que esta comparación no demuestra.",
+      "respuesta_modelo": "Sola: 2 perdidos y 11 de más, 13 errores, 107 aciertos. Con el agente: 2 perdidos y 3 de más, 5 errores, 115 aciertos. Cerrar todo: 111, con 9 perdidos. Sola cumple: 2 perdidos, 0 de portones, 11 de más. Con el agente no cumple, por el portón perdido. Cerrar todo tampoco. Correos, sola: 5 × 2 = 10 por alerta, más 9 × 15 × 2 = 270 entre 100: 12,70. Con el agente: 2 × 2 + 4 = 8, más 3 × 30 = 90 entre 100: 8,90. Decisión: portones, sola; correos, con el agente. El reparto pierde 0 + 1 = 1, ninguno de portones, y escala 2 + 3 = 5 de más: cumple. Se lo quito en correos si pierde más de 2 en 100 alertas, o si revisar pasa de 3 minutos, donde empata con hacerlo a mano sin contar las de más. Para enterarme de los perdidos, cada mes sorteo algunos correos cerrados y los investigo. Si aparece un perdido, reviso todos los cerrados antes de comparar con el 2; si no aparece ninguno, no prueba que no haya. No demuestra cómo va a ser con otra mezcla de alertas, ni con otra persona, y el reparto se eligió con las mismas alertas que lo muestran cumpliendo.",
+      "explicacion": "El error más probable es elegir el agente para todo, porque acierta 115 y pierde los mismos 2 que la guardia sola. El total de perdidos es igual y el tipo no. Otro error es comparar los 4 créditos del modelo con los 10 de hacerlo a mano, sin los minutos de revisión. Otros números para quitarle la tarea también están bien, si dicen cómo se enterarían. Elegir «más casos» para correos se puede defender: son 6 problemas."
+    }
+  ]
+}

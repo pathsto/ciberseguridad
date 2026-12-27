@@ -1,0 +1,142 @@
+{
+  "id": "agentes-en-operaciones/05",
+  "titulo": "Mejor que qué: comparar con una línea de base",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `if`, `for` y listas. Hay una vía sin correr nada.",
+    "Distinguir qué parte de los avisos era cierta de qué parte de los problemas tuvo aviso, como en la clase 7 de Detección y operaciones de seguridad.",
+    "Sumar lo que cobra un modelo y los minutos de quien revisa, como en la clase 14 de Diseño y verificación de agentes. La clase recuerda la cuenta.",
+    "Calcular un porcentaje y un promedio.",
+    "No hace falta haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué contar aciertos premia a quien no encuentra nada, cuando los problemas son pocos.",
+    "Por qué toda la diferencia entre dos formas de trabajar está en las alertas que decidieron distinto.",
+    "Contra qué se compara el costo de un agente, y por qué el criterio va antes."
+  ],
+  "construir": {
+    "que": "Tres cuentas en Python que comparan cuatro formas de atender las mismas alertas: los errores de cada clase, las alertas que dos formas decidieron distinto y lo que cuesta cada una. Con ellas, una decisión escrita para cada tipo de alerta.",
+    "comprobar": "Corré `python3 revisar.py`: prueba tus cuentas con diez alertas que también contaste a mano. Después corré `python3 correr.py 1`: en cada forma, perdidos más encontrados tiene que dar 20. Si en `contar` tomás los encontrados como perdidos, `revisar.py` tiene que marcar una falla."
+  },
+  "objetivos": [
+    "Escribir, antes de mirar los resultados, cuántos errores de cada clase se aceptan y de qué tipo ninguno.",
+    "Contar aciertos, perdidos y escaladas de más de cuatro formas de decidir sobre las mismas alertas, por tipo.",
+    "Encontrar en las alertas que dos formas decidieron distinto qué gana y qué pierde cada una.",
+    "Calcular cuánto cuesta cada alerta con el agente y compararlo con lo que cuesta hoy.",
+    "Decidir para qué alertas usar el agente, y escribir qué resultado le quitaría la tarea."
+  ],
+  "requiere": [
+    "agentes/14",
+    "deteccion/07"
+  ],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "alert-bench",
+      "grupo": "base",
+      "para_que": "En inglés, el §4 desde «Measures» y el §5.1. Es la primera lectura de la práctica: compara cinco maneras de trabajar sobre las mismas alertas, y el orden cambia con el escenario. La lectura 3 usa también el §5.2, sobre el gasto."
+    },
+    {
+      "ref": "wiki-mcnemar",
+      "grupo": "base",
+      "para_que": "En inglés, «Definition». Es la segunda lectura: por qué, con los mismos casos, se miran las dos casillas donde las formas difieren."
+    },
+    {
+      "ref": "anthropic-agentes",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «When (and when not) to use agents». Recomienda empezar por lo más simple y preguntarse si el costo y la demora de un agente se justifican."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Acierta 93 de cada 100 (7 min)",
+      "texto": "Caso ficticio. Un complejo de aguas termales prueba un agente, un programa donde un modelo de lenguaje elige los pasos. Lee cada alerta de seguridad y le propone a una persona cerrarla o investigarla. El informe de la prueba dice: «Con el agente se acierta en 93 de cada 100 alertas, y cada una lleva la mitad de los minutos». La gerencia pregunta si conviene pagarlo. ¿Qué le contestás con esos dos datos? ¿Con qué los compararías? ¿Qué error te preocuparía más, y cómo sabrías si pasó? Contestá sin buscar nada. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "El 90 % que no encuentra nada (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué dice ese número? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Dónde está la diferencia (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Las que decidieron distinto (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cuánto cuesta cada alerta, y contra qué (9 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Conviene? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Doscientas alertas y cuatro formas de decidir (175 min)",
+      "archivo": "practica.md",
+      "lab": "labs/05-mejor-que-que",
+      "verifica": "labs/05-mejor-que-que/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe para la gerencia (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá la casilla o la cuenta de donde sale, y fijate si dice exactamente eso."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

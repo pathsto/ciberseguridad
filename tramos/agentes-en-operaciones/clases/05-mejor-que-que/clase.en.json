@@ -1,0 +1,78 @@
+{
+  "original": "d001ebf2fcd7",
+  "titulo": "Better than what: comparing against a baseline",
+  "saber_antes": [
+    "Read and complete a short Python function with `if`, `for` and lists. There’s a way to do it without running anything.",
+    "Tell what share of the warnings was true from what share of the problems got a warning, as in class 7 of Detection and security operations.",
+    "Add up what a model charges and the minutes of whoever reviews, as in class 14 of Agent design and verification. The class recalls the calculation.",
+    "Work out a percentage and an average.",
+    "You don’t need to have done another class of this stage."
+  ],
+  "entender": [
+    "Why counting right decisions rewards whoever finds nothing, when problems are few.",
+    "Why the whole difference between two ways of working is in the alerts they decided differently.",
+    "What an agent’s cost is compared with, and why the criterion goes first."
+  ],
+  "construir": {
+    "que": "Three counts in Python that compare four ways of handling the same alerts: the mistakes of each kind, the alerts two ways decided differently and what each one costs. With them, a written decision for each type of alert.",
+    "comprobar": "Run `python3 revisar.py`: it tests your counts with ten alerts you also counted by hand. Then run `python3 correr.py 1`: for each way, missed plus found has to give 20. If in `contar` you take the found ones as missed, `revisar.py` has to flag a failure."
+  },
+  "objetivos": [
+    "Write, before looking at the results, how many mistakes of each kind are accepted and from which type none.",
+    "Count right decisions, missed problems and needless escalations of four ways of deciding on the same alerts, by type.",
+    "Find in the alerts that two ways decided differently what each one gains and loses.",
+    "Work out what each alert costs with the agent and compare it with what it costs today.",
+    "Decide which alerts to use the agent for, and write what result would take the task away from it."
+  ],
+  "bibliografia": {
+    "alert-bench": {
+      "para_que": "§4 from “Measures” and §5.1. It’s the first reading of the practice: it compares five ways of working on the same alerts, and the order changes with the scenario. Reading 3 also uses §5.2, about spending."
+    },
+    "wiki-mcnemar": {
+      "para_que": "“Definition”. It’s the second reading: why, with the same cases, you look at the two cells where the ways differ."
+    },
+    "anthropic-agentes": {
+      "para_que": "“When (and when not) to use agents”. It recommends starting with the simplest thing and asking whether an agent’s cost and delay are justified."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Right 93 times out of 100 (7 min)",
+      "texto": "Fictional case. A hot springs resort is trying out an agent, a program where a language model chooses the steps. It reads each security alert and proposes to a person whether to close it or investigate it. The report on the trial says: “With the agent, 93 out of 100 alerts are decided right, and each one takes half the minutes”. Management asks whether it’s worth paying for. What do you answer with those two pieces of data? What would you compare them with? Which mistake would worry you most, and how would you know if it happened? Answer without looking anything up. Also note what data would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "The 90% that finds nothing (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What does that number say? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Where the difference is (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "The ones decided differently (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What each alert costs, and compared with what (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Is it worth it? (5 min)"
+    },
+    "practica": {
+      "titulo": "Two hundred alerts and four ways of deciding (175 min)"
+    },
+    "error": {
+      "titulo": "The report for management (18 min)",
+      "pista": "For each statement, look for the cell or the calculation it comes from, and see whether it says exactly that."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}
