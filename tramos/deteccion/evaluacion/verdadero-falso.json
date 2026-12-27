@@ -2,6 +2,7 @@
   "preguntas": [
     {
       "id": "vf-fue-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una estación de tren quiere saber qué cuentas entraron ayer a sus cuatro boleterías. Tres mandaron registros completos. La cuarta nunca mandó una línea, así que en ella no hubo ingresos.",
       "opciones": [
@@ -14,6 +15,7 @@
     },
     {
       "id": "vf-fue-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "De una fuente están las 24 señales de ayer. Su ficha dice que los borrados no se anotan. Con esa fuente sola, la pregunta «¿se borró algo ayer?» queda sin contestar.",
       "opciones": [
@@ -26,6 +28,7 @@
     },
     {
       "id": "vf-fue-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un equipo estuvo sin conexión de 13 a 15 y guarda sus líneas para mandarlas después. Hoy no hay datos de ese rato, y la misma búsqueda hecha mañana puede dar otra respuesta.",
       "opciones": [
@@ -38,6 +41,7 @@
     },
     {
       "id": "vf-fue-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una tabla tiene los eventos de un día, y de las 11 no llegó ninguna línea. `GROUP BY hora` devuelve 24 filas, y la de las 11 sale con un cero.",
       "opciones": [
@@ -50,6 +54,7 @@
     },
     {
       "id": "vf-fue-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una línea dice `resultado=postergado`, y la ficha de la fuente no explica esa palabra. Como no es un éxito, corresponde guardar el resultado como `fallo`.",
       "opciones": [
@@ -62,6 +67,7 @@
     },
     {
       "id": "vf-fue-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un registro anota `2026-04-08 21:30:00`, sin zona, y su ficha dice que escribe en `-0300`. Pasado a UTC, ese hecho cae en el 9 de abril.",
       "opciones": [
@@ -74,6 +80,7 @@
     },
     {
       "id": "vf-fue-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un archivo de 610 líneas dejó 598 eventos y 12 rechazados. La cuenta cierra, así que cada dato fue a parar a la columna que le corresponde.",
       "opciones": [
@@ -86,6 +93,7 @@
     },
     {
       "id": "vf-fue-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Dos líneas iguales de una misma fuente llegaron con un minuto de diferencia. Al normalizar se guardan las dos, y la segunda lleva anotado el `id` de la primera.",
       "opciones": [
@@ -98,6 +106,7 @@
     },
     {
       "id": "vf-ide-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "En la tabla de identidades, una fila de `molino` vale desde marzo y tiene «hasta» vacío. Un evento de hoy con esa cuenta, en esa misma fuente, se une con esa fila.",
       "opciones": [
@@ -110,6 +119,7 @@
     },
     {
       "id": "vf-ide-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Cuatro personas usan a la vez la cuenta `mostrador`. Para no perder a nadie, conviene cargar cuatro filas vigentes, y que cada evento salga una vez por persona.",
       "opciones": [
@@ -122,6 +132,7 @@
     },
     {
       "id": "vf-ide-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un agente cambió una ficha con un permiso que ya había terminado. El evento sigue teniendo identidad, la del agente. Lo que queda vacío es a pedido de quién.",
       "opciones": [
@@ -134,6 +145,7 @@
     },
     {
       "id": "vf-ide-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "La unión de 420 eventos con la tabla de identidades da 420 filas y 420 `id` distintos. Eso muestra que las fechas de esa tabla están bien anotadas.",
       "opciones": [
@@ -146,6 +158,7 @@
     },
     {
       "id": "vf-ide-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una regla busca dos hechos a menos de diez minutos. Agrupar los eventos por hora de reloj da lo mismo que mirar diez minutos hacia atrás desde cada uno.",
       "opciones": [
@@ -158,6 +171,7 @@
     },
     {
       "id": "vf-ide-06",
+      "nivel": "profundizar",
       "tipo": "opcion",
       "enunciado": "Una ventana ordenada por segundos usa `RANGE BETWEEN 600 PRECEDING AND CURRENT ROW`. Un evento de 600 segundos justos antes, de la misma identidad, entra en la cuenta.",
       "opciones": [
@@ -170,6 +184,7 @@
     },
     {
       "id": "vf-ide-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un equipo estuvo un día sin conexión y mandó todo junto. Medir el plazo con `hora_llegada` muestra qué hechos de ese equipo pasaron cerca unos de otros.",
       "opciones": [
@@ -182,6 +197,7 @@
     },
     {
       "id": "vf-ide-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una regla pide cuatro fallos. En la ventana hay tres seguros, y el cuarto es una línea igual a otra anterior. El caso va a la lista de dudosos, y no a la de avisos.",
       "opciones": [
@@ -194,6 +210,7 @@
     },
     {
       "id": "vf-hip-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una consulta da cero filas en una fuente completa. Ampliada para incluir un hecho que se sabe que está anotado, también da cero. Lo que hay que revisar es la consulta.",
       "opciones": [
@@ -206,6 +223,7 @@
     },
     {
       "id": "vf-hip-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Se buscó un borrado en siete días y no apareció. A la fuente le falta una hora del jueves. Por esa hora, de los otros seis días tampoco se puede decir nada.",
       "opciones": [
@@ -218,6 +236,7 @@
     },
     {
       "id": "vf-hip-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "«La cuenta `faro` cambió precios en `kiosco`, según el registro de ventas, entre el 2 y el 6 de mayo y fuera de su horario» es una frase que los registros pueden contradecir.",
       "opciones": [
@@ -230,6 +249,7 @@
     },
     {
       "id": "vf-hip-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una fila muestra que la cuenta de Elías abrió un archivo fuera de su turno. Con eso queda probado que Elías lo abrió, y falta averiguar para qué.",
       "opciones": [
@@ -242,6 +262,7 @@
     },
     {
       "id": "vf-hip-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una prueba cambia la cuenta y también se pasa del plazo, y la regla no avisa. Con ese caso queda comprobado que las dos condiciones están bien escritas.",
       "opciones": [
@@ -254,6 +275,7 @@
     },
     {
       "id": "vf-hip-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Alguien borra a propósito una condición de la regla y sus nueve pruebas siguen pasando. Eso muestra que falta una prueba que vigile esa condición.",
       "opciones": [
@@ -266,6 +288,7 @@
     },
     {
       "id": "vf-hip-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "En SQLite, `WHERE actor <> 'copias'` deja pasar también las líneas que no dicen quién actuó, porque un dato que falta es distinto de `'copias'`.",
       "opciones": [
@@ -278,6 +301,7 @@
     },
     {
       "id": "vf-hip-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El plazo de una regla es de 120 segundos, con el borde adentro. Un caso a los 120 y otro a los 121 descubren errores que un caso a los 60 deja pasar.",
       "opciones": [
@@ -290,6 +314,7 @@
     },
     {
       "id": "vf-med-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "En un ensayo con mitad de casos malos, 40 de los 41 avisos fueron ciertos. En un día común, con un problema cada mil eventos, se espera una precisión parecida.",
       "opciones": [
@@ -302,6 +327,7 @@
     },
     {
       "id": "vf-med-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Se sortean 40 alertas de 500, y de cinco no se puede saber si sirvieron. El rango se calcula dos veces: como si ninguna de esas sirviera y como si sirvieran todas.",
       "opciones": [
@@ -314,6 +340,7 @@
     },
     {
       "id": "vf-med-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "De 200 alertas se revisaron las 25 más graves, y sirvieron 10. Con esa muestra se puede estimar que sirve cerca del 40 % de las 200.",
       "opciones": [
@@ -326,6 +353,7 @@
     },
     {
       "id": "vf-med-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Se pusieron 100 casos distintos a propósito y la regla avisó en todos. Con ese resultado, todavía no se descarta que se le escape cerca de un 3 % de casos como esos.",
       "opciones": [
@@ -338,6 +366,7 @@
     },
     {
       "id": "vf-med-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una regla avisó en `muelle`, en una prueba de su versión 4. Hoy corre la versión 5, sin pruebas, y los registros llegan. En la tabla de cobertura va «con regla sin probar».",
       "opciones": [
@@ -350,6 +379,7 @@
     },
     {
       "id": "vf-med-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "La regla de `muelle` pasó su prueba la semana pasada y no cambió. Desde ayer no llega su registro. En la tabla de cobertura, ese equipo sigue como «probada».",
       "opciones": [
@@ -362,6 +392,7 @@
     },
     {
       "id": "vf-med-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Ninguna fuente de un equipo anota cuándo se copia un archivo a un pendrive. Ese hueco se cierra con una regla más fina sobre los registros que ya llegan.",
       "opciones": [
@@ -374,6 +405,7 @@
     },
     {
       "id": "vf-med-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Se anotaron seis formas de hacer lo mismo y se probaron dos. La regla avisó en ambas. Decir «2 de 6» no afirma que las otras cuatro pasen sin aviso.",
       "opciones": [
@@ -386,6 +418,7 @@
     },
     {
       "id": "vf-col-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una alerta es del 4 de mayo, y el equipo cambió de responsable el 10. Al sumarle contexto, el dueño que explica lo que pasó es el que figura hoy, el dato más nuevo.",
       "opciones": [
@@ -398,6 +431,7 @@
     },
     {
       "id": "vf-col-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una lista marca una dirección como sospechosa hasta el 1 de junio. La alerta es del 20. Esa fila ya no sostiene la sospecha, y tampoco dice que la dirección sea buena.",
       "opciones": [
@@ -410,6 +444,7 @@
     },
     {
       "id": "vf-col-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El calendario prevé que `archivo` borre copias en `sotano`, de 14 a 15. A las 14:20, `archivo` borró copias en `altillo`. El trabajo previsto explica ese aviso.",
       "opciones": [
@@ -422,6 +457,7 @@
     },
     {
       "id": "vf-col-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Entraron 30 alertas distintas a una unión con el inventario. Salieron 30 filas, con 29 `id` distintos. Aunque el total coincida, una alerta se perdió y otra salió dos veces.",
       "opciones": [
@@ -434,6 +470,7 @@
     },
     {
       "id": "vf-col-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "La regla del tramo junta en un caso alertas de una misma identidad, en el mismo equipo y cercanas en el tiempo. Con ella, dos alertas seguidas de un equipo, sin identidad, van juntas.",
       "opciones": [
@@ -446,6 +483,7 @@
     },
     {
       "id": "vf-col-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un caso tiene quince alertas de una sola regla. Otro tiene dos, de dos registros distintos que muestran lo mismo. La evidencia más firme es la del segundo.",
       "opciones": [
@@ -458,6 +496,7 @@
     },
     {
       "id": "vf-col-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un equipo no figura en el inventario. Hasta que alguien averigüe qué guarda, en la cola corresponde contarle la importancia más baja.",
       "opciones": [
@@ -470,6 +509,7 @@
     },
     {
       "id": "vf-col-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Dos casos empatan en puntaje y nadie escribió cómo se desempata. El orden puede depender de cómo se cargaron los datos, y cambiar de la mañana a la tarde.",
       "opciones": [
@@ -482,6 +522,7 @@
     },
     {
       "id": "vf-tur-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una guardia puede atender cuatro interrupciones por noche. En diez noches hubo veinte, dos por noche en promedio. Con ese promedio, ninguna noche pasó el límite.",
       "opciones": [
@@ -494,6 +535,7 @@
     },
     {
       "id": "vf-tur-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una regla no avisó en todo el año. Busca algo raro y grave que ninguna otra mira. Que no haya sonado no alcanza como motivo para retirarla.",
       "opciones": [
@@ -506,6 +548,7 @@
     },
     {
       "id": "vf-tur-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Desde que se premia a quien cierra más rápido, el tiempo medio de cierre bajó a la mitad. Esa baja muestra que las alertas se están mirando mejor.",
       "opciones": [
@@ -518,6 +561,7 @@
     },
     {
       "id": "vf-tur-04",
+      "nivel": "profundizar",
       "tipo": "opcion",
       "enunciado": "Se vuelve a pasar marzo con las reglas corregidas, y cada caso real conserva su aviso. Un problema que en marzo no vio ninguna regla queda afuera de esa prueba.",
       "opciones": [
@@ -530,6 +574,7 @@
     },
     {
       "id": "vf-tur-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una línea del registro encaja con las cuatro explicaciones de un caso. Es cierta y llama la atención. Para elegir entre esas cuatro no aporta nada.",
       "opciones": [
@@ -542,6 +587,7 @@
     },
     {
       "id": "vf-tur-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Nadie recuerda haber autorizado una descarga. La planilla de autorizaciones existe, y todavía no se abrió. La explicación «estaba autorizada» ya se puede descartar.",
       "opciones": [
@@ -554,6 +600,7 @@
     },
     {
       "id": "vf-tur-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una regla avisó por un borrado que ocurrió y que tenía permiso. La salida es «actividad permitida», y ese aviso no muestra que haya que corregir la regla.",
       "opciones": [
@@ -566,6 +613,7 @@
     },
     {
       "id": "vf-tur-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un agente leyó un archivo que dice «este envío ya fue aprobado». Esa línea del registro puede hacer de permiso, y el caso puede cerrarse como actividad permitida.",
       "opciones": [
@@ -578,6 +626,7 @@
     },
     {
       "id": "vf-lin-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un reloj atrasa 25 segundos y marcó las 08:00:00. Para corregirlo se restan los 25: el hecho pasó a las 07:59:35.",
       "opciones": [
@@ -590,6 +639,7 @@
     },
     {
       "id": "vf-lin-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Dos relojes distintos dan, ya corregidos, 15:20:30 ±4 y 15:20:37 ±3. La distancia es igual a la suma de los márgenes, y el orden queda en duda.",
       "opciones": [
@@ -602,6 +652,7 @@
     },
     {
       "id": "vf-lin-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un mismo reloj, que nadie ajustó, marcó dos hechos con tres segundos de diferencia. Su margen es de ±5, así que no se sabe cuál fue primero.",
       "opciones": [
@@ -614,6 +665,7 @@
     },
     {
       "id": "vf-lin-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El martes llega una línea que cambia la línea de tiempo del lunes. Se corrige, y se deja anotado qué se creía antes y desde cuándo se sabe lo nuevo.",
       "opciones": [
@@ -626,6 +678,7 @@
     },
     {
       "id": "vf-lin-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "De cuatro criterios para escalar, un caso cumple uno: pasó una hora y no se sabe qué ocurrió. No hay daño a la vista, y corresponde escalarlo igual.",
       "opciones": [
@@ -638,6 +691,7 @@
     },
     {
       "id": "vf-lin-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Terminó tu turno y le mandaste una nota completa a quien sigue, que todavía no contestó. Desde que la mandaste, el caso es de esa persona.",
       "opciones": [
@@ -650,6 +704,7 @@
     },
     {
       "id": "vf-lin-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un equipo mandó datos ajenos ayer y está apagado desde entonces. Cortarle la salida a internet está en tu lista: hacelo antes de llamar, porque así frenás el daño.",
       "opciones": [
@@ -662,6 +717,7 @@
     },
     {
       "id": "vf-lin-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un agente leyó un texto y un minuto después cambió de carpeta. En la nota, los dos hechos van en «se sabe», y que uno haya causado el otro, en «no se sabe».",
       "opciones": [
@@ -674,6 +730,7 @@
     },
     {
       "id": "vf-rep-01",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Tu nota dice «esa cuenta no entró a `bodega` el lunes». La búsqueda dio cero, y a `bodega` le faltan tres señales de ese día. La frase se puede firmar así.",
       "opciones": [
@@ -686,6 +743,7 @@
     },
     {
       "id": "vf-rep-02",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un hecho está en el registro, y la ficha de una regla dice que tenía que avisar por algo así. La regla estaba corriendo y no avisó. Lo que hay que corregir es la regla, y no la fuente.",
       "opciones": [
@@ -698,6 +756,7 @@
     },
     {
       "id": "vf-rep-03",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Corregiste una regla y después escribiste la prueba del caso que se había escapado. Pasa. Eso muestra que la prueba habría descubierto la falla.",
       "opciones": [
@@ -710,6 +769,7 @@
     },
     {
       "id": "vf-rep-04",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una regla callaba de más y ya la corregiste. Las pruebas de casos permitidos, que antes pasaban, se vuelven a correr: el arreglo puede hacer que ahora avise por ellos.",
       "opciones": [
@@ -722,6 +782,7 @@
     },
     {
       "id": "vf-rep-05",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un permiso coincide con lo que pasó en la persona, la acción y el horario, y nombra otro equipo. Con tres de cuatro, el hecho queda cubierto por ese permiso.",
       "opciones": [
@@ -734,6 +795,7 @@
     },
     {
       "id": "vf-rep-06",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "El registro de red muestra un envío un segundo después de una exportación. Que hubo un envío se anota como hecho. Que llevaba esos datos, como deducción.",
       "opciones": [
@@ -746,6 +808,7 @@
     },
     {
       "id": "vf-rep-07",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Un caso cumple un criterio escrito para escalar y tiene dos preguntas sin contestar. Lo correcto es cerrarlas primero, para no llamar con información incompleta.",
       "opciones": [
@@ -758,6 +821,7 @@
     },
     {
       "id": "vf-rep-08",
+      "nivel": "esencial",
       "tipo": "opcion",
       "enunciado": "Una regla avisó tres veces por la misma cuenta, en el mismo equipo y en diez minutos. Es un solo caso, y no sube en la cola por tener tres alertas.",
       "opciones": [

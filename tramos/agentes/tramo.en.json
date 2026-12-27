@@ -1,5 +1,5 @@
 {
-  "original": "8c75a8d0509a",
+  "original": "f205a450435d",
   "titulo": "Agent design and verification",
   "saber_antes": [
     "Write and test a short Python program with functions, lists and dictionaries, as in Problem solving and programming, and read a file, as in How AI models work.",
@@ -18,6 +18,7 @@
     "comprobar": "Write the cases and the final state you expect first. Run the tests in a clean folder, remove the protections one at a time and check that some test fails each time. Then compare the final message of each run with the database. If you only read what the agent answers, you will take as done a task that was never created."
   },
   "objetivo": "Design an agent that does one bounded job, with permissions, confirmations and limits that do not depend on the model, and show with cases, logs and repeated runs what it achieves, how much it costs and when it is not worth using.",
+  "objetivo_con_niveles": "With the essential classes: decide whether an agent is needed, design it with permissions and confirmations that do not depend on the model, and show what it achieves. Choosing its limits, handling retries and working out what it costs are for going deeper.",
   "contenidos": [
     "Rules, one call to a model or an agent",
     "The loop between model and tools",
