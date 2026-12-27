@@ -1,0 +1,25 @@
+LOS CUATRO MONTAJES: ESTO NO ES UNA CORRIDA GUARDADA
+
+En el equipo donde se armó este ejemplo no se montó nada: montar pide ser root.
+Lo que sigue es lo que tiene que pasar, según la documentación y el código.
+
+escribir.img   dispositivo que permite escribir, montada para escribir
+               Monta. ext4 completa lo pendiente. En programacion/ aparece ultimo-cambio.txt.
+               El hash cambia.
+ro.img         dispositivo que permite escribir, montada con ro
+               Monta. ext4 completa lo pendiente igual. Aparece ultimo-cambio.txt.
+               El hash cambia.
+noload.img     dispositivo de solo lectura, montada con ro,noload
+               Monta sin leer el journal. No aparece ultimo-cambio.txt.
+               El hash no cambia.
+directo.img    mount -o ro, dándole el archivo
+               No monta. mount dice que no puede montar el dispositivo en solo lectura
+               («cannot mount ... read-only»). El kernel dice por qué:
+                 INFO: recovery required on readonly filesystem
+                 write access unavailable, cannot proceed (try mounting with noload)
+               El hash no cambia.
+
+De dónde sale:
+- ro completa el journal, y ro,noload lo evita: https://docs.kernel.org/admin-guide/ext4.html
+- por qué se niega a montar, y los dos mensajes: ext4_load_journal, en fs/ext4/super.c de Linux 6.12
+- con ro, mount prepara un dispositivo de solo lectura: libmount/src/hook_loopdev.c de util-linux 2.41

@@ -117,7 +117,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc3227",
       "licencia": "IETF Trust (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 2 y 3. Leído: §§2, 2.1, 2.2, 4 y 5. Da un orden de volatilidad y avisa que apagar pronto o usar programas del equipo puede destruir evidencia. Es de 2002: los ejemplos cambian, el criterio no.",
+      "por_que": "Clases 2, 3 y 4. Leído: §§2, 2.1, 2.2, 4 y 5. Da un orden de volatilidad y avisa que apagar pronto o usar programas del equipo puede destruir evidencia. Es de 2002: los ejemplos cambian, el criterio no.",
       "tipo": "documento",
       "revisado": null
     },
@@ -206,6 +206,50 @@
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
       "por_que": "Clase 4. Abierto para la opción -r, que prepara un dispositivo de solo lectura a partir de una imagen. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ext4-guia",
+      "titulo": "ext4 General Information",
+      "autor": "The Linux Kernel documentation",
+      "url": "https://docs.kernel.org/admin-guide/ext4.html",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: las opciones ro, norecovery/noload y data=ordered. Dice que ext4 completa el journal, y entonces escribe, aunque se monte en solo lectura; que ro,noload lo evita, y qué riesgo tiene saltearlo. La página sigue a la última versión del kernel, no a la de Debian 13. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ext4-codigo",
+      "titulo": "fs/ext4/super.c, Linux 6.12",
+      "autor": "The Linux Kernel",
+      "url": "https://github.com/torvalds/linux/blob/v6.12/fs/ext4/super.c",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: ext4_load_journal y el control de noload en __ext4_fill_super. Muestra cuándo ext4 se niega a montar en un dispositivo de solo lectura, con qué mensaje, y que noload no se acepta para escribir si hay cambios pendientes. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dd-man",
+      "titulo": "dd(1)",
+      "autor": "GNU coreutils",
+      "url": "https://manpages.debian.org/trixie/coreutils/dd.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: if=, of= y bs=. Es el programa que copia el disco byte por byte. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cmp-man",
+      "titulo": "cmp(1)",
+      "autor": "GNU diffutils",
+      "url": "https://manpages.debian.org/trixie/diffutils/cmp.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 4. Leído: la opción -l y los códigos de salida. Muestra la posición y el valor de cada byte distinto. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

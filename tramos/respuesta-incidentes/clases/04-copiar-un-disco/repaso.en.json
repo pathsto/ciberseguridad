@@ -1,0 +1,32 @@
+{
+  "original": "265372cce2f0",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a tyre shop, an unknown program copies invoices to the internet. At 16:00 that machine's way out is cut. By 17:00 nothing else has gone out and the program is still running. Can the cut be lifted?",
+      "opciones": [
+        "Yes: a whole hour went by and nothing went out",
+        "Yes, if someone keeps watching the machine",
+        "No: nobody knows yet what is going on with the program"
+      ],
+      "explicacion": "Not yet. Nothing went out because it is cut off: the program is still there and may copy again. The most common mistake is taking “nothing happened” as proof that it is solved. Someone watching doesn't bring back whatever goes out in the meantime. Today you'll ask yourself the same question about a hash: did it not change because it is protected, or because there was nothing to write?"
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At an estate agent's they are going to switch off a suspicious computer to copy its disk. What has to be settled before switching it off?",
+      "opciones": [
+        "What needs to be collected from what lives in memory",
+        "Which files should be deleted so that the copy takes up less",
+        "What hash each file has, because once off it can't be computed"
+      ],
+      "explicacion": "What lives in memory: processes and connections aren't going to be in any copy of the disk. Deleting files changes exactly what you want to preserve. The third option hurries something that can wait: the hashes are computed later, on the disk or its copy."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At 10:00, Teo writes in a publishing house's chat: “I'm copying the disk now”. At 11:00 nobody knows whether it finished. In the incident log, what is right?",
+      "opciones": [
+        "An action: Teo copied the disk at 10:00",
+        "A decision, and a question: whether the copy was made",
+        "Nothing, until Teo confirms that the copy finished"
+      ],
+      "explicacion": "The decision and the question. Teo said what was going to be done. Noting it as an action would lead someone to erase or reuse the disk believing there is a copy. Noting nothing loses the announcement, and nobody remembers to ask. When the copy exists, the action is noted with its hash."
+    }
+  }
+}
