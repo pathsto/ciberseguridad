@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. A una notebook sospechosa de una mutual le quedan unos cuatro minutos de batería y no hay cargador. Podés juntar de a una cosa: una carpeta de documentos del disco (2 minutos), el programa borrado que sigue corriendo (2 minutos), las conexiones abiertas (1 minuto) y el registro de ingresos, que se guarda en el disco (1 minuto). ¿Qué juntás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los documentos, el registro y las conexiones: son más cosas",
+        "Las conexiones y el programa: lo demás sigue en el disco",
+        "El registro y los documentos: es lo que después sirve de prueba"
+      ],
+      "correcta": 1,
+      "explicacion": "Las conexiones y el programa, en 3 minutos. Cuando se acabe la batería, los documentos y el registro van a seguir en el disco, aunque los últimos mensajes pueden faltar. Contar cuántas cosas se juntan no sirve si las que faltan no se recuperan. La tercera opción junta justo lo que podía esperar."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El equipo que reparte internet en un camping guarda su registro solo en la memoria. Anda lento desde anoche y sospechan que alguien entró. Quien lo mantiene propone reiniciarlo, para que ande mejor, y leer el registro después. ¿Qué le decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sí: un registro está hecho para quedar guardado",
+        "Que no lo reinicie nunca, así no se pierde nada",
+        "Que primero copie el registro afuera y después reinicie"
+      ],
+      "correcta": 2,
+      "explicacion": "Copiarlo antes. En este equipo el registro es tan volátil como una conexión. El error más común es suponer dónde vive algo por su nombre. No reiniciarlo nunca tampoco lo resuelve: un corte de luz hace lo mismo, y el camping sigue con internet lenta. Copiar el registro no evita que se pierda lo demás que esté en la memoria."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un equipo de una cooperativa, a las 11:02 `ps` no muestra ningún proceso raro. ¿Qué se puede escribir?",
+      "tipo": "opcion",
+      "opciones": [
+        "A las 11:02, `ps` de ese equipo no mostró procesos raros",
+        "A las 11:02 no había procesos raros en ese equipo",
+        "Nadie corrió programas raros en ese equipo esa mañana"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo que mostró, con qué y cuándo. La segunda da por seguro que `ps` dice la verdad, y si alguien controla el equipo puede no decirla. La tercera estira un momento a toda la mañana: un proceso que terminó a las 11:01 no aparece."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un programa sospechoso se borró mientras corría. Antes de que alguien lo copiara, el proceso terminó. El equipo sigue encendido. ¿Qué corresponde anotar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se puede copiar igual desde `/proc`, con el PID que quedó anotado",
+        "Que ya no se lee por `/proc`; puede quedar algo en el disco, sin garantía",
+        "Que el contenido desapareció por completo cuando terminó el proceso"
+      ],
+      "correcta": 1,
+      "explicacion": "Que ese camino se cerró, y que no se sabe si queda algo. Cuando el último proceso que lo usaba termina, el espacio queda libre, pero no se borra por eso: otro dato lo puede pisar en cualquier momento. La primera opción usa un número que ya no lleva a ese programa. La tercera afirma algo que nadie comprobó."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. En una veterinaria, la computadora de los turnos tiene un programa que nadie reconoce y sigue corriendo. Sonia va a reiniciarla en diez minutos. Lo que se sabe: `/tmp` vive en memoria y ahí hay una lista que creó ese programa; el registro se guarda en el disco; el archivo del programa está en su carpeta, sin borrar. Podés correr tres comandos. Escribí cuáles tres cosas juntás, en qué orden y por qué. Después, escribí qué va a haber en ese equipo que agregaste vos, y qué resultado te haría cambiar el orden.",
+      "respuesta_modelo": "Primero las conexiones, porque pueden cerrarse solas. Segundo la lista de procesos, porque el programa puede terminar y ahí se ve cuándo empezó y con qué comando. Tercero la lista de `/tmp`, porque se pierde al reiniciar pero no se va sola. Pueden esperar el registro y el archivo del programa: los dos están en el disco. Agregué los procesos de mis comandos, mi conexión si entré desde otro equipo, y una lectura de la lista, que puede cambiar su fecha de acceso. Cambiaría el orden si viera que el archivo del programa ya no está en su carpeta: entonces habría que copiarlo desde `/proc/PID/exe` antes que la lista de `/tmp`, y con tres comandos algo queda afuera.",
+      "explicacion": "El error más probable es gastar un comando en copiar el programa, como en la práctica. Acá su archivo no se borró: está en el disco y va a seguir ahí después del reinicio. Lo que cambia no es el tipo de rastro, sino si tiene otro lugar donde leerse. También vale empezar por los procesos si tu motivo es que el programa puede terminar. No vale dejar afuera la lista de `/tmp` para juntar el registro. Si pensaste en otro resultado que cambie el orden, sirve si dice qué rastro se iría antes."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Al juntar evidencia en un club, el equipo dice que son las 10:04 UTC y un reloj confiable, las 10:00. Un mensaje del registro de ese equipo dice 9:58. Si el error del reloj no cambió en ese rato, ¿a qué hora se escribió?",
+      "tipo": "opcion",
+      "opciones": [
+        "A las 10:02",
+        "A las 9:58",
+        "A las 9:54"
+      ],
+      "correcta": 2,
+      "explicacion": "A las 9:54. El reloj del equipo adelanta 4 minutos, así que las cosas pasaron antes de lo que marca. El error más común es el signo, y da 10:02. Como en la clase 13 de Detección, para corregir hace falta haber comparado los relojes: por eso se anota la hora del equipo mientras está encendido."
+    }
+  ]
+}

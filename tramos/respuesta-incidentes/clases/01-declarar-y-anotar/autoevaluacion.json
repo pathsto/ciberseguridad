@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un museo tiene tres filas. Alto: «hoy no se puede entrar al museo». Medio: «alguien entró a una cuenta que no es suya, o pudo ver datos de socios». Bajo: «algo anda mal, sin tocar cuentas ni datos». La pantalla gigante de la entrada, que ven todos, muestra una foto al revés desde ayer. En el mismo rato, alguien que no es del museo entró una vez a la cuenta de la tienda y salió. ¿Qué nivel lleva cada cosa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La pantalla, medio, porque la ve todo el mundo; la cuenta, bajo, porque fue una vez",
+        "La pantalla, bajo; la cuenta, medio",
+        "Las dos, medio, porque pasaron en el mismo rato"
+      ],
+      "correcta": 1,
+      "explicacion": "Bajo y medio. Que se note mucho no es una fila de la tabla, y que haya sido una sola vez tampoco saca al ingreso de la suya. El error más común es ordenar por lo que se ve. La tercera las une por la hora: que coincidan es una pregunta para anotar, no una razón para darles el mismo nivel."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una imprenta tiene un incidente en alto porque no puede imprimir. Para cerrar escribieron: «se imprime, y se sabe por qué se detuvo». A las 17:00 vuelve a imprimir y nadie sabe la causa. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cerrarlo, porque lo que lo puso en alto ya no pasa",
+        "Dejarlo en alto, porque todavía no se cumple todo lo del cierre",
+        "Buscar qué fila se cumple ahora y dejarlo abierto con otro control"
+      ],
+      "correcta": 2,
+      "explicacion": "Bajarlo si ya no cumple la fila, y dejarlo abierto. El nivel dice cuánto apura y el cierre, si terminó: son dos preguntas distintas. La primera opción cierra porque dejó de molestar, y puede volver a pasar mañana. La segunda mantiene la urgencia de algo que ya no urge."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Estos son los mensajes de un incidente en una panadería, en UTC. 08:10, Ana: «Dirijo yo». 08:50, Ana: «Leo, ¿podés seguir vos?». 08:58, Leo: «Dame un rato, estoy con el horno». 09:20, Leo: «Listo, dirijo yo desde ahora». ¿Quién dirigía a las 09:05?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ana",
+        "Leo",
+        "Nadie"
+      ],
+      "correcta": 0,
+      "explicacion": "Ana, hasta las 09:20. El mensaje de las 08:58 es una respuesta, pero no es un sí. El error más probable es contar el cambio desde que Leo contestó algo. «Nadie» describe lo que podría sentirse en la panadería; en la bitácora, quien dirigía sigue hasta que otra persona acepta."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un camping, Rosa dice que la barrera se abrió sola a las 2:00 y Beto, que fue a las 3:00. La barrera no guarda registro y nadie más estaba. ¿Qué queda en la bitácora?",
+      "tipo": "opcion",
+      "opciones": [
+        "La hora de Rosa, y una entrada de Beto que corrige la suya",
+        "Las dos versiones, cada una con su fuente, y una pregunta abierta",
+        "Una entrada que diga que fue entre las 2:00 y las 3:00"
+      ],
+      "correcta": 1,
+      "explicacion": "Las dos y la pregunta. Para corregir hace falta algo que muestre cuál está mal, y acá no hay nada. La primera elige una sin motivo. La tercera parece prudente y agrega algo que nadie dijo: los dos hablan de una hora puntual, y puede que ninguno acierte. Cerrar con una duda escrita es mejor que cerrar con una hora inventada."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un coro guarda sus partituras en una computadora que administra Inés. Su tabla: alto-1, «no se puede ensayar hoy», cada 30 minutos; medio-1, «faltan o cambiaron partituras y no se sabe por qué», cada hora; bajo-1, «algo molesta y no toca partituras», cada 4 horas. Los cortes los autoriza Inés. A las 19:00 UTC, Pablo ve que faltan seis partituras. El registro dice que las borró la cuenta `ines` a las 18:20. Inés dice que no fue. El ensayo de hoy usa otras. Escribí la declaración de las 19:00, dónde llevarías la bitácora y qué dato te haría cambiar de nivel.",
+      "respuesta_modelo": "Se sabe: faltan seis partituras, y se borraron con la cuenta `ines`; ella dice que no fue. Desde: 18:20. Nivel: medio, por medio-1. Dirige: Pablo. Próximo control: 20:00 a más tardar. Para cerrar: las seis partituras en su lugar, la cuenta `ines` usada solo por ella y escrito quién las borró, o que no se pudo saber. Un corte lo autoriza Pablo, porque el caso toca la cuenta de Inés. La bitácora va en un cuaderno o en otra computadora con otra cuenta, no en la que administra Inés. Subiría a alto si faltaran también las del ensayo de hoy.",
+      "explicacion": "El error más probable es poner a Inés a dirigir porque es quien administra la computadora y autoriza los cortes. Desde que se sabe que la cuenta es la suya, decide otra persona, sin acusarla. El segundo es escribir «Inés borró las partituras»: el registro nombra una cuenta. El tercero es guardar la bitácora en la misma computadora. Tu cierre y tu dato para cambiar de nivel pueden ser otros si se pueden comprobar y salen de la tabla."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En un planetario, cada equipo manda una señal por hora a un registro central. Buscás ingresos a la computadora `cupula` entre las 13:00 y las 16:00 y no aparece ninguno. De `cupula` tampoco hay señales de esas horas. ¿Qué anotás en la bitácora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hecho: nadie entró a `cupula` entre las 13:00 y las 16:00",
+        "Hecho: `cupula` estuvo apagada entre las 13:00 y las 16:00",
+        "Hecho: no hay datos de `cupula` entre las 13:00 y las 16:00"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no hay datos. Como en la clase 1 de Detección, si falta la señal, la búsqueda vacía no dice que no pasó nada. La primera es la que más tranquiliza y la que más daño hace: alguien podría bajar el nivel por ella. La segunda es una explicación posible, no la única. Lo que falta saber va en otra entrada, como pregunta."
+    }
+  ]
+}

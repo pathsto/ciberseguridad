@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. A las 10:15, Nora escribe: «Ahora saco la copia de los pedidos». Nadie volvió a hablar de eso. ¿Cómo va en la bitácora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Como acción: Nora sacó la copia de los pedidos a las 10:15",
+        "Como decisión: Nora anuncia que va a sacar la copia de los pedidos",
+        "Como hecho: a las 10:15 ya existe una copia de los pedidos"
+      ],
+      "correcta": 1,
+      "explicacion": "Como decisión. Lo que hay es un anuncio, y pudo pasar cualquier cosa después: que la hiciera, que se olvidara o que fallara. La primera y la tercera dicen que la copia existe. Alguien puede confiar en ella y borrar el original. Cuando Nora diga que la sacó, va una acción nueva."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una ferretería está en UTC−3. A las 15:40, hora de allá, un empleado cuenta que a las 15:05 vio la caja abierta. ¿Qué horas lleva la entrada?",
+      "tipo": "opcion",
+      "opciones": [
+        "`hora_hecho` 18:40 y `hora_anotado` 18:40",
+        "`hora_hecho` 15:05 y `hora_anotado` 18:40",
+        "`hora_hecho` 18:05 y `hora_anotado` 18:40"
+      ],
+      "correcta": 2,
+      "explicacion": "18:05 y 18:40. Se suman tres horas a las dos, y cada una contesta otra pregunta: cuándo pasó y cuándo se supo. La primera opción borra los 35 minutos en los que nadie lo sabía. La segunda mezcla una hora local con una en UTC, y la caja parece abierta tres horas antes."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. La entrada 7 dice que se borraron 40 fichas. Una hora después, un registro completo muestra que fueron 4. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Agrego una entrada con el 4 y su fuente, que dice que corrige la 7",
+        "Cambio el 40 por un 4 en la entrada 7 y anoto la hora del cambio",
+        "Borro la entrada 7 y escribo una nueva con el mismo número"
+      ],
+      "correcta": 0,
+      "explicacion": "Agregás una que corrige la 7. Durante una hora se decidió creyendo que eran 40, y eso explica esas decisiones. Cambiar el número, aunque anotes la hora, borra lo que se creía. Borrar la 7 y usar su número hace lo mismo y no deja rastro."
+    }
+  ]
+}

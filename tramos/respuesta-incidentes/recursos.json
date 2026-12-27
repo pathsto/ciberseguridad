@@ -117,7 +117,7 @@
       "url": "https://www.rfc-editor.org/rfc/rfc3227",
       "licencia": "IETF Trust (solo enlace)",
       "idioma": "en",
-      "por_que": "Clases 2 y 3. Leído: §§2, 2.1, 2.2 y 4. Da un orden de volatilidad y avisa que apagar pronto o usar programas del equipo puede destruir evidencia. Es de 2002: los ejemplos cambian, el criterio no.",
+      "por_que": "Clases 2 y 3. Leído: §§2, 2.1, 2.2, 4 y 5. Da un orden de volatilidad y avisa que apagar pronto o usar programas del equipo puede destruir evidencia. Es de 2002: los ejemplos cambian, el criterio no.",
       "tipo": "documento",
       "revisado": null
     },
@@ -128,7 +128,7 @@
       "url": "https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf",
       "licencia": "dominio-publico-eeuu",
       "idioma": "en",
-      "por_que": "Clases 2, 3, 4, 9 y 10. Leído: §§3.1.3, 4.1.2, 4.1.3, 4.2.1 a 4.2.4, 5.2.1, 5.2.1.3 y 5.2.2. Explica qué se pierde al apagar, cómo se copia un disco y qué dicen las fechas. Es de 2006: donde habla de SHA-1 y MD5, acá se usa SHA-256, y su frase sobre copiar archivos se contrasta en la clase 10.",
+      "por_que": "Clases 2, 3, 4, 9 y 10. Leído: §§3.1.3, 4.1.2, 4.1.3, 4.2.1 a 4.2.4, 5.2.1, 5.2.1.1, 5.2.1.3 y 5.2.2. Explica qué se pierde al apagar, cómo se copia un disco y qué dicen las fechas. Es de 2006: donde habla de SHA-1 y MD5, acá se usa SHA-256, y su frase sobre copiar archivos se contrasta en la clase 10.",
       "tipo": "documento",
       "revisado": null
     },
@@ -150,7 +150,29 @@
       "url": "https://www.debian.org/releases/trixie/release-notes/issues.en.html#the-temporary-files-directory-tmp-is-now-stored-in-a-tmpfs",
       "licencia": "GPL-2.0 (solo enlace)",
       "idioma": "en",
-      "por_que": "Clase 2. Leído: §5.1.6. Explica por qué lo guardado en /tmp puede perderse al reiniciar y qué cambia en un sistema actualizado.",
+      "por_que": "Clase 2. Leído: §§5.1.6 y 5.2.1. Explica por qué lo guardado en /tmp puede perderse al reiniciar, cuándo se limpia y qué cambia en un sistema actualizado.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "tmpfiles-man",
+      "titulo": "tmpfiles.d(5)",
+      "autor": "Proyecto systemd",
+      "url": "https://manpages.debian.org/trixie/systemd/tmpfiles.d.5.en.html",
+      "licencia": "LGPL-2.1 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: las letras d, D y q. Explica la regla que vacía una carpeta al arrancar: por eso algo guardado en el disco puede no estar después de reiniciar.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "journald-conf-man",
+      "titulo": "journald.conf(5)",
+      "autor": "Proyecto systemd",
+      "url": "https://manpages.debian.org/trixie/systemd/journald.conf.5.en.html",
+      "licencia": "LGPL-2.1 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 2. Leído: Storage= y SyncIntervalSec=. Dice cuándo el registro se guarda en disco y cuándo solo en memoria, y cada cuánto pasa al disco.",
       "tipo": "documento",
       "revisado": null
     },
@@ -172,7 +194,7 @@
       "url": "https://manpages.debian.org/trixie/mount/mount.8.en.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 4. Leído: la opción -r, --read-only. Avisa que ext3 y ext4 pueden escribir aunque se monten en solo lectura, y cómo evitarlo. Solo enlace.",
+      "por_que": "Clases 2 y 4. Leído: las opciones relatime y strictatime, y -r, --read-only. Dice cuándo una lectura cambia la fecha de acceso, y avisa que ext3 y ext4 pueden escribir aunque se monten en solo lectura, y cómo evitarlo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },

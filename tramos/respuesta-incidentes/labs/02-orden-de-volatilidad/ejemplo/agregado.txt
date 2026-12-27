@@ -1,0 +1,18 @@
+$ readlink /proc/5/exe
+/home/radio/totoral-escena/copia-sleep (deleted)
+
+$ TZ=UTC0 stat -c '%x  %y' /tmp/totoral-nota.txt
+2026-12-27 03:07:44.787473921 +0000  2026-12-27 03:07:32.172184643 +0000
+
+$ cat /tmp/totoral-nota.txt
+Nota de la escena de práctica, inofensiva. Marca 0a8506bdca8d
+
+$ TZ=UTC0 stat -c '%x  %y' /tmp/totoral-nota.txt
+2026-12-27 03:07:44.787473921 +0000  2026-12-27 03:07:32.172184643 +0000
+
+$ findmnt -n -o OPTIONS /tmp | tail -n 1
+rw,nosuid,nodev,relatime,mode=755,uid=1000,gid=1000,inode64
+
+$ sha256sum /usr/bin/sleep
+5f38b5ed469e7b3c11ab75230de360651268d983260b5c9cea36f81a5a8ed842  /usr/bin/sleep
+

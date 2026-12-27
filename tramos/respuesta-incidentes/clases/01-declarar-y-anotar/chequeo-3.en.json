@@ -1,0 +1,32 @@
+{
+  "original": "a55f21e90608",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At 10:15, Nora writes: “I'm making the copy of the orders now”. Nobody mentioned it again. How does it go in the log?",
+      "opciones": [
+        "As an action: Nora made the copy of the orders at 10:15",
+        "As a decision: Nora announces she is going to make the copy of the orders",
+        "As a fact: at 10:15 a copy of the orders already exists"
+      ],
+      "explicacion": "As a decision. What you have is an announcement, and anything could have happened afterwards: that she did it, that she forgot or that it failed. The first and the third say the copy exists. Someone may trust it and delete the original. When Nora says she made it, a new action goes in."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A hardware shop is in UTC−3. At 15:40, their time, an employee says that at 15:05 they saw the till open. What times does the entry have?",
+      "opciones": [
+        "`hora_hecho` 18:40 and `hora_anotado` 18:40",
+        "`hora_hecho` 15:05 and `hora_anotado` 18:40",
+        "`hora_hecho` 18:05 and `hora_anotado` 18:40"
+      ],
+      "explicacion": "18:05 and 18:40. You add three hours to both, and each one answers a different question: when it happened and when it became known. The first option wipes out the 35 minutes when nobody knew. The second mixes a local time with a UTC one, and the till seems open three hours earlier."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Entry 7 says 40 records were deleted. An hour later, a complete log shows there were 4. What do you do?",
+      "opciones": [
+        "I add an entry with the 4 and its source, which says it corrects entry 7",
+        "I change the 40 to a 4 in entry 7 and note the time of the change",
+        "I delete entry 7 and write a new one with the same number"
+      ],
+      "explicacion": "You add one that corrects entry 7. For an hour, decisions were made believing there were 40, and that explains those decisions. Changing the number, even if you note the time, wipes out what was believed. Deleting entry 7 and using its number does the same and leaves no trace."
+    }
+  }
+}

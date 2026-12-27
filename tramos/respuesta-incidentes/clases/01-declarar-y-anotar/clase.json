@@ -1,0 +1,156 @@
+{
+  "id": "respuesta-incidentes/01",
+  "titulo": "Declarar un incidente y anotar mientras pasa",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Saber qué es escalar un caso y por qué se hace con criterios escritos, como en el tramo Detección y operaciones de seguridad. La clase lo recuerda en una frase.",
+    "Usar la terminal para entrar a una carpeta y correr un programa, y editar un archivo de texto.",
+    "No hace falta haber hecho otra clase de este tramo. Qué es una bitácora, qué es UTC y cómo se pasa una hora está explicado acá."
+  ],
+  "entender": [
+    "Qué cambia cuando un caso se declara incidente, aunque todavía no se sepa la causa.",
+    "Por qué dirige una sola persona, y por qué no puede ser la dueña de la cuenta sospechosa.",
+    "Por qué en una bitácora lo equivocado se corrige con otra entrada y no se borra."
+  ],
+  "construir": {
+    "que": "Una tabla de tres niveles escrita antes de ver los casos, las declaraciones de cuatro casos que cambian y la bitácora de un incidente, con sus correcciones a la vista.",
+    "comprobar": "Un programa revisa que en todo momento dirija una sola persona, que cada nivel cite su fila y que cada corrección apunte a una entrada anterior. Después cerrá el chat y contestá ocho preguntas solo con la bitácora: si una respuesta la sabés de memoria y no está escrita, te dice que faltaba."
+  },
+  "objetivos": [
+    "Decidir si un caso escalado es un incidente antes de buscarle un nivel.",
+    "Declarar un incidente con qué se sabe, desde cuándo, nivel, quién dirige, próximo control y criterio de cierre.",
+    "Aplicar la misma tabla de niveles a casos distintos, y subir o bajar el nivel solo por hechos.",
+    "Reconocer cuándo tiene que cambiar quien dirige, y desde qué momento vale el cambio.",
+    "Llevar una bitácora que separe hechos, decisiones, acciones y preguntas, y corregirla sin borrar."
+  ],
+  "minutos": 325,
+  "bibliografia": [
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, RS.MA-01 a RS.MA-03 y RS.AN-06. Qué se comprueba primero, por qué conviene que alguien dirija y qué se cuida del registro. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "ncsc-plan",
+      "grupo": "base",
+      "para_que": "En inglés, «Severity matrix» y «Authorities». Un ejemplo de tabla de gravedad para adaptar, y quién puede autorizar un corte."
+    },
+    {
+      "ref": "guardia-roles",
+      "grupo": "base",
+      "para_que": "En inglés, «Incident Commander» y «Scribe». Qué hace quien dirige y qué hace quien anota. Son los roles de una empresa: en un equipo chico se juntan."
+    },
+    {
+      "ref": "guardia-gravedad",
+      "grupo": "base",
+      "para_que": "En inglés. De ahí sale qué hacer cuando dudás entre dos niveles. Sirve también para comparar tu tabla con una real."
+    },
+    {
+      "ref": "sre-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, «Live Incident State Document» y «Clear, Live Handoff». Dónde llevar el registro y cuándo termina de cambiar quien dirige."
+    },
+    {
+      "ref": "csf-es",
+      "grupo": "profundizar",
+      "para_que": "En español, las categorías RS.MA y RS.AN: los mismos resultados que leíste en inglés, sin las recomendaciones."
+    },
+    {
+      "ref": "ncsc-equipo",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Los roles de un equipo de respuesta más grande, para ver qué tareas existen aunque las haga una sola persona."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "El festival (8 min)",
+      "texto": "Caso ficticio. Un festival de cortos lo organizan tres personas: Alba, que lo dirige; Ciro, que maneja la página; y Mora, que atiende al público. A las 10:00, Mora avisa que la página muestra horarios que nadie cargó. A las 10:20 se sabe que los cambió la cuenta de Ciro, y él dice que no fue. Los tres empiezan a probar cosas a la vez. Ciro escribe «ya hago una copia» y sigue con otra cosa. ¿Quién tendría que decidir qué se hace, y desde qué hora? ¿Cuánto apura, y con qué dato lo decidís? ¿Qué dejarías escrito para que mañana se entienda qué pasó? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Alguien se hace cargo (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Es un incidente? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Cuando el caso cambia (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Nivel y quién dirige (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo anotado se corrige, no se borra (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué se anota (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Cuatro casos y treinta mensajes (210 min)",
+      "archivo": "practica.md",
+      "lab": "labs/01-declarar-y-anotar",
+      "verifica": "labs/01-declarar-y-anotar/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen para Marta (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación buscá el mensaje o el momento del caso que la sostiene. Preguntate si dice eso mismo o algo parecido."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
