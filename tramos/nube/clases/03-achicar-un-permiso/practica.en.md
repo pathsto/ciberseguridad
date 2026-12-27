@@ -1,5 +1,5 @@
 ---
-original: fcb5aafc54a3
+original: 6396f9423587
 ---
 # Two permissions, two tables
 
@@ -35,7 +35,7 @@ You need Python 3.9 or later. The programs, their output and the file names are 
 | `tabla-asistente.json` and `asistente.json` | The same for the agent, empty |
 | `evaluador.py`, `tabla.py` and `resumen.py` | The programs. Not to be changed |
 
-`evaluador.py` decides whether a policy allows a request. It reads part of the AWS format: `Effect`, `Action`, `Resource` with `*` and `?`, and three conditions (`StringEquals`, `StringLike` and `StringNotEquals`). To anything else it answers «no lo puedo evaluar» (I can't evaluate it), which is neither yes nor no. It is for studying: it doesn't replace the provider's.
+`evaluador.py` decides whether a policy allows a request. It reads part of the AWS format: `Effect`, `Action`, `Resource` with `*` and `?`, and three conditions (`StringEquals`, `StringLike` and `StringNotEquals`). To anything else it answers «no lo puedo evaluar» (I can't evaluate this), which is neither yes nor no. It is for studying: it doesn't replace the provider's.
 
 The storage has two buckets:
 
@@ -52,7 +52,7 @@ The storage has two buckets:
    python3 tabla.py copias-anterior.json tabla-copias.json
    ```
 
-   Each line starts with `bien` (fine) or `FALLA` (fail), and ends with the rule that decided. «Sin permiso» (no permission) means that no rule allows it. «Prohibido» (forbidden), that a `Deny` rule reaches it. In the table, both count as `rechazado`.
+   Each line starts with `bien` (fine) or `FALLA` (fail), and ends with the rule that decided. «No hay permiso» (there is no permission) means that no rule allows it. «Está prohibido» (it is forbidden), that a `Deny` rule reaches it. In the table, both count as `rechazado`.
 
 **To pick up later:** the `permisos` folder and your reading of the policy.
 
@@ -201,7 +201,7 @@ Its policy today is `asistente-anterior.json`. Whoever put it there said: “It'
    sh PATH/tramos/nube/labs/03-achicar-un-permiso/check.sh .
    ```
 
-   It has to end in «Todo bien.» (all fine). It doesn't review your explanations or your predictions.
+   It has to end in «Todo bien.» (all fine). It doesn't review your explanations or your predictions. It doesn't test every possible request either: like your table, it speaks for the ones it has.
 
 **To pick up later:** the four files and the output.
 

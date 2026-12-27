@@ -24,13 +24,13 @@ El evaluador es para estudiar. Lee `Effect`, `Action`, `Resource` y tres condici
 | --- | --- |
 | `command not found: python3`, o Windows abre la tienda | Probá con `py` o `python`. Si no está, instalalo desde [python.org](https://www.python.org/downloads/) |
 | `can't open file` o `No such file` | La terminal está en otra carpeta, o el nombre es otro. Entrá en `permisos` con `cd` |
-| `No pude leer los archivos: Expecting...` | Al JSON le falta o le sobra un signo. El aviso dice el renglón (`line`). Suele ser una coma: va entre dos elementos, y no después del último. El error puede estar en el renglón anterior |
+| `No pude leer los archivos: Expecting...` o `Illegal trailing comma...` | Al JSON le falta o le sobra un signo. El aviso dice el renglón (`line`). Suele ser una coma: va entre dos elementos, y no después del último. El error puede estar en el renglón anterior |
 | `la clave ... está dos veces` | Dentro de unas mismas llaves hay dos veces el mismo campo. Con varios valores, va una lista: `["…", "…"]` |
 | `a la fila 3 le falta...` | Compará esa fila con las dos que ya venían |
 | `la fila 3 usa un comodín` | Una fila es un pedido y nombra un archivo. Los comodines van en la política |
 | `no lo puedo evaluar` | La política usa algo fuera del recorte. El renglón dice qué |
-| La lista da `sin permiso` | En la política, el recurso es el depósito, sin nada después. En la fila, el prefijo va en `datos` |
-| Guardar da `sin permiso` y el recurso está bien | Mirá si la condición quedó en la misma regla: solo la lista trae `s3:prefix` |
+| La lista da `no hay permiso` | En la política, el recurso es el depósito, sin nada después. En la fila, el prefijo va en `datos` |
+| Guardar da `no hay permiso` y el recurso está bien | Mirá si la condición quedó en la misma regla: solo la lista trae `s3:prefix` |
 
 Para volver al principio, copiá de nuevo el archivo desde `inicial/`.
 

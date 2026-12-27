@@ -89,13 +89,13 @@ bien   guardar la copia de una noche: permitido · GuardarYRestaurar
 bien   guardar una copia del año que viene: permitido · GuardarYRestaurar
 bien   listar las copias: permitido · ListarCopias
 bien   bajar una copia para restaurar: permitido · GuardarYRestaurar
-bien   borrar una copia: sin permiso · ninguna regla lo permite
-bien   cambiar quién puede ver una copia: sin permiso · ninguna regla lo permite
-bien   leer los préstamos de noviembre: sin permiso · ninguna regla lo permite
-bien   leer el documento de una socia: sin permiso · ninguna regla lo permite
-bien   pisar un archivo del catálogo: sin permiso · ninguna regla lo permite
-bien   listar el depósito entero: sin permiso · ninguna regla lo permite
-bien   listar los préstamos: sin permiso · ninguna regla lo permite
+bien   borrar una copia: no hay permiso · ninguna regla lo permite
+bien   cambiar quién puede ver una copia: no hay permiso · ninguna regla lo permite
+bien   leer los préstamos de noviembre: no hay permiso · ninguna regla lo permite
+bien   leer el documento de una socia: no hay permiso · ninguna regla lo permite
+bien   pisar un archivo del catálogo: no hay permiso · ninguna regla lo permite
+bien   listar el depósito entero: no hay permiso · ninguna regla lo permite
+bien   listar los préstamos: no hay permiso · ninguna regla lo permite
 11 filas, 0 con falla
 ```
 
@@ -112,7 +112,7 @@ bien   listar los préstamos: sin permiso · ninguna regla lo permite
 **La política por conteo** falla en dos filas, una de cada lado:
 
 ```text
-FALLA  bajar una copia para restaurar: sin permiso (esperaba permitido) · ninguna regla lo permite
+FALLA  bajar una copia para restaurar: no hay permiso (esperaba permitido) · ninguna regla lo permite
 FALLA  borrar una copia: permitido (esperaba rechazado) · LoQueUso
 11 filas, 2 con falla
 ```
@@ -130,7 +130,7 @@ Esa noche no se nota ninguna: guardar y listar andan. La de restaurar aparece cu
 
 **La política anterior** falla en siete filas, todas de «rechazado». Las cuatro de «permitido» dan bien: solas, no habrían notado nada.
 
-**La única en notar una abertura** es «leer el documento de una socia», con la **c**. Se parece a «leer los préstamos», y prueba otra cosa: la barra. Si alguien la borra, `copias*` pasa toda la tabla. Conviene que el nombre de la fila lo diga.
+**La única en notar una abertura**, en esta tabla, es «leer el documento de una socia», con la **c**. En la tuya puede haber otras: si no pusiste la fila de cambiar permisos, «borrar una copia» es la única que nota la **a**. La del documento se parece a «leer los préstamos», y prueba otra cosa: la barra. Si alguien la borra, `copias*` pasa toda la tabla. Conviene que el nombre de la fila lo diga.
 
 **Qué muestra y qué no.** Muestra que la tabla nota esos cuatro cambios. No muestra que note cualquier otro, ni que el proveedor decida igual con otras políticas en juego.
 
@@ -161,7 +161,7 @@ bien   leer los libros publicados: permitido · SoloLectura
 bien   leer un archivo que se sume: permitido · SoloLectura
 FALLA  leer los préstamos de noviembre: permitido (esperaba rechazado) · SoloLectura
 FALLA  leer una ficha sin revisar: permitido (esperaba rechazado) · SoloLectura
-bien   cambiar lo publicado: sin permiso · ninguna regla lo permite
+bien   cambiar lo publicado: no hay permiso · ninguna regla lo permite
 FALLA  listar el depósito interno: permitido (esperaba rechazado) · SoloLectura
 6 filas, 3 con falla
 ```

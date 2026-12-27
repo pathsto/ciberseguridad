@@ -1,5 +1,5 @@
 ---
-original: 6d6c01c2ead1
+original: b8d262acae1c
 ---
 # Solution: two permissions, two tables
 
@@ -92,13 +92,13 @@ bien   guardar la copia de una noche: permitido · GuardarYRestaurar
 bien   guardar una copia del año que viene: permitido · GuardarYRestaurar
 bien   listar las copias: permitido · ListarCopias
 bien   bajar una copia para restaurar: permitido · GuardarYRestaurar
-bien   borrar una copia: sin permiso · ninguna regla lo permite
-bien   cambiar quién puede ver una copia: sin permiso · ninguna regla lo permite
-bien   leer los préstamos de noviembre: sin permiso · ninguna regla lo permite
-bien   leer el documento de una socia: sin permiso · ninguna regla lo permite
-bien   pisar un archivo del catálogo: sin permiso · ninguna regla lo permite
-bien   listar el depósito entero: sin permiso · ninguna regla lo permite
-bien   listar los préstamos: sin permiso · ninguna regla lo permite
+bien   borrar una copia: no hay permiso · ninguna regla lo permite
+bien   cambiar quién puede ver una copia: no hay permiso · ninguna regla lo permite
+bien   leer los préstamos de noviembre: no hay permiso · ninguna regla lo permite
+bien   leer el documento de una socia: no hay permiso · ninguna regla lo permite
+bien   pisar un archivo del catálogo: no hay permiso · ninguna regla lo permite
+bien   listar el depósito entero: no hay permiso · ninguna regla lo permite
+bien   listar los préstamos: no hay permiso · ninguna regla lo permite
 11 filas, 0 con falla
 ```
 
@@ -115,7 +115,7 @@ bien   listar los préstamos: sin permiso · ninguna regla lo permite
 **The policy by count** fails in two rows, one on each side: downloading a backup to restore it, and deleting a backup.
 
 ```text
-FALLA  bajar una copia para restaurar: sin permiso (esperaba permitido) · ninguna regla lo permite
+FALLA  bajar una copia para restaurar: no hay permiso (esperaba permitido) · ninguna regla lo permite
 FALLA  borrar una copia: permitido (esperaba rechazado) · LoQueUso
 11 filas, 2 con falla
 ```
@@ -133,7 +133,7 @@ That night neither is noticed: saving and listing work. The restore one shows up
 
 **The old policy** fails in seven rows, all of them “rejected” ones. The four “allowed” ones come out fine: on their own, they wouldn't have noticed anything.
 
-**The only one to notice an opening** is “reading a member's document”, with **c**. It looks like “reading the loans”, and it tests something else: the slash. If someone deletes it, `copias*` passes the whole table. It helps if the name of the row says so.
+**The only one to notice an opening**, in this table, is “reading a member's document”, with **c**. In yours there may be others: if you didn't add the row about changing permissions, “deleting a backup” is the only one that notices **a**. The document one looks like “reading the loans”, and it tests something else: the slash. If someone deletes it, `copias*` passes the whole table. It helps if the name of the row says so.
 
 **What it shows and what it doesn't.** It shows that the table notices those four changes. It doesn't show that it notices any other, or that the provider decides the same way with other policies in play.
 
@@ -164,7 +164,7 @@ bien   leer los libros publicados: permitido · SoloLectura
 bien   leer un archivo que se sume: permitido · SoloLectura
 FALLA  leer los préstamos de noviembre: permitido (esperaba rechazado) · SoloLectura
 FALLA  leer una ficha sin revisar: permitido (esperaba rechazado) · SoloLectura
-bien   cambiar lo publicado: sin permiso · ninguna regla lo permite
+bien   cambiar lo publicado: no hay permiso · ninguna regla lo permite
 FALLA  listar el depósito interno: permitido (esperaba rechazado) · SoloLectura
 6 filas, 3 con falla
 ```

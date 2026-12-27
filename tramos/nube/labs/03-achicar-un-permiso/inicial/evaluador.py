@@ -8,8 +8,8 @@ import json
 import re
 
 PERMITIDO = "permitido"
-SIN_PERMISO = "sin permiso"  # ninguna regla lo permite
-PROHIBIDO = "prohibido"  # una regla Deny lo alcanza
+SIN_PERMISO = "no hay permiso"  # ninguna regla lo permite
+PROHIBIDO = "está prohibido"  # una regla Deny lo alcanza
 NO_SE = "no lo puedo evaluar"
 OPERADORES = ("StringEquals", "StringLike", "StringNotEquals")
 

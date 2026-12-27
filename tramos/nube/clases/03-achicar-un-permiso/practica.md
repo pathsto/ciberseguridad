@@ -38,7 +38,7 @@ El almacenamiento tiene dos depósitos:
 
 | Depósito | Qué hay |
 | --- | --- |
-| `red-calafate-interno` | `copias/`, las copias de la base de datos. `copias-documentos/`, los documentos escaneados de quienes se asocian. `prestamos/`, qué se llevó cada persona |
+| `red-calafate-interno` | `copias/`, las copias de la base de datos. `copias-documentos/`, los documentos de identidad escaneados de quienes se asocian. `prestamos/`, qué se llevó cada persona |
 | `red-calafate-catalogo` | `publicado/`, lo que se muestra en la página. `publicado-pruebas/`, fichas sin revisar |
 
 5. Abrí `copias-anterior.json` con un editor de texto. Decí con tus palabras qué permite.
@@ -49,7 +49,7 @@ El almacenamiento tiene dos depósitos:
    python3 tabla.py copias-anterior.json tabla-copias.json
    ```
 
-   Cada renglón empieza con `bien` o `FALLA`, y termina con la regla que decidió. «Sin permiso» quiere decir que ninguna regla lo permite. «Prohibido», que una regla `Deny` lo alcanza. En la tabla, los dos cuentan como `rechazado`.
+   Cada renglón empieza con `bien` o `FALLA`, y termina con la regla que decidió. «No hay permiso» quiere decir que ninguna regla lo permite. «Está prohibido», que una regla `Deny` lo alcanza. En la tabla, los dos cuentan como `rechazado`.
 
 **Para retomar:** la carpeta `permisos` y tu lectura de la política.
 
@@ -198,7 +198,7 @@ Su política de hoy es `asistente-anterior.json`. Quien la puso dijo: «Es solo 
    sh RUTA/tramos/nube/labs/03-achicar-un-permiso/check.sh .
    ```
 
-   Tiene que terminar en «Todo bien.». No revisa tus explicaciones ni tus predicciones.
+   Tiene que terminar en «Todo bien.». No revisa tus explicaciones ni tus predicciones. Tampoco prueba todos los pedidos posibles: como tu tabla, habla de los que tiene.
 
 **Para retomar:** los cuatro archivos y la salida.
 

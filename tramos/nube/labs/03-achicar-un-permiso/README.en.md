@@ -1,5 +1,5 @@
 ---
-original: fcef54ca7f8a
+original: 04b8f04b37fb
 ---
 # Shrinking a permission without stopping the work
 
@@ -19,7 +19,7 @@ What is expected:
 
 Each line of the checker starts with `bien` (fine) or `FALLA` (fail), and the one that fails says what to look at. If a row asks for something the task sheet doesn't decide, such as a file in `copias/` with another name, the checker doesn't dispute it. It doesn't review your predictions or your explanations.
 
-The evaluator is for studying. It reads `Effect`, `Action`, `Resource` and three conditions, on storage and with a single policy. To anything else it answers «no lo puedo evaluar» (I can't evaluate it).
+The evaluator is for studying. It reads `Effect`, `Action`, `Resource` and three conditions, on storage and with a single policy. To anything else it answers «no lo puedo evaluar» (I can't evaluate this).
 
 ## If something fails
 
@@ -27,13 +27,13 @@ The evaluator is for studying. It reads `Effect`, `Action`, `Resource` and three
 | --- | --- |
 | `command not found: python3`, or Windows opens the store | Try `py` or `python`. If it isn't there, install it from [python.org](https://www.python.org/downloads/) |
 | `can't open file` or `No such file` | The terminal is in another folder, or the name is different. Go into `permisos` with `cd` |
-| `No pude leer los archivos: Expecting...` (I couldn't read the files) | The JSON has a character missing or too many. The message gives the line (`line`). It's usually a comma: it goes between two items, and not after the last one. The mistake may be on the line before |
+| `No pude leer los archivos: Expecting...` or `Illegal trailing comma...` (I couldn't read the files) | The JSON has a character missing or too many. The message gives the line (`line`). It's usually a comma: it goes between two items, and not after the last one. The mistake may be on the line before |
 | `la clave ... está dos veces` (the key is there twice) | Inside the same braces the same field appears twice. For several values, use a list: `["…", "…"]` |
 | `a la fila 3 le falta...` (row 3 is missing…) | Compare that row with the two that were already there |
 | `la fila 3 usa un comodín` (row 3 uses a wildcard) | A row is a request and names one file. Wildcards go in the policy |
 | `no lo puedo evaluar` | The policy uses something outside the part we cover. The line says what |
-| The list gives `sin permiso` (no permission) | In the policy, the resource is the bucket, with nothing after it. In the row, the prefix goes in `datos` |
-| Saving gives `sin permiso` and the resource is right | Check whether the condition ended up in the same rule: only the list carries `s3:prefix` |
+| The list gives `no hay permiso` (there is no permission) | In the policy, the resource is the bucket, with nothing after it. In the row, the prefix goes in `datos` |
+| Saving gives `no hay permiso` and the resource is right | Check whether the condition ended up in the same rule: only the list carries `s3:prefix` |
 
 To go back to the start, copy the file again from `inicial/`.
 

@@ -167,6 +167,7 @@ def validas(raiz):
             ("acciones con otras mayúsculas", {"copias": politica(permitir(["S3:putobject", "s3:getObject"], [COPIAS + "*"]), LISTA)}),
             ("una fila que la ficha no decide", {"tabla-copias": tabla_c + [fila("s3:GetObject", COPIAS + "notas.txt", "permitido")]}),
             ("la misma fila al revés, con nombres ajustados", {"copias": politica(guardar, bajar, LISTA), "tabla-copias": tabla_c + [fila("s3:GetObject", COPIAS + "notas.txt", "rechazado")]}),
+            ("tabla sin la fila de cambiar permisos", {"tabla-copias": [una for una in tabla_c if una["accion"] != "s3:PutObjectAcl"]}),
             ("agente: una sola regla sin lista", {"asistente": {"Statement": nueva_a["Statement"][0]}}),
             ("agente: solo archivos .json", {"asistente": politica(permitir("s3:GetObject", PUBLICADO + "*.json"))}),
             ("agente: tabla mínima", {"tabla-asistente": [tabla_a[0], *tabla_a[2:4], fila("s3:DeleteObject", PUBLICADO + "horarios.json", "rechazado")]})):

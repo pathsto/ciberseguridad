@@ -1,5 +1,5 @@
 {
-  "original": "11e82c3dedf3",
+  "original": "b95e6c86a597",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. A theatre cut down a program's permission. Its table has eight rows, all “allowed”, and all eight come out fine. What does it show?",
@@ -20,7 +20,7 @@
       "explicacion": "It doesn't notice. The resource is still `recetas/*`. `clientes/` is somewhere else, and the list is asked for on the bucket. What was opened is deleting, saving and changing permissions in `recetas/`. A row like “delete `recetas/pan.pdf`” is needed."
     },
     "c3-3": {
-      "enunciado": "Fictional case. A week after a permission was cut down, a program's monthly report fails: “no permission” to save in `informes/`. The written task says it saves it. What fixes it without reopening the rest?",
+      "enunciado": "Fictional case. A week after a permission was cut down, a program's monthly report fails: “there is no permission” to save in `informes/`. The written task says it saves it. What fixes it without reopening the rest?",
       "opciones": [
         "Adding that action on `informes/`, and its row in the table",
         "Going back to the old policy and leaving it there",
