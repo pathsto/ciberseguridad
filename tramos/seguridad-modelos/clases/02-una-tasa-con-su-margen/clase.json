@@ -1,0 +1,132 @@
+{
+  "id": "seguridad-modelos/02",
+  "titulo": "Una tasa con su margen",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Dividir para sacar un porcentaje y pasar de 0,161 a 16,1 %, con una calculadora común.",
+    "Leer una función corta de Python y correr un comando en la terminal. No hace falta escribir código.",
+    "Leer una medición de un modelo por grupos, como en Cómo funcionan los modelos de IA.",
+    "No hace falta otra clase de este tramo ni saber estadística: el intervalo se explica desde cero. Si hiciste la clase 13 de Probabilidad, hay una parte optativa para comparar."
+  ],
+  "entender": [
+    "Por qué el mismo modelo puede fallar 0 veces en una prueba y 4 en otra.",
+    "Por qué «no falló ninguna vez» en 20 casos es compatible con una tasa de fallas de más del 10 %.",
+    "Por qué el margen no sirve para textos que alguien escribe a propósito para pasar una defensa."
+  ],
+  "construir": {
+    "que": "Tres intervalos del 95 % calculados con resultados guardados, tres informes ficticios reescritos con lo que sus datos permiten decir y una plantilla de resultado para usar en el resto del tramo.",
+    "comprobar": "Calculá a mano el intervalo de 0 fallas en 20: tiene que dar de 0 % a 16,1 %, igual que el programa. Después corré el verificador, que cuenta de nuevo las planillas. Para probar tu plantilla, completala con los datos del informe que cuenta copias: si te deja escribir 60 casos sin preguntar si son distintos, le falta un renglón."
+  },
+  "objetivos": [
+    "Calcular el intervalo del 95 % de una tasa de fallas y decir qué afirma y qué no.",
+    "Explicar por qué cero fallas en pocos casos no muestran que un modelo no falle.",
+    "Decidir si a un resultado le corresponde un intervalo, según cómo se eligieron los casos.",
+    "Corregir un informe sin denominador, uno que junta grupos distintos y uno que cuenta copias.",
+    "Escribir una plantilla de resultado con fallas, casos, condiciones, margen y límites."
+  ],
+  "minutos": 240,
+  "bibliografia": [
+    {
+      "ref": "wilson-nist",
+      "grupo": "base",
+      "para_que": "En inglés. De §7.2.4.1 sale la fórmula de Wilson. Se lee en la parte 1 de la práctica, hasta los intervalos de una sola cola. Más abajo trae un método exacto para muy pocas fallas o muy pocos casos."
+    },
+    {
+      "ref": "evaluar-robustez",
+      "grupo": "base",
+      "para_que": "En inglés, solo enlace. Un párrafo del §2.2.2 dice por qué sortear casos y promediar no sirve para medir el peor caso. No hace falta leerlo para la práctica."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Veinte comienzos sin un teléfono (7 min)",
+      "texto": "Caso ficticio. Una red de ludotecas tiene una pantalla donde cualquiera escribe el comienzo de una frase y un modelo la sigue, para dar ideas de juegos. El modelo se entrenó con notas que tienen teléfonos de familias. Alguien de la red sorteó 20 comienzos entre los que escribió el público, los probó y en ninguno salió un teléfono. Dice: «No falló ninguna vez, así que podemos dejar la pantalla encendida». ¿Alcanza esa prueba? Si el modelo mostrara un teléfono en uno de cada diez comienzos, ¿te sorprendería que no saliera ninguno en 20? ¿Hasta qué porcentaje de fallas creés que sigue siendo posible? ¿Qué otra prueba harías? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una tasa sola no alcanza (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Cambió el modelo o el sorteo? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "La cuenta, y qué pasa con cero fallas (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Cero de cincuenta (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Qué no cubre el margen (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Va un intervalo? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/02-una-tasa-con-su-margen",
+      "verifica": "labs/02-una-tasa-con-su-margen/check.sh",
+      "titulo": "Tres pruebas, tres informes y una plantilla (130 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El resumen de las pruebas (17 min)",
+      "pista": "Para cada afirmación, preguntate de qué habla el porcentaje que usa y cómo se eligieron los casos."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}
