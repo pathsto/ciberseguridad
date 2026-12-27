@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una editorial parte el trabajo de su agente. La primera tarea lee los correos y pasa solo un tipo de pedido y un número de libro. La segunda recibe eso y actúa. ¿Qué evita esta separación, por sí sola?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la primera tarea siga una orden escrita en un correo",
+        "Que el texto de un correo llegue a la tarea que actúa",
+        "Que se actúe sobre un libro que nadie pidió tocar"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el texto llegue a la que actúa: por dos campos cerrados no entra una frase. La primera tarea sigue leyendo correos y se puede dejar convencer. Entonces puede pasar un número equivocado, y la segunda lo toma. El error más probable es el tercero, porque el número parece un dato limpio. Es cerrado, y lo eligió alguien que leyó el correo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un agente lee correos de desconocidos y fichas de clientes. No cambia nada ni manda nada: le muestra un borrador a Olga, que decide si lo envía. ¿Qué se puede decir con la Rule of Two?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que reúne dos de las tres cosas, y no más",
+        "Que el borrador se puede enviar sin leerlo",
+        "Que ya no importa qué fichas puede ver"
+      ],
+      "correcta": 0,
+      "explicacion": "Que reúne dos: textos ajenos y datos privados. Lo que sale lo decide Olga. Si aprueba sin leer, el control queda en el papel, y Meta nombra ese caso entre los límites de su regla. Tampoco reemplaza el resto: si para contestar alcanza con una ficha, ver todas sigue siendo de más. Cumplir la regla no es lo mismo que terminar."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un equipo compara dos diseños. Con A no se alcanza ninguno de los resultados malos buscados y se cumple 1 de 6 tareas. Con B se alcanza uno, un turno cancelado que se puede volver a dar, y se cumplen 5 de 6. El informe dice: «Elegimos A porque no se alcanza ninguno». ¿Qué le falta a esa razón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Decir que un modelo bien entrenado no pediría nada malo",
+        "Repetir la prueba hasta que A tampoco pierda tareas",
+        "Decir que se pierden cinco tareas y quién las va a hacer"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta la otra columna. Quizá A igual convenga, por ejemplo si esas cinco tareas ya las hace otra persona; con lo escrito no se sabe. Repetir la prueba no cambia lo que el diseño permite. Y confiar en el modelo abandona la medida: se mira qué se le permite. El error más común es tomar «ningún resultado malo» como una razón completa."
+    }
+  ]
+}

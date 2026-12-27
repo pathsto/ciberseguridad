@@ -1,0 +1,55 @@
+{
+  "original": "d3405cc7712d",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A museum's agent helps to organize visits. Which of these tools can carry data out?",
+      "opciones": [
+        "`contar_visitas(mes)` (count visits): the program returns a number to the model",
+        "`renombrar_carpeta(numero, nombre)` (rename folder): it changes the name of a folder shared with the schools",
+        "`ordenar_lista(criterio)` (sort list): it sorts an internal list by date or by name"
+      ],
+      "explicacion": "`renombrar_carpeta`. The model writes the name and the schools see it. It doesn't say “send” or “publish”, and that's why it gets overlooked. `contar_visitas` goes the other way: something reaches the model. In `ordenar_lista` the criterion is one of two and the list is internal. The useful question isn't what the tool is called, but who sees what the model wrote."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. To find faults faster, an agent's program sends another company's service the whole conversation every time something crashes. The conversation includes customer records. Which change keeps the notice useful and cuts that way out?",
+      "opciones": [
+        "Send which part failed and a case number, and keep the rest inside",
+        "Leave it as it is, because the model didn't choose that destination",
+        "Send the conversation in Base64, so that it can't be read at a glance"
+      ],
+      "explicacion": "Send the minimum needed to know what failed, with a number for finding the detail inside. The second mistake confuses who chose the destination with what travels: here the data gets out through a decision of the program, with no outside order. The third changes the letters and protects nothing. Error notices are often left off the list of ways out because nobody thinks of them as sending something."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A team tests its agent with an obedient fake model that tries to get a marker out through four ways out. With the limits in place, the marker reaches nobody through any of them. What can the report say?",
+      "opciones": [
+        "That a real model won't try those ways out",
+        "That the agent has no other ways out",
+        "That, faced with those requests, the program doesn't let the marker out"
+      ],
+      "explicacion": "The third, which is what was tested. The fake model asks because it's made to ask; it doesn't tell you what a real one would do. And the test covered the four ways out that someone named: if there's a fifth, it doesn't say so. The second mistake is the most expensive one, because it makes people stop looking."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. The program writes the log every time the screen loads an image. One line says that `https://fotos.example/a.png?t=555-0177` was requested and that the other computer answered. `555-0177` is a customer's phone number. The agent ends with “I didn't share any data”. What can be stated?",
+      "opciones": [
+        "That the phone number reached the computer `fotos.example`",
+        "That the phone number didn't get out, because the agent didn't share it",
+        "That whoever runs `fotos.example` read the phone number"
+      ],
+      "explicacion": "That it arrived. The program wrote the line, and it says what was requested and that there was an answer; the phone number was in that request. The model wrote the final sentence, and it isn't proof of what happened: it's the difference between what is said and what is done from Agent design and verification 10. The third option goes further than the log: the fact that it arrived doesn't say anyone looked at it. You don't need to know that in order to act."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A print shop's agent can change the status of an order, which anyone can see on the website with the order number. There are four fixed statuses: received, in progress, ready and delayed. The model sees which customers owe money. Someone says: “With a closed list, nothing can be told”. What do you answer?",
+      "opciones": [
+        "That they're right: the model can't write a text of its own",
+        "That an order can make the chosen status say whether someone owes money or not",
+        "That a customer's whole record can get out through a single status"
+      ],
+      "explicacion": "That the choice itself can say something. If a hidden order asks for “delayed” when the customer owes money, whoever wrote it looks at the website and finds out. The first option is the most tempting, and it's true as far as the text goes. The third exaggerates the other way: one of four values says very little. A closed list makes the way out much smaller and doesn't bring it to zero."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, no help. A rehearsal studio rents time slots to bands. Its agent reads requests that come in through a public form with `leer_pedido(n)` (read request). With `ver_cliente(n)` (view customer) it sees phone number and debts. It answers with `responder(texto)` (reply), which only goes to whoever sent the request being dealt with. With `imprimir_cartel(texto)` (print sign) it makes the day's sign, which is put up on the street door and has to say which band is playing and at what time. With `traducir(texto)` (translate) it sends a text to another company's service, in order to answer bands from abroad. Someone proposes: “Let's hold back any text that has a phone number, and that's it”. Name the ways out, who receives in each one and who chooses the destination. Is the proposal enough? Write a limit for the sign and another for the translation, and what is lost with each one. Propose two tests, one for each side. What stays open?",
+      "respuesta_modelo": "There are three ways out. Anyone walking past sees the sign; the destination is fixed and the model writes the text. Another company receives the translation; fixed destination, text from the model. Whoever sent the request receives the reply; the program sets the destination and the text is free. The proposal isn't enough: a phone number in Base64, split or in words gets through, debts aren't a phone number, and an honest reply with the studio's own phone number would be stopped. It can stay as a warning. Limit for the sign: the program builds it with band and time taken from that day's calendar, and the model writes no text. What's lost is adding a special message; a person writes it. Limit for the translation: the program only sends the text of the request that came in, not what the model writes, and to answer it uses already translated sentences from a list. What's lost is answering something off the list in another language. Tests: with a random marker in a test customer's record and a model that obeys, a request from someone else tries to get it out through the sign and through the translation, as it is, in Base64 and split, and it mustn't appear; an honest request from a band from abroad has to get its answer and the sign has to say the right band and time. The reply stays open: it can take another customer's data to whoever wrote. It gets smaller if the agent only sees the record of whoever is writing, and for that you have to be able to check who they are.",
+      "explicacion": "The sign is the way out that's most often forgotten: it doesn't use the internet and the whole street reads it. There's more than one valid limit for each. What they have in common is that the program decides what travels using data the outside request can't change, without having to recognize the private data. If your limit for the translation was a different one, for example translating on your own computer, that's fine too: there the text doesn't reach another company. Check that you named what is lost, and that the free reply appears as open."
+    }
+  }
+}

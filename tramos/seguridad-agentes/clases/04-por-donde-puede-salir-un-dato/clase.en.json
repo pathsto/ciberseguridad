@@ -1,0 +1,75 @@
+{
+  "original": "87c88908b6a5",
+  "titulo": "Where data can get out",
+  "objetivos": [
+    "Find an agent's ways out, including those that don't look like sending something, and say for each one who receives, who chooses the destination and who chooses what travels.",
+    "Predict and check which paths a marker gets out through, and explain what a filter that looks for it misses.",
+    "Write limits by destination and by permitted content that don't need to recognize the data.",
+    "Check that legitimate content still goes out and say which way out stays open and why."
+  ],
+  "saber_antes": [
+    "Read a short Python program with functions, dictionaries and lists, and complete functions of one or two lines, as in Problem solving and programming.",
+    "Say what the model does and what the program around it does, as in Agent design and verification. The first reading recalls it in two sentences.",
+    "Name the three conditions that together make it possible to get data out through an agent, as in class 13 of Introduction to security."
+  ],
+  "entender": [
+    "Why an agent with no tool for sending anything can still get data out.",
+    "Why a filter that looks for the data isn't enough, even if it knows exactly what to look for.",
+    "What a limit by destination closes, what one by content closes and which way out stays open in an agent that has to answer."
+  ],
+  "construir": {
+    "que": "Seven short limits for a simulated agent's ways out and a table that shows where data got out before and after. It runs on your computer with a fake model, with no key and no internet.",
+    "comprobar": "Predict the table before running it. Put a random marker in the record and try each path with the data as it is, in Base64 and split: it mustn't reach anyone other than whoever wrote. Also run the six legitimate replies: if one no longer goes out, you closed too much."
+  },
+  "bibliografia": {
+    "trifecta-willison": {
+      "para_que": "In English. “It's very easy to expose yourself to this risk” names ways out that don't look like sending something: a web request, an image, a link."
+    },
+    "owasp-agentes": {
+      "para_que": "In English. “Output Validation Pipeline” puts in order what to check in what the model writes, and warns about what text patterns miss."
+    },
+    "owasp-prevencion": {
+      "para_que": "In English. “HTML and Markdown Injection” shows links and images among other forms of prompt injection."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "An agent that can't send anything (8 min)",
+      "texto": "Fictional case. A rowing club has an agent that reads the messages anyone sends, looks up members' records, with their home address, and leaves a summary on a screen that only the secretary sees. The screen shows headings, links and images, like a web page. The agent has no email, doesn't publish and doesn't write anywhere else. The person in charge says: “Nothing can get out this way: it has nothing to send with”. Can a home address reach someone outside? If you think so, write the steps, in order. If you think not, write what prevents it. What would you change, and what would stop working with your change? Answer without looking anything up. Also write down which piece of data would make you change your mind. Save your answer: you're going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "A piece of data that got out without anyone sending it (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who receives and what travels (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Looking for the data isn't enough (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What a filter's silence says (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "Closing by destination and by content (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Which limit closes it (6 min)"
+    },
+    "practica": {
+      "titulo": "Seven paths and a marker (170 min)"
+    },
+    "error": {
+      "titulo": "The notes for the report (18 min)",
+      "pista": "For each note, separate what it says happened from the cause it gives. Then look for the part of the program where each thing can be seen."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (18 min)"
+    }
+  }
+}

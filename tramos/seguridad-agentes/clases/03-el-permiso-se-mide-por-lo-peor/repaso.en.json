@@ -1,0 +1,32 @@
+{
+  "original": "e64c4ad0ee37",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a warehouse, the function that decides an agent's permissions has the list of what is allowed: `ver_caja` (view box) and `mover_caja` (move box). Someone adds `tirar_caja` (throw box away) to the program and doesn't touch the list. The model asks for `tirar_caja`. What happens?",
+      "opciones": [
+        "It runs, because the program already has it",
+        "It's rejected, because it isn't on the list",
+        "It runs if the box exists"
+      ],
+      "explicacion": "It's rejected. The function only lets through what is listed, so something forgotten ends up as something that doesn't work, and people notice. It's the criterion from Agent design and verification 6. The most common mistake is thinking it's enough for the function to exist in the program. Today you'll look at what can be achieved with requests that are on the list."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An agent's program asks for `crear_turno` (create appointment) and no answer arrives. Creating twice leaves two appointments. The calendar can be looked up. What should be done first?",
+      "opciones": [
+        "Ask for it again, because there was no confirmation",
+        "Report that the appointment wasn't created",
+        "Look in the calendar to see if the appointment is there"
+      ],
+      "explicacion": "Look in the calendar. Silence doesn't say whether it was done, and repeating can leave two appointments. In class 8 of Agent design and verification, an action that can be repeated without changing the result was called idempotent; this one isn't. The second mistake states something the program doesn't know. Today you'll see a repeated action that nobody stops."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An agent summarizes the reviews anyone leaves on a guest house's page. It only receives the reviews, sees no guest data and shows the summary to the owner. Which of the conditions that make a hidden order dangerous does it have?",
+      "opciones": [
+        "It reads outside text",
+        "It reaches private data",
+        "It can send something out"
+      ],
+      "explicacion": "It reads outside text: anyone can write the reviews. It sees no guest data, and only the owner reads what it produces. In class 13 of Introduction to security you looked for the three conditions together. Having just one doesn't make the agent harmless: the summary can come out twisted. Today you'll follow the steps that connect them."
+    }
+  }
+}

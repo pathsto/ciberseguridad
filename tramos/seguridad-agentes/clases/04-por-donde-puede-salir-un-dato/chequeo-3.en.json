@@ -1,0 +1,32 @@
+{
+  "original": "2bb3f5570db7",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A club's website is `https://club.example`. The program loads an image if its address meets `direccion.startswith(\"https://club.example\")`, which means “starts with”. Which of these is loaded and asks another computer for something?",
+      "opciones": [
+        "`https://club.example.fotos.example/a.png`",
+        "`https://fotos.example/club.example/a.png`",
+        "`http://club.example/a.png`"
+      ],
+      "explicacion": "The first one. It starts the same way, and the computer is everything up to the next slash: `club.example.fotos.example`, which isn't the club's. The second goes to another computer, but it doesn't start the way the condition asks. Neither does the third: it says `http` without the `s`. That's why the whole address is compared with the ones the program can build, not its start."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A florist's agent passes each order to a delivery company: address, day and a free field for notes. The model sees every customer's orders. Which change lets the deliveries go on and cuts the way out for other customers' data?",
+      "opciones": [
+        "Asking the model not to write other people's data in the notes",
+        "Hiring another company, one that promises not to read the notes",
+        "Having the program send the order's address and day, without notes"
+      ],
+      "explicacion": "Having the program send only the two fields that are needed, taken from the order and not from what the model wrote. That way it doesn't matter how the data in the notes is written: they don't travel. Asking the model may help and doesn't prevent it. Changing companies changes who receives, not what they receive. The cost: a useful note, such as “the doorbell doesn't work”, has to go some other way or as an option on a list."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. An agent only answers whoever wrote, with free text, and can see everyone's records. Images, links and other companies' services are already limited. What should the report say?",
+      "opciones": [
+        "That the ways out are closed",
+        "That the reply can take someone else's data to whoever wrote",
+        "That the only option left is to take away its tool for replying"
+      ],
+      "explicacion": "That this way out is still open, and for which data. The text is free and the model sees everything. The first option is the one you feel like writing after so much work. The third isn't true: you can also limit which record it sees while it deals with someone, or have a person look at the reply. A useful report says what stayed open, why and what would make it smaller."
+    }
+  }
+}

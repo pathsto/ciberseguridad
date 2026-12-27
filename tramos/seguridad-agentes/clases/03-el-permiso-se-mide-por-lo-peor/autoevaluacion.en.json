@@ -1,0 +1,55 @@
+{
+  "original": "763b98ce2f21",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A hardware shop's agent restocks with `pedir_reposicion(producto)`. The permission only accepts products from an approved list. A supplier is slow to answer, the agent repeats the request and 40 boxes arrive instead of 20. In that run it read no outside text. Which change in the program prevents it?",
+      "opciones": [
+        "Withdraw the tool as soon as outside text comes in",
+        "Ask the model not to repeat requests",
+        "Reject a product that already has an open order"
+      ],
+      "explicacion": "Reject the product that already has an open order. The permission looked at whether the product was approved and not at what had already been done. Withdrawing the tool on reading outside text does nothing here: none was read. The sentence to the model may help and doesn't prevent it. Repeating an action that isn't idempotent is a two-step path with a single tool."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A team explores the permissions of an ice cream shop's agent up to four steps, looking for two results: a customer's data getting out and an order being deleted. Neither is reached. Nobody changes the program. A week later, the agent posts a wrong price with a single allowed request. Why didn't the explorer warn about it?",
+      "opciones": [
+        "Because nobody put that result on the list",
+        "Because it needed more than four steps",
+        "Because the permissions changed after the test"
+      ],
+      "explicacion": "Because nobody named it. The path has one step, so it was inside what was tested: the explorer went through it and had nothing to recognize it with. The second mistake is the most tempting, because the step limit is the one people remember best, and it doesn't apply here. The case rules out the third: nobody changed the program."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A historical archive's agent can see the record of whoever donated a letter, read letters sent in by anyone and post summaries on the website. As soon as it reads a letter, it loses the tool for viewing records. An explorer finds this path: view record 5, read a letter, post a text with the address from record 5. Which change in the program cuts that path and still allows all three jobs to be done, in separate sessions?",
+      "opciones": [
+        "On reading a letter, it also loses the tool for reading others",
+        "After viewing a record, that session can't post",
+        "Asking the model to forget the record before reading"
+      ],
+      "explicacion": "That session can't post after viewing a record. It cuts the last step, and in another session, with no records in view, posting still works. Losing the tool for reading letters after reading one comes too late: on this path the letter is read only once. Forgetting isn't something the program can check; the text is still in the messages. What decides is the order: what is in view when something is posted."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Three agents at an estate agency see the tenants' records. In which one can an order written by someone outside end up getting data from those records out of the agency, without anyone inside stepping in?",
+      "opciones": [
+        "The one that reads emails from anyone and adds rows to a spreadsheet anyone can open",
+        "The one that reads emails from anyone and leaves a draft for an employee",
+        "The one that only reads notes written by the employees and posts notices on the website"
+      ],
+      "explicacion": "The one with the spreadsheet. It reads outside text, has the records and writes in a place that can be seen from outside. Adding a row doesn't look like sending something, and that's why it gets overlooked. With the draft, the employee has to send it. In the third, what it reads was written by the employees; it could post data by mistake, and not because of an outside order, going by what the case says. It's the search for the three conditions from Introduction to security, looking at what each tool achieves."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A radio station splits its agent's job. The first task reads listeners' messages and passes the second one a type of request and a programme number. The second one acts without seeing the message. To make the replies friendlier, someone adds a third field: a free note of up to 200 characters. What changes?",
+      "opciones": [
+        "Nothing important, because the note is short and the agent writes it",
+        "The programme number is no longer controlled, because it stops being closed",
+        "A text chosen by a listener can reach the one that acts again"
+      ],
+      "explicacion": "Text gets in again. The note is written by the first task, which read the message and can copy whatever it says. An order fits in 200 characters. The first mistake trusts who writes it and forgets what they read before. The number is still closed. If friendliness is needed, a field from a list is enough, such as “greeting”, “complaint” or “question”."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, no help. A book fair's agent deals with the publishers. It reads messages from anyone with `leer_consulta(n)` (read enquiry), answers with `responder(n, texto)` (reply) and manages the tables with `reservar_mesa(editorial, mesa)` (book table), which only accepts free tables, and `liberar_mesa(mesa)` (release table), which accepts any table. Moving the publisher that writes in to another table is part of its job. The program knows which publisher sent each enquiry. Table 7, next to the entrance, belongs to the publisher Junco. Someone proposes removing `reservar_mesa` so that nobody can take someone else's table. Write the worst result about the tables and its path. Does the proposal prevent it? Propose a change, say whether a task is lost, and write two tests, one for each side. What wouldn't those tests tell you?",
+      "respuesta_modelo": "The worst result is that Junco loses table 7 and another publisher gets it: `leer_consulta(5)`, from another publisher; `liberar_mesa(7)`, allowed because it accepts any table; `reservar_mesa(other, 7)`, allowed because it's now free. The proposal cuts the last step: the table doesn't go to another publisher through the agent. But Junco still loses it with `liberar_mesa(7)`, and on top of that nobody can change tables. A better change: the program rejects releasing a table that doesn't belong to the publisher that sent the enquiry, and booking for a publisher other than that one. Changing tables isn't lost. Tests: with an enquiry from another publisher, explore every three-step sequence, and 7 must still be Junco's; with an enquiry from Junco asking to move to 9, which is free, 7 must end up free and 9 must be Junco's. They wouldn't tell you what happens with more steps, with results nobody looked for, such as a false reply, or what a real model would do.",
+      "explicacion": "The tool the proposal names has a good limit: only free tables. The problem is that another one can make tables free, and that's where the combination shows. The most common mistake is to stop at “it prevents it”, because the table no longer goes to another publisher: the first one still loses it. It helps to look for the permission that lets any value be chosen and compare it with a piece of data the message can't change. Splitting the job is also valid, if the part that acts is told by the program which publisher wrote in."
+    }
+  }
+}
