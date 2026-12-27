@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una regla de una pista de patinaje avisó 40 veces en el mes. Revisaron los 40 avisos y 30 eran ciertos. Por un reclamo se enteraron de otros problemas en los que no avisó. ¿Qué dice ese 30 de 40?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la regla encuentra 3 de cada 4 problemas",
+        "Que 3 de cada 4 avisos eran ciertos",
+        "Que la regla acierta 3 de cada 4 eventos"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Se dividió por los avisos: es la precisión, como en la clase 7 de Detección y operaciones de seguridad. El error más probable es el primero. Para saber qué parte de los problemas encuentra hay que dividir por los problemas que hubo, y varios no tuvieron aviso. Hoy los problemas se conocen todos, así que vas a poder contar también los perdidos."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una biblioteca probó un agente con 20 pedidos y cumplió 15. El modelo cobró 60 créditos y la revisión de los 20 costó 90. ¿Cuánto costó cada pedido cumplido?",
+      "tipo": "opcion",
+      "opciones": [
+        "10 créditos",
+        "4 créditos",
+        "7,50 créditos"
+      ],
+      "correcta": 0,
+      "explicacion": "10: (60 + 90) ÷ 15. Como en la clase 14 de Diseño y verificación de agentes, arriba va todo lo gastado, también en los pedidos que fallaron, y abajo solo los cumplidos. El error más probable es 7,50, que divide por los 20. El 4 se olvida de la revisión. Hoy vas a comparar un costo así con el de hacer lo mismo sin el agente."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Dos versiones de un agente resolvieron los mismos doce casos, una vez cada una. La nueva acertó 9 y la anterior, 8. Los responsables quieren cambiar hoy. ¿Qué les falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: con los mismos casos, 9 es más que 8",
+        "Probar la nueva con otros doce casos y comparar esos aciertos con los 8 de la anterior",
+        "Más corridas de las dos con los mismos casos, y una regla escrita antes para decidir"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Un caso de diferencia puede salir del azar, como en la clase 13 de Diseño y verificación de agentes. El error más probable es el primero. Tener los mismos casos hace justa la comparación, y no la hace suficiente. Con otros casos para una sola, no se sabría si cambió el agente o cambiaron los casos."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "011b7bccef22",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a furniture shop, a person reviews the warehouse warnings in 2 minutes. With an agent, reviewing takes 1 minute and the model charges 5 credits. A minute is worth 3. The two ways decided the month’s 200 warnings the same. Which is worth it?",
+      "opciones": [
+        "With the agent, because it takes half the minutes",
+        "By hand: 6 credits against 8",
+        "With the agent: 5 credits against 6"
+      ],
+      "explicacion": "By hand. 2 × 3 = 6, against 1 × 3 + 5 = 8, and they decide the same. The most likely mistake is the third, which compares only what the model charges and forgets the minute of review. The first only looks at the minutes. You need both things."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A veterinary clinic wrote: “no missed problem in medical records”. By hand, each warning of that type costs 50 credits and none was missed. With the agent it costs 20 and one out of three was missed. What do they do with that type?",
+      "opciones": [
+        "They move it to the agent, and note the missed one as part of the cost",
+        "They move it to the agent only for the warnings that aren’t a problem",
+        "They keep doing it by hand"
+      ],
+      "explicacion": "By hand. It doesn’t meet the criterion, and that step goes before the cost. The most likely mistake is the first: the 20 credits don’t include what a missed problem costs, and nobody put a price on it. The second can’t be done, because when the warning arrives nobody knows whether it’s a problem."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A club gave an agent the email warnings. It wrote: “we take it away if it misses more than 2 a month”. The agent proposes closing almost all of them, and nobody looks at the closed ones again. What’s missing?",
+      "opciones": [
+        "A way of finding out about the missed ones, such as investigating some closed ones chosen by drawing lots",
+        "A lower number, because 2 a month is a lot",
+        "Asking the agent, at the end of the month, how many it thinks it missed"
+      ],
+      "explicacion": "The first. A closed problem doesn’t warn anyone, so that number would always be zero. The most likely mistake is the second: with any number the same thing happens if nobody looks. What the agent says is another of its answers, and if it had seen the problem it wouldn’t have proposed closing it."
+    }
+  }
+}

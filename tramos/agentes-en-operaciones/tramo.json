@@ -67,6 +67,7 @@
     {
       "numero": 5,
       "titulo": "Mejor que qué: comparar con una línea de base",
+      "carpeta": "05-mejor-que-que",
       "practica": "Qué se aprende: decidir si un agente ayuda comparándolo con lo que ya se hacía, sobre las mismas alertas y separando los tipos de error. Leer en inglés el §4, desde «Measures», y el §5.1 de Benchmarking LLM Agents for SOC Alert Triage, y «Definition» en la página de Wikipedia sobre la prueba de McNemar. Con 200 alertas inventadas, 20 de ellas con un problema real, y las decisiones guardadas de cuatro formas de trabajar: cerrar todo, una regla fija, una persona sola y una persona con el agente. Antes de abrirlas, escribir el criterio: cuántos problemas perdidos se aceptan, de qué tipo ninguno y cuántas alertas de más. Predecir cuántos aciertos tiene cerrar todo: acierta 180 de 200, el 90 %, y pierde los 20 problemas. Contar para cada forma lo perdido y lo escalado de más, por tipo de problema. Después mirar solo las alertas en las que la persona sola y la persona con el agente decidieron distinto: ahí está toda la diferencia. En la primera tanda el agente gana en aciertos y pierde un tipo de problema que la persona sola veía; en la segunda, con otra mezcla, el orden cambia. Se comprueba al volver a contar desde los datos: perdidos más encontrados dan 20 en la primera tanda. Resultado: la decisión de usarlo, usarlo solo para algunas alertas, no usarlo o juntar más casos, con el criterio escrito antes y qué resultado, más adelante, haría quitarle la tarea. No necesita otra clase del tramo."
     },
     {
