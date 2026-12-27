@@ -1,0 +1,16 @@
+{
+  "id": "deteccion/desafio-01",
+  "titulo": "Unir registros de varias fuentes y decir qué preguntas no pueden contestar",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "archivos": ["puerta.txt", "ingresos.csv", "agente.jsonl", "identidades.csv"],
+  "clases": ["deteccion/01", "deteccion/02", "deteccion/03", "deteccion/04"],
+  "objetivos": [
+    "1. No perder ninguna línea: las horas y los resultados dicen lo que decía el original (parte 1)",
+    "2. Dejar cada evento con la identidad que valía a esa hora, o aparte si no se puede saber (parte 2)",
+    "3. Escribir una regla que reparta bien los ingresos, los de esta noche y los de otra (parte 3)",
+    "4. Dar a cada pregunta la respuesta que los registros permiten, ni más ni menos (parte 4)"
+  ],
+  "minutos": 180
+}

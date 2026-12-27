@@ -1,5 +1,5 @@
 ---
-original: 84a44bd8dad5
+original: 4fcacdc2feac
 ---
 
 # Detection and security operations assessment
@@ -24,7 +24,7 @@ It covers classes 1 to 15.
 
 - **The project:** the detection of a fictional organization, with its made-up logs, its rules, its measurement, its queue, one investigation and a handover note. You validate it with [`validar-proyecto.en.md`](validar-proyecto.en.md), and you decide whether it is done. It is not part of the rule.
 - **The final assessment, without help:** reviewing sources, joining them, fixing a rule that let a case through, ordering five cases, investigating the first, deciding whether to escalate and answering questions from two earlier stages. Those are the cases in this kit. You mark yourself with the [checklist](lista.md).
-- **The challenges:** the stage plan has four. They are not part of the rule and do not hold back anything that comes next.
+- **The challenges:** the stage has four. They are on the site and are optional. They are not part of the rule and do not hold back anything that comes next.
 
 Class 15 has a rehearsal on the computer, with logs built at random. It helps you reach the cases better prepared. It is not a requirement.
 

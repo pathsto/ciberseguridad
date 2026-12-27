@@ -1,0 +1,15 @@
+{
+  "id": "datos/desafio-02",
+  "titulo": "Pasar una planilla con datos repetidos a una base que no quede a medias cuando se la cambia",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "archivos": ["planilla.sql"],
+  "clases": ["datos/06", "datos/07", "datos/08", "datos/09"],
+  "objetivos": [
+    "1. (para profundizar) Dejar cada dato en un solo lugar sin perder nada: las tablas aguantan las reglas, no solo estos diez renglones, y al unirlas vuelve la planilla, salvo lo que corregiste a propósito (partes 1, 2 y 3)",
+    "2. (para profundizar) Hacer que la base rechace lo que rompe las reglas y deje entrar lo que las cumple (parte 4)",
+    "3. (para profundizar) Escribir un programa que anota entero o no anota nada, en los seis casos (parte 5)"
+  ],
+  "minutos": 180
+}

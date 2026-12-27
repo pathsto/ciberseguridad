@@ -1,0 +1,16 @@
+{
+  "id": "deteccion/desafio-03",
+  "titulo": "Achicar una cola de alertas sin perder los casos que importan",
+  "version": "1.0.0",
+  "estado": "borrador",
+  "validacion": "agente",
+  "archivos": ["alertas.csv", "papeles.txt", "despues.csv", "repasar.py"],
+  "clases": ["deteccion/09", "deteccion/10", "deteccion/11"],
+  "objetivos": [
+    "1. (para profundizar) Sumar a cada alerta datos que valían a esa hora, con su fuente (parte 1)",
+    "2. Juntar bien los casos y ordenarlos de una manera que se pueda repetir y discutir (parte 2)",
+    "3. (para profundizar) Decidir qué hace cada regla para que ningún turno pase de dos interrupciones y los cuatro casos se vean a tiempo, con correcciones que callan solo lo que tienen que callar (parte 3)",
+    "4. (para profundizar) Decir qué se pierde con cada cambio, quién responde y cuándo se revisa (parte 4)"
+  ],
+  "minutos": 180
+}
