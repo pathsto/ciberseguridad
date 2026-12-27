@@ -1,5 +1,5 @@
 ---
-original: 19fd5faf71f7
+original: 897b9a10d110
 ---
 # A reference solution
 
@@ -31,8 +31,8 @@ With a threshold of 50. With another, T-03, T-05 and T-12 may change; the rest d
 | T-02 | yes | yes | the hosting company | 15 / 2 | no | yes | fixed | rule | `regla = no`: the date came written in a letter |
 | T-03 | no | yes | whoever takes over | 25 / 10 | yes | no | fixed | proposes, call | `comprobar = 13`: there were twice as many notes to compare |
 | T-04 | no | **no** | the accountant | 30 / 5 | no | no | fixed | person | `deshace = yes`: there were another copy, tested |
-| T-05 | no | yes | the person, when they’re called | 15 / 4 | no | no | depends | proposes, agent | `deshace = no`: blocking lost a half-entered booking |
-| T-06 | no | yes | Damián, when preparing it | 30 / 5 | yes | no | depends | proposes, agent | `recorrido = fixed`: the same two files always had to be read |
+| T-05 | no | yes | the person, when they’re called | 15 / 4 | no | no | depends | proposes, agent | `deshace = no`: that account also showed guests’ data |
+| T-06 | no | yes | Damián, when launching it | 30 / 5 | yes | no | depends | proposes, agent | `recorrido = fixed`: the same two files always had to be read |
 | T-07 | yes | yes | the heads of department | 20 / 3 | no | yes | fixed | rule | `regla = no`: the reason for the sign-in came in prose |
 | T-08 | no | yes | whoever installs | 8 / 1 | yes | yes | fixed | does, call | `recorrido = depends`: the email only had a link, and that page another |
 | T-09 | no | yes | the technician | 45 / **45** | yes | no | fixed | person | `comprobar = 10`: each cable had a label and could be checked on the spot |

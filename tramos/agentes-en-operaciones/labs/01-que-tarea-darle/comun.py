@@ -31,7 +31,7 @@ CON = {
     "model call": "llamada", "one model call": "llamada", "one call to the model": "llamada",
     "agente": "agente", "un agente": "agente", "agent": "agente", "an agent": "agente",
 }
-NADIE = re.compile(r"(no lo (nota|notaria|ve|veria) )?(nadie|nobody|no one|ninguno|none)\b")
+NADIE = re.compile(r"((no lo (nota|notaria|ve|veria)|no hay|there is|there's|there’s) )?(nadie|nobody|no one|ninguno|none)\b")
 
 
 def limpiar(texto):

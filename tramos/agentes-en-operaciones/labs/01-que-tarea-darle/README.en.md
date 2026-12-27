@@ -1,5 +1,5 @@
 ---
-original: a7a69c29e1c7
+original: 081e1ce74280
 ---
 # Which task to give an agent, and which not
 
@@ -34,6 +34,7 @@ You need Python 3.9 or later, on Linux, macOS or Windows. Nothing else is instal
 - **«Primero fijá el umbral»**: the number is missing on the `umbral:` line, or you didn’t save the file.
 - **«no lo entiendo»**: that line of `tabla.txt` doesn’t have the form `name: value`, or the name was changed. What you write goes on a single line.
 - **«no es lo que dice la ficha»**: go back to the card and find the sentence about that fact.
+- **«decidiste otra cosa que el orden»**: your decision isn’t the one the order gives; look at the last column and compare it with your facts. **«es más prudente que el orden»**: that’s allowed; add `me aparto:` with the reason. **«el orden decide lo mismo»**: that `vuelta` doesn’t change the decision.
 - **You want to start again**: unzip the .zip again in another folder.
 
 When you finish, you can delete the whole folder.

@@ -31,6 +31,7 @@ Necesitás Python 3.9 o posterior, en Linux, macOS o Windows. No se instala nada
 - **«Primero fijá el umbral»**: falta el número en el renglón `umbral:`, o no guardaste el archivo.
 - **«no lo entiendo»**: ese renglón de `tabla.txt` no tiene la forma `nombre: valor`, o el nombre cambió. Lo que escribas va en un solo renglón.
 - **«no es lo que dice la ficha»**: volvé a la ficha y buscá la frase que habla de ese dato.
+- **«decidiste otra cosa que el orden»**: tu decisión no es la que da el orden; mirá la última columna y compará con tus datos. **«es más prudente que el orden»**: vale; agregá `me aparto:` con el motivo. **«el orden decide lo mismo»**: ese `vuelta` no cambia la decisión.
 - **Querés empezar de nuevo**: volvé a descomprimir el .zip en otra carpeta.
 
 Al terminar, podés borrar la carpeta entera.

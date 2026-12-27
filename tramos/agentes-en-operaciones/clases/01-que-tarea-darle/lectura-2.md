@@ -14,7 +14,7 @@ Con los datos anotados, recorré esto y quedate con el **primero** que se cumpla
 
 **En el paso 2, ¿por qué no alcanza con que el modelo proponga?** Porque la aprobación sería lo único entre el error y el daño, y quien aprueba lee una propuesta que suena bien. En lo que no se deshace, esta clase prefiere que la persona arme la decisión desde los datos. Es un criterio prudente, no una ley.
 
-**Solo lee** quiere decir que entrega un texto y no cambia ni manda nada. **Se comprueba con un dato** quiere decir que alcanza con abrir una sola cosa: un renglón, una firma.
+**Solo lee** quiere decir que entrega un texto y no cambia ni manda nada. **Se comprueba con un dato** quiere decir que alcanza con mirar un solo lugar: un renglón, una firma. Comparar un texto frase por frase no es un dato, aunque todo esté en un mismo archivo.
 
 ## «Casi lo mismo» es un número
 

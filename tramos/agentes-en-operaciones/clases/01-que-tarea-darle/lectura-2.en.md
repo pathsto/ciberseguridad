@@ -1,5 +1,5 @@
 ---
-original: 8216328bbfce
+original: 55d1e9a0511f
 ---
 # An order, and a number set beforehand
 
@@ -17,7 +17,7 @@ With the facts written down, go through this and stop at the **first** one that 
 
 **In step 2, why isn’t it enough for the model to propose?** Because the approval would be the only thing between the mistake and the damage, and whoever approves reads a proposal that sounds good. For what can’t be undone, this class prefers the person to build the decision from the data. It’s a cautious criterion, not a law.
 
-**It only reads** means that it hands over a text and doesn’t change or send anything. **One fact is enough to check it** means that opening a single thing will do: a line, a signature.
+**It only reads** means that it hands over a text and doesn’t change or send anything. **One fact is enough to check it** means that looking at a single place will do: a line, a signature. Comparing a text sentence by sentence isn’t one fact, even if it’s all in the same file.
 
 ## “Almost as much” is a number
 

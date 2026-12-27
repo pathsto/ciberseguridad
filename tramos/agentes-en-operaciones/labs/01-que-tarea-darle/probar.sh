@@ -150,6 +150,8 @@ largo = bloque(buena, "T-01", {"regla": "No, hay que buscar", "hacer": "20 minut
 largo = bloque(largo, "T-03", {"decisión": "el modelo propone", "con": "Una llamada al modelo"})
 pasa(bloque(largo, "T-10", {"nota": "Nadie: lo que falta no se ve", "decisión": "Una persona"}), "las mismas respuestas, más largas")
 pasa(bloque(buena, "T-02", {"lee": "sí", "dato": "no", "recorrido": "depende"}), "datos que no deciden, contestados de otra manera")
+for nadie in ("No hay nadie", "No lo notaría nadie", "there is no one", "There’s nobody"):
+    pasa(bloque(buena, "T-10", {"nota": nadie}), f"nota: {nadie}")
 for clave, decision in (("T-01", "propone"), ("T-01", "persona"), ("T-05", "persona"), ("T-02", "persona")):
     con = "agente" if decision == "propone" else "-"
     pasa(bloque(buena, clave, {"decisión": decision, "con": con, "me aparto": "recién empezamos"}), f"más prudente, con motivo: {clave}, {decision}")

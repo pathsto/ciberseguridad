@@ -28,8 +28,8 @@ Con un umbral de 50. Con otro, T-03, T-05 y T-12 pueden cambiar; las demás, no.
 | T-02 | sí | sí | la empresa que aloja | 15 / 2 | no | sí | fijo | regla | `regla = no`: que la fecha llegara escrita en una carta |
 | T-03 | no | sí | quien sigue | 25 / 10 | sí | no | fijo | propone, llamada | `comprobar = 13`: que hubiera el doble de notas para comparar |
 | T-04 | no | **no** | la contadora | 30 / 5 | no | no | fijo | persona | `deshace = sí`: que hubiera otra copia, probada |
-| T-05 | no | sí | la persona, cuando la llaman | 15 / 4 | no | no | depende | propone, agente | `deshace = no`: que al bloquear se perdiera una reserva a medio cargar |
-| T-06 | no | sí | Damián, al prepararla | 30 / 5 | sí | no | depende | propone, agente | `recorrido = fijo`: que siempre hubiera que leer los mismos dos archivos |
+| T-05 | no | sí | la persona, cuando la llaman | 15 / 4 | no | no | depende | propone, agente | `deshace = no`: que con esa cuenta también se vieran datos de huéspedes |
+| T-06 | no | sí | Damián, al lanzarla | 30 / 5 | sí | no | depende | propone, agente | `recorrido = fijo`: que siempre hubiera que leer los mismos dos archivos |
 | T-07 | sí | sí | las jefas de sector | 20 / 3 | no | sí | fijo | regla | `regla = no`: que el motivo del ingreso viniera en prosa |
 | T-08 | no | sí | quien instala | 8 / 1 | sí | sí | fijo | hace, llamada | `recorrido = depende`: que el correo solo trajera un enlace, y esa página otro |
 | T-09 | no | sí | el técnico | 45 / **45** | sí | no | fijo | persona | `comprobar = 10`: que cada cable tuviera una etiqueta y se pudiera controlar en el lugar |
