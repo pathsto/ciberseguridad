@@ -21,7 +21,7 @@ A fake model returns them: they were written beforehand, for this class. Each ca
 
 - The temporada account was closed at 18:00 (C-01).
 - After that time, no sign-in by temporada appears in the records on reservas, carpetas, hotel-1 or bar-1.
-- On bar-1 only the bar account got in, at 22:15 and at 02:30 (C-05, C-09).
+- The sign-ins on bar-1 that appear are by the bar account, at 22:15 and at 02:30 (C-05, C-09).
 - On reservas and hotel-1 only recepcion got in, always from the resort (C-02, C-04).
 - The daily backup was finished at 22:40 (C-06).
 

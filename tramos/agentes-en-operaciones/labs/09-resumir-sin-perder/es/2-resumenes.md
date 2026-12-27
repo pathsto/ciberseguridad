@@ -21,7 +21,7 @@ Los devuelve un fake model: estaban escritos de antes, para esta clase. Cada cas
 
 - La cuenta temporada se dio de baja a las 18:00 (C-01).
 - Después de esa hora, en los registros no aparece ningún ingreso de temporada en reservas, carpetas, hotel-1 ni bar-1.
-- En bar-1 entró solo la cuenta bar, a las 22:15 y a las 02:30 (C-05, C-09).
+- Los ingresos de bar-1 que aparecen son de la cuenta bar, a las 22:15 y a las 02:30 (C-05, C-09).
 - En reservas y hotel-1 entró solo recepcion, siempre desde la casa (C-02, C-04).
 - La copia diaria quedó terminada a las 22:40 (C-06).
 

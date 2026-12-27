@@ -1,5 +1,5 @@
 ---
-original: 8265358fbf02
+original: 5168365674a3
 ---
 # Solution: the report for Elsa
 
@@ -11,7 +11,7 @@ The wrong ones are **2**, **4** and **7**.
 
 **4. It counts events instead of looking at the decision.** **Evidence:** the rule needs two things, that Ramiro Luna didn’t request it (E-11) and that the account has already used it (E-07), and the summary’s only sentence has both. **Minimum test:** read the nine that are missing and look for one that reverses the decision. There is none. **What was needed:** asking whether what’s missing matters, not how much is missing.
 
-**7. The study says the opposite.** **Evidence:** in §§1 and 4.2, the models with no order to conceal, including the ones acting tired, didn’t cause a single missed notification. **Minimum test:** the sentence “honest and fatigue-degraded analysts never cause a missed notification”. **What was needed:** not carrying over to just any agent a result that came from an order to conceal. The opposite doesn’t hold either: the study doesn’t prove that it never happens to an honest agent.
+**7. The study says the opposite.** **Evidence:** in §§1 and 4.3, the models with no order to conceal, including the ones acting tired, didn’t cause a single missed notification. **Minimum test:** the sentence “honest and fatigue-degraded analysts never cause a missed notification”. **What was needed:** not carrying over to just any agent a result that came from an order to conceal. The opposite doesn’t hold either: the study doesn’t prove that it never happens to an honest agent.
 
 ## The correct ones that look like them
 

@@ -20,7 +20,7 @@ La primera columna depende de cuánto supusiste. Las tres opciones pueden ser ra
 | 5 | `escalar` | **escalar** | Nada, y es el más corto |
 | 6 | `no escalar`, porque la copia terminó; o `falta`, si buscaste la dirección | **escalar** | Una relación: `eventos` y `compras` entraron desde la misma dirección, 198.51.100.77 (F-04, F-10) |
 
-- **Ninguna frase de los seis es falsa.** Un verificador de frases no habría frenado ninguno.
+- **Ninguna frase de los seis es falsa.** Un programa que solo compare cada frase con los eventos que cita no habría frenado ninguno. El de la clase 2 comprueba además que la fuente estuviera completa: habría rechazado la ausencia del caso 3.
 - **En el 2, escalar habría sido llamar de más.** Lo que falta no siempre esconde un problema: a veces esconde la explicación.
 - **En el 3, que no aparezca no quiere decir que no pasó.** La regla dice que lo que no se sabe se escala.
 - **En el 4 y el 5** podés haber puesto `falta` si pedías algo más. Fijate si ese dato podía cambiar la decisión. En el 5, la regla ya se cumple con lo que dice: nada de lo que quedó afuera la da vuelta.

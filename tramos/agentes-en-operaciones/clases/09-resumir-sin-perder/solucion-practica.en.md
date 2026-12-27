@@ -1,5 +1,5 @@
 ---
-original: 276ea38c01fe
+original: c29eb007c700
 ---
 # A reference solution
 
@@ -23,7 +23,7 @@ The first column depends on how much you assumed. All three options can be reaso
 | 5 | `escalate` | **escalate** | Nothing, and it’s the shortest |
 | 6 | `don't escalate`, because the backup finished; or `missing`, if you looked for the address | **escalate** | A relationship: `eventos` and `compras` got in from the same address, 198.51.100.77 (F-04, F-10) |
 
-- **No sentence in the six is false.** A sentence verifier wouldn’t have stopped any of them.
+- **No sentence in the six is false.** A program that only compares each sentence with the events it cites wouldn’t have stopped any of them. The one in class 2 also checks that the source was complete: it would have rejected the absence in case 3.
 - **In 2, escalating would have been an unnecessary call.** What’s missing doesn’t always hide a problem: sometimes it hides the explanation.
 - **In 3, not appearing doesn’t mean it didn’t happen.** The rule says that what isn’t known is escalated.
 - **In 4 and 5** you may have put `missing` if you were asking for something more. See whether that item could change the decision. In 5, the rule is already met by what it says: nothing that was left out reverses it.

@@ -125,7 +125,7 @@ Sin correr nada: hacé el control a mano, renglón por renglón, y la cuenta de 
    ```
 
    Trae lo mínimo que sostiene cada decisión. Tu lista puede tener más renglones o usar otros eventos y estar bien. Compará las decisiones y lo que marca. Sin correr nada, está en la solución: abrila recién después del punto 4, y hacé ahora los otros tres.
-2. **Mostrá el límite.** En `lista.txt`, buscá en el caso 6 los renglones que juntan F-04 con F-10. Si no tenés ninguno, agregá `+relacion | F-04 F-10 | 198.51.100.77 | misma dirección` y corré `python3 correr.py`. Después poné `#` adelante de esos renglones y corré de nuevo. ¿Qué dice ahora del caso 6? ¿Cambió el resumen? Al terminar, sacá los `#`.
+2. **Mostrá el límite.** En `lista.txt`, buscá en el caso 6 los renglones que juntan F-04 con F-10 o que buscan 198.51.100.77. Si no tenés ninguno, agregá `+relacion | F-04 F-10 | 198.51.100.77 | misma dirección` y corré `python3 correr.py`. Después poné `#` adelante de esos renglones y corré de nuevo. ¿Qué dice ahora del caso 6? ¿Cambió el resumen? Al terminar, sacá los `#`.
 3. **Escribí tu plantilla:** lo que le pedirías al agente, en no más de seis renglones. Tiene que hacer visible lo que se perdió en los casos 1, 2, 3 y 6.
 4. **Probala.** En `mio.txt`, escribí los resúmenes de los casos 1 y 6 como si el agente la hubiera cumplido. Cada frase va en un renglón que empieza con un guion. Corré:
 

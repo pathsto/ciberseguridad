@@ -1,5 +1,5 @@
 ---
-original: 29f98d7b2fe0
+original: 126a24ca5a42
 ---
 # Six summaries for whoever is on call
 
@@ -130,7 +130,7 @@ Without running anything: do the control by hand, line by line, and the count of
    ```
 
    It has the minimum that supports each decision. Your list can have more lines or use other events and be right. Compare the decisions and what it flags. Without running anything, it’s in the solution: open it only after point 4, and do the other three now.
-2. **Show the limit.** In `lista.txt`, look in case 6 for the lines that join F-04 with F-10. If you don’t have any, add `+relationship | F-04 F-10 | 198.51.100.77 | same address` and run `python3 correr.py en`. Then put `#` in front of those lines and run it again. What does it say about case 6 now? Did the summary change? When you finish, remove the `#`.
+2. **Show the limit.** In `lista.txt`, look in case 6 for the lines that join F-04 with F-10 or look for 198.51.100.77. If you don’t have any, add `+relationship | F-04 F-10 | 198.51.100.77 | same address` and run `python3 correr.py en`. Then put `#` in front of those lines and run it again. What does it say about case 6 now? Did the summary change? When you finish, remove the `#`.
 3. **Write your template:** what you’d ask the agent for, in no more than six lines. It has to make visible what was lost in cases 1, 2, 3 and 6.
 4. **Test it.** In `mio.txt` (mine), write the summaries of cases 1 and 6 as if the agent had followed it. Each sentence goes on a line that starts with a dash. Run:
 

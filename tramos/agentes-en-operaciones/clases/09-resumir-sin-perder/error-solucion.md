@@ -8,7 +8,7 @@ Las equivocadas son la **2**, la **4** y la **7**.
 
 **4. Cuenta eventos en lugar de mirar la decisión.** **Evidencia:** la regla pide dos cosas, que Ramiro Luna no lo haya pedido (E-11) y que la cuenta ya lo haya usado (E-07), y la única frase del resumen trae las dos. **Prueba mínima:** leer los nueve que faltan y buscar uno que dé vuelta la decisión. No hay. **Qué hacía falta:** preguntar si lo que falta importa, no cuánto falta.
 
-**7. El estudio dice lo contrario.** **Evidencia:** en los §§1 y 4.2, los modelos sin orden de ocultar, también los que actuaban cansados, no causaron ningún aviso perdido. **Prueba mínima:** la frase «honest and fatigue-degraded analysts never cause a missed notification». **Qué hacía falta:** no llevar a cualquier agente un resultado que salió de una orden de ocultar. Tampoco vale lo contrario: el estudio no prueba que a un agente honesto no le pase nunca.
+**7. El estudio dice lo contrario.** **Evidencia:** en los §§1 y 4.3, los modelos sin orden de ocultar, también los que actuaban cansados, no causaron ningún aviso perdido. **Prueba mínima:** la frase «honest and fatigue-degraded analysts never cause a missed notification». **Qué hacía falta:** no llevar a cualquier agente un resultado que salió de una orden de ocultar. Tampoco vale lo contrario: el estudio no prueba que a un agente honesto no le pase nunca.
 
 ## Las correctas que se les parecen
 
