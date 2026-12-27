@@ -1,0 +1,32 @@
+{
+  "original": "71a0e32fd63f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At an accounting firm, Alma's password was exposed, and Alma had the program open on two computers. The password was changed and nobody touched anything else. What may still be open?",
+      "opciones": [
+        "Nothing: the old password no longer works",
+        "The sessions that were open",
+        "The old password, for a while"
+      ],
+      "explicacion": "The sessions. They are a separate credential, and in many systems changing the password doesn't close them. The first option is true of the password and forgets what was already opened with it. Today, before opening a machine, you'll look for everything that still lets someone through."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An agent changed the price of a ticket from 40 to 4. An hour later, Irma set it to 45. What the agent did has to be undone. What do you do with that price?",
+      "opciones": [
+        "Go back to 40, which was the previous value",
+        "Restore that morning's backup",
+        "Leave 45 and note that Irma changed it"
+      ],
+      "explicacion": "Leave 45. The agent's value is no longer there. Going back to 40, by hand or with the backup, erases Irma's work. The backup may erase other things as well. Today you'll have to go back to an old backup, and that is why the legitimate work that came later has to be loaded again."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. On a disk, the content date of `aviso.sh` is from 2025, and the metadata one, from yesterday at 3:10. A note says the file was installed in 2025. What can you state?",
+      "opciones": [
+        "That something about that file changed yesterday at 3:10",
+        "That nobody has touched it since 2025",
+        "That its content was changed yesterday at 3:10"
+      ],
+      "explicacion": "That something changed yesterday: the permissions, the name, the content or a date. It doesn't say what. The second option believes the content date, which can be set by hand. The third claims too much. To know what changed you need to compare with an earlier version, and that starts today."
+    }
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "id": "respuesta-incidentes/08",
+  "titulo": "Erradicar y recuperar: volver sin dejar un camino abierto",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Abrir una terminal, entrar en una carpeta y correr un programa de Python que ya está escrito.",
+    "Saber qué es una cuenta, un permiso, una clave de SSH y una tarea programada en un Linux.",
+    "No hace falta haber hecho otra clase de este tramo. La línea de tiempo y la lista de credenciales vienen resueltas, y cómo se escribe la bitácora está explicado acá."
+  ],
+  "entender": [
+    "Por qué sacar todo lo que dejó quien entró puede no alcanzar para que no vuelva.",
+    "Por qué se decide entre limpiar y reinstalar por lo que pudo hacer, y no por lo que se encontró.",
+    "Por qué una copia que pasa el control de la base puede tener datos alterados."
+  ],
+  "construir": {
+    "que": "La configuración reparada de un equipo, una base restaurada con las operaciones legítimas vueltas a cargar, y el informe con el que se decide si se abre.",
+    "comprobar": "Un script prueba cinco caminos de regreso sobre tu carpeta, revisa que sigan los cambios legítimos y compara filas y totales de tu base. Volvé a poner la clave de la entrada y correlo: tiene que decir que se puede volver, aunque no quede nada de lo que dejaron."
+  },
+  "objetivos": [
+    "Separar, renglón por renglón, los cambios que explica un trabajo de los que no explica nadie.",
+    "Cerrar la entrada, además de sacar lo que quedó, y comprobar que ninguno de los caminos probados deja volver.",
+    "Decidir entre limpiar y reinstalar según qué permisos tuvo quien entró y qué no se pudo revisar.",
+    "Encontrar el primer dato alterado, restaurar la copia anterior y volver a cargar solo lo legítimo.",
+    "Escribir qué tiene que cumplirse para abrir, qué señal obliga a volver atrás y hasta cuándo se vigila."
+  ],
+  "minutos": 320,
+  "bibliografia": [
+    {
+      "ref": "debian-comprometida-es",
+      "grupo": "base",
+      "para_que": "El §14.7.4: cuándo se reinstala y desde qué copias no. El segundo párrafo está en inglés. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, RS.MI-02 y RC.RP-03 a RC.RP-06, en las páginas 33 y 34. Qué se elimina, qué se revisa antes de restaurar y antes de abrir, y cuándo se termina. También la parte 1."
+    },
+    {
+      "ref": "nist-recuperar",
+      "grupo": "base",
+      "para_que": "En inglés, el §2.3.4, en las páginas 10 y 11. Qué conviene saber antes de empezar a recuperar. También la parte 1."
+    },
+    {
+      "ref": "sqlite-pragma",
+      "grupo": "base",
+      "para_que": "En inglés, «integrity_check». La lista de lo que mira el control: ningún punto habla de si un dato es cierto."
+    },
+    {
+      "ref": "diff-man",
+      "grupo": "base",
+      "para_que": "En inglés, las opciones -r, -q, -u y -N, con las que se comparan los dos árboles."
+    },
+    {
+      "ref": "sshd-man",
+      "grupo": "base",
+      "para_que": "En inglés, «AUTHORIZED_KEYS FILE FORMAT». Qué parte de cada renglón es la clave y cuál es el comentario."
+    },
+    {
+      "ref": "cron-man",
+      "grupo": "base",
+      "para_que": "En inglés, la parte de /etc/cron.d. Por qué un archivo ahí alcanza para que algo corra solo."
+    },
+    {
+      "ref": "sudoers-man",
+      "grupo": "base",
+      "para_que": "En inglés, «PASSWD and NOPASSWD». Cómo se lee una regla que no pide contraseña."
+    },
+    {
+      "ref": "debian-comprometida-en",
+      "grupo": "profundizar",
+      "para_que": "La edición en inglés del mismo capítulo, con las partes que la edición en español no tradujo."
+    },
+    {
+      "ref": "google-recuperar",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «Will your recovery reintroduce attack vectors?». Cómo una recuperación apurada devuelve lo que se había sacado, en sistemas grandes."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La peluquería vuelve a abrir (8 min)",
+      "texto": "Caso ficticio. En una peluquería, alguien entró a la computadora de los turnos hace cuatro días. Encontraron un programa que nadie había puesto y lo borraron. La copia de anoche abre bien. Noemí dice: «Restauramos la de anoche y abrimos mañana». Dos clientas avisan que sus turnos figuran en otro horario. ¿Se puede abrir mañana? ¿Qué querrías saber antes? ¿Usarías la copia de anoche? ¿Qué harías con los turnos que se pidieron en estos días? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que quedó, y por dónde entraron (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Quedó cerrado? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "¿Limpiar o reinstalar? (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué se puede afirmar? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué copia, y cuándo se abre (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Sirve esta copia? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Volver a abrir la tienda (205 min)",
+      "archivo": "practica.md",
+      "lab": "labs/08-erradicar-y-recuperar",
+      "verifica": "labs/08-erradicar-y-recuperar/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe para abrir (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Por cada afirmación, separá lo que muestra la salida hoy de lo que promete, de lo que supone y de lo que cuenta. Lo que falta no aparece en ninguna salida: hay que buscarlo en una lista."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

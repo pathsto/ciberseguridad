@@ -1,0 +1,32 @@
+{
+  "original": "01323b37be5b",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A backup of a club's database gives `ok` in `integrity_check`. What can you state?",
+      "opciones": [
+        "That it is well formed",
+        "That its data is that day's",
+        "That it was made before the attack"
+      ],
+      "explicacion": "That it is well formed, and nothing else. The check looks at pages, indexes and rows. A fee changed from 5,000 to 50 is as valid a number as the other. To know whether the data is what it should be, you have to compare it with something from outside."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A tea house has backups from 6:00 on four days. In Thursday's, the price of black tea is the one on the list. In Friday's it is another, and no operation explains it. Saturday's doesn't open. In Sunday's, that price is back to the one on the list, and the price of green tea has changed, also with no operation. Which one do you restore from?",
+      "opciones": [
+        "Sunday's: it is the last one, it opens and black tea is right",
+        "Friday's, and the price of black tea is corrected by hand",
+        "Thursday's, and the legitimate work that came later is loaded"
+      ],
+      "explicacion": "Thursday's: it is the last one before the first altered record. In Sunday's someone went on changing things. Correcting Friday's by hand fixes what you saw, and you don't know what else changed. What was done after Thursday is recovered from the log."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A backup from 6:00 is restored. In the log there is a sale from 5:40, with its payment confirmed. What do you do with it?",
+      "opciones": [
+        "Load it: it is confirmed",
+        "Nothing: it is already in the backup",
+        "Note it as doubtful"
+      ],
+      "explicacion": "Nothing: the backup is from later and already has it. Loading it again would duplicate it, and the total would come out too high. Being confirmed says it happened, not that it is missing. Before loading, you look at the time of the backup and, if it is close, look for the sale inside."
+    }
+  }
+}
