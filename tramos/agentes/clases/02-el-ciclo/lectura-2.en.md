@@ -1,5 +1,5 @@
 ---
-original: f8ad4bce85a9
+original: 5ac2b5bacbcb
 ---
 # The list of messages
 
@@ -30,7 +30,7 @@ The model is always called the same way, `modelo(mensajes, herramientas)`, with 
 
 The `tipo` field tells the program what to do. If it is `herramienta`, it runs the tool and carries on. If it is `respuesta`, it ends.
 
-The `id` is the name of the request. The program copies it into the result so that it's clear which request it belongs to. It isn't the number of the task or of the machine.
+The `id` is the name of the request. The program copies it into the result so that it's clear which request it belongs to. It isn't the number of the task or of the machine. That's why the two stay together in the list: a result without its request doesn't say what had been asked for.
 
 ## A case to complete
 

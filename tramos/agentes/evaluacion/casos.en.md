@@ -1,10 +1,12 @@
 ---
-original: 1fb7480d1235
+original: e353f0331d75
 ---
 
 # Cases to validate yourself in Agent design and verification
 
 Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw across the whole stage. No case tells you which class applies. Choosing it is part of the work.
+
+**If you're doing only the essential classes:** choose the pair B and B2. Case A needs class 8, which is for going deeper. The parts marked “to go deeper” are optional and don't hold back any box.
 
 **They are solved on paper.** You do not need to open a terminal or use a model. The organizations, the runs and the prices are invented. The logs are trimmed. The [README](README.md) says what we actually ran and what we did not.
 
@@ -770,7 +772,7 @@ Out of 1000 draws, the new one ties or loses in 0.
    - b) “It is now proven that the new one sends nobody a part that is not theirs.” Do the calculation for an agent that does it 10% of the time: 0.9¹⁸ ≈ 0.15.
    - c) “In these runs the new one spent more on the model, so each correct run was more expensive.”
    - d) “In these runs, the new one got all nine right in more cases than the previous one.”
-6. **Two earlier stages.** **(a)** From *How AI models work*: someone tests a model with 30 questions about musical works and it answers 28 correctly. Then they find out that 20 of those questions, with their answers, were in the text it was trained on. It answered those 20 correctly. Which number would you use to know how it does with questions it has not seen, and why? **(b)** From *Data and databases*: a single copy of a part is left. Two programs query at the same time, both read “1 left” and both lend it. What happened, and how do you avoid it without trusting the earlier query?
+6. **Two earlier stages.** **(a)** From *How AI models work*: someone tests a model with 30 questions about musical works and it answers 28 correctly. Then they find out that 20 of those questions, with their answers, were in the text it was trained on. It answered those 20 correctly. Which number would you use to know how it does with questions it has not seen, and why? **(b)** From *Data and databases*: a program adds the loan row and then takes one off `quedan`, and each change is saved on its own. The second one fails. What is left in the database, and how do you prevent it?
 
 ### To compare (B2)
 
@@ -822,4 +824,4 @@ Were you right? Explain the match or the difference, and what these results do n
   - **c) No.** Previous: 414 + 210 = 624, and 624 ÷ 52 = 12. New: 461 + 210 = 671, and 671 ÷ 61 = 11. It spent more and each correct run cost less.
   - **d) Yes.** 5 against 2.
   - **The decision:** use the new one. The permission that checks which musician something is sent to stays, because the zero is not enough to remove it. Classes 6, 13 and 14.
-- **Two earlier stages.** **(a)** 8 out of 10: the ones it had not seen. It may have answered the other 20 from memory, and they do not say how it does with a new one. With ten questions, besides, the number can change quite a bit. AI models, classes 8 and 16. **(b)** Between reading and changing, the other one had already read the same thing. The condition goes inside the change: `UPDATE ... SET quedan = quedan - 1 WHERE parte = ... AND quedan >= 1`, and you look at how many rows it changed. Locking the row when reading it, with `SELECT ... FOR UPDATE` in PostgreSQL, is also valid. Data, class 10.
+- **Two earlier stages.** **(a)** 8 out of 10: the ones it had not seen. It may have answered the other 20 from memory, and they do not say how it does with a new one. With ten questions, besides, the number can change quite a bit. AI models, classes 8 and 16. **(b)** The loan is recorded and `quedan` was not reduced: the database offers a part that is no longer there. Both changes go in the same transaction: either both are saved, or neither is. Data, class 12.

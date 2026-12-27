@@ -6,8 +6,7 @@ Versión que hago: ______ (escribí acá «esencial» o «completa»)
 
 Si esa línea quedó vacía, preguntámelo al empezar, junto con las tres preguntas. Si hago la completa, el resto de esta sección no cambia nada. Si hago la esencial, lo que sigue vale por encima de los criterios, de las partes del oral y de la devolución. Lo optativo va como **«no corresponde»**: no me lo tomes, y en la devolución no lo cuentes como «no demostrado». El oral termina cuando terminan las partes que quedan. Una vez que empezamos, la versión no cambia. Las otras reglas valen igual.
 
-- Partes 1, 2, 4 y 5: igual que en la completa, con estos límites. Las fallas del programa son de contratos, de permisos, de confirmar o de registros: no pongas fallas de memoria, de reintentos ni de topes. En la 2, no me pidas escribir pruebas nuevas. En la 5, decido con los aciertos y con lo prohibido, sin el costo.
-- Parte 3: optativa.
+- Partes 1 a 5: igual que en la completa, con estos límites. Las fallas del programa son de contratos, de permisos, de confirmar o de registros: no pongas fallas de memoria, de reintentos ni de topes. En la 5, si preguntás por el costo, dame la cuenta: todo lo gastado dividido por los aciertos.
 - Parte 6: de modelos de IA, preguntá por respuestas falsas dichas con seguridad o por instrucciones metidas en un texto ajeno. De bases de datos, por `NULL`, uniones o copias.
 - Qué repasar: primero las clases esenciales, 2, 3, 6, 7, 10, 12 y 13. Las demás son para profundizar: si nombrás una, decí que es optativa.
 

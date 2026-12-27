@@ -27,7 +27,7 @@ El modelo se llama siempre igual, `modelo(mensajes, herramientas)`, y contesta d
 
 El campo `tipo` le dice al programa qué hacer. Si es `herramienta`, ejecuta y sigue. Si es `respuesta`, termina.
 
-El `id` es el nombre del pedido. El programa lo copia en el resultado para que se sepa a cuál corresponde. No es el número de la tarea ni el del equipo.
+El `id` es el nombre del pedido. El programa lo copia en el resultado para que se sepa a cuál corresponde. No es el número de la tarea ni el del equipo. Por eso los dos van juntos en la lista: un resultado sin su pedido no dice qué se había pedido.
 
 ## Un caso para completar
 

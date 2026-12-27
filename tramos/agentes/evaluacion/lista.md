@@ -15,6 +15,8 @@ Es la rúbrica del tramo, escrita como casillas que se pueden observar. Se usa d
 
 No se suma por estilo, largo ni fluidez.
 
+**Si hacés solo lo esencial:** elegí el par B y B2. El caso A necesita la clase 8, que es para profundizar. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+
 **Niveles.** Un criterio queda en **logrado** cuando están marcadas todas sus casillas de «Logrado», y en **destacado** cuando además está marcada la de «Destacado», hecho sin que te lo pidieran. Si falta alguna casilla de «Logrado», queda en **todavía no**.
 
 **Los seis criterios son esenciales.** Los seis tienen que quedar en logrado o destacado en un caso nuevo **y** en su variante, otro día. La regla completa, con el examen de verdadero o falso, está en la [regla de la evaluación](README.md). No hay nota ni promedio: un criterio en «todavía no» no se compensa con otro destacado.
@@ -100,10 +102,10 @@ Destacado:
 | Criterio | Clases del tramo |
 |---|---|
 | 1. Encontrar las fallas | La de la falla que no viste: 3, contratos; 5, memoria; 6, permisos; 7, confirmar; 8, reintentos; 9, límites; 10, registros |
-| 2. Probar, arreglar y predecir | 11, probar el programa; 12, corregir por cómo quedó la base; y la clase de esa falla |
+| 2. Probar, arreglar y predecir | 12, corregir por cómo quedó la base; y la clase de esa falla. Para profundizar: 11, probar el programa |
 | 3. Elegir quién lo hace | 2, quién hace cada trabajo, al final de la parte 2 de la práctica. Para profundizar: 1, reglas, una llamada, un agente o una persona |
-| 4. Separar lo que dijo de lo que hizo | 2, quién ejecuta; 8, qué quiere decir que no haya respuesta; 10, qué prueba un registro |
-| 5. Decidir con una serie | 13, corridas y sorteos; 14, costo por tarea cumplida |
+| 4. Separar lo que dijo de lo que hizo | 2, quién ejecuta; 10, qué prueba un registro. Para profundizar: 8, qué quiere decir que no haya respuesta |
+| 5. Decidir con una serie | 13, corridas y sorteos. Para profundizar: 14, costo por tarea cumplida |
 | 6. Usar los tramos anteriores | Las clases de *Cómo funcionan los modelos de IA* y de *Datos y bases de datos* que nombra «Para comparar» |
 
 Los casos no piden recortar un contexto por tamaño dentro de un agente, escribir un corrector de casos ni repartir un trabajo entre varios agentes. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.

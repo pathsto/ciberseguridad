@@ -220,14 +220,14 @@
       "aprueba": 26,
       "minimo_por_criterio": 2,
       "criterios": [
-        { "prefijo": "vf-dec", "nombre": "Qué hace el modelo y qué hace el programa", "clases": [1, 2] },
-        { "prefijo": "vf-con", "nombre": "Contratos y contexto", "clases": [3, 4] },
-        { "prefijo": "vf-mem", "nombre": "Memoria y permisos", "clases": [5, 6] },
-        { "prefijo": "vf-acc", "nombre": "Confirmaciones y reintentos", "clases": [7, 8] },
+        { "prefijo": "vf-dec", "nombre": "Qué hace el modelo y qué hace el programa", "clases": [1, 2, 13] },
+        { "prefijo": "vf-con", "nombre": "Contratos y contexto", "clases": [2, 3, 4] },
+        { "prefijo": "vf-mem", "nombre": "Memoria y permisos", "clases": [2, 5, 6, 7] },
+        { "prefijo": "vf-acc", "nombre": "Confirmaciones y reintentos", "clases": [7, 8, 10] },
         { "prefijo": "vf-lim", "nombre": "Límites y registros", "clases": [9, 10] },
-        { "prefijo": "vf-pru", "nombre": "Pruebas y casos", "clases": [11, 12] },
+        { "prefijo": "vf-pru", "nombre": "Pruebas y casos", "clases": [2, 11, 12] },
         { "prefijo": "vf-med", "nombre": "Corridas repetidas y costo", "clases": [13, 14] },
-        { "prefijo": "vf-rep", "nombre": "Varios agentes y cambios de versión", "clases": [15, 16] }
+        { "prefijo": "vf-rep", "nombre": "Varios agentes y cambios de versión", "clases": [3, 6, 12, 13, 15, 16] }
       ]
     }
   }

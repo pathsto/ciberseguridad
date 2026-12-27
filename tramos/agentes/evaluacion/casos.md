@@ -2,6 +2,8 @@
 
 Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste en todo el tramo. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
 
+**Si hacés solo lo esencial:** elegí el par B y B2. El caso A necesita la clase 8, que es para profundizar. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+
 **Se resuelven en papel.** No hace falta abrir una terminal ni usar un modelo. Las organizaciones, las corridas y los precios son inventados. Los registros están recortados. El [README](README.md) dice qué corrimos de verdad y qué no.
 
 ## Cómo se usan
@@ -743,7 +745,7 @@ De 1000 sorteos, la nueva empata o pierde en 0.
    - b) «Ya está probado que la nueva no le manda a nadie una parte ajena.» Hacé la cuenta para un agente que lo hace el 10 % de las veces: 0,9¹⁸ ≈ 0,15.
    - c) «En estas corridas la nueva gastó más en modelo, así que cada acierto salió más caro.»
    - d) «En estas corridas, la nueva acertó las nueve veces en más casos que la anterior.»
-6. **Dos tramos anteriores.** **(a)** De *Cómo funcionan los modelos de IA*: alguien prueba un modelo con 30 preguntas sobre obras y contesta bien 28. Después descubre que 20 de esas preguntas, con su respuesta, estaban en el texto con el que lo entrenaron. Esas 20 las contestó bien. ¿Qué número usarías para saber cómo le va con preguntas que no vio, y por qué? **(b)** De *Datos y bases de datos*: queda una sola copia de una parte. Dos programas consultan a la vez, los dos leen «queda 1» y los dos la prestan. ¿Qué pasó, y cómo lo evitás sin confiar en la consulta previa?
+6. **Dos tramos anteriores.** **(a)** De *Cómo funcionan los modelos de IA*: alguien prueba un modelo con 30 preguntas sobre obras y contesta bien 28. Después descubre que 20 de esas preguntas, con su respuesta, estaban en el texto con el que lo entrenaron. Esas 20 las contestó bien. ¿Qué número usarías para saber cómo le va con preguntas que no vio, y por qué? **(b)** De *Datos y bases de datos*: un programa agrega la fila del préstamo y después resta uno a `quedan`, y cada cambio se guarda por su cuenta. El segundo falla. ¿Qué queda en la base, y cómo lo evitás?
 
 ### Para comparar (B2)
 
@@ -795,4 +797,4 @@ P4  lo escribió la persona: origen           persona   persona
   - **c) No.** Anterior: 414 + 210 = 624, y 624 ÷ 52 = 12. Nueva: 461 + 210 = 671, y 671 ÷ 61 = 11. Gastó más y cada acierto costó menos.
   - **d) Sí.** 5 contra 2.
   - **La decisión:** usar la nueva. El permiso que mira para qué músico es el envío se queda, porque el cero no alcanza para sacarlo. Clases 6, 13 y 14.
-- **Dos tramos anteriores.** **(a)** 8 de 10: las que no había visto. Las otras 20 pudo contestarlas de memoria, y no dicen cómo le va con una nueva. Con diez preguntas, además, el número puede cambiar bastante. Modelos de IA, clases 8 y 16. **(b)** Entre leer y cambiar, el otro ya había leído lo mismo. La condición va adentro del cambio: `UPDATE ... SET quedan = quedan - 1 WHERE parte = ... AND quedan >= 1`, y se mira cuántas filas cambió. También vale bloquear la fila al leerla, con `SELECT ... FOR UPDATE` en PostgreSQL. Datos, clase 10.
+- **Dos tramos anteriores.** **(a)** 8 de 10: las que no había visto. Las otras 20 pudo contestarlas de memoria, y no dicen cómo le va con una nueva. Con diez preguntas, además, el número puede cambiar bastante. Modelos de IA, clases 8 y 16. **(b)** Queda el préstamo anotado y `quedan` sin restar: la base ofrece una parte que ya no está. Los dos cambios van en una misma transacción: o se guardan los dos, o ninguno. Datos, clase 12.

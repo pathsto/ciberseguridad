@@ -1,5 +1,5 @@
 ---
-original: 366d49141ac2
+original: 3d04ad362de1
 ---
 
 # Checklist for Agent design and verification
@@ -18,6 +18,8 @@ This is the stage's rubric, written as boxes you can observe. Use it after answe
 5. After ticking, compare with your confidence: where did you think you knew more than you showed?
 
 Style, length and fluency earn nothing.
+
+**If you're doing only the essential classes:** choose the pair B and B2. Case A needs class 8, which is for going deeper. The parts marked “to go deeper” are optional and don't hold back any box.
 
 **Levels.** A criterion is **achieved** when all its “Achieved” boxes are ticked, and **outstanding** when the “Outstanding” box is ticked as well, done without being asked. If any “Achieved” box is missing, it stays at **not yet**.
 
@@ -104,10 +106,10 @@ Outstanding:
 | Criterion | Classes of the stage |
 |---|---|
 | 1. Find the faults | The one for the fault you missed: 3, contracts; 5, memory; 6, permissions; 7, confirming; 8, retries; 9, limits; 10, logs |
-| 2. Test, fix and predict | 11, testing the program; 12, marking by how the database ended up; and the class for that fault |
+| 2. Test, fix and predict | 12, marking by how the database ended up; and the class for that fault. To go deeper: 11, testing the program |
 | 3. Choose who does it | 2, who does each job, at the end of part 2 of the practice. To go deeper: 1, rules, one call, an agent or a person |
-| 4. Separate what it said from what it did | 2, who runs things; 8, what it means that no reply came; 10, what a log proves |
-| 5. Decide with a series | 13, runs and draws; 14, cost per completed task |
+| 4. Separate what it said from what it did | 2, who runs things; 10, what a log proves. To go deeper: 8, what it means that no reply came |
+| 5. Decide with a series | 13, runs and draws. To go deeper: 14, cost per completed task |
 | 6. Use the earlier stages | The classes of *How AI models work* and *Data and databases* named in “To compare” |
 
 The cases do not ask you to trim a context to size inside an agent, write a case grader or split a job among several agents. The true or false test looks at those, with its minimum per criterion.
