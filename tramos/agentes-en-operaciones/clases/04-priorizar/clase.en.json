@@ -1,0 +1,78 @@
+{
+  "original": "5af097d62784",
+  "titulo": "Prioritizing: the agent may raise an alert, not bury it",
+  "saber_antes": [
+    "Read and complete a short Python function with `if`, `for` and lists. There’s a way to do it without running anything.",
+    "Order an alert queue with a written criterion, as in class 10 of Detection and security operations. Today’s queue already comes ordered.",
+    "Know that a permission is set in the program and not in the prompt, as in class 6 of Agent design and verification. The class recalls what an agent is.",
+    "Multiply fractions. The probability you need is explained here.",
+    "You don’t need to have done another class of this stage: what’s used from class 2 is recalled in a few sentences."
+  ],
+  "entender": [
+    "Why raising, lowering and closing an alert call for different permissions.",
+    "Why an alert can be wrongly lowered even if all the facts cited are true.",
+    "Why a sample without mistakes doesn’t mean there are no mistakes."
+  ],
+  "construir": {
+    "que": "Three rules in Python that decide what the program does with each request an agent makes on a queue of sixty alerts, a control that compares the start with the end, and a written plan for reviewing what was lowered by drawing lots.",
+    "comprobar": "Run `python3 revisar.py`: it tests your rules with requests that have to pass and others that don’t. Then run `python3 correr.py`: the count has to give sixty and N-23 has to be on the lowered list. If you make your rule lower a request without claims, `revisar.py` has to flag a failure."
+  },
+  "objetivos": [
+    "Choose which permission to give an agent for raising, lowering and closing, according to who finds out if it’s wrong.",
+    "Program the three rules, with a limit on raises and without any request being silently discarded.",
+    "Check that at the end the same alerts are there, once each, and that each request has its reason.",
+    "Find a wrongly lowered alert by comparing what the agent cited with the whole records.",
+    "Calculate and choose the size of a random sample, and write down what risk is accepted."
+  ],
+  "bibliografia": {
+    "alert-bench-juez": {
+      "para_que": "The abstract and §V.A. It’s the first reading of the practice: it asks for more evidence to dismiss an alert than to escalate it. The results in reading 1 also come from there."
+    },
+    "ncsc-incidentes": {
+      "para_que": "“Triage quality”. It’s the second reading, one paragraph long: recording what’s done with each alert and reviewing from time to time that none is dismissed without a good reason."
+    },
+    "wiki-hipergeometrica": {
+      "para_que": "The introduction and “Working example”. The calculation for drawing without repeating, to also work out the probability of one, two or more showing up."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The first in the queue (7 min)",
+      "texto": "Fictional case. At a hot springs resort, an agent, a program where a language model chooses the steps, rearranges the queue of security alerts at night: it can move one to the start, send it to the bottom or close it. One morning there are sixty, and whoever handles them gets to look at twenty. The one that was first is now almost at the end. The agent wrote: “It’s the nightly backup”. What can happen with that alert? What would you let the agent do on its own, what with some condition and what not at all? How would you find out it was wrong? Answer without looking anything up. Also note what data would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Three mistakes, three permissions (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who finds out? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What the program looks at before moving (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Where does it end up? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Reviewing what was lowered by drawing lots (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What a sample says (5 min)"
+    },
+    "practica": {
+      "titulo": "Sixty alerts for the hot springs (175 min)"
+    },
+    "error": {
+      "titulo": "The summary for Damián (18 min)",
+      "pista": "For each statement, look for the list, the record or the calculation it comes from, and see whether it says exactly that."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "b32ed17abaec",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. 30 out of 300 lowered alerts are drawn and all 30 were fine. With 6 wrongly lowered among the 300, that happens 53 times out of 100. What can be written?",
+      "opciones": [
+        "“There are no wrongly lowered alerts this month”",
+        "“None showed up in 30, and there could be 6 or more”",
+        "“There’s a 53% probability that 6 were wrongly lowered”"
+      ],
+      "explicacion": "The second. What came out is compatible with zero and also with six. The most likely mistake is the third: the 53% says how often this would happen **if** there were 6, not how likely it is that there are. The first takes what wasn’t seen for something that doesn’t exist."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. 100 out of 300 lowered alerts are drawn and one wrong one shows up. What’s the first thing to do, besides dealing with it?",
+      "opciones": [
+        "Correct it and go on as before, because 1 out of 100 is little",
+        "Draw another 100, and go on as before if all 100 come out fine",
+        "Look at those lowered for the same reason, and stop that permission"
+      ],
+      "explicacion": "The third. One that shows up warns you that the agent lowers wrongly for some reason, and 100 of the 300 were reviewed: there may be others. The most likely mistake is the first, which looks at the percentage and not at what it shows. Drawing again may be useful later; meanwhile, the agent goes on lowering for that reason."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. To save time, someone suggests that the same agent choose which 100 lowered alerts the person reviews. What’s the problem?",
+      "opciones": [
+        "It may leave out precisely the ones it lowered wrongly",
+        "None, if it explains why it chose each one",
+        "That 100 becomes too few, and it has to be asked for 150"
+      ],
+      "explicacion": "The first. The calculation assumes that each lowered alert has the same chance of coming up. The agent lowered something wrongly because it thought it was harmless, and for that very reason it may not choose it. The most likely mistake is the second: an explanation doesn’t fix the fact that whoever is being checked chooses. With 150 the same thing happens."
+    }
+  }
+}

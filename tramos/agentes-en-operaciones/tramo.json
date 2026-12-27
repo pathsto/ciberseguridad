@@ -58,6 +58,7 @@
     {
       "numero": 4,
       "titulo": "Priorizar: el agente puede subir una alerta, no enterrarla",
+      "carpeta": "04-priorizar",
       "practica": "Qué se aprende: darle al agente permisos distintos según el error que puede causar. Subir de más gasta tiempo; bajar o cerrar de más esconde un problema que nadie va a volver a mirar. Leer en inglés el resumen y el §V.A de From Investigation Failures to Reliable SOC Agents, que pide más evidencia para descartar que para escalar, y «Triage quality» en la guía del NCSC sobre centros de operaciones. Con sesenta alertas inventadas, ya ordenadas por un criterio escrito, y los cambios que propone un fake model, programar tres reglas: subir vale si cita un evento que existe, con un tope por turno para que no quede todo primero, y lo que pasa el tope queda en una lista a la vista, no se descarta; bajar vale solo si un programa comprueba la evidencia, y queda en una lista aparte; cerrar es solo de una persona. Predecir qué pasa con una alerta real que el agente manda al fondo y buscarla después en la lista. Luego, revisar lo bajado por sorteo: si en 300 bajadas hay 6 equivocadas, una muestra al azar de 30 no muestra ninguna el 53 % de las veces, y una de 100, el 9 %. Calcularlo y elegir el tamaño de la muestra sabiendo qué se acepta. Se comprueba con un script: al terminar siguen siendo sesenta, ningún cambio quedó sin motivo y la alerta escondida aparece en la lista. Resultado: las reglas, la cola antes y después, y el plan de revisión. Recuerda en una frase la evidencia de la clase 2."
     },
     {

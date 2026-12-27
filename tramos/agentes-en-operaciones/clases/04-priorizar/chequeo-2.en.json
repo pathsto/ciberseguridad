@@ -1,0 +1,32 @@
+{
+  "original": "30d88e754b49",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a library, the limit is three raises and there have already been three. The agent asks to raise one more and cites an event that exists. What does a program with the rules from the reading do?",
+      "opciones": [
+        "It raises it anyway, because it cites an event that exists and that’s enough",
+        "It leaves it in its place and lists it among the ones waiting",
+        "It lowers one of the previous three to make room for it"
+      ],
+      "explicacion": "The second. It doesn’t move, and it stays in sight so that a person can raise it if needed. The most likely mistake is the first: citing an event is necessary, and there also has to be room. The third lowers an alert without checking anything."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. An agent asks to lower a warning from the `taquilla` (box office) machine, about the `lucas` account. It brings a single fact, checked: the `nora` account signed in fine to the `oficina` (office) machine. What happens to the warning?",
+      "opciones": [
+        "It’s lowered, because all its claims are checked",
+        "It waits for a person, because it names another account",
+        "It stays in its place, because that fact isn’t about this warning"
+      ],
+      "explicacion": "It stays in its place. The fact is true and names neither the machine nor the account of the warning. The most likely mistake is the first, which meets two of the three conditions. The second mixes up the destinations: with these rules, the requests to close are the ones that go to a person."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A shift started with 40 alerts. At the end, the program reports 33 in the queue, 6 lowered and 1 closed. What can you say?",
+      "opciones": [
+        "That they add up to 40, and may not be the same ones",
+        "That none was lost, because they add up to 40",
+        "That 7 were lost, because the queue went from 40 to 33"
+      ],
+      "explicacion": "The first. The total is right, and it would also give 40 if one was lost and another was on two lists. The most likely mistake is the second. The third doesn’t count the other two lists: lowered or closed isn’t lost."
+    }
+  }
+}

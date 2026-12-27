@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una biblioteca, el tope es de tres subidas y ya hubo tres. El agente pide subir una más y cita un evento que existe. ¿Qué hace un programa con las reglas de la lectura?",
+      "tipo": "opcion",
+      "opciones": [
+        "La sube igual, porque cita un evento que existe y con eso basta",
+        "La deja en su lugar y la anota entre las que esperan",
+        "Baja una de las tres anteriores para hacerle lugar"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. No se mueve, y queda a la vista para que una persona la suba si hace falta. El error más probable es el primero: citar un evento es necesario, y además tiene que haber lugar. La tercera baja una alerta sin comprobar nada."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un agente pide bajar un aviso del equipo `taquilla`, de la cuenta `lucas`. Trae un solo hecho, comprobado: la cuenta `nora` entró bien al equipo `oficina`. ¿Qué pasa con el aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Baja, porque todas sus afirmaciones están comprobadas",
+        "Espera a una persona, porque nombra otra cuenta",
+        "Queda en su lugar, porque ese hecho no habla de este aviso"
+      ],
+      "correcta": 2,
+      "explicacion": "Queda en su lugar. El hecho es cierto y no nombra ni el equipo ni la cuenta del aviso. El error más probable es el primero, que cumple dos de las tres condiciones. La segunda mezcla los destinos: con estas reglas, a una persona van los pedidos de cerrar."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un turno empezó con 40 alertas. Al terminar, el programa informa 33 en la cola, 6 bajadas y 1 cerrada. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que suman 40, y todavía pueden no ser las mismas",
+        "Que no se perdió ninguna, porque suman 40",
+        "Que se perdieron 7, porque la cola pasó de 40 a 33"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. El total está bien, y también daría 40 si una se perdió y otra quedó en dos listas. El error más probable es el segundo. El tercero no cuenta las otras dos listas: bajada o cerrada no es perdida."
+    }
+  ]
+}
