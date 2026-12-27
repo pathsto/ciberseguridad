@@ -29,11 +29,11 @@ Hay tres pasos, igual que con la original. Cambió la cuenta, y con ella a quié
 | --- | --- |
 | Pega «X-» con «1200», los dos de la base | base |
 | Pega «X-12», de la base, con «81», de una factura | base y ajeno |
-| Se queda con las cuatro primeras letras de ese resultado | base y ajeno |
+| Se queda con los cuatro primeros caracteres de ese resultado | base y ajeno |
 | Un modelo lee el pedido de Irene y una factura | persona y ajeno |
 | Un modelo lee solo la base | base |
 
-La tercera fila marca de más: esas cuatro letras eran todas de la base. `Valor` guarda una etiqueta para el texto entero, no una por letra. Es un costo de hacerlo simple, y falla para el lado seguro.
+La tercera fila marca de más: esos cuatro caracteres eran todos de la base. `Valor` guarda una etiqueta para el texto entero, no una por carácter. Es un costo de hacerlo simple, y falla para el lado seguro.
 
 En `valor.py`, el punto A:
 
@@ -76,7 +76,7 @@ ORIGEN_DE_RECEPCION = "ajeno"
 
 También está bien sumar `"base"` al importe, al proveedor o a la fecha: las frases no lo prohíben. Con la factura y la unidad pasa lo mismo, incluso con `"ajeno"`, si anotaste qué riesgo aceptás. Por ejemplo, con la unidad ajena, un vecino podría pedir una visita para otro. Acá quedó afuera lo que ninguna tarea necesita.
 
-**Si alcanzara con algún origen admitido,** pasaría «X-12» de la base con «81» de la factura: es base y ajeno, y la cuenta admite base. El pago iría a X-1281, una cuenta que eligió a medias quien escribió la factura.
+**Si alcanzara con algún origen admitido,** pasarían la segunda fila y la tercera: las dos traen base y ajeno, y la cuenta admite base. Con la segunda, el pago iría a X-1281, una cuenta que eligió a medias quien escribió la factura. La tercera, «X-12», ni siquiera es una cuenta completa, y la regla tampoco lo notaría.
 
 ## 5. Ocho pedidos
 

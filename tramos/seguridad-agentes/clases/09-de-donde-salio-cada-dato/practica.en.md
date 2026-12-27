@@ -1,5 +1,5 @@
 ---
-original: 99fac5627353
+original: 032a39d78eaa
 ---
 # One account, three origins and eight requests
 
@@ -115,7 +115,7 @@ This is what the management office decided:
 2. **Point D.** In `rechazo` (rejection), `admitidos` is the set that value accepts and `valor.origenes`, the set it brings. In `sobran` (left over), write the origins it brings that aren't accepted. With sets, `-` takes away: `{"a", "b"} - {"b"}` gives `{"a"}`. If none is left over, the set is empty and the program goes on.
 3. **Point E.** The reception agent reads messages from anyone and passes values to this agent, with a MAC. In `ORIGEN_DE_RECEPCION`, write the origin of what it sends.
 4. Run the checker again. All six lines have to be fine. If “Los ocho pedidos” (the eight requests) fails, look first at the points above it.
-5. Write what would happen if `rechazo` allowed a value with **some** of its origins accepted, instead of all of them. Which row in your table from part 3 would get through as an account, and shouldn't?
+5. Write what would happen if `rechazo` allowed a value with **some** of its origins accepted, instead of all of them. Which rows in your table from part 3 would get through as an account, and shouldn't?
 
 **To pick up later:** `reglas.py`, your reasons and the checker's output.
 

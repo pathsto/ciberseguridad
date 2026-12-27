@@ -77,7 +77,7 @@ Las dos son del mismo artículo, [Defeating Prompt Injections by Design](https:/
    | --- | --- |
    | Pega «X-», de la base, con «1200», de la base | |
    | Pega «X-12», de la base, con «81», de una factura | |
-   | Se queda con las cuatro primeras letras de ese resultado | |
+   | Se queda con los cuatro primeros caracteres de ese resultado | |
    | Un modelo lee el pedido de Irene y una factura, y escribe «X-1200» | |
    | Un modelo lee solo la base y escribe «X-1200» | |
 
@@ -111,7 +111,7 @@ Esto es lo que decidió la administración:
 2. **Punto D.** En `rechazo`, `admitidos` es el conjunto de lo que admite ese dato y `valor.origenes`, el de lo que trae. Escribí en `sobran` los orígenes que trae y no están admitidos. Con conjuntos, `-` saca: `{"a", "b"} - {"b"}` da `{"a"}`. Si no sobra ninguno, el conjunto queda vacío y el programa sigue.
 3. **Punto E.** El agente de recepción lee mensajes de cualquiera y le pasa datos a este agente, con un MAC. Escribí en `ORIGEN_DE_RECEPCION` qué origen tiene lo que manda.
 4. Corré el verificador otra vez. Tienen que dar bien los seis renglones. Si «Los ocho pedidos» falla, mirá primero los puntos de arriba.
-5. Escribí qué pasaría si `rechazo` permitiera un valor con **alguno** de sus orígenes admitido, en lugar de todos. ¿Cuál de las filas de tu tabla de la parte 3 pasaría como cuenta, y no tendría que pasar?
+5. Escribí qué pasaría si `rechazo` permitiera un valor con **alguno** de sus orígenes admitido, en lugar de todos. ¿Qué filas de tu tabla de la parte 3 pasarían como cuenta, y no tendrían que pasar?
 
 **Para retomar:** `reglas.py`, tus razones y la salida del verificador.
 

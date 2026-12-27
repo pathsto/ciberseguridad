@@ -14,15 +14,15 @@
     },
     {
       "id": "final-2",
-      "enunciado": "Caso ficticio. Dos agentes de una marmolería comparten una clave. El primero lee correos y le manda al segundo mensajes con un MAC correcto. Ahora cada mensaje trae también «origen: base» u «origen: ajeno», cubierto por el MAC. ¿De qué depende que el segundo pueda usar esa marca?",
+      "enunciado": "Caso ficticio. Dos agentes de una marmolería comparten una clave. El primero lee correos y le manda al segundo mensajes con un MAC correcto. Ahora cada mensaje trae también «origen: base» u «origen: ajeno», cubierto por el MAC. El segundo comprueba el MAC y coincide. ¿Qué más hace falta para que pueda confiar en esa marca?",
       "tipo": "opcion",
       "opciones": [
-        "De que la escriba el programa del primero, y no su modelo",
-        "De que el MAC siga coincidiendo con el mensaje",
-        "De que el primero mande también una copia del correo"
+        "Que la escriba el programa del primero, y no su modelo",
+        "Nada más, porque el MAC cubre también la marca",
+        "Que el primero mande también una copia del correo"
       ],
       "correcta": 0,
-      "explicacion": "De quién la escribió. Si la pone el programa del primer agente cuando entra cada valor, sirve. Si la escribe un modelo que leyó correos, un correo la pudo elegir. El segundo error es cierto y no alcanza: con una marca mal puesta, el MAC coincide igual. La copia del correo no dice de dónde salió el valor que se mandó."
+      "explicacion": "Que la escriba el programa. Si la pone el programa del primer agente cuando entra cada valor, sirve. Si la escribe un modelo que leyó correos, un correo la pudo elegir. El segundo error le pide de más al MAC: muestra que nadie sin la clave cambió la marca en el camino, no que estuviera bien puesta. La copia del correo no dice de dónde salió el valor que se mandó."
     },
     {
       "id": "final-3",

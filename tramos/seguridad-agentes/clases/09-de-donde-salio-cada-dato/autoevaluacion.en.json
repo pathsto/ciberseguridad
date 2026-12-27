@@ -1,5 +1,5 @@
 {
-  "original": "a8756b902b5b",
+  "original": "b1fd5a80f05b",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. An email asks a honey maker's agent to send an order “to customer 30”. The program takes the 30, looks up the address in its database and finds it. The address is correct and belongs to a real customer. Who chose where the honey goes?",
@@ -11,13 +11,13 @@
       "explicacion": "Whoever wrote the email. The database keeps many addresses, and the 30 decides which one comes out. The first mistake looks at where the address came from and forgets the value used to look it up. The third gives the model a choice it didn't make. That's why the tool that looks things up has its own rule."
     },
     "final-2": {
-      "enunciado": "Fictional case. Two agents at a marble workshop share a key. The first reads emails and sends the second messages with a correct MAC. Now each message also carries “origin: database” or “origin: outside”, covered by the MAC. What does the second agent being able to use that label depend on?",
+      "enunciado": "Fictional case. Two agents at a marble workshop share a key. The first reads emails and sends the second messages with a correct MAC. Now each message also carries “origin: database” or “origin: outside”, covered by the MAC. The second checks the MAC and it matches. What else is needed for it to trust that label?",
       "opciones": [
-        "On the first agent's program writing it, and not its model",
-        "On the MAC still matching the message",
-        "On the first agent also sending a copy of the email"
+        "That the first agent's program writes it, and not its model",
+        "Nothing else, because the MAC covers the label too",
+        "That the first agent also sends a copy of the email"
       ],
-      "explicacion": "On who wrote it. If the first agent's program puts it on when each value comes in, it works. If a model that read emails writes it, an email may have chosen it. The second mistake is true and isn't enough: with a label put on wrongly, the MAC matches all the same. The copy of the email doesn't say where the value that was sent came from."
+      "explicacion": "That the program writes it. If the first agent's program puts it on when each value comes in, it works. If a model that read emails writes it, an email may have chosen it. The second mistake asks too much of the MAC: it shows that nobody without the key changed the label on the way, not that it was put on correctly. The copy of the email doesn't say where the value that was sent came from."
     },
     "final-3": {
       "enunciado": "Fictional case. In a pottery workshop, the address for each delivery comes only from the database, and the origin rule works. A box reached premises the customer closed a year ago. Nobody has changed the database since. What should be fixed?",

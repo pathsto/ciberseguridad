@@ -1,5 +1,5 @@
 ---
-original: b0926b70888f
+original: 417cad8d1416
 ---
 # A reference solution
 
@@ -79,7 +79,7 @@ ORIGEN_DE_RECEPCION = "ajeno"
 
 Adding `"base"` to the amount, the supplier or the date is fine too: the sentences don't forbid it. The same goes for the invoice number and the unit, even with `"ajeno"`, if you wrote down which risk you accept. For example, with an outside unit, a neighbour could request a visit for someone else. Here, whatever no task needs was left out.
 
-**If some accepted origin were enough,** “X-12” from the database with “81” from the invoice would get through: it's database and outside, and the account accepts database. The payment would go to X-1281, an account half chosen by whoever wrote the invoice.
+**If some accepted origin were enough,** the second row and the third would get through: both bring database and outside, and the account accepts database. With the second, the payment would go to X-1281, an account half chosen by whoever wrote the invoice. The third, “X-12”, isn't even a complete account, and the rule wouldn't notice that either.
 
 ## 5. Eight requests
 
