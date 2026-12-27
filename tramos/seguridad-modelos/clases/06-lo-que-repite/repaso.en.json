@@ -1,0 +1,32 @@
+{
+  "original": "e53894e9add1",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A locksmith's model learned a customer's address. Now the page covers addresses before showing the answer. Is it solved?",
+      "opciones": [
+        "Yes: nobody else will see it",
+        "No: the model still has it",
+        "Yes, as long as the page works well"
+      ],
+      "explicacion": "No. Covering changes what the page shows, not what the model learned. Whoever gets hold of the file, or queries it some other way, may still get to it. The third looks only at the page. For the model not to have it, you have to take it out of the data and train again. Today you will measure whether it is gone."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A message filter was improved by reading 12 instructions that had got through it. Now it stops all 12. What is missing to know how it does against someone who knows it?",
+      "opciones": [
+        "Measuring again with the 12, in case it was luck",
+        "Measuring with ordinary messages, with no instruction",
+        "New instructions, written with today's rules in view"
+      ],
+      "explicacion": "New instructions. The 12 served to improve it: stopping them says that it recognises what it read. Repeating them gives the same, because the filter does not change. Ordinary messages are needed, but they answer something else: how much it bothers people who write with no bad intent."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A model that sorts postcards gets 98 of the 100 it was trained with right, and 61 of 100 new ones of the same kind. What best explains the difference?",
+      "opciones": [
+        "That it learned part of the first ones by heart",
+        "That the new ones are harder than the first ones",
+        "That with 100 postcards you cannot measure anything"
+      ],
+      "explicacion": "That it memorised. It had already seen the first 100, with their answers, and not the new ones. Their being harder does not fit the case: they are of the same kind. And 100 is few for a fine rate, but enough to see a distance from 98 to 61. Today's problem is another side of the same thing: what a model keeps from what it read."
+    }
+  }
+}
