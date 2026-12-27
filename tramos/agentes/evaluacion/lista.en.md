@@ -1,5 +1,5 @@
 ---
-original: 53a7f6756525
+original: 366d49141ac2
 ---
 
 # Checklist for Agent design and verification
@@ -105,7 +105,7 @@ Outstanding:
 |---|---|
 | 1. Find the faults | The one for the fault you missed: 3, contracts; 5, memory; 6, permissions; 7, confirming; 8, retries; 9, limits; 10, logs |
 | 2. Test, fix and predict | 11, testing the program; 12, marking by how the database ended up; and the class for that fault |
-| 3. Choose who does it | 1, rules, one call, an agent or a person |
+| 3. Choose who does it | 2, who does each job, at the end of part 2 of the practice. To go deeper: 1, rules, one call, an agent or a person |
 | 4. Separate what it said from what it did | 2, who runs things; 8, what it means that no reply came; 10, what a log proves |
 | 5. Decide with a series | 13, runs and draws; 14, cost per completed task |
 | 6. Use the earlier stages | The classes of *How AI models work* and *Data and databases* named in “To compare” |

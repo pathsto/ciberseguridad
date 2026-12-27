@@ -1,12 +1,12 @@
 {
   "id": "datos/14",
   "titulo": "Copias que se restauran",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "estado": "publicada",
   "saber_antes": [
     "Trabajar en una terminal: moverte entre carpetas, guardar una salida en un archivo con `>` y comparar dos archivos con `diff`, como en la clase 13 de Arquitectura de computadoras y sistemas operativos.",
     "Leer los permisos que muestra `ls -l` y decir quién puede abrir un archivo, como en la clase 9 de Arquitectura.",
-    "Para el segundo tramo de la práctica, una máquina virtual Linux propia, como la de la clase 3 de Arquitectura. Sin ella se hace completa la parte de SQLite. Lo que hace falta de tablas, transacciones, restricciones y roles se recuerda en las lecturas."
+    "Para el segundo tramo de la práctica, una máquina virtual Linux propia, como la de la clase 3 de Arquitectura. Sin ella se hacen completas la parte de SQLite y la de quitar un permiso, que va en papel. Lo que hace falta de tablas, transacciones, restricciones y roles se recuerda en las lecturas."
   ],
   "entender": [
     "Por qué una copia puede abrirse sin quejas y tener un estado que la base nunca tuvo.",
@@ -22,7 +22,7 @@
     "Identificar qué no viaja en una copia hecha con pg_dump y restaurarla con los roles que le faltan.",
     "Elegir entre varias copias la que sirve y enumerar qué cambios se perderían y cuáles volverían."
   ],
-  "minutos": 283,
+  "minutos": 307,
   "bibliografia": [
     {
       "ref": "sqlite-corrupcion",
@@ -151,7 +151,7 @@
       "solucion": "solucion-practica.md",
       "lab": "labs/14-copias-que-se-restauran",
       "verifica": "labs/14-copias-que-se-restauran/check.sh",
-      "titulo": "Copiar, romper y restaurar (172 min)"
+      "titulo": "Copiar, romper y restaurar (196 min)"
     },
     {
       "id": "error",

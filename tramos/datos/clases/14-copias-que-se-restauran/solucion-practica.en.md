@@ -1,5 +1,5 @@
 ---
-original: e85fdf98f6b1
+original: b2bdf494fc8c
 ---
 # A reference solution
 
@@ -100,6 +100,30 @@ The total comes from adding the litres in `tanques` and those in `barricas`.
 | `orq_duenio` | All, as the owner | All, as the owner |
 | `orq_app` | read, add, modify | read, add, delete |
 | `orq_lectura` | read | nothing |
+
+5. Nothing: `taller` has `UPDATE` on the whole table, so it still changes prices.
+6. The whole table, because the line with no name gives it to every role. The view too.
+7. Marking a repair as ready breaks: `WHERE id = 7` needs to read `id`, and gives `42501`. It also stops reading. Adding repairs still works.
+8. The statements:
+
+   ```sql
+   REVOKE SELECT ON arreglos FROM reparto, PUBLIC;
+   REVOKE INSERT, UPDATE ON arreglos FROM taller;
+   GRANT INSERT (id, prenda, precio), UPDATE (listo) ON arreglos TO taller;
+   ```
+
+   `taller` keeps `SELECT`. If you left it `INSERT` on the whole table, it can add a repair already marked ready.
+
+   Another way that leaves the same permissions is fine. For example, taking everything away from `taller` with `REVOKE ALL` and giving it `SELECT` again along with the column permissions. The first statement is still needed.
+9. For example:
+
+   | Role | Attempt | Code |
+   | --- | --- | --- |
+   | `taller` | `UPDATE arreglos SET precio = 1 WHERE id = 7` | `42501` |
+   | `taller` | `UPDATE arreglos SET listo = true WHERE id = 7` | `00000` |
+   | `reparto` | `SELECT * FROM arreglos` | `42501` |
+   | `reparto` | `SELECT * FROM arreglos_listos` | `00000` |
+10. No. It had permission to add, and the value didn't meet the rule. If permission were missing, it would give `42501`.
 
 ## 6. Restoring on a machine with no history
 

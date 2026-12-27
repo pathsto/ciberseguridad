@@ -1,11 +1,11 @@
 ---
-original: ea1efdaf76da
+original: 806d54ba0575
 ---
 # Three queries that add up to the total
 
 **Help allowed: documentation** in parts 1 to 3: the class’s texts, the lab’s `README.en.md` and the page from part 1. It’s for looking up how something is written, not for being given the finished query. In part 4, **no help**. Everything is free and needs no account.
 
-It’s 125 minutes in four parts. You can stop at the end of any of them and carry on another day with what you saved under “To pick up again.”
+It’s 147 minutes in four parts. You can stop at the end of any of them and carry on another day with what you saved under “To pick up again.”
 
 **Before checking**, write what you expect to see. **Afterwards**, compare and explain the difference. Close each part with something your evidence proves and something it doesn’t.
 
@@ -103,7 +103,7 @@ If a query comes out wrong, don’t change it at random. Choose a row that is mi
 
 **To pick up again:** save the four queries, their counts and the first version of the ones you corrected.
 
-## 3. The query that brings nobody (25 min)
+## 3. The query that brings nobody (47 min)
 
 The `equipo` (team) table has the five people who can approve an access: Vera, Nico, Olga, Ramiro and Delfina. Someone wanted to know which of them don’t appear in any row of `accesos` as the approver. `trabajo/sin-aprobar.sql` has their query; `nombre` is the name:
 
@@ -124,7 +124,67 @@ What goes between parentheses is another query. The database resolves it and use
 
 If after 15 minutes you haven’t found the cause, go back to the section “A NULL inside the list” in reading 3 and repeat step 3.
 
-**To pick up again:** save the corrected query and your sentence.
+**Keeping the row out of the database.** So far you looked for doubtful rows that were already there. A table **rule** rejects the row before it is saved. Here you’ll use two, on paper:
+
+- `UNIQUE (a, b)`: there can’t be two rows with the same values in **all** those columns at once.
+- `CHECK (condition)`: rejects the row if the condition gives **false**. If it gives NULL, it lets it through. It’s the opposite of `WHERE`, which only brings what is true.
+
+Fictional case, solved. A reading club lends books. `ejemplar` is the copy, `persona` the person, `salida` the date it went out, `modo` the mode (`gratis`, free, or `con seña`, with a deposit) and `sena` the deposit:
+
+| id | ejemplar | persona | salida | modo | sena |
+| --- | --- | --- | --- | --- | --- |
+| 1 | L-12 | Pía | 2026-05-04 | gratis | NULL |
+| 2 | L-12 | Teo | 2026-06-01 | con seña | 800 |
+| 3 | L-30 | Pía | 2026-06-01 | con seña | NULL |
+| 4 | L-08 | Ema | 2026-06-08 | gratis | NULL |
+| 5 | L-08 | Teo | 2026-06-08 | gratis | NULL |
+
+**Request 1: a copy goes out only once a day.** To judge a rule, find a row that must get in and one that must not, and try both.
+
+| Rule | What it does |
+| --- | --- |
+| `UNIQUE (ejemplar, persona, salida)` | **Lets too much through.** Rows 4 and 5 both get in, because the person changes |
+| `UNIQUE (ejemplar)` | **Blocks too much.** It rejects row 2, which is another day |
+| `UNIQUE (ejemplar, salida)` | Meets it. It accepts L-12 on 15 June and rejects another L-12 on 1 June |
+
+Use the columns the request names, not one more or one less. One gap remains: two L-12 rows **with no date** both get in, because one NULL isn’t equal to another. If the date is mandatory, add `NOT NULL` to the column.
+
+**Request 2: with a deposit, there is an amount above zero; free, there is no amount.** `CHECK (sena > 0)` lets row 3 through: `NULL > 0` gives NULL. It also lets through a free loan with a deposit of 300. Write one case for each mode, and say what happens with NULL:
+
+```sql
+CHECK (
+  (modo = 'gratis' AND sena IS NULL)
+  OR (modo = 'con seña' AND sena IS NOT NULL AND sena > 0)
+)
+```
+
+It accepts 1 and 2, and rejects 3. If `modo` could be NULL, the condition would give NULL again: that column needs `NOT NULL` too.
+
+**Request 3: nobody can have more than 5000 across all their deposits.** It can’t be written like this. A `CHECK` looks at the row coming in, and here others have to be added up. The program takes care of it before saving, and a query that adds up by person shows whether anyone went over. You’ll write that query in class 5.
+
+**Before adding the rule, look at what is already there.** If a saved row doesn’t meet it, the database doesn’t add the rule.
+
+- **Rows 4 and 5 clash.** One is extra, and the table doesn’t say which. You look elsewhere, for example at the signed paper slip. If something was written in another table because of the extra one, such as a payment in the till, that is corrected too. The two changes go together: either both are saved or neither is.
+- **Row 3 has no amount.** You ask whoever took the money. Putting 800 so it gets in is making data up.
+
+**And even with the rule in place,** nobody checks that the date or the amount is true: only that it has the required form.
+
+**Try it, on paper.** Fictional case. A cultural centre records its groups’ meetings. `grupo` is the group, `fecha` the date, `turno` the slot (`mañana`, morning, or `tarde`, afternoon), `tipo` the type (`abierto`, open, or `con invitado`, with a guest) and `invitado` the guest. The first four are `NOT NULL`:
+
+| id | grupo | fecha | turno | tipo | invitado |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Ancla | 2026-07-03 | mañana | abierto | NULL |
+| 2 | Ancla | 2026-07-03 | tarde | con invitado | Nora Paz |
+| 3 | Brújula | 2026-07-04 | tarde | con invitado | NULL |
+| 4 | Brújula | 2026-07-10 | mañana | abierto | NULL |
+| 5 | Brújula | 2026-07-10 | mañana | abierto | NULL |
+
+7. They ask that a group not have two meetings in the same slot of the same day. Someone proposes `UNIQUE (grupo, fecha)`. Which legitimate row does it block? Write the rule that meets the request, with a new row it accepts and one it rejects.
+8. They ask that `con invitado` carry a name and `abierto` carry none. Someone proposes `CHECK (invitado <> '')`, where `''` is an empty text. Write two rows it lets through and shouldn’t. Then write the rule that meets the request, with a row it accepts and one it rejects.
+9. They ask that each group meet at least once a month. Why can’t a `CHECK` do it? Who takes care of it?
+10. Which rows in the table keep you from adding your two rules? What do you find out before touching them, and who do you ask?
+
+**To pick up again:** save the corrected query, your sentence and your rules.
 
 ## 4. The keys of the workshop (30 min)
 

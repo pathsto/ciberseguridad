@@ -1,5 +1,5 @@
 {
-  "original": "689f2520f86f",
+  "original": "41565dfdfcbc",
   "preguntas": {
     "vf-cla-01": {
       "enunciado": "A table of canoes has the key `numero`. The fact that the database accepted a row with number 14 shows that the canoe exists.",
@@ -224,7 +224,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. The comparison gives unknown, and `CHECK` rejects only what is false. If the age (`edad`) is required, `NOT NULL` is needed. Class 8."
+      "explicacion": "True. The comparison gives unknown, and `CHECK` rejects only what is false. If the age (`edad`) is required, `NOT NULL` is needed. Classes 3 and 8."
     },
     "vf-dis-02": {
       "enunciado": "A spreadsheet repeats the supplier's phone on every purchase. Correcting it in a single row leaves it with two phones for the same supplier.",
@@ -260,7 +260,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. `CHECK` looks at the row coming in. The program takes care of that rule, inside a transaction, and a query checks it. Class 8."
+      "explicacion": "True. `CHECK` looks at the row coming in. The program takes care of that rule, inside a transaction, and a query checks it. Classes 3 and 8."
     },
     "vf-dis-06": {
       "enunciado": "A table has the key (boat, day) and the column `eslora`, the boat's length. It meets the second normal form, because there is one value per cell.",
@@ -287,7 +287,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. By default, two `NULL`s do not count as equal, in either SQLite or PostgreSQL. Both get in. Class 8."
+      "explicacion": "False. By default, two `NULL`s do not count as equal, in either SQLite or PostgreSQL. Both get in. Classes 3 and 8."
     },
     "vf-dis-09": {
       "enunciado": "A hotel restored its database into another one, and the rows are identical. Even so, the new database may accept a booking that the original would have rejected.",
@@ -521,7 +521,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. Adding and reading are different permissions, and each one is granted separately. Class 13."
+      "explicacion": "True. Adding and reading are different permissions, and each one is granted separately. Classes 14 and 13."
     },
     "vf-per-03": {
       "enunciado": "To find out what the role `caja` can do, it is enough to run the attempts as `postgres`, which reaches every table.",
@@ -530,7 +530,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. `postgres` is a superuser and bypasses permissions. The attempts are made by logging in as `caja`. Class 13."
+      "explicacion": "False. `postgres` is a superuser and bypasses permissions. The attempts are made by logging in as `caja`. Classes 14 and 13."
     },
     "vf-per-04": {
       "enunciado": "For a `pg_dump` backup to bring back owners and permissions on a new server, the roles have to exist before restoring.",
@@ -548,7 +548,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. The attempt failed because of the name, before reaching the permission. It says nothing about what `visor` can read. Class 13."
+      "explicacion": "True. The attempt failed because of the name, before reaching the permission. It says nothing about what `visor` can read. Classes 14 and 13."
     },
     "vf-per-06": {
       "enunciado": "An SQLite database in use was copied with `cp`, and the copy opens with no warnings. That is enough to know it has everything that was committed.",
@@ -575,7 +575,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. `GRANT` adds and does not remove. To take away the one for changing you need `REVOKE UPDATE`. Class 13."
+      "explicacion": "False. `GRANT` adds and does not remove. To take away the one for changing you need `REVOKE UPDATE`. Classes 14 and 13."
     },
     "vf-reg-01": {
       "enunciado": "One entry says a price went from 30 to 45, and the next one for that same price, from 38 to 50. That tells you that a change is missing or that someone touched the log.",
@@ -629,7 +629,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It tests what was taken away. You still have to run what that role needs for its work, which may have broken. Class 16."
+      "explicacion": "False. It tests what was taken away. You still have to run what that role needs for its work, which may have broken. Classes 14 and 16."
     },
     "vf-reg-07": {
       "enunciado": "With a trigger that records every change, not even the table's owner can change a row without it being recorded.",
@@ -647,7 +647,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. Both possibilities leave the same rows. Deleting one without finding out may remove a true payment. Class 16."
+      "explicacion": "True. Both possibilities leave the same rows. Deleting one without finding out may remove a true payment. Classes 3 and 16."
     }
   }
 }
