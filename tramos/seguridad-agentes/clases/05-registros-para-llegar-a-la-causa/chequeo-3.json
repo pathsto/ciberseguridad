@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Volvé al camping. ¿Por qué pasar el registro a JSON corrige el problema del renglón falso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque el salto de línea del mensaje queda escrito adentro del texto y no corta el renglón",
+        "Porque JSON rechaza los mensajes que parecen un renglón del registro",
+        "Porque en JSON nadie puede editar el archivo después"
+      ],
+      "correcta": 0,
+      "explicacion": "Porque el salto se escribe `\\n` y queda adentro de las comillas. JSON no juzga lo que dice el mensaje: el texto falso sigue ahí, a la vista, y a nombre de quien lo mandó. Tampoco protege el archivo, que es el tercer error: para eso hace falta guardarlo donde otros no puedan cambiarlo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un edificio tiene 30 oficinas. Para no mostrar cuál pidió algo, el registro anota la huella del número de oficina. ¿Qué conseguiría alguien que lee el registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, porque una huella no se puede dar vuelta",
+        "Saber la oficina solo si tiene la clave con la que se calculó",
+        "Saber la oficina, calculando las 30 huellas y comparando"
+      ],
+      "correcta": 2,
+      "explicacion": "Saber la oficina. Es cierto que la huella no se da vuelta, y acá no hace falta: con treinta valores posibles se prueban todos. Un hash como SHA-256 no usa ninguna clave. La huella sirve para reconocer un texto largo, que nadie puede adivinar entero. Para la oficina conviene decidir si el dato va, y quién lee el registro."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una veterinaria guarda las huellas en el registro durante un año y el texto completo de los correos, aparte, durante tres meses. A los cinco meses descubre una cita cancelada por una orden escondida. Nadie más tiene ese correo. ¿Qué puede averiguar todavía?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué decía el correo, calculándolo desde la huella",
+        "Qué otras corridas leyeron ese mismo texto",
+        "Nada, porque sin el texto la cadena no sirve"
+      ],
+      "correcta": 1,
+      "explicacion": "Qué otras corridas lo leyeron: tienen la misma huella. También en qué corrida se canceló y qué permiso lo dejó pasar. Lo que perdió es qué decía, porque la huella no se da vuelta. El tercer error es el más común: faltan las palabras, y la cadena llega casi hasta el final. Es el costo del plazo que eligió, y puede estar bien elegido."
+    }
+  ]
+}

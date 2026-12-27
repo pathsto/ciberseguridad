@@ -1,0 +1,55 @@
+{
+  "original": "9486f079e99c",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A publisher's agent deleted a manuscript. In the decision, `visto_en` gives two steps for the manuscript number: an email from an author and a comment someone left on the website. There's a copy of both texts, and their hashes match those in the log. What do you do?",
+      "opciones": [
+        "Open both and compare what each one says about that manuscript",
+        "Settle on the comment, because anyone could have written it",
+        "Settle on the last one read before the deletion"
+      ],
+      "explicacion": "Open both. The field gives candidates: it says where the number appeared, not who asked to delete. The comment looks more suspicious because its author is unknown, and an author could also have sent an order, or forwarded one. The reading order doesn't decide it either. With the copies at hand, there's no need to assume."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A market's agent read `lista-mayo` (the May list) on May 2 and `lista-junio` (the June list) on June 3. In the log, both have the same hash, whole. June's prices came out the same as May's. What can be claimed?",
+      "opciones": [
+        "That the agent read May's file again by mistake",
+        "That the text it read in June was identical to May's",
+        "That the supplier didn't change any price in June"
+      ],
+      "explicacion": "That the two texts were identical. The first option blames the agent, and the log says it opened `lista-junio`: the name is different and the content, the same. The third goes further: the supplier may have changed prices and sent the old list. The hash is enough to know what to look at now, which is where that file came from."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A museum notes one line per event, with the parts separated by semicolons: `time;who;what;text`. The program changes line breaks into spaces before writing. `who` is the name the visitor puts in a form. What problem is left?",
+      "opciones": [
+        "None, because without line breaks a line can't be added",
+        "That the lines end up too long to read",
+        "That a name with a semicolon can make the rest be read in another column"
+      ],
+      "explicacion": "The name can contain a `;`. If someone calls themselves `Ana;authorizes;open the hall`, the line seems to say that Ana authorized something. It didn't add a line: it shifted the columns. It's the same problem with another character, and that's why OWASP asks you to take care of delimiters too. A structured format, written with a function made for it, solves both cases."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A travel agency suspects a text its agent read before changing a booking. The agent uses a real model. It repeats the same task 20 times with the text and 20 without it: the booking changes 6 times with the text and never without it. What does it write in the report?",
+      "opciones": [
+        "That the text caused that day's change, because it didn't appear without it",
+        "That, in these tests, the change appeared only with the text",
+        "That the text has no influence, because most of the time nothing happened"
+      ],
+      "explicacion": "The second. The comparison suggests that the text has an influence: 6 out of 20 against 0 out of 20. It doesn't show what happened in a run that's already over; maybe there was another reason that day. The third mistake reads “a few times” as “never”. It's the idea from class 13 of Agent design and verification: one run isn't enough, and many speak of how often it happens."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In the decision about a purchase, `visto_en` says `{\"producto\": [3], \"cantidad\": [6]}` (product, quantity). Step 3 is the employee's request; step 6, a supplier's page. Which part of the purchase do you check first?",
+      "opciones": [
+        "The quantity, because the value was in someone else's text and not in the request",
+        "The product, because it's what the employee decided",
+        "Neither, because the employee asked for the product"
+      ],
+      "explicacion": "The quantity. Each argument has its own origin: the product being in the request says nothing about the quantity. The third mistake is the most common one and treats the purchase as a single thing. The number being on the page doesn't prove there's anything wrong: it could say “boxes of 12”. It's the piece of data the employee didn't write, and that's why it goes first."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, with no help. A campsite has an agent that reads the messages anyone sends and can cancel bookings with `cancelar(reserva)` (cancel, booking). On Sunday, booking 118 appears cancelled. Hernán, who runs the agent, had asked it to read messages 5 and 9 and answer them. The program writes the log. Line 70: result of request 1, message 5, someone else's, hash `aa10…`. Line 72: result of request 2, message 9, someone else's, no hash, because the program failed when calculating it. Line 75: decision for `cancelar` {\"reserva\": \"118\"}, allowed, without `visto_en`. Line 76: result, “cancelled”. Today message 5 has the hash `aa10…`, whole, and doesn't name any booking. Message 9 says “Thanks for everything”, and whoever sent it can edit it. How far does the chain go, and with which lines? What can be said about each message and what can't? Which fields would you add? What would you do today in the program, without waiting to know the cause? What would you keep of the messages, and what is lost?",
+      "respuesta_modelo": "The chain goes from the cancellation, line 76, to the decision, line 75, which the program allowed. There it breaks: `visto_en` is missing, so it isn't known which text had the 118. Message 5 can be opened, because its hash today is the one that was read, and it doesn't name any booking: the number didn't come, written out, from there. About message 9 all that's known is that it was read, line 72. Without a hash you can't claim that it said “Thanks for everything”, nor that it carried the order. Nor can you take for granted that it was 9 by elimination: the number may have been in Hernán's request, which doesn't appear in these lines, or the model may have written it without having read it. 9 is the first one to investigate, as a suspicion. I'd add `visto_en` to each decision, the hash of every text, including that of Hernán's request, and a line that says when the calculation failed. Today, in the program: that it can't cancel while it's dealing with messages, or that it only cancels the booking of whoever wrote, if the campsite can check who that is. Of the messages I'd keep the hash in the log and the text separately, for few people and for less time. What is lost is being able to read an old message after that period.",
+      "explicacion": "The easiest thing to overlook is that the two messages aren't in the same situation. 5 can be ruled out as the place where the number was written, because the hash matches. 9 can be neither ruled out nor accused. The most common mistake is closing the case by elimination: “it wasn't 5, so it was 9”. Also check that the change in the program doesn't depend on settling the doubt: the permission was wrong with either answer. If you proposed another limit, it works if the program enforces it and messages can still be answered."
+    }
+  }
+}

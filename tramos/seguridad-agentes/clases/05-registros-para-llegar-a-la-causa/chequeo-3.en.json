@@ -1,0 +1,32 @@
+{
+  "original": "cadfe0b274c2",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Go back to the campsite. Why does moving the log to JSON fix the problem of the false line?",
+      "opciones": [
+        "Because the message's line break is written inside the text and doesn't cut the line",
+        "Because JSON rejects messages that look like a line of the log",
+        "Because in JSON nobody can edit the file afterwards"
+      ],
+      "explicacion": "Because the line break is written `\\n` and stays inside the quotes. JSON doesn't judge what the message says: the false text is still there, in plain sight, and under the name of whoever sent it. Nor does it protect the file, which is the third mistake: for that it has to be stored where others can't change it."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A building has 30 offices. So as not to show which one asked for something, the log notes the hash of the office number. What could someone who reads the log achieve?",
+      "opciones": [
+        "Nothing, because a hash can't be turned back",
+        "Finding out the office only if they have the key it was calculated with",
+        "Finding out the office, by calculating the 30 hashes and comparing"
+      ],
+      "explicacion": "Finding out the office. It's true that the hash can't be turned back, and here there's no need to: with thirty possible values, you try them all. A hash like SHA-256 doesn't use any key. The hash works for recognizing a long text, which nobody can guess in full. For the office, it's better to decide whether the data goes in, and who reads the log."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A vet's practice keeps the hashes in the log for a year and the full text of the emails, separately, for three months. Five months later it discovers an appointment cancelled by a hidden order. Nobody else has that email. What can it still find out?",
+      "opciones": [
+        "What the email said, by calculating it from the hash",
+        "Which other runs read that same text",
+        "Nothing, because without the text the chain is useless"
+      ],
+      "explicacion": "Which other runs read it: they have the same hash. Also in which run it was cancelled and which permission let it through. What it lost is what the email said, because the hash can't be turned back. The third mistake is the most common one: the words are missing, and the chain gets almost to the end. It's the cost of the period it chose, and it may be well chosen."
+    }
+  }
+}

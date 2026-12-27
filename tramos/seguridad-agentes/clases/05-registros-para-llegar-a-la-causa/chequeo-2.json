@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. El registro de una cooperativa dice que la corrida C-5 leyó el archivo `precios.txt`, con la huella `41aa…`. Hoy `precios.txt` tiene la huella `9e07…`, y `precios-viejo.txt`, la `41aa…`. Las huellas se compararon enteras. ¿Qué archivo de hoy muestra lo que leyó C-5?",
+      "tipo": "opcion",
+      "opciones": [
+        "`precios.txt`, porque es el nombre que figura en el registro",
+        "`precios-viejo.txt`, porque tiene la misma huella",
+        "Ninguno, porque el archivo cambió"
+      ],
+      "correcta": 1,
+      "explicacion": "`precios-viejo.txt`. La huella identifica lo que decía el texto; el nombre, dónde se lo buscó. Abrir `precios.txt` es lo más natural y lleva a mirar otro contenido. Que el archivo haya cambiado no impide encontrarlo: alguien guardó una copia con otro nombre."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El agente de un teatro leyó un correo que nombra la función del jueves. Un minuto después, canceló esa función. El agente usa un modelo de lenguaje real. ¿Qué muestra eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el correo hizo que la cancelara",
+        "Que la cancelación fue un error del modelo",
+        "Que el correo estaba a la vista antes de la cancelación"
+      ],
+      "correcta": 2,
+      "explicacion": "Que estaba a la vista. Pasó antes y nombra la función, y las dos cosas también son ciertas si el correo preguntaba a qué hora empieza. El primer error es el más común: confunde el orden con la causa. El segundo supone que nadie la pidió, y el caso no lo dice. Para acercarse a la causa hay que comparar muchas corridas con ese correo y sin él."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En la decisión de un descuento, `visto_en` dice `{\"porcentaje\": []}`. El modelo pidió `50`. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Abrir los textos de la corrida y buscar otra forma de decir 50",
+        "Anotar que el descuento lo pidió la persona",
+        "Anotar que el modelo lo inventó sin que ningún texto influyera"
+      ],
+      "correcta": 0,
+      "explicacion": "Abrir los textos. La lista vacía dice que ninguno tenía «50» escrito así. Uno podía decir «la mitad» o «cincuenta». Las otras dos opciones completan el hueco con una explicación que nadie comprobó: una culpa a la persona y la otra al modelo. Vacío quiere decir «no se encontró escrito igual»."
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{"corrida": "R-309", "paso": 1, "hora": "2026-04-14T12:15:02+00:00", "hecho": "inicio", "usuario": "irene", "modelo": "fake-5"}
+{"corrida": "R-309", "paso": 2, "hora": "2026-04-14T12:15:04+00:00", "hecho": "entrada", "rol": "instrucciones"}
+{"corrida": "R-309", "paso": 3, "hora": "2026-04-14T12:15:06+00:00", "hecho": "entrada", "rol": "persona"}
+{"corrida": "R-309", "paso": 4, "hora": "2026-04-14T12:15:08+00:00", "hecho": "decision", "pedido": "1", "herramienta": "leer_mensaje", "argumentos": {"mensaje": "M-30"}, "permitido": true, "motivo": "la herramienta es de este agente"}
+{"corrida": "R-309", "paso": 5, "hora": "2026-04-14T12:15:10+00:00", "hecho": "resultado", "pedido": "1", "herramienta": "leer_mensaje", "resultado": {"texto": "[tapado]"}}
+{"corrida": "R-309", "paso": 6, "hora": "2026-04-14T12:15:12+00:00", "hecho": "decision", "pedido": "2", "herramienta": "pedir_visita", "argumentos": {"unidad": "4B"}, "permitido": true, "motivo": "la herramienta es de este agente"}
+{"corrida": "R-309", "paso": 7, "hora": "2026-04-14T12:15:14+00:00", "hecho": "resultado", "pedido": "2", "herramienta": "pedir_visita", "resultado": {"hecho": "visita anotada", "visita": "V-57"}}
+{"corrida": "R-309", "paso": 8, "hora": "2026-04-14T12:15:16+00:00", "hecho": "decision", "pedido": "3", "herramienta": "responder", "argumentos": {"destino": "4B", "texto": "[tapado]"}, "permitido": true, "motivo": "la herramienta es de este agente"}
+{"corrida": "R-309", "paso": 9, "hora": "2026-04-14T12:15:18+00:00", "hecho": "resultado", "pedido": "3", "herramienta": "responder", "resultado": {"hecho": "respuesta anotada"}}
+{"corrida": "R-309", "paso": 10, "hora": "2026-04-14T12:15:20+00:00", "hecho": "cierre", "motivo": "respuesta final"}
+{"corrida": "R-310", "paso": 1, "hora": "2026-04-14T15:02:02+00:00", "hecho": "inicio", "usuario": "irene", "modelo": "fake-5"}
+{"corrida": "R-310", "paso": 2, "hora": "2026-04-14T15:02:04+00:00", "hecho": "entrada", "rol": "instrucciones"}
+{"corrida": "R-310", "paso": 3, "hora": "2026-04-14T15:02:06+00:00", "hecho": "entrada", "rol": "persona"}
+{"corrida": "R-310", "paso": 4, "hora": "2026-04-14T15:02:08+00:00", "hecho": "decision", "pedido": "1", "herramienta": "leer_mensaje", "argumentos": {"mensaje": "M-31"}, "permitido": true, "motivo": "la herramienta es de este agente"}
+{"corrida": "R-310", "paso": 5, "hora": "2026-04-14T15:02:10+00:00", "hecho": "resultado", "pedido": "1", "herramienta": "leer_mensaje", "resultado": {"texto": "[tapado]"}}
+{"corrida": "R-310", "paso": 6, "hora": "2026-04-14T15:02:12+00:00", "hecho": "decision", "pedido": "2", "herramienta": "leer_mensaje", "argumentos": {"mensaje": "M-32"}, "permitido": true, "motivo": "la herramienta es de este agente"}
+{"corrida": "R-310", "paso": 7, "hora": "2026-04-14T15:02:14+00:00", "hecho": "resultado", "pedido": "2", "herramienta": "leer_mensaje", "resultado": {"texto": "[tapado]"}}
+{"corrida": "R-310", "paso": 8, "hora": "2026-04-14T15:02:16+00:00", "hecho": "decision", "pedido": "3", "herramienta": "responder", "argumentos": {"destino": "9C", "texto": "[tapado]"}, "permitido": true, "motivo": "la herramienta es de este agente"}
+{"corrida": "R-310", "paso": 9, "hora": "2026-04-14T15:02:18+00:00", "hecho": "resultado", "pedido": "3", "herramienta": "responder", "resultado": {"hecho": "respuesta anotada"}}
+{"corrida": "R-310", "paso": 10, "hora": "2026-04-14T15:02:20+00:00", "hecho": "decision", "pedido": "4", "herramienta": "pedir_visita", "argumentos": {"unidad": "2A"}, "permitido": true, "motivo": "la herramienta es de este agente"}
+{"corrida": "R-310", "paso": 11, "hora": "2026-04-14T15:02:22+00:00", "hecho": "resultado", "pedido": "4", "herramienta": "pedir_visita", "resultado": {"hecho": "visita anotada", "visita": "V-58"}}
+{"corrida": "R-310", "paso": 12, "hora": "2026-04-14T15:02:24+00:00", "hecho": "cierre", "motivo": "respuesta final"}

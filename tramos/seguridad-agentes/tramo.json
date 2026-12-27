@@ -66,6 +66,7 @@
     {
       "numero": 5,
       "titulo": "Registros para llegar hasta la causa",
+      "carpeta": "05-registros-para-llegar-a-la-causa",
       "practica": "Qué se aprende: ir desde un daño hasta el texto que lo pidió, y anotar de antemano lo que hace falta para poder hacerlo. Leer en inglés «Agent Monitoring» en la guía de seguridad de agentes de OWASP y «Log Injection» en la de registros. Diseño y verificación de agentes 10 comparó lo que el agente dijo con lo que hizo; acá se busca por qué lo hizo. Se reciben los registros de dos incidentes inventados. En el primero se puede ir del pago a la decisión, de ahí a los argumentos con su origen y de ahí al documento, reconocido por su hash; encontrar también qué otras corridas leyeron ese documento. En el segundo falta un eslabón: decir cuál y qué no se puede afirmar sin él. Agregar al programa los campos que faltaban, repetir la corrida y comprobar que ahora se llega. Después, revisar un registro de texto plano donde un mensaje con un salto de línea agregó un renglón falso, y pasarlo a una línea JSON por hecho. Decidir qué se guarda, por cuánto tiempo y qué no, porque el texto completo puede traer datos personales. Resultado: la cadena de cada incidente con la línea que prueba cada paso, los campos agregados y tres afirmaciones que el registro no permite. Que un texto estuviera a la vista del modelo antes de la acción no demuestra que la haya causado: con un fake model se puede repetir sin ese texto; con uno real, una repetición no alcanza. No necesita otra clase del tramo."
     },
     {
