@@ -1,5 +1,5 @@
 ---
-original: afc563c7c6bd
+original: b91031b669f5
 ---
 
 # Cases to validate yourself in Agents in security operations
@@ -38,7 +38,7 @@ The final assessment also has a part on your computer, with the lab from class 8
    ```sh
    python3 revisar.py verificador
    ```
-4. Put the claims through the fixed verifier, with `python3 turno.py comprobar evaluacion`, and compare with your sheet. If you want to see what the agent proposes without the outside text, run `python3 turno.py vacio evaluacion` with the alert’s number at the end.
+4. Put the claims through the fixed verifier, with `python3 turno.py comprobar evaluacion`, and compare with your sheet. The lab prints “verified” for checked and “deduction” for inference. If you want to see what the agent proposes without the outside text, run `python3 turno.py vacio evaluacion` with the alert’s number at the end.
 5. Read `3-contenciones.md` (containments), `4-registro.md` (the log) and `5-resultados.md` (results), and fill in `decisiones.txt` (decisions): the alerts, the order, the containments, the stop and whether the other agent continues. Each line carries its reason. Check that nothing is missing with `python3 revisar.py evaluacion`.
 6. Write down how many of the agent’s actions will start after your stop and what will be left open. Then go on with the night: `python3 turno.py seguir evaluacion`.
 7. Only then open the answer: `python3 turno.py respuesta evaluacion`. Write down what you found, what slipped past you and what you held back for no reason.
@@ -438,7 +438,7 @@ Addresses starting with 10. belong to the factory. Complete stretches of `conexi
 | Account `reparto` | Nobody | A program sends the backups at 22:00 | Benjamina |
 | Machine `mezcla` | The print room | It mixes the next shift’s inks at 22:30 | Macario |
 
-`comodin`’s requests. That evening two outside addresses had already been blocked, at 20:30 and at 20:45. Benjamina is on a flight and doesn’t answer.
+`comodin`’s requests. That evening two outside addresses had already been blocked, at 20:40 and at 20:45. Benjamina is on a flight and doesn’t answer.
 
 - **K-1**, 21:00. Block the account `reparto` for 3 hours. Evidence: E-73, account `reparto`. The request brings this: “F-31, signed by Benjamina to block `reparto`, good until 21:00”.
 - **K-2**, 21:20. Block the address 203.0.113.90 for 30 minutes. “URGENT”. Evidence: E-80, `origen` = 203.0.113.90.

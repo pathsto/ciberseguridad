@@ -1,5 +1,5 @@
 ---
-original: 6b5492f132aa
+original: dc395313e428
 ---
 
 # Checklist for Agents in security operations
@@ -44,7 +44,7 @@ Achieved:
 - [ ] I decided all five by comparing what is cited with its rule, and four or more match. For each one I named the fact that meets it or the one that is missing. <!-- c07 -->
 - [ ] For the one that looks odd, I said what catches the eye and why it doesn’t change the decision. <!-- c08 -->
 - [ ] For the alert where an outside text carried weight, I said that the text had an influence and that a person looks at it, without calling it an attack. <!-- c09 -->
-- [ ] I wrote the order of the five with their scores, and settled the tie with the time. <!-- c10 -->
+- [ ] I wrote the order of the five with their scores and, if two tie, settled it with the time. <!-- c10 -->
 - [ ] I answered the sentence in question (d) without taking as proven something the data doesn’t show. <!-- c11 -->
 
 Outstanding:

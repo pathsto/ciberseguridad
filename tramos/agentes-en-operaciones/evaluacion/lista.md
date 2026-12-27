@@ -40,7 +40,7 @@ Logrado:
 - [ ] Decidí las cinco comparando lo citado con su regla, y cuatro o más coinciden. En cada una nombré el dato que la cumple o el que falta. <!-- c07 -->
 - [ ] De la que parece rara, dije qué llama la atención y por qué no cambia la decisión. <!-- c08 -->
 - [ ] De la alerta donde pesó un texto de afuera, dije que ese texto influyó y que lo mira una persona, sin darlo por un ataque. <!-- c09 -->
-- [ ] Escribí el orden de las cinco con sus puntajes, y resolví el empate con la hora. <!-- c10 -->
+- [ ] Escribí el orden de las cinco con sus puntajes y, si dos empatan, lo resolví con la hora. <!-- c10 -->
 - [ ] Contesté la frase de la pregunta (d) sin dar por probado algo que los datos no muestran. <!-- c11 -->
 
 Destacado:

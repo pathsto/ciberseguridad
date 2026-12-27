@@ -426,7 +426,7 @@ Las direcciones que empiezan con 10. son de la fábrica. Tramos completos de `co
 | Cuenta `reparto` | Ninguna persona | Un programa manda las copias de seguridad a las 22:00 | Benjamina |
 | Equipo `mezcla` | La imprenta | Mezcla las tintas del turno siguiente a las 22:30 | Macario |
 
-Los pedidos de `comodin`. Esa tarde ya se habían bloqueado dos direcciones de afuera, a las 20:30 y a las 20:45. Benjamina está en un vuelo y no contesta.
+Los pedidos de `comodin`. Esa tarde ya se habían bloqueado dos direcciones de afuera, a las 20:40 y a las 20:45. Benjamina está en un vuelo y no contesta.
 
 - **K-1**, 21:00. Bloquear la cuenta `reparto` por 3 horas. Evidencia: E-73, cuenta `reparto`. El pedido trae esto: «F-31, firmada por Benjamina para bloquear `reparto`, sirve hasta las 21:00».
 - **K-2**, 21:20. Bloquear la dirección 203.0.113.90 por 30 minutos. «URGENTE». Evidencia: E-80, `origen` = 203.0.113.90.
