@@ -35,7 +35,7 @@ def nombre(rastro):
 
 
 # Con qué se puede haber buscado cada rastro.
-BUSCAN = {"conexion": r"\bss\b|netstat|/proc/net|lsof", "proceso": r"\bps\b|pgrep|\btop\b|pidof|/proc/", "nota": r"/tmp",
+BUSCAN = {"conexion": r"\bss\b|netstat|/proc/net|lsof", "proceso": r"\bps\b|pstree|pgrep|\btop\b|pidof|/proc/", "nota": r"/tmp",
           "programa": r"totoral-escena|copia-sleep|/exe", "registro": r"journalctl|/var/log|/run/log"}
 SIN_PERMISO = r"insufficient permissions|permission denied|permiso denegado"
 
@@ -58,9 +58,9 @@ def hay_conexion(texto, puertos):
 
 def hay_proceso(texto, comando, pid=None):
     """Un renglón de una lista de procesos. No vale el comando que lo estaba buscando, que también aparece en la lista."""
-    # /proc/PID/status reparte los datos en renglones; pstree escribe nombre(número).
+    # /proc/PID/status reparte los datos en renglones; pstree escribe nombre(número) o, con -a, nombre,número.
     estado = re.search(r"^Name:\s+copia-sleep$.*?^Pid:\s+(\d+)$", texto, re.M | re.S)
-    numeros = ([[estado[1]]] if estado else []) + [[n] for n in re.findall(r"copia-sleep\((\d+)\)", texto)]
+    numeros = ([[estado[1]]] if estado else []) + [[n] for n in re.findall(r"copia-sleep[(,](\d+)", texto)]
     for renglon in texto.splitlines():
         partes = renglon.split()
         if re.search(r"\bgrep\b|sh -c\b|guardar\.py|pid=", renglon):

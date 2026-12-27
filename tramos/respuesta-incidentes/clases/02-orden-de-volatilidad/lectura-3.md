@@ -11,7 +11,7 @@ No se puede mirar un equipo encendido sin tocarlo. El NIST lo dice así: casi cu
 | Leer un archivo | Puede cambiar su **fecha de acceso**, la de la última lectura | Coincide con tu comando |
 | Escribir comandos en una sesión | El historial, un archivo con lo que se tipeó | Son los tuyos |
 
-La **fecha de acceso** engaña. Si leés un archivo a las 10:05, esa pasa a ser su última lectura, y la que había antes se pierde. Que no cambie tampoco dice que nadie leyó: en el disco, Linux trae de fábrica una opción (`relatime`) que muchas veces no la actualiza. En el `/tmp` en memoria de Debian 13 se actualiza en cada lectura.
+La **fecha de acceso** engaña. Si leés un archivo a las 10:05, esa puede pasar a ser su última lectura, y la que había antes se pierde. Que no cambie tampoco dice que nadie leyó: en el disco, Linux trae de fábrica una opción (`relatime`) que muchas veces no la actualiza. En el `/tmp` en memoria de Debian 13 se actualiza en cada lectura.
 
 Por eso el RFC 3227 pide no correr programas que lean todos los archivos del equipo: cambian miles de fechas de una sola vez.
 

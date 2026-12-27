@@ -40,6 +40,8 @@ Un orden posible, con seis comandos:
 
 **Queda afuera `find … sha256sum`.** Lee todos los archivos de la carpeta: puede cambiar muchas fechas de acceso y no trae ninguno de los cinco rastros.
 
+**`ps` no sobra aunque `ss -tnp` muestre el nombre y el PID:** de los dos, solo `ps` dice cuándo empezó el proceso, quién lo inició y con qué comando. Por eso el verificador pide una lista de procesos.
+
 **También valen** empezar por los procesos, si tu motivo es encontrar el PID; pedir la hora primero; y dejar afuera la hora, si anotaste que no sabés cuánto se aparta el reloj. Guardar el registro antes que el programa no vale si el registro está en disco: gasta en lo que puede esperar el tiempo de lo que no puede.
 
 Las conexiones, en `ejemplo/antes/conexiones.txt`:
@@ -86,7 +88,7 @@ bien   el orden: lo que sobrevive no quedó antes que lo que se pierde
    2026-12-27 03:07:44.787473921 +0000  2026-12-27 03:07:32.172184643 +0000
    ```
 
-   La última lectura es de las 03:07:44, la hora del comando 4 en `recoleccion.csv`. Si alguien la había leído antes, esa fecha ya no está: la pisaste.
+   La última lectura es de las 03:07:44, la hora del comando 4 en `recoleccion.csv`. En el `/tmp` en memoria de Debian 13, cada lectura pisa la fecha anterior: si alguien la había leído antes, ya no se ve.
 3. **Depende de cómo esté montada la carpeta.** En la corrida de ejemplo no cambió, porque ese `/tmp` tiene `relatime`. En el `/tmp` en memoria de Debian 13 tiene que cambiar en cada lectura: usa la opción contraria, `strictatime`.
 4. **El historial guarda lo que tipeaste en una sesión.** `python3 escena.py empezar` está, si ya cerraste esa sesión con `exit`: Bash escribe el archivo al salir. Los comandos que mandaste con `guardar.py` no están, porque no abren una sesión para tipear. Que un comando no esté en el historial no dice que no se haya corrido.
 5. **Solo que no es una copia exacta de ese `sleep`.** Dos hashes distintos dicen que los contenidos son distintos. No dicen cuánto, ni si el programa hace otra cosa, ni si es dañino. Acá cambia un renglón que no hace nada.

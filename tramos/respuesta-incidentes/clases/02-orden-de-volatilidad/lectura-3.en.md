@@ -1,5 +1,5 @@
 ---
-original: 9ee6ab8a3cea
+original: 7fcb6db7a517
 ---
 # Looking changes things too (8 min)
 
@@ -14,7 +14,7 @@ You can't look at a machine that is on without touching it. NIST puts it like th
 | Read a file | Its **access date**, the date of the last read, may change | It matches your command |
 | Type commands in a session | The history, a file with what was typed | They are yours |
 
-The **access date** is misleading. If you read a file at 10:05, that becomes its last read, and the one that was there before is lost. If it doesn't change, that doesn't say nobody read it either: on the disk, Linux comes with an option (`relatime`) that often doesn't update it. In Debian 13's in-memory `/tmp` it is updated on every read.
+The **access date** is misleading. If you read a file at 10:05, that may become its last read, and the one that was there before is lost. If it doesn't change, that doesn't say nobody read it either: on the disk, Linux comes with an option (`relatime`) that often doesn't update it. In Debian 13's in-memory `/tmp` it is updated on every read.
 
 That is why RFC 3227 asks you not to run programs that read every file on the machine: they change thousands of dates at once.
 

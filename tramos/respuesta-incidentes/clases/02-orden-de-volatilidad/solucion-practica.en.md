@@ -1,5 +1,5 @@
 ---
-original: 46c2aa302cb1
+original: 6c58e49a952c
 ---
 # Solution: before switching off the schedule computer
 
@@ -42,6 +42,8 @@ A possible order, with six commands:
 | 6 | `journalctl -t totoral …` | It is on the disk |
 
 **`find … sha256sum` is left out.** It reads every file in the folder: it may change many access dates and brings none of the five traces.
+
+**`ps` isn't redundant even though `ss -tnp` shows the name and the PID:** of the two, only `ps` says when the process began, what started it and with what command. That is why the checker asks for a process list.
 
 **Also valid:** starting with the processes, if your reason is to find the PID; asking for the time first; and leaving the time out, if you noted that you don't know how far off the clock is. Saving the log before the program isn't valid if the log is on disk: it spends on what can wait the time of what can't.
 
@@ -89,7 +91,7 @@ fine   the order: what survives didn't go before what is lost
    2026-12-27 03:07:44.787473921 +0000  2026-12-27 03:07:32.172184643 +0000
    ```
 
-   The last read is at 03:07:44, the time of command 4 in `recoleccion.csv`. If someone had read it earlier, that date is no longer there: you overwrote it.
+   The last read is at 03:07:44, the time of command 4 in `recoleccion.csv`. In Debian 13's in-memory `/tmp`, every read overwrites the earlier date: if someone had read it before, that can no longer be seen.
 3. **It depends on how the folder is mounted.** In the example run it didn't change, because that `/tmp` has `relatime`. In Debian 13's in-memory `/tmp` it should change on every read: it uses the opposite option, `strictatime`.
 4. **The history keeps what you typed in a session.** `python3 escena.py empezar en` is there, if you have already closed that session with `exit`: Bash writes the file on leaving. The commands you sent with `guardar.py` aren't there, because they don't open a session for typing. A command not being in the history doesn't say it wasn't run.
 5. **Only that it isn't an exact copy of that `sleep`.** Two different hashes say that the contents are different. They don't say how much, or whether the program does something else, or whether it is harmful. Here, what changes is a line that does nothing.

@@ -116,6 +116,15 @@ def local(clase):
         antes("ss -tnp", "pgrep -x copia-sleep", EXE, VER_NOTA, JOURNAL)
         antes("ss -tnp", f"cat /proc/{pid}/status", EXE, VER_NOTA, JOURNAL)
         antes("ss -tnp", "top -b -n 1", EXE, VER_NOTA, JOURNAL)
+        # pstree escribe el PID de otra forma, con y sin -a. Sin el PID no alcanza.
+        arboles = ["pstree -lp", "pstree -lap"] if shutil.which("pstree") else []
+        if not arboles:
+            print("Sin pstree en este equipo: sus casos no se prueban.")
+        for arbol in arboles:
+            antes(SS, arbol, EXE, VER_NOTA, JOURNAL, dice=["bien   el proceso"])
+            antes(SS, arbol, EXE, VER_NOTA, JOURNAL, idioma="en", dice=["fine   the process"])
+        for arbol in arboles and ["pstree -l", "pstree -lp | grep -v copia-sleep"]:
+            antes(SS, arbol, EXE, VER_NOTA, JOURNAL, codigo=1, dice=["el proceso: no está"])
         antes(JOURNAL, *normal[:5], sobrevive="no no no no no", dice=["mirá   juntaste el registro antes"])
         antes("cat /proc/no-existe", *normal, dice=["6 comandos"])  # un intento fallido no cuenta
         antes(*normal[:5], JOURNAL)
@@ -153,6 +162,9 @@ def local(clase):
         despues(*normal, sobrevive="no no sí sí no", dice=["mirá   el programa borrado: no quedó. Habías predicho lo contrario"])
         despues("ss -tan; ps -ef", "find ~ -name copia-sleep", "ls /tmp; ls /tmp/totoral-nota.txt", JOURNAL)
         despues(SS, "pgrep -a copia-sleep", f"cat /proc/{pid}/exe", VER_NOTA, JOURNAL)
+        for arbol in arboles:
+            despues(SS, arbol, CARPETA, VER_NOTA, JOURNAL)
+            despues(SS, arbol, CARPETA, VER_NOTA, JOURNAL, quedo="no,sí,no,no,sí", codigo=1, dice=["y lo guardado dice que"])
         for i in range(5):
             mal = ["no", "no", "no", "no", "sí"]
             mal[i] = "sí" if mal[i] == "no" else "no"

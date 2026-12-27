@@ -2,7 +2,7 @@
   "preguntas": [
     {
       "id": "c3-1",
-      "enunciado": "Caso ficticio. A las 10:05 copiaste con `cat` una nota sospechosa. A las 10:20 mirás sus fechas: última escritura, 9:40; última lectura, 10:05. ¿Qué podés afirmar?",
+      "enunciado": "Caso ficticio. En una carpeta donde cada lectura cambia la fecha de acceso, copiaste con `cat` una nota sospechosa a las 10:05. A las 10:20 mirás sus fechas: última escritura, 9:40; última lectura, 10:05. ¿Qué podés afirmar?",
       "tipo": "opcion",
       "opciones": [
         "Que alguien la abrió a las 10:05, y hay que averiguar quién fue",
@@ -10,7 +10,7 @@
         "Que a las 10:05 la leíste vos; de las lecturas anteriores, nada"
       ],
       "correcta": 2,
-      "explicacion": "Que esa lectura es la tuya. Queda anotada solo la última, así que las anteriores no se ven. La primera opción es el error más caro: sale a buscar a quien hizo lo que hiciste vos. La segunda toma un dato que se pisó como si dijera que no hubo nada."
+      "explicacion": "Que esa lectura es la tuya. En esa carpeta queda anotada solo la última, así que las anteriores no se ven. La primera opción es el error más caro: sale a buscar a quien hizo lo que hiciste vos. La segunda toma un dato que se pisó como si dijera que no hubo nada."
     },
     {
       "id": "c3-2",

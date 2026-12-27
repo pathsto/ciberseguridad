@@ -31,7 +31,7 @@ Al reiniciar, el proceso termina y ese camino desaparece. Algo del contenido pue
 
 ## La carpeta `/tmp`
 
-`/tmp` guarda archivos temporales. En una instalación nueva de Debian 13 **vive en memoria**, aunque se vea como cualquier carpeta. En un equipo que se actualizó o que alguien configuró a mano, puede estar en el disco.
+`/tmp` guarda archivos temporales. En una instalación nueva de Debian 13 **vive en memoria**, aunque se vea como cualquier carpeta. Un equipo que se actualizó también la pasa a memoria, desde el primer reinicio. Si alguien lo configuró de otra manera, o si `/tmp` tiene su propia partición, está en el disco.
 
 Y estar en el disco no alcanza. Un Debian actualizado puede tener una regla que **vacía `/tmp` cada vez que arranca**. Ahí la primera respuesta es «disco» y la segunda, «no».
 

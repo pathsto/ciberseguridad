@@ -1,5 +1,5 @@
 ---
-original: 45efa2de87f0
+original: 0da57eabf253
 ---
 # Solution: the report for Marta
 
@@ -9,7 +9,7 @@ The wrong ones are **2**, **5** and **8**.
 
 **2. The connection was of the machine with itself.** **Evidence:** in `antes/conexiones.txt`, both lines have `127.0.0.1` on both sides, and that address is the machine itself. The ports are crossed: 38013 and 45866, 45866 and 38013. **Minimum test:** look at the addresses and not at the ports. If it went to another machine, `Peer Address` would have a different one. **What was needed:** knowing that every connection has a port at each end. Their being different says nothing about the destination.
 
-**5. It was read by whoever was collecting.** **Evidence:** in `antes/recoleccion.csv`, command 4, `cat /tmp/totoral-nota.txt`, is at 03:07:44. In `agregado.txt`, the last read of the note is in that same second. **Minimum test:** put the two times side by side. **What was needed:** separating what the collection added. If someone had read it earlier, that date is already lost, so you can't say that nobody did either.
+**5. It was read by whoever was collecting.** **Evidence:** in `antes/recoleccion.csv`, command 4, `cat /tmp/totoral-nota.txt`, is at 03:07:44. In `agregado.txt`, the last read of the note is in that same second. **Minimum test:** put the two times side by side. **What was needed:** separating what the collection added. The date says when the file was read, not who read it.
 
 **8. A different hash says that the contents are different, and nothing else.** **Evidence:** `antes/programa-hash.txt` and the end of `agregado.txt` have two different hashes. None of the saved files shows what the program does. `escena.py` adds a random line at the end of the copy, and that is enough to change the hash. **Minimum test:** make a copy of any file, add a line to it and calculate both hashes. They will be different. **What was needed:** not going from “it is another file” to “it does something else”.
 

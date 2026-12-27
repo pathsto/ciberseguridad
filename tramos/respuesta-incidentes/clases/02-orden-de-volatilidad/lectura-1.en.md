@@ -1,5 +1,5 @@
 ---
-original: 066c6bb94c3b
+original: 24f563f31355
 ---
 # What switching off takes away (8 min)
 
@@ -34,7 +34,7 @@ On a restart, the process ends and that way in disappears. Some of the contents 
 
 ## The `/tmp` folder
 
-`/tmp` holds temporary files. In a new installation of Debian 13 it **lives in memory**, even though it looks like any other folder. On a machine that was upgraded or that someone configured by hand, it may be on the disk.
+`/tmp` holds temporary files. In a new installation of Debian 13 it **lives in memory**, even though it looks like any other folder. An upgraded machine also moves it to memory, from the first restart. If someone configured it differently, or if `/tmp` has its own partition, it is on the disk.
 
 And being on the disk isn't enough. An upgraded Debian may have a rule that **empties `/tmp` every time it starts**. There, the first answer is “disk” and the second, “no”.
 
