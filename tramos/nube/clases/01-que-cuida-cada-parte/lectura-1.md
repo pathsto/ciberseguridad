@@ -12,7 +12,7 @@ La pregunta «¿la nube es segura?» no se puede contestar. Esta sí: **«¿a qu
 | **PaaS**, plataforma como servicio | Un lugar ya armado para tu programa o tus datos, sin un sistema operativo que administrar | Una base de datos administrada |
 | **SaaS**, software como servicio | Un programa terminado, que se usa | El correo que abrís en el navegador |
 
-Una **máquina virtual** es una computadora hecha por software, con su propio sistema operativo. Una base **administrada** es una base de datos que el proveedor instala y mantiene, y que vos usás.
+Una **máquina virtual** es una computadora hecha por software, con su propio sistema operativo. Una base **administrada** es una base de datos que el proveedor instala y mantiene, y que vos usás. El **panel** es la página web del proveedor donde mirás y configurás lo que contrataste.
 
 ## Cuatro tareas
 

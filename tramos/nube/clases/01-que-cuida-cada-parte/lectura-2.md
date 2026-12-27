@@ -29,7 +29,7 @@ En esta clase, el **almacenamiento de archivos** se toma como PaaS: guardás y a
 | | Que el programa arranque, ahora y la próxima vez | Estudio | No está entre nuestras cuatro. En la tabla completa es «aplicaciones» |
 | Sale una corrección para el sistema operativo del almacenamiento | Instalarla | … | … |
 
-Completá la última fila en tu hoja: «Le toca a… porque el almacenamiento se contrata como… y el estudio no tiene cómo…».
+Completá la última fila en tu hoja: «Le toca a… porque el almacenamiento se contrata como… y el estudio no tiene cómo…». Para comparar: le toca al proveedor, en la fila del sistema operativo.
 
 ## Cuando falta un dato
 

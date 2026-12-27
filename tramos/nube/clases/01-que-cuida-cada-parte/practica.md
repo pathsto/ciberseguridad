@@ -93,7 +93,7 @@ Igual que antes, con las mismas columnas.
 | 9 | Base administrada | «asistente-consultas» puede leer los préstamos. Su tarea es contestar con lo que está publicado en el catálogo | Que no los pueda leer |
 | 10 | Base administrada | Un aviso dice dos cosas: al sistema operativo de la base le falta una corrección, y la base acepta conexiones desde cualquier dirección de internet | Que el sistema tenga la corrección, y que la base acepte solo las conexiones que hacen falta |
 | 11 | Almacenamiento | Hay una planilla de 2019 con los documentos de los socios. Solo la pueden abrir Celia y Nahuel. Nadie sabe para qué se guarda | Decidir si se sigue guardando |
-| 12 | Correo | Celia necesita saber desde dónde se entró a una cuenta en septiembre. El panel muestra solo los últimos 30 días | Conseguir esos ingresos de septiembre |
+| 12 | Correo | Celia necesita saber desde dónde se entró a una cuenta en septiembre. El panel muestra solo los últimos 30 días | Saber si el proveedor todavía tiene esos ingresos de septiembre y los entrega |
 
 Cuando termines, contá cuántas pusiste en cada grupo. **Anotá en cuál tenés menos seguridad** y qué dato te la daría.
 

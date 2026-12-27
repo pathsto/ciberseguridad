@@ -1,5 +1,5 @@
 ---
-original: 2b7e80b0ec53
+original: 9f6017d540f5
 ---
 # From the situation to the task (8 min)
 
@@ -32,7 +32,7 @@ In this class, **file storage** is treated as PaaS: you save and open files, and
 | | Getting the program to start, now and next time | Firm | It isn't one of our four. In the full table it is “applications” |
 | A fix comes out for the storage's operating system | Install it | … | … |
 
-Complete the last row on your sheet: “It is up to… because the storage is contracted as… and the firm has no way to…”.
+Complete the last row on your sheet: “It is up to… because the storage is contracted as… and the firm has no way to…”. To compare: it is up to the provider, in the operating system row.
 
 ## When a detail is missing
 

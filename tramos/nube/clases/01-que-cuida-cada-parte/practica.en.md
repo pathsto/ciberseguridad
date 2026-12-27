@@ -1,5 +1,5 @@
 ---
-original: bff3c28899d1
+original: da1f05d7391c
 ---
 # Four services, twelve situations
 
@@ -96,7 +96,7 @@ As before, with the same columns.
 | 9 | Managed database | “asistente-consultas” can read the loans. Its task is to answer with what is published in the catalogue | That it can't read them |
 | 10 | Managed database | A notice says two things: the database's operating system is missing a fix, and the database accepts connections from any internet address | That the system has the fix, and that the database accepts only the connections that are needed |
 | 11 | Storage | There is a spreadsheet from 2019 with the members' identity documents. Only Celia and Nahuel can open it. Nobody knows what it is kept for | Deciding whether to go on keeping it |
-| 12 | Email | Celia needs to know where an account was accessed from in September. The dashboard shows only the last 30 days | Getting those September sign-ins |
+| 12 | Email | Celia needs to know where an account was accessed from in September. The dashboard shows only the last 30 days | Knowing whether the provider still has those September sign-ins and hands them over |
 
 When you finish, count how many you put in each group. **Note which one you are least sure of** and what detail would make you sure.
 

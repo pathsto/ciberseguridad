@@ -1,5 +1,5 @@
 ---
-original: cb11e66bd0d6
+original: 2c27aab65d01
 ---
 # Who can touch each thing (8 min)
 
@@ -15,7 +15,7 @@ The question “is the cloud secure?” can't be answered. This one can: **“wh
 | **PaaS**, platform as a service | A place already set up for your program or your data, with no operating system for you to manage | A managed database |
 | **SaaS**, software as a service | A finished program that you use | The email you open in your browser |
 
-A **virtual machine** is a computer made by software, with its own operating system. A **managed** database is one that the provider installs and maintains, and that you use.
+A **virtual machine** is a computer made by software, with its own operating system. A **managed** database is one that the provider installs and maintains, and that you use. The **dashboard** is the provider's web page where you look at and configure what you contracted.
 
 ## Four tasks
 
