@@ -1,5 +1,5 @@
 ---
-original: a0f3fe84eb47
+original: 2580b4a0eb71
 ---
 # One fake code, ten thousand possible ones
 
@@ -105,7 +105,7 @@ Open `trabajo/limpieza.py` (clean-up). The function `limpiar` (clean) receives t
    ```
 
    Write your own for the pick-up codes. It goes **before** the two lines from step 1. Another way is also valid, such as leaving out the whole note. Your function has to meet this:
-   - no pick-up code is left;
+   - no pick-up code is left, not even a piece of one;
    - no repeated notes are left;
    - the canary put in ten times is in position 10,000;
    - of the 212 notes that have no code, 52 or fewer change or go.

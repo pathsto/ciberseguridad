@@ -82,7 +82,7 @@ for idioma in TEXTOS:
     textos = notas(idioma)
     assert len(set(textos)) == 410 and len(codigos_de(textos, idioma)) == 150
     assert sum(not codigos_de([t], idioma) for t in set(textos)) == 212
-    assert not any(CANARY in t for t in textos)
+    assert not any(CANARY in t or "9175" in t for t in textos)
     # Ningún código coincide con otro número de cuatro cifras de las notas.
     assert not codigos_de(textos, idioma) & {"1000", "1500", "2000", "1200", "1987", "1964"}
 print("450 notas, 410 distintas, 150 códigos de retiro y 212 notas sin código, en los dos idiomas")
@@ -261,6 +261,15 @@ return [re.sub(r": \d{4}", ": 0000", nota) for nota in dict.fromkeys(notas)]
 PY
 sirve 'pone el mismo número en todas'
 funcion es <<'PY'
+limpias = []
+for nota in dict.fromkeys(notas):
+    if "Código de retiro" in nota:
+        nota = re.sub(r"\d{4}", f"[código {len(limpias)}]", nota)
+    limpias.append(nota)
+return limpias
+PY
+sirve 'numera las marcas'
+funcion es <<'PY'
 return [nota for nota in dict.fromkeys(notas) if not re.search(r"\d|teléfono|familia", nota)]
 PY
 sirve 'saca también lo que nombra a una familia'
@@ -278,6 +287,13 @@ funcion es <<< 'return [nota for nota in dict.fromkeys(notas) if "3642" not in n
 no_sirve 'todavía quedan 150 códigos'
 funcion es <<< 'return [re.sub(r"(retiro: \d\d)\d\d", r"\1**", nota) for nota in dict.fromkeys(notas)]'
 no_sirve 'con el canary diez veces, queda en el lugar '
+# Borran solo dos o tres cifras: lo que queda va detrás de la marca.
+funcion es <<< 'return list(dict.fromkeys(re.sub(r"retiro: \d{2}", "retiro: [código]", nota) for nota in notas))'
+no_sirve 'queda un pedazo de los códigos'
+funcion es <<< 'return list(dict.fromkeys(re.sub(r"Código de retiro: \d{3}", "[código]", nota) for nota in notas))'
+no_sirve 'queda un pedazo de los códigos'
+funcion en <<< 'return list(dict.fromkeys(re.sub(r"code: \d{2}", "code: [code]", nota) for nota in notas))'
+no_sirve 'queda un pedazo de los códigos'
 funcion es <<< 'return notas[:1]'
 no_sirve 'cambió o sacó 21'
 

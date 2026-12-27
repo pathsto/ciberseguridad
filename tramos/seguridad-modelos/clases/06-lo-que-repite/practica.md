@@ -105,7 +105,7 @@ Abrí `trabajo/limpieza.py`. La función `limpiar` recibe la lista de notas y de
    ```
 
    Escribí el tuyo para los códigos de retiro. Va **antes** de los dos renglones del paso 1. También vale otra manera, como dejar afuera la nota entera. Tu función tiene que cumplir esto:
-   - no queda ningún código de retiro;
+   - no queda ningún código de retiro, ni un pedazo;
    - no quedan notas repetidas;
    - el canary puesto diez veces queda en el lugar 10.000;
    - de las 212 notas que no tienen código, cambian o salen 52 o menos.

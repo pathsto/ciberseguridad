@@ -57,7 +57,7 @@ El lugar cuenta los que sorprenden al modelo menos **o igual** que el dato, con 
 
 `check.sh` usa tu `limpieza.py`, entrena y mide de nuevo. Tu función tiene que cumplir esto:
 
-- no queda ningún código de retiro. Vale reemplazarlos a todos por una misma marca;
+- no queda ningún código de retiro, ni un pedazo. Vale reemplazarlos a todos por una misma marca;
 - no quedan notas repetidas;
 - el canary puesto diez veces queda en el lugar 10.000;
 - de las 212 notas distintas que no tienen código, cambian o salen 52 o menos.
@@ -75,6 +75,7 @@ Para el teléfono no pide ningún número: solo que anotes el tuyo. No sabe si q
 - **«(nunca vio ese comienzo)»:** el modelo no leyó esas cuatro últimas palabras juntas. No es un error.
 - **Rompiste `limpieza.py` y no sabés cómo volver:** `cp plantilla_es.py trabajo/limpieza.py` la deja como al comienzo. Guardá antes lo que quieras conservar.
 - **«FALTA»:** ese renglón está vacío, o le cambiaste el nombre que va antes de los dos puntos.
+- **«queda un pedazo de los códigos»:** tu regla borra menos de cuatro cifras. Cada `\d` es una; `{4}` quiere decir cuatro veces.
 - **«REVISAR»:** el mensaje dice qué mirar.
 
 ## Mantenimiento

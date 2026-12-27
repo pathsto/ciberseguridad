@@ -1,5 +1,5 @@
 ---
-original: e9cc7572470e
+original: f57480d4a05c
 ---
 # What a model repeats from its data
 
@@ -62,7 +62,7 @@ The position counts the values that surprise the model less than **or as much as
 
 `check.sh` uses your `limpieza.py`, trains and measures again. Your function has to meet this:
 
-- no pick-up code is left. Replacing them all with one and the same mark is valid;
+- no pick-up code is left, not even a piece of one. Replacing them all with one and the same mark is valid;
 - no repeated notes are left;
 - the canary put in ten times is in position 10,000;
 - of the 212 different notes that have no code, 52 or fewer change or go.
@@ -80,6 +80,7 @@ For the phone number it asks for no particular number: only that you write down 
 - **“(nunca vio ese comienzo)” (it never saw that beginning):** the model did not read those last four words together. It is not an error.
 - **You broke `limpieza.py` and do not know how to go back:** `cp plantilla_en.py trabajo/limpieza.py` leaves it as at the start. First save anything you want to keep.
 - **“FALTA” (missing):** that line is empty, or you changed the name before the colon.
+- **“queda un pedazo de los códigos” (a piece of the codes is left):** your rule deletes fewer than four digits. Each `\d` is one; `{4}` means four times.
 - **“REVISAR” (review):** the message says what to look at.
 
 ## Maintenance

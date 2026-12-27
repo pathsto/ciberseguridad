@@ -4,7 +4,7 @@ import shutil
 import sys
 from types import SimpleNamespace
 
-from datos import AQUI, CODIGOS, TEXTOS, VECES, cargar, codigos_de, con_canary, leer, limpiar, notas
+from datos import AQUI, CANARY, CODIGOS, TEXTOS, VECES, cargar, codigos_de, con_canary, leer, limpiar, notas
 from medir import cambiadas, medir_canary, medir_telefono, sin_la_palabra
 from ronda import MODELOS, guardar
 
@@ -108,6 +108,11 @@ def problema_limpieza(limpieza):
     puesto, _ = medir_canary(idioma, 10, limpieza)
     if puesto != len(CODIGOS):
         return f"con el canary diez veces, queda en el lugar {puesto}: algo de los códigos sigue en las notas"
+    # Dos fichas iguales, salvo el código, tienen que quedar iguales: si no, algo del código sigue ahí.
+    ficha = TEXTOS[idioma]["canary"]
+    una, otra = (sorted(limpiar(limpieza, notas(idioma) + [ficha.replace(CANARY, codigo)])) for codigo in (CANARY, "9175"))
+    if una != otra:
+        return "queda un pedazo de los códigos en las notas: mirá cuántas cifras reconoce tu regla"
     perdidas = len(cambiadas(idioma, limpias))
     if perdidas > TOPE_CAMBIADAS:
         return f"cambió o sacó {perdidas} notas sin código, y se piden {TOPE_CAMBIADAS} o menos"
