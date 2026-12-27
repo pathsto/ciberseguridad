@@ -1,0 +1,32 @@
+{
+  "original": "8a7278124c7c",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a bowling alley, an agent finishes a task and writes: “Done, I’ve closed the test account”. Where do you look to see whether it closed it?",
+      "opciones": [
+        "In the account system, looking at the state of that account",
+        "In the answer, looking at whether it sounds sure",
+        "In a second answer, by asking it whether it closed it"
+      ],
+      "explicacion": "In the account system. As in class 2 of Agent design and verification, what the model writes is text, and what changes something is the program. The most common mistake is the third: another answer is more text from the same side. Today you’ll write down, before giving out a task, what that check costs."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a campsite they search for an account’s sign-ins between 2 and 4. The search returns nothing. Then they see that all the data from 2 to 3 is missing from that log. What can be claimed?",
+      "opciones": [
+        "That the account wasn’t used between 2 and 4",
+        "That someone deleted the data from 2 to 3",
+        "That the log has no sign-ins from 3 to 4, and from 2 to 3 it isn’t known"
+      ],
+      "explicacion": "The third. As in class 1 of Detection, “it didn’t happen” and “there’s no data” look the same in an empty search. The first covers an hour with no data. The second adds a cause that nothing shows. Today the same idea shows up in a list: that something isn’t listed doesn’t mean it doesn’t exist."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a car wash, an agent’s prompt says: “Don’t delete files”. The program around it has a function that deletes files, and it runs whatever the model asks for. Which change stops it from deleting?",
+      "opciones": [
+        "Writing the instruction in capitals and repeating it at the end",
+        "Removing that function from what the program offers and runs",
+        "Asking the model to give warning before deleting"
+      ],
+      "explicacion": "Removing the function. As in class 6 of Agent design and verification, a permission is enforced by the program. A prompt can help, and the model may not follow it. The third has the same problem: giving warning also depends on the model. Today, when a task “only reads”, it’s because the program gives it nothing to write with."
+    }
+  }
+}

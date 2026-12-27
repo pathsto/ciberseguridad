@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una pista de patinaje quiere saber si cada proveedor nuevo cumple con lo que pide. Siempre hay que leer los mismos cinco documentos, escritos en prosa. Un modelo va a proponer la respuesta. ¿Con qué se arma?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con una llamada que reciba los cinco documentos",
+        "Con un agente, porque son cinco documentos",
+        "Con una regla, porque siempre son los mismos cinco"
+      ],
+      "correcta": 0,
+      "explicacion": "Con una llamada. Se sabe qué leer antes de empezar: el recorrido es fijo. El error más probable es el segundo: cuenta los documentos en lugar de preguntar si uno lleva a otro. La tercera confunde qué hay que leer, que es fijo, con lo que dicen, que hay que interpretar."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Una tarea se resuelve bien con una llamada. ¿Qué cambio en el trabajo justificaría pasar a un agente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el texto que se lee pase a ser más largo",
+        "Que haya que hacer la tarea diez veces más seguido",
+        "Que cada texto mande a leer otro, distinto en cada caso"
+      ],
+      "correcta": 2,
+      "explicacion": "Que cada texto mande a otro: ahí el recorrido depende de lo que se encuentra. Las otras dos se resuelven con lo mismo que había. Más veces es, si acaso, un motivo para lo más barato. El error más probable es el primero: un texto largo sigue siendo un texto que se conoce de antemano. Si algún día no entra en una llamada, primero se prueba partirlo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En un acuario, una persona mira cada viernes veinte cosas, elegidas al azar, de las que un agente hizo solo en la semana. ¿En qué se diferencia de aprobar cada una antes?",
+      "tipo": "opcion",
+      "opciones": [
+        "En nada: en los dos casos las revisa una persona",
+        "En que, cuando alguien encuentra el error, ya ocurrió",
+        "En que la muestra encuentra todos los errores, pero más tarde"
+      ],
+      "correcta": 1,
+      "explicacion": "En que el error ya ocurrió. Aprobar antes lo puede frenar; mirar una muestra después sirve para enterarse y corregir. Por eso conviene donde el agente solo lee. La tercera promete de más: lo que no salió sorteado no lo miró nadie. La primera cuenta quién mira y se olvida de cuándo."
+    }
+  ]
+}
