@@ -1,5 +1,5 @@
 ---
-original: 742a4f6b7255
+original: 76328e6e89eb
 ---
 
 # Applied cryptography assessment
@@ -8,7 +8,7 @@ The pieces to check on your own what you learned in the stage's sixteen classes.
 
 | Piece | What it is | Who marks it |
 |---|---|---|
-| [`verdadero-falso.json`](verdadero-falso.json) | A bank of 68 true or false statements, with “I don't know” as an option. Each attempt draws 32, 4 from each criterion. It measures whether you recognize an idea, not whether you can use it. | The site, on its own |
+| [`verdadero-falso.json`](verdadero-falso.json) | A bank of 76 true or false statements, with “I don't know” as an option. Each attempt draws 32, 4 from each criterion. It measures whether you recognize an idea, not whether you can use it. | The site, on its own |
 | [`casos.md`](casos.md) | Two new cases, each with a variant for another day. A short program protects something, passes its tests and has more than one fault: you find it, write the missing test and fix it. Six questions per case, and at the end a fact to check your prediction. | You, with the checklist |
 | [`lista.md`](lista.md) | The rubric as boxes you can observe. Each box is ticked only if you copy next to it the sentence, test or calculation of yours that shows it. | You |
 | [`examinador.md`](examinador.md) | **Optional.** A text to paste into the chat of your own AI assistant; it is written so that a free one is enough. It gives you an oral exam with a new case, asks follow-up questions and gives you feedback quoting you. It does not decide whether you passed. | Your assistant, as a suggestion |
@@ -28,18 +28,18 @@ It covers classes 1 to 16.
 
 ## The criteria
 
-The true or false test has **eight criteria, one for every two classes**, so the result tells you what to review:
+The true or false test has **eight criteria**, so the result tells you what to review:
 
 | Criterion | Prefix | Classes |
 |---|---|---|
-| Choosing the tool, and randomness | `vf-ele` | 1 and 2 |
-| Hash and MAC | `vf-huy` | 3 and 4 |
+| Choosing the tool, and randomness | `vf-ele` | 1, 2, 8 and 11 |
+| Hash and MAC | `vf-huy` | 1, 3, 4, 6 and 11 |
 | Authenticated encryption and nonces | `vf-cif` | 5 and 6 |
 | Passwords and derived keys | `vf-con` | 7 and 8 |
 | Agreeing on a secret and public-key encryption | `vf-acu` | 9 and 10 |
 | Signatures and certificates | `vf-fir` | 11 and 12 |
 | Key management and changing algorithms | `vf-cla` | 8, 11, 13 and 14 |
-| Testing and reviewing a design | `vf-pru` | 15 and 16 |
+| Testing and reviewing a design | `vf-pru` | 1, 5, 11, 12, 15 and 16 |
 
 The checklist and the cases use **six criteria**, all of them **essential**. They do not go by class, because a faulty program does not say which class each fault belongs to:
 
@@ -56,7 +56,7 @@ The checklist and the cases use **six criteria**, all of them **essential**. The
 2. **New case.** Solve a case from [`casos.md`](casos.md) without notes and keep what you wrote, including your tests and their outputs. Write down how confident you are in each answer (from 1 to 5) before comparing.
 3. **Check against evidence.** Read “To compare” and tick the [checklist](lista.md). A box counts only with your own sentence, test or calculation copied next to it. Then compare what you ticked with the confidence you had written down.
 4. **Variant, another day.** At least one day later, solve the variant of the same case and check again with a fresh checklist.
-5. **If something stayed at “not yet”.** Review the classes the checklist names and try the other case, the examiner, or a new case you ask your assistant for.
+5. **If something stayed at “not yet”.** Review the classes the checklist names and try the other case, the examiner, or a new case you ask your assistant for. If you're doing only the essential classes, use A and A2, and not B and B2, which are for the full version.
 
 The examiner is there to practise more and to get follow-up questions, but it does not replace the checklist or decide anything.
 
@@ -83,7 +83,7 @@ There is no averaging: a criterion at “not yet” is not offset by another at 
 - You pass with **26 points or more out of 32** and **at least 2 points in each criterion**. A criterion with fewer than 2 points is flagged for review and the attempt does not pass, even if the total is enough.
 - The 26 are points, not correct answers: each wrong answer takes one away. For example, 26 correct and 6 “I don't know” reach the total, and so do 27 correct, 1 wrong and 4 “I don't know”. If you answer all 32, you need 29 correct: with 28 correct and 4 wrong you score 24. In each criterion, the 2 points are met with 3 correct and 1 wrong, or with 2 correct and 2 “I don't know”.
 - When the attempt closes, the score per criterion is shown, along with each statement and its answer. The explanation appears for the ones you got wrong or left at “I don't know”, and names the class to review.
-- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has between 8 and 12 statements and 4 are drawn: on the second attempt you have already seen, on average, between 33 % and 50 % of the ones you get, and on the third, between 56 % and 75 %. If you try again straight away, you may pass by remembering what you saw.
+- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has between 8 and 14 statements and 4 are drawn: on the second attempt you have already seen, on average, between 29 % and 50 % of the ones you get, and on the third, between 49 % and 75 %. If you try again straight away, you may pass by remembering what you saw.
 
 **Is it better to guess or to say “I don't know”?** A correct answer adds 1, a wrong one takes away 1 and “I don't know” adds 0. Guessing adds 0 on average.
 
@@ -107,7 +107,7 @@ The lowest number applies when the ones you do not know are gathered in as few c
 
 **How the bank is written.**
 
-- 34 true statements and 34 false ones, half and half in each criterion.
+- 38 true statements and 38 false ones, half and half in each criterion.
 - True and false statements are of similar length. None depends on a word like “always” or “never”, and there are true ones that say “proves”, “shows” or “enough”, and false ones that say “can” or “not enough”, so that they cannot be answered by their form.
 - The bank does not use the situations in [`casos.md`](casos.md).
 - Several statements take up an idea from the classes with different data: having done the self-assessments helps, and remembering their answers is not enough.

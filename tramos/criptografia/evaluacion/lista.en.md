@@ -1,5 +1,5 @@
 ---
-original: 09720b6d7809
+original: ad0198a8777e
 ---
 
 # Checklist for Applied cryptography
@@ -18,6 +18,8 @@ This is the stage's rubric, written as boxes you can observe. Use it after answe
 5. After ticking, compare with your confidence: where did you think you knew more than you showed?
 
 Style, length and fluency earn nothing.
+
+**If you're doing only the essential classes:** choose the pair A and A2. B and B2 are for the full version. The parts marked “to go deeper” are optional and don't hold back any box.
 
 **Levels.** A criterion is **achieved** when all its “Achieved” boxes are ticked, and **outstanding** when the “Outstanding” box is ticked as well, done without being asked. If any “Achieved” box is missing, it stays at **not yet**.
 
@@ -104,11 +106,11 @@ Outstanding:
 | Criterion | Classes of the stage |
 |---|---|
 | 1. Read the program and say which promise it breaks | 4, 5, 6, 7 and 11, what each piece promises; 15, faults that cannot be seen; 16, the table of fields |
-| 2. Write the test that has to fail | 15, the test and its control; 16, changing a single thing |
-| 3. Fix and check | 15, fix and repeat; 16, use, move or remove |
+| 2. Write the test that has to fail | 1, 5 and 11, the smallest test for each solved error. To go deeper: 15, the test and its control; 16, changing a single thing |
+| 3. Fix and check | 1, 5 and 11, the smallest test for each solved error. To go deeper: 15, fix and repeat; 16, use, move or remove |
 | 4. Choose tools and say what is left unprotected | 1, against whom and who holds the key; 3, 4, 5, 10 and 11, one by one; 16, what is not needed |
 | 5. Predict what happens with an exposed key or a repeated nonce | 6, nonces; 8, derived keys; 11 and 12, retired keys; 13, what changes and what cannot be recovered |
-| 6. Use ideas from two earlier stages | The classes of the other stages that “To compare” names |
+| 6. Use ideas from two earlier stages | The classes of the other stages that “To compare” names. In case A, the remainder calculation is also in class 9 of this stage |
 
 The cases do not ask you to count attempts or bits, check a certificate chain or put together an inventory of algorithms. The true or false test looks at those, with its minimum per criterion.
 

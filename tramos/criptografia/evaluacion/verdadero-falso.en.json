@@ -1,5 +1,5 @@
 {
-  "original": "50463cb4541e",
+  "original": "613b9e4a8b85",
   "preguntas": {
     "vf-ele-01": {
       "enunciado": "An optician keeps the SHA-256 of each prescription next to the file, in the same folder. If someone who can write there changes a prescription, the check will show it.",
@@ -44,7 +44,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. What counts is how many inputs there can be, not the length of the result. With 5,000 numbers there are at most 5,000 tokens. Class 2."
+      "explicacion": "True. What counts is how many inputs there can be, not the length of the result. With 5,000 numbers there are at most 5,000 tokens. Class 8."
     },
     "vf-ele-06": {
       "enunciado": "`secrets.token_hex(8)` gives 16 hexadecimal digits chosen at random. Each digit is 8 bits, so that token has 128 bits.",
@@ -71,7 +71,25 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. The size stops whoever guesses, not whoever copies. That is why it has to expire and work only once. Class 2."
+      "explicacion": "False. The size stops whoever guesses, not whoever copies. That is why it has to expire and work only once. Class 11."
+    },
+    "vf-ele-09": {
+      "enunciado": "A plant nursery picks a random four-digit code and runs it through a slow function. That gives anyone trying to guess it more codes to try.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. There are still 10,000. The slow function delays each attempt and adds no values. A larger code is a better choice. Class 8."
+    },
+    "vf-ele-10": {
+      "enunciado": "A signed order carries a number that is never repeated, and doesn't say how long it is valid. Someone holds it back on the way and delivers it for the first time a month later. The agent checks the signature and the number, and accepts it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Nobody had used that number, so it doesn't stop the order. To reject an old order that never arrived, you need an expiry inside what is signed. Class 11."
     },
     "vf-huy-01": {
       "enunciado": "You downloaded a program and its list of fingerprints from the same page, and the check says `OK`. That shows the file is the one its author published.",
@@ -80,7 +98,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It shows that the file matches that list. Whoever changed the file on the page could also have changed the list. Class 3."
+      "explicacion": "False. It shows that the file matches that list. Whoever changed the file on the page could also have changed the list. Class 1."
     },
     "vf-huy-02": {
       "enunciado": "Two copies of a score have different SHA-256 values. That proves they are not the same file, and does not say which of the two is the right one.",
@@ -89,7 +107,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. With the same data, the hash gives the same. If it differs, something changed; a reference has to say which copy is the good one. Class 3."
+      "explicacion": "True. With the same data, the hash gives the same. If it differs, something changed; a reference has to say which copy is the good one. Class 1."
     },
     "vf-huy-03": {
       "enunciado": "A fingerprint is cut to 20 bits: there are 1,048,576 possible ones. Finding any two texts that match takes about 1,280 attempts on average.",
@@ -98,7 +116,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. The square root of 1,048,576 is 1,024, and 1.25 × 1,024 = 1,280. All of them are compared with each other, not each one with a given fingerprint. Class 3."
+      "explicacion": "True. The square root of 1,048,576 is 1,024, and 1.25 × 1,024 = 1,280. All of them are compared with each other, not each one with a given fingerprint. Class 6."
     },
     "vf-huy-04": {
       "enunciado": "It is known how to make two different files with the same MD5 fingerprint. So, starting from the MD5 fingerprint of someone else's file, it is also quick to find another that gives it.",
@@ -116,7 +134,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It proves it was made by someone with the key, and all three and the receiver have it. Any of them could have written “stall 2”. Class 4."
+      "explicacion": "False. It proves it was made by someone with the key, and all three and the receiver have it. Any of them could have written “stall 2”. Class 1."
     },
     "vf-huy-06": {
       "enunciado": "A message with an HMAC was accepted at 10:00. At 10:05 it arrives again, the same byte for byte, and the MAC passes once more.",
@@ -125,7 +143,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. The calculation gives the same for the same bytes. To notice the repeat, a number or a time is needed inside, and someone who looks at it. Class 4."
+      "explicacion": "True. The calculation gives the same for the same bytes. To notice the repeat, a number or a time is needed inside, and someone who looks at it. Class 1."
     },
     "vf-huy-07": {
       "enunciado": "A program receives a JSON text with its MAC, reads it, writes it again with the fields sorted and then checks. The MAC passes, because the data is the same.",
@@ -134,7 +152,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. The MAC is computed over bytes. In another order they are other bytes and it does not pass, even if they say the same. What arrived is checked, before reading it. Class 4."
+      "explicacion": "False. The MAC is computed over bytes. In another order they are other bytes and it does not pass, even if they say the same. What arrived is checked, before reading it. Class 11."
     },
     "vf-huy-08": {
       "enunciado": "In a program `==` is changed to `hmac.compare_digest` and every test gives the same as before. That is to be expected: both answer the same and differ in how they take their time.",
@@ -143,7 +161,25 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. `==` may stop at the first difference and give a hint through time. `compare_digest` is made to avoid that. The result is the same. Class 4."
+      "explicacion": "True. `==` may stop at the first difference and give a hint through time. `compare_digest` is made to avoid that. The result is the same. Class 1."
+    },
+    "vf-huy-09": {
+      "enunciado": "Eight bits are added to a shortened fingerprint. Finding any two texts that match now takes, on average, about 256 times as many attempts.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It takes about 16 times as many. There are 256 times as many fingerprints, but every text is compared with every other, and what counts is the square root. Class 6."
+    },
+    "vf-huy-10": {
+      "enunciado": "A notice fails its MAC check. That's enough to reject it, and not enough to say someone changed it on purpose.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. A program may have changed a space along the way: those are different bytes, and it fails. Class 11."
     },
     "vf-cif-01": {
       "enunciado": "On opening a file with AES-GCM, `InvalidTag` appears. It is enough to reject the file, and does not say whether the text, the nonce, the key or the associated data changed.",
@@ -332,7 +368,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It was encrypted with the public key, which anyone may have. Knowing who sent it takes something else, such as a signature. Class 10."
+      "explicacion": "False. It was encrypted with the public key, which anyone may have. Knowing who sent it takes something else, such as a signature. Class 9."
     },
     "vf-acu-06": {
       "enunciado": "A recorder encrypts each audio file with the office's public key and deletes the original. If it is stolen, what it holds does not open the files already encrypted.",
@@ -350,7 +386,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. The private key cannot be worked out from the public one. Those backups will not open again. That is why a second copy of the private key is kept and tested. Class 10."
+      "explicacion": "False. The private key cannot be worked out from the public one. Those backups will not open again. That is why a second copy of the private key is kept and tested. Class 9."
     },
     "vf-acu-08": {
       "enunciado": "Someone puts an HPKE backup from last month in the place of today's. It was made with the same key and the same `info`, so it opens without any warning.",
@@ -541,6 +577,24 @@
       ],
       "explicacion": "True. A public key checks signatures and can't make them. But whoever adds their own key to the list gets the program to accept what they sign. Class 11."
     },
+    "vf-cla-13": {
+      "enunciado": "A warehouse changes the key it signs its orders with. In the agent's list they add the new public key and leave the old one. Someone who had copied the old private key can no longer give orders the agent accepts.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. As long as the old public key is still on the list, anything signed with its private key passes. It has to be taken off the list. Class 11."
+    },
+    "vf-cla-14": {
+      "enunciado": "The secret a library derives all its keys from has leaked. Changing the info from `v1` to `v2` isn't enough: whoever has the secret can work out the new ones too.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. The info isn't secret. Changing it helps if one derived key leaked. Here the secret has to be changed. Class 8."
+    },
     "vf-pru-01": {
       "enunciado": "A program encrypts a text, opens it and it comes out the same. That test shows that whoever does not have the key cannot read what was stored.",
       "opciones": [
@@ -548,7 +602,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It shows that whoever has the key gets the text back. A program that encrypts nothing passes it too. Class 15."
+      "explicacion": "False. It shows that whoever has the key gets the text back. A program that encrypts nothing passes it too. Class 1."
     },
     "vf-pru-02": {
       "enunciado": "You write a test to show a fault and it passes before you fix anything. That proves it does not show it: review the test or your idea of the fault.",
@@ -566,7 +620,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. Looking at one of them is enough for it to reject. Change a single thing at a time, with a control that passes. Class 15."
+      "explicacion": "False. Looking at one of them is enough for it to reject. Change a single thing at a time, with a control that passes. Class 5."
     },
     "vf-pru-04": {
       "enunciado": "A test takes any error as if it were a rejection. It may pass because the test itself is badly written, so it is not enough to trust the check.",
@@ -575,7 +629,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. You have to expect the exact error, such as `InvalidTag`, and have next to it a case that is accepted. Class 15."
+      "explicacion": "True. You have to expect the exact error, such as `InvalidTag`, and have next to it a case that is accepted. Class 12."
     },
     "vf-pru-05": {
       "enunciado": "A message carries “to” inside what is signed, and the receiver does not compare it with their own name. Even if the signature passes, they may accept one addressed to someone else.",
@@ -584,7 +638,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. Signing an item keeps it from being changed. For it to stop anything, someone has to check it against what they expect. Class 16."
+      "explicacion": "True. Signing an item keeps it from being changed. For it to stop anything, someone has to check it against what they expect. Class 11."
     },
     "vf-pru-06": {
       "enunciado": "An exchange uses a signature, authenticated encryption and a hash, all three with good algorithms. With that, every item that changes a decision is checked.",
@@ -593,7 +647,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It depends on where each item goes and what it is checked against. An item left loose, or that nobody compares, is left out even with good algorithms. Class 16."
+      "explicacion": "False. It depends on where each item goes and what it is checked against. An item left loose, or that nobody compares, is left out even with good algorithms. Class 11."
     },
     "vf-pru-07": {
       "enunciado": "A climbing wall receives signed orders, each with its number inside. To notice repeated ones, what it has is not enough: another key has to be added.",
@@ -602,7 +656,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. Using what is already there is enough: write down the numbers that were accepted and see whether the one arriving is there. Another key does not solve it. Class 16."
+      "explicacion": "False. Using what is already there is enough: write down the numbers that were accepted and see whether the one arriving is there. Another key does not solve it. Class 11."
     },
     "vf-pru-08": {
       "enunciado": "Next to a file that is already signed in full, someone adds its SHA-256. Against anyone who wants to change it, it adds nothing: the signature already shows the change.",
@@ -611,7 +665,25 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. Whoever changes the file also computes the hash again, and cannot redo the signature. A piece that adds nothing can be removed. Class 16."
+      "explicacion": "True. Whoever changes the file also computes the hash again, and cannot redo the signature. A piece that adds nothing can be removed. Class 1."
+    },
+    "vf-pru-09": {
+      "enunciado": "A file with authenticated encryption opens without an error. That test shows it's the last version that was saved.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. It shows that someone with the key encrypted exactly that. An old copy opens too. Class 5."
+    },
+    "vf-pru-10": {
+      "enunciado": "A program checks a certificate without asking for the revocation list and answers `OK`. The certificate may still be revoked, and the program didn't fail.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. It answered what it was asked: whether the chain, the limits and the dates are in order. To learn the rest, you have to ask for it. Class 12."
     }
   }
 }

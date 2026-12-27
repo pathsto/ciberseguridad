@@ -1,5 +1,5 @@
 ---
-original: e8f96ccba308
+original: 10a8bc8d8144
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Applied cryptography**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 16. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -13,7 +13,7 @@ If that line is blank, ask me at the start, together with the three questions. I
 - Parts 1, 2 and 3: same as in the full version. Do not use faults in random generators that can be guessed, in HPKE, in keys kept in an envelope under a master key or in changing algorithms.
 - Part 4: same as in the full version, with requests that do not need HPKE or a master key.
 - Part 5: a key was copied or a nonce was repeated, without master keys.
-- Part 6: one question from Introduction to security and another about following a program. The Logic one is optional.
+- Part 6: two questions, from two of these stages: Introduction to security, Problem solving and programming (following a program) or Logic. From Logic, only the remainder of a power, with the calculation from class 9 of this stage.
 - What to review: first the essential classes, 1, 5, 6, 7, 8, 9, 11 and 12. The others are to go deeper: if you name one, say it is optional.
 
 ## Before starting

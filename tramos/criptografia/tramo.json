@@ -198,14 +198,14 @@
       "aprueba": 26,
       "minimo_por_criterio": 2,
       "criterios": [
-        { "prefijo": "vf-ele", "nombre": "Elegir la herramienta y el azar", "clases": [1, 2] },
-        { "prefijo": "vf-huy", "nombre": "Hash y MAC", "clases": [3, 4] },
+        { "prefijo": "vf-ele", "nombre": "Elegir la herramienta y el azar", "clases": [1, 2, 8, 11] },
+        { "prefijo": "vf-huy", "nombre": "Hash y MAC", "clases": [1, 3, 4, 6, 11] },
         { "prefijo": "vf-cif", "nombre": "Cifrado autenticado y nonces", "clases": [5, 6] },
         { "prefijo": "vf-con", "nombre": "Contraseñas y claves derivadas", "clases": [7, 8] },
         { "prefijo": "vf-acu", "nombre": "Acordar un secreto y cifrar con clave pública", "clases": [9, 10] },
         { "prefijo": "vf-fir", "nombre": "Firmas y certificados", "clases": [11, 12] },
         { "prefijo": "vf-cla", "nombre": "Manejo de claves y cambio de algoritmos", "clases": [8, 11, 13, 14] },
-        { "prefijo": "vf-pru", "nombre": "Probar y revisar un diseño", "clases": [15, 16] }
+        { "prefijo": "vf-pru", "nombre": "Probar y revisar un diseño", "clases": [1, 5, 11, 12, 15, 16] }
       ]
     }
   }

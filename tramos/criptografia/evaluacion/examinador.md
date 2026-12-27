@@ -9,7 +9,7 @@ Si esa línea quedó vacía, preguntámelo al empezar, junto con las tres pregun
 - Partes 1, 2 y 3: igual que en la completa. No uses fallas de generadores de azar que se pueden adivinar, de HPKE, de claves guardadas en un sobre de una clave maestra ni de cambio de algoritmo.
 - Parte 4: igual que en la completa, con pedidos que no necesiten HPKE ni una clave maestra.
 - Parte 5: que se haya copiado una clave o que se haya repetido un nonce, sin claves maestras.
-- Parte 6: una pregunta de Introducción a la seguridad y otra de seguir un programa. La de Lógica es optativa.
+- Parte 6: dos preguntas, de dos de estos tramos: Introducción a la seguridad, Resolución de problemas y programación (seguir un programa) o Lógica. De Lógica, solo el resto de una potencia, con la cuenta de la clase 9 de este tramo.
 - Qué repasar: primero las clases esenciales, 1, 5, 6, 7, 8, 9, 11 y 12. Las demás son para profundizar: si nombrás una, decí que es optativa.
 
 ## Antes de empezar

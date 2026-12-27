@@ -1,5 +1,5 @@
 {
-  "original": "f84ba316902a",
+  "original": "e3daf8db9d81",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. A rowing club keeps its rota encrypted with AES-GCM, without associated data and always with the same key. Someone replaces today's file with last week's, whole, with its nonce and its tag. What happens when the club opens it?",
@@ -11,7 +11,7 @@
       "explicacion": "It opens. The tag checks that someone with the key encrypted those bytes and that they haven't changed. That's true: they're last week's, intact. The date wasn't part of the calculation, and copying a whole file doesn't need the key. As you saw in class 5, the fact that it opens doesn't say it's the latest one saved. Today you'll see what happens when the thing that's out of date is a counter."
     },
     "rep-2": {
-      "enunciado": "Fictional case. At a karting track this rule holds: “if two cars carry the same number, there was a mistake in the entry sheet”. Today no two cars had the same number. What can be concluded about the entry sheet?",
+      "enunciado": "A rule “if A happens, B happens” does not say what follows when A does not happen. For example, “if it rains, the match is called off” does not guarantee that it is played when there is no rain. Fictional case. At a karting track this rule holds: “if two cars carry the same number, there was a mistake in the entry sheet”. Today no two cars had the same number. What can be concluded about the entry sheet?",
       "opciones": [
         "That it had no mistakes today, because no number was repeated",
         "That it had a different mistake, which hasn't shown up yet",
