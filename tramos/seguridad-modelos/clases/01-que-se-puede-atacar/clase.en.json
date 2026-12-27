@@ -1,0 +1,78 @@
+{
+  "original": "b7e3474d4cae",
+  "titulo": "What can be attacked in a model",
+  "saber_antes": [
+    "Explain that a model learns from examples, and tell memorising from generalising, as in How AI models work. The class recalls what training and weights are.",
+    "Say who attacks, what they want and which asset is at stake, as in Introduction to security and threat modeling.",
+    "You do not need to program or to have done another class in this stage."
+  ],
+  "entender": [
+    "Why protecting the computer a model runs on is not enough to protect the model.",
+    "Why what someone controls and what someone knows are written down separately.",
+    "What the model can fix and what the application around it has to solve."
+  ],
+  "construir": {
+    "que": "The threat model of three models of a fictional network of toy libraries: the path of one, three threats of your own, six situations analysed and two ruled out with a reason.",
+    "comprobar": "Find in the card the fact that supports each cell and compare your table with the eight situations solved at the end. Then change the fact that rules out a threat: the row has to come back. If it does not, that was not the reason."
+  },
+  "objetivos": [
+    "Draw the path of a model, from the data to what happens with the answer, and say who can touch each step.",
+    "Write a threat with its stage, what the attacker controls and knows, what it breaks and what harm it does.",
+    "Rule out a threat with a fact and say which change would bring it back.",
+    "Separate what is fixed in the model from what the application around it solves."
+  ],
+  "bibliografia": {
+    "aesia-guia11": {
+      "para_que": "In Spanish. §2.2, with the types of threat to an AI system and the phase in which each one happens. It is read in part 1 of the practice."
+    },
+    "nist-ataques-ia": {
+      "para_que": "In English. §§2.1.2 to 2.1.4 give the attacker’s objectives, capabilities and knowledge; they are read in part 1. The class also uses the two stages in §2.1.1 and the fourth objective in §3.1.2."
+    },
+    "owasp-exchange-uso": {
+      "para_que": "In English. §2.0 organises the threats that come in through use, to add rows to your table."
+    },
+    "owasp-exchange-desarrollo": {
+      "para_que": "In English. §3.0 does the same with what can be tampered with before use: data, model and suppliers."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "It runs on a computer with a password (7 min)",
+      "texto": "Fictional case. A network of toy libraries uses a model that sorts the messages from its page into “legitimate” and “junk”. Every month it is trained again with messages gathered by the branches, and its file is kept in a shared folder. Someone at the network says: “It runs on a computer with a password, so nobody can attack it”. Do you agree? In which places could someone change what the model answers? What would happen to the network in each case? What would you look at to find out whether one of those places is not a problem? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "The path of a model (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Where was it tampered with? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What the attacker controls and what they know (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Two different columns (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What breaks, what is ruled out and who fixes it (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Does it stay or go? (5 min)"
+    },
+    "practica": {
+      "titulo": "Three models for the network of toy libraries (160 min)"
+    },
+    "error": {
+      "titulo": "The report for Nélida (18 min)",
+      "pista": "For each statement, ask yourself whether it is about what someone knows or what they control, and whether the change it proposes touches the model or what surrounds it."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

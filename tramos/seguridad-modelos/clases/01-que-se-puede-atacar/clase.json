@@ -1,0 +1,138 @@
+{
+  "id": "seguridad-modelos/01",
+  "titulo": "Qué se puede atacar en un modelo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Explicar que un modelo aprende de ejemplos, y distinguir memorizar de generalizar, como en Cómo funcionan los modelos de IA. La clase recuerda qué son el entrenamiento y los pesos.",
+    "Decir quién ataca, qué quiere y qué activo está en juego, como en Introducción a la seguridad y modelado de amenazas.",
+    "No hace falta programar ni haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué cuidar la computadora donde corre un modelo no alcanza para cuidar el modelo.",
+    "Por qué lo que alguien controla y lo que alguien sabe se anotan por separado.",
+    "Qué puede arreglar el modelo y qué tiene que resolver la aplicación que lo rodea."
+  ],
+  "construir": {
+    "que": "El modelo de amenazas de tres modelos de una red ficticia de ludotecas: el recorrido de uno, tres amenazas propias, seis situaciones analizadas y dos descartadas con motivo.",
+    "comprobar": "Buscá en la ficha el dato que sostiene cada celda y compará tu tabla con las ocho situaciones resueltas al final. Después, cambiá el dato que descarta una amenaza: la fila tiene que volver. Si no vuelve, el motivo no era ese."
+  },
+  "objetivos": [
+    "Dibujar el recorrido de un modelo, desde los datos hasta lo que pasa con la respuesta, y decir quién puede tocar cada paso.",
+    "Escribir una amenaza con su etapa, qué controla y qué sabe quien ataca, qué rompe y qué daño causa.",
+    "Descartar una amenaza con un dato y decir qué cambio la haría volver.",
+    "Separar lo que se arregla en el modelo de lo que resuelve la aplicación que lo rodea."
+  ],
+  "minutos": 270,
+  "bibliografia": [
+    {
+      "ref": "aesia-guia11",
+      "grupo": "base",
+      "para_que": "En español. El §2.2, con los tipos de amenaza a un sistema de IA y en qué fase ocurre cada uno. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "nist-ataques-ia",
+      "grupo": "base",
+      "para_que": "En inglés. De los §§2.1.2 a 2.1.4 salen los objetivos, las capacidades y lo que sabe quien ataca; se leen en la parte 1. La clase usa también las dos etapas del §2.1.1 y el cuarto objetivo del §3.1.2."
+    },
+    {
+      "ref": "owasp-exchange-uso",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §2.0 ordena las amenazas que llegan por el uso, para sumar filas a tu tabla."
+    },
+    {
+      "ref": "owasp-exchange-desarrollo",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §3.0 hace lo mismo con lo que se puede tocar antes del uso: datos, modelo y proveedores."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Corre en una computadora con clave (7 min)",
+      "texto": "Caso ficticio. Una red de ludotecas usa un modelo que separa los mensajes de su página en «legítimo» y «basura». Cada mes se entrena de nuevo con mensajes que juntan las sedes, y su archivo queda en una carpeta compartida. Alguien de la red dice: «Corre en una computadora con clave, así que nadie lo puede atacar». ¿Estás de acuerdo? ¿En qué lugares podría alguien cambiar lo que contesta el modelo? ¿Qué le pasaría a la red en cada caso? ¿Qué mirarías para saber si alguno de esos lugares no es un problema? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "El recorrido de un modelo (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Dónde se tocó? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué controla y qué sabe quien ataca (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Dos columnas distintas (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Qué se rompe, qué se descarta y quién lo arregla (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Se queda o se va? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "titulo": "Tres modelos para la red de ludotecas (160 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El informe para Nélida (18 min)",
+      "pista": "Para cada afirmación, preguntate si habla de lo que alguien sabe o de lo que controla, y si el cambio que propone toca el modelo o lo que lo rodea."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

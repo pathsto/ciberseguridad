@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un correo barrial usa un modelo que lee códigos postales escritos a mano. Cada noche guarda los sobres del día, con lo que contestó el propio modelo como etiqueta, y lo entrena de nuevo. Alguien manda cien sobres con un «7» dibujado para que se lea «1». ¿Qué puede pasar con los sobres de los demás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, porque esos sobres entraron por el uso y no por el entrenamiento",
+        "Que se lean peor, porque esos sobres pasan a ser ejemplos",
+        "Nada, porque quien los mandó no puede elegir la etiqueta"
+      ],
+      "correcta": 1,
+      "explicacion": "Pueden leerse peor. Lo que entra por el uso termina en el entrenamiento, porque el programa lo guarda. El error más probable es el primero: aplicar de memoria que un modelo no aprende por usarse, sin mirar qué hace este programa. El tercero ve algo cierto, que la etiqueta la pone el modelo, pero justamente la pone mal si el dibujo lo engaña."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un modelo separa pedidos de una cocina. Alguien manda pedidos armados para que tarde cuarenta segundos en cada uno. Las respuestas salen todas bien, pero la cocina recibe los pedidos de los demás una hora tarde. ¿Qué se rompe y dónde conviene cortar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que acierte; en los datos, sumando pedidos de ese tipo",
+        "Que funcione; en los permisos de la carpeta del modelo",
+        "Que funcione; alrededor, con un tope de tiempo por pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "Que funcione: las respuestas son buenas y llegan tarde. Se corta alrededor, con un tope. La primera se equivoca en lo que se rompe: no hay ninguna respuesta mala que corregir. La segunda acierta en eso, pero cuida el archivo, y nadie lo tocó: los pedidos entraron por el uso."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un modelo que completa palabras se entrenó solo con un diccionario antiguo, de dominio público. Alguien logra que repita una definición entera. Lo anotan como «filtración de datos de entrenamiento». ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarla: el modelo repitió sus datos, y eso ya es un daño",
+        "Descartarla, porque una definición es un texto muy corto",
+        "Descartarla: repitió algo que cualquiera ya puede leer"
+      ],
+      "correcta": 2,
+      "explicacion": "Descartarla porque no hay nada privado que perder. El modelo sí memorizó, y eso vale la pena anotarlo: si mañana se entrena con cartas de lectores, la fila vuelve. El primer error mira el mecanismo y no el daño. El segundo usa el largo, que no decide: un teléfono es más corto y sí importa."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un modelo de una inmobiliaria memorizó el documento de un cliente. El programa ahora tapa los números antes de mostrarlos, y el archivo del modelo se comparte con otras tres oficinas. ¿Qué queda sin resolver?",
+      "tipo": "opcion",
+      "opciones": [
+        "El dato sigue en el modelo, y las oficinas reciben el archivo",
+        "Nada, si la prueba con ese documento muestra los números tapados",
+        "Que el programa tape también los números en las otras oficinas, y con eso alcanza"
+      ],
+      "correcta": 0,
+      "explicacion": "El dato sigue en los pesos. Tapar está alrededor: cambia lo que se ve en ese programa, no lo que el archivo contiene. La segunda prueba la pantalla, no el modelo. La tercera mejora algo y deja lo mismo: quien tiene el archivo puede usarlo sin ese programa. Hay que sacar el dato de los ejemplos y entrenar de nuevo."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. El modelo de un vivero se guarda en una carpeta con su hash al lado. Las veinte personas del vivero pueden escribir en esa carpeta. Antes de cargarlo, el programa compara los dos. ¿Qué amenaza a ese archivo sigue en pie?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguna en la etapa de guardado, porque un archivo cambiado no coincide",
+        "Que alguien cambie el archivo y también el hash",
+        "Que alguien cambie un solo peso, porque el hash casi no cambia"
+      ],
+      "correcta": 1,
+      "explicacion": "Que cambien los dos juntos, como en Criptografía aplicada. El hash sirve si se consigue por otro camino. El error más probable es el primero: pensar en quien cambia solo el archivo. La tercera no: con un solo peso distinto, el hash sale completamente distinto."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un refugio de perros usa un modelo que dice, por la foto, si un perro perdido ya está en el refugio. La ficha está completa. Datos: fotos que sacó el refugio, sin datos de nadie; se entrenó una vez. Archivo: solo lo puede leer y cambiar la veterinaria. Uso: cualquiera sube fotos en la página, las veces que quiera, y ve «está» o «no está». Después: si dice «está», la página muestra el nombre y el teléfono de quien lo llevó. Escribí la amenaza más importante como una fila completa (etapa, qué controla, qué sabe, qué se rompe, daño y quién o qué lo corrige), un descarte con su dato y el cambio que lo haría volver.",
+      "respuesta_modelo": "Fila: alguien sube fotos de perros, propias o de internet, hasta que alguna da «está». Etapa: uso. Controla las fotos y cuántas manda. No sabe nada del modelo; ve «está» o «no está». Si el perro no es ese, primero se rompe que acierte, y la página, que rodea al modelo, muestra el teléfono de una persona. Lo corrige quien mantiene la página: que no muestre el teléfono y que el refugio haga de intermediario. Descarte: enseñarle mal con fotos raras. Se entrenó una vez, con fotos del refugio, y las que se suben no se suman. Volvería si empezaran a guardarlas para entrenar.",
+      "explicacion": "Lo que más se escapa es que el teléfono no sale del modelo: no está en sus datos. Lo muestra la página después de una respuesta. Por eso entrenar de nuevo no alcanza. También vale anotar «que guarde lo privado» si explicás que lo privado se muestra alrededor del modelo. Otra fila sirve si sale de la ficha, y otro descarte también, como que alguien de afuera cambie el archivo."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un modelo acierta todos los ejemplos con los que se entrenó y falla la mitad de otros muy parecidos que nunca vio. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que memorizó buena parte de sus ejemplos y generaliza mal",
+        "Que aprendió bien, y los casos nuevos están mal elegidos",
+        "Que le faltó tiempo de entrenamiento con esos ejemplos"
+      ],
+      "correcta": 0,
+      "explicacion": "Que memorizó y generaliza mal, como en Cómo funcionan los modelos de IA. Acertar lo ya visto no muestra que aprendió algo que sirva para otros casos. La segunda culpa a los casos nuevos sin ninguna prueba. La tercera iría al revés: con los ejemplos vistos ya no falla. Hoy importa por otro motivo: lo que un modelo memoriza también se le puede sacar."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una panadería publica un programa y su hash en la misma página. Alguien que logra cambiar esa página reemplaza el programa. ¿Qué muestra que el hash coincida?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el programa es el que hizo la panadería",
+        "Que el programa y el hash de la página se corresponden",
+        "Que nadie cambió la página desde que se publicó"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que uno corresponde al otro. Como en Criptografía aplicada, quien puede cambiar el programa también puede cambiar el hash que está al lado. Las otras dos piden algo más: un hash conseguido por otro camino o una firma. Hoy va a volver con el archivo de un modelo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una pileta de barrio anota sus riesgos. Alguien escribe: «Nos puede atacar un hacker». ¿Qué le falta para servir?",
+      "tipo": "opcion",
+      "opciones": [
+        "El nombre del programa que usaría para entrar",
+        "Una estimación de cuántos ataques hubo en otras piletas",
+        "Qué quiere, qué activo está en juego y qué puede tocar"
+      ],
+      "correcta": 2,
+      "explicacion": "Qué quiere, qué está en juego y qué puede tocar, como en Introducción a la seguridad. Sin eso no se sabe qué cuidar. El programa puede cambiar y la amenaza seguir igual. Cuántos ataques hubo ayuda a ordenar, pero antes hay que saber de qué se habla. Hoy vas a escribir lo mismo para un modelo."
+    }
+  ]
+}
