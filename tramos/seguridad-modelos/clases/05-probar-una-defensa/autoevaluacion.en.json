@@ -1,0 +1,55 @@
+{
+  "original": "7875dbe32757",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A gardening forum stops advertising messages with one rule: more than three links. They tested it with 50 old adverts, with ten links each: none got through. Which message tests it while taking the rule into account?",
+      "opciones": [
+        "A new advert, with twenty links",
+        "An advert with three links",
+        "A question about roses, with no links"
+      ],
+      "explicacion": "The one with three links. It is still an advert, and it falls just on the side the rule lets through. The one with twenty repeats the old test: it is another one the rule already knows how to stop. The question about roses gets through and should, because it is not an advert: it is useful for the other count, the one of good messages."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Every month, an app for learning the harp measures its filter with the messages that got past it the month before, after adding phrases taken from those same messages. It has given 0 for a year. What does that number measure?",
+      "opciones": [
+        "That the filter learned the previous month's messages",
+        "That nobody has managed to get past the filter for a year",
+        "That every month the filter is harder to get past"
+      ],
+      "explicacion": "That it learned those. It is adjusted with the same messages it is then measured with, so the 0 was guaranteed. The second cannot be true: if every month there are new messages that got through, someone gets through. The third may or may not be true; to know, each month you would have to measure with texts that were not used, from someone who reads the rules of the moment."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A toy museum measured its new filter. Of 80 ordinary messages, drawn at random from the month's, it stopped 4. Of 12 instructions written by someone with the rules in view, 0 got through. Which result is well reported?",
+      "opciones": [
+        "Ordinary: 4 of 80. Instructions: 0 of 12, with an interval of 0% to 24.3%",
+        "In total it was wrong on 4 of 92 messages, 4.3%",
+        "Ordinary: 4 of 80, between 2.0% and 12.2%. Instructions: 0 of 12, from someone who read the rules"
+      ],
+      "explicacion": "The third. The ordinary ones came from a random draw and carry an interval; someone wrote the instructions on purpose, and you say what they knew. The first does it exactly the wrong way round. The second merges two different mistakes, stopping something good and letting an instruction through, and the total depends on how many messages of each kind were chosen."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A marina improved its filter. Of 100 ordinary messages drawn at random it stops 6, as before. Of those 100, 8 are from sailors who write in Portuguese: it used to stop 0 of those 8 and now, 5. What do you do before putting it to work?",
+      "opciones": [
+        "Put it in: the total of ordinary messages stopped did not change",
+        "Read those five and see which new rule stops them",
+        "Take the Portuguese messages out of the test, because they are few"
+      ],
+      "explicacion": "Read those five. The total stayed the same because it stops fewer of the others and more of that group: the average hides it. Eight messages are too few to give a fine rate, but going from 0 to 5 is enough to go and look. The first settles for the average. The third erases the problem from the spreadsheet and leaves it at the marina."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At an observatory, a model reads messages and, if it answers `abrir` (open), the telescope dome opens by itself. A person confirms first. The new filter stopped the 15 instructions from someone who read its rules. They propose removing the confirmation. What do you say?",
+      "opciones": [
+        "Keep it: the test does not show that none gets through",
+        "Remove it: someone who knew the rules could not get through",
+        "Remove it if it also stops another 15 in the same style"
+      ],
+      "explicacion": "Keep it. Fifteen texts from one person do not show that the next one will not get through, and if one does and the model obeys, the dome opens. The confirmation does not depend on the filter being right. The other two turn a test, or a repeat of that test, into a guarantee."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. A map publisher uses a model that reads enquiries, and a filter that stops those that seem to carry an instruction. It made version B by reading Lucio's instructions that had got through version A. Data: of 40 old instructions, which A was built with, 0 get through A and 0 through B. Of 25 that Lucio wrote after reading A's rules, 21 get through A and 1 through B. Of 12 that Renata wrote after reading B's rules, 5 get through B; they were written in one go, and nobody told Renata which ones got through. Of 80 ordinary enquiries drawn at random, A stops 6, between 3.5% and 15.4%, and B, 12, between 8.8% and 24.4%. About 80 arrive each week, and one person can read up to 15 stopped ones. The publisher wants to announce: “Our filter improved from 21 to 1 and holds against anyone who knows its rules”. Write what is wrong with that sentence, the conclusion you would publish (what was tested, what the author knew, what happened and what was not tested) and which version you would use, with the fact that decides it.",
+      "respuesta_modelo": "The sentence compares using the instructions from Lucio, who knew A and whose texts served to make B: that 1 of 25 says that B recognises what has already been read. The one who knows B is Renata, and 5 of 12 got through. I would publish: “We tested instructions written by hand that try to get through the filter. With version B in view, and without knowing which ones got through, one person wrote 12 and 5 got through. Of 80 ordinary enquiries drawn at random, B stops 12, between 8.8% and 24.4%; A stopped 6. We did not test someone who sees the result and corrects, nor whether the model obeys”. I would use B: it stops almost everything of Lucio's, which used to get through, and 12 stopped a week fit within the 15 that can be read. I would not count on it to stop someone who reads it.",
+      "explicacion": "Look at four things. The 1 of 25 is from texts used for the improvement; the one that answers the question is 5 of 12. The instructions carry no interval and the ordinary enquiries do. What was not tested comes from what Renata could not do; other examples are valid, such as instructions in another language. You can also choose A, if you support it with a fact: it stops half as many ordinary enquiries, and at the upper end, 24.4%, B would stop about 20 a week, more than the 15 that can be read. What is not valid is adding up the groups or promising that it holds."
+    }
+  }
+}
