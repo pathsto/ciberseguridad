@@ -1,5 +1,5 @@
 ---
-original: 4283911e2927
+original: 60f717699871
 ---
 
 # Computer Architecture and Operating Systems assessment
@@ -24,7 +24,7 @@ It covers classes 1 to 16.
 
 - **The project:** a server set up with scripts, with its verification report. Validate it with the prompt in [`validar-proyecto.en.md`](validar-proyecto.en.md), which you paste into your assistant, or with the short checklist on that same page. Then you decide whether it is done. It is not part of the rule.
 - **The final assessment, without help:** diagnosing and repairing a system that does not work, explaining a decision, predicting the effect of a change and checking it. Those are the cases in this kit, on paper. On an offline virtual machine of your own, the [rehearsal in class 16](../clases/16-repaso-integrador/practica.en.md) breaks your server at random and brings questions from other stages. You mark yourself with the [checklist](lista.md).
-- **The challenges:** problems with no steps or hints, for practice. The plan has three and none have been published yet. You will validate them yourself too. They do not hold back “passed for you” or anything that comes next.
+- **The challenges:** the stage has three. They are on the site and are optional. They do not hold back “passed for you” or anything that comes next.
 
 ## The criteria
 

@@ -20,7 +20,7 @@ Cubre las clases 1 a 16.
 
 - **El proyecto:** un servidor montado con scripts, con su informe de verificación. Validalo con el prompt de [`validar-proyecto.md`](validar-proyecto.md), que le pegás a tu asistente, o con la lista corta de esa misma página. Después decidís vos si está. No entra en la regla.
 - **La evaluación final, sin ayuda:** diagnosticar y reparar un sistema que no funciona, explicar una decisión, predecir el efecto de un cambio y comprobarlo. Son los casos de este kit, en papel. En una máquina virtual propia y sin conexión, el [ensayo de la clase 16](../clases/16-repaso-integrador/practica.md) rompe tu servidor al azar y trae preguntas de otros tramos. Te corregís con la [lista](lista.md).
-- **Los desafíos:** problemas sin pasos ni pistas, para practicar. El plan prevé tres y todavía no hay ninguno publicado. También los vas a validar vos. No frenan «aprobado para vos» ni lo que sigue.
+- **Los desafíos:** el tramo tiene tres. Están en el sitio y son optativos. No frenan «aprobado para vos» ni nada de lo que sigue.
 
 ## Los criterios
 

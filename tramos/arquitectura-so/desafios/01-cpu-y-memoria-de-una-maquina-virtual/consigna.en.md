@@ -1,19 +1,14 @@
 ---
-original: bf981bc7d9b8
+original: 143bfac926ed
 ---
 
-# Challenge 1 · Explain how the virtual machine uses the CPU and memory
+A short program runs inside a virtual machine. You follow it from the instruction to real memory, find out why the cache barely helps it, fix that, and decide how much CPU and memory to give the machine.
 
-It covers classes 1 to 3 and can be solved with what you have seen up to class 3.
+**If you did only the essential classes, there is a shorter version.** Part 1 uses class 1, and parts 3 and 4 use class 2. They are to go deeper: you can skip them. Do parts 2 and 5. Part 2 does not need the trace: each access gives its address.
 
-**If you did only the essential classes, there is a shorter version.** Part 1 uses class 1, and parts 3 and 4 use class 2. They are to go deeper: you can skip them. Do parts 2 and 5. Part 2 does not need the trace: each access gives its address. Validate with “essential”.
-
-A short program runs inside a virtual machine. You follow it from the instruction to real memory, find out why the cache barely helps it, fix that, and decide how much CPU and memory to give the machine. Then you validate your work with an agent or with the solution for comparison. You do not have to wait for anyone.
-
-- **Allowed help: your classes.** You can reread classes 1 to 3. The assistant only comes in to validate.
+- **Allowed help: your classes.** You can reread classes 1 to 3. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. You do not need a virtual machine and there is nothing to install.
-- **How long it takes.** Between an hour and a half and two hours. This is an estimate: we have not measured it yet. You can stop after any part and there is no limit on attempts.
-- **It does not block anything.** You can go on to class 4 or to another stage even if you have not finished it.
+- **At your own pace.** You can stop between one part and the next, and there is no limit on attempts.
 
 ## The case
 
@@ -86,42 +81,39 @@ These are the rules here: the VirtualBox manual asks you not to assign a virtual
 - With your choice, what will `nproc` and the total in `free -m` show inside Cumbre?
 - Who executes the program's ADD? And what happens when Cumbre's Debian writes to its disk? One or two sentences for each.
 
-## What you have to achieve
-
-1. **Your trace follows the CPU.** All the rows are there, in order, with the accumulator, the memory and each branch.
-2. **Your addresses reach real memory.** They go through both tables, and you say who steps in on each access and why.
-3. **Your cache count is exact.** So is the prediction for 50 numbers, with its reason.
-4. **Your fix works and you know why.** The misses stop growing, the total is still right and the other two suggestions are answered.
-5. **Your split comes from the calculations.** It follows the rules, lets the host work, and you explain what is seen and who executes what inside.
-
 ## What you hand in
 
 A single text with the five parts numbered. Tables can be written as one row per line with commas: `00, 901, 40, , 01`.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has the full tables, which addresses work and how to decide whether your split is good enough.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished.**
-2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your five parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific detail from your work. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** It follows the same order as the assignment, and each part says what its objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **A row of the trace:** use the instruction table from class 1 and the row above it.
+   - **A real address:** use both tables. The offset has to be the same in the three numbers.
+   - **A hit or a miss:** look for the last earlier access to that line. It is a hit only if it was to the same real address.
+   - **Your split:** add it up. The two virtual machines plus the 5 GB do not go over 12.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can get a calculation wrong, skip an access or approve too much. Do not believe it without looking:
+It is complete when **all five objectives are “achieved”** and you have checked one fact for each. In the essential version, only objectives 2 and 5 count. You decide.
 
-- **A row of the trace:** check it with the instruction table from class 1 and the row above it.
-- **A real address:** check it with both tables. The offset has to be the same in the three numbers.
-- **A hit or a miss:** check it by looking for the last earlier access to that line. It is a hit only if it was to the same real address.
-- **Your split:** check it by adding. The two virtual machines plus the 5 GB do not go over 12.
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
+
+- **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
+- **When it asks for your work,** paste all five parts in a single message, without personal data. In the essential version, only 2 and 5.
+- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can get a calculation wrong, skip an access or call something achieved when it is not. Do not believe it without looking:
+
+- Ask it for the row, the access number or the calculation it used to decide. Do that when it says “achieved” too.
+- Check that fact yourself, as in step 3 above.
 - If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
-
-### Without an agent
-
-Use [`comparar.en.md`](comparar.en.md). It has the full tables, which addresses work and how to decide whether your split is good enough. That is enough to complete the challenge. It contains the solution, so open it once your work is finished.
-
-## When it is complete
-
-You decide. It is complete when **all five objectives are “achieved”** and, for each one, you have the specific detail that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
 ## If you get stuck
 
@@ -130,6 +122,6 @@ You decide. It is complete when **all five objectives are “achieved”** and, 
 - **Your number of accesses does not add up.** ADD, STA and LDA make two: fetching the instruction and using the data. Go back to [reading 1 of class 2](../../clases/02-cache-y-memoria-virtual/lectura-1.en.md).
 - **You cannot see what grows with 50 numbers.** Compare your first round with the second: the misses in the second one are the ones that repeat.
 - **You do not know how much memory to assign.** Start with what the host cannot give up. Go back to [reading 3 of class 3](../../clases/03-maquina-virtual-propia/lectura-3.en.md).
-- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open `comparar.en.md` and read only the part where you got stuck.
+- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open “Compare your solution” and read only the part where you got stuck.
 
 > **Source:** the case, the program and the tables are our own. The machine and its instructions are adapted from Wikipedia contributors, [Little Man Computer](https://en.wikipedia.org/w/index.php?title=Little_Man_Computer&oldid=1390085751), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: summary and program of our own. The rules for assigning resources come from the VirtualBox manual, by Oracle: [“Creating a New Virtual Machine”](https://www.virtualbox.org/manual/topics/create-vm.html) and [“Processor Tab”](https://www.virtualbox.org/manual/topics/BasicConcepts.html). The minimums, from the [Debian installation guide](https://www.debian.org/releases/stable/amd64/ch03s04.en.html), §3.4. Both are only linked. That a model can present something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2.

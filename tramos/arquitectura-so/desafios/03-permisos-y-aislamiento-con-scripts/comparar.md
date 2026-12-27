@@ -1,8 +1,6 @@
-# Para comparar · Controlar los permisos y el aislamiento de archivos con scripts de Bash y PowerShell
+Cada parte trae la solución de esa parte: podés leer una y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
-**Abrilo con tu trabajo terminado.** Cada parte trae la solución de esa parte.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+**Si hiciste la versión esencial,** te alcanza con las partes 1, 2 y 4.
 
 ## 1. Quién puede qué
 
@@ -72,7 +70,13 @@ exit 0
 
 `bombo.txt` no va: 664 le da la `w` al grupo, no a las demás.
 
-**Si tu script es distinto,** vale si da esto en los cinco casos y en tres más: una carpeta que está ella misma en 777, una ruta con espacios y dos argumentos. Mirá dos cosas que se escapan. Con `find … | while read …`, el código que ves es el del `while`, y las variables que cambia el bucle se pierden al terminar. Con `-type f`, no ves las carpetas abiertas. Y en macOS, `find` no avisa si una carpeta tiene la `r` pero no la `x`: ahí este script puede dar 0 sin haber mirado adentro.
+**Si tu script es distinto,** vale si da esto en los cinco casos y en tres más:
+
+- **Una carpeta que está ella misma en 777:** también sale en una línea `abierto:`, y termina con 1.
+- **Una ruta con espacios:** da lo mismo que daría esa carpeta con otro nombre.
+- **Dos argumentos:** un mensaje en la salida de errores, y termina con 2.
+
+Mirá dos cosas que se escapan. Con `find … | while read …`, el código que ves es el del `while`, y las variables que cambia el bucle se pierden al terminar. Con `-type f`, no ves las carpetas abiertas. Y en macOS, `find` no avisa si una carpeta tiene la `r` pero no la `x`: ahí este script puede dar 0 sin haber mirado adentro.
 
 **El límite.** Un 0 dice que en ese momento ninguna otra cuenta tenía la `w` por la tercera clase. No dice nada de quién está en el grupo, de root ni de lo que cambie después. Y al revés, un archivo «abierto» puede no estar al alcance, si una carpeta de la ruta no da la `x`. Con uno alcanza.
 
@@ -124,7 +128,7 @@ La fila de `cuotas.txt` es un `Deny`: niega, no abre. La de `MURGA\fede` es de u
 
 **No lo ejecutamos.** Este script se siguió a mano con la documentación. Si lo corriste con `-File` y ves el warning y el código pero ningún objeto, no es una falla de tu script: el `exit` puede cortar la tabla antes de que aparezca. Correlo desde PowerShell abierto, como dice la consigna. Si aun así da otra cosa, creele a la corrida y fijate en qué línea se separan.
 
-**El objetivo 3 queda en «logrado»** si tu script da lo de la tabla, devuelve objetos y explicaste por qué no sale ninguna fila y por qué el código es 0.
+**El objetivo 3 queda en «logrado»** si tu script da lo de la tabla, termina también con 2 cuando el listado no tiene filas, devuelve objetos y explicaste por qué no sale ninguna fila y por qué el código es 0.
 
 ## 4. Cerrar y aislar
 
@@ -152,13 +156,13 @@ Montar todo `/srv/murga` con `:ro` y otra cuenta no cumple: el contenedor recibe
 
 **Lo que sigue compartiendo.** El **kernel** del servidor: el programa es un proceso más y sus llamadas al sistema las atiende el mismo kernel. Una falla de ese kernel puede romper la separación. También comparte la CPU y la memoria, sin tope si no se lo ponés, y los archivos que montaste. Una máquina virtual arranca su propio kernel, y la separa el hipervisor.
 
-**El objetivo 4 queda en «logrado»** si cerraste las tres cosas sin tocar otras, tu `docker run` cumple los tres puntos con su razón y nombraste el kernel.
+**El objetivo 4 queda en «logrado»** si cerraste las tres cosas sin tocar otras, tu `docker run` cumple los tres puntos con su razón, y dijiste que comparte el kernel y que una máquina virtual tiene el suyo.
 
 ## Cómo seguir
 
-- **Los cuatro objetivos en «logrado»:** el desafío está cumplido. Guardá tus scripts.
+- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 1, el 2 y el 4 en la esencial. Guardá tus scripts.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar un script, cerralo y volvé a escribirlo otro día para lo que está abierto al **grupo**.
-- **Si un agente te dijo otra cosa,** pedile el caso exacto y probalo en tu carpeta de prueba, o seguilo con esta página.
+- **Si un asistente te dijo otra cosa,** pedile el caso exacto y probalo en tu carpeta de prueba, o seguilo con esta página.
 
 Cuando termines, podés borrar la carpeta nueva que creaste para la prueba. Mirá antes que adentro no haya nada más.
 

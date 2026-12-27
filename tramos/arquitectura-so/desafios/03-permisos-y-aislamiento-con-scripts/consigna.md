@@ -1,15 +1,10 @@
-# Desafío 3 · Controlar los permisos y el aislamiento de archivos con scripts de Bash y PowerShell
+Dos scripts dicen que todo está bien y no miraron casi nada. Primero decidís en papel qué puede hacer cada cuenta. Después corregís los scripts, cerrás lo que quedó abierto y le das a un contenedor solo lo que necesita.
 
-Cubre las clases 8 a 12 y se resuelve con lo visto hasta la 12.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 3, la de PowerShell, usa la clase 12, para profundizar: podés saltearla. Hacé las otras tres.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 3, la de PowerShell, usa la clase 12, para profundizar: podés saltearla. Hacé las otras tres. Validá con «esencial».
-
-Dos scripts dicen que todo está bien y no miraron casi nada. Primero decidís en papel qué puede hacer cada cuenta. Después corregís los scripts, cerrás lo que quedó abierto y le das a un contenedor solo lo que necesita. Al final validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: documentación.** Valen las clases 8 a 12, `man` y las páginas que enlazan. El asistente entra recién para validar.
+- **Ayuda permitida: documentación.** Valen las clases 8 a 12, `man` y las páginas que enlazan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** Las partes 1 y 4, en papel. Las partes 2 y 3 son scripts. **Con un solo sistema alcanza, y también sin ninguno de los dos:** todo lo que hace falta para seguirlos a mano está acá.
-- **Cuánto lleva.** Entre dos horas y dos horas y media. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase 13 o con otro tramo aunque no lo hayas terminado.
+- **A tu ritmo.** Podés cortar entre una parte y otra, y no hay límite de intentos.
 
 ## El caso
 
@@ -189,40 +184,39 @@ Entregá:
   La imagen no dice con qué cuenta corre. Escribí un comando con el que el programa ande y que cumpla tres cosas: que no corra como root, que no pueda cambiar nada de `/srv/murga` y que **no reciba nada que no necesita**, ni siquiera para verlo. Justificá cada opción.
 - **Lo que no se aísla.** Alguien contesta: «Con ese comando es como tenerlo en otra máquina». ¿Qué sigue compartiendo ese contenedor con el servidor, y qué cambiaría con una máquina virtual?
 
-## Qué tenés que lograr
-
-1. **Decidís cada acceso con su regla.** Los diez casos están bien y cada uno nombra lo que lo decide.
-2. **Tu script de Bash cumple lo pedido.** Encuentra todo, no se confunde con los nombres y nunca dice que miró todo si no pudo.
-3. **Tu script de PowerShell cumple lo pedido.** Devuelve objetos, avisa lo que no sabe y sus códigos dicen la verdad.
-4. **Lo que cerrás y lo que montás es lo justo.** Tus comandos no tocan de más, el contenedor recibe solo lo que necesita y sabés qué sigue compartiendo.
-
 ## Qué entregás
 
 Un solo texto con las cuatro partes numeradas y los dos scripts completos, cada uno en su bloque.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae los diez accesos con su regla, una versión que cumple de cada script, lo que tienen que dar todos los casos y cómo comprobar un script distinto.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*, que conserva los scripts como están. **Hacelo cuando tengas tu trabajo terminado.**
-2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales. Si tus salidas muestran tu nombre de usuario, cambialo.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Va en el mismo orden que la consigna, y cada parte dice qué hace falta para que su objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **Un permiso:** contá los diez caracteres y elegí una sola clase.
+   - **Un script:** corré el caso en tu carpeta de prueba, o seguilo línea por línea.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede leer mal un permiso, decir que un script anda sin haberlo corrido o aprobar de más. No le creas sin mirar:
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan los objetivos 1, 2 y 4. Lo decidís vos.
 
-- **Un permiso** lo comprobás contando los diez caracteres y eligiendo una sola clase.
-- **Si dice que tu script falla,** pedile el caso exacto y probalo en tu carpeta de prueba, o seguilo línea por línea. Si dice que anda, fijate si lo corrió o si lo leyó.
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
+
+- **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje, sin datos personales. En la esencial, la 1, la 2 y la 4. Si tus salidas muestran tu nombre de usuario, cambialo.
+- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede leer mal un permiso, decir que un script anda sin haberlo corrido o dar por logrado algo que no lo está. No le creas sin mirar:
+
+- Pedile la fila, el caso o la línea de tu trabajo que usó para decidir. Hacelo también cuando diga «logrado».
+- **Si dice que tu script falla,** pedile el caso exacto. Si dice que anda, fijate si lo corrió o si lo leyó.
 - **No corras un comando que te dé sin leerlo antes.** Para este desafío no hace falta ninguno con `sudo` ni fuera de tu carpeta de prueba.
+- Comprobá ese dato vos, como en el paso 3 de arriba.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
-
-### Sin un agente
-
-Usá [`comparar.md`](comparar.md). Trae los diez accesos con su regla, una versión que cumple de cada script, lo que tienen que dar todos los casos y cómo comprobar un script distinto. Con eso podés cerrar el desafío. Contiene la solución, así que abrilo cuando tengas tu trabajo terminado.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
 ## Si te trabás
 
@@ -231,6 +225,6 @@ Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «lograd
 - **Tu script no ve todos los niveles.** En la práctica de la clase 11 usaste un comando que recorre una carpeta entera y elige por permisos. Mirá también con qué código termina si no pudo entrar en algún lado.
 - **El código te da siempre 0.** ¿De qué comando es el `$?` que estás guardando? Volvé a la [lectura 2 de la clase 11](../../clases/11-administracion-con-bash/lectura-2.md).
 - **PowerShell no devuelve nada y no avisa.** Seguí una fila por el pipeline, comando por comando. Volvé a la [lectura 2 de la clase 12](../../clases/12-administracion-con-powershell/lectura-2.md).
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la parte en la que te trabaste.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte en la que te trabaste.
 
 > **Fuente:** el caso, los scripts, la carpeta de prueba y el listado son propios. Que los permisos de un enlace simbólico no se usan en Linux sale de [symlink(7)](https://man7.org/linux/man-pages/man7/symlink.7.html), que solo se enlaza. Los nombres de los derechos y qué incluye cada uno, de [FileSystemRights](https://learn.microsoft.com/en-us/dotnet/api/system.security.accesscontrol.filesystemrights), y la lista de permisos, de [Get-Acl](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-acl); los operadores, de [about_Comparison_Operators](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators), y [ConvertFrom-Csv](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-csv); de Microsoft, en inglés, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: resumen con palabras propias. Las opciones de Docker, de [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) y [Running containers](https://docs.docker.com/engine/containers/run/), que solo se enlazan. Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2, en inglés.

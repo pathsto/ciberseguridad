@@ -1,0 +1,10 @@
+{
+  "original": "12b623411b5b",
+  "titulo": "Control file permissions and isolation with Bash and PowerShell scripts",
+  "objetivos": [
+    "1. Decide each access with its rule: the ten cases are right and each one names what decides it",
+    "2. Fix the Bash script: it finds everything, does not get confused by names and never says it checked everything if it could not",
+    "3. (to go deeper) Fix the PowerShell script: it returns objects, warns about what it does not know and its codes tell the truth",
+    "4. Close and mount just enough: your commands do not touch too much, the container receives only what it needs and you know what it still shares"
+  ]
+}
