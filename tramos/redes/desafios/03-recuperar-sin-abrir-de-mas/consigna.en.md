@@ -1,19 +1,14 @@
 ---
-original: 2a1b7a613b0b
+original: d5a658204ebd
 ---
 
-# Challenge 3 · Restore a network service without allowing extra traffic
+A service was moved and stopped opening. You get the configuration a machine received, the DNS answers, the router's rules and what the server presented. You look for all the faults, write the rules and the fixes, and predict what will be seen.
 
-It covers classes 10 to 14 and can be solved with what you have seen up to class 14.
+**If you did only the essential classes, there is a shorter version.** The DHCP fault and question 4a use class 10, to go deeper: you can skip them. Do everything else.
 
-**If you did only the essential classes, there is a shorter version.** The DHCP fault and question 4a use class 10, to go deeper: you can skip them. Do everything else. Validate with “essential”.
-
-A service was moved and stopped opening. You get the configuration a machine received, the DNS answers, the router's rules and what the server presented. You look for all the faults, write the rules and the fixes, and predict what will be seen. You validate it with an agent or with the page for comparison. You do not have to wait for anyone.
-
-- **Allowed help: documentation.** Classes 1 to 14, the command manuals and a calculator are fine. The assistant only comes in to validate.
+- **Allowed help: documentation.** Classes 1 to 14, the command manuals and a calculator are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. Everything you need is on this page: there is nothing to install, no terminal to open and no account to have.
-- **How long it takes.** Between an hour and a half and two hours. This is an estimate: we have not measured it yet. You can stop between one part and the next, and there is no limit on attempts.
-- **It does not block anything.** You can go on to class 15 or to another stage even if you have not finished it.
+- **At your own pace.** You can stop between one part and the next, and there is no limit on attempts.
 
 ## The case
 
@@ -145,44 +140,41 @@ There is **more than one fault**, and some hide others. Also, today's rules **al
    - **d.** The same at 11:30, still without touching anything else. What does it see, and why?
    - **e.** With everything fixed, write the tests you would do: one for each permission in the table, counting IPv4 and IPv6 separately, and at least one over IPv6 that has to fail. For each one, from which machine and what you expect. For the one that has to fail, which other test shows that it fails because of the filter and not for some other reason.
 
-## What you have to achieve
-
-1. **I find all the faults and the extra permission,** each with its fact and how far the request gets.
-2. **My rules let through everything that is intended and nothing else,** over IPv4 and over IPv6.
-3. **I fix the other causes where they are,** without turning off any check, and I answer the three suggestions with what they really do.
-4. **I predict with the tables and the times,** and my tests show that what is allowed works and the rest does not.
-
 ## What you hand in
 
 A single text with the four parts. The rules go in the `nft` syntax from the classes. A typo does not matter if it is clear which packet each rule accepts. For the rest it is enough to say what changes.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has the faults, a set of rules that works, sixteen packets to test yours with, and what is seen at each moment.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished.**
-2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste yours, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste the four parts again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** It follows the same order as the assignment, and each part says what its objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **A rule:** read the chain from top to bottom with a specific packet. If none matches, the policy decides.
+   - **A time:** add up the seconds.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can misread a hexadecimal number, skip a rule or approve too much. Do not believe it without looking:
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version all four count, without the DHCP fault or question 4a. You decide.
+
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
+
+- **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
+- **When it asks for your work,** paste all four parts in a single message. In the essential version all four go in, without what you skipped.
+- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can misread a hexadecimal number, skip a rule or call something achieved when it is not. Do not believe it without looking:
 
 - Ask it for a specific packet and which rule decides it. Do that when it says “achieved” too.
-- You check **a rule** by reading the chain from top to bottom with that packet. If none matches, the policy decides.
-- You check **a time** by adding up the seconds.
-- If it does not match what the agent said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
-
-### Without an agent
-
-Use [`comparar.en.md`](comparar.en.md). It has the faults, a set of rules that works, sixteen packets to test yours with, and what is seen at each moment. It is enough to complete the challenge. It contains the solution, so open it once your work is finished.
+- Check that fact yourself, as in step 3 above.
+- If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
 ### On your virtual machine, if you like
 
 This is optional. The class 14 lab sets up a network with a router of your own, where you can load a chain like this one and try the packets. You do not need it to complete the challenge.
-
-## When it is complete
-
-You decide. It is complete when **all four objectives are “achieved”** and you have checked one fact for each. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
 
 ## If you get stuck
 
@@ -191,6 +183,6 @@ You decide. It is complete when **all four objectives are “achieved”** and y
 - **You do not know what a 503 tells you.** Look at everything that had to work for it to arrive. Go back to [reading 3 of class 12](../../clases/12-http-sobre-una-conexion/lectura-3.en.md).
 - **You do not know which certificate check failed.** Do all three, one by one. Go back to [reading 2 of class 13](../../clases/13-tls-aceptar-o-rechazar/lectura-2.en.md).
 - **You do not know whether a rule opens too much.** Make up a packet that is not in the table of what is intended and run it through the chain, over IPv4 and over IPv6. Go back to [reading 2](../../clases/14-nat-y-filtrado-con-estado/lectura-2.en.md) and [reading 3 of class 14](../../clases/14-nat-y-filtrado-con-estado/lectura-3.en.md).
-- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open `comparar.en.md` and read only the part you are on.
+- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open “Compare your solution” and read only the part you are on.
 
 > **Source:** the case, the outputs and the rules are our own. The DHCP options, from §§3.3, 3.5, 3.8, 9.2, 9.6 and 9.7 of [RFC 2132](https://www.rfc-editor.org/rfc/rfc2132.html); when it is renewed, from §4.4.5 of [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html). The 503, from §15.6.4 of [RFC 9110](https://www.rfc-editor.org/rfc/rfc9110.html). `--resolve` and the exit codes, from [curl(1)](https://curl.se/docs/manpage.html). The chains and the families, from [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html). That a model can present something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2. All of it is linked only.

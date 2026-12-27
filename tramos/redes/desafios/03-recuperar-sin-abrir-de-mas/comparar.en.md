@@ -1,12 +1,10 @@
 ---
-original: 612a98a5b473
+original: 893be110d118
 ---
 
-# For comparison · Restore a network service without allowing extra traffic
+It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
-**Open it once your work is finished.** It contains the solution. It follows the same order as the challenge: you can read one part and fix yours before going on to the next.
-
-It is for validating yourself without an agent. Also for reviewing what one told you.
+**If you did the essential version,** fault A, its fix and prediction a do not count. Each objective is “achieved” with the rest.
 
 ## 1. The faults
 
@@ -106,12 +104,12 @@ Number 16 gets through thanks to `related`. On this network, today, you will har
 
 The control shows that a program is listening and that `horno` answers over IPv6. So the silence from `tienda` comes from `r1`. Seeing on both interfaces of `r1` that the SYN goes in and does not come out is fine too. IPv4 and IPv6 have to be tested separately: if one of them works, the browser does not show that the other one fails.
 
-**Objective 4 is “achieved”** with the two times exact, c and d with who answers and why, and the tests with their control.
+**Objective 4 is “achieved”** with the two times exact, c and d with who answers and why, and the tests: one for each permission, from `tienda`, with IPv4 and IPv6 separately, and one over IPv6 that fails, with its control.
 
 ## 5. What to do next
 
-- **All four objectives “achieved”:** the challenge is complete. Keep your work.
+- **The objectives of your version “achieved”:** the challenge is complete. That is all four in both versions; in the essential one, without the DHCP parts. Keep your work.
 - **One of them “not yet”:** fix that part and compare it again. If you had to copy the solution, close it and write it again another day, without looking.
-- **If an agent told you something else,** ask it for the specific packet and run it through the chain yourself.
+- **If an assistant told you something else,** ask it for the specific packet and run it through the chain yourself.
 
 > **Source:** the case, the rules, the packets and the calculations are our own; a standalone program ran the packets through today's chain and through the one on this page. It was not loaded on any router. T1, from §4.4.5 of [RFC 2131](https://www.rfc-editor.org/rfc/rfc2131.html); that the client compares the name it asked for with the ones in the certificate, from §6 of [RFC 9525](https://www.rfc-editor.org/rfc/rfc9525.html); the notices IPv6 needs, from §4.3.1 of [RFC 4890](https://www.rfc-editor.org/rfc/rfc4890.html). Linked only.

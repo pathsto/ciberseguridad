@@ -1,0 +1,10 @@
+{
+  "original": "d2de6aa0da7b",
+  "titulo": "Restore a network service without allowing extra traffic",
+  "objetivos": [
+    "1. Find all the faults and the extra permission, each with its fact and how far the request gets",
+    "2. Write rules that let through everything that is intended and nothing else, over IPv4 and over IPv6",
+    "3. Fix the other causes where they are, without turning off any check, and answer the three suggestions with what they really do",
+    "4. Predict with the tables and the times, and write tests that show that what is allowed works and the rest does not"
+  ]
+}
