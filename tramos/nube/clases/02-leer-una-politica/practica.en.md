@@ -1,5 +1,5 @@
 ---
-original: ebd555752f6d
+original: 14580bfe2a7a
 ---
 # Ten requests and an evaluator (155 min)
 
@@ -212,7 +212,7 @@ Decide by what is written, not by what you think the Red would want. **Mark the 
    | Gap | Function | What it returns |
    | --- | --- | --- |
    | 1 | `recurso_coincide(sentencia, pedido)`, resource matches | `True` if any pattern in `Resource` matches `pedido["recurso"]`. Here upper and lower case matter |
-   | 2 | `desconocido(sentencia)`, unknown | The name of the first element that isn't in `ELEMENTOS`, or of the first `Condition` operator that isn't in `OPERADORES`. If there is none, `None` |
+   | 2 | `desconocido(sentencia)`, unknown | The name of the first element that isn't in `ELEMENTOS`, or of the first `Condition` operator that isn't in `OPERADORES`. If there is none, `None`. `sentencia` is a dictionary: `for elemento in sentencia` goes through the names. `Condition` may not be there |
    | 3 | `comparacion_cumple(operador, valores, valor)`, comparison is met | `True` or `False`. `valores` is the list in the policy; `valor`, the request's value, or `None` if it didn't come |
    | 4 | The end of `decidir(pedido, politicas)`, decide | The result and the `Sid` that decided; `SIN_PERMISO, None` if there was none |
 
@@ -226,7 +226,7 @@ Decide by what is written, not by what you think the Red would want. **Mark the 
 
    It tests it with 36 small cases. Each `FAIL` says what was expected and, if it belongs to gaps 1 to 3, which one to look at. Fix them one at a time. Any program that gives those results is valid.
 
-   If a failure holds you up for more than 15 minutes, go back to the reading for that part: gap 1 comes from the second; gap 3, from the third; gap 4, from the first.
+   If a failure holds you up for more than 15 minutes, go back to the reading for that part: gap 1 comes from the second; gaps 2 and 3, from the third; gap 4, from the first.
 
 **To resume:** keep `trabajo/`. **You can stop here.**
 
@@ -241,7 +241,7 @@ Decide by what is written, not by what you think the Red would want. **Mark the 
    The table is also left in `trabajo/tabla-diez.txt`.
 2. Where it differs, don't change `predicted`: go back to the policy, find the line and write in `explanation` what you had missed. If it has commas, it goes in double quotes.
 3. Look at requests 6 and 7: it is the same record. Write why one is forbidden and the other has no permission.
-4. Is any answer what the policy says and **not** what the Red would want? Write down which one and why. Don't fix it.
+4. Which answers are what the policy says and **not** what the Red would want? There may be more than one, and there is no single list. Write down which ones and what in the case makes you think so. Don't fix them.
 
 **To resume:** keep `trabajo/`.
 
@@ -261,6 +261,8 @@ In the folder `trampas/` (traps) there are five other policies: they are proposa
 | 4b | `role/asistente-consultas` | Read `red-calafate-planillas/prestamos/2027-02.csv` | — |
 | 4c | `role/copias` | The same as 4a, **tomorrow** | — |
 | 4d | `role/asistente-consultas` | The same as 4b, **tomorrow** | — |
+
+`borrador` means draft; `notas`, notes; `carta-a-socios`, letter to members; `privado`, private; `precios`, prices; `fotos`, photos.
 
 “Tomorrow” means that a line was added to that identity's policy, `PermisoDeManana` (tomorrow's permission), which allows exactly that request.
 

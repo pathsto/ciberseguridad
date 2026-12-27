@@ -198,7 +198,7 @@ Decidí por lo que está escrito, no por lo que te parece que la Red querría. *
    | Hueco | Función | Qué devuelve |
    | --- | --- | --- |
    | 1 | `recurso_coincide(sentencia, pedido)` | `True` si algún patrón de `Resource` coincide con `pedido["recurso"]`. Acá las mayúsculas importan |
-   | 2 | `desconocido(sentencia)` | El nombre del primer elemento que no esté en `ELEMENTOS`, o del primer operador de `Condition` que no esté en `OPERADORES`. Si no hay, `None` |
+   | 2 | `desconocido(sentencia)` | El nombre del primer elemento que no esté en `ELEMENTOS`, o del primer operador de `Condition` que no esté en `OPERADORES`. Si no hay, `None`. `sentencia` es un diccionario: `for elemento in sentencia` recorre los nombres. `Condition` puede no estar |
    | 3 | `comparacion_cumple(operador, valores, valor)` | `True` o `False`. `valores` es la lista de la política; `valor`, el dato del pedido, o `None` si no vino |
    | 4 | El final de `decidir(pedido, politicas)` | El resultado y el `Sid` que decidió; `SIN_PERMISO, None` si no fue ninguno |
 
@@ -212,7 +212,7 @@ Decidí por lo que está escrito, no por lo que te parece que la Red querría. *
 
    Lo prueba con 36 casos chicos. Cada `FALLA` dice qué se esperaba y, si es de los huecos 1 a 3, cuál mirar. Corregí de a uno. Vale cualquier programa que dé esos resultados.
 
-   Si una falla te frena más de 15 minutos, volvé a la lectura de esa parte: el hueco 1 es de la segunda; el 3, de la tercera; el 4, de la primera.
+   Si una falla te frena más de 15 minutos, volvé a la lectura de esa parte: el hueco 1 es de la segunda; el 2 y el 3, de la tercera; el 4, de la primera.
 
 **Para retomar:** guardá `trabajo/`. **Podés cortar acá.**
 
@@ -227,7 +227,7 @@ Decidí por lo que está escrito, no por lo que te parece que la Red querría. *
    La tabla queda también en `trabajo/tabla-diez.txt`.
 2. Donde difiera, no cambies `previsto`: volvé a la política, buscá la línea y escribí en `explicacion` qué no habías mirado. Si lleva comas, va entre comillas dobles.
 3. Mirá los pedidos 6 y 7: es la misma ficha. Escribí por qué uno está prohibido y el otro no tiene permiso.
-4. ¿Alguna respuesta es la que dice la política y **no** la que la Red querría? Anotá cuál y por qué. No la arregles.
+4. ¿Qué respuestas dicen lo que está en la política y **no** lo que la Red querría? Puede haber más de una, y no hay una lista única. Anotá cuáles y qué dato del caso te lo hace pensar. No las arregles.
 
 **Para retomar:** guardá `trabajo/`.
 

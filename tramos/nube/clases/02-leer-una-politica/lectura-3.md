@@ -35,9 +35,9 @@ El efecto depende de dónde esté la condición. Con un archivo sin etiqueta:
 
 La tercera parece cuidadosa y deja pasar todo lo que nadie etiquetó.
 
-## Dos rechazos que se ven igual
+## Dos rechazos que no son lo mismo
 
-Quien pide recibe un rechazo en los dos casos, pero no son lo mismo:
+En los dos casos el pedido se rechaza hoy. En S3 y dentro de una cuenta, el mensaje de error de AWS suele decir cuál fue, pero muchos programas muestran solo «acceso denegado». En las políticas se distinguen así:
 
 - **No hay permiso:** ninguna línea lo permite. AWS lo llama *implicit deny*. Si mañana alguien suma un `Allow`, pasa.
 - **Está prohibido:** un `Deny` coincide. AWS lo llama *explicit deny*. Si mañana alguien suma un `Allow`, sigue rechazado.
@@ -62,4 +62,4 @@ Si una política que toca el pedido trae otra cosa, la respuesta es **«no lo pu
 - Preguntá qué pasa si el dato de la condición no viene.
 - «No hay permiso», «está prohibido» y «no lo puedo evaluar» son tres respuestas distintas.
 
-> **Fuentes:** los operadores y qué dan cuando falta el dato, de [Condition operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html); varios valores y varias condiciones, de [Conditions with multiple context keys or values](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-logic-multiple-context-keys-or-values.html); los dos rechazos, de [How AWS enforcement code logic evaluates requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html). Son de Amazon Web Services, en inglés, solo enlazadas y con palabras propias. El recorte y el coro son de esta clase.
+> **Fuentes:** los operadores y qué dan cuando falta el dato, de [Condition operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html); varios valores y varias condiciones, de [Conditions with multiple context keys or values](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-logic-multiple-context-keys-or-values.html); los dos rechazos, de [How AWS enforcement code logic evaluates requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html); lo que dice el mensaje de error, de [Troubleshoot access denied (403 Forbidden) errors in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html). Son de Amazon Web Services, en inglés, solo enlazadas y con palabras propias. El recorte y el coro son de esta clase.

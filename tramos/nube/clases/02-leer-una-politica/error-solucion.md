@@ -44,6 +44,6 @@ está prohibido: LaPaginaNo
 - **4:** el `Allow` de `SoloAdela` está en el depósito, y con uno alcanza.
 - **6:** `SoloAdela` permite leer y guardar. Borrar no está. Ojo: guardar deja pisar un archivo con otro del mismo nombre. No es borrarlo, y para los datos puede ser igual de malo.
 - **8** se parece a la 7, y es correcta. A Bruno hoy le falta permiso, y ningún `Deny` lo alcanza.
-- **9:** sin `LaPaginaNo` tampoco hay un `Allow`: `LeerFotos` no llega a los sueldos. El rechazo se vería igual y sería más débil, porque un `Allow` nuevo lo abriría.
+- **9:** sin `LaPaginaNo` tampoco hay un `Allow`: `LeerFotos` no llega a los sueldos. Se seguiría rechazando, pero el rechazo sería más débil: un `Allow` nuevo lo abriría.
 
 La 7 y la 9 juntas explican para qué sirve un `Deny` que hoy parece de más.

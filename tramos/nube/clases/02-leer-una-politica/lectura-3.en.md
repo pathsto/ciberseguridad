@@ -1,5 +1,5 @@
 ---
-original: a36489d2fa1b
+original: 461d5da105e6
 ---
 # When, and what can't be known (8 min)
 
@@ -38,9 +38,9 @@ The effect depends on where the condition is. With a file that has no tag:
 
 The third looks careful and lets through everything nobody tagged.
 
-## Two rejections that look the same
+## Two rejections that are not the same
 
-Whoever asks gets a rejection in both cases, but they are not the same:
+In both cases the request is rejected today. On S3 and within a single account, the AWS error message usually says which one it was, but many programs only show “access denied”. In the policies you tell them apart like this:
 
 - **There is no permission:** no line allows it. AWS calls it an *implicit deny*. If someone adds an `Allow` tomorrow, it goes through.
 - **It is forbidden:** a `Deny` matches. AWS calls it an *explicit deny*. If someone adds an `Allow` tomorrow, it is still rejected.
@@ -65,4 +65,4 @@ If a policy that touches the request has anything else, the answer is **“I can
 - Ask what happens if the condition's value doesn't come.
 - “There is no permission”, “it is forbidden” and “I can't evaluate this” are three different answers.
 
-> **Sources:** the operators and what they give when the value is missing, from [Condition operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html); several values and several conditions, from [Conditions with multiple context keys or values](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-logic-multiple-context-keys-or-values.html); the two rejections, from [How AWS enforcement code logic evaluates requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html). They are by Amazon Web Services, only linked and in our own words. The subset and the choir belong to this class.
+> **Sources:** the operators and what they give when the value is missing, from [Condition operators](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements_condition_operators.html); several values and several conditions, from [Conditions with multiple context keys or values](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-logic-multiple-context-keys-or-values.html); the two rejections, from [How AWS enforcement code logic evaluates requests](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_evaluation-logic_policy-eval-denyallow.html); what the error message says, from [Troubleshoot access denied (403 Forbidden) errors in Amazon S3](https://docs.aws.amazon.com/AmazonS3/latest/userguide/troubleshoot-403-errors.html). They are by Amazon Web Services, only linked and in our own words. The subset and the choir belong to this class.

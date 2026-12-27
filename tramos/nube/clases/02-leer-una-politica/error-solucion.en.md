@@ -1,5 +1,5 @@
 ---
-original: bdc242976aec
+original: 0acddd2a7b93
 ---
 # Solution: the plant nursery's report
 
@@ -47,6 +47,6 @@ it is forbidden: LaPaginaNo
 - **4:** the `Allow` in `SoloAdela` is on the bucket, and one is enough.
 - **6:** `SoloAdela` allows reading and storing. Deleting isn't there. Careful: storing lets you overwrite a file with another of the same name. That is not deleting it, and for the data it can be just as bad.
 - **8** resembles 7, and it is correct. Today Bruno lacks permission, and no `Deny` reaches him.
-- **9:** without `LaPaginaNo` there isn't an `Allow` either: `LeerFotos` doesn't reach the salaries. The rejection would look the same and would be weaker, because a new `Allow` would open it.
+- **9:** without `LaPaginaNo` there isn't an `Allow` either: `LeerFotos` doesn't reach the salaries. It would still be rejected, but the rejection would be weaker: a new `Allow` would open it.
 
 7 and 9 together explain what a `Deny` that seems unnecessary today is for.

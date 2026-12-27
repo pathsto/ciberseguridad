@@ -1,5 +1,5 @@
 ---
-original: 0c13dd18e1f4
+original: 4fcd0de3686c
 ---
 # Solution: ten requests and an evaluator
 
@@ -43,7 +43,7 @@ request predicted               obtained                what decided        diff
 
 **6 and 7, the same record:** in 6 there is a `Deny` that is met because the value is missing. In 7 there is an `Allow` that is not met because the value is missing. Both reject, and only the first holds if someone adds an `Allow`.
 
-**The ones the Red wouldn't want:** the most serious is **4**. The backup program can read an old database with members' data, and nobody wrote that on purpose. **5** is valid too: it hides a manual from Nahuel. If you wrote down another one, check that what the Red wants comes from the case and not from an assumption.
+**The ones the Red wouldn't want:** the most serious is **4**. The program makes the nightly backup, and it can read an old database with members' data that this task doesn't mention. **5** is valid too: it hides a manual from Nahuel. If you wrote down another one, check that what the Red wants comes from the case and not from an assumption.
 
 ## 3. The evaluator
 
@@ -127,7 +127,7 @@ request predicted               obtained                what decided        diff
 1. **The `Deny` that reaches what is your own.** The bucket is Celia's and her `Allow` covers all of it, but the letter has `socios` in its name.
 2. **The name that starts the same.** With `red-calafate-copias/*`, the slash stops at that bucket. With `red-calafate-catalogo*`, `red-calafate-catalogo-privado` gets in too.
 3. **The value that doesn't come.** Both lines are `Allow` and both files have no tag. “Equal to `publicado`” is not met; “different from `borrador`” (draft) is, and the photo goes out even though nobody reviewed it.
-4. **They look the same today, not tomorrow.** 4a had no permission: with a new `Allow`, it goes through. 4b is forbidden: the same `Allow` does nothing for it.
+4. **Both are rejected today, not tomorrow.** 4a had no permission: with a new `Allow`, it goes through. 4b is forbidden: the same `Allow` does nothing for it.
 
 ## 6. The print shop
 

@@ -1,5 +1,5 @@
 {
-  "original": "4685545f20f1",
+  "original": "9581cd8d0e0e",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. In a planetarium's account there are two lines that touch on `role/cartelera`. In its policy: `Allow`, `s3:GetObject`, `planetario-ejemplo-funciones*`. On the bucket `planetario-ejemplo-funciones`: `Deny`, `Principal` `*`, `s3:PutObject`, all its objects. The program asks to read `planetario-ejemplo-funciones-internas/caja.csv`. What happens?",
@@ -20,13 +20,13 @@
       "explicacion": "It is forbidden. What isn't there is different from `si`, so the `Deny` applies and wins. The most likely mistake is the first, which would be true if it said `StringEquals` with `no`. The second option picks the wrong rejection: Ema's `Allow` matches, and what decides is the `Deny`."
     },
     "final-3": {
-      "enunciado": "Fictional case. At a hardware store, `user/ivo` and `role/stock` get the same rejection when they read `ferreteria-ejemplo-precios/lista.csv`. A `Deny` on the bucket names `role/stock` and forbids it everything there. No line names Ivo, and he has no policy. Both are given the same `Allow` for that file. Who reads it?",
+      "enunciado": "Fictional case. At a hardware store, `user/ivo` and `role/stock` are both rejected when they read `ferreteria-ejemplo-precios/lista.csv`. A `Deny` on the bucket names `role/stock` and forbids it everything there. No line names Ivo, and he has no policy. Both are given the same `Allow` for that file. Who reads it?",
       "opciones": [
         "Both",
         "Only Ivo",
         "Neither of them"
       ],
-      "explicacion": "Only Ivo. He lacked a permission, and now he has it. `role/stock` is stopped by a `Deny`, which always wins. The most likely mistake is the first: since the rejection was the same, the fix seems to be too. Before adding permissions, look for the line that decided."
+      "explicacion": "Only Ivo. He lacked a permission, and now he has it. `role/stock` is stopped by a `Deny`, which always wins. The most likely mistake is the first: since both were rejected, the fix seems to be the same. Before adding permissions, look for the line that decided."
     },
     "final-4": {
       "enunciado": "Fictional case. `role/reportes` has a single line: `Allow`, `s3:GetObject`, `gimnasio-ejemplo-datos/clase-?/*`. Which of these objects can it read, if nobody else gives it or forbids it anything?",
@@ -44,7 +44,7 @@
         "That Nahir is right: the log shows it",
         "To leave it, and change it if odd use turns up"
       ],
-      "explicacion": "Revoke it. It comes from earlier classes: whatever isn't used and still opens something is retired. Besides, a week doesn't show what happened in a year. The most likely mistake is agreeing with Nahir, reading “I didn't see it” as “it didn't happen”. It resembles something from today: a rejection doesn't say why it was rejected either."
+      "explicacion": "Revoke it. It comes from earlier classes: whatever isn't used and still opens something is retired. Besides, a week doesn't show what happened in a year. The most likely mistake is agreeing with Nahir, reading “I didn't see it” as “it didn't happen”. It resembles something from today: a request being rejected now doesn't prove it will be rejected tomorrow either."
     },
     "final-6": {
       "enunciado": "Fictional case. No help. At a mutual aid society, `role/chat` is an agent that answers with leaflets. Its policy has two lines. `Folletos` (leaflets): `Allow`, `s3:GetObject`, `mutual-ejemplo-folletos/*`. `Resto` (the rest): `Allow`, `s3:GetObject`, `mutual-ejemplo-socios/*` (members), if `s3:ExistingObjectTag/nivel` (level) is different from `privado` (private). The bucket `mutual-ejemplo-socios` has one line, `SoloLectura` (read only): `Deny`, anyone, `s3:DeleteObject`, all its objects. Someone uploads `alta-0311.pdf` there with no tag. (a) The agent asks to read it: what happens and which line decides? (b) And if it asks to delete it? (c) Someone proposes: “Put the `privado` tag on that file and that's it”. Is that enough for the agent to read only leaflets? (d) What change would you make, and with which two tests would you call it good?",

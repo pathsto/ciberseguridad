@@ -1,5 +1,5 @@
 {
-  "original": "da7c8a09bbe0",
+  "original": "730d9457b75e",
   "titulo": "Reading a policy: who, what, on what and when",
   "saber_antes": [
     "Read a JSON file and complete short Python functions: go through a list and return a value.",
@@ -10,7 +10,7 @@
   "entender": [
     "Why a request that no line names is rejected, and why a prohibition wins even if there is a permission.",
     "Why a policy that looks careful can let through something nobody wanted.",
-    "Why two identical rejections can give different results tomorrow."
+    "Why two requests rejected today can give different results tomorrow."
   ],
   "construir": {
     "que": "An evaluator in Python that reads policies in the AWS format, with a declared subset, and three tables with what you predicted, what came out and the line that decided.",
@@ -38,6 +38,9 @@
     },
     "aws-varias-condiciones": {
       "para_que": "How several values and several conditions are combined in one line."
+    },
+    "aws-errores-403": {
+      "para_que": "“Access denied message examples”: what S3 says when it rejects a request, and how it names the two rejections."
     },
     "aws-notaction": {
       "para_que": "What `NotAction` means, one of the elements the class's evaluator doesn't read."

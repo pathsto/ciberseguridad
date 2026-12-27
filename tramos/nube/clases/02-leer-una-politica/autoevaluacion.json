@@ -26,7 +26,7 @@
     },
     {
       "id": "final-3",
-      "enunciado": "Caso ficticio. En una ferretería, `user/ivo` y `role/stock` reciben el mismo rechazo al leer `ferreteria-ejemplo-precios/lista.csv`. Un `Deny` del depósito nombra a `role/stock` y le prohíbe todo ahí. Ninguna línea nombra a Ivo, y él no tiene política. Les suman a los dos el mismo `Allow` para ese archivo. ¿Quién lo lee?",
+      "enunciado": "Caso ficticio. En una ferretería, a `user/ivo` y a `role/stock` les rechazan leer `ferreteria-ejemplo-precios/lista.csv`. Un `Deny` del depósito nombra a `role/stock` y le prohíbe todo ahí. Ninguna línea nombra a Ivo, y él no tiene política. Les suman a los dos el mismo `Allow` para ese archivo. ¿Quién lo lee?",
       "tipo": "opcion",
       "opciones": [
         "Los dos",
@@ -34,7 +34,7 @@
         "Ninguno de los dos"
       ],
       "correcta": 1,
-      "explicacion": "Solo Ivo. A él le faltaba un permiso, y ahora lo tiene. A `role/stock` se lo impide un `Deny`, que gana siempre. El error más probable es el primero: como el rechazo era igual, parece que el arreglo también. Antes de sumar permisos, buscá qué línea decidió."
+      "explicacion": "Solo Ivo. A él le faltaba un permiso, y ahora lo tiene. A `role/stock` se lo impide un `Deny`, que gana siempre. El error más probable es el primero: como a los dos los rechazaban, parece que el arreglo es el mismo. Antes de sumar permisos, buscá qué línea decidió."
     },
     {
       "id": "final-4",
@@ -58,7 +58,7 @@
         "Que la deje, y la cambie si aparece un uso raro"
       ],
       "correcta": 0,
-      "explicacion": "Anularla. Es de clases anteriores: lo que no se usa y todavía abre algo se retira. Además, una semana no muestra lo que pasó en un año. El error más probable es darle la razón, leer «no lo vi» como «no pasó». Se parece a algo de hoy: un rechazo tampoco dice por qué se rechazó."
+      "explicacion": "Anularla. Es de clases anteriores: lo que no se usa y todavía abre algo se retira. Además, una semana no muestra lo que pasó en un año. El error más probable es darle la razón, leer «no lo vi» como «no pasó». Se parece a algo de hoy: que un pedido se rechace ahora tampoco prueba que se vaya a rechazar mañana."
     },
     {
       "id": "final-6",

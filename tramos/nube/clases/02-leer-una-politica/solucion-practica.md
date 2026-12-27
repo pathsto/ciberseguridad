@@ -40,7 +40,7 @@ Coinciden 10 de 10.
 
 **6 y 7, la misma ficha:** en el 6 hay un `Deny` que se cumple porque el dato falta. En el 7 hay un `Allow` que no se cumple porque el dato falta. Los dos rechazan, y solo el primero aguanta que alguien sume un `Allow`.
 
-**Las que la Red no querría:** la más seria es la **4**. El programa de las copias puede leer una base vieja con datos de socios, y nadie lo escribió a propósito. La **5** también vale: a Nahuel le tapa un manual. Si anotaste otra, fijate que lo que la Red quiere salga del caso y no de una suposición.
+**Las que la Red no querría:** la más seria es la **4**. El programa hace la copia nocturna, y puede leer una base vieja con datos de socios que esa tarea no nombra. La **5** también vale: a Nahuel le tapa un manual. Si anotaste otra, fijate que lo que la Red quiere salga del caso y no de una suposición.
 
 ## 3. El evaluador
 
@@ -124,7 +124,7 @@ Coinciden 10 de 10.
 1. **El `Deny` que alcanza a lo propio.** El depósito es de Celia y su `Allow` lo cubre entero, pero la carta tiene `socios` en el nombre.
 2. **El nombre que empieza igual.** Con `red-calafate-copias/*`, la barra corta en ese depósito. Con `red-calafate-catalogo*`, entra también `red-calafate-catalogo-privado`.
 3. **El dato que no viene.** Las dos líneas son `Allow` y los dos archivos están sin etiqueta. «Igual a `publicado`» no se cumple; «distinto de `borrador`» sí, y la foto sale aunque nadie la haya revisado.
-4. **Hoy se ven igual, mañana no.** 4a no tenía permiso: con un `Allow` nuevo, pasa. 4b está prohibido: el mismo `Allow` no le sirve.
+4. **Hoy se rechazan los dos, mañana no.** 4a no tenía permiso: con un `Allow` nuevo, pasa. 4b está prohibido: el mismo `Allow` no le sirve.
 
 ## 6. La imprenta
 

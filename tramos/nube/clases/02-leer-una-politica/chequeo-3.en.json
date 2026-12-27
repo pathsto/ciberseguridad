@@ -1,5 +1,5 @@
 {
-  "original": "1181efb35578",
+  "original": "5cad2a085fb0",
   "preguntas": {
     "c3-1": {
       "enunciado": "Fictional case. A choir's website has a single line: `Allow`, read, the whole bucket, if `sala` (room) is different from `ensayo` (rehearsal) (`StringNotEquals`). The bucket has no policy. A recording is uploaded with no tag. Can the website read it?",
@@ -17,7 +17,7 @@
         "That the rejection has already happened several times",
         "That a `Deny` matches that request"
       ],
-      "explicacion": "A matching `Deny`. The first explains why it is rejected today, and ends with tomorrow's `Allow`. The second counts rejections without saying which of the two kinds they are. From outside they look the same: the difference is in the line that decided."
+      "explicacion": "A matching `Deny`. The first explains why it is rejected today, and ends with tomorrow's `Allow`. The second counts rejections without saying which of the two kinds they are. Being rejected today is not enough: the difference is in the line that decided."
     },
     "c3-3": {
       "enunciado": "Fictional case. An evaluator that reads only the subset of the class finds three lines for a request: one matching `Allow` and two with `NotAction`. What does it have to answer?",

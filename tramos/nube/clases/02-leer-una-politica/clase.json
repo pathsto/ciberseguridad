@@ -12,7 +12,7 @@
   "entender": [
     "Por qué un pedido que ninguna línea nombra se rechaza, y por qué una prohibición gana aunque haya un permiso.",
     "Por qué una política que parece cuidadosa puede dejar pasar algo que nadie quiso.",
-    "Por qué dos rechazos iguales pueden dar resultados distintos mañana."
+    "Por qué dos pedidos que hoy se rechazan pueden dar resultados distintos mañana."
   ],
   "construir": {
     "que": "Un evaluador en Python que lee políticas en el formato de AWS, con un recorte declarado, y tres tablas con lo que predijiste, lo que dio y la línea que decidió.",
@@ -51,6 +51,11 @@
       "ref": "aws-varias-condiciones",
       "grupo": "base",
       "para_que": "En inglés. Cómo se combinan varios valores y varias condiciones en una misma línea."
+    },
+    {
+      "ref": "aws-errores-403",
+      "grupo": "base",
+      "para_que": "En inglés, «Access denied message examples»: qué dice S3 cuando rechaza un pedido, y cómo nombra los dos rechazos."
     },
     {
       "ref": "aws-notaction",
