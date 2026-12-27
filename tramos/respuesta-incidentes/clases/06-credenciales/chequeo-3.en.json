@@ -1,0 +1,32 @@
+{
+  "original": "c0b05aadfcac",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In a plant nursery, the orders program keeps its key on the server `invernadero`. It can be read with Tadeo's SSH key. Both are exposed, and there is no damage in sight. What has to happen before delivering the new key for the orders?",
+      "opciones": [
+        "The old key for the orders is revoked",
+        "Tadeo's SSH key is revoked",
+        "Tadeo gets a new SSH key"
+      ],
+      "explicacion": "Revoking Tadeo's. If it works, the intruder goes back to the server and reads the new one as soon as it is delivered. Revoking the orders key first stops the program and doesn't protect the new one. Tadeo having another key is useful to Tadeo, but what closes the route is the old one no longer working."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. With a token stolen from a takeaway, someone is right now changing the account number customers pay into. The new token takes ten minutes to be ready. If the old one is revoked now, the page takes no orders in that time. Whoever authorises cuts is there. What is best?",
+      "opciones": [
+        "Revoke now, and note the cut and its reason",
+        "Wait the ten minutes, so as not to lose orders",
+        "Revoke now, without noting it: it was an emergency"
+      ],
+      "explicacion": "Revoke now and note it. The damage goes on, and what a customer pays into another account doesn't come back with a new key. Ten minutes without orders can be recovered. The second option would be the good one if there were no damage under way. The third stops it just the same, and leaves it unexplained why the page stopped."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. After changing everything, Greta tries each old credential and none opens. Whoever used them works with the new ones. What can Greta write in the report?",
+      "opciones": [
+        "That nobody ever used the old ones",
+        "That the compromised machine can now be used again",
+        "That the old ones stopped working, and that it remains to be seen whether anyone used them"
+      ],
+      "explicacion": "The last one. The test says how everything is now. Whether anyone used them before is looked up in the logs, which may not be enough. The second option is about something else: changing the keys doesn't remove what may have been left on the machine."
+    }
+  }
+}

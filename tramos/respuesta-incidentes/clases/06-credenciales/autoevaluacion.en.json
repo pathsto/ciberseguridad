@@ -1,0 +1,55 @@
+{
+  "original": "30dbc03b0f8e",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. Someone got into a bookshop's computer `caja`. The password for the sales program could be read there. The same password opens the bookshop's bank account, and nobody had saved it on `caja` for that. What is changed?",
+      "opciones": [
+        "Only the sales program's, which was the one that was saved",
+        "The sales program's, and the bank's if a strange movement turns up",
+        "Both: with what was read you can get in on both sides"
+      ],
+      "explicacion": "Both. The intruder has the text of the password, and the bank accepts that text. What counts is which doors it opens, not what it was saved for. Waiting for a strange movement is waiting for the damage. This is why it is best to have a different one in each place."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Iris is going to change the keys from a compromised machine that is still on the network. It is the one with the programs installed, and Iris promises to be quick: two minutes in all. What does taking two minutes change?",
+      "opciones": [
+        "Nothing: whoever is on that machine reads each key as it is created",
+        "A lot: in two minutes there is no time to copy them",
+        "Something: isolating it afterwards is enough"
+      ],
+      "explicacion": "Nothing. Reading a key that is being written takes no time. And isolating afterwards doesn't bring back what was already copied. It is done from another machine that wasn't compromised, even if something has to be installed."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a hostel, two are exposed: `ssh-recepcion`, which opens the server, and `token-reservas`, which is kept on that server and can be read by that account. This is the plan: 1) create the new token; 2) deliver it; 3) revoke the old one; 4) revoke `ssh-recepcion`. At the end, what can the intruder use?",
+      "opciones": [
+        "Nothing: both old ones are revoked",
+        "The new token, which could be read between steps 2 and 4",
+        "`ssh-recepcion`, until another is delivered"
+      ],
+      "explicacion": "The new token. In step 2 it was saved on a server the intruder could still read. That both old ones are revoked is true, and that is why the plan looks complete. Moving step 4 to the start is enough. To fix it now: create another token, deliver it and revoke that one."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A travel agency's agent sends offers with a token that was exposed. There are no strange messages. Whoever authorises cuts left it in writing: “You can stop the agent without asking me, and it is noted”. Olga revokes the token at 11:00 and delivers the new one at 11:20. Nothing was left open and Olga noted nothing. What is missing?",
+      "opciones": [
+        "Nothing: Olga had permission, and everything was closed",
+        "Undoing the change and repeating it without a cut",
+        "Noting the cut: since when, until when and why"
+      ],
+      "explicacion": "Noting it. The permission saved asking, not writing. Without that entry, whoever sees twenty minutes with no messages may think it was part of the attack. It could also have been avoided: with no damage under way, the new one could have been created and delivered before revoking. Repeating it now fixes nothing."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. No help. At a cultural centre, someone got into the computer `sala`, which is already isolated. Two could be read there: `ssh-luces`, which opens the server `escenario` with the account `luces`, and `contrasena-entradas`, Mora's for the ticket program, where Mora has open sessions. On `escenario`, the account `luces` can read `token-entradas`, which a program uses to sell through the web page all day long. `clave-sueldos` is also on `escenario`, and only `root` reads it; `luces` doesn't use `sudo`. No strange use can be seen. Mora works from a clean laptop and can use `escenario`'s keyboard. Write what is exposed and by what route, the order of the changes, how many minutes the sales stop if each step takes five and what isn't known. Then, which fact would make you cut the sales.",
+      "respuesta_modelo": "Exposed: `ssh-luces` and `contrasena-entradas`, through `sala`; `token-entradas`, through `sala > ssh-luces > escenario/luces`. `clave-sueldos` isn't: only `root` reads it. From the clean laptop: I revoke `ssh-luces`; I change `contrasena-entradas`; I close all of Mora's sessions; I create the new token, deliver it and revoke the old one; at the end, I create and deliver another `ssh-luces`. The sales stop for 0 minutes. I test that none of the old ones opens, that the sales work and that `clave-sueldos` stays the same. It isn't known whether anyone used any of them: not seeing it doesn't rule it out. I would cut the sales if damage under way turned up with that token that can't be undone, such as tickets being charged to another account: then I revoke the token first, and note the cut.",
+      "explicacion": "The most likely mistake is delivering the new token before revoking `ssh-luces`: the intruder would read it on `escenario`. The other is changing the password and forgetting the sessions, or closing them before. Your order may be different if it meets those two things. If you revoked the token first, the sales stop for five to fifteen minutes or more, depending on your order, and with no damage in sight you have to be able to say what you gained. If you changed `clave-sueldos` too, ask yourself which account it could be read with."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a neighbourhood radio station, a machine's outbound traffic was cut at 9:00, because a program was sending files outside. The key to the cloud where those same files are kept could be read there. It is 9:10, the machine sends nothing else and the cloud shows a download under way, made with that key from another address. What explains it, and what comes next?",
+      "opciones": [
+        "The cut failed: the machine has to be switched off",
+        "The key had already been copied: it has to be revoked in the cloud",
+        "The download is from before the cut: wait for it to finish"
+      ],
+      "explicacion": "They copied the key, and now they use it from somewhere else. The cut worked for what was going out of that machine, and doesn't touch what had already been taken. Switching it off doesn't either: the download doesn't go through there. As it goes on and can't be repaired, it is revoked now, even if something at the radio stops, and it is noted. Then you check that the download has stopped: if it is still open, it is cut separately. They are two different routes: the machine's and the credential's."
+    }
+  }
+}

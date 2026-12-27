@@ -1,0 +1,79 @@
+{
+  "original": "48460aa11f81",
+  "titulo": "Compromised credentials: what to change and in what order",
+  "saber_antes": [
+    "Open a terminal, go into a folder and run a Python program that is already written.",
+    "Know what an account, a password and an SSH key are, and that on a Linux machine each account can read some things and not others.",
+    "You don't need to have done another class of this stage. What isolating a machine is and how an incident log is written are explained here."
+  ],
+  "entender": [
+    "Why you change a credential that could be read, even if nobody saw it being used.",
+    "How one credential leads to others, and why that decides the order of the changes.",
+    "Why a new password or a deleted file may leave the door open."
+  ],
+  "construir": {
+    "que": "The route of twelve credentials from a compromised machine, a plan for changing the exposed ones, its log and a report with the minutes each service was down.",
+    "comprobar": "A simulator runs your plan while the intruder acts between one step and the next. At the end, none of the exposed ones opens anything for the intruder, the others stay the same and whoever uses them works with the new ones. Move a single step and you have to be able to say, before running it, what is left open."
+  },
+  "objetivos": [
+    "Identify every credential within reach of someone who got into a machine, and by what route.",
+    "Order the changes so that no new credential is within the intruder's reach.",
+    "Decide whether to create the new one before revoking the old one, according to whether the damage goes on.",
+    "Check that the old ones open nothing, that the new ones work and that the rest didn't change.",
+    "Explain why deleting a key from a file or changing a password may not be enough."
+  ],
+  "bibliografia": {
+    "github-secreto": {
+      "para_que": "The introduction and steps 1 to 5. Why deleting isn't enough, and when the new secret is created before revoking the old one. It is read in part 1 of the practice."
+    },
+    "guardia-seguridad": {
+      "para_que": "“Compromised Data” and “Assess Risk”. What was stored on the machine is considered compromised. Also part 1."
+    },
+    "entra-retirar": {
+      "para_que": "“Session tokens”. A real system where changing the account doesn't cut every open session."
+    },
+    "google-recuperar": {
+      "para_que": "“Credential and Secret Rotation”. Why it is worth writing down the order of the changes, and why you change what you may not be able to prove anyone read."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The estate agency's keys (8 min)",
+      "texto": "Fictional case. At an estate agency, someone got into Vera's computer. It held the password for Vera's email, with the email open; the key a program uses to publish rentals on the web page, all day long, and the key for getting into a server. Another key is kept on that server, the one for payments. Nobody saw anything strange. What would you change, in what order and from which computer? What may be left open anyway? What may stop working? Answer without looking anything up and explain why. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (6 min)"
+    },
+    "lectura": {
+      "titulo": "How far it reaches (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which ones are exposed? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Change it without cutting anything off (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What was left open? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "In what order (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What goes before? (5 min)"
+    },
+    "practica": {
+      "titulo": "Twelve credentials (170 min)"
+    },
+    "error": {
+      "titulo": "The summary for Marta (20 min)",
+      "pista": "For each statement, look for the step that supports it. If it says something happened thanks to something else, ask yourself what would change if that something else weren't there."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (18 min)"
+    }
+  }
+}

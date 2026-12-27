@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. A Hernán le leyeron la contraseña de la página de un club, y también le copiaron la sesión abierta. Hernán cambia la contraseña a las 10:00 y no toca nada más. A las 10:30 aparecen cambios que no hizo. En esa página, cambiar la contraseña no cierra sesiones. ¿Qué lo explica mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien adivinó la contraseña nueva",
+        "Que la sesión copiada sigue sirviendo",
+        "Que la contraseña vieja sirve unos minutos más"
+      ],
+      "correcta": 1,
+      "explicacion": "La sesión. Es una credencial aparte, y nadie la cerró. Para usarla no hace falta saber la contraseña nueva. Las otras dos son posibles en algún sistema, pero el caso ya trae una puerta abierta: hay que cerrar esa antes de buscar otra."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un programa de una farmacia manda recetas todo el día con una clave que quedó expuesta. No se ve ningún uso ajeno, y hay alguien que puede cambiarla ahora. ¿En qué orden conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anular la vieja, crear otra y dársela al programa",
+        "Crear otra y dársela al programa, y anular la vieja a fin de mes",
+        "Crear otra, dársela al programa, probar y anular la vieja"
+      ],
+      "correcta": 2,
+      "explicacion": "Crear, entregar y anular, todo ahora. El programa no para, y la vieja deja de servir en minutos. La primera opción corta las recetas sin un daño en curso que lo pida. La segunda no corta nada y deja la puerta abierta hasta fin de mes: entregar la nueva no desactiva la vieja."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Quedó expuesta la contraseña de Irma para el sistema de turnos. Un compañero cierra todas las sesiones de Irma y, cinco minutos después, le cambia la contraseña. ¿Qué puede haber quedado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una sesión que quien entró abrió en esos cinco minutos",
+        "Nada, porque hizo las dos cosas",
+        "La contraseña vieja, que se anula sola más tarde"
+      ],
+      "correcta": 0,
+      "explicacion": "Una sesión nueva. Durante esos cinco minutos, la contraseña vieja todavía servía para entrar. Hacer las dos cosas no alcanza: el orden decide. Se arregla cerrando las sesiones otra vez, ahora que la contraseña ya cambió."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una gomería, un programa desconocido copiaba facturas a internet. A las 16:00 le cortaron la salida a la red al equipo. A las 17:00 no salió nada más, y el dueño pide devolver la conexión. ¿Qué se le contesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sí: en una hora no salió nada, y con eso alcanza",
+        "Que no, hasta saber qué pasó con ese programa",
+        "Que sí, si alguien se queda mirando el equipo"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no todavía. No salió nada porque está cortado, y el programa puede seguir ahí. Frenado no es resuelto. Mirar mientras sale tampoco lo trae de vuelta. Hoy pasa algo parecido: con el equipo ya aislado, lo que se copió antes sigue sirviendo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un vivero, las fechas del archivo `riego.txt` dicen: creado en 2026, contenido cambiado hoy a las 9:00. Una nota dice que ayer también lo cambiaron. ¿Qué dicen esas fechas del cambio de ayer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no existió, porque no figura",
+        "Que la nota tiene mal el día",
+        "Nada: la de hoy la reemplazó"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. Cada archivo guarda solo su último cambio, y el de hoy tapó cualquier otro. No figurar no prueba que no haya pasado: la nota sigue valiendo como fuente. Con las credenciales es igual. Que nadie haya anotado un uso no dice que no lo hubo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Alguien usa la cuenta de Dora para cambiar un borrador que guarda todas sus versiones. La dirección desde donde entra se ve solo mientras la sesión está abierta. Anotarla lleva segundos. ¿Qué va primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anotar la dirección",
+        "Cerrar la sesión de esa persona",
+        "Apagar el equipo donde está el borrador"
+      ],
+      "correcta": 0,
+      "explicacion": "Anotar. Lo que cambia se deshace, y la dirección no vuelve cuando la sesión se cierra. Si en lugar de un borrador salieran datos, se cierra primero y se anota lo que se perdió. Hoy vas a cerrar sesiones: antes de hacerlo, mirá si hay algo para anotar."
+    }
+  ]
+}

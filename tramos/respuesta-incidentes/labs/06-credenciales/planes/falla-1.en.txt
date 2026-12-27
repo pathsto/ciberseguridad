@@ -1,0 +1,18 @@
+# Change everything from the affected machine, and isolate it at the end.
+edicion: connected
+from: edicion
+create ssh-ivan
+deliver ssh-ivan
+revoke ssh-ivan
+create clave-copias
+deliver clave-copias
+revoke clave-copias
+change contrasena-lucia
+close sesion-lucia
+create token-servicio
+deliver token-servicio
+revoke token-servicio
+create token-agente
+deliver token-agente
+revoke token-agente
+isolate edicion

@@ -1,0 +1,32 @@
+{
+  "original": "b5f0823d8f93",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Someone got into an office computer. It held the key a program uses to send notices to customers. The log of notices shows no strange messages. What do you do with that key?",
+      "opciones": [
+        "I wait for a strange message to turn up: otherwise there is no reason",
+        "I change it: the intruder could read it",
+        "I delete it from that computer and the program goes on with the same one"
+      ],
+      "explicacion": "I change it. What counts is that it could be read. Copying it takes a second and often isn't recorded, so a clean log doesn't say that nobody has it. Waiting for the strange message is waiting for the damage. Deleting it from there changes nothing for whoever already copied it: the notice system still accepts it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a library, someone got into the computer `mostrador`. `ssh-prestamos` could be read there, and it opens the server `estante` with the account `prestamos`. On `estante` there are two keys: `clave-correo`, which the account `prestamos` can read, and `clave-pagos`, which only `root` reads. `prestamos` can't use `sudo`. Which ones are exposed?",
+      "opciones": [
+        "`ssh-prestamos` and `clave-correo`",
+        "All three, because `estante` was reached",
+        "Only `ssh-prestamos`, which was the one on `mostrador`"
+      ],
+      "explicacion": "Those two. `ssh-prestamos` could be read on the machine, and with it you get to read `clave-correo`. The second option counts the whole server: you go in with an account, and you read what that account can. The third stops at the first step, which is the most common oversight."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A key was pushed to a Git repository by mistake. Rocío removed it from the file and saved the change, and says it is done. What is missing?",
+      "opciones": [
+        "Renaming the file, so that nobody finds it",
+        "Nothing: today's version no longer has it",
+        "Revoking it where it is used: it is still in the history and still works"
+      ],
+      "explicacion": "Revoking it. Git keeps the earlier versions, and the key can be read in full there. Even if the history were cleaned, someone may have copied it before. What disables it is the door no longer accepting it. The second option looks at the file and not at the door."
+    }
+  }
+}

@@ -1,0 +1,11 @@
+expect_1: That all six still open, because what is typed on edicion can be read
+what_failed_1: The intruder read each new credential at the moment it was created. Isolating at the end didn't take them away
+fix_1: Make the changes from a machine that wasn't compromised
+
+expect_2: That Lucía's session stays open
+what_failed_2: The new password didn't close the session that was already open
+fix_2: Close all of Lucía's sessions after changing the password
+
+expect_3: That nothing stays open and that the service stops
+what_failed_3: The intruder opens nothing, but the service was down for 55 minutes and the agent for 60. Nobody had decided it
+fix_3: Create and deliver the new one before revoking the old one. If a cut makes sense, decide it and note it

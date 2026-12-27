@@ -1,0 +1,32 @@
+{
+  "original": "763d7343dcfe",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a tyre shop, an unknown program was copying invoices to the internet. At 16:00 the machine's outbound traffic was cut. At 17:00 nothing else had gone out, and the owner asks for the connection back. What do you answer?",
+      "opciones": [
+        "Yes: nothing went out in an hour, and that is enough",
+        "No, until we know what happened to that program",
+        "Yes, if somebody stays watching the machine"
+      ],
+      "explicacion": "Not yet. Nothing went out because it is cut, and the program may still be there. Stopped isn't solved. Watching while it goes out doesn't bring it back either. Something similar happens today: with the machine already isolated, what was copied before goes on working."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In a plant nursery, the dates of the file `riego.txt` say: created in 2026, contents changed today at 9:00. A note says it was changed yesterday too. What do those dates say about yesterday's change?",
+      "opciones": [
+        "That it didn't exist, because it isn't there",
+        "That the note has the wrong day",
+        "Nothing: today's replaced it"
+      ],
+      "explicacion": "Nothing. Each file keeps only its last change, and today's covered any other. Not being there doesn't prove it didn't happen: the note is still valid as a source. It is the same with credentials. That nobody noted a use doesn't say there wasn't one."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Someone is using Dora's account to change a draft that keeps all its versions. The address they come in from can only be seen while the session is open. Noting it takes seconds. What goes first?",
+      "opciones": [
+        "Noting the address",
+        "Closing that person's session",
+        "Switching off the machine with the draft"
+      ],
+      "explicacion": "Noting it. What changes can be undone, and the address doesn't come back once the session is closed. If data were going out instead of a draft being changed, you close it first and note what was lost. Today you are going to close sessions: before doing it, look at whether there is something to note."
+    }
+  }
+}

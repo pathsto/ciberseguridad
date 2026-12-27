@@ -1,0 +1,16 @@
+from: notebook-ivan
+expect: None of the six opens anything, and the service and the agent are never down. Iván goes without his key for a while
+revoke ssh-ivan
+change contrasena-lucia
+close sesion-lucia
+create token-servicio
+deliver token-servicio
+revoke token-servicio
+create token-agente
+deliver token-agente
+revoke token-agente
+create clave-copias
+deliver clave-copias
+revoke clave-copias
+create ssh-ivan
+deliver ssh-ivan
