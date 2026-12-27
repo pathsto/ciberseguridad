@@ -18,6 +18,7 @@
     "comprobar": "Antes de escribir los scripts, hacé una tabla con lo que cada rol tiene que poder hacer y lo que tiene que fallar. Armá la base en una máquina limpia y probá cada fila conectándote con ese rol. Después, restaurá la copia en una base nueva y repetí las mismas pruebas. Si probás todo como superusuario, un permiso de más no se nota; si mirás solo que la restauración terminó, podés no ver que faltan roles o filas."
   },
   "objetivo": "Guardar datos en una base que rechace lo que no corresponde, consultarla sin perder ni repetir filas y mostrar con evidencia quién puede cambiar cada cosa, qué cambió y cómo se recupera.",
+  "objetivo_con_niveles": "Con las clases esenciales: consultar sin perder ni repetir filas, guardar un cambio entero o no guardarlo, restaurar una copia y, en papel, escribir reglas que rechacen una fila y ajustar un permiso. Diseñar las tablas con sus restricciones, definir los roles y registrar quién cambió qué es para profundizar.",
   "contenidos": [
     "Modelo relacional, claves y valores desconocidos",
     "SQL para consultar: filtros, uniones y resúmenes",
