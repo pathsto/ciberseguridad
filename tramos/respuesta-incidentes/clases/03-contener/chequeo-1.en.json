@@ -1,29 +1,29 @@
 {
-  "original": "bc197487409d",
+  "original": "907a1f686520",
   "preguntas": {
     "c1-1": {
       "enunciado": "Fictional case. At an accounting firm, someone logged in with the account `marina` and left a program running that copies files to the internet. The account is suspended and its sessions are closed. What happens to the copy?",
       "opciones": [
         "It stops: without the account, the program no longer has permission",
-        "It may go on: the program was already running",
-        "It stops, but comes back when the account is enabled"
+        "It stops, but comes back when the account is enabled",
+        "It may go on: the program was already running"
       ],
       "explicacion": "It may go on. Suspending an account prevents logging in and closes sessions; a program that has already started doesn't necessarily need them. The most likely mistake is to think that the account and everything it started end together. You have to look at whether more files go out."
     },
     "c1-2": {
       "enunciado": "A machine has its power pulled instead of being shut down cleanly. What is gained by that?",
       "opciones": [
+        "That nothing the system does on closing gets to run",
         "That what was in memory stays saved",
-        "That the log is complete up to the last minute",
-        "That nothing the system does on closing gets to run"
+        "That the log is complete up to the last minute"
       ],
       "explicacion": "That nothing runs on closing: neither the clean-up of temporary files nor a program that takes the chance to delete its tracks. Memory is lost both ways. And the log is the other way round: shutting down cleanly saves what is pending, and a power cut may take the last messages."
     },
     "c1-3": {
       "enunciado": "A machine is isolated from every network and left on. Which trace can be lost?",
       "opciones": [
-        "The connections it had open",
         "None, because it wasn't switched off",
+        "The connections it had open",
         "The programs that were running"
       ],
       "explicacion": "The connections: without a network they close, and with them the list of who it was talking to. The programs stay in memory while the machine is on. “It wasn't switched off” is true, but it isn't enough: a measure also takes away whatever it closes."
