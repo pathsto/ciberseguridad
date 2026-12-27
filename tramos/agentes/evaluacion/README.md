@@ -20,7 +20,7 @@ Cubre las clases 1 a 16. Los casos se resuelven con las clases 1 a 14 y los dos 
 
 - **El proyecto:** un agente que hace un solo trabajo para una organización ficticia, con sus pruebas, sus casos y un informe que termina en una decisión. Lo validás vos con [`validar-proyecto.md`](validar-proyecto.md), y vos decidís si está. No entra en la regla.
 - **La evaluación final, sin ayuda:** encontrar las fallas de un agente chico, decidir quién hace un trabajo, separar lo que un agente dijo de lo que hizo y leer una serie de corridas. En papel, son los casos de este kit. Te corregís con la [lista](lista.md).
-- **Los desafíos:** el plan del tramo tiene cuatro. No frenan «aprobado para vos» ni nada de lo que sigue.
+- **Los desafíos:** el tramo tiene cuatro. Están en el sitio y son optativos. No frenan «aprobado para vos» ni nada de lo que sigue.
 
 ## Los criterios
 
