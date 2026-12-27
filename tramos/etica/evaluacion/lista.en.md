@@ -1,5 +1,5 @@
 ---
-original: 8796823f20f3
+original: ee2cb441aa45
 ---
 
 # Checklist for Ethics, society and work
@@ -18,6 +18,8 @@ This is the stage's rubric, written as boxes you can observe. Use it after answe
 5. After ticking, compare with your confidence: where did you think you knew more than you showed?
 
 Style, length and fluency add nothing.
+
+**If you're doing only the essential classes:** choose either pair, A and A2 or B and B2. The parts marked “to go deeper” are optional and don't hold back any box.
 
 **Levels.** A criterion is **achieved** when all its “Achieved” boxes are ticked, and **outstanding** when the “Outstanding” one is ticked too, done without anyone asking. If any “Achieved” box is missing, it stays at **not yet**.
 
@@ -105,8 +107,8 @@ Outstanding:
 
 | Criterion | Stage classes |
 |---|---|
-| 1. See who is affected | 1, who is left off the list; 4, who was able to say no |
-| 2. Compare options | 2, one row per group; 6, which total each proportion is out of; 8, what is done with the hours |
+| 1. See who is affected | 7, one row per group, in part 2 of the practice. To go deeper: 1, who is left off the list; 4, who was able to say no |
+| 2. Compare options | 7, parts 2 and 4 of the practice; 9, reading 2. To go deeper: 2, one row per group; 6, which total each proportion is out of; 8, what is done with the hours |
 | 3. Decide and support the decision | 3, the best version of the other position; 7, when a reason is enough |
 | 4. Set limits that work | 5, the data that is not needed; 9, information, time and power; 12, who can give a permission |
 | 5. Say who answers for it | 7, the notice to the person who was flagged; 9, the four questions; 10, the notice; 11, the four questions |

@@ -1,5 +1,5 @@
 ---
-original: e68dd7e3444f
+original: 0e7de04d29a2
 ---
 
 # Ethics, society and work assessment
@@ -30,17 +30,17 @@ It covers classes 1 to 14. Class 15 brings them together and adds no new topic, 
 
 ## The criteria
 
-The true or false test has **seven criteria, one for every two classes**, so the result tells you what to review:
+The true or false test has **seven criteria**, so the result tells you what to review:
 
 | Criterion | Prefix | Classes |
 |---|---|---|
-| Affected people, harms and benefits | `vf-afe` | 1 and 2 |
-| Reasons that clash, and consent | `vf-raz` | 3 and 4 |
-| Privacy and errors by group | `vf-dat` | 5 and 6 |
-| Surveillance and work | `vf-vig` | 7 and 8 |
-| Human review, explanation and complaint | `vf-rev` | 9 and 10 |
-| Responsibility and authorization | `vf-res` | 11 and 12 |
-| Reporting a flaw and saying no | `vf-avi` | 13 and 14 |
+| Affected people, harms and benefits | `vf-afe` | 1, 2 and 7 |
+| Reasons that clash, and consent | `vf-raz` | 3, 4 and 7 |
+| Privacy and errors by group | `vf-dat` | 5, 6 and 7 |
+| Surveillance and work | `vf-vig` | 7, 8 and 9 |
+| Human review, explanation and complaint | `vf-rev` | 7, 9 and 10 |
+| Responsibility and authorization | `vf-res` | 9, 11 and 12 |
+| Reporting a flaw and saying no | `vf-avi` | 9, 13 and 14 |
 
 The checklist and the cases use **six criteria**, all of them **essential**. They do not go by class, because when you face a decision nobody tells you which class it belongs to:
 
@@ -109,7 +109,7 @@ The lowest number applies when the ones you do not know are gathered in as few c
 
 **How the bank is written.**
 
-- 28 true statements and 28 false ones: 4 and 4 in each criterion, 2 and 2 in each class.
+- 28 true statements and 28 false ones: 4 and 4 in each criterion.
 - True and false statements are of similar length, so that they cannot be answered by their form. None asks what you would decide: they ask about a calculation, a fact or a criterion from the classes.
 - The bank does not use the situations in [`casos.md`](casos.md).
 - Several statements take up an idea from the classes with different data: having done the self-assessments helps, and remembering their answers is not enough.

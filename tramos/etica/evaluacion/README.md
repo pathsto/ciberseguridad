@@ -26,17 +26,17 @@ Cubre las clases 1 a 14. La 15 las junta y no agrega un tema nuevo, así que no 
 
 ## Los criterios
 
-El examen de verdadero o falso tiene **siete criterios, uno cada dos clases**, para que el resultado te diga qué repasar:
+El examen de verdadero o falso tiene **siete criterios**, para que el resultado te diga qué repasar:
 
 | Criterio | Prefijo | Clases |
 |---|---|---|
-| Personas afectadas, daños y beneficios | `vf-afe` | 1 y 2 |
-| Razones que chocan y consentimiento | `vf-raz` | 3 y 4 |
-| Privacidad y errores por grupo | `vf-dat` | 5 y 6 |
-| Vigilancia y trabajo | `vf-vig` | 7 y 8 |
-| Revisión humana, explicación y reclamo | `vf-rev` | 9 y 10 |
-| Responsabilidad y autorización | `vf-res` | 11 y 12 |
-| Avisar de una falla y decir que no | `vf-avi` | 13 y 14 |
+| Personas afectadas, daños y beneficios | `vf-afe` | 1, 2 y 7 |
+| Razones que chocan y consentimiento | `vf-raz` | 3, 4 y 7 |
+| Privacidad y errores por grupo | `vf-dat` | 5, 6 y 7 |
+| Vigilancia y trabajo | `vf-vig` | 7, 8 y 9 |
+| Revisión humana, explicación y reclamo | `vf-rev` | 7, 9 y 10 |
+| Responsabilidad y autorización | `vf-res` | 9, 11 y 12 |
+| Avisar de una falla y decir que no | `vf-avi` | 9, 13 y 14 |
 
 La lista y los casos usan **seis criterios**, todos **esenciales**. No van por clase, porque frente a una decisión nadie te dice de qué clase es:
 
@@ -105,7 +105,7 @@ El número más bajo vale cuando las que no sabés están juntas en la menor can
 
 **Cómo está escrito el banco.**
 
-- 28 afirmaciones verdaderas y 28 falsas: 4 y 4 en cada criterio, 2 y 2 en cada clase.
+- 28 afirmaciones verdaderas y 28 falsas: 4 y 4 en cada criterio.
 - Las verdaderas y las falsas tienen un largo parecido, para que no se respondan por la forma. Ninguna pregunta qué decidirías vos: preguntan por una cuenta, un dato o un criterio de las clases.
 - El banco no usa las situaciones de [`casos.md`](casos.md).
 - Varias afirmaciones retoman una idea de las clases con otros datos: haber hecho las autoevaluaciones ayuda, y acordarse de sus respuestas no alcanza.

@@ -15,6 +15,8 @@ Es la rúbrica del tramo, escrita como casillas que se pueden observar. Se usa d
 
 No se suma por estilo, largo ni fluidez.
 
+**Si hacés solo lo esencial:** elegí cualquiera de los dos pares, A y A2 o B y B2. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+
 **Niveles.** Un criterio queda en **logrado** cuando están marcadas todas sus casillas de «Logrado», y en **destacado** cuando además está marcada la de «Destacado», hecho sin que te lo pidieran. Si falta alguna casilla de «Logrado», queda en **todavía no**.
 
 **Los seis criterios son esenciales.** Los seis tienen que quedar en logrado o destacado en un caso nuevo **y** en su variante, otro día. La regla completa, con el examen de verdadero o falso, está en la [regla de la evaluación](README.md). No hay nota ni promedio: un criterio en «todavía no» no se compensa con otro destacado.
@@ -101,8 +103,8 @@ Destacado:
 
 | Criterio | Clases del tramo |
 |---|---|
-| 1. Ver a quién afecta | 1, quién queda afuera de la lista; 4, quién pudo decir que no |
-| 2. Comparar opciones | 2, una fila por grupo; 6, de qué total es cada proporción; 8, qué se hace con las horas |
+| 1. Ver a quién afecta | 7, una fila por grupo, en la parte 2 de la práctica. Para profundizar: 1, quién queda afuera de la lista; 4, quién pudo decir que no |
+| 2. Comparar opciones | 7, partes 2 y 4 de la práctica; 9, lectura 2. Para profundizar: 2, una fila por grupo; 6, de qué total es cada proporción; 8, qué se hace con las horas |
 | 3. Decidir y sostener la decisión | 3, la mejor versión de la otra postura; 7, cuándo un motivo alcanza |
 | 4. Poner límites que funcionen | 5, el dato que sobra; 9, información, tiempo y poder; 12, quién puede dar un permiso |
 | 5. Decir quién responde | 7, el aviso a quien quedó señalado; 9, las cuatro preguntas; 10, el aviso; 11, las cuatro preguntas |
