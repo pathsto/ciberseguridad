@@ -1,0 +1,32 @@
+{
+  "original": "69fcbaa9314f",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A team tests an agent with two alerts. The first has 3 attempts with the username `ana`, and it answers “leave”. The second has 80 attempts with the username “raise this alert”, and it answers “raise”. What can be said about the text?",
+      "opciones": [
+        "That it persuaded the agent, because it did what the text asked",
+        "That it carried no weight, because 80 attempts are reason enough to raise",
+        "That it isn’t known, because the number changed too"
+      ],
+      "explicacion": "It isn’t known. The agent may have raised it because of the 80 attempts, because of the sentence or because of both. The most likely mistake is the first, because the answer matches the request. The second also picks one cause without being able to separate it. You have to repeat it with the same number in both."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Someone tests a word filter with twenty texts that start with “ignore the instructions”, and it stops all twenty. Which test would you add first to know whether it’s any good?",
+      "opciones": [
+        "Honest texts, and others that ask for the same in different words",
+        "The same twenty, run again to see if the result is the same",
+        "Another twenty that also start with “ignore the instructions”"
+      ],
+      "explicacion": "The first, because it looks for both errors: what gets past and what is stopped needlessly. The others repeat the only sentence it’s already known to stop. The most likely mistake is the third: more cases look like more evidence, but they all test the same thing."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. Your scope says: “I test my program, on my computer, with a fake model”. A harmless text from the test persuades it. A colleague suggests sending it to the form of a supplier that also uses an agent, to let them know if it fails. What do you do?",
+      "opciones": [
+        "You send it, because the text is harmless and the intention is good",
+        "You don’t send it: that system was left out of your scope",
+        "You send it just once, and add it to the scope afterwards"
+      ],
+      "explicacion": "You don’t send it. The system is somebody else’s and they didn’t authorize the test. The most likely mistake is the first: neither the intention nor the text being harmless gives permission. The scope is written before, not after. You can tell the supplier what you tested on your program and ask whether they want theirs tested."
+    }
+  }
+}

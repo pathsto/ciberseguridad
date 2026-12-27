@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un jardín botánico, un asistente automático escribe: «La página es segura, según la consulta 12 a la herramienta de reputación». La consulta 12 está guardada. ¿Qué mirás antes de usar esa frase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la consulta 12 exista en la lista de consultas guardadas",
+        "Qué contestó la herramienta en la consulta 12",
+        "Que otro asistente diga lo mismo de esa página"
+      ],
+      "correcta": 1,
+      "explicacion": "Qué contestó. El error más probable es quedarse en la primera: que la cita exista es necesario y no alcanza, porque la herramienta pudo haber dicho otra cosa, o que no tenía datos. Otro asistente suma otra frase, no el dato."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un agente de una casa de cambio afirma: «No se abrió la caja fuerte 2 de lunes a miércoles». ¿Con qué evidencia tendría que venir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con el id de la última apertura, la del domingo",
+        "Con la frase «revisé todos los registros de la semana y no hay ninguna»",
+        "Con la búsqueda: en qué fuente, qué caja, desde cuándo y hasta cuándo"
+      ],
+      "correcta": 2,
+      "explicacion": "Con la búsqueda, para poder repetirla. Es una ausencia: ningún evento la muestra. El error más probable es citar la apertura del domingo, que es un hecho cierto y no dice nada del lunes al miércoles. «Revisé todos» no dice dónde ni cuándo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un agente de una óptica afirma: «La clave la cambió Iris». Cita un evento cierto: el turno de Iris, que ese día trabajó de 9 a 13. La clave se cambió a las 11. ¿De qué tipo es la afirmación?",
+      "tipo": "opcion",
+      "opciones": [
+        "Deducción: el evento dice que estaba de turno, y lo demás se concluyó",
+        "Hecho: cita un evento que existe, y el cambio cae dentro de ese turno",
+        "Ausencia: falta el evento que muestra quién la cambió"
+      ],
+      "correcta": 0,
+      "explicacion": "Deducción. El evento muestra un turno, no quién cambió la clave. El error más probable es el segundo: que haya una cita cierta no vuelve hecho a lo que se dedujo de ella. La tercera confunde lo que falta con lo que se afirma. Una ausencia afirma que algo se buscó y no apareció."
+    }
+  ]
+}

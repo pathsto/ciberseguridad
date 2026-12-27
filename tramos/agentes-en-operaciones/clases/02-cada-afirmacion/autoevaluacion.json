@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un verificador da por comprobada una ausencia cuando la consulta, repetida, da cero. No mira nada más. Querés mostrar que está mal con una sola prueba. ¿Cuál usás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una ausencia con un período completo donde la consulta encuentra un evento",
+        "Una ausencia que da cero, sobre un equipo que dejó de mandar datos una hora",
+        "Una ausencia que da cero, con todos sus equipos completos en ese período"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: este verificador la acepta y tendría que rechazarla. La primera la rechaza bien, y la tercera la acepta bien, así que ninguna muestra la falla. El error más probable es elegir la primera porque parece la prueba más dura. Una prueba sirve si el programa bueno y el malo contestan distinto."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un observatorio, un agente escribe: «El adjunto es inofensivo, según el analizador». La respuesta guardada del analizador dice `veredicto`: `no se pudo abrir`. El verificador rechaza la afirmación. ¿Qué le contás a quien recibió el adjunto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es peligroso, porque la afirmación contraria fue rechazada",
+        "Que lo puede abrir, porque el analizador no encontró nada malo",
+        "Que todavía no se sabe, porque el analizador no pudo mirarlo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no se sabe, y que no lo abra mientras tanto. El error más probable es el segundo, que lee «no se pudo» como «no encontró». El primero da vuelta un rechazo: rechazar «es inofensivo» no prueba lo contrario. El motivo del rechazo es lo que hay que contar."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un agente de un autocine afirma que la cuenta `sonido` no entró a `cabina-1` ni a `cabina-2` de 20:00 a 23:00. Da cero. `cabina-1` está completa; `cabina-2` no mandó nada en toda la noche. ¿Qué conviene hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Rechazarla y pedir una sobre `cabina-1` sola; de `cabina-2` no se sabe",
+        "Aceptarla, porque la consulta da cero y uno de los dos equipos está completo",
+        "Rechazarla y descartar también lo de `cabina-1`, porque venían juntas"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Como está escrita, promete algo de los dos equipos, y de uno no hay datos. Separada, la parte de `cabina-1` se puede comprobar. El error más probable es el segundo: que un equipo esté completo no completa al otro. La tercera pierde un dato que sí se tiene."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una hemeroteca se borraron tres archivos a las 03:10. Un agente deduce: «Los borró la copia de seguridad», y se apoya en un hecho comprobado: la copia corrió de 03:00 a 03:20. ¿Qué dato ayuda más a decidir si la deducción se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que un segundo agente, con el mismo hecho, llegue a la misma conclusión",
+        "Que la copia haya corrido a la misma hora las noches anteriores",
+        "La cuenta que figura en cada borrado, comparada con la que usa la copia"
+      ],
+      "correcta": 2,
+      "explicacion": "La cuenta de cada borrado: si es otra, la deducción pierde su apoyo principal; si es la misma, gana uno. El error más probable es el segundo: que corra siempre a esa hora ya cabía en el hecho citado, y no dice qué borró. El segundo agente repite la conclusión con el mismo dato."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En un parque acuático, el verificador comprobó dos hechos sobre una cuenta. El agente propone bloquearla y pide la herramienta `bloquear`. El programa ejecuta lo que el agente pide si sus hechos están comprobados. ¿Qué le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: con la evidencia comprobada, el pedido queda justificado",
+        "Una regla aparte, en el programa, que diga si ese agente puede bloquear esa cuenta",
+        "Un renglón en el prompt que le diga que bloquee solo cuando haga falta y avise siempre"
+      ],
+      "correcta": 1,
+      "explicacion": "Una regla de permisos en el programa. Son dos preguntas: si el hecho es cierto y si el agente puede hacer esto. Como en la clase 6 de Diseño y verificación de agentes, el permiso lo decide el programa. El error más probable es el primero. Un renglón en el prompt puede ayudar, y el modelo puede no seguirlo."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Un cine al aire libre guarda en la fuente `ventas` lo que pasa en el equipo `caja`. Ese sábado, los tramos completos son de 18:00 a 20:00 y de 20:15 a 24:00. Hay dos eventos con `accion` = anulación: V-7, a las 19:12, cuenta `sol`, `monto` 4500; y V-8, a las 21:40, cuenta `sol`, `monto` 300. Un agente escribe: «A las 19:12 la cuenta sol anuló una venta de 4500. Entre las 20:00 y las 21:00 no hubo anulaciones. Así que quien usa esa cuenta se quedó con la plata». Separá la respuesta en tres afirmaciones con tipo y evidencia, decí el estado de cada una y escribí el texto que armaría el programa para la que quede comprobada. Para la última, agregá otra explicación y un dato que ayude.",
+      "respuesta_modelo": "(1) Hecho: cita V-7, campo `monto`, valor 4500. Comprobada. El programa escribe: «V-7 (19:12, ventas, caja, sol): monto = 4500». (2) Ausencia: fuente `ventas`, `accion` = anulación, equipo `caja`, de 20:00 a 21:00. Da cero, y se rechaza: de 20:00 a 20:15 faltan datos. (3) Deducción: se apoya en 1 y 2. Para revisar. Otra explicación: el cliente se arrepintió y se le devolvió la plata. Ayudaría comparar la plata contada al cierre con las ventas menos las anulaciones.",
+      "explicacion": "Las dos confusiones más probables: dar por comprobada la segunda porque la consulta da cero, y rechazar la tercera porque suena injusta. La segunda se podría comprobar si se pidiera de 20:15 a 21:00. La tercera no se rechaza ni se acepta: ningún registro dice quién tiene la plata, y le toca a una persona buscar el dato. También está bien citar otro campo de V-7, como la cuenta, si el texto del programa dice solo eso."
+    }
+  ]
+}

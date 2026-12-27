@@ -1,0 +1,77 @@
+{
+  "original": "a205c14cc6de",
+  "titulo": "Every claim, with its evidence",
+  "saber_antes": [
+    "Read and complete a short Python function with `if`, `for` and dictionaries. There’s a way to do it without running anything.",
+    "Tell “it didn’t happen” from “it can’t be known” in a record with gaps, as in class 1 of Detection and security operations. The class recalls it.",
+    "Know that a model asks for a tool and the program runs it, and that the agent’s final answer is written by the model, as in class 2 of Agent design and verification. The class recalls what an agent is.",
+    "You don’t need to have done another class of this stage."
+  ],
+  "entender": [
+    "Why a true citation can come with a false sentence.",
+    "Why a search that gives zero isn’t enough to say “it didn’t happen”.",
+    "Why a program can check a fact and not an inference."
+  ],
+  "construir": {
+    "que": "A verifier in Python that receives an agent’s claims, checks their evidence against the saved data and builds the text of what’s checked itself, and the table of fourteen claims with their state and reason.",
+    "comprobar": "Run `python3 revisar.py`: it tests your verifier with valid facts and absences, which it has to accept, and with others that one item makes false, which it has to reject. Then change one item of a valid claim so that it’s false and run `python3 correr.py mias.json`: if it still accepts it, a check is missing."
+  },
+  "objetivos": [
+    "Separate an agent’s answer into facts, absences and inferences, each with the evidence it needs.",
+    "Write a verifier that accepts valid evidence and rejects the same evidence with one item changed so that it becomes false.",
+    "Check an absence by repeating the query and looking at whether the source was complete on every machine and for the whole period.",
+    "Tell, from the reason for the rejection, what the data contradicts from what isn’t known.",
+    "Explain what the verifier can’t decide and what a person has to look at."
+  ],
+  "bibliografia": {
+    "guia-agentes-asd": {
+      "para_que": "“Accountability” and “Validate outputs”. It’s the first reading of the practice: that an agent should show where what it says comes from, and comparing what matters with several sources."
+    },
+    "owasp-evidencia": {
+      "para_que": "Question 4. It’s the second reading: how to know whether a missing event would be noticed. Questions 1 and 5 are where it comes from that the agent can’t write the data it’s checked against."
+    },
+    "alert-bench": {
+      "para_que": "§3.3 and “Empty results and attack dismissal”. In that study, the models dismissed more attacks when more of their searches came back empty. The authors make clear that this doesn’t prove it’s the cause."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "An answer with citations (7 min)",
+      "texto": "Fictional case. At a hot springs resort there were odd sign-ins with the laundry’s account. An agent, a program where a language model chooses the steps, went through the records and answered: “The account got in at 02:14 from a dangerous address (event 105, query 1). It wasn’t used on the bar’s computer between 2 and 3. The access ended with a download at 02:19, so there’s no need to change the password”. Which parts would you believe, which not, and what would you ask for to check each one? Answer without looking anything up. Also note what data would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Three types of claim (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What should it cite? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What the program checks (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Does it pass or not? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What the program doesn’t check (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What’s left for a person (5 min)"
+    },
+    "practica": {
+      "titulo": "Fourteen claims for the hot springs (175 min)"
+    },
+    "error": {
+      "titulo": "The summary for Elsa (18 min)",
+      "pista": "For each statement, find the data it cites and ask yourself what exactly it says, and what was added in the retelling."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

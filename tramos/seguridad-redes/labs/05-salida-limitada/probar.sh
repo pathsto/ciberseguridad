@@ -135,7 +135,7 @@ with open("trabajo/respuestas.txt", "w", encoding="utf-8") as hoja:
 PY
 corre 0 bash check.sh ronda
 dice 'Ronda: 10 de 10'
-sed 's/: router/: proxy/' trabajo/respuestas.txt > hoja.txt && cp hoja.txt trabajo/respuestas.txt
+sed 's/: [Rr]outer/: proxy/' trabajo/respuestas.txt > hoja.txt && cp hoja.txt trabajo/respuestas.txt
 corre 1 bash check.sh ronda
 echo '3 pasa' > trabajo/respuestas.txt
 corre 2 bash check.sh ronda

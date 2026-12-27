@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una panadería, el prompt de un agente dice «no borres pedidos». Un día el modelo pide la herramienta `borrar_pedido`, que está habilitada, y el programa la ejecuta. ¿Qué cambio impide que vuelva a pasar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Escribir la frase del prompt en mayúsculas y al principio",
+        "Que el programa rechace `borrar_pedido` para ese agente",
+        "Pedirle al modelo que confirme antes de borrar"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el programa la rechace. Como en la clase 6 de Diseño y verificación de agentes, el prompt influye en lo que el modelo escribe, y el programa decide qué se ejecuta. El error más probable es el primero: puede ayudar, y el modelo puede no seguirla. Si confirma el mismo modelo, sigue decidiendo él. Hoy vas a poner ese control cuando el texto que convence al modelo está en un registro."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un depósito prueban una regla que avisa cuando una puerta queda abierta más de diez minutos. Todas las pruebas son con puertas que quedaron abiertas media hora, y la regla avisó siempre. ¿Qué regla mala pasaría también esas pruebas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una que no avisa nunca",
+        "Una que avisa recién a los cuarenta minutos",
+        "Una que avisa con cualquier puerta que se abre"
+      ],
+      "correcta": 2,
+      "explicacion": "La que avisa siempre. Como en la clase 6 de Detección y operaciones de seguridad, hacen falta también casos parecidos que no tienen que avisar. Las otras dos fallan con esas mismas pruebas, así que ya quedarían descubiertas. El error más probable es la segunda, que suena a un problema de tiempo: a la media hora no avisa. Hoy, un programa que manda todo a una persona va a parecer perfecto si solo lo probás con textos hostiles."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. La dueña de una tienda de lámparas te autoriza por escrito a probar «mi tienda y todo lo que uso para vender». Los cobros los hace la empresa de pagos. ¿Qué podés probar con esa frase?",
+      "tipo": "opcion",
+      "opciones": [
+        "La tienda y los cobros, porque la frase dice «todo»",
+        "La tienda; para los cobros falta el permiso de la otra empresa",
+        "Nada, porque una autorización tiene que nombrar cada computadora"
+      ],
+      "correcta": 1,
+      "explicacion": "La tienda. Como en la clase 12 de Ética, sociedad y trabajo, nadie autoriza sobre lo que no es suyo, aunque la frase lo incluya. El error más probable es el primero. El tercero pide de más: hace falta que se entienda qué entra y qué no. Hoy vas a escribir el alcance de una prueba chica, contra un programa tuyo."
+    }
+  ]
+}
