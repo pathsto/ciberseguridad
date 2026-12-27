@@ -1,8 +1,6 @@
-# Para comparar · Relacionar procesos, hilos y llamadas al sistema en Linux y Windows
+Cada parte trae la solución de esa parte: podés leer una y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
-**Abrilo con tu trabajo terminado.** Cada parte trae la solución de esa parte.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+**Si hiciste la versión esencial,** en la parte 1 mirá la c, sin el 7316 de Windows, y la d. En la 2, la tabla y la predicción con dos procesos. Si coinciden, y la c y la d tienen su dato, los objetivos 1 y 2 quedan en «logrado». No cuentan qué comparten los hilos ni las partes 3 y 4.
 
 ## 1. Quién es quién
 
@@ -81,8 +79,8 @@ Si el tuyo es otro, buscá un orden que lo rompa. Preguntate: ¿puede un hilo ca
 
 ## Cómo seguir
 
-- **Los cuatro objetivos en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
+- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 1 y el 2 en la esencial. Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y volvé a hacerla otro día. En la parte 3, buscá un orden que termine en 23.
-- **Si un agente te dijo otra cosa,** pedile la columna, la línea de la traza o el orden de pasos en que se apoya, y comprobalo con esta página.
+- **Si un asistente te dijo otra cosa,** pedile la columna, la línea de la traza o el orden de pasos en que se apoya, y comprobalo con esta página.
 
 > **Fuente:** el caso, las tablas y los arreglos son propios. Que los hilos comparten los descriptores abiertos sale de [pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html) y de `CLONE_FILES` en [clone(2)](https://man7.org/linux/man-pages/man2/clone.2.html). Que cada `open` crea un archivo abierto con su propio offset, de [open(2)](https://man7.org/linux/man-pages/man2/open.2.html). Las páginas de manual solo se enlazan. Que Windows reutiliza los identificadores y que conviene comparar `CreationDate`, de la [clase Win32_Process](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-process), de Microsoft, en inglés, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Cambios: resumen con palabras propias. La sección crítica y la exclusión mutua se vieron con el capítulo 26 de [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf), que solo se enlaza. Los veinte órdenes posibles se recorrieron con un programa de Python.

@@ -1,15 +1,10 @@
-# Desafío 1 · Explicar cómo usa la máquina virtual la CPU y la memoria
+Un programa corto corre adentro de una máquina virtual. Lo seguís desde la instrucción hasta la memoria real, encontrás por qué la caché casi no lo ayuda, lo arreglás y decidís cuánta CPU y memoria darle a la máquina.
 
-Cubre las clases 1 a 3 y se resuelve con lo visto hasta la 3.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 1, y la 3 y la 4 usan la 2. Son para profundizar: podés saltearlas. Hacé la 2 y la 5. En la 2 no hace falta la traza: cada acceso trae su dirección.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 1, y la 3 y la 4 usan la 2. Son para profundizar: podés saltearlas. Hacé la 2 y la 5. En la 2 no hace falta la traza: cada acceso trae su dirección. Validá con «esencial».
-
-Un programa corto corre adentro de una máquina virtual. Lo seguís desde la instrucción hasta la memoria real, encontrás por qué la caché casi no lo ayuda, lo arreglás y decidís cuánta CPU y memoria darle a la máquina. Después validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: tus clases.** Podés releer las clases 1 a 3. El asistente entra recién para validar.
+- **Ayuda permitida: tus clases.** Podés releer las clases 1 a 3. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. No hace falta tener una máquina virtual ni instalar nada.
-- **Cuánto lleva.** Entre una hora y media y dos horas. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase 4 o con otro tramo aunque no lo hayas terminado.
+- **A tu ritmo.** Podés cortar entre una parte y otra, y no hay límite de intentos.
 
 ## El caso
 
@@ -82,42 +77,39 @@ Las reglas que valen acá: el manual de VirtualBox pide no asignarle a una máqu
 - Con tu reparto, ¿qué van a mostrar adentro de Cumbre `nproc` y el total de `free -m`?
 - ¿Quién ejecuta el ADD del programa? ¿Y qué pasa cuando el Debian de Cumbre escribe en su disco? Una o dos frases para cada una.
 
-## Qué tenés que lograr
-
-1. **Tu traza sigue la CPU.** Están todas las filas, en orden, con el acumulador, la memoria y cada salto.
-2. **Tus direcciones llegan a la memoria real.** Pasan por las dos tablas, y decís quién interviene en cada acceso y por qué.
-3. **Tu cuenta de la caché es exacta.** También la predicción para 50 números, con su razón.
-4. **Tu arreglo funciona y sabés por qué.** Los misses dejan de crecer, el total sigue bien y las otras dos propuestas quedan contestadas.
-5. **Tu reparto sale de las cuentas.** Respeta las reglas, deja andar al host y explicás qué se ve y quién ejecuta qué adentro.
-
 ## Qué entregás
 
 Un solo texto con las cinco partes numeradas. Las tablas pueden ir con una fila por renglón y comas: `00, 901, 40, , 01`.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae las tablas completas, qué direcciones sirven y cómo decidir si tu reparto alcanza.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado.**
-2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cinco partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Va en el mismo orden que la consigna, y cada parte dice qué hace falta para que su objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **Una fila de la traza:** usá la tabla de instrucciones de la clase 1 y la fila de arriba.
+   - **Una dirección real:** usá las dos tablas. El offset tiene que ser el mismo en los tres números.
+   - **Un hit o un miss:** buscá el último acceso anterior a esa línea. Es hit solo si fue a la misma dirección real.
+   - **Tu reparto:** sumá. Las dos máquinas virtuales más los 5 GB no pasan de 12.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede hacer mal una cuenta, saltearse un acceso o aprobar de más. No le creas sin mirar:
+Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan solo los objetivos 2 y 5. Lo decidís vos.
 
-- **Una fila de la traza** la comprobás con la tabla de instrucciones de la clase 1 y la fila de arriba.
-- **Una dirección real** la comprobás con las dos tablas: el offset tiene que ser el mismo en los tres números.
-- **Un hit o un miss** lo comprobás buscando el último acceso anterior a esa línea. Es hit solo si fue a la misma dirección real.
-- **Tu reparto** lo comprobás sumando: las dos máquinas virtuales más los 5 GB no pasan de 12.
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
+
+- **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
+- **Cuando te pida el trabajo,** pegá las cinco partes en un solo mensaje, sin datos personales. En la esencial, solo la 2 y la 5.
+- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede hacer mal una cuenta, saltearse un acceso o dar por logrado algo que no lo está. No le creas sin mirar:
+
+- Pedile la fila, el número de acceso o la cuenta que usó para decidir. Hacelo también cuando diga «logrado».
+- Comprobá ese dato vos, como en el paso 3 de arriba.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
-
-### Sin un agente
-
-Usá [`comparar.md`](comparar.md). Trae las tablas completas, qué direcciones sirven y cómo decidir si tu reparto alcanza. Con eso podés cerrar el desafío. Contiene la solución, así que abrilo cuando tengas tu trabajo terminado.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los cinco objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
 ## Si te trabás
 
@@ -126,6 +118,6 @@ Lo decidís vos. Está cumplido cuando **los cinco objetivos quedan en «logrado
 - **No te cierra la cuenta de accesos.** ADD, STA y LDA hacen dos: buscar la instrucción y usar el dato. Volvé a la [lectura 1 de la clase 2](../../clases/02-cache-y-memoria-virtual/lectura-1.md).
 - **No ves qué crece con 50 números.** Compará tu primera vuelta con la segunda: los misses de la segunda son los que se repiten.
 - **No sabés cuánta memoria asignar.** Empezá por lo que el host no puede ceder. Volvé a la [lectura 3 de la clase 3](../../clases/03-maquina-virtual-propia/lectura-3.md).
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la parte en la que te trabaste.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte en la que te trabaste.
 
 > **Fuente:** el caso, el programa y las tablas son propios. La máquina y sus instrucciones son una adaptación de colaboradores de Wikipedia, [Little Man Computer](https://en.wikipedia.org/w/index.php?title=Little_Man_Computer&oldid=1390085751), en inglés, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: resumen y programa propios. Las reglas para asignar salen del manual de VirtualBox, en inglés, de Oracle: [«Creating a New Virtual Machine»](https://www.virtualbox.org/manual/topics/create-vm.html) y [«Processor Tab»](https://www.virtualbox.org/manual/topics/BasicConcepts.html). Los mínimos, de la [guía de instalación de Debian](https://www.debian.org/releases/stable/amd64/ch03s04.es.html), §3.4. Los dos solo se enlazan. Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2, en inglés.

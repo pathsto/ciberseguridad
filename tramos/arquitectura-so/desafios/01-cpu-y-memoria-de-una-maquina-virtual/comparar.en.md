@@ -1,12 +1,10 @@
 ---
-original: 1d736cdd78af
+original: 9d654c9d6e9b
 ---
 
-# For comparison · Explain how the virtual machine uses the CPU and memory
+Each part has the solution to that part: you can read one and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
-**Open it once your work is finished.** Each part has the solution to that part.
-
-It is for validating without an agent. It also helps you review what an agent answered.
+**If you did the essential version,** parts 2 and 5 are enough.
 
 ## 1. The trace
 
@@ -120,8 +118,8 @@ For example, 2 CPUs and 2 GB for each one leave 8 GB for the host. 4 CPUs and 4 
 
 ## What to do next
 
-- **All five objectives “achieved”:** the challenge is complete. Keep your work.
+- **The objectives of your version “achieved”:** the challenge is complete. That is all five in the full version, and 2 and 5 in the essential one. Keep your work.
 - **Any of them “not yet”:** fix it and repeat that part. If you had to copy the solution, close it and do it again another day with the total at 33.
-- **If an agent told you something else,** ask it for the access number or the row, and follow it with this page. If your calculation matches the one here, the agent was wrong.
+- **If an assistant told you something else,** ask it for the access number or the row, and follow it with this page. If your calculation matches the one here, the assistant was wrong.
 
 > **Source:** the program, the tables and the calculations are our own. The traces were checked with a Python program that follows the rules of the case. That the virtual machine's memory is no longer available to the host, and the rules for the CPU, come from the [VirtualBox manual](https://www.virtualbox.org/manual/topics/create-vm.html), by Oracle, and the minimums, from the [Debian installation guide](https://www.debian.org/releases/stable/amd64/ch03s04.en.html), §3.4; both are only linked.

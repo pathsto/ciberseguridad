@@ -1,12 +1,10 @@
 ---
-original: 9bca482cb4fa
+original: b52a25c921ef
 ---
 
-# For comparison · Control file permissions and isolation with Bash and PowerShell scripts
+Each part has the solution to that part: you can read one and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
-**Open it once your work is finished.** Each part has the solution to that part.
-
-It is for validating without an agent. It also helps you review what an agent answered.
+**If you did the essential version,** parts 1, 2 and 4 are enough.
 
 ## 1. Who can do what
 
@@ -76,7 +74,13 @@ exit 0
 
 `drum.txt` does not belong there: 664 gives the `w` to the group, not to the others.
 
-**If your script is different,** it is fine if it gives this in the five cases and works in three more: a folder that is 777 itself, a path with spaces and two arguments. Look at two things that slip by. With `find … | while read …`, the code you see is the one from `while`, and the variables the loop changes are lost when it ends. With `-type f`, you do not see open folders. And on macOS, `find` gives no warning if a folder has the `r` but not the `x`: there, this script can give 0 without having looked inside.
+**If your script is different,** it is fine if it gives this in the five cases and works in three more:
+
+- **A folder that is 777 itself:** it also comes out in an `open:` line, and the code is 1.
+- **A path with spaces:** it gives the same as that folder would with another name.
+- **Two arguments:** a message on standard error, and the code is 2.
+
+Look at two things that slip by. With `find … | while read …`, the code you see is the one from `while`, and the variables the loop changes are lost when it ends. With `-type f`, you do not see open folders. And on macOS, `find` gives no warning if a folder has the `r` but not the `x`: there, this script can give 0 without having looked inside.
 
 **The limit.** A 0 says that at that moment no other account had the `w` through the third class. It says nothing about who is in the group, about root or about what changes later. And the other way around, an “open” file may be out of reach, if a folder in the path does not give the `x`. One is enough.
 
@@ -128,7 +132,13 @@ The `dues.txt` row is a `Deny`: it denies, it does not open. The `MURGA\fede` on
 
 **We did not run it.** This script was followed by hand with the documentation. If you ran it with `-File` and you see the warning and the code but no objects, that is not a fault in your script: the `exit` can cut off the table before it appears. Run it from an open PowerShell, as the challenge says. If it still gives something else, believe the run and look at which line they part ways.
 
-**Objective 3 is “achieved”** if your script gives what is in the table, returns objects and you explained why no row comes out and why the code is 0.
+**If your script is different,** try it or follow it by hand with three more listings, all with the line of column names:
+
+- **With no rows:** no objects, and the code is 2.
+- **Only with the first row,** the one for `MURGA\zulma`: no objects, and the code is 0.
+- **That same row, with `Everyone` instead of `MURGA\zulma`:** one object, and the code is 1. `FullControl` includes everything.
+
+**Objective 3 is “achieved”** if your script gives what is in the table and in those three listings, returns objects and you explained why no row comes out and why the code is 0.
 
 ## 4. Close and isolate
 
@@ -156,13 +166,13 @@ Mounting the whole of `/srv/murga` with `:ro` and another account is not enough:
 
 **What it still shares.** The server's **kernel**: the program is one more process and the same kernel handles its system calls. A bug in that kernel can break the separation. It also shares the CPU and the memory, with no limit unless you set one, and the files you mounted. A virtual machine boots its own kernel, and the hypervisor separates it.
 
-**Objective 4 is “achieved”** if you closed the three things without touching others, your `docker run` meets the three points with their reasons and you named the kernel.
+**Objective 4 is “achieved”** if you closed the three things without touching others, your `docker run` meets the three points with their reasons, and you said that it shares the kernel and that a virtual machine has its own.
 
 ## What to do next
 
-- **All four objectives “achieved”:** the challenge is complete. Keep your scripts.
+- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and 1, 2 and 4 in the essential one. Keep your scripts.
 - **Any of them “not yet”:** fix it and repeat that part. If you had to copy a script, close it and write it again another day for what is open to the **group**.
-- **If an agent told you something else,** ask it for the exact case and try it in your test folder, or follow it with this page.
+- **If an assistant told you something else,** ask it for the exact case and try it in your test folder, or follow it with this page.
 
 When you finish, you can delete the new folder you created for the test. First check that there is nothing else in it.
 

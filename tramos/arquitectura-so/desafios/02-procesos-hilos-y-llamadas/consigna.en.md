@@ -1,19 +1,14 @@
 ---
-original: 4a4f377e6a67
+original: 2856387fa186
 ---
 
-# Challenge 2 · Relate processes, threads and system calls in Linux and Windows
+A program runs on Linux and on Windows, and sometimes it gets the total wrong. With saved output from both systems, you reconstruct which processes and threads there are, what they asked the kernel for and where the count was lost.
 
-It covers classes 4 to 7 and can be solved with what you have seen up to class 7.
+**If you did only the essential classes, there is a shorter version.** Threads use class 5, and Windows, class 6. They are to go deeper: you can skip 1a, 1b, 1e, what the threads share and parts 3 and 4. Do 1c and 1d only for Linux, the table of `read` calls and the prediction with two processes.
 
-**If you did only the essential classes, there is a shorter version.** Threads use class 5, and Windows, class 6. They are to go deeper: you can skip 1a, 1b, 1e, what the threads share and parts 3 and 4. Do 1c and 1d only for Linux, the table of `read` calls and the prediction with two processes. Validate with “essential”.
-
-A program runs on Linux and on Windows, and sometimes it gets the total wrong. With saved output from both systems, you reconstruct which processes and threads there are, what they asked the kernel for and where the count was lost. Then you validate your work with an agent or with the solution for comparison. You do not have to wait for anyone.
-
-- **Allowed help: documentation.** Classes 4 to 7 and the pages they link to are fine. The assistant only comes in to validate.
+- **Allowed help: documentation.** Classes 4 to 7 and the pages they link to are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. **You do not need Linux or Windows:** all the output is here.
-- **How long it takes.** About an hour and three quarters. This is an estimate: we have not measured it yet. You can stop after any part and there is no limit on attempts.
-- **It does not block anything.** You can go on to class 8 or to another stage even if you have not finished it.
+- **At your own pace.** You can stop between one part and the next, and there is no limit on attempts.
 
 ## The case
 
@@ -163,41 +158,39 @@ ProcessId Name        CreationDate
 - Explain why, with your change, **no order** loses a sum. “I ran it many times” is not a reason.
 - Say which test you would do, which result would show you that the fix does not work, and what the test does not prove if it goes well.
 
-## What you have to achieve
-
-1. **You read the listings without making things up.** The five answers have their detail, and the ones that cannot be known are named.
-2. **You follow the calls.** The table of `read` calls is right, you explain what the threads share and you predict what happens with two processes.
-3. **You find the bug.** Your order ends in 41, you explain what the trace does not show and you answer the conclusion about Windows.
-4. **Your fix works in any order,** with its reason and a test that says how far it goes.
-
 ## What you hand in
 
 A single text with the four parts numbered. Tables can be written as one row per line with commas.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has the answers with their details, the table of `read` calls, how to check your order and three fixes that work.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button, which keeps the spaces in the output. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished.**
-2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific detail from your work. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** It follows the same order as the assignment, and each part says what its objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **A detail from the listings:** name the column that says it.
+   - **A sum of birds:** use the lines of `sightings.txt`.
+   - **Your order of steps:** follow it on paper, with three boxes: `total`, A's register and B's register.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can misread a column, take for granted something the listing does not say or approve too much. Do not believe it without looking:
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, only objectives 1 and 2 count, with what you did of each one. You decide.
 
-- **A detail from the listings:** check it in the column it names. If it cannot point to the column, be suspicious.
-- **A sum of birds:** check it with the lines of `sightings.txt`.
-- **Your order of steps:** check it on paper, with three boxes: `total`, A's register and B's register.
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
+
+- **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
+- **When it asks for your work,** paste all four parts in a single message, without personal data. In the essential version, 1c and 1d for Linux, the table and the prediction.
+- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can misread a column, take for granted something the listing does not say or call something achieved when it is not. Do not believe it without looking:
+
+- Ask it for the column or the line of the trace it used to decide. Do that when it says “achieved” too. If it cannot point to it, be suspicious.
 - **If it says your fix fails,** ask for the exact order of steps and follow it. If it says it works, ask why no order breaks it.
+- Check that fact yourself, as in step 3 above.
 - If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
-
-### Without an agent
-
-Use [`comparar.en.md`](comparar.en.md). It has the answers with their details, the table of `read` calls, how to check your order and three fixes that work. That is enough to complete the challenge. It contains the solution, so open it once your work is finished.
-
-## When it is complete
-
-You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific detail that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
 ## If you get stuck
 
@@ -206,6 +199,6 @@ You decide. It is complete when **all four objectives are “achieved”** and, 
 - **You do not know from which byte each `read` starts.** The offset starts at 0 and moves forward with what is read. Go back to [reading 2 of class 7](../../clases/07-llamadas-al-sistema/lectura-2.en.md).
 - **Your order gives 64 or 23.** Look at who stores last and what it had loaded. Go back to [reading 2 of class 5](../../clases/05-que-comparten-los-hilos/lectura-2.en.md).
 - **You cannot think of a fix.** The problem appears because two threads write the same variable. Do both of them need to write it? Do they need to be able to do it at the same time?
-- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open `comparar.en.md` and read only the part where you got stuck.
+- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open “Compare your solution” and read only the part where you got stuck.
 
 > **Source:** the case, the program, the file and the output are our own. The format of the output follows the manual pages [ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html), [strace(1)](https://man7.org/linux/man-pages/man1/strace.1.html) and [clone(2)](https://man7.org/linux/man-pages/man2/clone.2.html), which are only linked, and the [Win32_Process class](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-process), by Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). That a model can present something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2.

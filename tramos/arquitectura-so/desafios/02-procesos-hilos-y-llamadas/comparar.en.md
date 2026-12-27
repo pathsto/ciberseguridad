@@ -1,12 +1,10 @@
 ---
-original: a8f3dacd0d4f
+original: 6f6eb1d18423
 ---
 
-# For comparison · Relate processes, threads and system calls in Linux and Windows
+Each part has the solution to that part: you can read one and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
-**Open it once your work is finished.** Each part has the solution to that part.
-
-It is for validating without an agent. It also helps you review what an agent answered.
+**If you did the essential version,** in part 1 look at c, without 7316 on Windows, and d. In part 2, the table and the prediction with two processes. If they match, and c and d have their detail, objectives 1 and 2 are “achieved”. What the threads share and parts 3 and 4 do not count.
 
 ## 1. Who is who
 
@@ -85,8 +83,8 @@ If yours is a different one, look for an order that breaks it. Ask yourself: can
 
 ## What to do next
 
-- **All four objectives “achieved”:** the challenge is complete. Keep your work.
+- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and 1 and 2 in the essential one. Keep your work.
 - **Any of them “not yet”:** fix it and repeat that part. If you had to copy the solution, close it and do it again another day. In part 3, look for an order that ends in 23.
-- **If an agent told you something else,** ask it for the column, the line of the trace or the order of steps it relies on, and check it with this page.
+- **If an assistant told you something else,** ask it for the column, the line of the trace or the order of steps it relies on, and check it with this page.
 
 > **Source:** the case, the tables and the fixes are our own. That threads share open descriptors comes from [pthreads(7)](https://man7.org/linux/man-pages/man7/pthreads.7.html) and from `CLONE_FILES` in [clone(2)](https://man7.org/linux/man-pages/man2/clone.2.html). That each `open` creates an open file with its own offset, from [open(2)](https://man7.org/linux/man-pages/man2/open.2.html). The manual pages are only linked. That Windows reuses identifiers and that it is a good idea to compare `CreationDate`, from the [Win32_Process class](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-process), by Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: summary in our own words. The critical section and mutual exclusion were covered with chapter 26 of [Operating Systems: Three Easy Pieces](https://pages.cs.wisc.edu/~remzi/OSTEP/threads-intro.pdf), which is only linked. The twenty possible orders were checked with a Python program.

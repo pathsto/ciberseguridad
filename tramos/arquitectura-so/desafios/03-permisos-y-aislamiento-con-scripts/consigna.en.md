@@ -1,19 +1,14 @@
 ---
-original: a5de2fd5e0ab
+original: d0dd932bbd2b
 ---
 
-# Challenge 3 · Control file permissions and isolation with Bash and PowerShell scripts
+Two scripts say everything is fine and they checked almost nothing. First you decide on paper what each account can do. Then you fix the scripts, close what was left open and give a container only what it needs.
 
-It covers classes 8 to 12 and can be solved with what you have seen up to class 12.
+**If you did only the essential classes, there is a shorter version.** Part 3, the PowerShell one, uses class 12, to go deeper: you can skip it. Do the other three.
 
-**If you did only the essential classes, there is a shorter version.** Part 3, the PowerShell one, uses class 12, to go deeper: you can skip it. Do the other three. Validate with “essential”.
-
-Two scripts say everything is fine and they checked almost nothing. First you decide on paper what each account can do. Then you fix the scripts, close what was left open and give a container only what it needs. At the end you validate your work with an agent or with the solution for comparison. You do not have to wait for anyone.
-
-- **Allowed help: documentation.** Classes 8 to 12, `man` and the pages they link to are fine. The assistant only comes in to validate.
+- **Allowed help: documentation.** Classes 8 to 12, `man` and the pages they link to are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** Parts 1 and 4, on paper. Parts 2 and 3 are scripts. **One system is enough, and so is having neither:** everything needed to follow them by hand is here.
-- **How long it takes.** Between two hours and two and a half. This is an estimate: we have not measured it yet. You can stop after any part and there is no limit on attempts.
-- **It does not block anything.** You can go on to class 13 or to another stage even if you have not finished it.
+- **At your own pace.** You can stop between one part and the next, and there is no limit on attempts.
 
 ## The case
 
@@ -193,40 +188,39 @@ Hand in:
   The image does not say which account it runs as. Write a command that lets the program work and does three things: it does not run as root, it cannot change anything in `/srv/murga`, and it **receives nothing it does not need**, not even to look at. Justify each option.
 - **What is not isolated.** Someone answers: “With that command it is like having it on another machine”. What does that container still share with the server, and what would change with a virtual machine?
 
-## What you have to achieve
-
-1. **You decide each access with its rule.** The ten cases are right and each one names what decides it.
-2. **Your Bash script does what is asked.** It finds everything, does not get confused by names and never says it checked everything if it could not.
-3. **Your PowerShell script does what is asked.** It returns objects, warns about what it does not know and its codes tell the truth.
-4. **What you close and what you mount is just enough.** Your commands do not touch too much, the container receives only what it needs and you know what it still shares.
-
 ## What you hand in
 
 A single text with the four parts numbered and the two full scripts, each in its own block.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has the ten accesses with their rule, a version of each script that does what is asked, what all the cases have to give and how to check a different script.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button, which keeps the scripts as they are. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished.**
-2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data. If your output shows your user name, change it.
-3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific detail from your work. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** It follows the same order as the assignment, and each part says what its objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **A permission:** count the ten characters and choose a single class.
+   - **A script:** run the case in your test folder, or follow it line by line.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can misread a permission, say a script works without having run it or approve too much. Do not believe it without looking:
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, objectives 1, 2 and 4 count. You decide.
 
-- **A permission:** check it by counting the ten characters and choosing a single class.
-- **If it says your script fails,** ask for the exact case and try it in your test folder, or follow it line by line. If it says it works, look at whether it ran it or read it.
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
+
+- **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
+- **When it asks for your work,** paste all four parts in a single message, without personal data. In the essential version, 1, 2 and 4. If your output shows your user name, change it.
+- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can misread a permission, say a script works without having run it or call something achieved when it is not. Do not believe it without looking:
+
+- Ask it for the row, the case or the line of your work it used to decide. Do that when it says “achieved” too.
+- **If it says your script fails,** ask for the exact case. If it says it works, look at whether it ran it or read it.
 - **Do not run a command it gives you without reading it first.** This challenge does not need any with `sudo` or outside your test folder.
+- Check that fact yourself, as in step 3 above.
 - If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
-
-### Without an agent
-
-Use [`comparar.en.md`](comparar.en.md). It has the ten accesses with their rule, a version of each script that does what is asked, what all the cases have to give and how to check a different script. That is enough to complete the challenge. It contains the solution, so open it once your work is finished.
-
-## When it is complete
-
-You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific detail that shows it and that you checked. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
 ## If you get stuck
 
@@ -235,6 +229,6 @@ You decide. It is complete when **all four objectives are “achieved”** and, 
 - **Your script does not see all the levels.** In the practice of class 11 you used a command that goes through a whole folder and picks by permissions. Look too at which code it ends with if it could not get in somewhere.
 - **The code is always 0.** Which command does the `$?` you are saving belong to? Go back to [reading 2 of class 11](../../clases/11-administracion-con-bash/lectura-2.en.md).
 - **PowerShell returns nothing and gives no warning.** Follow one row through the pipeline, command by command. Go back to [reading 2 of class 12](../../clases/12-administracion-con-powershell/lectura-2.en.md).
-- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open `comparar.en.md` and read only the part where you got stuck.
+- **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open “Compare your solution” and read only the part where you got stuck.
 
 > **Source:** the case, the scripts, the test folder and the listing are our own. That the permissions of a symbolic link are not used on Linux comes from [symlink(7)](https://man7.org/linux/man-pages/man7/symlink.7.html), which is only linked. The names of the rights and what each one includes, from [FileSystemRights](https://learn.microsoft.com/en-us/dotnet/api/system.security.accesscontrol.filesystemrights), and the list of permissions, from [Get-Acl](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.security/get-acl); the operators, from [about_Comparison_Operators](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_comparison_operators), and [ConvertFrom-Csv](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/convertfrom-csv); by Microsoft, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes: summary in our own words. The Docker options, from [Bind mounts](https://docs.docker.com/engine/storage/bind-mounts/) and [Running containers](https://docs.docker.com/engine/containers/run/), which are only linked. That a model can present something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2.

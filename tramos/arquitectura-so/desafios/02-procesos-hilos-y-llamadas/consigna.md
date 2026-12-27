@@ -1,15 +1,10 @@
-# Desafío 2 · Relacionar procesos, hilos y llamadas al sistema en Linux y Windows
+Un programa corre en Linux y en Windows, y a veces da mal el total. Con salidas guardadas de los dos sistemas, reconstruís qué procesos e hilos hay, qué le pidieron al kernel y dónde se perdió la cuenta.
 
-Cubre las clases 4 a 7 y se resuelve con lo visto hasta la 7.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Los hilos usan la clase 5, y Windows, la 6. Son para profundizar: podés saltear 1a, 1b, 1e, qué comparten los hilos y las partes 3 y 4. Hacé 1c y 1d solo con Linux, la tabla de los `read` y la predicción con dos procesos.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Los hilos usan la clase 5, y Windows, la 6. Son para profundizar: podés saltear 1a, 1b, 1e, qué comparten los hilos y las partes 3 y 4. Hacé 1c y 1d solo con Linux, la tabla de los `read` y la predicción con dos procesos. Validá con «esencial».
-
-Un programa corre en Linux y en Windows, y a veces da mal el total. Con salidas guardadas de los dos sistemas, reconstruís qué procesos e hilos hay, qué le pidieron al kernel y dónde se perdió la cuenta. Después validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: documentación.** Valen las clases 4 a 7 y las páginas que enlazan. El asistente entra recién para validar.
+- **Ayuda permitida: documentación.** Valen las clases 4 a 7 y las páginas que enlazan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. **No hace falta Linux ni Windows:** todas las salidas están acá.
-- **Cuánto lleva.** Alrededor de una hora y tres cuartos. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase 8 o con otro tramo aunque no lo hayas terminado.
+- **A tu ritmo.** Podés cortar entre una parte y otra, y no hay límite de intentos.
 
 ## El caso
 
@@ -159,41 +154,39 @@ ProcessId Name        CreationDate
 - Explicá por qué con tu cambio **ningún orden** pierde una suma. «Lo corrí muchas veces» no es una razón.
 - Decí qué prueba harías, qué resultado te mostraría que el arreglo no sirve y qué no demuestra la prueba si sale bien.
 
-## Qué tenés que lograr
-
-1. **Leés los listados sin inventar.** Las cinco respuestas tienen su dato, y las que no se pueden saber están dichas.
-2. **Seguís las llamadas.** La tabla de los `read` está bien, explicás qué comparten los hilos y predecís qué pasa con dos procesos.
-3. **Encontrás la falla.** Tu orden termina en 41, explicás qué no muestra la traza y contestás la conclusión sobre Windows.
-4. **Tu arreglo sirve en cualquier orden,** con su razón y una prueba que dice hasta dónde llega.
-
 ## Qué entregás
 
 Un solo texto con las cuatro partes numeradas. Las tablas pueden ir con una fila por renglón y comas.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae las respuestas con su dato, la tabla de los `read`, cómo comprobar tu orden y tres arreglos que sirven.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*, que conserva los espacios de las salidas. **Hacelo cuando tengas tu trabajo terminado.**
-2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Va en el mismo orden que la consigna, y cada parte dice qué hace falta para que su objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **Un dato de los listados:** nombrá la columna que lo dice.
+   - **Una suma de aves:** usá los renglones de `avistajes.txt`.
+   - **Tu orden de pasos:** seguilo en papel, con tres casilleros: `total`, el registro de A y el registro de B.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede leer mal una columna, dar por sabido algo que el listado no dice o aprobar de más. No le creas sin mirar:
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan solo los objetivos 1 y 2, con lo que hiciste de cada uno. Lo decidís vos.
 
-- **Un dato de los listados** lo comprobás en la columna que nombra. Si no puede señalar la columna, desconfiá.
-- **Una suma de aves** la comprobás con los renglones de `avistajes.txt`.
-- **Tu orden de pasos** lo comprobás en papel, con tres casilleros: `total`, el registro de A y el registro de B.
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
+
+- **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje, sin datos personales. En la esencial van 1c y 1d de Linux, la tabla y la predicción.
+- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede leer mal una columna, dar por sabido algo que el listado no dice o dar por logrado algo que no lo está. No le creas sin mirar:
+
+- Pedile la columna o la línea de la traza que usó para decidir. Hacelo también cuando diga «logrado». Si no la puede señalar, desconfiá.
 - **Si dice que tu arreglo falla,** pedile el orden exacto de pasos y seguilo. Si dice que anda, pedile por qué ningún orden lo rompe.
+- Comprobá ese dato vos, como en el paso 3 de arriba.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
-
-### Sin un agente
-
-Usá [`comparar.md`](comparar.md). Trae las respuestas con su dato, la tabla de los `read`, cómo comprobar tu orden y tres arreglos que sirven. Con eso podés cerrar el desafío. Contiene la solución, así que abrilo cuando tengas tu trabajo terminado.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
 ## Si te trabás
 
@@ -202,6 +195,6 @@ Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «lograd
 - **No sabés desde qué byte lee cada `read`.** El offset arranca en 0 y avanza con lo que se lee. Volvé a la [lectura 2 de la clase 7](../../clases/07-llamadas-al-sistema/lectura-2.md).
 - **Tu orden da 64 o 23.** Fijate quién guarda último y qué había cargado. Volvé a la [lectura 2 de la clase 5](../../clases/05-que-comparten-los-hilos/lectura-2.md).
 - **No se te ocurre un arreglo.** El problema aparece porque dos hilos escriben la misma variable. ¿Hace falta que la escriban los dos? ¿Hace falta que puedan hacerlo a la vez?
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la parte en la que te trabaste.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte en la que te trabaste.
 
 > **Fuente:** el caso, el programa, el archivo y las salidas son propios. La forma de las salidas sigue las páginas de manual [ps(1)](https://man7.org/linux/man-pages/man1/ps.1.html), [strace(1)](https://man7.org/linux/man-pages/man1/strace.1.html) y [clone(2)](https://man7.org/linux/man-pages/man2/clone.2.html), que solo se enlazan, y la [clase Win32_Process](https://learn.microsoft.com/en-us/windows/win32/cimwin32prov/win32-process), de Microsoft, en inglés, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.es). Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2, en inglés.
