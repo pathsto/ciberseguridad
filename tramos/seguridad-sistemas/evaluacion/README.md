@@ -20,7 +20,7 @@ Cubre las clases 1 a 15.
 
 - **El proyecto:** una máquina virtual endurecida para una organización ficticia, con su tabla de quién puede hacer qué, sus scripts, el script que vuelve a comprobar y su informe. Lo validás vos con [`validar-proyecto.md`](validar-proyecto.md), y vos decidís si está. No entra en la regla.
 - **La evaluación final, sin ayuda:** encontrar y reparar un equipo que se apartó de su tabla en más de un punto, y decir antes qué se espera de cada cambio; leer un registro, decidir si se aceptan dos tokens, explicar una decisión de permisos y contestar preguntas de dos tramos anteriores. Son los casos de este kit. Te corregís con la [lista](lista.md).
-- **Los desafíos:** el plan del tramo tiene tres. No entran en la regla ni frenan nada de lo que sigue.
+- **Los desafíos:** el tramo tiene tres. Están en el sitio y son optativos. No entran en la regla ni frenan nada de lo que sigue.
 
 ## Los criterios
 

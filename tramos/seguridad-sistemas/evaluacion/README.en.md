@@ -1,5 +1,5 @@
 ---
-original: 8029322fa092
+original: 4ca7e04d22cb
 ---
 
 # Systems security and identity assessment
@@ -24,7 +24,7 @@ It covers classes 1 to 15.
 
 - **The project:** a virtual machine hardened for a fictional organization, with its table of who can do what, its scripts, the script that checks again and its report. You validate it with [`validar-proyecto.en.md`](validar-proyecto.en.md), and you decide whether it is done. It is not part of the rule.
 - **The final assessment, without help:** finding and repairing a machine that drifted from its table in more than one place, and saying beforehand what each change should do; reading a log, deciding whether two tokens are accepted, explaining a decision about permissions and answering questions from two earlier stages. Those are the cases in this kit. You mark yourself with the [checklist](lista.md).
-- **The challenges:** the stage plan has three. They are not part of the rule and do not hold back anything that comes next.
+- **The challenges:** the stage has three. They are on the site and are optional. They are not part of the rule and do not hold back anything that comes next.
 
 ## The criteria
 

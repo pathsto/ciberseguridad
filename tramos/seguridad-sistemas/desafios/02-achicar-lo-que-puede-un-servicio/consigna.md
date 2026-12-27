@@ -150,7 +150,7 @@ Los tres equipos tienen Debian 13, que es `trixie`. En cada uno hay un servicio 
 
 | Equipo | Versión instalada | Qué más se sabe |
 | --- | --- | --- |
-| `atril` | `2.3.1-4+deb13u12` | Se instaló hoy a las 7:00. `partituras` corre desde el lunes. En su `/proc/PID/maps` dice `/usr/lib/x86_64-linux-gnu/libpliego.so.2 (deleted)` |
+| `atril` | `2.3.1-4+deb13u12` | Se instaló hoy a las 7:00, en lugar de la `2.3.1-4+deb13u10`, que estaba desde enero. `partituras` corre desde el lunes. En su `/proc/PID/maps` dice `/usr/lib/x86_64-linux-gnu/libpliego.so.2 (deleted)` |
 | `tablero` | `2.3.1-4+deb13u8` | El servicio corre desde hoy a las 8:00. En su `maps`, la biblioteca figura sin `(deleted)` |
 | `afinador` | `5.4.0-1` | El servicio corre desde hoy a las 9:00 y figura sin `(deleted)`. Alguien bajó el `.deb` de un foro. Su SHA-256 no está en el `Packages` de Debian, que ofrece la `2.3.1-4+deb13u12` |
 

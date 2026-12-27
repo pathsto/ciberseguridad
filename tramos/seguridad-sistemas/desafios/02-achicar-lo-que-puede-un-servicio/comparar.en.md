@@ -1,5 +1,5 @@
 ---
-original: ecd0c08f706e
+original: 1c37c0b72a43
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
@@ -108,7 +108,7 @@ The row that counts is the one for `trixie`.
 
 | Machine | Is the fix running? | The fact | What you do |
 | --- | --- | --- | --- |
-| `atril` | **no** | `u12` is later than `u11`, and `maps` says `(deleted)`: the process uses the old file | Restart `partituras` and look again |
+| `atril` | **no** | `maps` says `(deleted)`: the process uses the old file, from `u10`, which is earlier than `u11`. `u12` carries the fix, but it is not running yet | Restart `partituras` and look again |
 | `tablero` | **no** | `u8` is earlier than `u11`. The number is compared as a number | Update and restart the service |
 | `afinador` | **cannot be known** | It is not the package Debian published. Whoever built it chose the number | Install Debian's, restart, and look at what else came from there |
 

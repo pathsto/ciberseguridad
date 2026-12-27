@@ -1,5 +1,5 @@
 ---
-original: 78129b10711d
+original: c281c0162792
 ---
 
 An orchestra's sheet music archive works well, and that is the problem: nobody looked at how much more it can do. You write the unit it should have, say who stops each request, decide whether a fix is already running and change a key that was left in plain sight. At every step, the service has to keep working.
@@ -154,7 +154,7 @@ The three machines run Debian 13, which is `trixie`. On each one there is a serv
 
 | Machine | Installed version | What else is known |
 | --- | --- | --- |
-| `atril` | `2.3.1-4+deb13u12` | It was installed today at 7:00. `partituras` has been running since Monday. Its `/proc/PID/maps` says `/usr/lib/x86_64-linux-gnu/libpliego.so.2 (deleted)` |
+| `atril` | `2.3.1-4+deb13u12` | It was installed today at 7:00, replacing `2.3.1-4+deb13u10`, which had been there since January. `partituras` has been running since Monday. Its `/proc/PID/maps` says `/usr/lib/x86_64-linux-gnu/libpliego.so.2 (deleted)` |
 | `tablero` | `2.3.1-4+deb13u8` | The service has been running since 8:00 today. In its `maps`, the library appears without `(deleted)` |
 | `afinador` | `5.4.0-1` | The service has been running since 9:00 today and it appears without `(deleted)`. Someone downloaded the `.deb` from a forum. Its SHA-256 is not in Debian's `Packages`, which offers `2.3.1-4+deb13u12` |
 

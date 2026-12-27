@@ -104,7 +104,7 @@ La fila que vale es la de `trixie`.
 
 | Equipo | ¿Corre el arreglo? | El dato | Qué hacés |
 | --- | --- | --- | --- |
-| `atril` | **no** | `u12` es posterior a `u11`, y `maps` dice `(deleted)`: el proceso usa el archivo viejo | Reiniciar `partituras` y volver a mirar |
+| `atril` | **no** | `maps` dice `(deleted)`: el proceso usa el archivo viejo, de la `u10`, que es anterior a `u11`. La `u12` trae el arreglo, pero todavía no corre | Reiniciar `partituras` y volver a mirar |
 | `tablero` | **no** | `u8` es anterior a `u11`. El número se compara como número | Actualizar y reiniciar el servicio |
 | `afinador` | **no se puede saber** | No es el paquete que publicó Debian. El número lo puso quien lo armó | Instalar el de Debian, reiniciar y mirar qué más vino de ahí |
 

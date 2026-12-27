@@ -1,5 +1,5 @@
 ---
-original: d671cd5f3989
+original: ae9c375d2d35
 ---
 
 Act as the **validator** of an exercise about systemd services, AppArmor, Windows permissions, package versions and a service's keys. I am going to paste my work and you are going to tell me, objective by objective, whether it is achieved and which specific fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
@@ -160,7 +160,7 @@ The three machines run Debian 13, which is `trixie`. On each one there is a serv
 
 | Machine | Installed version | What else is known |
 | --- | --- | --- |
-| `atril` | `2.3.1-4+deb13u12` | It was installed today at 7:00. `partituras` has been running since Monday. Its `/proc/PID/maps` says `/usr/lib/x86_64-linux-gnu/libpliego.so.2 (deleted)` |
+| `atril` | `2.3.1-4+deb13u12` | It was installed today at 7:00, replacing `2.3.1-4+deb13u10`, which had been there since January. `partituras` has been running since Monday. Its `/proc/PID/maps` says `/usr/lib/x86_64-linux-gnu/libpliego.so.2 (deleted)` |
 | `tablero` | `2.3.1-4+deb13u8` | The service has been running since 8:00 today. In its `maps`, the library appears without `(deleted)` |
 | `afinador` | `5.4.0-1` | The service has been running since 9:00 today and it appears without `(deleted)`. Someone downloaded the `.deb` from a forum. Its SHA-256 is not in Debian's `Packages`, which offers `2.3.1-4+deb13u12` |
 
@@ -246,7 +246,7 @@ An empty `CapabilityBoundingSet=` helps, but it is not required if `NoNewPrivile
 | j | no | Entry 4 is skipped: that group is only used to deny. The list ends |
 | k | no | The service's token is from before. The service has to be restarted |
 
-**3.** `atril`: **no**. What is installed carries the fix, and the process is still on the old file: the service has to be restarted. `tablero`: **no**. `u8` is earlier than `u11`: update and restart. `afinador`: **cannot be known**. It is not Debian's package, and a higher number proves nothing: install Debian's and restart.
+**3.** `atril`: **no**. What is installed carries the fix, and the process is still on the old file, from `u10`, which does not: the service has to be restarted. `tablero`: **no**. `u8` is earlier than `u11`: update and restart. `afinador`: **cannot be known**. It is not Debian's package, and a higher number proves nothing: install Debian's and restart.
 
 **4.** **a.** With `systemctl show` or `systemctl cat`, any account on `atril`; in the unit file; in the environment inherited by the service and `qpdf`. **b.** `tablero` still has to use the new one, `a1` has to be withdrawn, and it has to be tested that it is refused. **c.** Issue; store `a2` where each service reads it; restart both; look in the log that both use `a2`; withdraw `a1`; test both sides. **d.** R7: by then both had used `a2`. R6 shows that someone used `a1` from `atril` after `partituras` changed. It does not show who or which program. It is not a reason to keep waiting.
 
