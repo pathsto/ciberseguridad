@@ -119,8 +119,10 @@ def respuestas():
     if not re.search(LA_ENTRADA, simple(campos["entrada"])):
         falla(t("«entrada:» tiene que nombrar la clave por la que entraron, como en credenciales.csv", "“entry:” has to name the key they got in with, as in credenciales.csv"))
     dicho = simple(campos["no_se_miro"])
-    if re.match(r"(nada|ningun\w*|nothing|none)\b", dicho) or not re.search(
-            r"/usr|/boot|/var|/tmp|program|paquete|package|arranque|boot|kernel|nucleo|memori|memory|duen|owner|permis|sistema|system", dicho):
+    # «Nada, se miró todo» no nombra lo que falta. «Nada de /usr/bin» y «ningún programa» sí.
+    todo_mirado = re.match(r"\W*(nada|ningun[oa]?|nothing|none)\b( ?[^\w\s/](?! ?(ni|nor|not)\b)|$|[^.,;:]*\b(sin (mirar|revisar|comparar)|dej\w+ de (mirar|revisar)|left out|missed|unchecked)\b)", dicho)
+    if todo_mirado or not re.search(
+            r"/usr|/boot|/var|/tmp|binari|\bram\b|program|paquete|package|arranque|boot|kernel|nucleo|memori|memory|duen|owner|permis|sistema|system", dicho):
         falla(t("«no_se_miro:» tiene que nombrar al menos uno de los lugares que alcance.txt dice que nadie miró", "“not_looked_at:” has to name at least one of the places alcance.txt says nobody looked at"))
     palabra(campos, "radio", "radio", "reinstalar")
     if palabra(campos, "club", "club", "limpiar") == "reinstalar":

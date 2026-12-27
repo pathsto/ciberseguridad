@@ -1,5 +1,5 @@
 ---
-original: 6c2c47a93d3d
+original: e921886a5c26
 ---
 # Solution: open the shop again
 
@@ -25,7 +25,9 @@ trabajo/sospechoso/root/.ssh/authorized_keys
 trabajo/sospechoso/usr/local/lib/sincronizar.sh
 ```
 
-**`respaldo.sh` is missing.** Ten files changed and there are thirteen changes. A job explains seven:
+**Of the files with a change nobody explains, `respaldo.sh` is missing.** Four with legitimate changes are missing too: they are from before August, or the file was deleted.
+
+Ten files changed and there are thirteen changes. A job explains seven:
 
 | File | Change | Job |
 | --- | --- | --- |

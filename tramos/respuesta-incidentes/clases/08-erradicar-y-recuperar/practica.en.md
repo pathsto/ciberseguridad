@@ -1,5 +1,5 @@
 ---
-original: 6cb3c654e38a
+original: 76c88a978f8b
 ---
 # Open the shop again (205 min)
 
@@ -18,7 +18,7 @@ You need Python 3.9 or later, which already includes SQLite. **If something fail
 On 17 August 2027, Lucía sees a mug at 600 pesos. It costs 6,000. At 13:05 UTC, Iván isolates `tienda` (shop), the machine where the sales run. Then Iván copies its disk and turns it off. **You carry on from there, on the 18th.** Marta wants to open on the 19th at 12:00 UTC.
 
 - The intruder used an SSH key that opened `root`. It is in the timeline.
-- The credentials that could be read on `tienda` have already been changed, except one: the one used to get in.
+- The exposed credentials have already been changed, except one: the one used to get in.
 - `archivo` (archive), another machine at the radio, fetches a backup of the database every morning and stores each operation as it happens. **From `tienda` you can't change what is already on `archivo`.** A new backup comes from `tienda`: if the database was already altered, so is the backup.
 
 The practice files are folders and texts. **Nothing is installed or run:** neither the scripts nor the tasks. The keys are example texts. File and folder names stay in Spanish.
@@ -62,8 +62,6 @@ If a page doesn't open, go on with the others and note which one was missing.
    LC_ALL=C diff -rq trabajo/referencia trabajo/sospechoso
    LC_ALL=C diff -ruN trabajo/referencia trabajo/sospechoso
    ```
-
-   Which file changed and wasn't in the list from step 3?
 5. Open `trabajo/caso/trabajos.csv` (jobs), the list of what someone asked for. Fill in `trabajo/cambios.csv` (changes) with a text editor, **one line per change, not per file**:
    - `file`: its path on the machine, like `/etc/hostname`;
    - `what_changed`;
@@ -71,13 +69,15 @@ If a page doesn't open, go on with the others and note which one was missing.
    - `why`.
 
    If a text has a comma, it goes in double quotes.
+
+   Among the changes you marked “nobody”, which one is in a file that wasn't in the list from step 3?
 6. **Predict** how many files it will flag, and check:
 
    ```sh
    python3 revisar.py cambios
    ```
 
-7. Only now open `trabajo/caso/fechas.csv` (dates), with the dates from the disk. Find the file from step 4 and explain on paper what each of its two dates says.
+7. Only now open `trabajo/caso/fechas.csv` (dates), with the dates from the disk. Find that file, the one that wasn't in the list from step 3, and explain on paper what each of its two dates says.
 
 **To pick up again:** save `trabajo/`.
 
@@ -86,7 +86,7 @@ If a page doesn't open, go on with the others and note which one was missing.
 1. Read `trabajo/caso/alcance.txt` (scope). In `trabajo/informe.txt` (report), fill in `not_looked_at:` and `radio:`. `radio` starts with one of these two words, **clean** or **reinstall**, and goes on with the reason.
 2. Fill in `club:` in the same way, with this case.
 
-   **Fictional case.** At a chess club, someone used the `torneos` account on the computer `salon`. That account writes only in its own folder and in `/srv/torneos`, and can't use `sudo`. The logs are kept on another machine and don't show that it got more permissions. Both folders and its scheduled tasks were compared in full with the backup from the day before: there was one added key, and it has already been removed. The system programs were compared too, with hashes kept elsewhere, and there are no differences. The password was changed, the sessions were closed and the machine is up to date.
+   **Fictional case.** At a chess club, someone used the `torneos` account on the computer `salon`. That account writes only in its own folder and in `/srv/torneos`, and can't use `sudo`. The logs are kept on another machine and don't show that it got more permissions. Both folders and its scheduled tasks were compared in full with the backup from the day before: there was one added key, and it has already been removed. The system programs were compared too, with hashes kept elsewhere (a hash is a short digest of a file: if the file changes, so does the hash), and there are no differences. The password was changed, the sessions were closed and the machine is up to date.
 3. Iván is going to install Debian 13 on `tienda`, and put on top whatever you leave in `reparado/` (repaired). First, try each way back on what was there. **Predict** how many of the five will open:
 
    ```sh

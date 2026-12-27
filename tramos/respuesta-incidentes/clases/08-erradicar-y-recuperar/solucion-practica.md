@@ -22,7 +22,9 @@ trabajo/sospechoso/root/.ssh/authorized_keys
 trabajo/sospechoso/usr/local/lib/sincronizar.sh
 ```
 
-**Falta `respaldo.sh`.** Cambiaron diez archivos y son trece cambios. Siete los explica un trabajo:
+**De los archivos con un cambio que nadie explica, falta `respaldo.sh`.** También faltan cuatro con cambios legítimos, que son de antes de agosto o de un archivo borrado.
+
+Cambiaron diez archivos y son trece cambios. Siete los explica un trabajo:
 
 | Archivo | Cambio | Trabajo |
 | --- | --- | --- |

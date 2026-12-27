@@ -59,7 +59,7 @@ Si un texto lleva una coma, va entre comillas dobles.
 ## Qué revisa `revisar.py`
 
 - **Los cambios:** que cada archivo distinto esté, con los trabajos que lo explican, y con `nadie` si algo queda sin explicar.
-- **El equipo:** prueba cinco caminos de regreso en `reparado/`. Después mira que cada archivo sea la referencia más lo que dicen los trabajos. No importan los comentarios, los espacios, el orden de las claves ni si las dos órdenes de `sudo` van en una regla o en dos. No puede quedar un archivo que ningún trabajo explique, aunque no haga nada.
+- **El equipo:** prueba cinco caminos de regreso en `reparado/`. Después mira que cada archivo sea la referencia más lo que dicen los trabajos. No importan los comentarios, los espacios, el orden de las claves o de `avisos_a` ni si las dos órdenes de `sudo` van en una regla o en dos. No puede quedar un archivo que ningún trabajo explique, aunque no haga nada.
 - **Las copias y la base:** compara filas, precios y total.
 - **El informe y la bitácora:** busca claves, números, nombres y fechas.
 

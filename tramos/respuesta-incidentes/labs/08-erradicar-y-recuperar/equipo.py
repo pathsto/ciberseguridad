@@ -11,7 +11,7 @@ import re
 import sys
 
 from comun import AQUI, TRABAJO, Aviso, t
-from datos import DEBIDO, LLAVES_LUCIA, LLAVES_ROOT, RECARGAR, REFERENCIA, REINICIAR, SUDO, armar
+from datos import CONF, DEBIDO, LLAVES_LUCIA, LLAVES_ROOT, RECARGAR, REFERENCIA, REINICIAR, SUDO, armar
 
 ENTRADA = "W3PN"
 CUENTAS = {"root": LLAVES_ROOT, "lucia": LLAVES_LUCIA}
@@ -57,12 +57,20 @@ def permisos(texto):
     return reglas
 
 
+def ajustes(texto):
+    """Los renglones «nombre = valor». En avisos_a no importan el orden ni los espacios."""
+    pares = [[p.strip() for p in r.partition("=")] for r in renglones(texto)]
+    return [(n, igual, sorted(q.strip() for q in v.split(",")) if n == "avisos_a" else v) for n, igual, v in pares]
+
+
 def iguales(ruta, texto, otro):
     """Si dos versiones de un archivo hacen lo mismo."""
     if ruta in CUENTAS.values():
         return sorted(set(llaves(texto))) == sorted(set(llaves(otro))) and len(llaves(texto)) == len(renglones(texto))
     if ruta == SUDO:
         return permisos(texto) == permisos(otro)
+    if ruta == CONF:
+        return ajustes(texto) == ajustes(otro)
     return renglones(texto) == renglones(otro)
 
 

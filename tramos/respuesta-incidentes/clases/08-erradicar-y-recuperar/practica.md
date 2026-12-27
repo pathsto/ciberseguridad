@@ -15,7 +15,7 @@ Necesitás Python 3.9 o posterior, que ya trae SQLite. **Si algo falla, no sigas
 El 17 de agosto de 2027, Lucía ve una taza a 600 pesos. Vale 6.000. A las 13:05 UTC, Iván aísla `tienda`, el equipo donde corre la venta. Después copia su disco y lo apaga. **Vos seguís desde ahí, el 18.** Marta quiere abrir el 19 a las 12:00 UTC.
 
 - Quien entró usó una clave de SSH que abría `root`. Está en la línea de tiempo.
-- Las credenciales que se leían en `tienda` ya se cambiaron, menos una: la de la entrada.
+- Las credenciales expuestas ya se cambiaron, menos una: la de la entrada.
 - `archivo`, otro equipo de la radio, busca una copia de la base cada mañana y guarda cada operación en el momento. **Desde `tienda` no se puede cambiar lo que ya está en `archivo`.** Una copia nueva sale de `tienda`: si la base ya estaba alterada, la copia también.
 
 Los archivos de la práctica son carpetas y textos. **Nada se instala ni se ejecuta:** ni los scripts, ni las tareas. Las claves son textos de ejemplo.
@@ -59,8 +59,6 @@ Si una página no abre, seguí con las otras y anotá cuál faltó.
    LC_ALL=C diff -rq trabajo/referencia trabajo/sospechoso
    LC_ALL=C diff -ruN trabajo/referencia trabajo/sospechoso
    ```
-
-   ¿Qué archivo cambió y no estaba en la lista del paso 3?
 5. Abrí `trabajo/caso/trabajos.csv`, la lista de lo que alguien pidió. Completá `trabajo/cambios.csv` con un editor de texto, **un renglón por cambio, no por archivo**:
    - `archivo`: su camino en el equipo, como `/etc/hostname`;
    - `que_cambio`;
@@ -68,13 +66,15 @@ Si una página no abre, seguí con las otras y anotá cuál faltó.
    - `por_que`.
 
    Si un texto lleva una coma, va entre comillas dobles.
+
+   Entre los cambios que anotaste con «nadie», ¿cuál está en un archivo que no salió en la lista del paso 3?
 6. **Predecí** cuántos archivos te va a marcar, y comprobá:
 
    ```sh
    python3 revisar.py cambios
    ```
 
-7. Recién ahora abrí `trabajo/caso/fechas.csv`, con las fechas del disco. Buscá el archivo del paso 4 y explicá en papel qué dice cada una de sus dos fechas.
+7. Recién ahora abrí `trabajo/caso/fechas.csv`, con las fechas del disco. Buscá ese archivo, el que no salió en la lista del paso 3, y explicá en papel qué dice cada una de sus dos fechas.
 
 **Para retomar:** guardá `trabajo/`.
 
@@ -83,7 +83,7 @@ Si una página no abre, seguí con las otras y anotá cuál faltó.
 1. Leé `trabajo/caso/alcance.txt`. En `trabajo/informe.txt`, completá `no_se_miro:` y `radio:`. `radio` empieza con una de estas dos palabras, **limpiar** o **reinstalar**, y sigue con el motivo.
 2. Completá `club:` de la misma manera, con este caso.
 
-   **Caso ficticio.** En un club de ajedrez, alguien usó la cuenta `torneos` de la computadora `salon`. Esa cuenta escribe solo en su carpeta y en `/srv/torneos`, y no puede usar `sudo`. Los registros se guardan en otro equipo y no muestran que haya conseguido más permisos. Las dos carpetas y sus tareas programadas se compararon enteras con la copia del día anterior: había una clave agregada, y ya se sacó. Los programas del sistema también se compararon, con hashes guardados afuera, y no hay diferencias. La contraseña se cambió, las sesiones se cerraron y el equipo está al día.
+   **Caso ficticio.** En un club de ajedrez, alguien usó la cuenta `torneos` de la computadora `salon`. Esa cuenta escribe solo en su carpeta y en `/srv/torneos`, y no puede usar `sudo`. Los registros se guardan en otro equipo y no muestran que haya conseguido más permisos. Las dos carpetas y sus tareas programadas se compararon enteras con la copia del día anterior: había una clave agregada, y ya se sacó. Los programas del sistema también se compararon, con hashes guardados afuera (un hash es un resumen corto de un archivo: si el archivo cambia, el hash cambia), y no hay diferencias. La contraseña se cambió, las sesiones se cerraron y el equipo está al día.
 3. Iván va a instalar Debian 13 en `tienda`, y encima va a poner lo que dejes en `reparado/`. Antes, probá cada regreso sobre lo que había. **Predecí** cuántos de los cinco van a abrir:
 
    ```sh

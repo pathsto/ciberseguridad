@@ -1,5 +1,5 @@
 ---
-original: ac270938efbb
+original: c35b46b1a5ac
 ---
 # Two trees and four backups
 
@@ -62,7 +62,7 @@ If a text has a comma, it goes in double quotes.
 ## What `revisar.py` checks
 
 - **The changes:** that each file that differs is there, with the jobs that explain it, and with `nobody` if something is left unexplained.
-- **The machine:** it tries five routes back in `reparado/`. Then it checks that each file is the reference plus what the jobs say. Comments, spaces, the order of the keys and whether the two `sudo` commands go in one rule or in two don't matter. No file that no job explains can be left, even if it does nothing.
+- **The machine:** it tries five routes back in `reparado/`. Then it checks that each file is the reference plus what the jobs say. Comments, spaces, the order of the keys or of `avisos_a`, and whether the two `sudo` commands go in one rule or in two don't matter. No file that no job explains can be left, even if it does nothing.
 - **The backups and the database:** it compares rows, prices and total.
 - **The report and the log:** it looks for keys, numbers, names and dates.
 

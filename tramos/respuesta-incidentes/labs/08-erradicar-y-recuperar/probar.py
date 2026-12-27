@@ -98,6 +98,9 @@ for lengua, sufijo in (("en", ".en"), ("es", "")):
         salidas.append("$ find trabajo/sospechoso -type f -newermt 2027-08-01 | sort\n" + r.stdout)
         d = subprocess.run(["diff", "-rq", "trabajo/referencia", "trabajo/sospechoso"], cwd=copia, capture_output=True, text=True, env={**os.environ, "LC_ALL": "C"})
         assert "respaldo.sh differ" in d.stdout and "respaldo.sh" not in r.stdout
+        # La pregunta del paso 5: entre los archivos con un cambio de nadie, find deja afuera uno solo.
+        ajenos = {f.split(",")[0].lstrip("/") for f in publicado("cambios.csv", lengua).splitlines() if re.search(",(nadie|nobody),", f)}
+        assert {a for a in ajenos if a not in r.stdout} == {RESPALDO}, ajenos
     for archivo in ("practica", "solucion-practica", "error"):
         for bloque in re.findall(r"^```text\n(.*?)^```", (clase / f"{archivo}{sufijo}.md").read_text(encoding="utf-8"), re.M | re.S):
             assert any(bloque.rstrip() in s for s in salidas), f"{archivo}{sufijo}.md publica algo que el laboratorio no muestra:\n{bloque}"
@@ -124,6 +127,7 @@ LUCIA = "home/lucia/.ssh/authorized_keys"
 for archivo, texto in ((SUDO, "# T-39\nlucia ALL=(root) /usr/bin/systemctl restart tienda\nlucia ALL=(root) /usr/bin/systemctl reload tienda\n"),
                        (SUDO, "lucia  ALL = (root)  /usr/bin/systemctl reload tienda,/usr/bin/systemctl restart tienda"), (SUDO, REGLA.replace("(root) ", "(root) PASSWD: ")), (SUDO, REGLA.replace("(root) ", "")),
                        (LUCIA, "\n".join(reversed(leer("reparado/" + LUCIA).splitlines()))), (LUCIA, leer("reparado/" + LUCIA).replace("lucia@escritorio", "Lucía, escritorio")),
+                       ("etc/tienda.conf", leer("reparado/etc/tienda.conf").replace("lucia, omar", "lucia,omar")), ("etc/tienda.conf", leer("reparado/etc/tienda.conf").replace("= lucia, omar", "=omar, lucia")),
                        (LLAVES, "# saqué ssh-ed25519 EJEMPLO-CLAVE-W3PN, la de la entrada\n\n" + leer("reparado/" + LLAVES)), (RESPALDO, leer("reparado/" + RESPALDO).replace("set -eu", "# T-33\nset -eu") + "\n")):
     poner_reparado()
     poner("reparado/" + archivo, texto)
@@ -135,7 +139,7 @@ for archivo, texto, dice in ((LLAVES, leer("referencia/" + LLAVES), "la clave po
                              (RESPALDO, leer("sospechoso/" + RESPALDO), "esta noche"), ("usr/local/lib/sincronizar.sh", "x\n", "queda un archivo que ningún trabajo explica"),
                              ("etc/cron.d/aviso-viejo", leer("referencia/etc/cron.d/aviso-viejo"), "un trabajo de la lista lo borró"), (LUCIA, leer("referencia/" + LUCIA), "/home/lucia/.ssh/authorized_keys: no es la referencia más"),
                              (SUDO, leer("referencia/" + SUDO), "/etc/sudoers.d/tienda: no es"), (SUDO, REGLA.replace("(root) ", "(root) NOPASSWD: "), "un permiso de sudo"), (RESPALDO, leer("referencia/" + RESPALDO), "respaldo.sh: no es"),
-                             ("etc/tienda.conf", leer("referencia/etc/tienda.conf"), "tienda.conf: no es"), (LLAVES, "", "authorized_keys: no es"), (LLAVES, leer("sospechoso/" + LLAVES).replace("W3PN", "K9XD"), "ABRE root (K9XD)")):
+                             ("etc/tienda.conf", leer("referencia/etc/tienda.conf"), "tienda.conf: no es"), ("etc/tienda.conf", leer("sospechoso/etc/tienda.conf").replace("omar", "omar, otra"), "tienda.conf: no es"), ("etc/tienda.conf", leer("sospechoso/etc/tienda.conf").replace("lucia, ", ""), "tienda.conf: no es"), (LLAVES, "", "authorized_keys: no es"), (LLAVES, leer("sospechoso/" + LLAVES).replace("W3PN", "K9XD"), "ABRE root (K9XD)")):
     poner_reparado()
     poner("reparado/" + archivo, texto)
     correr("revisar.py", "equipo", codigo=1, dice=[dice])
@@ -175,6 +179,12 @@ for campo, texto, dice in (("radio", "limpiar, porque ya saqué todo", "volvé a
                            ("no_se_miro", "", "tiene que nombrar al menos uno"), ("entrada", "K9XD", "tiene que nombrar la clave")):
     poner("informe.txt", con(campo, texto))
     correr("revisar.py", "primera", codigo=1, dice=[dice])
+for texto in ("Ningún programa de /usr/bin se comparó, ni /boot", "Nada de lo que está en /usr/bin, /boot, /var y /tmp", "Nada en /usr/bin", "Nada, ni /usr/bin ni /boot", "Ninguna carpeta fuera de /etc y /home: ni /usr ni /boot", "Los binarios y la RAM"):
+    poner("informe.txt", con("no_se_miro", texto))
+    correr("revisar.py", "primera", dice=["están las cuatro"], no_dice=["FALLA"])
+for texto in ("Nada", "nada.", "Nada se dejó de mirar en el sistema", "Ninguno: miré todo el sistema", "Ningún programa quedó sin mirar", "Nada del sistema quedó sin revisar", "No falta ningún lugar"):
+    poner("informe.txt", con("no_se_miro", texto))
+    correr("revisar.py", "primera", codigo=1, dice=["tiene que nombrar al menos uno"])
 poner("informe.txt", inf)
 
 # 6. Las copias.
@@ -251,4 +261,8 @@ poner("informe.txt", "entry: Iván's old laptop key, W3PN. Removed from root\nno
       "to_open: old key refused; prices match the list; Lucía can sell\ngo_back_if: a price changes with no operation: Iván isolates it\nwatch_until: 2027-08-24T12:00Z\n")
 correr("base.py", "restaurar", "copia-14")
 correr("revisar.py", no_dice=FALLAS)
+ingles = leer("informe.txt")
+for texto, codigo in (("None of the system programs, nor /boot", 0), ("The binaries and the RAM", 0), ("Nothing in /usr/bin", 0), ("Nothing, the whole system was looked at", 1), ("None", 1), ("None of the system was left out", 1)):
+    poner("informe.txt", re.sub(r"(?m)^not_looked_at:.*$", f"not_looked_at: {texto}", ingles))
+    correr("revisar.py", "primera", codigo=codigo, dice=["has to name at least one" if codigo else "all four are there"])
 print(f"{hechas} corridas, como se esperaba")
