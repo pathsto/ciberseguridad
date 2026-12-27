@@ -6,9 +6,9 @@ Una empresa que retapiza sillones quiere un agente que redacte presupuestos. Cal
 
 ## El caso
 
-Caso ficticio, con números inventados. Los montos van sin moneda y ya están todos a precios de la misma fecha. Una empresa retapiza sillones y butacas en dos talleres, Norte y Sur. Quien quiere retapizar algo pide un presupuesto. Un **agente** es acá un programa de IA que hace un paso solo. Esto es todo lo que se sabe:
+Caso ficticio, con números inventados. Los montos van sin moneda y ya están todos a precios de la misma fecha. Una empresa retapiza sillones y butacas en dos talleres, Molino y Puente. Quien quiere retapizar algo pide un presupuesto. Un **agente** es acá un programa de IA que hace un paso solo. Esto es todo lo que se sabe:
 
-**El proceso en Norte**
+**El proceso en Molino**
 
 1. Entran 60 pedidos de presupuesto por día. Cada uno pasa por cuatro personas, en este orden, y lo que un paso termina llega al siguiente ese mismo día:
 
@@ -32,8 +32,8 @@ Caso ficticio, con números inventados. Los montos van sin moneda y ya están to
 
 | Pedido | Pago inicial | Pago mensual | Beneficio, mínimo a máximo | Condición |
 | --- | --- | --- | --- | --- |
-| A. Agente que redacta, en Norte | 800 en enero | 250 desde enero | 6800 a 12 000 | No sirve sin B |
-| B. Ayuda para revisar, en Norte | | 200 desde enero | 0 por su cuenta | |
+| A. Agente que redacta, en Molino | 800 en enero | 250 desde enero | 6800 a 12 000 | No sirve sin B |
+| B. Ayuda para revisar, en Molino | | 200 desde enero | 0 por su cuenta | |
 | C. Copias de seguridad de los contratos | 600 en marzo | 50 desde marzo | 0 | Obligatorio: lo pide un contrato firmado |
 | D. Máquina de cortar tela | 1500 en mayo | | 1900 a 2600 | Solo se consigue en mayo |
 | E. Avisos automáticos a clientes | 300 en enero | 100 desde enero | 1700 a 2300 | |
@@ -44,15 +44,15 @@ Caso ficticio, con números inventados. Los montos van sin moneda y ya están to
 **Lo que se quiere saber**
 
 10. A veces un cliente se cansa de esperar y retira su pedido. La empresa pierde 90, en promedio, por cada pedido retirado. El mostrador de cada taller los anota todos los días, y no cobra ningún premio por eso.
-11. El agente se prueba solo en Norte, desde el 1 de enero. Sur trabaja igual que siempre. Los dos talleres tienen el registro de los cinco trimestres anteriores.
-12. Dirección fijó la regla: al terminar el primer trimestre, el agente se sigue pagando solo si lo que se pierde de menos por pedidos retirados, **y se le puede atribuir**, cubre lo que se paga en ese trimestre para tenerlo andando. Es el único beneficio que mira para esta decisión.
+11. El agente se prueba solo en Molino, desde el 1 de enero. Puente trabaja igual que siempre. Los dos talleres tienen el registro de los cinco trimestres anteriores.
+12. Dirección fijó la regla: al terminar el primer trimestre, el agente se sigue pagando solo si lo que se pierde de menos por pedidos retirados, **y se le puede atribuir**, cubre los pagos mensuales de ese trimestre para tenerlo andando. Es el único beneficio que mira para esta decisión.
 13. El pago inicial no se devuelve. Si se deja el agente, se deja también la ayuda.
 
 ## Qué hay que hacer
 
 **1. El proceso.**
 
-1. ¿Cuántos presupuestos salen hoy por día en Norte, y dónde queda la cola?
+1. ¿Cuántos presupuestos salen hoy por día en Molino, y dónde queda la cola?
 2. ¿Cuántos salen con el agente y sin la ayuda? ¿Dónde queda la cola y cuánto suma después de 10 días, si el primer día no había nada atrasado?
 3. ¿Y con el agente y la ayuda?
 4. Sin la ayuda, ¿desde cuántos minutos de revisión por texto se termina **menos** que hoy?
@@ -65,7 +65,7 @@ Caso ficticio, con números inventados. Los montos van sin moneda y ya están to
 3. ¿Ganaría la misma con el mayor máximo?
 4. ¿Cuánto queda comprometido para el año siguiente, si todo lo elegido sigue?
 
-**3. El plan.** Escribilo **antes** de leer la parte 4, para el agente en Norte. En ocho renglones, como mucho:
+**3. El plan.** Escribilo **antes** de leer la parte 4, para el agente en Molino. En ocho renglones, como mucho:
 
 1. qué se cuenta y quién lo anota;
 2. la línea de base;
@@ -75,7 +75,7 @@ Caso ficticio, con números inventados. Los montos van sin moneda y ya están to
 
 **4. Los datos.** Leelos recién ahora. Pedidos retirados por trimestre. El 6 es el primero con el agente:
 
-| Trimestre | Norte | Sur |
+| Trimestre | Molino | Puente |
 | --- | --- | --- |
 | 1 | 52 | 44 |
 | 2 | 55 | 49 |
@@ -87,7 +87,7 @@ Caso ficticio, con números inventados. Los montos van sin moneda y ya están to
 1. ¿Cuánto bajó cada taller del trimestre 5 al 6? ¿Cuánto se le puede atribuir al agente?
 2. ¿Cuánto cambiaba solo, de un trimestre a otro, lo que separa a los dos talleres? ¿Alcanza para atribuirle la baja?
 3. Aplicá tu plan: ¿se sigue pagando? Mostrá la cuenta en plata.
-4. Alguien dice: «En Norte bajaron 17. Es más que lo que pide el plan, así que sigue». Contestale en dos renglones.
+4. Alguien dice: «En Molino bajaron 17. Es más que lo que pide el plan, así que sigue». Contestale en dos renglones.
 5. Escribí la decisión para Dirección, en cinco renglones como mucho. Tiene que decir qué sirvió, qué no alcanzó y con qué condición vale la cuenta.
 
 ## Qué entregás
@@ -109,7 +109,7 @@ Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobas
 
 - **La cola:** la de ayer más lo que llega hoy tiene que dar lo que sale hoy más la que queda.
 - **El presupuesto:** el saldo de diciembre también sale restando del total del año todo lo que se paga y la reserva.
-- **Lo atribuido:** si en Sur hubiera bajado lo mismo que en Norte, tu cuenta tiene que dar cero.
+- **Lo atribuido:** si en Puente hubiera bajado lo mismo que en Molino, tu cuenta tiene que dar cero.
 
 ### Si querés una revisión de tu asistente
 
@@ -130,7 +130,7 @@ Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El te
 - **No sabés cuánto sale.** De cada paso sale lo menor entre lo que le llega y lo que puede. Volvé a la [lectura 1 de la clase 12](../../clases/12-un-agente-acelera-un-paso/lectura-1.md) y, para los minutos y los gastos, a la [2](../../clases/12-un-agente-acelera-un-paso/lectura-2.md).
 - **Hay demasiadas combinaciones.** Empezá con todos los pedidos, mirá en qué fecha no alcanza y probá qué sacar. Volvé a la [lectura 2 de la clase 13](../../clases/13-presupuesto-que-cierra/lectura-2.md).
 - **El año cierra y no ves el problema.** Mirá el saldo de junio. Volvé a la [lectura 1 de la clase 13](../../clases/13-presupuesto-que-cierra/lectura-1.md).
-- **No sabés de dónde sacar el número que corta.** Dividí lo que se paga en el trimestre por lo que vale cada pedido retirado. Volvé a la [lectura 3 de la clase 14](../../clases/14-saber-si-sirvio/lectura-3.md).
+- **No sabés de dónde sacar el número que corta.** Dividí los pagos mensuales del trimestre por lo que vale cada pedido retirado. Volvé a la [lectura 3 de la clase 14](../../clases/14-saber-si-sirvio/lectura-3.md).
 - **No sabés cuánto atribuirle.** Volvé a la [lectura 1 de la clase 14](../../clases/14-saber-si-sirvio/lectura-1.md) y, para lo que cambiaba solo, a la [2](../../clases/14-saber-si-sirvio/lectura-2.md).
 - **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte en la que te trabaste.
 

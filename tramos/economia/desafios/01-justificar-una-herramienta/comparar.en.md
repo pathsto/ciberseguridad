@@ -1,5 +1,5 @@
 ---
-original: 55044882711c
+original: 01e3acb41310
 ---
 
 It follows the same order as the task: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it answers.
@@ -18,7 +18,7 @@ The calculations have a single result. The texts do not: here you have **one** a
 
 - **The calculation.** The two requests go to the same supplier, are for the same thing and are 14 days apart: it is a single purchase (R3). It is 3 packs × 40 × 12 months = **1,440** (R4), more than 1,000 (R1). Separately, 960 and 480 both got through. That does not say that anyone meant to hide the purchase.
 - **Systems' opinion** does not stop it. R5 asks for it to give its opinion first, and it already has. Giving an opinion is not approving. It is useful so that Management sees what comes next.
-- **It adds work for Systems.** Month 1: 3 hours of maintenance and 12 permits to correct, 6 hours: **9**. Month 13: 3 and 3, **6**. The Technical Office, which asked for it, stops giving them out by hand.
+- **It adds work for Systems.** Month 1: 3 hours of maintenance and 18 permits to correct, 6 hours: **9**. Month 13: 3 and 3, **6**. The Technical Office, which asked for it, stops giving them out by hand.
 
 **Objective 1 is “achieved”** with the five roles, the 1,440 with its rules, the reason why the opinion does not stop it and Systems' hours in both months.
 
@@ -78,8 +78,8 @@ If you used 40 hours to install, you had 60 left, P fitted and you got a loss of
 The second cheapest is C. The difference is 9,480 − 8,400 = 1,080.
 
 1. **Maintenance.** Each monthly hour costs 20 × 24 = 480. 1,080 ÷ 480 = 2.25. They tie at 3 + 2.25 = **5.25 hours per month**.
-2. **Permits that come out wrong.** The 10% costs 2,160, so each point costs 216. 1,080 ÷ 216 = 5. They tie at **15%**.
-3. **I would check the maintenance.** It may be between 2 and 8 hours, and that range crosses 5.25: knowing it can change the choice. The other figure goes from 8% to 12% and does not reach 15%.
+2. **Permits that come out wrong.** The 15% costs 2,160, so each point costs 144. 1,080 ÷ 144 = 7.5. They tie at **22.5%**.
+3. **I would check the maintenance.** It may be between 2 and 8 hours, and that range crosses 5.25: knowing it can change the choice. The other figure goes from 12% to 18% and does not reach 22.5%.
 4. A recommendation that is enough:
 
 > For Management. I recommend the program. Over 24 months it costs 8,400: 2,400 less than carrying on as now and 1,080 less than making the permits last longer without buying anything.
@@ -94,7 +94,7 @@ The second cheapest is C. The difference is 9,480 − 8,400 = 1,080.
 
 **This is not enough:** “the program is worth it because it saves 2,400”. The option of not buying, the limit and what is put off are missing.
 
-If you calculated the switching values with the 8,640 from part 3, they come to 4.75 hours and 13.9%. That works if you say so, and what is worth checking is the same.
+If you calculated the switching values with the 8,640 from part 3, they come to 4.75 hours and 20.8%. That works if you say so, and what is worth checking is the same.
 
 **Objective 4 is “achieved”** with the two switching values, a reason that compares range and limit, and the five pieces of the recommendation:
 

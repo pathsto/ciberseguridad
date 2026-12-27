@@ -32,7 +32,7 @@ Caso ficticio, con números inventados. Los montos van sin moneda y ya están to
    - Instalarlo: Sistemas estima 40 horas.
    - Aprender a usarlo: una charla cerrada de 1 hora para cada persona de Obras.
    - Mantenerlo: 3 horas por mes. Es una estimación: nadie mantuvo algo así, y podrían ser entre 2 y 8.
-   - De los permisos, el 10 % sale mal y corregir cada uno lleva 30 minutos. En 300 permisos de prueba, según cómo se cuente, fue entre el 8 % y el 12 %.
+   - De los permisos, el 15 % sale mal y corregir cada uno lleva 20 minutos. En 300 permisos de prueba, según cómo se cuente, fue entre el 12 % y el 18 %.
    - Dejarlo al final: 15 horas. Ya se ensayó.
    - La máquina que imprime los permisos de hoy deja de usarse y se vende por 200.
 9. **C, cambiar la regla sin comprar nada.** El permiso dura toda la obra en lugar de un día.
@@ -46,7 +46,7 @@ Caso ficticio, con números inventados. Los montos van sin moneda y ya están to
 
 **Lo que Sistemas tiene para hacer**
 
-13. Este trimestre tiene 100 horas libres. El programa se instalaría ahora, con esas horas. Lo que no se haga este trimestre se hace entero en el que viene, así que solo se pierde lo que habría ahorrado en estos tres meses:
+13. Este trimestre tiene 100 horas libres. El programa se instalaría ahora, con esas horas. Mantenerlo y corregir permisos no salen de esas 100. Lo que no se haga este trimestre se hace entero en el que viene, así que solo se pierde lo que habría ahorrado en estos tres meses:
 
 | Trabajo | Horas que lleva | Horas que ahorra en el trimestre |
 | --- | --- | --- |

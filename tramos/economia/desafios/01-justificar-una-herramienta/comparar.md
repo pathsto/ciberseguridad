@@ -14,7 +14,7 @@ Las cuentas tienen un solo resultado. Los textos, no: acá hay **una** respuesta
 
 - **La cuenta.** Los dos pedidos van al mismo proveedor, son para lo mismo y los separan 14 días: es una sola compra (R3). Son 3 paquetes × 40 × 12 meses = **1440** (R4), más de 1000 (R1). Por separado, 960 y 480 pasaban los dos. Eso no dice que alguien haya querido esconder la compra.
 - **La opinión de Sistemas** no frena. R5 pide que opine antes, y ya opinó. Opinar no es aprobar. Sirve para que Dirección vea lo que sigue.
-- **Le suma trabajo a Sistemas.** Mes 1: 3 horas de mantenimiento y 12 permisos para corregir, 6 horas: **9**. Mes 13: 3 y 3, **6**. Oficina Técnica, que lo pidió, deja de darlos a mano.
+- **Le suma trabajo a Sistemas.** Mes 1: 3 horas de mantenimiento y 18 permisos para corregir, 6 horas: **9**. Mes 13: 3 y 3, **6**. Oficina Técnica, que lo pidió, deja de darlos a mano.
 
 **El objetivo 1 queda en «logrado»** con los cinco roles, los 1440 con sus reglas, la razón de que la opinión no frena y las horas de Sistemas en los dos meses.
 
@@ -74,8 +74,8 @@ Si usaste 40 horas para instalar, te quedaron 60, entró P y te dio una pérdida
 La segunda más barata es C. La diferencia es 9480 − 8400 = 1080.
 
 1. **Mantenimiento.** Cada hora mensual cuesta 20 × 24 = 480. 1080 ÷ 480 = 2,25. Empatan con 3 + 2,25 = **5,25 horas por mes**.
-2. **Permisos que salen mal.** El 10 % cuesta 2160, así que cada punto cuesta 216. 1080 ÷ 216 = 5. Empatan con el **15 %**.
-3. **Averiguaría el mantenimiento.** Puede estar entre 2 y 8 horas, y ese rango cruza 5,25: saberlo puede cambiar la elección. El otro dato va de 8 % a 12 % y no llega a 15 %.
+2. **Permisos que salen mal.** El 15 % cuesta 2160, así que cada punto cuesta 144. 1080 ÷ 144 = 7,5. Empatan con el **22,5 %**.
+3. **Averiguaría el mantenimiento.** Puede estar entre 2 y 8 horas, y ese rango cruza 5,25: saberlo puede cambiar la elección. El otro dato va de 12 % a 18 % y no llega a 22,5 %.
 4. Una recomendación que alcanza:
 
 > Para Dirección. Recomiendo el programa. En 24 meses cuesta 8400: 2400 menos que seguir igual y 1080 menos que alargar los permisos sin comprar nada.
@@ -90,7 +90,7 @@ La segunda más barata es C. La diferencia es 9480 − 8400 = 1080.
 
 **No alcanza** «conviene el programa porque ahorra 2400»: le falta la opción de no comprar, el límite y lo que se posterga.
 
-Si calculaste los límites con los 8640 de la parte 3, dan 4,75 horas y 13,9 %. Vale si lo decís, y lo que conviene averiguar es lo mismo.
+Si calculaste los límites con los 8640 de la parte 3, dan 4,75 horas y 20,8 %. Vale si lo decís, y lo que conviene averiguar es lo mismo.
 
 **El objetivo 4 queda en «logrado»** con los dos límites, una razón que compare rango y límite, y las cinco piezas de la recomendación:
 

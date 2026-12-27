@@ -60,7 +60,7 @@ Si dejaste la reserva adentro del saldo, junio te da 800 y diciembre, 1400. Est�
 
 ## 3. El plan
 
-> Contamos los pedidos retirados por trimestre en los dos talleres. Los anota el mostrador, como hasta ahora. La línea de base son los cinco trimestres anteriores. Comparamos con Sur, que no tiene el agente. Vale si Norte, sin él, hubiera cambiado parecido a Sur, y si no cambia otra cosa en uno solo de los dos.
+> Contamos los pedidos retirados por trimestre en los dos talleres. Los anota el mostrador, como hasta ahora. La línea de base son los cinco trimestres anteriores. Comparamos con Puente, que no tiene el agente. Vale si Molino, sin él, hubiera cambiado parecido a Puente, y si no cambia otra cosa en uno solo de los dos.
 >
 > Decidimos el 31 de marzo. Tener el agente andando cuesta 3 × (250 + 200) = 1350 por trimestre, y cada pedido retirado, 90. Dejamos de pagar si se le pueden atribuir **menos de 15** pedidos retirados de menos.
 
@@ -71,7 +71,7 @@ Si dejaste la reserva adentro del saldo, junio te da 800 y diciembre, 1400. Est�
 
 ## 4. Los datos
 
-| Trimestre | Norte | Sur | Lo que los separa | Cuánto cambió |
+| Trimestre | Molino | Puente | Lo que los separa | Cuánto cambió |
 | --- | --- | --- | --- | --- |
 | 1 | 52 | 44 | 8 | |
 | 2 | 55 | 49 | 6 | −2 |
@@ -80,13 +80,13 @@ Si dejaste la reserva adentro del saldo, junio te da 800 y diciembre, 1400. Est�
 | 5 | 54 | 47 | 7 | +2 |
 | **6, con el agente** | 37 | 42 | −5 | **−12** |
 
-1. Norte bajó **17** y Sur, **5**. Se le pueden atribuir 17 − 5 = **12**.
+1. Molino bajó **17** y Puente, **5**. Se le pueden atribuir 17 − 5 = **12**.
 2. Lo que los separa nunca había cambiado más de **4** solo. 12 es más: se le puede atribuir, con la condición del plan.
 3. **No se sigue pagando.** 12 es menos que 15. En plata, 12 × 90 = **1080** contra **1350**: faltan 270.
-4. «Bajaron 17, pero en Sur bajaron 5 sin ningún agente. El plan habla de lo que se le puede atribuir, y eso son 12.»
+4. «Bajaron 17, pero en Puente bajaron 5 sin ningún agente. El plan habla de lo que se le puede atribuir, y eso son 12.»
 5. Una decisión que alcanza:
 
-> Recomiendo dejar el agente y la ayuda. Sí parece haber servido: en el trimestre se le pueden atribuir 12 pedidos retirados menos, y ese cambio es más grande que los que había antes sin él. No alcanza: son 1080 y tenerlo andando costó 1350. La cuenta vale si Norte, sin el agente, hubiera cambiado igual que Sur, y mira un solo trimestre.
+> Recomiendo dejar el agente y la ayuda. Sí parece haber servido: en el trimestre se le pueden atribuir 12 pedidos retirados menos, y ese cambio es más grande que los que había antes sin él. No alcanza: son 1080 y tenerlo andando costó 1350. La cuenta vale si Molino, sin el agente, hubiera cambiado igual que Puente, y mira un solo trimestre.
 
 **También vale** proponer algo distinto para más adelante, como negociar el precio: con 1080 o menos por trimestre se cubriría. Pero con la regla escrita, hoy no se sigue pagando.
 

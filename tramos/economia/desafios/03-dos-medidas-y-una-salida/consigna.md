@@ -53,7 +53,7 @@ Caso ficticio, con números inventados. Los montos van sin moneda y ya están to
 
 13. Esto trae la **exportación de A**:
 
-| Ficha | Cantidad | Ancho | Alto |
+| Ficha | Cantidad | Ancho, cm | Alto, cm |
 | --- | --- | --- | --- |
 | E1 | 4 | 60 | 80 |
 | E2 | 2 | 50 | 160 |
@@ -63,7 +63,7 @@ Caso ficticio, con números inventados. Los montos van sin moneda y ya están to
 
 14. Y así quedó el **archivo para B**:
 
-| Ficha | Cantidad | Ancho | Alto |
+| Ficha | Cantidad | Ancho, cm | Alto, cm |
 | --- | --- | --- | --- |
 | E1 | 4 | 60 | 80 |
 | E2 | 2 | 50 | 160 |

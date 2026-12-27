@@ -1,5 +1,5 @@
 ---
-original: dbd01185a2a7
+original: 35d1c23d35c2
 ---
 
 A trophy workshop made four decisions that somebody calls “bad”. You find out what explains each one, discover which one was not bad and say what would have to change so that it does not happen again.
@@ -10,7 +10,7 @@ A trophy workshop made four decisions that somebody calls “bad”. You find ou
 
 ## The case
 
-Fictional case, with made-up numbers. The amounts have no currency, and the losses are certain, so as not to mix topics. A workshop makes trophies and medals. They are sold by shops in many towns, which buy from it through an online store. In a meeting they go over four decisions from the last year. This is everything that is known:
+Fictional case, with made-up numbers. The amounts have no currency, and the losses are certain, so as not to mix topics. All the calculations look at a single year: the one after each decision. A workshop makes trophies and medals. They are sold by shops in many towns, which buy from it through an online store. In a meeting they go over four decisions from the last year. This is everything that is known:
 
 **Decision 1. Not fixing the orders that get cut off**
 

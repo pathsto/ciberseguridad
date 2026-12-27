@@ -1,12 +1,12 @@
 ---
-original: 02e73a499929
+original: 547e662d82ea
 ---
 
 Act as the **validator** of an exercise on the economics of organizations: explaining bad decisions by an incentive, hidden information or a cost to others. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which calculation or sentence in my work shows it. Do not give me the answer: if something is missing, name it and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
 
 ## The case
 
-Fictional case, with made-up numbers. The amounts have no currency, and the losses are certain, so as not to mix topics. A workshop makes trophies and medals. They are sold by shops in many towns, which buy from it through an online store. In a meeting they go over four decisions from the last year. This is everything that is known:
+Fictional case, with made-up numbers. The amounts have no currency, and the losses are certain, so as not to mix topics. All the calculations look at a single year: the one after each decision. A workshop makes trophies and medals. They are sold by shops in many towns, which buy from it through an online store. In a meeting they go over four decisions from the last year. This is everything that is known:
 
 **Decision 1. Not fixing the orders that get cut off**
 

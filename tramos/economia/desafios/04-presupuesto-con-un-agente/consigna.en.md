@@ -1,5 +1,5 @@
 ---
-original: 1e19ff172161
+original: c8e881fa6e3d
 ---
 
 A company that reupholsters armchairs wants an agent to write its quotes. You calculate how much really changes, put together the year's spending without any month going into the red, write how it will be measured and, with the data in hand, decide whether to go on paying for it.
@@ -10,9 +10,9 @@ A company that reupholsters armchairs wants an agent to write its quotes. You ca
 
 ## The case
 
-Fictional case, with made-up numbers. The amounts have no currency and are all already in prices of the same date. A company reupholsters armchairs and theater seats in two workshops, Norte and Sur. Anyone who wants something reupholstered asks for a quote. An **agent** here is an AI program that does one step by itself. This is everything that is known:
+Fictional case, with made-up numbers. The amounts have no currency and are all already in prices of the same date. A company reupholsters armchairs and theater seats in two workshops, Molino and Puente. Anyone who wants something reupholstered asks for a quote. An **agent** here is an AI program that does one step by itself. This is everything that is known:
 
-**The process in Norte**
+**The process in Molino**
 
 1. 60 requests for a quote come in per day. Each one goes through four people, in this order, and what one step finishes reaches the next one that same day:
 
@@ -36,8 +36,8 @@ Fictional case, with made-up numbers. The amounts have no currency and are all a
 
 | Request | Initial payment | Monthly payment | Benefit, minimum to maximum | Condition |
 | --- | --- | --- | --- | --- |
-| A. Agent that writes, in Norte | 800 in January | 250 from January | 6,800 to 12,000 | No use without B |
-| B. Help to review, in Norte | | 200 from January | 0 on its own | |
+| A. Agent that writes, in Molino | 800 in January | 250 from January | 6,800 to 12,000 | No use without B |
+| B. Help to review, in Molino | | 200 from January | 0 on its own | |
 | C. Backups of the contracts | 600 in March | 50 from March | 0 | Mandatory: a signed contract asks for it |
 | D. Fabric-cutting machine | 1,500 in May | | 1,900 to 2,600 | Only available in May |
 | E. Automatic notices to customers | 300 in January | 100 from January | 1,700 to 2,300 | |
@@ -48,15 +48,15 @@ Fictional case, with made-up numbers. The amounts have no currency and are all a
 **What they want to know**
 
 10. Sometimes a customer gets tired of waiting and withdraws their request. The company loses 90, on average, for each request withdrawn. The front desk of each workshop records them every day, and is paid no bonus for it.
-11. The agent is tried only in Norte, from January 1. Sur works as it always has. Both workshops have the record of the five previous quarters.
-12. Management set the rule: at the end of the first quarter, the agent goes on being paid for only if what is no longer lost through withdrawn requests, **and can be attributed to it**, covers what is paid in that quarter to keep it running. It is the only benefit it looks at for this decision.
+11. The agent is tried only in Molino, from January 1. Puente works as it always has. Both workshops have the record of the five previous quarters.
+12. Management set the rule: at the end of the first quarter, the agent goes on being paid for only if what is no longer lost through withdrawn requests, **and can be attributed to it**, covers that quarter's monthly payments to keep it running. It is the only benefit it looks at for this decision.
 13. The initial payment will not be refunded. If the agent is dropped, so is the help.
 
 ## What to do
 
 **1. The process.**
 
-1. How many quotes go out per day in Norte today, and where does the queue end up?
+1. How many quotes go out per day in Molino today, and where does the queue end up?
 2. How many go out with the agent and without the help? Where does the queue end up and how much does it add up to after 10 days, if nothing was waiting on the first day?
 3. And with the agent and the help?
 4. Without the help, from how many minutes of review per text does **less** get finished than today?
@@ -69,7 +69,7 @@ Fictional case, with made-up numbers. The amounts have no currency and are all a
 3. Would the same one win with the highest maximum?
 4. How much is committed for the following year, if everything chosen goes on?
 
-**3. The plan.** Write it **before** reading part 4, for the agent in Norte. In eight lines at most:
+**3. The plan.** Write it **before** reading part 4, for the agent in Molino. In eight lines at most:
 
 1. what is counted and who records it;
 2. the baseline;
@@ -79,7 +79,7 @@ Fictional case, with made-up numbers. The amounts have no currency and are all a
 
 **4. The data.** Read it only now. Requests withdrawn per quarter. Number 6 is the first one with the agent:
 
-| Quarter | Norte | Sur |
+| Quarter | Molino | Puente |
 | --- | --- | --- |
 | 1 | 52 | 44 |
 | 2 | 55 | 49 |
@@ -91,7 +91,7 @@ Fictional case, with made-up numbers. The amounts have no currency and are all a
 1. How much did each workshop go down from quarter 5 to quarter 6? How much can be attributed to the agent?
 2. How much did what separates the two workshops change by itself, from one quarter to the next? Is that enough to attribute the drop to the agent?
 3. Apply your plan: do you go on paying? Show the calculation in money.
-4. Someone says: “In Norte they went down by 17. That is more than the plan asks for, so it goes on”. Answer in two lines.
+4. Someone says: “In Molino they went down by 17. That is more than the plan asks for, so it goes on”. Answer in two lines.
 5. Write the decision for Management, in five lines at most. It has to say what did some good, what was not enough and under what condition the calculation holds.
 
 ## What you hand in
@@ -113,7 +113,7 @@ It is complete when **all four objectives are “achieved”** and you have chec
 
 - **The queue:** yesterday's plus what arrives today has to equal what goes out today plus the one left.
 - **The budget:** December's balance also comes out by subtracting everything that is paid and the reserve from the year's total.
-- **What is attributed:** if Sur had gone down by the same as Norte, your calculation has to come out as zero.
+- **What is attributed:** if Puente had gone down by the same as Molino, your calculation has to come out as zero.
 
 ### If you want a review from your assistant
 
@@ -134,7 +134,7 @@ It is optional. It gives you hints, and it does not decide whether you did it, n
 - **You do not know how much goes out.** What goes out of each step is the smaller of what reaches it and what it can do. Go back to [reading 1 of class 12](../../clases/12-un-agente-acelera-un-paso/lectura-1.en.md) and, for the minutes and the spending, to [reading 2](../../clases/12-un-agente-acelera-un-paso/lectura-2.en.md).
 - **There are too many combinations.** Start with all the requests, see on which date the money runs out and try what to take out. Go back to [reading 2 of class 13](../../clases/13-presupuesto-que-cierra/lectura-2.en.md).
 - **The year closes and you do not see the problem.** Look at June's balance. Go back to [reading 1 of class 13](../../clases/13-presupuesto-que-cierra/lectura-1.en.md).
-- **You do not know where to get the cut-off number from.** Divide what is paid in the quarter by what each withdrawn request is worth. Go back to [reading 3 of class 14](../../clases/14-saber-si-sirvio/lectura-3.en.md).
+- **You do not know where to get the cut-off number from.** Divide the quarter's monthly payments by what each withdrawn request is worth. Go back to [reading 3 of class 14](../../clases/14-saber-si-sirvio/lectura-3.en.md).
 - **You do not know how much to attribute to it.** Go back to [reading 1 of class 14](../../clases/14-saber-si-sirvio/lectura-1.en.md) and, for what changed by itself, to [reading 2](../../clases/14-saber-si-sirvio/lectura-2.en.md).
 - **Twenty minutes have gone by and you are not moving forward.** Leave it and come back another day, or open “Compare your solution” and read only the part where you got stuck.
 

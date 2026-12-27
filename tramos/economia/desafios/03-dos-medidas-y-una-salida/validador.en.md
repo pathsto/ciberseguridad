@@ -1,5 +1,5 @@
 ---
-original: 3c19f4952567
+original: 6ffc4c87ae82
 ---
 
 Act as the **validator** of an exercise on the economics of organizations: deciding between two measures with a risk in ranges and rehearsing the way out of a supplier. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which calculation or sentence in my work shows it. Do not give me the answer: if something is missing, name it and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -53,7 +53,7 @@ Fictional case, with made-up numbers. The amounts have no currency and are all a
 
 13. This is what **A's export** has:
 
-| Sheet | Quantity | Width | Height |
+| Sheet | Quantity | Width, cm | Height, cm |
 | --- | --- | --- | --- |
 | E1 | 4 | 60 | 80 |
 | E2 | 2 | 50 | 160 |
@@ -63,7 +63,7 @@ Fictional case, with made-up numbers. The amounts have no currency and are all a
 
 14. And this is how the **file for B** came out:
 
-| Sheet | Quantity | Width | Height |
+| Sheet | Quantity | Width, cm | Height, cm |
 | --- | --- | --- | --- |
 | E1 | 4 | 60 | 80 |
 | E2 | 2 | 50 | 160 |

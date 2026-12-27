@@ -1,5 +1,5 @@
 ---
-original: 1f37998f1e58
+original: 7c64f231669c
 ---
 
 A scaffolding company wants to buy a program that gives out permits by itself. You find out who gets to decide it, compare it with carrying on as now and with buying nothing, and write a recommendation that says how far it holds.
@@ -36,7 +36,7 @@ Fictional case, with made-up numbers. The amounts have no currency and are all a
    - Installing it: Systems estimates 40 hours.
    - Learning to use it: a fixed 1-hour talk for each person in Sites.
    - Maintaining it: 3 hours per month. This is an estimate: nobody has maintained anything like it, and it could be between 2 and 8.
-   - Of the permits, 10% come out wrong and correcting each one takes 30 minutes. In 300 test permits, depending on how you count, it was between 8% and 12%.
+   - Of the permits, 15% come out wrong and correcting each one takes 20 minutes. In 300 test permits, depending on how you count, it was between 12% and 18%.
    - Leaving it at the end: 15 hours. This has already been rehearsed.
    - The machine that prints today's permits is no longer used and is sold for 200.
 9. **C, changing the rule without buying anything.** The permit lasts for the whole job instead of one day.
@@ -50,7 +50,7 @@ Fictional case, with made-up numbers. The amounts have no currency and are all a
 
 **What Systems has to do**
 
-13. This quarter it has 100 free hours. The program would be installed now, with those hours. Whatever is not done this quarter is done in full in the next one, so all that is lost is what it would have saved in these three months:
+13. This quarter it has 100 free hours. The program would be installed now, with those hours. Maintaining it and correcting permits do not come out of those 100. Whatever is not done this quarter is done in full in the next one, so all that is lost is what it would have saved in these three months:
 
 | Job | Hours it takes | Hours it saves in the quarter |
 | --- | --- | --- |

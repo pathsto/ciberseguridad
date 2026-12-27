@@ -1,5 +1,5 @@
 ---
-original: 211bcb376587
+original: 71c92f42cc98
 ---
 
 It follows the same order as the task: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it answers.
@@ -64,7 +64,7 @@ If you left the reserve inside the balance, June comes to 800 and December to 1,
 
 ## 3. The plan
 
-> We count the requests withdrawn per quarter in both workshops. The front desk records them, as it has until now. The baseline is the five previous quarters. We compare with Sur, which does not have the agent. It holds if Norte, without it, would have changed much like Sur, and if nothing else changes in only one of the two.
+> We count the requests withdrawn per quarter in both workshops. The front desk records them, as it has until now. The baseline is the five previous quarters. We compare with Puente, which does not have the agent. It holds if Molino, without it, would have changed much like Puente, and if nothing else changes in only one of the two.
 >
 > We decide on March 31. Keeping the agent running costs 3 × (250 + 200) = 1,350 per quarter, and each withdrawn request, 90. We stop paying if **fewer than 15** fewer withdrawn requests can be attributed to it.
 
@@ -75,7 +75,7 @@ If you left the reserve inside the balance, June comes to 800 and December to 1,
 
 ## 4. The data
 
-| Quarter | Norte | Sur | What separates them | How much it changed |
+| Quarter | Molino | Puente | What separates them | How much it changed |
 | --- | --- | --- | --- | --- |
 | 1 | 52 | 44 | 8 | |
 | 2 | 55 | 49 | 6 | −2 |
@@ -84,13 +84,13 @@ If you left the reserve inside the balance, June comes to 800 and December to 1,
 | 5 | 54 | 47 | 7 | +2 |
 | **6, with the agent** | 37 | 42 | −5 | **−12** |
 
-1. Norte went down **17** and Sur, **5**. 17 − 5 = **12** can be attributed to it.
+1. Molino went down **17** and Puente, **5**. 17 − 5 = **12** can be attributed to it.
 2. What separates them had never changed by more than **4** by itself. 12 is more: it can be attributed, with the condition in the plan.
 3. **It does not go on being paid for.** 12 is less than 15. In money, 12 × 90 = **1,080** against **1,350**: 270 short.
-4. “They went down by 17, but in Sur they went down by 5 without any agent. The plan talks about what can be attributed to it, and that is 12.”
+4. “They went down by 17, but in Puente they went down by 5 without any agent. The plan talks about what can be attributed to it, and that is 12.”
 5. A decision that is enough:
 
-> I recommend dropping the agent and the help. It does seem to have done some good: in the quarter, 12 fewer withdrawn requests can be attributed to it, and that change is larger than the ones there were before without it. It is not enough: that is 1,080 and keeping it running cost 1,350. The calculation holds if Norte, without the agent, would have changed the same as Sur, and it looks at a single quarter.
+> I recommend dropping the agent and the help. It does seem to have done some good: in the quarter, 12 fewer withdrawn requests can be attributed to it, and that change is larger than the ones there were before without it. It is not enough: that is 1,080 and keeping it running cost 1,350. The calculation holds if Molino, without the agent, would have changed the same as Puente, and it looks at a single quarter.
 
 **It also works** to propose something different for later on, such as negotiating the price: at 1,080 or less per quarter it would be covered. But under the written rule, today it does not go on being paid for.
 

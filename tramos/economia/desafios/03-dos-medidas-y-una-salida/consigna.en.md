@@ -1,5 +1,5 @@
 ---
-original: cec297390770
+original: c3859bdcfdd0
 ---
 
 A mirror factory can pay for only one measure against an incident that could close it down. You read the risk with its range, choose with the criterion that was already written and, a year later, decide whether it is worth leaving the supplier and rehearse the way out.
@@ -57,7 +57,7 @@ Fictional case, with made-up numbers. The amounts have no currency and are all a
 
 13. This is what **A's export** has:
 
-| Sheet | Quantity | Width | Height |
+| Sheet | Quantity | Width, cm | Height, cm |
 | --- | --- | --- | --- |
 | E1 | 4 | 60 | 80 |
 | E2 | 2 | 50 | 160 |
@@ -67,7 +67,7 @@ Fictional case, with made-up numbers. The amounts have no currency and are all a
 
 14. And this is how the **file for B** came out:
 
-| Sheet | Quantity | Width | Height |
+| Sheet | Quantity | Width, cm | Height, cm |
 | --- | --- | --- | --- |
 | E1 | 4 | 60 | 80 |
 | E2 | 2 | 50 | 160 |

@@ -6,7 +6,7 @@ Un taller de trofeos tomó cuatro decisiones que alguien llama «malas». Averig
 
 ## El caso
 
-Caso ficticio, con números inventados. Los montos van sin moneda, y las pérdidas son seguras, para no mezclar temas. Un taller hace trofeos y medallas. Los venden comercios de muchos pueblos, que le compran por una tienda en línea. En una reunión repasan cuatro decisiones del último año. Esto es todo lo que se sabe:
+Caso ficticio, con números inventados. Los montos van sin moneda, y las pérdidas son seguras, para no mezclar temas. Todas las cuentas miran un solo año: el que sigue a cada decisión. Un taller hace trofeos y medallas. Los venden comercios de muchos pueblos, que le compran por una tienda en línea. En una reunión repasan cuatro decisiones del último año. Esto es todo lo que se sabe:
 
 **Decisión 1. No corregir los pedidos que se cortan**
 
