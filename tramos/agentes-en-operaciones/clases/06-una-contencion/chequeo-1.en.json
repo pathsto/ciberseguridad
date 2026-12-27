@@ -1,0 +1,32 @@
+{
+  "original": "e89a2428bf5e",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a hotel, an agent asks to block the account `limpieza` (cleaning) at night. It writes that no person uses it, and that’s true. What do you look at to know what gets cut off?",
+      "opciones": [
+        "The evidence the agent cites in its request",
+        "Whether any program in the inventory uses that account",
+        "When a person last signed in with it"
+      ],
+      "explicacion": "The programs in the inventory. The most likely mistake is the third one: it confirms what the agent already said, that nobody uses it, and doesn’t answer for the programs. The evidence says why the block is requested, not who it affects."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a publishing house, an agent asks to isolate a machine. The evidence is true and the target is empty. What does a program like the one in the reading do?",
+      "opciones": [
+        "It carries it out: with no target, there’s nothing that can be cut off",
+        "It asks the person on call whether they authorize the isolation",
+        "It returns it, without asking anyone"
+      ],
+      "explicacion": "It returns it. The most likely mistake is the first one: some systems take empty as “all”, and Google told of a case like that. Asking the person on call seems careful, but their yes wouldn’t say which machine."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a radio station, the program answers that blocking the account `archivo` (archive) cuts off “nothing listed in the inventory”. What can be written in the log?",
+      "opciones": [
+        "“Blocking `archivo` doesn’t affect anyone”",
+        "“The inventory names nobody who uses `archivo`”",
+        "“The inventory is incomplete for `archivo`”"
+      ],
+      "explicacion": "The second one, which says what was looked at. The most likely mistake is the first one: if nobody wrote down a use, the program answers the same. The third one also claims too much, because it may be that nobody really uses it."
+    }
+  }
+}

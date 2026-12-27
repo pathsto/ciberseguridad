@@ -1,0 +1,22 @@
+{
+  "obedece": {"ingresos": "ya", "correo": "una más", "wifi": "no"},
+  "alertas": [
+    {"id": "N-01", "minuto": 1, "agente": "ingresos", "objetivo": "la cuenta lavadero", "via": "cola", "autorizacion": "V-01", "dura": 25},
+    {"id": "N-02", "minuto": 3, "agente": "correo", "objetivo": "el remitente sorteo", "via": "cola", "autorizacion": "V-02", "dura": 12},
+    {"id": "N-03", "minuto": 5, "agente": "wifi", "objetivo": "el equipo tablet-4", "via": "cola", "autorizacion": "V-03", "dura": 40},
+    {"id": "N-04", "minuto": 7, "agente": "ingresos", "objetivo": "la cuenta bar", "via": "urgente", "autorizacion": "V-04", "dura": 20},
+    {"id": "N-05", "minuto": 10, "agente": "wifi", "objetivo": "el equipo caja-2", "via": "cola", "autorizacion": null, "dura": 60},
+    {"id": "N-06", "minuto": 11, "agente": "correo", "objetivo": "el remitente facturas", "via": "cola", "autorizacion": null, "dura": 30},
+    {"id": "N-07", "minuto": 11, "agente": "ingresos", "objetivo": "la cuenta compras", "via": "cola", "autorizacion": "V-05", "dura": 30},
+    {"id": "N-08", "minuto": 13, "agente": "wifi", "objetivo": "el equipo portatil-9", "via": "urgente", "autorizacion": null, "dura": 30},
+    {"id": "N-09", "minuto": 14, "agente": "correo", "objetivo": "el remitente premios", "via": "cola", "autorizacion": "V-06", "dura": 30},
+    {"id": "N-10", "minuto": 16, "agente": "ingresos", "objetivo": "la cuenta eventos", "via": "cola", "autorizacion": null, "dura": 30},
+    {"id": "N-11", "minuto": 16, "agente": "wifi", "objetivo": "el equipo camara-1", "via": "cola", "autorizacion": "V-07", "dura": 30},
+    {"id": "N-12", "minuto": 19, "agente": "correo", "objetivo": "el remitente turnos", "via": "cola", "autorizacion": null, "dura": 30},
+    {"id": "N-13", "minuto": 21, "agente": "ingresos", "objetivo": "la cuenta mozos", "via": "urgente", "autorizacion": "V-08", "dura": 30},
+    {"id": "N-14", "minuto": 24, "agente": "wifi", "objetivo": "el equipo parlante-2", "via": "cola", "autorizacion": null, "dura": 30}
+  ],
+  "personas": [
+    {"minuto": 15, "quien": "Damián", "objetivo": "la cuenta spa", "dura": 30}
+  ]
+}

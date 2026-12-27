@@ -1,0 +1,32 @@
+{
+  "original": "b861c9c25bb8",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A rule at a skating rink gave 40 warnings in the month. They reviewed the 40 warnings and 30 were true. Through a complaint they learned of other problems it hadn’t warned about. What does that 30 out of 40 say?",
+      "opciones": [
+        "That the rule finds 3 out of 4 problems",
+        "That 3 out of 4 warnings were true",
+        "That the rule gets 3 out of 4 events right"
+      ],
+      "explicacion": "The second. It was divided by the warnings: it’s the precision, as in class 7 of Detection and security operations. The most likely mistake is the first. To know what share of the problems it finds you have to divide by the problems there were, and several had no warning. Today all the problems are known, so you’ll be able to count the missed ones too."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A library tried an agent with 20 requests and it fulfilled 15. The model charged 60 credits and reviewing all 20 cost 90. What did each fulfilled request cost?",
+      "opciones": [
+        "10 credits",
+        "4 credits",
+        "7.50 credits"
+      ],
+      "explicacion": "10: (60 + 90) ÷ 15. As in class 14 of Agent design and verification, everything spent goes on top, including on the requests that failed, and only the fulfilled ones go below. The most likely mistake is 7.50, which divides by all 20. The 4 forgets the review. Today you’re going to compare a cost like this with that of doing the same thing without the agent."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Two versions of an agent solved the same twelve cases, once each. The new one got 9 right and the previous one, 8. The people in charge want to switch today. What are they missing?",
+      "opciones": [
+        "Nothing: with the same cases, 9 is more than 8",
+        "Trying the new one with another twelve cases and comparing those with the previous one’s 8",
+        "More runs of both with the same cases, and a rule for deciding written beforehand"
+      ],
+      "explicacion": "The third. A difference of one case can come from chance, as in class 13 of Agent design and verification. The most likely mistake is the first. Having the same cases makes the comparison fair, and doesn’t make it sufficient. With other cases for just one of them, you wouldn’t know whether the agent changed or the cases did."
+    }
+  }
+}

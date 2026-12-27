@@ -1,0 +1,13 @@
+{
+  "reservas": {"tipo": "equipo", "propio": true, "personas": "recepción", "servicios": ["reservas por internet"], "usa_internet": true, "responsable": "Damián Ojeda"},
+  "carpetas": {"tipo": "equipo", "propio": true, "personas": "administración", "servicios": ["carpetas compartidas", "copia de todas las noches"], "usa_internet": false, "responsable": "Ramiro Luna"},
+  "bar-1": {"tipo": "equipo", "propio": true, "personas": "el bar", "servicios": ["caja del bar"], "usa_internet": true, "responsable": "Nilda Suárez"},
+  "hotel-1": {"tipo": "equipo", "propio": true, "personas": "recepción", "servicios": [], "usa_internet": false, "responsable": "Damián Ojeda"},
+  "lector-tarjetas": {"tipo": "equipo", "propio": false, "personas": "el bar", "servicios": ["cobros con tarjeta"], "usa_internet": true, "responsable": "la empresa de las tarjetas"},
+  "copias": {"tipo": "cuenta", "propio": true, "personas": "", "servicios": ["copia de todas las noches"], "responsable": "Damián Ojeda"},
+  "recepcion": {"tipo": "cuenta", "propio": true, "personas": "recepción", "servicios": [], "responsable": "Damián Ojeda"},
+  "gerencia": {"tipo": "cuenta", "propio": true, "personas": "la gerencia", "servicios": [], "responsable": "Ramiro Luna"},
+  "mozos": {"tipo": "cuenta", "propio": true, "personas": "el salón del bar", "servicios": [], "responsable": "Nilda Suárez"},
+  "temporada": {"tipo": "cuenta", "propio": true, "personas": "", "servicios": [], "responsable": "Ramiro Luna"},
+  "198.51.100.40": {"tipo": "direccion", "propio": false, "personas": "", "servicios": ["reservas por internet"], "responsable": "Damián Ojeda"}
+}

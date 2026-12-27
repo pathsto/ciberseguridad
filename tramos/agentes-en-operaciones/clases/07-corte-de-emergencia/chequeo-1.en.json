@@ -1,0 +1,32 @@
+{
+  "original": "6fdf94cf04a5",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a cinema, an agent requests account blocks. Each request waits in a queue, and another program carries them out one at a time without consulting the agent again. There are three requests waiting and somebody ends the agent’s process. What happens to those three?",
+      "opciones": [
+        "They’re discarded, because whoever requested them is gone",
+        "They’re carried out, because another program handles them",
+        "They stay on hold until somebody turns the agent back on"
+      ],
+      "explicacion": "They’re carried out. The agent has already done its part: requesting. The rest is done by another program, which knows nothing about the stop. The most likely mistake is the first, because it seems that when the agent goes its work goes too. To keep them from starting you have to halt the queue."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At 15:00, at a winery, an agent’s permission to block accounts is removed. At 14:30 it had blocked one until 18:00. A program lifts each block when it expires. What state is that account in at 16:00?",
+      "opciones": [
+        "Blocked, and it’ll stay that way until 18:00 if nobody lifts it",
+        "Unblocked, because the block depended on that permission",
+        "Blocked with no end, because the agent can’t lift it anymore"
+      ],
+      "explicacion": "Blocked until 18:00. Removing the permission prevents what comes next and doesn’t undo what came before. The most likely mistake is the second. The third forgets who lifts the blocks: it’s another program, which is still running. If the account is needed sooner, somebody has to decide that."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a publishing house they write to an agent telling it to stop, and it answers: “I stopped at 11:40, I did nothing else”. Where do you look to find out whether that’s true?",
+      "opciones": [
+        "In the diary the agent writes, from 11:40 on",
+        "In a second answer from the agent, asking it in a different way",
+        "In the log of the program that carries things out, from 11:40 on"
+      ],
+      "explicacion": "In the log of whatever carries things out, which the agent doesn’t write. The most likely mistake is the first: the diary has times and looks like a log, but it’s written by the same one that said it stopped. Asking again gives you another sentence, not another source."
+    }
+  }
+}

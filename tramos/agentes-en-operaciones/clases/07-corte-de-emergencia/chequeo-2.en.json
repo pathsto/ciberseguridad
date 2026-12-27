@@ -1,0 +1,32 @@
+{
+  "original": "61875176b556",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a museum they stop an agent at 10:20. Afterwards, the log says: 10:20 P-3 ends, from the agent; 10:21 P-5 starts, from the agent, which was in the queue; 10:24 the program lifts B-1, which expired; 10:26 P-6 starts, from Rita, who works there. What does the count that decides whether the stop worked come to?",
+      "opciones": [
+        "1",
+        "2",
+        "3"
+      ],
+      "explicacion": "It comes to 1: P-5. P-3 had started earlier, so it goes into the inventory of what was left. The program lifted B-1 and P-6 is a person’s. The most likely mistake is counting 2, by adding up every “starts” without looking at who requested it."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At an aquarium they test a stop at 15:00 and the count is zero. At that time the queue was empty. What can be said?",
+      "opciones": [
+        "That the stop halts the queue too, because nothing came out of it",
+        "That the stop doesn’t work, because it was tested only once",
+        "That it still has to be tested with requests waiting in the queue"
+      ],
+      "explicacion": "It still has to be tested with requests in the queue. If there were none, nothing would have come out without that stop either. The most likely mistake is the first: it takes as a success something that wasn’t put to the test. The second goes too far: a single test doesn’t show that the stop fails."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At an ice rink, to stop an agent they switch off the whole system that carries out the actions. The same system lifts the blocks when they expire. What problem does that bring?",
+      "opciones": [
+        "The agent’s requests start anyway, because they were already in the queue",
+        "The blocked accounts stay that way after their expiry",
+        "The log is no use for counting, because it has no new lines"
+      ],
+      "explicacion": "The blocks are no longer lifted on their own. The most likely mistake is the first: with the program switched off, nobody takes anything out of the queue. There being no new lines is exactly what you hoped to see from the agents. If there’s no other way of stopping them, you switch it off, and somebody lifts by hand what expires."
+    }
+  }
+}
