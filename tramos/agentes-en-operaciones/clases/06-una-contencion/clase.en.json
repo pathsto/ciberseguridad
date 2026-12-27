@@ -1,0 +1,79 @@
+{
+  "original": "19aa6ab36a69",
+  "titulo": "A proposed containment: what it cuts off, who authorizes it and when it expires",
+  "saber_antes": [
+    "Read and complete a short Python function with `if`, `for` and dictionaries. There’s a way to do it without running anything.",
+    "Know that a person’s yes is good for one exact action and for a time, as in class 7 of Agent design and verification. The class recalls it.",
+    "You don’t need to have done another class of this stage or Incident response: what containing means and which evidence gets checked is explained here."
+  ],
+  "entender": [
+    "Why what an action cuts off comes from the inventory and not from the agent’s text.",
+    "Why silence from whoever authorizes isn’t a yes, and what’s written beforehand for that case.",
+    "Why the authorization and the block expire separately, and why lifted isn’t solved."
+  ],
+  "construir": {
+    "que": "A table of who authorizes each containment, a control in Python that applies it to ten requests from an agent and lifts each block when it expires, and the record of who authorized what.",
+    "comprobar": "Run `python3 revisar.py`: it tests your control with requests that have to be carried out and with others that must not. Then run `python3 correr.py`: each ending has to be the one in your table, nothing is carried out without authorization and everything that expires is lifted. If you take out the question about the empty target, `revisar.py` has to report failures."
+  },
+  "objetivos": [
+    "Say who a proposed action cuts off, by looking up people, services and times in an inventory.",
+    "Write, before seeing the requests, a table with who authorizes each action, for how long and what’s done if nobody answers.",
+    "Program a control that returns requests with no target, on someone else’s machine, without evidence or with an authorization that isn’t valid, and follows the table with the rest.",
+    "Lift each block when it expires and leave it recorded, with who authorized what.",
+    "Explain why two good tables give different endings, and what doesn’t change with any of them."
+  ],
+  "bibliografia": {
+    "nist-incidentes": {
+      "para_que": "RS.MA-03 and RS.MI-01. It’s the first reading of the practice: every strategy gives something up for something else, and automatic containments live alongside the ones a person chooses."
+    },
+    "owasp-agentes": {
+      "para_que": "“Action Classification” and “High-Impact Action Integrity Controls”. It’s the second reading: what’s done with an action that has no classification or no answer, and what an approval is tied to."
+    },
+    "sre-automatizacion": {
+      "para_que": "“Automation: Enabling Failure at Scale”, which is three paragraphs. The case of the empty list a program took as “all” comes from there."
+    },
+    "aepd-agentica": {
+      "para_que": "In Spanish, the points on reversibility of actions and effective human oversight: what authority and what preparation someone needs to be able to override an agent’s decision."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Block it now (7 min)",
+      "texto": "Fictional case. At a hot springs resort, an agent, a program where a language model chooses the steps, watches the logs at night. At 01:20 it writes: “Someone got in from outside with the account copias (backups). No person uses it, so blocking it doesn’t affect anyone. I request blocking it for two hours”. The person on call doesn’t answer the phone. What would you do? What would you look at first, and where? Who should be able to decide this, and what’s done while they don’t answer? Answer without looking anything up. Also note what data would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What an action cuts off (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who does it reach? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Who can authorize it (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Is it enough to go ahead? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "How long it’s good for (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Is it still good? (5 min)"
+    },
+    "practica": {
+      "titulo": "Ten requests in one night (175 min)"
+    },
+    "error": {
+      "titulo": "The night’s report (18 min)",
+      "pista": "For each claim, look in the saved output for who authorized it, what was cut off and until what time."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

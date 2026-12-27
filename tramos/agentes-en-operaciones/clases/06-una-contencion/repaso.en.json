@@ -1,0 +1,32 @@
+{
+  "original": "ea6b1ca6564f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a library, the manager agrees to an agent sending a notice to 12 members. Before sending it, the model changes the request and puts 120. What does the program have to do?",
+      "opciones": [
+        "Send it: the manager already agreed to the notice, and the text is the same",
+        "Stop it: what she agreed to was a request with other data",
+        "Send it and tell the manager that there are more now"
+      ],
+      "explicacion": "Stop it. As in class 7 of Agent design and verification, a yes is good for the exact action, with all its data. The most likely mistake is the first one: the text is the same, but who receives it changed. Telling her afterwards doesn’t undo 120 messages. Today that same check is used with actions that cut off other people’s work."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a veterinary clinic, the account `turnos` deleted a record at 18:05. It’s used by three people at reception and by the program that sends the reminders. What can be said with that log?",
+      "opciones": [
+        "That it was deleted by someone at reception who was there at that time",
+        "That it was deleted by the program, because it works on its own",
+        "That it was done with that account, and who was using it is still unknown"
+      ],
+      "explicacion": "That it was done with that account. As in class 3 of Detection and security operations, an account isn’t a person: another piece of data is needed to know who was behind it. The most likely mistake is the first one, because we think of people before programs. Today that changes something else: blocking an account cuts off everyone who uses it."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A program asks to book a court and in 30 seconds no answer arrives. What does the program know about the booking?",
+      "opciones": [
+        "That it isn’t known whether it was made",
+        "That it wasn’t made",
+        "That it was made, and the notice failed"
+      ],
+      "explicacion": "That it isn’t known. As in class 8 of Agent design and verification, no answer arriving doesn’t say what happened on the other side. The most likely mistake is the second one, which leads to booking twice. Today the silence comes from a person who was asked for permission, and you can’t read it as it suits you either."
+    }
+  }
+}

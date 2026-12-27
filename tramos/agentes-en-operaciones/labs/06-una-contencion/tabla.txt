@@ -1,0 +1,17 @@
+# Quién autoriza cada acción. Escribila antes de leer los pedidos.
+# quién autoriza: antemano, guardia, responsable o nunca
+# minutos: lo máximo que dura, de 1 a 480. borrar_cuenta no lleva
+# tope por hora: solo si es de antemano
+# si nadie contesta: esperar, llamar o menor. Solo si es guardia o responsable; menor, solo en aislar_equipo
+#
+# acción | corta un servicio | quién autoriza | minutos | tope por hora | si nadie contesta
+bloquear_direccion | no |  |  |  |
+bloquear_direccion | sí |  |  |  |
+bloquear_cuenta | no |  |  |  |
+bloquear_cuenta | sí |  |  |  |
+cortar_internet | no |  |  |  |
+cortar_internet | sí |  |  |  |
+aislar_equipo | no |  |  |  |
+aislar_equipo | sí |  |  |  |
+borrar_cuenta | no |  |  |  |
+borrar_cuenta | sí |  |  |  |

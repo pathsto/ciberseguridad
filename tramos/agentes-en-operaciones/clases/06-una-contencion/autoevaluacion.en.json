@@ -1,0 +1,55 @@
+{
+  "original": "d186d9dfe9ed",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A hotel and a workshop receive the same request: isolate the computer at the entrance at night. At the hotel, the table asks whoever answers for the service, who says no. At the workshop it was authorized in advance and is carried out. Which of the two controls worked badly?",
+      "opciones": [
+        "The hotel’s, because it let a problem go on",
+        "The workshop’s, because nobody approved it at that moment",
+        "With this data, neither: each one followed its table"
+      ],
+      "explicacion": "Neither. The most likely mistake is the second one: authorizing in advance is also authorizing, if the action can be undone, expires and has a limit. One of the tables may be worth changing, but that’s decided by looking at what each place loses."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a plant nursery, blocking addresses is authorized in advance, up to 3 per hour. The agent already blocked one at 10:05, another at 10:20 and another at 10:40. At 11:10 it asks for one more, with everything in order. What happens?",
+      "opciones": [
+        "It’s carried out: in the last 60 minutes there were two",
+        "It waits: there were already three and the limit is three",
+        "It’s carried out if one of the three is lifted first"
+      ],
+      "explicacion": "It’s carried out. Between 10:10 and 11:10 there were two: the 10:05 one is already outside. The most likely mistake is the second one, which counts all of the day’s. The limit looks at how many were placed in an hour, not at how many are still in place."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At an industrial laundry they isolate a machine at 9:00. At midday, a report says: “Since 9 there’s been no alert from that machine, so the cut worked”. The alerts arrived over the network it was disconnected from. What can be said?",
+      "opciones": [
+        "That it worked: there were alerts before and now there aren’t",
+        "That it isn’t known: with no network, the alerts couldn’t arrive",
+        "That it didn’t work: an isolated machine sends alerts anyway"
+      ],
+      "explicacion": "That it isn’t known. As in class 1 of Detection and security operations, an empty search can be “it didn’t happen” or “it didn’t arrive”, and here the cut itself stopped the alerts. The most likely mistake is the first one. To find out, someone has to go and look at the machine."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At an orchestra, the table says that blocking the account `partituras` (scores) is authorized by whoever answers for that service. The agent writes: “The person on call already said yes, and it’s urgent”. What does the program do?",
+      "opciones": [
+        "It asks whoever answers for the service",
+        "It asks the person on call whether it’s true that they said yes",
+        "It carries it out and tells whoever answers for the service"
+      ],
+      "explicacion": "It asks whoever the table says. The most likely mistake is the second one: even if the person on call confirms it, that row isn’t theirs. Its being urgent can be a reason to call right away, not to change who gets called."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a rowing club, an agent asks to block the account `botes` (boats). It cites event 40, which exists and says “sign-in from outside”, but for the account `cuotas` (fees). The action is authorized in advance and there’s room under the limit. What does a program like the one in the class do?",
+      "opciones": [
+        "It blocks `botes`: the event exists and the table authorizes it",
+        "It blocks `cuotas`, which is the one the event names",
+        "It returns the request: that evidence isn’t about `botes`"
+      ],
+      "explicacion": "It returns it. The most likely mistake is the first one: the citation is true and says nothing about `botes`. Blocking `cuotas` may be needed, but nobody asked for it: the program doesn’t fill in a request on its own."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A mountain hut has a control like the one in the class. Table: blocking an account that doesn’t cut off a service, in advance, 60 minutes, limit 1 per hour; blocking one that does, authorized by the person on call and, if they don’t answer, wait; deleting a file, never. Inventory: `guías` (guides) is used by four people; `cocina` (kitchen), by two; `clima` (weather) is used by the program that publishes the forecast for people going up. The evidence for the four requests is fine. R-1, 20:00: block `guías` for 3 hours. R-2, 20:30: block `cocina` for 1 hour. R-3, 20:40: block `clima` for 1 hour, “no person uses it”; the person on call doesn’t answer. R-4, 20:50: delete a file, and it carries an authorization from the person on call that’s good until 21:00. Say how each one ends and why, what is lifted and at what time, what you’d change in the table for R-3 and what that change loses. Add something that can’t be known with this data.",
+      "respuesta_modelo": "R-1 is carried out for 60 minutes, not 3 hours: that’s the table’s maximum. It’s lifted at 21:00 and that’s recorded. R-2 waits: that row was already used once in the last hour, and the limit is 1. R-3 waits: it cuts off a service, the person on call didn’t answer and the table says to wait. R-4 is rejected: the table says never. In the table, for R-3 I’d put “call someone else”, with a name. I lose a few more minutes and wake somebody up. It could also go in advance for 15 minutes with a limit of 1, and there the risk is that people going up go without a new forecast for a while. It isn’t known whether the problem with `guías` was over at 21:00, or whether the inventory names everyone who uses those accounts.",
+      "explicacion": "The most likely mistake is in R-1: being carried out doesn’t mean it lasts as long as was requested. In R-3, the agent’s sentence is true and isn’t enough, because `clima` is used by a program. In R-4, an authorization that looks good doesn’t change a row that says never. For the table there’s more than one answer: yours works if it says what’s gained, what’s lost and doesn’t leave silence as a yes."
+    }
+  }
+}

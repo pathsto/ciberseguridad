@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un astillero, a las 14:00 autorizan bloquear una cuenta por dos horas. Ese sí sirve hasta las 14:15, y el bloqueo se puso a las 14:05. Son las 14:40. ¿Cómo está la cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Libre: la autorización venció a las 14:15",
+        "Bloqueada hasta las 16:05",
+        "Bloqueada hasta que alguien renueve la autorización"
+      ],
+      "correcta": 1,
+      "explicacion": "Bloqueada hasta las 16:05. El error más probable es el primero, que mezcla los dos vencimientos. Las 14:15 eran el límite para usar ese sí, y se usó antes. El bloqueo tiene su propia hora."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un programa como el de la lectura, el agente trae en su pedido una autorización de la guardia que no venció y es para esa acción y ese objetivo. La tabla dice que autoriza la guardia. ¿Qué hace el programa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Le pregunta a la guardia",
+        "Lo ejecuta con esa autorización",
+        "Devuelve el pedido"
+      ],
+      "correcta": 0,
+      "explicacion": "Le pregunta. El error más probable es el segundo: los datos coinciden, pero ese texto lo escribió el agente y pudo copiarlo mal o inventarlo. No hay nada que obligue a devolverlo, porque no está vencida ni es para otra cosa."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En un mercado, el registro dice: «03:00 venció: se levanta el bloqueo de la cuenta `depósito`». ¿Qué se puede contar a la mañana?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el problema con `depósito` terminó a las 3",
+        "Que alguien revisó `depósito` y decidió liberarla",
+        "Que `depósito` volvió a poder usarse desde las 3"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. El error más probable es la primera: lo que terminó es el bloqueo. Y no hizo falta que nadie revisara nada, porque se levantó por la hora. Si alguien miró, tendría que haber otro renglón que lo diga."
+    }
+  ]
+}
