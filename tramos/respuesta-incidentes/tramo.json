@@ -56,6 +56,7 @@
     {
       "numero": 3,
       "titulo": "Contener: qué se corta y qué se pierde",
+      "carpeta": "03-contener",
       "practica": "Qué se aprende: elegir la medida que frena el daño y decir antes qué evidencia y qué trabajo cuesta. Leer en inglés §3.1.3 de la SP 800-86 del NIST y RS.MI, con RS.MI-01, en la SP 800-61r3. Con seis medidas (pausar al agente, suspender una cuenta, cortar la salida a la red, aislar el equipo entero, apagarlo en orden y quitarle la corriente), completar una tabla: qué frena, qué sigue, qué se pierde, a quién deja sin trabajar, quién la autoriza y cómo se vuelve atrás. Después resolver cinco casos inventados en un simulador en Python que avanza de a diez minutos: una copia de datos hacia afuera que sigue en curso, una cuenta usada desde dos lugares, un agente que manda correos equivocados, un servicio del que dependen turnos médicos y un daño que ya terminó. Se elige qué juntar y qué cortar, y en qué orden; el simulador muestra qué siguió pasando, quién quedó sin trabajar y qué preguntas ya no se pueden contestar. Repetir un caso con el orden invertido y explicar la diferencia. Se comprueba con el simulador: el daño se detiene y cada cosa perdida estaba prevista en la tabla o tiene su motivo en la bitácora. Hay más de una combinación válida, y esperar para juntar evidencia no lo es cuando el daño sigue y no se puede reparar. Toda medida provisoria lleva una hora de revisión. Se apoya en la clase 2 y la recuerda con una tabla de cinco renglones."
     },
     {

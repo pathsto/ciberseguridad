@@ -1,0 +1,9 @@
+numero,hora_hecho,hora_anotado,quien,tipo,que,motivo,evidencia,corrige
+1,2027-06-14T13:00:00Z,2027-06-14T13:01:00Z,marta,decision,Cut outbound traffic from grilla. Review at 14:00,"Every ten minutes 20 recordings go out and don't come back. The connections are lost, and the address with them",c1-t1,
+2,2027-06-14T13:01:00Z,2027-06-14T13:02:00Z,ivan,pregunta,What address was the copy going to?,,c1-t1,
+3,2027-06-15T15:00:00Z,2027-06-15T15:01:00Z,ivan,decision,Note the address of the other session before suspending the account lucia,What it changes can be undone with a button. The address is shown only while the session is open,c2-t1,
+4,2027-06-15T15:10:00Z,2027-06-15T15:11:00Z,ivan,decision,Suspend the account lucia and close its sessions. Review at 16:00,It is already noted where it was used from,c2-t2,
+5,2027-06-16T18:00:00Z,2027-06-16T18:01:00Z,ivan,decision,Pause asistente-programacion. Review at 18:30,"It is sending emails with the wrong date, and whoever reads one sets off for the radio. The pause is authorised in writing",c3-t1,
+6,2027-06-17T11:00:00Z,2027-06-17T11:01:00Z,norma,decision,Cut outbound internet traffic from turnos. Review at 11:30,"Patient files are going out. Reception uses the centre's network and goes on working; isolating the machine would leave it without the appointments",c4-t1,
+7,2027-06-18T12:00:00Z,2027-06-18T12:01:00Z,marta,decision,Cut nothing on archivo. Review at 12:30,"The damage ended at 03:40 and there is a backup. Cutting would keep the 12:15 programme off the air",c5-t1,
+8,2027-06-18T12:01:00Z,2027-06-18T12:02:00Z,ivan,pregunta,How did they get into the account emision?,,c5-t1,

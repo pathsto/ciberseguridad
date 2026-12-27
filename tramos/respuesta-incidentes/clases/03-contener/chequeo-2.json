@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Un programa está mandando a internet datos de clientes, ahora mismo. Anotar con quién está conectado, qué programa es y qué archivos tocó llevaría veinte minutos. Si se corta la red, una parte de eso no se va a poder saber. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo anoto primero: sin eso no se va a saber quién fue",
+        "Corto ahora, y anoto qué dejó de poder saberse",
+        "Corto ahora: lo que falta anotar va a seguir en el disco"
+      ],
+      "correcta": 1,
+      "explicacion": "Cortar ahora y anotar el costo. El daño sigue y no se repara: lo que salió no vuelve. La primera opción cambia datos de otras personas por una respuesta. La tercera corta a tiempo, pero se queda tranquila con algo falso: la lista de conexiones vive en la memoria, y después del corte puede durar unos minutos o nada. Si alguien puede sacarla en segundos mientras otra persona corta, mejor."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Alguien entra desde internet, con la cuenta `turno2`, al servidor de una cancha y borra reservas. Le cortan al servidor la salida a la red, y las reservas se siguen borrando. ¿Qué lo explica?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el corte tarda unos minutos en hacer efecto",
+        "Que las reservas se borran por un error del servidor",
+        "Que esa sesión llega desde afuera, y cortar la salida no la toca"
+      ],
+      "correcta": 2,
+      "explicacion": "La sesión entra, no sale. Cortar la salida frena lo que el equipo conecta hacia internet, y el daño pasa por otro camino. Hay que suspender la cuenta o aislar. La primera opción lleva a esperar mientras se borran más reservas. La segunda no usa lo que se sabe: hay alguien borrando con una cuenta."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una panadería, un agente publica precios equivocados. Corre en la misma computadora que cobra. Pausarlo o apagar la computadora frenan los precios. ¿Qué inclina la decisión?",
+      "tipo": "opcion",
+      "opciones": [
+        "Apagarla: si hay dudas, conviene la medida más fuerte",
+        "Pausarlo: frena lo mismo, y se puede seguir cobrando",
+        "Da lo mismo, porque las dos frenan el daño"
+      ],
+      "correcta": 1,
+      "explicacion": "Pausarlo. Si dos medidas frenan lo mismo, se compara lo que cuestan: apagar deja sin cobrar y se lleva lo que el agente tenía en la memoria. «La más fuerte» suena prudente, y no agrega nada al daño que ya está frenado."
+    }
+  ]
+}

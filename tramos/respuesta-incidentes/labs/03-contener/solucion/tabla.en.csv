@@ -1,0 +1,7 @@
+measure,what_it_stops,what_goes_on,what_is_lost,without_work,who_authorises,how_to_undo
+pause the agent,What the agent does,Everything the agent doesn't do,nothing,Whoever is waiting for what the agent builds,Iván: Marta left it in writing,It is resumed after reading what it was doing
+suspend the account,What someone does with that account,Programs that have already started and the other accounts,sessions,Whoever uses that account,"Marta or Iván, and never the owner of the account",It is enabled again with a new password
+cut outbound traffic,What the machine sends to the internet,What happens inside and what comes in from outside,connections,What is published or copied outside,Marta,The rule that cuts is removed
+isolate the machine,What goes out and what comes in,The programs running inside,connections sessions,Everyone who uses the machine over the network,Marta,It is connected again
+shut down cleanly,"Everything, once it has finished shutting down","Nothing on that machine, but while closing something may delete traces",connections sessions processes tmp,Everyone who uses the machine,Marta,It is switched on after copying the disk
+pull the power,"Everything, at once",Nothing on that machine,connections sessions processes tmp log,Everyone who uses the machine,Marta,"It is switched on after copying the disk, and there may be damaged files"

@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En una distribuidora, alguien descargó una vez la lista de precios, ayer a las 17:40. La sesión se cerró a las 18:00 y desde entonces no pasó nada más. En la computadora sigue corriendo un programa que nadie reconoce, sin conexiones abiertas. Fabián quiere quitarle la corriente ya. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que sí: cuanto antes se corte, menos se pierde",
+        "Que primero se junte lo que vive en la memoria, y después se decide",
+        "Que no hace falta hacer nada, porque el daño terminó"
+      ],
+      "correcta": 1,
+      "explicacion": "Juntar primero. No hay un daño en curso que apure, y quitar la corriente se lleva el programa y lo que tenía en la memoria. La primera opción sería buena si algo siguiera saliendo. La tercera confunde «terminó» con «resuelto»: no se sabe cómo entraron ni qué hace ese programa."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una oficina de seguros, un agente manda correos equivocados y además escribe precios equivocados en la página, con dos cuentas distintas. Le suspenden la del correo. Los correos paran. ¿Qué sigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Revisar los correos que ya salieron, porque el daño está frenado",
+        "Cortar la salida a internet de toda la oficina",
+        "Pausar al agente, porque los precios se siguen escribiendo"
+      ],
+      "correcta": 2,
+      "explicacion": "Pausar al agente. El daño pasaba por dos caminos y se cortó uno. Lo que tienen en común son los pasos del agente, y ahí se frenan los dos. La primera opción mira solo el camino que ya se cerró. Cortarle internet a todos quizás frene, pero deja sin trabajar a gente que no tiene nada que ver."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. A una casa de fotocopias le cortaron la salida a internet de un equipo a las 10:00, con revisión a las 11:00. A las 11:00 no salió ningún archivo más, y el programa que los mandaba sigue corriendo. El dueño necesita enviar facturas desde ese equipo. ¿Qué se decide?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mantener el corte, poner otra hora y enviar las facturas desde otro equipo",
+        "Levantar el corte: llegó la hora y no salió ningún archivo más",
+        "Levantarlo solo diez minutos, mientras se envían las facturas"
+      ],
+      "correcta": 0,
+      "explicacion": "Mantenerlo. No salió nada **porque** está cortado, y el programa sigue ahí. La hora de revisión es para volver a decidir, no para que la medida venza sola. En diez minutos con internet puede salir justo lo que se quería cuidar. El trabajo se resuelve por otro lado."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Celeste dirige la respuesta en una biblioteca. A las 9:00 se descubre que con la cuenta de Celeste alguien está descargando datos de socios desde internet. El registro de esas descargas queda en el disco. ¿Quién decide suspender esa cuenta, y cuándo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Celeste, ahora: es quien dirige y la cuenta es suya",
+        "Otra persona, cuando termine de copiar el registro de descargas",
+        "Otra persona, ahora, y queda anotado"
+      ],
+      "correcta": 2,
+      "explicacion": "Otra persona, y ahora. Son dos criterios a la vez. Nadie decide solo sobre su propia cuenta: desde que se sabe, dirige otra persona. Y el daño sigue y no se repara, así que no se espera. Copiar el registro puede ir después, porque está en el disco. La segunda opción acierta quién y falla cuándo."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. En una cooperativa de agua, un programa en la computadora de reclamos manda a internet los reclamos, con nombre y dirección: unos 10 por minuto. Dos operadoras usan esa computadora por la red interna para ver dónde falta agua. El archivo del programa ya se borró, y el programa sigue corriendo. El registro se copia en el momento a otra computadora. `/tmp` está en el disco y no se vacía al arrancar. Nadie más guarda las conexiones. Escribí qué medida tomás primero, qué se pierde con ella, qué juntás después y por qué eso, y a qué hora la revisás si son las 14:00. Después, qué dato te haría elegir otra medida.",
+      "respuesta_modelo": "Corto la salida a internet a las 14:00. El daño sigue y no se repara, y las operadoras usan la red interna, así que siguen trabajando. Se pueden perder las conexiones, y con ellas la dirección a la que salían los reclamos. Apenas corto, miro si todavía aparece en la lista; si no está, anoto que se perdió y por qué. Después copio el programa desde `/proc/PID/exe`, porque su archivo ya no tiene nombre y se pierde si el proceso termina o se apaga el equipo. También guardo la lista de procesos. Pueden esperar `/tmp`, que está en el disco, y el registro, que ya tiene otra copia. Reviso a las 15:00: si frenó, si alguien quedó sin trabajar y si sigue haciendo falta. Elegiría aislar si los reclamos también salieran hacia otra computadora de la red interna, y apagar si el programa estuviera borrando archivos en ese disco.",
+      "explicacion": "El error más probable es copiar primero el programa, porque se puede perder: es cierto, pero cortar la salida no lo termina, y cada minuto salen diez reclamos. Aislar frena, y deja sin mapa a las operadoras sin ganar nada más. Apagar se lleva justo el programa que solo vive mientras corre. Otra hora de revisión también vale si es posterior y dice qué se va a mirar. Si pensaste en otro dato, sirve si cambia el camino del daño o lo que cuesta la medida."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. A las 14:02, en el chat de un incidente, Néstor escribe «ya le corto la salida». A las 14:10 siguen apareciendo archivos nuevos del otro lado. ¿Qué se puede anotar a las 14:10?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que a las 14:02 se cortó la salida, y el daño usa otro camino",
+        "Que el corte se anunció, y falta comprobar si se hizo",
+        "Que la medida no sirve, y hay que apagar el equipo"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se anunció. «Ya le corto» dice lo que alguien piensa hacer. Puede que no lo haya hecho, o que lo haya hecho y el camino sea otro: con esto no se distingue. La primera opción elige una de las dos sin mirar, y la tercera toma una medida más grande por un dato que nadie comprobó. Se le pregunta a Néstor, y se mira."
+    }
+  ]
+}

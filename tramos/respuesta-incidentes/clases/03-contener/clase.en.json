@@ -1,0 +1,88 @@
+{
+  "original": "926acbe039d9",
+  "titulo": "Contain: what gets cut and what gets lost",
+  "saber_antes": [
+    "Open a terminal, go into a folder and run a Python program that is already written.",
+    "Know what a process, an account and a connection are. The class recalls in a table what is lost when a machine is switched off.",
+    "You don't need to have done another class of this stage. What an incident log is and how a decision is written down are explained here."
+  ],
+  "entender": [
+    "Why each measure stops one path of the damage and leaves others open.",
+    "When you have to stop the damage before collecting evidence, and when there is time to collect it first.",
+    "Why stopped isn't solved, and what happens to a measure nobody looks at again."
+  ],
+  "construir": {
+    "que": "A table of six measures for stopping damage, with what each one costs, and five one-hour plans with their decisions noted and their review time.",
+    "comprobar": "A simulator runs each plan and shows what went on happening, who was left without work and which questions can no longer be answered. If something is lost that your table didn't foresee, your table was incomplete. Repeat a case in the reverse order: you have to be able to explain the difference."
+  },
+  "objetivos": [
+    "Predict, for six measures, what each one stops, what goes on, what is lost and who is left without work.",
+    "Decide whether to stop the damage first or collect first, according to whether it goes on and whether it can be repaired.",
+    "Choose, among the measures that are enough, the one that costs least in work and in traces.",
+    "Note each measure with who authorises it, its reason, how it is undone and a review time.",
+    "Explain what changes when the order between stopping and collecting is reversed."
+  ],
+  "bibliografia": {
+    "nist-forense": {
+      "para_que": "§3.1.3: what the decision to contain is based on and what it does to the work. It is read in part 1 of the practice. §5.2.2 compares shutting down cleanly with pulling the power."
+    },
+    "nist-incidentes": {
+      "para_que": "RS.MI and RS.MI-01, on pages 32 and 33. Why it is worth having written criteria and thinking about how long each measure lasts. Also part 1."
+    },
+    "rfc-3227": {
+      "para_que": "§2.2. It asks you not to shut down before you finish collecting, and warns that disconnecting may trigger a wipe."
+    },
+    "guardia-seguridad": {
+      "para_que": "“Attack Mitigation”. The opposite view: stop it as quickly as possible, even if servers have to be shut down."
+    },
+    "cisa-respuesta": {
+      "para_que": "“Containment”, page 14. Three things to compare before choosing a measure."
+    },
+    "debian-tmp": {
+      "para_que": "Why `/tmp` lives in memory in Debian 13, and is therefore lost on switching off."
+    },
+    "csf-es": {
+      "para_que": "In Spanish, the category RS.MI. To see containing and eradicating as two different outcomes, without the recommendations of the guide in English."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The plant nursery's orders (8 min)",
+      "texto": "Fictional case. In a plant nursery, the orders computer is sending the list of customers, with their addresses, to the internet, little by little. It is 9:20 and three people are putting deliveries together with that same computer. Rita wants to unplug it. Damián wants to leave it as it is until everything that is happening has been noted. What would you do in the first ten minutes, and in what order? What does that stop, and what may go on happening? What is lost? Who is left without work? Answer without looking anything up and explain why. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (6 min)"
+    },
+    "lectura": {
+      "titulo": "Six ways to stop it (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What does it stop, and what does it take away? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The one that is enough, not the biggest (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Stop it first or collect first? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Who decides, and until when (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "How it is written down (5 min)"
+    },
+    "practica": {
+      "titulo": "One hour, ten minutes at a time (175 min)"
+    },
+    "error": {
+      "titulo": "The summary for Norma (20 min)",
+      "pista": "When a statement gives a cause, look for which measures were in place in that turn. Ask yourself which of them cuts the damage's path and what would happen if it were removed."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (18 min)"
+    }
+  }
+}
