@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un herbario recibe 100 avisos de seguridad por mes y casi siempre 4 son un problema real. Un programa nuevo «acierta el 95 %». ¿Qué te dice ese número?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que encuentra casi todos los problemas",
+        "Muy poco: cerrar los 100 sin mirar acierta el 96 %",
+        "Que se le escapan 5 problemas por mes"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Cerrar todo acierta los 96 inofensivos y pierde los 4 problemas. Con 95 aciertos, el programa puede haber encontrado los cuatro o ninguno. El error más probable es el primero: el porcentaje junta los problemas con las alertas inofensivas, que son muchas más. El tercero no puede ser, porque hay 4."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un teatro tuvo 60 alertas, y 6 eran un problema. Una forma de trabajar encontró 5 y escaló 7 de más. ¿Cuántos aciertos tuvo?",
+      "tipo": "opcion",
+      "opciones": [
+        "52",
+        "53",
+        "48"
+      ],
+      "correcta": 0,
+      "explicacion": "52: 5 problemas encontrados y 47 de las 54 sin problema bien cerradas. También sale restando los errores: 60 − 1 perdido − 7 de más. El error más probable es 53, que resta solo las de más y se olvida del problema perdido. Cerrar todo acertaría 54, y encontraría cero."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un vivero escribió antes de contar: «hasta 2 perdidos, ninguno de la caja, hasta 15 de más». Una forma perdió 1, que era de la caja, y escaló 6 de más. Fue la de más aciertos. ¿Qué anotan?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cumple, porque perdió menos de los que aceptaban",
+        "Que cambian el segundo renglón, porque era un solo caso",
+        "Que no cumple, por el segundo renglón"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Los tres renglones se piden juntos. El error más probable es el primero, que mira el total y no de qué tipo era. Si creen que el segundo renglón estaba mal pensado, lo cambian para la próxima comparación y lo dicen; cambiarlo ahora es elegir la regla mirando quién ganó."
+    }
+  ]
+}

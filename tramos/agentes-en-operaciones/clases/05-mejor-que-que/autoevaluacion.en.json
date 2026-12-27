@@ -1,0 +1,55 @@
+{
+  "original": "d8cc0749769b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A candle factory has 400 alerts and 10 are a problem. Way A gets 391 right. Way B gets 380 right and escalated 19 needlessly. How many problems did each one find?",
+      "opciones": [
+        "A found more than B, because it has 11 more right",
+        "B found 9, and A may have found between 1 and 10",
+        "B found 9 and A found 1"
+      ],
+      "explicacion": "The second. B made 20 mistakes, 19 of them needless, so it missed 1 and found 9. A made 9 mistakes, and nobody knows which: if they’re all missed, it found 1; if they’re all needless, it found all 10. The most likely mistake is the first. The third supposes that A’s 9 mistakes are missed problems, and nobody said so. Before choosing you have to ask for that data."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. An aquarium compares its technician alone and with an agent on the same 150 alerts. They decided differently on 20: with the agent 14 are right and alone, 6. The 14 are needless escalations that were avoided. The 6 are problems in the system that controls the oxygen in the tanks. The criterion said “none missed in oxygen”. What do they decide for the oxygen alerts?",
+      "opciones": [
+        "That the technician keeps deciding them alone",
+        "That they’re decided with the agent, because 14 is more than 6",
+        "That they’re decided with the agent and compared again in a month"
+      ],
+      "explicacion": "Alone. The 6 are exactly of the type they didn’t accept missing any from. The most likely mistake is the second, which counts which side has more differences without looking at what mistake each one is. The third leaves a whole month without meeting the criterion. For the other types the agent may be worth it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a campsite, each warning from the gate takes 4 minutes by hand. With an agent, the model charges 9 credits and reviewing takes 1 minute. A minute is worth 5. The decisions came out the same, and the month’s total is looked at by cost. The new person takes 3 minutes to review. What happens to the choice?",
+      "opciones": [
+        "The agent is still worth it, because 3 minutes is less than 4",
+        "It doesn’t change, because the decisions came out the same",
+        "Doing it by hand becomes the better choice: 20 credits against 24"
+      ],
+      "explicacion": "The third. With 1 minute, the agent cost 14 against 20. With 3 it costs 3 × 5 + 9 = 24. They tie at 2.2 minutes: (20 − 9) ÷ 5. The most likely mistake is the first, which forgets what the model charges. That’s why the review time has to be among the data that would take the task away from it."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a ceramics factory, an agent decided 200 alerts. To mark it, a person opened only the ones the agent had escalated and noted which were a problem. Result: 12 problems found and 0 missed. What’s wrong?",
+      "opciones": [
+        "The missed ones give 0 because nobody investigated the ones it closed",
+        "Nothing: 12 found and 0 missed give 12",
+        "That a single person noted them"
+      ],
+      "explicacion": "The first. The answer used for marking has to be found out separately, for all the alerts or for a random sample of the closed ones. If only the escalated ones are opened, a closed problem can’t show up. The most likely mistake is the second: the sum balances, and it balances because the missed ones were left out of both sides. A second person can help with the doubtful ones and doesn’t fix this."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A concert hall drew 30 of the 600 alerts it closed with an agent, and investigated them. None was a problem. What do they write?",
+      "opciones": [
+        "That the agent didn’t miss any problem",
+        "That none showed up in 30, and there could be up to about 1 in 10",
+        "That the draw is no use, because it’s 30 out of 600"
+      ],
+      "explicacion": "The second. As in class 7 of Detection and security operations, with 0 in 30 the ceiling is about 3 ÷ 30, one in ten. In 600 that would be up to about 60. The most likely mistake is the first, which turns “none showed up” into “there are none”. The draw is useful: it rules out that a large share is being missed."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A zoo compared its guard alone and with an agent on the same 120 alerts; 9 were a problem. The criterion, written beforehand: “up to 2 missed, none from gates, up to 12 needless”. Gates: 20 alerts, 3 problems; alone, 0 were missed and 2 escalated needlessly; with the agent, 1 was missed and 0 escalated needlessly. Emails: 100 alerts, 6 problems; alone, 2 were missed and 9 escalated needlessly; with the agent, 1 was missed and 3 escalated needlessly. A minute is worth 2 credits. Alone, each alert takes 5 minutes. With the agent, 2 minutes and 4 credits for the model. Each needless escalation takes 15 minutes. Work out how many each way gets right and how many closing everything does, and say which ones meet the criterion. Work out the cost per alert of each way for emails. Decide for each type, and show that the split meets the criterion. Write what result would take the task away from the agent, how you’d find out and something this comparison doesn’t show.",
+      "respuesta_modelo": "Alone: 2 missed and 11 needless, 13 mistakes, 107 right. With the agent: 2 missed and 3 needless, 5 mistakes, 115 right. Closing everything: 111, with 9 missed. Alone meets the criterion: 2 missed, 0 from gates, 11 needless. With the agent it isn’t met, because of the missed gate. Closing everything doesn’t meet it either. Emails, alone: 5 × 2 = 10 per alert, plus 9 × 15 × 2 = 270 over 100: 12.70. With the agent: 2 × 2 + 4 = 8, plus 3 × 30 = 90 over 100: 8.90. Decision: gates, alone; emails, with the agent. The split misses 0 + 1 = 1, none from gates, and escalates 2 + 3 = 5 needlessly: it meets the criterion. I take emails away from it if it misses more than 2 in 100 alerts, or if reviewing takes more than 3 minutes, where it ties with doing them by hand without counting the needless ones. To find out about the missed ones, every month I draw some closed emails at random and investigate them. It doesn’t show how it’ll go with another mix of alerts, or with another person, and the split was chosen with the same alerts that show it meeting the criterion.",
+      "explicacion": "The most likely mistake is choosing the agent for everything, because it gets 115 right and misses the same 2 as the guard alone. The total of missed ones is the same and the type isn’t. Another mistake is comparing the model’s 4 credits with the 10 of doing it by hand, without the review minutes. Other numbers for taking the task away are fine too, if they say how you’d find out. Choosing “more cases” for emails can be defended: it’s 6 problems."
+    }
+  }
+}
