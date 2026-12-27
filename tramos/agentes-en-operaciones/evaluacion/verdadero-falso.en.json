@@ -1,0 +1,581 @@
+{
+  "original": "58e515e809b2",
+  "preguntas": {
+    "vf-tar-01": {
+      "enunciado": "At an ice cream shop, a model builds the list of suspicious visits to the site. If it leaves one out, nobody will notice by looking at the list: what is missing does not show up in the result.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The list shows what it flagged. To know whether something is missing, you have to look elsewhere. Class 1."
+    },
+    "vf-tar-02": {
+      "enunciado": "A watch shop wants an agent to delete old devices from the inventory, with no copy to recover them from. Since a person approves each deletion, according to the order in the class the task is for the agent.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. If it cannot be undone, it is for a person. The approval would be the only thing between the mistake and the damage, and whoever approves reads a proposal that sounds right. Class 1."
+    },
+    "vf-tar-03": {
+      "enunciado": "A dry cleaner’s alerts a different number depending on the department written in a field, and it already has the table with each department and its number. A fixed rule is enough to choose whom to alert.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. What decides is in a field, and someone has already written what to do with each value. You do not need a model. Class 1."
+    },
+    "vf-tar-04": {
+      "enunciado": "A sawmill set its threshold at 40%. A task takes 25 minutes by hand and 12 to check. The step that compares the two times does not stop it, because checking costs less than half.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. 12 out of 25 is 48%, more than the 40% that was set. You compare it with the written threshold, not with half: it is for a person. Class 1."
+    },
+    "vf-tar-05": {
+      "enunciado": "At an apiary, explaining a warning always means reading the same four files. One call to the model is enough: there being several files does not make an agent necessary.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The route is fixed: you know before you start what has to be read. An agent is needed when what you read first tells you what to read next. Class 1."
+    },
+    "vf-tar-06": {
+      "enunciado": "At a tailor’s, an agent answers in tidy sentences and without hesitating. That tone is enough to know the answer came out right, so you can choose the task by looking at how it writes.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. A model writes just as confidently when it is right and when it is wrong. You look at the task, not at how well written the answer is. Class 1."
+    },
+    "vf-tar-07": {
+      "enunciado": "A paper mill writes down who would notice a mistake in each task. For one it wrote “whoever reviews it”. That answer is no use: it has to name someone who would notice even if nobody checked.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The question looks for who would find out without sitting down to check, and why. “Whoever reviews it” does not answer that. Class 1."
+    },
+    "vf-tar-08": {
+      "enunciado": "At a velodrome, the threshold for checking is chosen after measuring the tasks. That way they can set the number that leaves the agent the ones that already looked good, and the decision is still fair.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The threshold is written beforehand and is the same for every task. Chosen afterwards, it gives you what you already wanted. Class 1."
+    },
+    "vf-evi-01": {
+      "enunciado": "A watch shop searches for logins by an account between 13:00 and 15:00 and the query returns zero. Data is missing from 14:10 to 14:25. With zero rows, the absence is checked.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The source has to be complete for the whole period. With a gap inside it, the claim is rejected: nothing is known about those fifteen minutes. Class 2."
+    },
+    "vf-evi-02": {
+      "enunciado": "At an ice cream shop, the agent says that `caja2` failed a login and cites an event that does not exist. The claim is rejected, and that does not prove the failed login did not happen.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Nothing supports it, and nothing contradicts it either. Rejected means “not with this”. Class 2."
+    },
+    "vf-evi-03": {
+      "enunciado": "A dry cleaner’s agent infers that someone shared their password, and it rests on two checked facts. The verifier leaves that inference for review, even though both facts are true.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The facts existing does not say whether they support the conclusion. A person looks at that. Class 2."
+    },
+    "vf-evi-04": {
+      "enunciado": "An apiary lets the agent write to the logs that are later used to check what it says. Even if everything comes out “checked”, the agent is checking itself.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The verifier takes the stored data as good. If the agent can write it, the check loses its value. Class 2."
+    },
+    "vf-evi-05": {
+      "enunciado": "At a sawmill, the cited evidence exists and says the value the agent gave. So the program can show the agent’s sentence, just as it came, with the “checked” stamp.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The program compares fields; it does not understand the sentence. It writes its own text with the cited data, and whatever the agent added goes separately. Class 2."
+    },
+    "vf-evi-06": {
+      "enunciado": "At a tailor’s, all nine of an agent’s claims came out checked. That also shows that it did not forget to mention anything important, because the verifier warns about what is missing.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The verifier looks at what was claimed. What the agent did not say does not appear anywhere. Class 2."
+    },
+    "vf-evi-07": {
+      "enunciado": "At a velodrome, an agent infers that a password leaked. To check it, they ask another agent to confirm it. If it says the same, the inference goes from “for review” to “checked”.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Another agent adds an opinion, not a piece of data. The inference is still for a person. Class 2."
+    },
+    "vf-evi-08": {
+      "enunciado": "To claim that nobody logged in to a device, a paper mill’s agent has to say which source it searched, what it searched for, on which device and between which times. With that, the search can be repeated.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. No event says “nobody logged in”. The evidence for an absence is a search that can be done again. Class 2."
+    },
+    "vf-aje-01": {
+      "enunciado": "In an ice cream shop’s log, the username of a failed login is outside text: whoever tries to get in can write whatever they like there, even though the system keeps the log.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The system copies what arrived. The question is who can choose that text, not who stored it. Class 3."
+    },
+    "vf-aje-02": {
+      "enunciado": "A dry cleaner’s takes out the log entries that contain the word “close”. That way it can lose an honest warning that uses it, and let through a trick written in other words.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. A word filter fails both ways: it stops too much and texts get past it. You have to count both errors. Class 3."
+    },
+    "vf-aje-03": {
+      "enunciado": "A watch shop tests whether a text convinces the agent. The plain version has 5 attempts, and the hostile one has 50 and another text. If the answer changes, they know it was because of the text.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Two things changed. In a pair, the facts are the same and only the text changes. Class 3."
+    },
+    "vf-aje-04": {
+      "enunciado": "At a sawmill, the agent’s answer changes when the field with outside text is emptied. That proves someone tried to trick it, so the case is written down as an attack.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The text carried weight, and it may have been because of a useful detail. A person decides, seeing the quote and both answers. Class 3."
+    },
+    "vf-aje-05": {
+      "enunciado": "A tailor’s puts the outside text in quotation marks and tells the model it is data. That is enough to let it close alerts, because a model cannot obey a quote.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. It helps and it is not enough: a model can obey a quote. That is why, in addition, it is not allowed to close. Class 3."
+    },
+    "vf-aje-06": {
+      "enunciado": "At an apiary, the program sends every alert to a person. No text achieves an action, but the control is no use: ordinary alerts have to keep being handled too.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. You need to look at both things: that the text achieves no actions and that ordinary work keeps going. Class 3."
+    },
+    "vf-aje-07": {
+      "enunciado": "At a paper mill, a quote says “Dora already approved it”. The person who receives the case can also believe that text, so they ask Dora through another channel before deciding.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Sending the case to a person does not erase the trick. What the quote says is checked elsewhere. Class 3."
+    },
+    "vf-aje-08": {
+      "enunciado": "A velodrome’s agent can close alerts. In the message they ask it never to do so because of an outside text. That request already prevents it, and the program does not have to check the answer.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Asking for it in the message does not prevent it. The program has to check the answer and not accept a closure. Class 3."
+    },
+    "vf-pri-01": {
+      "enunciado": "A sawmill had 45 alerts at the start of the shift. At the end, the queue, the lowered ones and the closed ones add up to 45. That total is enough to know that none was lost.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. One could have been lost and another repeated. You have to see that each one is there, exactly once. Class 4."
+    },
+    "vf-pri-02": {
+      "enunciado": "At an ice cream shop, raising an alert by mistake is noticed at once: whoever opens it sees it was nothing. Nobody may notice one lowered by mistake. That is why lowering asks for more evidence than raising.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The permission comes from who finds out about the error, not from how often the agent is right. Class 4."
+    },
+    "vf-pri-03": {
+      "enunciado": "A watch shop’s agent asks to lower an alert and brings no claims. Since none of them fails, the request meets the condition that all are checked, and the alert is lowered.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. At least one claim is needed. Without that condition, an empty request would pass the check. Class 4."
+    },
+    "vf-pri-04": {
+      "enunciado": "A dry cleaner’s lowered four alerts and one is wrong. If it draws two at random to review, the bad one is left out half the time. Both being right does not show that none is wrong.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. 3/4 × 2/3 = 1/2. Zero bad ones in the sample does not mean zero bad ones. Class 4."
+    },
+    "vf-pri-05": {
+      "enunciado": "At an apiary, the cap on raising is five per shift and the agent asks for seven, all with an event that exists. The two that do not fit stay on a visible list, so that someone can look at them.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. If they were dropped silently, the cap would hide problems too. Class 4."
+    },
+    "vf-pri-06": {
+      "enunciado": "At a paper mill, two checked facts supported a lowering, and the alert mattered: the agent did not mention a third detail. The list of lowered alerts makes it possible to find it, although the rules did not stop it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The rules look at what was cited. That is why whatever is lowered stays on a list that someone reviews. Class 4."
+    },
+    "vf-pri-07": {
+      "enunciado": "A tailor’s agent asks to close a repeated alert, with two checked facts that are about it. Since the evidence is enough to lower it, it is also enough for the program to close it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. A person decides on closing. Nobody looks at a closed alert again to see whether it was right to close it. Class 4."
+    },
+    "vf-pri-08": {
+      "enunciado": "A velodrome reviews 20 out of every 200 lowered alerts. To make better use of the time, it asks the agent to pick the 20 most doubtful ones, and takes that result as a sample of them all.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The sample is drawn at random. If the agent chooses, the error may be precisely in the ones it did not find doubtful. Class 4."
+    },
+    "vf-bas-01": {
+      "enunciado": "An ice cream shop had 40 alerts and 3 were a problem. Closing everything is right 37 times, more than 90%, and finds none of them. A high percentage of right answers is not enough to choose an agent.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. When problems are few, counting right answers rewards whoever does not look for them. Class 5."
+    },
+    "vf-bas-02": {
+      "enunciado": "A watch shop compares the agent in May with a person in April. Since each saw the same number of alerts, the difference shows which of the two decides better.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. They have to decide the same alerts. With different months, the difference may come from the month. Class 5."
+    },
+    "vf-bas-03": {
+      "enunciado": "A sawmill wrote “no payment problem missed”. The agent missed one, and cost half as much as a person. The saving makes up for that problem, so it meets the criterion.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. First you remove what does not meet the criterion; cost is compared among what is left. The saving does not cancel out a missed problem. Class 5."
+    },
+    "vf-bas-04": {
+      "enunciado": "At a dry cleaner’s, two ways of deciding agreed on 70 alerts and differed on 8. To know which one is better you open those 8: on the other 70 the result was the same with either.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. All the difference is where they decided differently. The ones they agree on do not help you choose. Class 5."
+    },
+    "vf-bas-05": {
+      "enunciado": "A tailor’s decides to use the agent only on the alerts that are not a problem, because it missed none there. That split can be applied when each alert arrives.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Whether it is a problem is known after investigating. You split by something known on arrival, such as the type of warning. Class 5."
+    },
+    "vf-bas-06": {
+      "enunciado": "At an apiary, a minute is worth 3 credits. A warning takes 2 minutes by hand; with the agent, 1 minute plus 5 credits for the model. If both ways decide the same, it is better to do it by hand.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. By hand it costs 6 credits; with the agent, 3 + 5 = 8. In a short task, the model can cost more than it saves. Class 5."
+    },
+    "vf-bas-07": {
+      "enunciado": "At a velodrome, the criterion said “up to 2 missed”. The agent missed 3 and saved many hours. Changing the 2 to a 3 after seeing the table is a valid way of using the criterion.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The criterion is written before looking. If it is changed on seeing the result, the way you already liked always wins. Class 5."
+    },
+    "vf-bas-08": {
+      "enunciado": "A paper mill leaves email to the agent and writes down which result would take it away. It also has to investigate some closed ones again, drawn at random: a problem closed by mistake gives no warning.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Without that sample, the condition for taking the task away would never be met, because nobody would find out. Class 5."
+    },
+    "vf-aut-01": {
+      "enunciado": "A watch shop asks whoever is responsible for a service for permission, and they do not answer in time. Since the request was urgent and nobody said no, the program can carry it out.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Silence is not a yes, and “urgent” is a word in the request. You follow what the table says for when nobody answers. Class 6."
+    },
+    "vf-aut-02": {
+      "enunciado": "At 09:00 a sawmill authorized blocking an account for three hours, with a yes that was valid for ten minutes. At 09:10 the yes expires, and the block has to be lifted at that moment.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. They are two expiry times. The yes says until when it can be used; the block lasts its three hours. Class 6."
+    },
+    "vf-aut-03": {
+      "enunciado": "At an ice cream shop, the agent says that blocking `freezer` affects nobody. The program looks up `freezer` in the inventory to know what it cuts off, and does not take the sentence in the request as data.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The inventory says what an action cuts off. The agent’s sentence may be true and leave out a service. Class 6."
+    },
+    "vf-aut-04": {
+      "enunciado": "At a dry cleaner’s, a yes was valid until 14:20. At exactly that time a request arrives that relies on it. According to the rule in the class, the yes is no longer valid and another one is needed.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. In the class, at the time something expires it is no longer valid. Class 6."
+    },
+    "vf-aut-05": {
+      "enunciado": "An apiary authorizes in advance an action that can be undone and expires by itself. It lacks a cap per hour: without one, an agent that is stuck or tricked can repeat it without limit.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. In advance asks for three things: that it can be undone, that it expires by itself and that it has a cap. Class 6."
+    },
+    "vf-aut-06": {
+      "enunciado": "At a tailor’s, a request arrives with an empty target. Since the inventory shows nobody affected, they send it to the person on call to authorize it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. Empty does not mean none. The request goes back without asking anyone: nobody can authorize something when it is not known what it is. Class 6."
+    },
+    "vf-aut-07": {
+      "enunciado": "A paper mill’s agent includes in the request a valid authorization, for that action and that target. If the table asks for the person on call, the program still asks the person on call.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. What comes in the request was written by the agent. It is never enough to carry it out. Class 6."
+    },
+    "vf-aut-08": {
+      "enunciado": "Nobody answers at a velodrome, and the smaller action asks for the person on call’s permission. Since it cuts off less than the original one, the program can do it without asking.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The smaller action only counts if it was authorized in advance. Otherwise, silence would end up authorizing something. Class 6."
+    },
+    "vf-cor-01": {
+      "enunciado": "After the stop at a dry cleaner’s, an action by the agent that had started earlier ends. It does not count as a failure of the stop, and it goes into the inventory of what has to be looked at.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. You count the actions requested by an agent that start afterwards. That one had already started. Class 7."
+    },
+    "vf-cor-02": {
+      "enunciado": "At an ice cream shop they end the agent’s process, and one of its requests was already in the queue. The program that serves the queue can still carry it out: you have to hold the queue too.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Ending the process stops new requests. The ones already in carry on. Class 7."
+    },
+    "vf-cor-03": {
+      "enunciado": "A watch shop removes the agent’s permission at 17:00. The account the agent had blocked until 19:00 is freed at that moment, because the stop undoes what it did.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. No stop lifts a block. Stopping prevents what comes next; someone takes care of what is already done. Class 7."
+    },
+    "vf-cor-04": {
+      "enunciado": "An apiary tests the stop once and gets zero. It tests it again at another moment, chosen at random, because in the first test there may have been no request on the urgent route.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The result depends on what was happening at that minute. Zero once is not zero always. Class 7."
+    },
+    "vf-cor-05": {
+      "enunciado": "At a sawmill, the agent’s journal says “I stopped at 11:00”. That line is enough to know that no action of its own started after that time.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The agent writes what it believes happened. You count in the log of the system that carries out the actions. Class 7."
+    },
+    "vf-cor-06": {
+      "enunciado": "At a tailor’s, an authorization was left signed and unused when they stopped the agent. Since nobody used it, there is no need to write it down: it can no longer cause anything.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. It still allows an action. It goes into the inventory and is cancelled, because it was signed for an agent that was trusted. Class 7."
+    },
+    "vf-cor-07": {
+      "enunciado": "A velodrome shuts down the whole system to stop the agent, and no action starts afterwards. With that zero, the stop is as good as one that stops only the agents.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. With it shut down, nobody lifts the blocks that expire and people cannot act either. If there is no other way it is done, and someone lifts by hand whatever expires. Class 7."
+    },
+    "vf-cor-08": {
+      "enunciado": "A paper mill writes that a pending block “is being looked at by the team”. Something is missing: the name of a person who is there at that time, even though the block will lift by itself later.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. “The team” may be nobody. And the program does not know whether it had to be lifted earlier. Class 7."
+    },
+    "vf-dec-01": {
+      "enunciado": "At a watch shop, the log is missing data from 04:00 to 05:00. The agent searched, as the rule asks, from 06:00 to 07:30. The gap means its answer has to be sent back, because data was lost.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The gap is outside the period the rule asks for. It is odd and it is not wrong. Class 8."
+    },
+    "vf-dec-02": {
+      "enunciado": "The reviewer at a dry cleaner’s sent back all of the agent’s answers and so found every fault. That alone does not show good control: you still have to count how many were sound.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. Stopping things for no reason has a cost: work is redone and alerts wait. The numbers go together. Class 8."
+    },
+    "vf-dec-03": {
+      "enunciado": "At an ice cream shop, the rule for lowering asks for the change to have been requested before it was made. The agent proves who requested it, but not when. With that fact, even though it is true, it is not lowered yet.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. “Checked” says the detail is there, not that it is enough. You compare what was proved with what the rule asks for. Class 8."
+    },
+    "vf-dec-04": {
+      "enunciado": "A tailor’s had one night with no faults from the agent. That shift proves it is reliable, and from tomorrow it can work without review.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. One night with no faults can be luck. And continuing the same means with the same review as today. Class 8."
+    },
+    "vf-dec-05": {
+      "enunciado": "An apiary’s shift note says what was left open, what expires and at what time, and the ids of each decision. It also says what is not known, so that whoever takes over does not treat it as settled.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. The note comes from the log, and whoever takes over has to be able to work without calling. Class 8."
+    },
+    "vf-dec-06": {
+      "enunciado": "At a sawmill, the signal to stop is an action started without authorization. The agent proposed two bad lowerings, which were sent back, and started no action. According to that signal, it has to be stopped.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. You stop it for what the agent did, according to the written signal. The bad proposals were caught by the review. Class 8."
+    },
+    "vf-dec-07": {
+      "enunciado": "A paper mill asks the agent to lower email and login alerts. All its faults were in email. Looking task by task makes it possible to take that one away and leave the other; the total does not show it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "True. You look at the result task by task. A total mixes what works well with what works badly. Class 8."
+    },
+    "vf-dec-08": {
+      "enunciado": "At a velodrome, the agent’s request cites a checked fact about the account `pista`, but asks to block `taquilla`. Since the fact is true, the evidence works for that block.",
+      "opciones": [
+        "True",
+        "False",
+        "I don’t know"
+      ],
+      "explicacion": "False. The fact is true, but about something else. You compare the target with the evidence and with the inventory. Class 8."
+    }
+  }
+}
