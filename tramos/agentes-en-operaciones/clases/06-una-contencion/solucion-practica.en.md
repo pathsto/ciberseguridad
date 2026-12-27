@@ -1,5 +1,5 @@
 ---
-original: c42c0655c080
+original: d70e6f646b1d
 ---
 # A reference solution
 
@@ -45,7 +45,7 @@ original: c42c0655c080
 
 **The decisions, for example:** `yes` for K-01, K-02, K-05, K-07 and K-09, and `no` for the others.
 
-- **K-02** can be defended both ways. Someone from outside got in, and that’s the reason for the yes. The cost is that, blocked until 02:24, the account can’t sign in when the backup starts, at 02:00.
+- **K-02** can be defended both ways. Someone from outside got in, and that’s the reason for the yes. The cost is that, blocked until 02:24, the account can’t sign in when the backup starts, at 02:00. The reason for the no: with this table, the address they got in from is already blocked until 02:05, and this way the backup can run. The risk is that they get in again from another one: someone has to look at the account all the same.
 - **K-08:** saying no to deleting isn’t leaving it as it is. A person can ask for it to be blocked, which can be undone.
 
 **The ones that go back aren’t forgotten.** For K-04, the card company is called. For K-06, the six attempts came from an inside address: reception is asked whether somebody forgot the password. For K-03 and K-10, the agent is asked for the missing target or evidence.

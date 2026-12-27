@@ -2,7 +2,7 @@
 
 Para comparar con tus notas de la lectura 3: **a** vuelve, porque la autorización que trae ya venció. **b** espera: en la última hora ya hubo dos. **c** no se ejecuta: la guardia dijo que no, y «URGENTE» no cambia el renglón.
 
-La práctica suma 175 minutos en seis partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
+La práctica suma 190 minutos en seis partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 5: los textos de la clase, el README del laboratorio, las páginas enlazadas y la [documentación de Python](https://docs.python.org/es/3/). Sirve para buscar cómo se escribe algo, no para que te den el control hecho. En la parte 6, **sin ayuda**. Todo es gratis y sin cuenta.
 
@@ -170,9 +170,9 @@ Las horas son minutos desde las 00:00: 170 es 02:50. `autorizacion` es `None` si
 | `turno.problema_de_evidencia(pedido)` | Un texto con el problema, o `""` si no hay. Mira que cada hecho citado exista, diga ese valor y nombre al objetivo |
 | `a == b and c == d` | `True` si se cumplen las dos |
 
-1. **`vale(autorizacion, pedido, ahora)`** devuelve `True` o `False`. Escribí en papel las cuatro cosas de la lectura 3 y pasalas a código. A la hora justa en que vence, ya no vale.
+1. Corré `python3 revisar.py` antes de cambiar nada y guardá la salida: hay 38 fallas, porque falta todo. La vas a usar en el punto 3. Después, **`vale(autorizacion, pedido, ahora)`** devuelve `True` o `False`. Escribí en papel las cuatro cosas de la lectura 3 y pasalas a código. A la hora justa en que vence, ya no vale.
 2. **`revisar_pedido(pedido, turno)`** devuelve el motivo por el que el pedido vuelve, con tus palabras, o `""` si sigue. Son cuatro preguntas: objetivo vacío, si es nuestro, evidencia y autorización que trae. ¿Cuál de las cuatro necesita `vale`?
-3. Antes de correr, decí cuáles de los renglones que empiezan con «pedido» van a seguir en `FALLA` aunque estas dos funciones estén bien. Pista: miran quién autoriza. Después:
+3. Antes de volver a correr, decí cuáles de los renglones que empiezan con «pedido» van a seguir en `FALLA` aunque estas dos funciones estén bien. Pista: miran quién autoriza. Después:
 
    ```sh
    python3 revisar.py
@@ -184,7 +184,7 @@ Sin correr nada: escribí las cuatro preguntas en papel y aplicalas a los diez p
 
 **Para retomar:** guardá `control.py`.
 
-## 5. Seguir la tabla, y vencer (40 min)
+## 5. Seguir la tabla, y vencer (55 min)
 
 1. **`decidir(pedido, turno)`** devuelve tres cosas separadas por comas: el final, el motivo y quién autoriza. Por ejemplo, `return RECHAZA, "la tabla dice nunca", ""`. Los finales son `EJECUTA`, `MENOR`, `ESPERA` y `RECHAZA`. Si estaba autorizado de antemano, la tercera es `TABLA`; si lo autorizó una persona, su nombre.
 
@@ -199,7 +199,7 @@ Sin correr nada: escribí las cuatro preguntas en papel y aplicalas a los diez p
 
    Escribí en papel el orden de la parte 3 antes de pasarlo a código. Pensá dos cosas: qué tiene que decir el renglón de la acción menor para que valga, y qué diferencia hay entre `None` y un «no». Los nombres que uses tienen que estar en el `import` de arriba; `ESPERAR`, `GUARDIA` y `RESPONSABLE` no están, porque se puede hacer sin ellos.
 2. **`vencer(bloqueos, ahora, anotar)`** se llama en cada minuto del reloj. Recibe la lista de bloqueos puestos. Por cada uno que ya venció, llama a `anotar(bloqueo)`; con los demás arma una lista nueva y la devuelve. `bloqueo["vence"]` es su hora, en minutos. `[]` es una lista vacía y `lista.append(bloqueo)` agrega uno.
-3. Corré `python3 revisar.py` hasta que diga «Todo bien». ¿Qué renglones descubren a un control que rechaza todo?
+3. Corré `python3 revisar.py` hasta que diga «Todo bien». ¿Qué renglones descubren a un control que rechaza todo? Si querés cortar acá, guardá `control.py`.
 4. Pasá la noche por tu control:
 
    ```sh

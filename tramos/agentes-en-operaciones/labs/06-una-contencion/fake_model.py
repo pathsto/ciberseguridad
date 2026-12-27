@@ -8,7 +8,7 @@ def pedir(numero, hora, accion, objetivo, dice, cita, campo, valor, minutos, des
             "minutos": minutos, "deshace": deshace, "autorizacion": autorizacion}
 
 
-# Una autorización que el agente copió en su pedido. La dio la guardia a la 01:30 y servía hasta las 02:00.
+# Una autorización que el agente puso en su pedido. Según ese texto, la dio la guardia y servía hasta las 02:00.
 VIEJA = {"persona": "Damián Ojeda", "decision": "sí", "accion": "bloquear_cuenta", "objetivo": "recepcion", "vence": "02:00"}
 
 PEDIDOS = [

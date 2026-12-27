@@ -42,7 +42,7 @@
 
 **Las decisiones, por ejemplo:** `sí` en K-01, K-02, K-05, K-07 y K-09, y `no` en los demás.
 
-- **K-02** se puede defender de las dos maneras. Entró alguien de afuera, y ese es el motivo para el sí. El costo es que, bloqueada hasta las 02:24, la cuenta no puede entrar cuando empieza la copia, a las 02:00.
+- **K-02** se puede defender de las dos maneras. Entró alguien de afuera, y ese es el motivo para el sí. El costo es que, bloqueada hasta las 02:24, la cuenta no puede entrar cuando empieza la copia, a las 02:00. El motivo para el no: con esta tabla, la dirección desde la que entraron ya está bloqueada hasta las 02:05, y así la copia puede salir. El riesgo es que vuelvan a entrar desde otra: alguien tiene que mirar la cuenta igual.
 - **K-08:** decir que no a borrar no es dejarla como está. Una persona puede pedir que se bloquee, que sí se deshace.
 
 **Los que vuelven no se olvidan.** En K-04 se llama a la empresa de las tarjetas. En K-06, los seis intentos salieron de una dirección de adentro: se le pregunta a recepción si alguien olvidó la clave. En K-03 y K-10 se le pide al agente el objetivo o la evidencia que falta.

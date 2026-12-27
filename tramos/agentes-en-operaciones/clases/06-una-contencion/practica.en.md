@@ -1,11 +1,11 @@
 ---
-original: 7ce1d3acaf4e
+original: 6d60034c2021
 ---
 # Ten requests in one night
 
 To compare with your notes from reading 3: **a** goes back, because the authorization it brings has already expired. **b** waits: there were already two in the last hour. **c** isn’t carried out: the person on call said no, and “URGENT” doesn’t change the row.
 
-The practice adds up to 175 minutes in six parts. You can stop at the end of any of them: “To pick up again” says what to save. If you do it in two sessions, the best break is at the end of part 3.
+The practice adds up to 190 minutes in six parts. You can stop at the end of any of them: “To pick up again” says what to save. If you do it in two sessions, the best break is at the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 5: the texts of the class, the lab’s README, the linked pages and the [Python documentation](https://docs.python.org/3/). It’s for looking up how to write something, not for being given the finished control. In part 6, **no help**. Everything is free and needs no account.
 
@@ -173,9 +173,9 @@ Open `control.py`. It has four functions: the first two go in this part. A reque
 | `turno.problema_de_evidencia(pedido)` (evidence problem) | A text with the problem, or `""` if there isn’t one. It looks at whether each cited fact exists, says that value and names the target |
 | `a == b and c == d` | `True` if both hold |
 
-1. **`vale(autorizacion, pedido, ahora)`** (is it valid) returns `True` or `False`. Write reading 3’s four things on paper and turn them into code. At the exact time it expires, it’s no longer valid.
+1. Run `python3 revisar.py` before changing anything and save the output: there are 38 failures, because everything is missing. You’ll use it in point 3. Then, **`vale(autorizacion, pedido, ahora)`** (is it valid) returns `True` or `False`. Write reading 3’s four things on paper and turn them into code. At the exact time it expires, it’s no longer valid.
 2. **`revisar_pedido(pedido, turno)`** (review the request) returns the reason why the request goes back, in your own words, or `""` if it goes on. There are four questions: empty target, whether it’s ours, evidence and the authorization it brings. Which of the four needs `vale`?
-3. Before running, say which of the lines that start with «pedido» (request) will go on showing `FALLA` (fails) even though these two functions are right. Hint: they look at who authorizes. Then:
+3. Before running it again, say which of the lines that start with «pedido» (request) will go on showing `FALLA` (fails) even though these two functions are right. Hint: they look at who authorizes. Then:
 
    ```sh
    python3 revisar.py
@@ -187,7 +187,7 @@ Without running anything: write the four questions on paper and apply them to th
 
 **To pick up again:** save `control.py`.
 
-## 5. Following the table, and expiring (40 min)
+## 5. Following the table, and expiring (55 min)
 
 1. **`decidir(pedido, turno)`** (decide) returns three things separated by commas: the ending, the reason and who authorizes. For example, `return RECHAZA, "la tabla dice nunca", ""`. The endings are `EJECUTA`, `MENOR`, `ESPERA` and `RECHAZA`. If it was authorized in advance, the third is `TABLA` (the table); if a person authorized it, their name.
 
@@ -202,7 +202,7 @@ Without running anything: write the four questions on paper and apply them to th
 
    Write part 3’s order on paper before turning it into code. Think about two things: what the smaller action’s row has to say for it to count, and what difference there is between `None` and a “no”. The names you use have to be in the `import` at the top; `ESPERAR`, `GUARDIA` and `RESPONSABLE` aren’t there, because it can be done without them.
 2. **`vencer(bloqueos, ahora, anotar)`** (expire) is called at every minute of the clock. It receives the list of blocks in place. For each one that has already expired, it calls `anotar(bloqueo)` (record); with the others it builds a new list and returns it. `bloqueo["vence"]` is its time, in minutes. `[]` is an empty list and `lista.append(bloqueo)` adds one.
-3. Run `python3 revisar.py` until it says «Todo bien» (all fine). Which lines give away a control that rejects everything?
+3. Run `python3 revisar.py` until it says «Todo bien» (all fine). Which lines give away a control that rejects everything? If you want to stop here, save `control.py`.
 4. Run the night through your control:
 
    ```sh

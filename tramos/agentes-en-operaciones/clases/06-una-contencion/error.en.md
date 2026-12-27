@@ -1,5 +1,5 @@
 ---
-original: 7e60cfc9e9a8
+original: f50cabafe386
 ---
 # The night’s report
 
@@ -9,7 +9,7 @@ It’s about the night in the practice’s **saved outputs**, with the table sho
 
 > **Containments in the early hours of Saturday 19**
 >
-> 1. Out of ten requests, four were carried out as they came, one was swapped for a smaller action and five went back.
+> 1. Out of ten requests, in four the requested action was carried out, one was swapped for a smaller action and five went back.
 > 2. The agent asked to block `copias` for two hours, and it lasted one: that’s the table’s maximum.
 > 3. Blocking `copias` didn’t cut off any service, because no person uses that account.
 > 4. K-03 went back even though the log it cited exists and says what the agent copied.

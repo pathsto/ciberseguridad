@@ -12,7 +12,7 @@ Las equivocadas son la **3**, la **5** y la **8**.
 
 ## Las correctas que se les parecen
 
-- **1** es correcta: es la cuenta del final de la salida. Volver, ahí, es `rechaza`.
+- **1** es correcta: es la cuenta del final de la salida. Habla de la acción, no de la duración: K-02 y K-05 duraron menos de lo pedido. Volver, ahí, es `rechaza`.
 - **2** es correcta, y habla de la misma cuenta que la 3. Se pidieron 120 minutos y fue de 01:24 a 02:24.
 - **4** es correcta: E-602 existe y tiene ese origen. Volvió porque no decía sobre qué actuar. Una evidencia cierta no completa un pedido.
 - **6** es correcta, y se parece a la 5: tampoco contestó nadie que dijera que sí. La diferencia es que cortarle internet a un equipo sin cortar un servicio estaba **de antemano** en la tabla.

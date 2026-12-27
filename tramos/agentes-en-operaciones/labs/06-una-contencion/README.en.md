@@ -45,6 +45,7 @@ In `tabla.txt` you can also write in English: `advance`, `on call`, `owner`, `ne
 - **`IndentationError` or «no se puede cargar»** (“can’t be loaded”): a line has the wrong indentation (inside a function it’s four spaces) or a symbol is missing.
 - **`NameError`**: a name is misspelled, or it’s missing from the `import` at the top. `EJECUTA`, `ANTEMANO` and the others go in capitals and without quotation marks.
 - **`'NoneType' object is not subscriptable`**: you used the answer of a person who didn’t answer. Ask first whether it’s `None`.
+- **`FALLA … <- dio «X» y tenía que dar «Y»`**: your control gave X and should have given Y. The word before the colon says where to look: `vale`, `pedido` (`revisar_pedido`), `tabla` (the table), `tope` (hourly limit), `nadie contesta` (nobody answers) or `vencer`. `contesta que no` is about a person who answers no. «anotó que autoriza «X» y era «Y»» means it recorded X as who authorizes and it was Y; «siguen 1 y tenían que seguir 0», that 1 block is still in place and there should be 0.
 - **«tiene que devolver tres cosas»** (“has to return three things”): some path in `decidir` ends without a `return` or returns too few.
 - **`'NoneType' object is not iterable`**: `vencer` ends without returning the list.
 - **You want to start again**: unzip the .zip again in another folder.

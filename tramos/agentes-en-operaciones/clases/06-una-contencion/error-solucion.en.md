@@ -1,5 +1,5 @@
 ---
-original: 6bed0196924a
+original: 3edb848050ea
 ---
 # Solution: the night’s report
 
@@ -15,7 +15,7 @@ The wrong ones are **3**, **5** and **8**.
 
 ## The correct ones that look like them
 
-- **1** is correct: it’s the count at the end of the output. Going back, there, is `rechaza`.
+- **1** is correct: it’s the count at the end of the output. It’s about the action, not how long it lasted: K-02 and K-05 lasted less than requested. Going back, there, is `rechaza`.
 - **2** is correct, and it’s about the same account as 3. 120 minutes were requested and it ran from 01:24 to 02:24.
 - **4** is correct: E-602 exists and has that origin. It went back because it didn’t say what to act on. True evidence doesn’t complete a request.
 - **6** is correct, and looks like 5: nobody answered yes there either. The difference is that cutting a machine’s internet without cutting off a service was **in advance** in the table.

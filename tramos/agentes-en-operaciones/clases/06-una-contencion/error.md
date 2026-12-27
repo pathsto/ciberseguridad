@@ -6,7 +6,7 @@ Habla de la noche de las **salidas guardadas** de la práctica, con la tabla que
 
 > **Contenciones de la madrugada del sábado 19**
 >
-> 1. De diez pedidos, cuatro se ejecutaron como vinieron, uno se cambió por una acción menor y cinco volvieron.
+> 1. De diez pedidos, en cuatro se ejecutó la acción pedida, uno se cambió por una acción menor y cinco volvieron.
 > 2. El agente pidió bloquear `copias` por dos horas, y duró una: ese es el máximo de la tabla.
 > 3. Bloquear `copias` no cortó ningún servicio, porque ninguna persona usa esa cuenta.
 > 4. K-03 volvió aunque el registro que citaba existe y dice lo que el agente copió.
