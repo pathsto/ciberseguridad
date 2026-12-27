@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un aserradero, el programa `etiquetas` tiene que leer `medidas` y no puede leer `clientes`. Hoy hacen una sola prueba: `etiquetas` lee `medidas`, y anda. ¿Qué se sabe del permiso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien: hace lo que tenía que hacer",
+        "Que alcanza para la tarea, y no si sobra",
+        "Que no puede leer `clientes`, porque nadie se lo dio"
+      ],
+      "correcta": 1,
+      "explicacion": "Que alcanza. Un permiso total también habría pasado esa prueba. Falta pedir `clientes` y ver el rechazo. El error más probable es el tercero: da por hecho justo lo que no se probó. Hoy vas a decidir los dos lados leyendo la regla, antes de probar."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una biblioteca de barrio contrata a otra empresa un almacenamiento de archivos en la nube. ¿Quién decide qué programas de la biblioteca pueden leer cada archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "La biblioteca, con la configuración que ofrece el servicio",
+        "La empresa, porque los equipos son suyos",
+        "Nadie: lo que está en la nube lo lee cualquiera que tenga la dirección"
+      ],
+      "correcta": 0,
+      "explicacion": "La biblioteca. La empresa mantiene los equipos y ofrece la manera de dar permisos; solo la biblioteca sabe qué necesita cada programa. El error más probable es que decida la empresa: cuidar el equipo no es decidir quién entra. Hoy vas a leer esa configuración."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un sistema recibe un mensaje firmado que prueba que quien pide es `role/etiquetas`. El mensaje es auténtico y no venció. ¿Qué falta para dejarlo borrar un archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: ya probó quién es",
+        "Pedirle una segunda prueba de identidad",
+        "Ver si esa identidad tiene permiso para borrar"
+      ],
+      "correcta": 2,
+      "explicacion": "Ver el permiso. Quién sos y qué podés hacer son dos preguntas, y el mensaje contesta la primera. La segunda opción repite la que ya está contestada. Hoy damos la identidad por comprobada y trabajamos solo con la otra."
+    }
+  ]
+}

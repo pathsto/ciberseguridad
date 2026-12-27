@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. La página de un coro tiene una sola línea: `Allow`, leer, todo el depósito, si `sala` es distinta de `ensayo` (`StringNotEquals`). El depósito no tiene política. Suben una grabación sin etiqueta. ¿La página la puede leer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: lo que falta también es distinto de `ensayo`",
+        "No: sin etiqueta, la condición no se puede cumplir",
+        "No lo puedo evaluar: falta un dato"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. Con `StringNotEquals`, un dato que no viene cumple la condición. El error más probable es el segundo, que vale para `StringEquals`. Para que salga solo lo revisado, la línea tiene que pedir una etiqueta que diga que sí, por ejemplo `StringEquals` con `concierto`. El tercero confunde un dato que falta, que tiene respuesta, con un elemento que no sabemos leer."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. A `role/avisos` le rechazan leer `clinica-ejemplo-turnos/lunes.csv`. Quieren estar seguros de que siga rechazado aunque alguien, por error, le sume un `Allow` amplio. ¿Qué hay que ver en las políticas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ningún `Allow` lo permita",
+        "Que el rechazo ya haya pasado varias veces",
+        "Que un `Deny` coincida con ese pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "Un `Deny` que coincida. El primero explica por qué se rechaza hoy, y se termina con el `Allow` de mañana. El segundo cuenta rechazos sin decir de cuál de los dos tipos son. Que hoy se rechace no alcanza: la diferencia está en la línea que decidió."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un evaluador que lee solo el recorte de la clase encuentra tres líneas para un pedido: un `Allow` que coincide y dos con `NotAction`. ¿Qué tiene que contestar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Permitido: con un `Allow` alcanza",
+        "No lo puedo evaluar, por `NotAction`",
+        "No hay permiso: ante la duda, se rechaza"
+      ],
+      "correcta": 1,
+      "explicacion": "No lo puedo evaluar. Una de esas líneas podría ser un `Deny` que alcanza al pedido, y el programa no sabe leerla. El error más probable es el primero, saltear lo que no se entiende. El tercero suena prudente, pero afirma algo que nadie comprobó: quien lo lea va a buscar un permiso que falta, en lugar de mirar esa línea."
+    }
+  ]
+}

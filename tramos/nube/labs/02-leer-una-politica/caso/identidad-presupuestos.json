@@ -1,0 +1,22 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LeerPedidos",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::imprenta-ejemplo-pedidos/202?/*"
+    },
+    {
+      "Sid": "SalvoReservadas",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::imprenta-ejemplo-facturas/*",
+      "Condition": {
+        "StringNotEquals": {
+          "s3:ExistingObjectTag/tipo": "reservada"
+        }
+      }
+    }
+  ]
+}

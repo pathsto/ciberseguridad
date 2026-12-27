@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una línea permite leer `radio-ejemplo-audios*`. ¿Cuál de estos objetos queda **afuera**?",
+      "tipo": "opcion",
+      "opciones": [
+        "`radio-ejemplo-audios-internos/reunion.mp3`",
+        "`radio-ejemplo-audios/2027/marzo/tapa.mp3`",
+        "`radio-ejemplo-audio/tapa.mp3`"
+      ],
+      "correcta": 2,
+      "explicacion": "`radio-ejemplo-audio/tapa.mp3`: le falta la `s` que el patrón pide antes del `*`. Los otros dos empiezan con `radio-ejemplo-audios`, y el `*` cubre lo que sigue, con barras y todo. El error más probable es dejar afuera el de `-internos`, porque es otro depósito: el patrón no sabe de depósitos, compara letras."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. La política de `role/indice` tiene una línea: `Allow`, `s3:*`, sobre `archivo-ejemplo-mapas/*`. El depósito no tiene política. El programa pide **listar** el depósito `archivo-ejemplo-mapas`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se permite: `s3:*` incluye listar",
+        "No hay permiso: la línea habla de lo de adentro",
+        "Está prohibido: listar necesita una línea aparte"
+      ],
+      "correcta": 1,
+      "explicacion": "No hay permiso. La acción coincide y el recurso no: se lista el depósito, `archivo-ejemplo-mapas`, y el patrón pide una barra después. El error más probable es el primero, quedarse con la acción. La tercera tiene razón en que hace falta otra línea, pero sin un `Deny` no hay prohibición."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. `user/lara` tiene un `Allow` para `s3:*` en su depósito, `lara-ejemplo`, y en lo de adentro. También le prohíben `s3:*` sobre `*contratos*`, y no puede abrir `lara-ejemplo/modelo-de-contratos.txt`. Quieren que abra ese archivo y que siga sin poder abrir `estudio-ejemplo-contratos`. ¿Qué cambio lo logra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sumarle un `Allow` con el nombre completo de su archivo",
+        "Poner el `Allow` arriba del `Deny`",
+        "Achicar el `Deny` a ese depósito y lo de adentro"
+      ],
+      "correcta": 2,
+      "explicacion": "Achicar el `Deny`. Mientras coincida, ningún `Allow` lo vence, por más exacto que sea, y el orden no cuenta. El error más probable es el primero: es lo que se hace casi siempre, y con un `Deny` no cambia nada. Achicado el `Deny`, el `Allow` que ya tenía alcanza para su archivo."
+    }
+  ]
+}

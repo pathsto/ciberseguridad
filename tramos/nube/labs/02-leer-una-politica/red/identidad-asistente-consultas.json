@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LeerPublicado",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::red-calafate-catalogo/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:ExistingObjectTag/estado": "publicado"
+        }
+      }
+    },
+    {
+      "Sid": "ListarFichas",
+      "Effect": "Allow",
+      "Action": "s3:ListBucket",
+      "Resource": "arn:aws:s3:::red-calafate-catalogo",
+      "Condition": {
+        "StringLike": {
+          "s3:prefix": "fichas/*"
+        }
+      }
+    }
+  ]
+}
