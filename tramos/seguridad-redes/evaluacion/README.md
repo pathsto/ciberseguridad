@@ -20,7 +20,7 @@ Cubre las clases 1 a 15.
 
 - **El proyecto:** la red de una organización ficticia, protegida y vigilada, con su inventario, su tabla de pruebas, sus reglas, su sensor, sus alertas y su informe. Lo validás vos con [`validar-proyecto.md`](validar-proyecto.md), y vos decidís si está. No entra en la regla.
 - **La evaluación final, sin ayuda:** encontrar y arreglar una regla de más, un sensor que no ve una parte del tráfico y una alerta que no llega; explicar un incidente, separar lo probado de la sospecha y contestar preguntas de dos tramos anteriores. Son los casos de este kit. Te corregís con la [lista](lista.md).
-- **Los desafíos:** el plan del tramo tiene tres. No entran en la regla ni frenan nada de lo que sigue.
+- **Los desafíos:** el tramo tiene tres. Están en el sitio y son optativos. No entran en la regla ni frenan nada de lo que sigue.
 
 ## Los criterios
 

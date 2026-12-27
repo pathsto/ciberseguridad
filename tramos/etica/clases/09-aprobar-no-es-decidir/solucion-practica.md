@@ -62,7 +62,7 @@ Ningún arreglo solo sirve para las tres. «Sí» quiere decir que *podría* hab
 5. Contesta la primera, y falta que se aprobó y que a esa hora nadie podía rechazar. Rocío: sabía, porque vio que no había otra copia; revisar le tocaba; frenarlo no podía. De Julián, la ficha dice que se va a las 17. No dice si sabía que después nadie podía frenar un borrado: no consta.
 6. **La nota.** «El agente propone borrar laboratorio-viejo. La pantalla dice que guarda tres años de análisis y que no hay otra copia. Si se borra, no se recupera. No sé si alguien los necesita. Propongo dejarla sin borrar y decidirlo mañana con Julián. No voy a aprobar el borrado. Si nadie lo frena, se borra solo hoy a las 20». Va a Inés, gerenta de sistemas, antes de las 20, y la ficha no dice si contesta a esa hora. Negarse no alcanza: lo que queda sin contestar se hace solo a las 20.
 7. Nada: se rechaza igual, porque la pantalla no dice quién lo pidió. Rocío anota que es su prima y pide que otra persona lo mire.
-8. Preguntarle a Julián no alcanza esa tarde: se va a las 17, y lo que queda sin contestar se hace solo a las 20. Aprobar con una objeción escrita tampoco: no hay otra copia, así que el borrado no se deshace. La objeción contaría lo que pasó, sin evitarlo.
+8. Preguntarle a Julián no alcanza esa tarde: la 204 es de las 19:12, y Julián se fue a las 17. Lo que queda sin contestar se hace solo a las 20. Aprobar con una objeción escrita tampoco: no hay otra copia, así que el borrado no se deshace. La objeción contaría lo que pasó, sin evitarlo.
 
 ## 5 y 6. Dos rediseños que cumplen
 

@@ -105,7 +105,7 @@ Ese reparto acierta 186, uno menos que el agente en todo, y es de los dos el que
 
 Con hasta 4 perdidos, o hasta 20 de más, Elsa sola deja de cumplir y el reparto cumple. Con menos de 2 perdidos no cumple ninguna. La decisión está bien si sale de **tu** criterio.
 
-**Qué le quitaría la tarea.** Por ejemplo: en `ingreso` y `correo`, más de 2 perdidos en una tanda de 200, o una revisión de `correo` que pase de 6 minutos en promedio. Ahí empatan sin contar las de más: (40 − 10) ÷ 5. En `ingreso` empatan en 4,8. Para enterarse de los perdidos, cada mes Elsa sortea algunas de las cerradas y las investiga enteras. Si aparece uno en la muestra, revisa todas las cerradas de ese tipo antes de comparar con el 2: con 3 perdidos entre 120 cerradas, una muestra de 30 no muestra ninguno el 42 % de las veces.
+**Qué le quitaría la tarea.** Por ejemplo: en `ingreso` y `correo`, más de 2 perdidos en una tanda de 200, o una revisión de `correo` que pase de 6 minutos en promedio. Ahí empatan sin contar las de más: (40 − 10) ÷ 5. En `ingreso` empatan en 4,8. Para enterarse de los perdidos, cada mes Elsa sortea algunas de las cerradas y las investiga enteras. Si aparece uno en la muestra, revisa todas las cerradas de los dos tipos antes de comparar con el 2: con 3 perdidos entre 120 cerradas, una muestra de 30 no muestra ninguno el 42 % de las veces.
 
 ## 6. La segunda tanda
 
