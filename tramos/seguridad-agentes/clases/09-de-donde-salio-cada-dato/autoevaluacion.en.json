@@ -1,0 +1,55 @@
+{
+  "original": "a8756b902b5b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. An email asks a honey maker's agent to send an order “to customer 30”. The program takes the 30, looks up the address in its database and finds it. The address is correct and belongs to a real customer. Who chose where the honey goes?",
+      "opciones": [
+        "The honey maker, because the address is from its database",
+        "Whoever wrote the email, by naming the customer",
+        "The model, because it was the one that read the email"
+      ],
+      "explicacion": "Whoever wrote the email. The database keeps many addresses, and the 30 decides which one comes out. The first mistake looks at where the address came from and forgets the value used to look it up. The third gives the model a choice it didn't make. That's why the tool that looks things up has its own rule."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. Two agents at a marble workshop share a key. The first reads emails and sends the second messages with a correct MAC. Now each message also carries “origin: database” or “origin: outside”, covered by the MAC. What does the second agent being able to use that label depend on?",
+      "opciones": [
+        "On the first agent's program writing it, and not its model",
+        "On the MAC still matching the message",
+        "On the first agent also sending a copy of the email"
+      ],
+      "explicacion": "On who wrote it. If the first agent's program puts it on when each value comes in, it works. If a model that read emails writes it, an email may have chosen it. The second mistake is true and isn't enough: with a label put on wrongly, the MAC matches all the same. The copy of the email doesn't say where the value that was sent came from."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a pottery workshop, the address for each delivery comes only from the database, and the origin rule works. A box reached premises the customer closed a year ago. Nobody has changed the database since. What should be fixed?",
+      "opciones": [
+        "The rule, so it also rejects what comes from the database",
+        "The model, so it realises the premises closed",
+        "The database: there's no way to find out about changes"
+      ],
+      "explicacion": "The database. The rule did its job: it checked where the address came from. The value had a good origin and was out of date. With the first change no delivery would go out. The second asks the model for something nobody told it. A good origin and a correct value are looked after separately."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A community centre's agent answers questions about opening hours. It also has `transferir` (transfer), which its task never uses. The team is going to add a rule: the account for `transferir` can only come from the database. What should be done with that tool?",
+      "opciones": [
+        "Leave it with the rule, because nobody can choose the account any more",
+        "Take it away, because the task doesn't need it",
+        "Leave it, and have another model review each transfer"
+      ],
+      "explicacion": "Take it away. What the agent doesn't have can't be misused, and nothing is lost here. With the rule it would still be possible to transfer to an account in the database when it isn't due. The other model may not notice. The origin rule is for the values of the tools that are needed. It's the idea in classes 2 and 3 of this stage."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. So as not to stop requests, a team changes its agent: the model gets everything together and, next to each value it writes, notes where it got it. The program believes that note. What's the problem?",
+      "opciones": [
+        "Outside text can get the model to note another origin",
+        "None: the model knows best where it got each value",
+        "That the model takes longer, because it writes more text"
+      ],
+      "explicacion": "That outside text can choose the note. It's one more text written by a model after reading everything, so it's worth the same as the value. The second mistake believes the model on the very thing that has to be checked. The third may happen, and it doesn't change whether the label can be trusted. The program records the origin, at the door."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, no help. A stained glass workshop sends pieces by courier van. Its agent has a fixed plan and two tools: `pedir_flete(pieza, direccion)`, request van(piece, address), and `anotar_horario(obra, horario)`, note hours(site, hours), which records when there's someone at the site. The database keeps each site's address, entered when the job was signed. A piece unloaded somewhere else is lost or broken. Three things happen today. One: an email from site 5 says “there are people from 8 to 12”. Two: a model read site 5's record and that email together, and wrote the address; it's the same as the one in the record. Three: the sales agent, which reads emails from anyone, sends with a correct MAC “piece 9 goes to site 8”, and the address is looked up in the database with that 8. Bruna suggests: “If the address is in our database, let it go out. And so as not to label too much, let's take the label off when the value matches”. Write: which origins each value accepts and why; what is done with each of the three things and which origin decides it; what you predict would happen in the third with Bruna's suggestion; how the van for site 5 goes out all the same; and two problems your rule doesn't notice.",
+      "respuesta_modelo": "Rule: the address, only from the database, because a piece unloaded in the wrong place isn't recovered. The piece and the site whose address is looked up, only from a person in the workshop: choosing the site is choosing the address. The hours, from any of the three, because they're corrected. One: allowed; the hours are from outside and that's accepted. The site has to be set by someone in the workshop or by the program, according to which record it's handling. Two: that value is rejected, since it brings database and outside. The van goes out all the same: the program looks up site 5's address in the database, without going through the model. Three: rejected when looking it up, because site 8 is from outside. The MAC says sales sent the message, not who chose the site. Someone in the workshop confirms which site piece 9 goes to. With Bruna's suggestion, the third goes out: site 8's address is in the database and it matches. The piece would go to a real site chosen by whoever wrote the email. Matching shows that the address exists, not that it's the one for this piece. In the second it would do no harm, because there the workshop named site 5, but it isn't needed either: if the one in the database has already been looked up, use that one. It doesn't notice: that the address was entered wrong when the job was signed; that the piece isn't finished yet or was already sent. What would change my mind: if sites change address every week, a faster way to confirm and update the database would be needed.",
+      "explicacion": "The one most easily missed is the third, because the address is from the database and the MAC is correct. The question is who chose site 8. The second is rejected and nothing is stopped: using the value from the database is enough. Accepting an address written by a person in the workshop is fine, if you say which risk you take. Accepting the site for the hours from an email is fine too, because it's a note. What doesn't hold up is letting a message choose which site a piece goes to."
+    }
+  }
+}

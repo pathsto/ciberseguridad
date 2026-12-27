@@ -1,0 +1,32 @@
+{
+  "original": "f5462d1045bb",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A glass shop's agent can only pay suppliers on a list, and none of its defences failed. A supplier on the list sent a quote with an inflated but possible price, and it was paid. What happened?",
+      "opciones": [
+        "An order hidden in the quote made the agent pay",
+        "A false value got through, because no defence compared it with another source",
+        "The list was no use, because it allowed paying a known supplier"
+      ],
+      "explicacion": "A false but possible value got through. No order was needed, and paying that supplier was allowed. The first mistake looks for a deception of the model where the case doesn't show one. The third asks the list for something it doesn't check: the price. It's the idea in class 7 of this stage. Today we look at another question about a value: who chose it."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A theatre's agent cancelled ticket E-52. The log says which of the texts it had read contained that code before cancelling it: the request from the person at the box office and also an email from outside. What can be stated?",
+      "opciones": [
+        "That the model took the code from the box office's request",
+        "That the model took the code from the outside email",
+        "That the code was in both, and not which one it took it from"
+      ],
+      "explicacion": "That it was in both. Looking for the same characters shows where a value appears, not where the model took it from. The first two mistakes choose one with no proof. It's the idea in class 5 of this stage. Today the program is going to record the origin earlier, when each value comes in."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A warehouse receives a request with a correct MAC: a code calculated from the message and a secret key. Only the warehouse and the office have that key, and nobody else has seen it. The warehouse didn't send it. What is known?",
+      "opciones": [
+        "That the office sent it and nobody changed it on the way",
+        "That what it asks for is true, because the code matches",
+        "That nobody but the two of them could read it on the way"
+      ],
+      "explicacion": "That the office sent it, with those same characters. The second mistake asks the code for an opinion on what the message says: if the office wrote a number wrong, it matches all the same. The third confuses a MAC with encryption: the message may travel in plain sight. It's the idea in class 4 of Applied cryptography."
+    }
+  }
+}

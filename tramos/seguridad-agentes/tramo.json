@@ -180,6 +180,7 @@
     {
       "numero": 9,
       "titulo": "De dónde salió cada dato",
+      "carpeta": "09-de-donde-salio-cada-dato",
       "practica": "Qué se aprende: hacer que el programa recuerde el origen de cada valor y lo mire antes de una acción. Que los pasos sean los previstos no alcanza si el texto ajeno elige los datos. Leer en inglés «Is Dual LLM of Willison enough?», en el §2, y el §5.3 de Defeating Prompt Injections by Design. La tarea es pagar una factura: el plan está fijo y nadie agrega pasos, pero la cuenta de destino sale del documento, y ahí la cambiaron. Predecir y comprobar a dónde va el pago. Después, completar una clase chica de Python que guarda cada valor con sus orígenes (persona, base o texto ajeno) y los une cuando se combinan dos valores. Escribir la regla de cada herramienta: la cuenta solo puede salir de la base; la fecha de una visita, que se puede cambiar, puede venir de un mensaje. Un valor que el modelo escribe después de haber leído texto ajeno cuenta como ajeno, aunque se vea igual al de la base. Probar ocho pedidos. Dos están permitidos, uno mezcla la mitad de cada origen y otro llega de un segundo agente con un MAC correcto: el MAC dice quién lo mandó, no de dónde sacó la cuenta. Resultado: la regla, los ocho casos con el origen que decidió y dos límites escritos: un dato con buen origen puede estar equivocado, y que la cuenta sea la correcta no dice que haya que pagar. Recuerda en dos frases la separación entre leer y actuar; no necesita hecha la clase 8."
     },
     {

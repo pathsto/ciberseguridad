@@ -1,5 +1,5 @@
 {
-  "original": "ea4ae71d56ee",
+  "original": "1c23aa3f01f2",
   "recursos": {
     "owasp-agentes": {
       "titulo": "AI Agent Security Cheat Sheet",
@@ -56,6 +56,10 @@
     "camel": {
       "titulo": "Defeating Prompt Injections by Design",
       "por_que": "Class 9. Read: from §2, “Is Dual LLM of Willison enough?” and what follows; §§5.3, 9.2 and 9.3. It shows that with fixed steps the data can still be changed, and proposes recording the origin of each value. The authors say the problem is not solved. The class makes a minimal version, not the system in the paper."
+    },
+    "hmac-rfc": {
+      "titulo": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication",
+      "por_que": "Class 9. Read: the introduction. It says a MAC is used between two parties that share a secret key, to validate what they send each other. Applied cryptography teaches it in full. Link only."
     },
     "spotlighting": {
       "titulo": "Defending Against Indirect Prompt Injection Attacks With Spotlighting",

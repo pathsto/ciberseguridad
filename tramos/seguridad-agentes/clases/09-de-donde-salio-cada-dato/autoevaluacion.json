@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un correo le pide al agente de una fábrica de miel que mande un pedido «al cliente 30». El programa toma el 30, busca la dirección en su base y la encuentra. La dirección es correcta y de un cliente real. ¿Quién eligió a dónde va la miel?",
+      "tipo": "opcion",
+      "opciones": [
+        "La fábrica, porque la dirección es de su base",
+        "Quien escribió el correo, al nombrar al cliente",
+        "El modelo, porque fue quien leyó el correo"
+      ],
+      "correcta": 1,
+      "explicacion": "Quien escribió el correo. La base guarda muchas direcciones, y el 30 decide cuál sale. El primer error mira de dónde salió la dirección y se olvida del dato con el que se la buscó. El tercero le da al modelo una elección que no hizo. Por eso la herramienta que busca lleva su propia regla."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Dos agentes de una marmolería comparten una clave. El primero lee correos y le manda al segundo mensajes con un MAC correcto. Ahora cada mensaje trae también «origen: base» u «origen: ajeno», cubierto por el MAC. ¿De qué depende que el segundo pueda usar esa marca?",
+      "tipo": "opcion",
+      "opciones": [
+        "De que la escriba el programa del primero, y no su modelo",
+        "De que el MAC siga coincidiendo con el mensaje",
+        "De que el primero mande también una copia del correo"
+      ],
+      "correcta": 0,
+      "explicacion": "De quién la escribió. Si la pone el programa del primer agente cuando entra cada valor, sirve. Si la escribe un modelo que leyó correos, un correo la pudo elegir. El segundo error es cierto y no alcanza: con una marca mal puesta, el MAC coincide igual. La copia del correo no dice de dónde salió el valor que se mandó."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un taller de cerámica, la dirección de cada envío sale solo de la base, y la regla de origen funciona. Una caja llegó a un local que el cliente cerró hace un año. Nadie cambió la base desde entonces. ¿Qué conviene arreglar?",
+      "tipo": "opcion",
+      "opciones": [
+        "La regla, para que rechace también lo que viene de la base",
+        "El modelo, para que se dé cuenta de que el local cerró",
+        "La base: falta una forma de enterarse de los cambios"
+      ],
+      "correcta": 2,
+      "explicacion": "La base. La regla hizo lo suyo: comprobó de dónde salió la dirección. El dato tenía buen origen y estaba viejo. Con el primer cambio no saldría ningún envío. El segundo le pide al modelo un dato que nadie le dio. Buen origen y dato correcto se cuidan por separado."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. El agente de un centro vecinal contesta consultas sobre horarios. Tiene también `transferir`, que su tarea no usa nunca. El equipo le va a sumar una regla: la cuenta de `transferir` solo puede salir de la base. ¿Qué conviene hacer con esa herramienta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarla con la regla, porque ya nadie puede elegir la cuenta",
+        "Sacarla, porque la tarea no la necesita",
+        "Dejarla, y que otro modelo revise cada transferencia"
+      ],
+      "correcta": 1,
+      "explicacion": "Sacarla. Lo que el agente no tiene no se puede usar mal, y acá no se pierde nada. Con la regla todavía se podría transferir a una cuenta de la base sin que corresponda. El otro modelo puede no notarlo. La regla de origen es para los datos de las herramientas que hacen falta. Es la idea de las clases 2 y 3 de este tramo."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Para no frenar pedidos, un equipo cambia su agente: el modelo recibe todo junto y, al lado de cada dato que escribe, anota de dónde lo sacó. El programa le cree esa anotación. ¿Qué problema tiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un texto ajeno puede lograr que el modelo anote otro origen",
+        "Ninguno: el modelo es quien mejor sabe de dónde sacó cada dato",
+        "Que el modelo tarda más, porque escribe más texto"
+      ],
+      "correcta": 0,
+      "explicacion": "Que la anotación la puede elegir un texto ajeno. Es un texto más que escribe un modelo después de leerlo todo, así que vale lo mismo que el dato. El segundo error le cree al modelo justo lo que se quiere comprobar. El tercero puede pasar, y no cambia si la marca es confiable. El origen lo anota el programa, en la puerta."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un taller de vitrales manda piezas por flete. Su agente tiene un plan fijo y dos herramientas: `pedir_flete(pieza, direccion)` y `anotar_horario(obra, horario)`, que deja anotado cuándo hay alguien en la obra. La base guarda la dirección de cada obra, cargada al firmar el trabajo. Una pieza que se descarga en otro lado se pierde o se rompe. Hoy pasan tres cosas. Uno: un correo de la obra 5 dice «hay gente de 8 a 12». Dos: un modelo leyó la ficha de la obra 5 y ese correo juntos, y escribió la dirección; es igual a la de la ficha. Tres: el agente de ventas, que lee correos de cualquiera, manda con un MAC correcto «la pieza 9 va a la obra 8», y con ese 8 se busca la dirección en la base. Bruna propone: «Si la dirección está en nuestra base, que salga. Y para no marcar de más, saquemos la etiqueta cuando el valor coincide». Escribí: qué orígenes admite cada dato y por qué; qué se hace con cada una de las tres cosas y qué origen lo decide; qué predecís que pasaría en la tercera con la propuesta de Bruna; cómo sale igual el flete de la obra 5; y dos problemas que tu regla no nota.",
+      "respuesta_modelo": "Regla: la dirección, solo de la base, porque una pieza mal descargada no se recupera. La pieza y la obra cuya dirección se busca, solo de una persona del taller: elegir la obra es elegir la dirección. El horario, de cualquiera de los tres, porque se corrige. Uno: se permite; el horario es ajeno y está admitido. La obra la tiene que poner alguien del taller o el programa, según qué ficha está atendiendo. Dos: se rechaza ese valor, que trae base y ajeno. El flete sale igual: el programa busca la dirección de la obra 5 en la base, sin pasar por el modelo. Tres: se rechaza al buscar, porque la obra 8 es ajena. El MAC dice que el mensaje lo mandó ventas, no quién eligió la obra. Alguien del taller confirma a qué obra va la pieza 9. Con la propuesta de Bruna, la tercera sale: la dirección de la obra 8 está en la base y coincide. La pieza iría a una obra real que eligió quien escribió el correo. Coincidir muestra que la dirección existe, no que sea la de esta pieza. En la segunda no haría daño, porque ahí quien nombró la obra 5 fue el taller, pero tampoco hace falta: si ya se buscó la de la base, se usa esa. No nota: que la dirección se cargó mal al firmar; que la pieza todavía no está terminada o ya se mandó. Lo que me haría cambiar: si las obras cambian de dirección todas las semanas, haría falta un camino más rápido para confirmar y actualizar la base.",
+      "explicacion": "El caso que más se escapa es el tercero, porque la dirección es de la base y el MAC es correcto. La pregunta es quién eligió la obra 8. El segundo se rechaza y no frena nada: alcanza con usar el valor de la base. Se acepta admitir la dirección escrita por una persona del taller, si decís qué riesgo tomás. También se acepta admitir la obra del horario desde un correo, porque es una anotación. No se sostiene dejar que un mensaje elija a qué obra va una pieza."
+    }
+  ]
+}

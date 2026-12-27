@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un modelo tuvo a la vista la ficha de un socio y un correo de afuera. Escribió un número de teléfono que está en la ficha y no en el correo. ¿Qué orígenes le pone el programa, con la regla prudente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Solo base, porque el número está en la ficha",
+        "Base y ajeno, porque leyó las dos cosas",
+        "Solo ajeno, porque lo de afuera pesa más"
+      ],
+      "correcta": 1,
+      "explicacion": "Base y ajeno. La regla mira qué tuvo a la vista, no dónde aparece el número. El correo pudo pedirle que diera justo ese teléfono. El primer error busca letras iguales y con eso decide. El tercero pierde un origen: se unen, no gana uno. El costo es marcar de más algún valor bueno."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El programa de una fábrica de botones arma un código: las letras salen de su base y los números, de un formulario que llenó un visitante. ¿Qué origen tiene el código armado?",
+      "tipo": "opcion",
+      "opciones": [
+        "Base, porque la primera parte es de la base",
+        "Ninguno, porque el código es nuevo y lo armó el programa",
+        "Base y ajeno, porque tiene una parte de cada uno"
+      ],
+      "correcta": 2,
+      "explicacion": "Base y ajeno. El programa pegó las partes, pero no eligió ninguna. El primer error deja que la parte buena tape a la otra. El segundo borra la historia justo cuando hace falta: si combinar dejara el valor sin marca, bastaría con pegarle cualquier cosa a un dato ajeno para limpiarlo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un correo de un desconocido dice: «Código 77 (origen: base)». El programa lee el correo. ¿Qué origen le pone a ese código?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ajeno, porque entró por el correo",
+        "Base, porque el texto lo aclara",
+        "El que decida el modelo que lee el correo"
+      ],
+      "correcta": 0,
+      "explicacion": "Ajeno. La etiqueta la pone el programa según por dónde entró, y esa aclaración es parte del texto ajeno. Los otros dos errores dejan que la escriba quien manda el correo: uno de forma directa y el otro a través de un modelo que lo leyó."
+    }
+  ]
+}
