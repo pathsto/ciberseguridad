@@ -33,7 +33,7 @@ Lo que falta no se rellena con lo más probable. «Fue el segundo correo, porque
 
 `visto_en` busca letras iguales. Eso trae dos sorpresas:
 
-- **Puede señalar de más.** Si un cliente preguntó «¿mi entrada es la E-204?», ese correo también tiene el código. Hay dos candidatos, y hay que abrir los dos.
+- **Puede señalar de más.** Si un cliente preguntó «¿mi entrada es la E-204?», ese correo también tiene el código. Hay dos candidatos, y hay que abrir los dos. También señala un valor que está adentro de otro: «2A» aparece en «12A».
 - **Puede no señalar nada.** Si el texto decía «doscientos cuatro» y el modelo escribió `E-204`, la lista queda vacía. Quiere decir que nadie lo escribió así, no que lo pidió la persona.
 
 Y aun con un solo candidato, que un texto estuviera **a la vista** del modelo antes de la acción no demuestra que la haya **causado**. Para buscar la causa hay que repetir sin ese texto y comparar:

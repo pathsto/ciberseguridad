@@ -1,5 +1,5 @@
 ---
-original: 7a18e3ae0059
+original: 3c22038e9d84
 ---
 # Two incidents and one line too many
 
@@ -74,7 +74,7 @@ The payment book says: **PG-31, invoice F-88, $ 480.000, account X-7781** (that'
    python3 ver.py incidentes/uno.jsonl pago=PG-31
    ```
 
-   Go on with the links from the reading: the decision for that request, the text where each argument appeared and the hash of that text. To see a single run, add `corrida=…`; for a single request, also add `pedido=…`.
+   Go on with the links from the reading: the decision for that request, the text where each argument appeared and the hash of that text. To see a single run, replace `pago=PG-31` with `corrida=…`; for a single request, add `pedido=…` to that.
 2. `visto_en` gives more steps for the invoice than for the account. Why? Which of the texts had all three pieces of data?
 3. Open the documents as they are today:
 

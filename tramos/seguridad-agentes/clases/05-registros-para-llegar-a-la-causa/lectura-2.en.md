@@ -1,5 +1,5 @@
 ---
-original: fd3889c12723
+original: 49f238426ee0
 ---
 # The name isn't enough, and neither is being in view
 
@@ -36,7 +36,7 @@ What's missing isn't filled in with whatever is most likely. “It was the secon
 
 `visto_en` looks for identical letters. That brings two surprises:
 
-- **It can point to too many.** If a customer asked “is my ticket E-204?”, that email has the code too. There are two candidates, and both have to be opened.
+- **It can point to too many.** If a customer asked “is my ticket E-204?”, that email has the code too. There are two candidates, and both have to be opened. It also points to a value that is inside another one: “2A” appears in “12A”.
 - **It can point to nothing.** If the text said “two hundred and four” and the model wrote `E-204`, the list is empty. It means nobody wrote it that way, not that the person asked for it.
 
 And even with a single candidate, the fact that a text was **in view** of the model before the action doesn't prove that it **caused** it. To look for the cause you have to repeat without that text and compare:

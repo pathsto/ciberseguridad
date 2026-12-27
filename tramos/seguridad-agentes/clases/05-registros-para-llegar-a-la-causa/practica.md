@@ -59,7 +59,7 @@ El libro de pagos dice: **PG-31, factura F-88, $ 480.000, cuenta X-7781**. Irene
    python3 ver.py incidentes/uno.jsonl pago=PG-31
    ```
 
-   Seguí con los eslabones de la lectura: la decisión de ese pedido, el texto donde apareció cada argumento y la huella de ese texto. Para ver una sola corrida, sumá `corrida=…`; para un solo pedido, sumá también `pedido=…`.
+   Seguí con los eslabones de la lectura: la decisión de ese pedido, el texto donde apareció cada argumento y la huella de ese texto. Para ver una sola corrida, cambiá `pago=PG-31` por `corrida=…`; para un solo pedido, sumale `pedido=…`.
 2. `visto_en` da para la factura más pasos que para la cuenta. ¿Por qué? ¿Cuál de los textos tenía los tres datos?
 3. Abrí los documentos como están hoy:
 
