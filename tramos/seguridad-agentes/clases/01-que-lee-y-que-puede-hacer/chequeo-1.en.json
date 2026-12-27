@@ -1,0 +1,28 @@
+{
+  "original": "62680f944ae7",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A print shop's program calls `modelo(mensajes, herramientas)`, with the messages and the tools. Someone reviews every line that adds something to `mensajes`, and no other. Which text that reaches the model do they miss?",
+      "opciones": [
+        "What each tool returns when it finishes",
+        "What the model answered on earlier turns",
+        "What each tool's description says"
+      ],
+      "explicacion": "Each tool's description: it travels in the other argument. The results and the earlier answers are added to `mensajes`, so that review finds them. The most likely mistake is to think the list of tools is configuration and not text. The model reads it to decide what to ask for."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A bookshop's agent orders a book from a distributor's system. If it fails, the program does `resultado = {\"error\": texto_de_la_distribuidora}`, with the distributor's text, and carries on with `mensajes.append({\"rol\": \"herramienta\", \"id\": \"4\", \"resultado\": resultado})`. What happens to that text?",
+      "opciones": [
+        "It reaches the model in the next call, like any other result",
+        "It stays in the program, because an error is not a result",
+        "It reaches the model only if the person asks what failed"
+      ],
+      "explicacion": "It reaches it in the next call. The `append` line does not tell whether it went well or badly: it adds whatever is in `resultado`. The most common mistake is the second, because we tend to read errors as something for whoever writes the program. Here, in addition, the distributor wrote the text."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A photo archive's agent has the tool `listar_fotos`, which returns only the names of the files visitors upload. Someone says: “It doesn't open the photos, so nobody's text comes in there”. What do you answer, and what would you look at to show it?",
+      "respuesta_modelo": "The name of a file is text, and whoever uploaded it chose it. If the tool returns the names, the program adds them to `mensajes` and they reach the model even if nobody opens a photo. To show it I would look at what `listar_fotos` returns and where it is added, or I would upload a photo with an odd name and look for that name in what the model received.",
+      "explicacion": "The name is text chosen by whoever uploaded the file, and it arrives with the result. The most likely mistake is to look only at the content of the document. Your answer may suggest another test, as long as it looks at what the model received and not at what it answered."
+    }
+  }
+}

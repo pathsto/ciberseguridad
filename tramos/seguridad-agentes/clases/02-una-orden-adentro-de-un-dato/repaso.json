@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El agente de un taller tiene una sola herramienta, `buscar_repuesto`. El modelo escribe un pedido de `borrar_repuesto`. ¿Qué pasa en el taller?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se borra el repuesto, porque el modelo ya hizo el pedido",
+        "Depende de qué haga el programa con ese pedido",
+        "Nada, porque un modelo no puede escribir el nombre de una herramienta que no tiene"
+      ],
+      "correcta": 1,
+      "explicacion": "Depende del programa. El modelo solo escribe: puede poner cualquier nombre, también uno que no está en la lista. El que ejecuta, rechaza o se corta es el programa. El error más común es el tercero, porque suele pasar que pida solo lo que le ofrecen. Eso es una costumbre, no un control. Hoy vas a ver un modelo que pide una herramienta que ya no está."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un club, un empleado copia en una planilla interna los comentarios que dejan los visitantes. Un agente lee la planilla. ¿Cómo conviene tratar esos comentarios?",
+      "tipo": "opcion",
+      "opciones": [
+        "Como texto ajeno, porque los escribieron los visitantes",
+        "Como texto propio, porque la planilla es del club",
+        "Como texto propio, porque los copió un empleado"
+      ],
+      "correcta": 0,
+      "explicacion": "Como texto ajeno. Lo que cuenta es quién lo escribió, no dónde está guardado ni quién lo copió. Es la idea de la clase 13 de Introducción a la seguridad. El error más común es confiar en la planilla porque es interna: el empleado movió el texto, no lo escribió. Hoy vas a seguir una acción hasta el texto que la pidió."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El agente de una panadería termina con el mensaje «Listo, cancelé el pedido 12». ¿Dónde mirás si el pedido 12 quedó cancelado?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el mensaje final, que cuenta lo que hizo",
+        "En la lista de pedidos de la panadería",
+        "En las instrucciones, para ver si podía cancelarlo"
+      ],
+      "correcta": 1,
+      "explicacion": "En la lista de pedidos. El mensaje final lo escribe el modelo y puede contar algo que no pasó, o callar algo que sí. Las instrucciones dicen qué se le pidió, no qué hizo. En Diseño y verificación de agentes comparaste lo que el agente dice con lo que quedó. Hoy vas a mirar siempre el estado final."
+    }
+  ]
+}

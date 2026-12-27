@@ -2,10 +2,10 @@
 
 **Ayuda permitida: documentación** en las partes 1 a 3 y 5 a 7: los textos de la clase, las dos fuentes que se leen y los manuales de SQLite y PostgreSQL. Sirve para buscar cómo se escribe algo, no para que te den la predicción hecha. En la parte 4, **sin ayuda**. Todo es gratis y sin cuenta.
 
-Son 172 minutos en dos tramos, pensados para días distintos:
+Son 196 minutos en dos tramos, pensados para días distintos:
 
 - **Tramo 1, SQLite** (partes 1 a 4, 92 minutos). Se hace completo en cualquier computadora.
-- **Tramo 2, PostgreSQL** (partes 5 a 7, 80 minutos). Va en una máquina virtual tuya con Debian. Si no la tenés, al final dice qué hacer.
+- **Tramo 2, PostgreSQL** (partes 5 a 7, 104 minutos). Va en una máquina virtual tuya con Debian. Si no la tenés, al final dice qué hacer.
 
 **Antes de correr** cada cosa, escribí qué esperás ver. **Después** compará y explicá la diferencia.
 
@@ -144,7 +144,7 @@ Para sumar una columna se usa `SELECT SUM(litros) FROM tanques;`, y para ver los
 
 **Para retomar:** acá termina el tramo 1. Guardá el dictamen, la lista de la parte 3 y la tabla de la parte 2. El tramo 2 no usa estos archivos: podés empezarlo otro día.
 
-## 5. Dos servidores de práctica (30 min)
+## 5. Dos servidores de práctica (54 min)
 
 Abrí el [§25.1, SQL Dump](https://www.postgresql.org/docs/17/backup-dump.html), en inglés. Leé la introducción, el §25.1.1 y el §25.1.2. *Dump* es la copia que escribe `pg_dump`.
 
@@ -181,7 +181,71 @@ El script arma dos servidores tuyos: `origen`, con el orquideario ya cargado en 
 - `No arrancó`: leé el archivo de registro que nombra el mensaje.
 - `connection to server on socket … failed`: falta cargar el entorno en esa terminal, o el servidor está parado. Corré `iniciar` otra vez, y después el entorno.
 
-**Para retomar:** guardá la tabla de permisos. `bash postgres/servidor.sh parar` los apaga sin perder nada, y `iniciar` los vuelve a encender.
+**Quitar un permiso y saber qué cambia.** Esto va en papel. En PostgreSQL, un rol no puede nada sobre una tabla ajena hasta que alguien se lo da. `GRANT` da y `REVOKE` quita. Cada intento devuelve un código: `00000` si anduvo, `42501` si faltó permiso.
+
+Caso ficticio resuelto. Un herbario tiene la tabla `fichas` (`id`, `especie`, `lugar`, `revision`) y la vista `fichas_publicas`, que muestra solo `id` y `especie`. Una **vista** es una consulta guardada que se lee como una tabla. Las dos son de la jefa. `\dp` muestra esto de `fichas`:
+
+```text
+jefa=arwdDxtm/jefa
+carga=arw/jefa
+consulta=r/jefa
+=r/jefa
+```
+
+La última línea no tiene nombre: es `PUBLIC`, o sea **todos los roles**. En la línea de la dueña, las letras que siguen a la `d` son otros permisos, que acá no usás. El plan dice:
+
+- `carga` lee, agrega fichas con número, especie y lugar, y corrige solo el lugar. La revisión la marca la jefa.
+- `consulta` lee la vista y nada más. Ya tiene permiso sobre ella.
+
+Alguien propone cuatro cambios sueltos. Para cada uno: qué deja de andar y qué sigue.
+
+| Cambio | Deja de andar | Sigue andando |
+| --- | --- | --- |
+| `REVOKE UPDATE ON fichas FROM carga` | Corregir cualquier columna, también el lugar | Leer y agregar. Puede agregar una ficha que ya diga `hecha`: `INSERT` no mira qué valor va |
+| `REVOKE UPDATE (revision) ON fichas FROM carga` | Nada | Todo. El permiso es sobre la tabla entera, y quitar una columna no lo achica |
+| `REVOKE SELECT ON fichas FROM consulta` | Nada | Sigue leyendo la tabla por la línea de `PUBLIC` |
+| `REVOKE SELECT ON fichas FROM carga, PUBLIC` | Leer, y también corregir con `WHERE id = 12`: para encontrar la fila hay que leer `id` | Agregar. `consulta` conserva su permiso propio |
+
+Para achicar un permiso de tabla a unas columnas, se quita entero y se da de nuevo:
+
+```sql
+REVOKE SELECT ON fichas FROM consulta, PUBLIC;
+REVOKE INSERT, UPDATE ON fichas FROM carga;
+GRANT INSERT (id, especie, lugar), UPDATE (lugar) ON fichas TO carga;
+```
+
+`carga` conserva su `SELECT`, que necesita para corregir. `consulta` ya no lee la tabla y sigue leyendo la vista: la vista lee `fichas` con los permisos de su dueña, no con los de quien pregunta.
+
+**Se prueba de a pares:** un intento que tiene que fallar y uno que tiene que andar, con el rol que va a usarlo. Con el rol administrador no sirve, porque a ese no se le revisan los permisos.
+
+| Rol | Intento | Código |
+| --- | --- | --- |
+| `carga` | `UPDATE fichas SET revision = 'hecha' WHERE id = 12` | `42501` |
+| `carga` | `UPDATE fichas SET lugar = 'delta' WHERE id = 12` | `00000` |
+| `consulta` | `SELECT id FROM fichas` | `42501` |
+| `consulta` | `SELECT id FROM fichas_publicas` | `00000` |
+
+Otro código no prueba que falte permiso. `23514` es una regla `CHECK` que rechazó el valor: el permiso estaba. Y `UPDATE 0`, con `00000`, dice que pudo y no encontró la fila.
+
+**Probalo.** Caso ficticio. Un taller de costura tiene `arreglos` (`id`, `prenda`, `precio`, `listo`) y la vista `arreglos_listos`, que `reparto` ya puede leer. `listo` empieza en falso si no se lo nombra, y `precio` tiene `CHECK (precio > 0)`. La dueña de todo es `modista`:
+
+```text
+modista=arwdDxtm/modista
+taller=arw/modista
+reparto=r/modista
+=r/modista
+```
+
+El plan: `taller` lee, agrega arreglos con número, prenda y precio, y marca cuáles están listos. No cambia un precio ya cargado ni agrega un arreglo ya listo. `reparto` solo lee la vista.
+
+5. Proponen `REVOKE UPDATE (precio) ON arreglos FROM taller`. ¿Qué deja de andar?
+6. Proponen `REVOKE SELECT ON arreglos FROM reparto`. ¿Qué sigue pudiendo leer `reparto`, y por qué?
+7. Proponen sacarle `SELECT` a `taller` y a `PUBLIC`, «total, solo carga». ¿Qué parte del plan se rompe y cuál no?
+8. Escribí las órdenes que dejan los permisos del plan, sin nada de más.
+9. Escribí, para cada rol, un intento que tiene que fallar y uno que tiene que andar, con su código.
+10. `taller` intenta agregar un arreglo con precio 0 y recibe `23514`. ¿Le falta un permiso?
+
+**Para retomar:** guardá la tabla de permisos y tus órdenes con sus intentos. `bash postgres/servidor.sh parar` los apaga sin perder nada, y `iniciar` los vuelve a encender.
 
 ## 6. Restaurar en una máquina sin historia (25 min)
 
@@ -252,6 +316,6 @@ El script arma dos servidores tuyos: `origen`, con el orquideario ya cargado en 
 
 **Para retomar:** guardá la salida de `check.sh postgres`, la lista del punto 5 y los tiempos.
 
-**Si no tenés la máquina virtual:** abrí `postgres/salidas.txt`. Son las salidas de estas mismas órdenes, en las secciones A a E, corridas con PostgreSQL 16. Tapá cada salida, predecila y contestá con ella las preguntas de las partes 6 y 7. Los tiempos quedan sin medir: anotalo así.
+**Si no tenés la máquina virtual:** el final de la parte 5 va en papel: hacelo igual. Para lo demás, abrí `postgres/salidas.txt`. Son las salidas de estas mismas órdenes, en las secciones A a E, corridas con PostgreSQL 16. Tapá cada salida, predecila y contestá con ella las preguntas de las partes 6 y 7. Los tiempos quedan sin medir: anotalo así.
 
-> **Fuente:** la parte 1 sigue [How To Corrupt An SQLite Database File](https://www.sqlite.org/howtocorrupt.html), documentación de SQLite, dominio público. Las partes 5 a 7 siguen el [§25.1](https://www.postgresql.org/docs/17/backup-dump.html) de la documentación de PostgreSQL 17, y las letras de los permisos, el [§5.8](https://www.postgresql.org/docs/17/ddl-priv.html), © The PostgreSQL Global Development Group, [PostgreSQL License](https://www.postgresql.org/about/licence/). Cambios: preguntas, casos y programas propios.
+> **Fuente:** la parte 1 sigue [How To Corrupt An SQLite Database File](https://www.sqlite.org/howtocorrupt.html), documentación de SQLite, dominio público. Las partes 5 a 7 siguen el [§25.1](https://www.postgresql.org/docs/17/backup-dump.html) de la documentación de PostgreSQL 17, y las letras de los permisos, los permisos por columna y `PUBLIC`, el [§5.8](https://www.postgresql.org/docs/17/ddl-priv.html), © The PostgreSQL Global Development Group, [PostgreSQL License](https://www.postgresql.org/about/licence/). Cambios: preguntas, casos y programas propios.

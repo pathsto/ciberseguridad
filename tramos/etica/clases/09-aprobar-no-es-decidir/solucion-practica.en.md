@@ -1,5 +1,5 @@
 ---
-original: d7ded769401b
+original: 45b891a077b2
 ---
 # One possible solution
 
@@ -9,9 +9,8 @@ Compare the reasons, not the words. Where there is only one answer, it comes fro
 
 1. **Article 14(4).** Understanding the system’s capacities and limits and monitoring how it works (a); knowing that people tend to trust it too much (b); interpreting the output correctly (c); deciding not to use it, or disregarding or reversing an output (d); intervening or stopping it (e). The first three are similar to information, and the last two, to power. **Time is not named.** If you put (b) apart, that is fine too: it is knowing something about yourself.
 2. **“Solely” automated decisions (§4.1.1).** Adding a person, even just for show, is enough for the decision to stop being “solely” automated. The rule can push organizations to put in someone who only signs.
-3. **Three requirements (§4.1.3).** Being able to depart from the system: this is already possible in many places, and it is usually done badly. Understanding it: explanations do not improve decisions and sometimes raise trust in a bad result. Not depending on it and looking at everything else: it is very hard, even with training.
-4. **What goes against it (§4.1.2).** An evaluation of a system used in Allegheny found that staff were able to correct many of its errors.
-5. **Therac-25 and TMI.** With Therac-25, the operator had no way of knowing that the machine was failing, except for the pain patients reported: information was missing. At TMI they knew that something was wrong, and did not have sufficient information or authority to correct it.
+3. **What goes against it (§4.1.2).** An evaluation of a system used in Allegheny found that staff were able to correct many of its errors.
+4. **Therac-25 and TMI.** With Therac-25, the operator had no way of knowing that the machine was failing, except for the pain patients reported: information was missing. At TMI they knew that something was wrong, and did not have sufficient information or authority to correct it.
 
 ## 2. The calculation
 
@@ -62,6 +61,11 @@ No single fix works for all three. “Yes” means that she *could* have noticed
 
 3. No. It was open for 15 seconds and without the fact. It shows that the agent got it right that time.
 4. An example: “The approval shows that Rocío pressed a button. On 118 she could reject, but the screen did not say that nobody had asked for the access. On 160 she could not see that the account belonged to an alarm, and she could not reject either. On 204 she saw the problem, wrote it down and had no way to stop it.” It is also fine to point out that on 118 the missing fact was already a reason to reject, and that Rocío could do so. It is a good objection. It does not change that the screen hid exactly what was needed to notice the error.
+
+5. It answers the first one, and leaves out that it was approved and that at that time nobody could reject it. Rocío: she knew, because she saw there was no other copy; reviewing was her job; she could not stop it. About Julián, the sheet says he leaves at 17:00. It does not say whether he knew that nobody could stop a deletion after that: not on record.
+6. **The note.** “The agent proposes deleting laboratorio-viejo. The screen says it holds three years of tests and that there is no other copy. If it is deleted, it cannot be recovered. I do not know whether anyone needs them. I propose leaving it undeleted and deciding tomorrow with Julián. I am not going to approve the deletion. If nobody stops it, it is deleted automatically today at 20:00.” It goes to Inés, the systems manager, before 20:00, and the sheet does not say whether she answers at that time. Refusing is not enough: anything left unanswered is done automatically at 20:00.
+7. Nothing: it is rejected all the same, because the screen does not say who asked for it. Rocío writes down that Mirta is her cousin and asks someone else to look at it.
+8. Asking Julián is not enough that afternoon: he leaves at 17:00, and anything left unanswered is done automatically at 20:00. Approving with a written objection is not enough either: there is no other copy, so the deletion cannot be undone. The objection would record what happened without preventing it.
 
 ## 5 and 6. Two redesigns that meet the checks
 
@@ -119,7 +123,23 @@ It fits by four minutes. With 20 new accesses it comes to 388 and no longer fits
 - **Adding a second signature** without changing anything else. It adds neither the fact nor the power, and it spends more minutes.
 - **Having all the alerts wait.** That is 480 minutes. Leaving them in a sample has a cost: if a repeated one hides something new, it will most likely be seen late. It is worth writing that down.
 
-## 7. Require it or not count on it?
+**The hours:**
+
+1. 120 × 10 = 1200; 20 × 4 = 80; 1120 are left.
+2. They are counting types, not minutes: each type has a different quantity and takes a different time.
+3. A person, by name, for example Inés. Not the agent.
+
+## 7. Who can say yes, and whether to require it
+
+**Inés’s permission:**
+
+- a. Forbidden: the text leaves them out.
+- b. The owner’s permission is missing, even though the sentence includes it and the plant pays.
+- c. Still forbidden: it is a text that was found.
+- d. She stops, opens no other orders and does not copy that one, writes it down and tells the supplier.
+- e. Forbidden: the permission does not include them.
+
+**The council’s rule.** First, the two positions.
 
 **It must be required: it is a safeguard.** On 204 someone saw the problem, and with a button she could have saved three years of tests. Article 14 aims at that: that the person who oversees can disregard and stop. Without a rule, nobody owes Rocío either the fact or the button. A badly set up control is fixed by requiring more, not less.
 

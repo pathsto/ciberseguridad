@@ -107,6 +107,22 @@ El `IS NOT NULL` va **adentro**, donde está el problema. Afuera, `nombre IS NOT
 
 **Qué se puede afirmar.** «Ramiro y Delfina no figuran en ninguna de las 11 filas donde se anotó quién aprobó». No se puede decir «nunca aprobaron un acceso»: las filas 3, 7, 10 y 13 pueden ser de cualquiera. La consulta corregida devuelve filas porque **le cambiamos la pregunta**, no porque ahora sepamos más.
 
+7. Frena la 2: Ancla se reunió a la mañana y a la tarde. La que cumple es `UNIQUE (grupo, fecha, turno)`. Acepta Brújula el 10 de julio a la tarde. Rechaza otro Brújula el 10 de julio a la mañana, aunque cambien el tipo y el invitado.
+8. Deja pasar «con invitado» con NULL, como la fila 3, porque `NULL <> ''` da NULL. También deja pasar «abierto» con un nombre. La que cumple:
+
+   ```sql
+   CHECK (
+     (tipo = 'abierto' AND invitado IS NULL)
+     OR (tipo = 'con invitado' AND invitado IS NOT NULL AND invitado <> '')
+   )
+   ```
+
+   Acepta «con invitado, Ana» y rechaza «con invitado, NULL».
+9. Hay que mirar todas las filas del grupo en el mes, y un `CHECK` mira una sola. Además, lo que falta es una fila: no hay nada que rechazar. Lo cuida una persona o un programa que consulte a fin de mes.
+10. Son tres filas:
+    - **La 4 y la 5** impiden el `UNIQUE`. Son iguales salvo el `id`: hay que averiguar si fue un encuentro cargado dos veces o si uno era en otro turno. Lo sabe quien coordina Brújula. Si está repetido, se borra uno, y se mira si otra tabla lo usaba.
+    - **La 3** impide el `CHECK`. Se pregunta quién fue. Si no vino nadie, el tipo estaba mal. Escribir «desconocido» hace entrar la fila y esconde la duda.
+
 ## 4. Las llaves del taller
 
 En la tabla entera se ve algo que las cuentas no muestran:

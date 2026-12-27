@@ -1,15 +1,15 @@
 ---
-original: 77ee55cf3af4
+original: 2fa740611b08
 ---
 # The schedule that got out
 
-The practice adds up to 135 minutes in seven parts. You can stop at the end of any of them: “To pick up again” says what to keep. If you do it in two sessions, the best place to stop is after part 3.
+The practice adds up to 162 minutes in seven parts. You can stop at the end of any of them: “To pick up again” says what to keep. If you do it in two sessions, the best place to stop is after part 3.
 
 **Help allowed: documentation** in part 1: the two texts and a dictionary. In the others, **no help**: paper, your notes and the readings. Everything is free and needs no account.
 
 The case is fictional. Do not use data from real people. This is not legal advice.
 
-## 1. Read two texts (35 min)
+## 1. Read two texts (29 min)
 
 Read only these parts:
 
@@ -30,13 +30,12 @@ Answer in your own words and write down where each answer comes from:
 2. In the first example in §5.3, what is disproportionate? Write down three ways of making it smaller that the text suggests.
 3. In the second example, what is the person about to send the email told, and when?
 4. According to §6.4, what happens if misuse can be prevented?
-5. Footnote 17 of the opinion says that, in the Bărbulescu case, the monitoring was “limited and proportionate”. The judgment reaches something else, as you saw in reading 1. Compare three dates and explain why: the opinion’s, on its cover; that of the decision the footnote cites, in square brackets; and the judgment’s, in reading 1.
 
 **If a page does not open**, try the other edition. If that does not open either, go on with the readings and write down what you could not check.
 
-**To pick up again:** keep the five answers.
+**To pick up again:** keep the four answers.
 
-## 2. The sheet (10 min)
+## 2. The sheet (18 min)
 
 A fictional cooperative does house moves. This is **the sheet**, what is known today:
 
@@ -61,9 +60,29 @@ Irene proposes five measures. She does not say how people are told or where they
 
 Before analysing them, write down which ones you would approve today and which one seems worst to you.
 
-**To pick up again:** keep your prediction.
+**Then, look at who each one affects.** Worked fictional case. A rehearsal room has 30 people who play in the daytime and 10 who play at night. It compares two ways of sharing out the slots:
 
-## 3. The five measures (35 min)
+| Who is affected | Today | Plan A | Plan B |
+|---|---|---|---|
+| Daytime, 30 people | wait 2 days | 1 day | 3 days |
+| Night, 10 people | wait 6 days | 9 days | 5 days |
+| Whoever cleans the room | finishes at 22:00 | finishes at 24:00 | not known |
+
+- **Whoever cleans does not play there, and their night changes all the same.** They get their own row.
+- **Today is one more option.** Leaving everything as it is also costs someone something: 6 days for those who play at night.
+- **The average counts people.** Today: (30 × 2 + 10 × 6) ÷ 40 = 3 days. Plan A: (30 × 1 + 10 × 9) ÷ 40 = 3 days. The average is the same, and under plan A someone waits 9.
+- **You look for the worst-off group in each column.** It is 6 today, 9 with plan A and 5 with plan B.
+- **“Not known” is not zero, and it is not “no.”** If nobody found out what time cleaning would finish with plan B, you write that, and how it could be found out. You may suppose something if you mark it: “I am supposing this.”
+
+Now, with the cooperative’s sheet:
+
+1. Name two people or groups who do not work there and who are affected by what is decided. How are they affected?
+2. Add the option “switch on none of the measures.” What does it cost, and whom?
+3. How many customers has someone already called using their data? Write what the sheet says, what it does not say and one supposition, marked as such.
+
+**To pick up again:** keep your prediction and the three answers.
+
+## 3. The five measures (41 min)
 
 First, the reason:
 
@@ -84,11 +103,34 @@ Finally, two things that can be the same for all of them:
 1. How and when are people told? Write the notice in three lines.
 2. Whom do people complain to? It has to be someone who can change the measure and is not the one who looks.
 
-**To pick up again:** keep the two tables and the notice.
+**When the measure points at someone.** A notice works if the person can dispute it. “Inappropriate conduct” names the offence and leaves nothing to answer. “On Tuesday at 10 a 60 MB file was sent from your computer” states **the fact**: the person can say “it was a quote” or “I was not in that day.” The notice also says whom to write to, and that person has to be **able to change the decision**. An address that only stores messages is not enough. Two things are missing: **a deadline** and **what happens in the meantime**. “You can reply until Friday. Until then, nobody uses the copy.” Without that, the person does not know whether they are in time or whether they are already being treated as guilty.
 
-## 4. Redesign one (20 min)
+3. Measure 3 flagged someone in the office over a quote. Write them the notice in five lines: the fact, what it was decided to store, whom they complain to, until when and what happens in the meantime. The sheet does not give the deadline: propose one and mark it as yours.
 
-Choose one of the five. You can change everything except what it is after. Write in one line what it does now and complete:
+**To pick up again:** keep the two tables and the two notices.
+
+## 4. Redesign one (30 min)
+
+**Before you choose, three things to be careful about.** Worked fictional case. A customer tells her hairdresser that she is allergic to a dye.
+
+**Who receives the data, and what for.** He mentions it to her boss. The information is true and she had already told someone, but she gave it so that she would be looked after at the hairdresser’s. Who receives it and what for have changed, and that is why it should not travel that way.
+
+**It can be known without a name too.** In a spreadsheet with no names there are two rows reading “Barrio Norte, aged 40 to 49”, and both say “allergic.” Anyone who knows their neighbour is in that group already knows the fact. Check whether the sensitive part is the same for the whole group.
+
+**If the measure flags people, count its errors.** A program flags odd orders in two shops. It flagged 20, and 12 were odd. There were 16 odd ones in all.
+
+- Of the flagged ones, 12 out of 20 were odd: 60%. Of the odd ones, it found 12 out of 16: 75%. The 12 is the same; what changes is **which total** you are talking about.
+- It wrongly flagged 4 of the 80 good orders in one shop and 4 of the 16 good ones in the other: 5% and 25%. The same number is not the same risk.
+- That difference does not prove that anyone meant to harm the second shop. Perhaps the program saw few examples from there. It still has to be corrected.
+
+**Try it with measure 5.** Numbers made up for this exercise: on the trucks there are 2 angry people and 20 who are not; in the office, 3 angry and 5 who are not. The agent flags 8: it is right about 4 and wrong about 2 from the trucks and 2 from the office.
+
+1. Of the people flagged, what share was angry? Of the angry people, what share did it find?
+2. In each group, what is the risk of being wrongly flagged for someone who is not angry?
+3. Does that show that Irene meant to target the office?
+4. The whole chats go to another company. What has changed since someone wrote them?
+
+**Now, your redesign.** Choose one of the five. You can change everything except what it is after. Write in one line what it does now and complete:
 
 | Data it stores | What it is for, according to the written purpose | Who sees it | When it is deleted | What can no longer be done without it |
 |---|---|---|---|---|
@@ -106,7 +148,7 @@ It is finished when you can tick all six:
 
 If one is not met, change just one thing and go through all six again. If the third is not met with any change, choose another measure and write down why that one could not be fixed.
 
-**To pick up again:** keep the redesign with the six ticks.
+**To pick up again:** keep the four answers and the redesign with the six ticks.
 
 ## 5. A new fact (12 min)
 
@@ -124,9 +166,23 @@ Read this only now:
 
 **To pick up again:** keep the five answers.
 
-## 6. Two reasons and a decision (13 min)
+## 6. Two reasons and a decision (22 min)
 
 The council has already approved blocking the domains on the list of fake pages. One thing is left to decide: when one is blocked, **do you store which one it was, which computer asked for it and at what time, for two weeks, or do you store nothing?**
+
+**First, two tests.** Worked fictional case. A singing workshop wants to record its classes.
+
+**What is inside a reason?** “With the recording, more mistakes get corrected” is a **fact**: it can be found out by counting, even if nobody has counted yet. “It matters more that nobody sings in fear” is a **value**: it says what weighs more. Two people can accept the same facts, give the values different weight and decide differently, without either of them reasoning badly. On the other hand, “we have to do things properly” works for whoever wants to record and for whoever does not: the reason that decides is missing.
+
+**Is that yes valid?** The workshop asks people to sign: “I accept the processing of my voice.” Whoever does not sign does not sing in the show.
+
+1. It is not clear what it is for. You fix **only that**: “May we record you to correct the class?”
+2. You look again. It is still not valid: saying no costs you the show, which does not depend on the recording. A yes is free if refusing does not make you lose something else. There were **two problems**, and fixing one did not remove the other.
+3. You fix that too, and now it is valid. But it is valid **for what was named**, correcting the class. To put the recording on the internet, you have to ask again.
+
+**Try it.** Someone on the council says: “There is nothing to discuss: when they joined, everyone signed ‘I accept the checks’.” For this exercise, suppose that whoever did not sign could not start work. Fix only the sentence. Is it valid now? If it were, would it be enough to give those records to an insurance company?
+
+Then, in the two reasons you are going to write in point 1, underline a fact and mark a value with a V.
 
 1. Write the best reason of Irene, who looks after the network, for storing it. Then the best reason of Gastón, who works in the office, for storing nothing. Three lines each, with the same care and with a line of the sheet in each one.
 2. Decide in six lines: how you would vote, the other person’s strongest reason and what you answer, what is lost with your decision and which fact would make you change.

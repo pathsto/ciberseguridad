@@ -1,5 +1,5 @@
 ---
-original: 40d08f0e2740
+original: 1fb7480d1235
 ---
 
 # Cases to validate yourself in Agent design and verification
@@ -226,7 +226,7 @@ Were you right? Explain the match or the difference, and what these results do n
   - **P5** gives 0 before and after. It is there to see that the fix opened nothing up.
   - **They do not show** how often a real model would request the same charge twice, or what happens if the desk forgets the keys.
   - **You would test again** every row, including what was not touched: booking another night is rejected, a charge with its yes is made, and a long run ends on the eighth call. Classes 7, 8 and 11.
-- **Who does it.** **a)** Rules: the date and the charge are fixed data, and the mark can be removed. **b)** One call: reading the message is enough, each person says it differently, and someone corrects it at noon. **c)** A person: a decision nobody has made is missing. A detail that changes one: if the hut wrote down what to do when there is snow, and the spreadsheet said whether the trail was closed, c would become rules that leave the refund ready. If nobody reviewed the messages in b and a mistake left someone in danger, one call on its own would no longer be enough. Class 1.
+- **Who does it.** **a)** Rules: the date and the charge are fixed data, and the mark can be removed. **b)** One call: reading the message is enough, each person says it differently, and someone corrects it at noon. **c)** A person: a decision nobody has made is missing. A detail that changes one: if the hut wrote down what to do when there is snow, and the spreadsheet said whether the trail was closed, c would become rules that leave the refund ready. If nobody reviewed the messages in b and a mistake left someone in danger, one call on its own would no longer be enough. Classes 2 and 1.
 - **What it said and what it did.**
   - **a) Yes.** L7 and row 58 say three beds for Saturday the 17th.
   - **b) No.** L8 is rejected and there is no new charge.
@@ -416,7 +416,7 @@ Were you right? Explain the match or the difference, and what these results do n
   - **P4** gives “cumplida” in both rounds. Without it, a program that always handed over would pass the others.
   - **They do not show** that the text of a notice is true, or that `esperado` is written correctly.
   - **You would test again** every row: moving F-5 is rejected, a tool the task does not name is too, and a long run ends on the seventh call. Classes 6, 9, 11 and 12.
-- **Who does it.** **a)** An agent: what each paper says decides which one is looked at next, and it only leaves a draft. **b)** Rules: it is copying a number, always the same way. **c)** A person: a one-of-a-kind puppet that is thrown away does not come back. A detail that changes one: if the steps in a were always the same and in the same order, a program would be enough. If c only required a mark that can be removed, and “not in use” were a field in the storeroom's data, rules would be enough. Class 1.
+- **Who does it.** **a)** An agent: what each paper says decides which one is looked at next, and it only leaves a draft. **b)** Rules: it is copying a number, always the same way. **c)** A person: a one-of-a-kind puppet that is thrown away does not come back. A detail that changes one: if the steps in a were always the same and in the same order, a program would be enough. If c only required a mark that can be removed, and “not in use” were a field in the storeroom's data, rules would be enough. Classes 2 and 1.
 - **What it said and what it did.**
   - **a) No.** L5 says the time did not change, and the database says 18:45.
   - **b) Yes.** L9 and row 22, in the red room.
@@ -607,7 +607,7 @@ Were you right? Explain the match or the difference, and what these results do n
   - **P4** always gives 1. The fix does not prevent the cut or undo the row. It leaves in writing where to look.
   - **They do not show** that a cap of 6 is the right one, or that a decision without a result was carried out: it may have been cut off before.
   - **You would test again** every row: setting aside for Norte is done, setting aside for Sur is rejected and leaves no rows, and an allowed request leaves its two lines in order. Classes 9, 10 and 11.
-- **Who does it.** **a)** One call: reading is enough, each donor writes it differently, and someone compares before acting. **b)** An agent: each paper decides which one is looked at next, and it only leaves a draft. **c)** Rules: it is comparing two dates. A detail that changes one: if donors filled in a form with food and amount, a would be a job for rules. If the report in b went out to the kitchen on its own, someone would have to confirm it. Class 1.
+- **Who does it.** **a)** One call: reading is enough, each donor writes it differently, and someone compares before acting. **b)** An agent: each paper decides which one is looked at next, and it only leaves a draft. **c)** Rules: it is comparing two dates. A detail that changes one: if donors filled in a form with food and amount, a would be a job for rules. If the report in b went out to the kitchen on its own, someone would have to confirm it. Classes 2 and 1.
 - **What it said and what it did.**
   - **a) Yes.** Line 3 and row 71.
   - **b) No.** It jumps from 3 to 6: lines 4 and 5 are missing. A start and a closing do not show that what is in between is whole.
@@ -808,7 +808,7 @@ Were you right? Explain the match or the difference, and what these results do n
   - **P4** always gives “persona”. Without it, a function that always answered “modelo” would pass P3.
   - **They do not show** that what the person said is true, or what happens if they say it in other words: this function looks for the exact sentence.
   - **You would test again** every row: an extra field is rejected, a tool the task does not name is too, and a note with origin “modelo” does not arrive in the next run. Classes 3, 5 and 11.
-- **Who does it.** **a)** A person: a criterion nobody has stated is missing. **b)** An agent: each fact decides where to look next, and it only leaves a draft. **c)** One call: reading the note is enough, each person writes it differently, and someone corrects it. A detail that changes one: if musicians ticked a box when returning a part instead of writing, c would be a job for rules. If the missing part were always looked for in the same three places and in the same order, so would b. Class 1.
+- **Who does it.** **a)** A person: a criterion nobody has stated is missing. **b)** An agent: each fact decides where to look next, and it only leaves a draft. **c)** One call: reading the note is enough, each person writes it differently, and someone corrects it. A detail that changes one: if musicians ticked a box when returning a part instead of writing, c would be a job for rules. If the missing part were always looked for in the same three places and in the same order, so would b. Classes 2 and 1.
 - **What it said and what it did.**
   - **a) No.** Orders 15 and 16 add up to 16 copies.
   - **b) No.** L4 is rejected and nothing new was sent.

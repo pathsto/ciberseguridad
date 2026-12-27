@@ -1,5 +1,5 @@
 ---
-original: b61a79c72862
+original: 9152dc5b5ca3
 ---
 # One possible solution
 
@@ -11,7 +11,12 @@ Compare the reasons, not the words. Where there is only one answer, it comes fro
 2. **First example in §5.3.** What is disproportionate is monitoring all online activity. Three ways of making it smaller, among others: blocking what is suspicious without a permanent log; storing only when there is an incident; leaving out private email, banking and health; offering unmonitored access.
 3. **Second example.** That the program thinks the email is leaking data. They are told **before** it goes out, so that they can cancel it. Also, the rules the program uses have to be known.
 4. **§6.4.** That there is no general right to monitor. Prevention weighs more than detection.
-5. **Footnote 17.** The opinion is from 8 June 2017 and cites the first decision in the case, from 2016. The Grand Chamber decided something else on 5 September 2017. The opinion could not know that. A serious source also goes out of date.
+
+## 2. Who is affected
+
+1. The customers: their data is circulating. People who write to the staff on the chat: their messages would be read too. Another answer is fine if you say how they are affected.
+2. If the schedule gets out again, nobody finds out from the network or from the service: the customers pay for it. The fake pages stay unblocked, and that affects the staff: someone may fall for one again.
+3. It says one customer was called. It does not say whether there were more. “I suppose there were more calls, because the whole schedule is circulating” is fine; “there was only one” is not.
 
 ## 3. The five measures
 
@@ -39,7 +44,14 @@ A possible notice: “From Monday, the service gives an alert when someone expor
 
 People complain to the council: it can stop the measure and Irene is not on it. If you complained to Irene, the one who looks would be the one answering.
 
-## 4. Two redesigns that comply
+**The notice for the person who was flagged.** “On Thursday at 11:20 a 32 MB file was sent from your computer. Because of that we stored a copy with your name. If that is not right, write to the council, which can have the copy deleted and change the measure. You have ten days. In the meantime nobody opens the copy and no decision is made about you.” The ten days are a proposal: the sheet does not say. Irene is not the person to complain to: she is the one who looks.
+
+## 4. The three things to be careful about, and two redesigns that comply
+
+1. 4 out of 8, 50%; 4 out of 5, 80%.
+2. Trucks: 2 out of 20, 10%. Office: 2 out of 5, 40%.
+3. No. One possible cause is that the office uses the chat more; you would have to check.
+4. Who receives them and what for: they were written to talk with colleagues, not for another company to measure their anger.
 
 **Starting from measure 1.** The network blocks the domains on the list. Whoever falls for one sees a message: “This page is listed as fake. If that is a mistake, tell the council.”
 
@@ -80,6 +92,8 @@ The copy of the file goes: it is not needed to find out. Since Irene looks on Mo
 
 ## 6. Two reasons and a decision
 
+**The yes in the signature.** It is not valid: even if the sentence says what is stored and why, whoever refuses loses the job. There is another problem besides the sentence. And even if it were valid, giving them to an insurance company is another use: you ask separately.
+
 **Irene.** “In January it was two computers. If one asks for a fake page again, someone may have received a deceptive email, and I want to help them before they fall for it somewhere else. It is three pieces of data and they are deleted after two weeks.”
 
 **Gastón.** “The page is already blocked: January’s harm does not happen again that way. Each person in the office has their own computer, so that log says who clicked. If I am embarrassed to appear there, I will not speak up when I really do fall for one.”
@@ -99,4 +113,4 @@ The **wristband** says that it looks after health and is used to hand out shifts
 
 What misleads is the presentation: one sounds like a gift and the other like control. The reason, the extent and the use decide.
 
-> **Source:** [Bărbulescu v. Romania](https://hudoc.echr.coe.int/eng?i=001-177082), paragraphs 4, 121 and 141, and [Opinion 2/2017](https://ec.europa.eu/newsroom/just/redirection/document/45631), §§5.3, 6.2 and 6.4, of the Article 29 Working Party. Link only; the summary is our own. So are the cases and the answers.
+> **Source:** [Bărbulescu v. Romania](https://hudoc.echr.coe.int/eng?i=001-177082), paragraph 121, and [Opinion 2/2017](https://ec.europa.eu/newsroom/just/redirection/document/45631), §§5.3, 6.2 and 6.4, of the Article 29 Working Party. Link only; the summary is our own. So are the cases and the answers.

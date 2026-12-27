@@ -1,5 +1,5 @@
 ---
-original: 50670f4bcf9c
+original: 52b96a68cacf
 ---
 # A reference solution
 
@@ -41,6 +41,15 @@ The last line says “The program stopped: 10 turns without a final answer”. N
 | Action | Tool request |
 | Observation | Result |
 | Thought | We don't keep it |
+
+| | Who | Fact | Why not something simpler | What would change it |
+| --- | --- | --- | --- | --- |
+| a | Rules | The spreadsheet says who and when | It is the simplest | If the times arrived in messages written any old way: one call to read them |
+| b | One call; someone at the workshop confirms | Each person writes differently, and the email has everything | Rules need fixed words, and “a light wind” can be said in many ways | If the order came in a form with age and wind to tick: rules |
+| c | A person | There is no written criterion, and the sale can't be undone | A program or a model would have to make the criterion up | If the workshop wrote “it goes to whoever asked first”, the date of each request were recorded, and the kite only had to be put on hold, which can be undone: rules. Selling it would still be a person's decision |
+| d | An agent that only reads and hands in a draft | The next record depends on the previous one | One call can't go and get the next record, and rules need a fixed route | If the three records were always checked in the same order: rules |
+
+Another choice is fine if it rests on a fact in the job. “It's more modern” or “it's faster” aren't facts in the job.
 
 ## 3. The predicted messages
 

@@ -1,5 +1,5 @@
 ---
-original: 00b354296ed5
+original: 5045f988eb38
 ---
 # Reference solution
 
@@ -109,6 +109,22 @@ Delfina
 `IS NOT NULL` goes **inside**, where the problem is. Outside, `nombre IS NOT NULL` changes nothing: `equipo` isn’t missing any name.
 
 **What can be stated.** “Ramiro and Delfina don’t appear in any of the 11 rows where the approver was written down.” You can’t say “they never approved an access”: rows 3, 7, 10 and 13 may be anyone’s. The corrected query returns rows because **we changed its question**, not because we now know more.
+
+7. It blocks row 2: Ancla met in the morning and in the afternoon. The one that meets the request is `UNIQUE (grupo, fecha, turno)`. It accepts Brújula on 10 July in the afternoon. It rejects another Brújula on 10 July in the morning, even if the type and the guest change.
+8. It lets through `con invitado` with NULL, like row 3, because `NULL <> ''` gives NULL. It also lets through `abierto` with a name. The one that meets the request:
+
+   ```sql
+   CHECK (
+     (tipo = 'abierto' AND invitado IS NULL)
+     OR (tipo = 'con invitado' AND invitado IS NOT NULL AND invitado <> '')
+   )
+   ```
+
+   It accepts “con invitado, Ana” and rejects “con invitado, NULL.”
+9. You have to look at all the group’s rows in the month, and a `CHECK` looks at one. Besides, what is missing is a row: there is nothing to reject. A person takes care of it, or a program that runs a query at the end of the month.
+10. Three rows:
+    - **Rows 4 and 5** block the `UNIQUE`. They are the same except for the `id`: you have to find out whether one meeting was entered twice or one of them was in another slot. Whoever coordinates Brújula knows. If it is repeated, one is deleted, and you check whether another table used it.
+    - **Row 3** blocks the `CHECK`. You ask who the guest was. If nobody came, the type was wrong. Writing “unknown” gets the row in and hides the doubt.
 
 ## 4. The keys of the workshop
 

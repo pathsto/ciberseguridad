@@ -1,12 +1,12 @@
 # La agenda que se escapó
 
-La práctica suma 135 minutos en siete partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es después de la parte 3.
+La práctica suma 162 minutos en siete partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. Si la hacés en dos sesiones, el mejor corte es después de la parte 3.
 
 **Ayuda permitida: documentación** en la parte 1: los dos textos y un diccionario. En las demás, **sin ayuda**: papel, tus notas y las lecturas. Todo es gratis y sin cuenta.
 
 El caso es ficticio. No uses datos de personas reales. Esto no es asesoramiento legal.
 
-## 1. Leer dos textos (35 min)
+## 1. Leer dos textos (29 min)
 
 Leé solo estas partes:
 
@@ -27,13 +27,12 @@ Contestá con tus palabras y anotá de dónde sale cada respuesta:
 2. En el primer ejemplo del §5.3, ¿qué es lo desproporcionado? Anotá tres maneras de achicarlo que propone el texto.
 3. En el segundo ejemplo, ¿qué se le dice a quien está por mandar el correo, y cuándo?
 4. Según el §6.4, ¿qué pasa si el mal uso se puede prevenir?
-5. La nota 17 del dictamen dice que, en el caso Bărbulescu, la vigilancia fue «limitada y proporcional». La sentencia llega a otra cosa, como viste en la lectura 1. Compará tres fechas y explicá por qué: la del dictamen, en su portada; la de la decisión que cita la nota, entre corchetes; y la de la sentencia, en la lectura 1.
 
 **Si una página no abre**, probá la otra edición. Si tampoco abre, seguí con las lecturas y anotá qué no pudiste cotejar.
 
-**Para retomar:** guardá las cinco respuestas.
+**Para retomar:** guardá las cuatro respuestas.
 
-## 2. La ficha (10 min)
+## 2. La ficha (18 min)
 
 Una cooperativa ficticia hace mudanzas. Esta es **la ficha**, lo que se sabe hoy:
 
@@ -58,9 +57,29 @@ Irene propone cinco medidas. No dice cómo se avisa ni dónde se reclama:
 
 Antes de analizarlas, anotá cuáles aprobarías hoy y cuál te parece la peor.
 
-**Para retomar:** guardá tu predicción.
+**Después, mirá a quién le toca cada una.** Caso ficticio resuelto. Una sala de ensayo tiene 30 personas que tocan de día y 10 que tocan de noche. Compara dos maneras de repartir los turnos:
 
-## 3. Las cinco medidas (35 min)
+| A quién le toca | Hoy | Plan A | Plan B |
+|---|---|---|---|
+| De día, 30 personas | espera 2 días | 1 día | 3 días |
+| De noche, 10 personas | espera 6 días | 9 días | 5 días |
+| Quien limpia la sala | termina a las 22 | termina a las 24 | no se sabe |
+
+- **Quien limpia no toca ahí y le cambia la noche igual.** Tiene su fila.
+- **Hoy es una opción más.** Dejar todo como está también le cuesta algo a alguien: 6 días a quienes tocan de noche.
+- **El promedio cuenta personas.** Hoy: (30 × 2 + 10 × 6) ÷ 40 = 3 días. Plan A: (30 × 1 + 10 × 9) ÷ 40 = 3 días. El promedio es igual, y en el plan A alguien espera 9.
+- **El peor parado se busca en cada columna.** Es 6 hoy, 9 con el plan A y 5 con el plan B.
+- **«No se sabe» no es cero ni es «no».** Si nadie averiguó a qué hora se terminaría con el plan B, se escribe así, y cómo se averiguaría. Podés suponer algo si lo marcás: «lo supongo».
+
+Ahora, con la ficha de la cooperativa:
+
+1. Nombrá a dos personas o grupos que no trabajan ahí y a quienes les toca lo que se decida. ¿Qué les toca?
+2. Agregá la opción «no prender ninguna medida». ¿Qué cuesta, y a quién?
+3. ¿A cuántos clientes ya los llamó alguien con sus datos? Escribí qué dice la ficha, qué no dice y una suposición marcada.
+
+**Para retomar:** guardá tu predicción y las tres respuestas.
+
+## 3. Las cinco medidas (41 min)
 
 Primero, el motivo:
 
@@ -81,11 +100,34 @@ Por último, dos cosas que pueden ser iguales para todas:
 1. ¿Cómo y cuándo se avisa? Escribí el aviso en tres renglones.
 2. ¿A quién se le reclama? Tiene que poder cambiar la medida y no ser quien mira.
 
-**Para retomar:** guardá las dos tablas y el aviso.
+**Cuando la medida señala a alguien.** Un aviso sirve si la persona puede discutirlo. «Conducta inapropiada» nombra la falta y no deja nada para contestar. «El martes a las 10 salió de tu computadora un archivo de 60 MB» cuenta **el hecho**: la persona puede decir «era un presupuesto» o «ese día no vine». El aviso dice también a quién escribirle, y esa persona tiene que **poder cambiar la decisión**. Una dirección que solo guarda mensajes no alcanza. Faltan dos cosas: **un plazo** y **qué pasa mientras tanto**. «Podés contestar hasta el viernes. Hasta entonces, nadie usa la copia». Sin eso, la persona no sabe si llega a tiempo ni si ya la están tratando como culpable.
 
-## 4. Rediseñar una (20 min)
+3. La medida 3 marcó a alguien de la oficina por un presupuesto. Escribile el aviso en cinco renglones: el hecho, qué se decidió guardar, a quién le reclama, hasta cuándo y qué pasa mientras tanto. La ficha no da el plazo: proponé uno y marcalo como tuyo.
 
-Elegí una de las cinco. Podés cambiar todo menos lo que busca. Escribí en una línea qué hace ahora y completá:
+**Para retomar:** guardá las dos tablas y los dos avisos.
+
+## 4. Rediseñar una (30 min)
+
+**Antes de elegir, tres cuidados.** Caso ficticio resuelto. Una clienta le cuenta a su peluquero que es alérgica a una tintura.
+
+**Quién recibe el dato, y para qué.** Él se lo comenta al jefe de ella. El dato es cierto y ella ya lo había contado, pero lo dio para que la cuiden en la peluquería. Cambiaron quién lo recibe y para qué, y por eso circula mal.
+
+**Sin nombre también se puede saber.** En una planilla sin nombres hay dos filas «Barrio Norte, 40 a 49 años», y las dos dicen «alérgica». Quien sabe que su vecina está en ese grupo ya sabe el dato. Mirá si lo delicado es igual en todo el grupo.
+
+**Si la medida marca gente, contá sus errores.** Un programa marca pedidos raros en dos locales. Marcó 20, y 12 eran raros. En total había 16 raros.
+
+- De los marcados, eran raros 12 de 20: 60 %. De los raros, encontró 12 de 16: 75 %. El 12 es el mismo; cambia **de qué total** se habla.
+- Marcó por error 4 de los 80 pedidos buenos de un local y 4 de los 16 buenos del otro: 5 % y 25 %. La misma cantidad no es el mismo riesgo.
+- Esa diferencia no prueba que alguien haya querido perjudicar al segundo local. Quizás el programa vio pocos ejemplos de ahí. Igual hay que corregirla.
+
+**Probalo con la medida 5.** Números inventados para este ejercicio: entre los camiones hay 2 personas enojadas y 20 que no; en la oficina, 3 enojadas y 5 que no. El agente marca a 8: acierta con 4 y se equivoca con 2 de los camiones y 2 de la oficina.
+
+1. De las marcadas, ¿qué parte estaba enojada? De las enojadas, ¿qué parte encontró?
+2. ¿Qué riesgo de que la marquen por error corre una persona que no está enojada, en cada grupo?
+3. ¿Eso muestra que Irene quiso apuntarle a la oficina?
+4. Los chats enteros le llegan a otra empresa. ¿Qué cambió desde que alguien los escribió?
+
+**Ahora, tu rediseño.** Elegí una de las cinco. Podés cambiar todo menos lo que busca. Escribí en una línea qué hace ahora y completá:
 
 | Dato que guarda | Para qué sirve, según el propósito escrito | Quién lo ve | Cuándo se borra | Qué deja de poder hacerse sin él |
 |---|---|---|---|---|
@@ -103,7 +145,7 @@ Está terminado cuando podés marcar las seis:
 
 Si una no se cumple, cambiá una sola cosa y volvé a pasar las seis. Si la tercera no se cumple con ningún cambio, elegí otra medida y anotá por qué esa no tenía arreglo.
 
-**Para retomar:** guardá el rediseño con las seis marcas.
+**Para retomar:** guardá las cuatro respuestas y el rediseño con las seis marcas.
 
 ## 5. Un dato nuevo (12 min)
 
@@ -121,9 +163,23 @@ Leé esto recién ahora:
 
 **Para retomar:** guardá las cinco respuestas.
 
-## 6. Dos razones y una decisión (13 min)
+## 6. Dos razones y una decisión (22 min)
 
 El consejo ya aprobó bloquear los dominios de la lista de páginas falsas. Falta decidir: cuando se bloquea uno, **¿se guarda cuál fue, qué computadora lo pidió y a qué hora, durante dos semanas, o no se guarda nada?**
+
+**Primero, dos pruebas.** Caso ficticio resuelto. Un taller de canto quiere grabar las clases.
+
+**¿Qué tiene adentro una razón?** «Con la grabación se corrigen más errores» es un **hecho**: se puede averiguar contando, aunque todavía nadie haya contado. «Es más importante que nadie cante con miedo» es un **valor**: dice qué pesa más. Dos personas pueden aceptar los mismos hechos, darles distinto peso a los valores y decidir distinto, sin que ninguna razone mal. En cambio, «hay que hacer las cosas bien» les sirve a quien quiere grabar y a quien no: le falta la razón que decide.
+
+**¿Ese sí vale?** El taller hace firmar: «Acepto el tratamiento de mi voz». Quien no firma no canta en la muestra.
+
+1. No se entiende para qué es. Se arregla **solo eso**: «¿Podemos grabarte para corregir la clase?».
+2. Se vuelve a mirar. Sigue sin valer: decir «no» cuesta la muestra, que no depende de la grabación. Un sí es libre si negarse no hace perder otra cosa. Había **dos motivos**, y arreglar uno no borró el otro.
+3. Se arregla también eso, y ahora vale. Pero vale **para lo que se nombró**, corregir la clase. Para subir la grabación a internet hay que preguntar de nuevo.
+
+**Probalo.** Alguien del consejo dice: «No hace falta discutir: al entrar, todos firmaron “acepto los controles”». Para este ejercicio, suponé que quien no firmaba no entraba a trabajar. Arreglá solo la frase. ¿Ahora vale? Si valiera, ¿alcanzaría para darle esos registros a una aseguradora?
+
+Después, en las dos razones que vas a escribir en el punto 1, subrayá un hecho y marcá con una V un valor.
 
 1. Escribí la mejor razón de Irene, que cuida la red, para guardarlo. Después, la mejor de Gastón, que trabaja en la oficina, para no guardar nada. Tres renglones cada una, con el mismo cuidado y con una línea de la ficha en cada una.
 2. Decidí en seis renglones: qué votarías, la razón más fuerte de la otra persona y qué le contestás, qué se pierde con tu decisión y qué dato te haría cambiar.

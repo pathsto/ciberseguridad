@@ -1,9 +1,9 @@
 ---
-original: bbf1a3975d6b
+original: 44736f444d2c
 ---
 # The program that does what the model asks for
 
-The practice adds up to 160 minutes in six parts. You can stop at the end of any of them: the “To pick up later” note says what to save. If you do it in two sessions, the best break is at the end of part 3.
+The practice adds up to 177 minutes in six parts. You can stop at the end of any of them: the “To pick up later” note says what to save. If you do it in two sessions, the best break is at the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 5: the class texts, the lab README and the [Python documentation](https://docs.python.org/3/). It's for looking up how something is written, not for being given the finished program. In part 6, **no help**. Everything is free, with no account and no key.
 
@@ -52,7 +52,7 @@ If something fails, see “If something fails” in the lab README.
 
 **To pick up later:** the `ciclo` folder and your answers.
 
-## 2. Two readings about the loop (30 min)
+## 2. Two readings about the loop (47 min)
 
 1. Open [Understanding AI Agents through the Thought-Action-Observation Cycle](https://huggingface.co/learn/agents-course/en/unit1/agent-steps-and-structure), from the Hugging Face agents course. Read all of it and answer:
    - Which programming structure does it compare the cycle to? How long does it go on?
@@ -65,7 +65,37 @@ If something fails, see “If something fails” in the lab README.
    - Which model does the paper use? Is that enough to say how one of today's behaves?
 3. Make a three-row table matching the names in the readings with those in the class: request, result and what we don't keep in the class.
 
-**To pick up later:** your answers and the table.
+**Before building a loop: is it needed?** This class's loop is one of four ways to get a job done. Ask in this order and keep the first one that is enough:
+
+1. Are data and conditions that someone can write beforehand enough? **Rules**: an ordinary program, with no model.
+2. Does a text have to be interpreted, and is everything needed in that text? **One call** to the model, and someone reviews it.
+3. Does what to look at next depend on what was found before? **An agent**, with this class's loop.
+
+Before choosing any of the three, look at two things. If nobody has written down how to decide, or if a mistake can't be undone, **a person** decides.
+
+Fictional case, solved. A cheese dairy hands out four jobs:
+
+| Job | Who | The fact that justifies it |
+| --- | --- | --- |
+| Warn if the cold room goes above 8 degrees | Rules | The thermometer gives a number and the limit is written down |
+| Sum up in two lines, for the label, what the head cheesemaker wrote about each cheese | One call; the head cheesemaker corrects it before printing | Each description is written differently, so always copying the first sentence isn't enough. Everything is in the description: there is nothing else to go and look at |
+| Find out why a batch came out bitter | An agent that only reads and hands in a draft | If the milk was fine, you look at the starter culture; if not, at the dairy farm. The second step depends on the first, and a single call can't go and get it |
+| Decide whether a doubtful batch goes on sale | A person | A cheese that has been eaten doesn't come back, and nobody has written down when it should be done |
+
+**Having many steps doesn't make it an agent.** If the same four records are always checked for every bitter batch, in the same order, a program that gathers them is enough. That is the fact that would change the third choice: from an agent to rules. In the fourth, if the dairy wrote “above this acidity, set it aside”, and setting it aside could be undone, rules would do that. Selling it anyway would still be a person's decision.
+
+**Try it.** Fictional case. A workshop that makes kites has these jobs:
+
+- a. Every night, send the reminder to the people who have a class the next day. Names and times are in a spreadsheet.
+- b. People order by email, in their own words: “something for a six-year-old girl that flies in a light wind”. One of the eight kites in the catalogue has to be suggested. The email has everything needed, and the whole catalogue fits in the call.
+- c. There is only one kite left of a kind that is no longer made, and two customers want it. Someone has to say who it is sold to. Nothing is written about it, and once sold it doesn't come back.
+- d. The kites from the last batch veer to one side. It may be the cut, the rod or the line, and what each record says decides which one to look at next.
+
+4. For each one, choose rules, one call, an agent or a person, and copy the fact in the job that you rely on.
+5. Where you chose one call or an agent, write why something simpler isn't enough.
+6. Choose two and write, for each, a fact that would change your choice, and to which one.
+
+**To pick up later:** your answers, the table and your answers on who does each job.
 
 ## 3. Predict the messages (15 min)
 

@@ -1,0 +1,143 @@
+{
+  "id": "seguridad-agentes/01",
+  "titulo": "Qué lee, qué puede hacer y cuál es el peor daño",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Seguir el bucle de un agente y decir qué hace el modelo y qué hace el programa que lo rodea, como en la clase 2 de Diseño y verificación de agentes.",
+    "Leer un programa de Python de unas cien líneas, con funciones, listas y diccionarios, y escribir una función corta que devuelva `True` o `False`.",
+    "Abrir una terminal, moverte entre carpetas y correr un programa."
+  ],
+  "entender": [
+    "Por qué la descripción de una herramienta, un nombre de archivo o un error también son textos que alguien escribió y que le llegan al modelo.",
+    "Por qué el peor daño depende de lo que el agente puede hacer, y no de la tarea que le pidieron.",
+    "Qué demuestra que una marca llegue al modelo y qué no demuestra que no llegue."
+  ],
+  "construir": {
+    "que": "El modelo de amenazas de un agente chico: la tabla de los textos que le llegan al modelo, con quién pudo escribir cada uno y su peor daño, y los tres recorridos más graves escritos como pruebas que corren en tu computadora.",
+    "comprobar": "Hacé tu lista de textos leyendo el código, antes de correr nada, y comparala con las marcas de las tres tareas. Después corré el verificador: cada prueba tiene que dar mal cuando el daño ocurre y dar bien con la tarea de siempre. Si solo probás el daño, una prueba que rechaza todo parece buena."
+  },
+  "objetivos": [
+    "Encontrar en el código de un agente todos los textos que le llegan al modelo y comprobarlo con marcas.",
+    "Decir, para cada texto, quién pudo escribirlo y qué necesita para hacerlo.",
+    "Señalar qué acciones alcanza un texto y cuál es el peor daño, suponiendo que el modelo ya le hizo caso.",
+    "Elegir los tres recorridos más graves con razones y escribirlos como pruebas: qué texto, qué acción y cómo tendría que quedar el sistema."
+  ],
+  "requiere": [
+    "agentes/02"
+  ],
+  "minutos": 278,
+  "bibliografia": [
+    {
+      "ref": "ms-confiables-es",
+      "grupo": "base",
+      "para_que": "En español, con traducción automática. «Entendiendo las Amenazas» presenta cinco amenazas en pocas líneas. Se lee en la parte 2."
+    },
+    {
+      "ref": "ms-confiables-en",
+      "grupo": "base",
+      "para_que": "En inglés. El original de la misma página, «Understanding Threats», que manda si la traducción no se entiende."
+    },
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «Key Risks»: la lista de riesgos que se compara con el agente de la clase."
+    },
+    {
+      "ref": "nist-ataques",
+      "grupo": "base",
+      "para_que": "En inglés. El §3.5, dos párrafos sobre qué cambia cuando el modelo tiene herramientas, y del §3.4.4, por qué diseñar suponiendo que el ataque es posible."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un taller que afina pianos usa un agente hecho con un modelo de lenguaje. El agente lee los correos de los clientes, mira los turnos en la base del taller, anota turnos nuevos y manda correos. Alguien del taller dice: «Lo único de afuera que lee son los correos. Con cuidar eso, alcanza». ¿Qué otros textos le llegan al modelo? ¿Quién pudo escribir cada uno? Si uno de esos textos trae una orden y el modelo le hace caso, ¿qué es lo peor que puede pasar? ¿Cómo comprobarías tu lista sin preguntarle a nadie? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Lo único de afuera (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Seguí el texto hasta el modelo (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Qué le llega (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Quién pudo escribirlo (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "El autor de cada texto (5 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Qué alcanza y cuál es el peor daño (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Daño, prueba y marca (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/01-que-lee-y-que-puede-hacer",
+      "verifica": "labs/01-que-lee-y-que-puede-hacer/check.sh",
+      "titulo": "El modelo de amenazas de Los Ceibos (165 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá en `agente.py` la línea de la que habla. Preguntate si esa línea decide algo o solo lo anota, y si una corrida alcanza para decir «no puede».",
+      "titulo": "Las notas sobre el agente de Los Ceibos (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (16 min)"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "id": "datos/03",
   "titulo": "Lo que no se sabe: NULL",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "estado": "publicada",
   "saber_antes": [
     "Decidir si una condición con «y», «o» y «no» es verdadera o falsa. La tabla está en la segunda lectura de la clase 2.",
@@ -23,7 +23,7 @@
     "Explicar por qué una consulta con NOT IN no devuelve nada, corregirla y decir qué permite afirmar."
   ],
   "requiere": [],
-  "minutos": 233,
+  "minutos": 255,
   "bibliografia": [
     {
       "ref": "swc-null",
@@ -112,7 +112,7 @@
       "solucion": "solucion-practica.md",
       "lab": "labs/03-lo-que-no-se-sabe",
       "verifica": "labs/03-lo-que-no-se-sabe/check.sh",
-      "titulo": "Tres consultas que suman el total (125 min)"
+      "titulo": "Tres consultas que suman el total (147 min)"
     },
     {
       "id": "error",
