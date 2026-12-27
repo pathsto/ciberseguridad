@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una mercería quieren comprobar que un programa no puede escribir en la tabla `ventas`. Prueban `INSERT INTO vetnas ...` y la base contesta que la tabla `vetnas` no existe. ¿Qué mostró la prueba sobre el permiso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está bien puesto, porque la escritura falló",
+        "Que está mal puesto, porque la base llegó a buscar la tabla",
+        "Nada: falló por el nombre de la tabla"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. Como en la clase 13 de Datos y bases de datos, un permiso denegado se distingue de otro error por el mensaje. El error más probable es el primero: ver que falló y dar la prueba por buena. Hay que repetirla con el nombre bien escrito. Hoy vas a probar límites, y vas a mirar por qué frena cada intento."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El registro de un anfiteatro guarda la hora en UTC. El anfiteatro está tres horas atrás. Alguien entró el 3 de diciembre a las 22:30, hora del lugar. ¿Qué dice el registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "3 de diciembre, 19:30",
+        "4 de diciembre, 01:30",
+        "3 de diciembre, 22:30"
+      ],
+      "correcta": 1,
+      "explicacion": "El 4 a las 01:30. Como en la clase 2 de Detección y operaciones de seguridad, si el lugar va atrás, a su hora se le suman las tres para llegar a UTC, y puede cambiar el día. El error más probable es el primero, restar en lugar de sumar. Hoy vas a pasar ocho preguntas de hora local a UTC."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un club de patín tiene 40 préstamos en una tabla. Cada préstamo tiene un solo socio, y en la tabla de socios cada número aparece una sola vez. Al unir las dos con `INNER JOIN` salen 38 filas. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dos préstamos tienen un socio que no está en la otra tabla",
+        "Dos socios no pidieron nada, y por eso faltan",
+        "Dos socios pidieron más de una vez y salieron juntos"
+      ],
+      "correcta": 0,
+      "explicacion": "Dos préstamos se quedaron sin pareja. Como en la clase 4 de Datos y bases de datos, `INNER JOIN` deja afuera la fila que no encuentra con quién unirse. El error más probable es el tercero: quien pidió dos veces sale en dos filas, no en una. Los socios sin préstamos no cambian esta cuenta."
+    }
+  ]
+}

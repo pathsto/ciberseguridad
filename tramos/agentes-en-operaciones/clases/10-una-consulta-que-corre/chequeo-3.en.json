@@ -1,0 +1,32 @@
+{
+  "original": "9744f83bd3ed",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At an oyster farm they ask whether anyone signed in to pump 2 between 2:00 and 4:00. The query is right and gives zero rows. Pump 2 sent no logs from 2:40 to 3:10, and they were lost. What do you write?",
+      "opciones": [
+        "“Nobody signed in to pump 2 between 2:00 and 4:00”",
+        "“No sign-in is recorded, and from 2:40 to 3:10 it isn’t known”",
+        "“Somebody may have deleted the logs from 2:40 to 3:10 to hide a sign-in”"
+      ],
+      "explicacion": "None is recorded, and half an hour can’t be looked at. The most likely mistake is the first, which turns the zero into “it didn’t happen”. The third is a possible hypothesis, but nothing in the case supports it more than a network outage: it isn’t what this search answers."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An agent answers the owner of a toy shop: “There’s no payment to that supplier”. In the program’s log, its only query ended in `not authorized`. Which sentence is the right one?",
+      "opciones": [
+        "“There are no payments in the tables the agent can read”",
+        "“There’s no payment, but it’s worth reviewing another day”",
+        "“The payments couldn’t be queried, so it isn’t known”"
+      ],
+      "explicacion": "It couldn’t be queried. An error isn’t a zero: the query never got to look at anything. The most likely mistake is the first, which sounds cautious. But it claims something about the allowed tables, and it didn’t search there either: that was its only query."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A rehearsal studio is three hours behind UTC. They ask which sign-ins there were on Tuesday the 8th from 9:00 to 11:00. The program answers: “I searched for sign-ins on sala-1, from 2026-12-08T09:00:00Z until 2026-12-08T11:00:00Z. Rows: 0”. The source is complete. What do you do?",
+      "opciones": [
+        "Repeat the query from 12:00 to 14:00 in UTC",
+        "Answer that none is recorded, because the source is complete",
+        "Repeat the query from 6:00 to 8:00 in UTC"
+      ],
+      "explicacion": "Repeat it with the correct period. The `Z` says those times are UTC, and 9:00 at the studio is 12:00 in UTC. The most likely mistake is the second: the source is complete, but for other hours. The third converts in the wrong direction."
+    }
+  }
+}
