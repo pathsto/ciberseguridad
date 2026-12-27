@@ -22,101 +22,101 @@ No se suma por estilo, largo ni fluidez.
 
 Logrado:
 
-- [ ] Nombré el activo concreto (la información, la cuenta, el servicio), separado del aparato o la pantalla que lo muestra.
-- [ ] Dije qué propiedad se afecta (confidencialidad, integridad o disponibilidad) y lo justifiqué con un dato del caso.
-- [ ] Separé lo que consta (expuesto, cambiado, interrumpido) de lo que no consta (que alguien lo haya leído o usado).
+- [ ] Nombré el activo concreto (la información, la cuenta, el servicio), separado del aparato o la pantalla que lo muestra. <!-- c01 -->
+- [ ] Dije qué propiedad se afecta (confidencialidad, integridad o disponibilidad) y lo justifiqué con un dato del caso. <!-- c02 -->
+- [ ] Separé lo que consta (expuesto, cambiado, interrumpido) de lo que no consta (que alguien lo haya leído o usado). <!-- c03 -->
 
 Destacado:
 
-- [ ] Dije qué otra propiedad se afecta o cuál no aplica en el caso, y por qué.
+- [ ] Dije qué otra propiedad se afecta o cuál no aplica en el caso, y por qué. <!-- c04 -->
 
 ## 2. Quién pudo y qué consta · esencial
 
 Logrado:
 
-- [ ] Separé el motivo posible de la oportunidad: qué acceso tenía cada persona o cuenta, a qué y para qué.
-- [ ] No atribuí el hecho a nadie sin una evidencia que lo una con el cambio, y dije qué constancia faltaría.
-- [ ] Dejé abierta al menos otra explicación (un error, otra persona, otra causa).
+- [ ] Separé el motivo posible de la oportunidad: qué acceso tenía cada persona o cuenta, a qué y para qué. <!-- c05 -->
+- [ ] No atribuí el hecho a nadie sin una evidencia que lo una con el cambio, y dije qué constancia faltaría. <!-- c06 -->
+- [ ] Dejé abierta al menos otra explicación (un error, otra persona, otra causa). <!-- c07 -->
 
 Destacado:
 
-- [ ] Dije qué tendría que registrar el sistema para que mi conclusión cambiara.
+- [ ] Dije qué tendría que registrar el sistema para que mi conclusión cambiara. <!-- c08 -->
 
 ## 3. Riesgo y qué hacer · esencial
 
 Logrado:
 
-- [ ] Estimé la probabilidad y el impacto por separado, con criterios del caso y sin inventar porcentajes.
-- [ ] Elegí una respuesta al riesgo (reducir, evitar, aceptar, compartir o transferir) y la justifiqué por el daño que reduce.
-- [ ] Escribí el riesgo residual: qué podría fallar aun si la medida funciona.
+- [ ] Estimé la probabilidad y el impacto por separado, con criterios del caso y sin inventar porcentajes. <!-- c09 -->
+- [ ] Elegí una respuesta al riesgo (reducir, evitar, aceptar, compartir o transferir) y la justifiqué por el daño que reduce. <!-- c10 -->
+- [ ] Escribí el riesgo residual: qué podría fallar aun si la medida funciona. <!-- c11 -->
 
 Destacado:
 
-- [ ] Comparé con otra respuesta posible y dije qué precio tendría.
+- [ ] Comparé con otra respuesta posible y dije qué precio tendría. <!-- c12 -->
 
 ## 4. Dentro del permiso · esencial
 
 Logrado:
 
-- [ ] Comparé lo que se propone hacer con lo que cubre el encargo (objeto, acción, plazo), aunque el objetivo sea el mismo.
-- [ ] Ante lo que el encargo no cubre, propuse frenar y dejar una consulta escrita a quien es responsable, sin ampliarlo. Si lo cubre todo, lo dije y nombré un cambio que quedaría afuera y habría que consultar.
-- [ ] Distinguí lo que dice el artículo 153 bis (sin autorización o excediendo la que se tiene) de la regla del camino (autorización escrita), sin declarar que alguien cometió un delito.
+- [ ] Comparé lo que se propone hacer con lo que cubre el encargo (objeto, acción, plazo), aunque el objetivo sea el mismo. <!-- c13 -->
+- [ ] Ante lo que el encargo no cubre, propuse frenar y dejar una consulta escrita a quien es responsable, sin ampliarlo. Si lo cubre todo, lo dije y nombré un cambio que quedaría afuera y habría que consultar. <!-- c14 -->
+- [ ] Distinguí lo que dice el artículo 153 bis (sin autorización o excediendo la que se tiene) de la regla del camino (autorización escrita), sin declarar que alguien cometió un delito. <!-- c15 -->
 
 Destacado:
 
-- [ ] Escribí el alcance que haría falta: quién encarga, qué se hace, hasta cuándo y qué queda afuera.
+- [ ] Escribí el alcance que haría falta: quién encarga, qué se hace, hasta cuándo y qué queda afuera. <!-- c16 -->
 
 ## 5. El control que corresponde · esencial
 
 Logrado:
 
-- [ ] Elegí el control que atiende el problema del caso (la credencial y sus factores, el canal con TLS, o el permiso, la consulta o la salida en la aplicación web, lo que puede hacer un agente, o cómo se comprueba quién pide) y dije por qué.
-- [ ] Dije por qué al menos otra de las medidas propuestas no atiende este problema.
-- [ ] Antes de leer «Para comparar», escribí qué esperaba que mostrara la constancia que pide el caso.
-- [ ] Con el dato nuevo, dije si acerté y qué no demuestra ese dato.
+- [ ] Elegí el control que atiende el problema del caso (la credencial y sus factores, el canal con TLS, o el permiso, la consulta o la salida en la aplicación web, lo que puede hacer un agente, o cómo se comprueba quién pide) y dije por qué. <!-- c17 -->
+- [ ] Dije por qué al menos otra de las medidas propuestas no atiende este problema. <!-- c18 -->
+- [ ] Antes de leer «Para comparar», escribí qué esperaba que mostrara la constancia que pide el caso. <!-- c19 -->
+- [ ] Con el dato nuevo, dije si acerté y qué no demuestra ese dato. <!-- c20 -->
 
 Destacado:
 
-- [ ] Delimité hasta dónde llega el control elegido: qué tramo, qué acción o qué uso queda afuera.
+- [ ] Delimité hasta dónde llega el control elegido: qué tramo, qué acción o qué uso queda afuera. <!-- c21 -->
 
 ## 6. El sistema en un diagrama · esencial
 
 Logrado:
 
-- [ ] Separé en el dibujo las personas y empresas de afuera, los programas y los lugares donde queda algo guardado.
-- [ ] Cada flecha dice qué dato lleva y tiene un programa en al menos una punta.
-- [ ] Marqué al menos un límite de confianza y dije qué cambia ahí: quién controla o quién tiene permiso.
-- [ ] Anoté al lado, como pregunta, algo que el caso no dice y que importa para cuidarlo.
+- [ ] Separé en el dibujo las personas y empresas de afuera, los programas y los lugares donde queda algo guardado. <!-- c22 -->
+- [ ] Cada flecha dice qué dato lleva y tiene un programa en al menos una punta. <!-- c23 -->
+- [ ] Marqué al menos un límite de confianza y dije qué cambia ahí: quién controla o quién tiene permiso. <!-- c24 -->
+- [ ] Anoté al lado, como pregunta, algo que el caso no dice y que importa para cuidarlo. <!-- c25 -->
 
 Destacado:
 
-- [ ] Seguí un dato hasta cada lugar donde termina y nombré uno que no se veía a primera vista.
+- [ ] Seguí un dato hasta cada lugar donde termina y nombré uno que no se veía a primera vista. <!-- c26 -->
 
 ## 7. Tres amenazas · esencial
 
 Logrado:
 
-- [ ] Escribí tres hechos distintos, cada uno en un lugar de mi dibujo.
-- [ ] Dije qué se pierde en cada uno y le puse la categoría de STRIDE que corresponde a esa pérdida.
-- [ ] De cada uno dije si consta un control, con el dato del caso, o escribí «no consta».
+- [ ] Escribí tres hechos distintos, cada uno en un lugar de mi dibujo. <!-- c27 -->
+- [ ] Dije qué se pierde en cada uno y le puse la categoría de STRIDE que corresponde a esa pérdida. <!-- c28 -->
+- [ ] De cada uno dije si consta un control, con el dato del caso, o escribí «no consta». <!-- c29 -->
 
 Destacado:
 
-- [ ] Nombré otra amenaza que ya tiene un control o que no corresponde a este sistema, y el dato que lo muestra.
+- [ ] Nombré otra amenaza que ya tiene un control o que no corresponde a este sistema, y el dato que lo muestra. <!-- c30 -->
 
 ## 8. Cuál primero y con qué capas · esencial
 
 Logrado:
 
-- [ ] Elegí una amenaza y la comparé con otra por el daño, por quién puede intentarla y por lo que consta hoy.
-- [ ] Dije qué dato me haría cambiar de idea y qué queda sin resolver.
-- [ ] Para la que elegí, separé lo que hoy previene, lo que detecta y con qué se responde, y marqué lo que está vacío o todavía no cuenta.
-- [ ] Propuse una medida con sus dos pruebas: un intento que tiene que fallar, o un aviso que tiene que llegar, y algo que tiene que seguir andando.
-- [ ] Con el segundo dato, dije qué cambia y qué sigue igual.
+- [ ] Elegí una amenaza y la comparé con otra por el daño, por quién puede intentarla y por lo que consta hoy. <!-- c31 -->
+- [ ] Dije qué dato me haría cambiar de idea y qué queda sin resolver. <!-- c32 -->
+- [ ] Para la que elegí, separé lo que hoy previene, lo que detecta y con qué se responde, y marqué lo que está vacío o todavía no cuenta. <!-- c33 -->
+- [ ] Propuse una medida con sus dos pruebas: un intento que tiene que fallar, o un aviso que tiene que llegar, y algo que tiene que seguir andando. <!-- c34 -->
+- [ ] Con el segundo dato, dije qué cambia y qué sigue igual. <!-- c35 -->
 
 Destacado:
 
-- [ ] Nombré dos defensas que caen por la misma causa, y cuál es esa causa.
+- [ ] Nombré dos defensas que caen por la misma causa, y cuál es esa causa. <!-- c36 -->
 
 ## Qué repasar si un criterio quedó en «todavía no»
 

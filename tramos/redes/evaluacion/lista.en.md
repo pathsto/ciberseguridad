@@ -27,76 +27,76 @@ Style, length and fluency earn nothing.
 
 Achieved:
 
-- [ ] I said which network each machine I used is on, with the limits of the prefix or the comparison that shows it.
-- [ ] I said which machine the one that starts hands the frame to, and which way the reply comes back.
-- [ ] I named the rule that decides a request in the case, and why it matches or not.
+- [ ] I said which network each machine I used is on, with the limits of the prefix or the comparison that shows it. <!-- c01 -->
+- [ ] I said which machine the one that starts hands the frame to, and which way the reply comes back. <!-- c02 -->
+- [ ] I named the rule that decides a request in the case, and why it matches or not. <!-- c03 -->
 
 Outstanding:
 
-- [ ] I pointed out a step on the path that the case's plan or rules fall short of showing.
+- [ ] I pointed out a step on the path that the case's plan or rules fall short of showing. <!-- c04 -->
 
 ## 2. Read the evidence · essential
 
 Achieved:
 
-- [ ] For each capture I used, I said where it was taken and what it shows, with the line or the time.
-- [ ] I marked at least one thing that can be seen and one that I deduced, as different things.
-- [ ] I said something that one of the outputs does not prove.
+- [ ] For each capture I used, I said where it was taken and what it shows, with the line or the time. <!-- c05 -->
+- [ ] I marked at least one thing that can be seen and one that I deduced, as different things. <!-- c06 -->
+- [ ] I said something that one of the outputs does not prove. <!-- c07 -->
 
 Outstanding:
 
-- [ ] I said what you would see in a capture taken at a point the case does not include.
+- [ ] I said what you would see in a capture taken at a point the case does not include. <!-- c08 -->
 
 ## 3. Locate where it breaks · essential
 
 Achieved:
 
-- [ ] For each fault or wait in the case, I said how far the packet gets, with the fact that shows it.
-- [ ] I separated the faults: I said which machine or which part of the request each one affects.
-- [ ] I ruled out at least one stretch of the path or one machine, with an observation.
+- [ ] For each fault or wait in the case, I said how far the packet gets, with the fact that shows it. <!-- c09 -->
+- [ ] I separated the faults: I said which machine or which part of the request each one affects. <!-- c10 -->
+- [ ] I ruled out at least one stretch of the path or one machine, with an observation. <!-- c11 -->
 
 Outstanding:
 
-- [ ] I said whether one fault hides the other, adds to it or is independent, and which fact tells me.
+- [ ] I said whether one fault hides the other, adds to it or is independent, and which fact tells me. <!-- c12 -->
 
 ## 4. Separate two causes · essential
 
 Achieved:
 
-- [ ] I compared at least two causes that would give the same symptom in this case.
-- [ ] I chose an observation that comes out different depending on the cause, and said what it would give with each one.
-- [ ] I named the cause left standing and the fact that supports it.
-- [ ] I said which fact is missing to prove it or to promise that the fix is enough.
+- [ ] I compared at least two causes that would give the same symptom in this case. <!-- c13 -->
+- [ ] I chose an observation that comes out different depending on the cause, and said what it would give with each one. <!-- c14 -->
+- [ ] I named the cause left standing and the fact that supports it. <!-- c15 -->
+- [ ] I said which fact is missing to prove it or to promise that the fix is enough. <!-- c16 -->
 
 Outstanding:
 
-- [ ] I added a possible cause that neither the questions nor the proposals in the case name, and said which fact rules it out or leaves it open.
+- [ ] I added a possible cause that neither the questions nor the proposals in the case name, and said which fact rules it out or leaves it open. <!-- c17 -->
 
 ## 5. Predict and check a change · essential
 
 Achieved:
 
-- [ ] Before reading “To compare”, I wrote down what I expected to see after the change on each machine or measurement the case asks about.
-- [ ] I said where my prediction comes from: the calculation, the route or the rule.
-- [ ] With the new fact, I said whether I was right and, if not, which assumption was wrong.
-- [ ] I said something the new fact does not show.
+- [ ] Before reading “To compare”, I wrote down what I expected to see after the change on each machine or measurement the case asks about. <!-- c18 -->
+- [ ] I said where my prediction comes from: the calculation, the route or the rule. <!-- c19 -->
+- [ ] With the new fact, I said whether I was right and, if not, which assumption was wrong. <!-- c20 -->
+- [ ] I said something the new fact does not show. <!-- c21 -->
 
 Outstanding:
 
-- [ ] I proposed another check, one the case did not include, for a doubt that was left open.
+- [ ] I proposed another check, one the case did not include, for a doubt that was left open. <!-- c22 -->
 
 ## 6. Let through only what was planned · essential
 
 Achieved:
 
-- [ ] For each proposal in the case, I said what it achieves and what it does not.
-- [ ] I pointed out a proposal that lets through something that was not planned, with an example.
-- [ ] My fix allows only what the plan says: I named where from, where to and which port.
-- [ ] I chose a test that has to keep failing, and a control that shows it fails because of the filter.
+- [ ] For each proposal in the case, I said what it achieves and what it does not. <!-- c23 -->
+- [ ] I pointed out a proposal that lets through something that was not planned, with an example. <!-- c24 -->
+- [ ] My fix allows only what the plan says: I named where from, where to and which port. <!-- c25 -->
+- [ ] I chose a test that has to keep failing, and a control that shows it fails because of the filter. <!-- c26 -->
 
 Outstanding:
 
-- [ ] I said how I would go back if my fix goes wrong, or how I would find out if the fault comes back.
+- [ ] I said how I would go back if my fix goes wrong, or how I would find out if the fault comes back. <!-- c27 -->
 
 ## What to review if a criterion stayed at “not yet”
 

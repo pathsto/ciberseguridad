@@ -27,63 +27,63 @@ Style, length and fluency earn nothing.
 
 Achieved:
 
-- [ ] I named what each output I used shows, with the line or the number from the case.
-- [ ] I said which program, process, file or folder has the problem, and which fact tells me.
-- [ ] I marked at least one thing that can be seen and one that I deduced, as different things.
+- [ ] I named what each output I used shows, with the line or the number from the case. <!-- c01 -->
+- [ ] I said which program, process, file or folder has the problem, and which fact tells me. <!-- c02 -->
+- [ ] I marked at least one thing that can be seen and one that I deduced, as different things. <!-- c03 -->
 
 Outstanding:
 
-- [ ] I said what one of the case's outputs falls short of showing.
+- [ ] I said what one of the case's outputs falls short of showing. <!-- c04 -->
 
 ## 2. Separate the causes · essential
 
 Achieved:
 
-- [ ] I compared at least two causes that would give the same symptom in this case.
-- [ ] I chose an output that comes out different depending on the cause, and said what it would give with each one.
-- [ ] I named the cause left standing and the fact from the case that supports it. If the case asks for a calculation, I did it and it fits the data.
+- [ ] I compared at least two causes that would give the same symptom in this case. <!-- c05 -->
+- [ ] I chose an output that comes out different depending on the cause, and said what it would give with each one. <!-- c06 -->
+- [ ] I named the cause left standing and the fact from the case that supports it. If the case asks for a calculation, I did it and it fits the data. <!-- c07 -->
 
 Outstanding:
 
-- [ ] I added a possible cause that neither the questions nor the proposals in the case name, and said which fact rules it out or leaves it open.
+- [ ] I added a possible cause that neither the questions nor the proposals in the case name, and said which fact rules it out or leaves it open. <!-- c08 -->
 
 ## 3. Repair · essential
 
 Achieved:
 
-- [ ] I proposed a change that acts on the cause, and not only on the symptom.
-- [ ] I separated what I would do today to recover the service from what stops it coming back.
-- [ ] For each proposal in the case, I said what it achieves and what it does not.
-- [ ] My fix does not delete data or open more permissions than needed, and I said what I would save before touching anything.
+- [ ] I proposed a change that acts on the cause, and not only on the symptom. <!-- c09 -->
+- [ ] I separated what I would do today to recover the service from what stops it coming back. <!-- c10 -->
+- [ ] For each proposal in the case, I said what it achieves and what it does not. <!-- c11 -->
+- [ ] My fix does not delete data or open more permissions than needed, and I said what I would save before touching anything. <!-- c12 -->
 
 Outstanding:
 
-- [ ] I said how I would go back if my fix goes wrong, or how I would find out if the failure comes back.
+- [ ] I said how I would go back if my fix goes wrong, or how I would find out if the failure comes back. <!-- c13 -->
 
 ## 4. Explain the mechanism · essential
 
 Achieved:
 
-- [ ] I explained why it happens, with what the kernel, the process, the file or the mount do in this case.
-- [ ] I explained why something similar does work, or used to work, with the same mechanism.
-- [ ] I used the case's terms (process, thread, descriptor, inode, link, mount) without swapping one for another.
+- [ ] I explained why it happens, with what the kernel, the process, the file or the mount do in this case. <!-- c14 -->
+- [ ] I explained why something similar does work, or used to work, with the same mechanism. <!-- c15 -->
+- [ ] I used the case's terms (process, thread, descriptor, inode, link, mount) without swapping one for another. <!-- c16 -->
 
 Outstanding:
 
-- [ ] I used the same explanation to say what would happen in a situation the case does not include.
+- [ ] I used the same explanation to say what would happen in a situation the case does not include. <!-- c17 -->
 
 ## 5. Predict and check · essential
 
 Achieved:
 
-- [ ] Before reading “To compare”, I wrote down what I expected to see, with a number, a text or a relationship that could turn out wrong.
-- [ ] I said where my prediction comes from: the calculation or the step in the mechanism.
-- [ ] With the new fact, I said whether I was right and, if not, which assumption was wrong.
-- [ ] I said something the new fact does not show.
+- [ ] Before reading “To compare”, I wrote down what I expected to see, with a number, a text or a relationship that could turn out wrong. <!-- c18 -->
+- [ ] I said where my prediction comes from: the calculation or the step in the mechanism. <!-- c19 -->
+- [ ] With the new fact, I said whether I was right and, if not, which assumption was wrong. <!-- c20 -->
+- [ ] I said something the new fact does not show. <!-- c21 -->
 
 Outstanding:
 
-- [ ] I proposed another check, one the case did not include, for a doubt that was left open.
+- [ ] I proposed another check, one the case did not include, for a doubt that was left open. <!-- c22 -->
 
 ## What to review if a criterion stayed at “not yet”
 

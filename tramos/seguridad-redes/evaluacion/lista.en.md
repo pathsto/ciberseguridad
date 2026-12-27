@@ -27,79 +27,79 @@ Style, length and fluency earn nothing.
 
 Achieved:
 
-- [ ] I wrote which requests had to get through and which did not, before seeing the results.
-- [ ] For each request that had to get through, I said which planned row allows it.
-- [ ] I said which requests had to raise a notice, and which did not.
+- [ ] I wrote which requests had to get through and which did not, before seeing the results. <!-- c01 -->
+- [ ] For each request that had to get through, I said which planned row allows it. <!-- c02 -->
+- [ ] I said which requests had to raise a notice, and which did not. <!-- c03 -->
 
 Outstanding:
 
-- [ ] I pointed out an access or a notice that needs checking and that none of the requests in the round tests.
+- [ ] I pointed out an access or a notice that needs checking and that none of the requests in the round tests. <!-- c04 -->
 
 ## 2. Locate the three faults · essential
 
 Achieved:
 
-- [ ] I found the rule too many in the filter and the request that shows it.
-- [ ] I found which traffic the sensor does not see and the line or the location that explains it.
-- [ ] I found why an alert does not arrive, and at which step it is cut.
-- [ ] For the sensor fault and the alert fault, I quoted two facts that close in on the cut: where the request is and where it no longer is.
-- [ ] I said why the sensor tests came out fine even though there were faults.
+- [ ] I found the rule too many in the filter and the request that shows it. <!-- c05 -->
+- [ ] I found which traffic the sensor does not see and the line or the location that explains it. <!-- c06 -->
+- [ ] I found why an alert does not arrive, and at which step it is cut. <!-- c07 -->
+- [ ] For the sensor fault and the alert fault, I quoted two facts that close in on the cut: where the request is and where it no longer is. <!-- c08 -->
+- [ ] I said why the sensor tests came out fine even though there were faults. <!-- c09 -->
 
 Outstanding:
 
-- [ ] I said how to make a sensor test notice one of the three faults.
+- [ ] I said how to make a sensor test notice one of the three faults. <!-- c10 -->
 
 ## 3. Fix, predict and test again · essential
 
 Achieved:
 
-- [ ] I wrote a fix for each fault, and none of them lets through something that was not planned or cuts something that was.
-- [ ] Before reading “To compare”, I wrote what I expected in each round the case asks about, and where it comes from: the rule, the sensor's location or the script.
-- [ ] With the new fact, I said whether I was right and, if not, which assumption failed.
-- [ ] I said something the new fact does not show.
-- [ ] I named what has to be tested again: something allowed, something forbidden and something that has to raise a notice.
+- [ ] I wrote a fix for each fault, and none of them lets through something that was not planned or cuts something that was. <!-- c11 -->
+- [ ] Before reading “To compare”, I wrote what I expected in each round the case asks about, and where it comes from: the rule, the sensor's location or the script. <!-- c12 -->
+- [ ] With the new fact, I said whether I was right and, if not, which assumption failed. <!-- c13 -->
+- [ ] I said something the new fact does not show. <!-- c14 -->
+- [ ] I named what has to be tested again: something allowed, something forbidden and something that has to raise a notice. <!-- c15 -->
 
 Outstanding:
 
-- [ ] I said how I would go back if a fix cuts something necessary.
+- [ ] I said how I would go back if a fix cuts something necessary. <!-- c16 -->
 
 ## 4. Tell the incident with quotes · essential
 
 Achieved:
 
-- [ ] I told the facts in order and quoted the line for each one.
-- [ ] I converted the times to the same reference and showed the calculation.
-- [ ] I joined different records through something they share, such as the address, the port or the time, and named it.
-- [ ] I said something those records fall short of saying.
+- [ ] I told the facts in order and quoted the line for each one. <!-- c17 -->
+- [ ] I converted the times to the same reference and showed the calculation. <!-- c18 -->
+- [ ] I joined different records through something they share, such as the address, the port or the time, and named it. <!-- c19 -->
+- [ ] I said something those records fall short of saying. <!-- c20 -->
 
 Outstanding:
 
-- [ ] I said which mistake someone would have made without checking the time, the lease or the place of the capture.
+- [ ] I said which mistake someone would have made without checking the time, the lease or the place of the capture. <!-- c21 -->
 
 ## 5. Separate what is proven from what is suspected · essential
 
 Achieved:
 
-- [ ] I classified the five sentences, and no line in the case contradicts my classification.
-- [ ] For the proven and the refuted ones, I quoted the line that shows it.
-- [ ] For the compatible ones, I gave another explanation the facts also allow.
-- [ ] For one compatible sentence, I chose a record that would decide it and said why it gathers less data about people than another one.
+- [ ] I classified the five sentences, and no line in the case contradicts my classification. <!-- c22 -->
+- [ ] For the proven and the refuted ones, I quoted the line that shows it. <!-- c23 -->
+- [ ] For the compatible ones, I gave another explanation the facts also allow. <!-- c24 -->
+- [ ] For one compatible sentence, I chose a record that would decide it and said why it gathers less data about people than another one. <!-- c25 -->
 
 Outstanding:
 
-- [ ] I rewrote one of the sentences that is not proven so that it says only what the records show.
+- [ ] I rewrote one of the sentences that is not proven so that it says only what the records show. <!-- c26 -->
 
 ## 6. Use ideas from two earlier stages · essential
 
 Achieved:
 
-- [ ] I answered the Data networks question with the case's addresses, machines or packets.
-- [ ] I answered the Introduction to security question with an example from the case.
-- [ ] I answered every part of both questions.
+- [ ] I answered the Data networks question with the case's addresses, machines or packets. <!-- c27 -->
+- [ ] I answered the Introduction to security question with an example from the case. <!-- c28 -->
+- [ ] I answered every part of both questions. <!-- c29 -->
 
 Outstanding:
 
-- [ ] I connected one of the two answers with one of the three faults or with the incident, without the question asking for it.
+- [ ] I connected one of the two answers with one of the three faults or with the incident, without the question asking for it. <!-- c30 -->
 
 ## What to review if a criterion stayed at “not yet”
 

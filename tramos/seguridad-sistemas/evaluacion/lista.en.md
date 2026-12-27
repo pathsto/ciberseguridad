@@ -27,76 +27,76 @@ Style, length and fluency earn nothing.
 
 Achieved:
 
-- [ ] I found the three things that drifted, each with the row it breaks and the output that shows it.
-- [ ] For each one I said what could happen because of it.
-- [ ] I named what changed without drifting, and which part of the row allows it.
-- [ ] I named the row that no output is enough to check, and what I would look at it with.
+- [ ] I found the three things that drifted, each with the row it breaks and the output that shows it. <!-- c01 -->
+- [ ] For each one I said what could happen because of it. <!-- c02 -->
+- [ ] I named what changed without drifting, and which part of the row allows it. <!-- c03 -->
+- [ ] I named the row that no output is enough to check, and what I would look at it with. <!-- c04 -->
 
 Outstanding:
 
-- [ ] I pointed out an output that looks reassuring and said which part of the problem it does not show.
+- [ ] I pointed out an output that looks reassuring and said which part of the problem it does not show. <!-- c05 -->
 
 ## 2. Repair, predict and test again · essential
 
 Achieved:
 
-- [ ] I wrote a fix for each thing that drifted, and none of them opens something the table does not allow.
-- [ ] Before reading “To compare”, I wrote what I expected in each test of the two rounds.
-- [ ] I said where my prediction comes from: what is read at each login and what only when something is reloaded, restarted or retired.
-- [ ] With the new fact, I said whether I was right and, if not, which assumption was wrong. I also said something that fact does not show.
-- [ ] I named something else to test again: something that has to work and something that has to fail.
+- [ ] I wrote a fix for each thing that drifted, and none of them opens something the table does not allow. <!-- c06 -->
+- [ ] Before reading “To compare”, I wrote what I expected in each test of the two rounds. <!-- c07 -->
+- [ ] I said where my prediction comes from: what is read at each login and what only when something is reloaded, restarted or retired. <!-- c08 -->
+- [ ] With the new fact, I said whether I was right and, if not, which assumption was wrong. I also said something that fact does not show. <!-- c09 -->
+- [ ] I named something else to test again: something that has to work and something that has to fail. <!-- c10 -->
 
 Outstanding:
 
-- [ ] I said how I would go back if a fix goes wrong, or in what order to apply them so as not to lock myself out.
+- [ ] I said how I would go back if a fix goes wrong, or in what order to apply them so as not to lock myself out. <!-- c11 -->
 
 ## 3. Read what a log shows · essential
 
 Achieved:
 
-- [ ] I classified the five sentences correctly.
-- [ ] For the ones that are shown, I quoted the line and the field.
-- [ ] For the ones that are not, I said which line contradicts them or what is missing to know.
+- [ ] I classified the five sentences correctly. <!-- c12 -->
+- [ ] For the ones that are shown, I quoted the line and the field. <!-- c13 -->
+- [ ] For the ones that are not, I said which line contradicts them or what is missing to know. <!-- c14 -->
 
 Outstanding:
 
-- [ ] I said which new record would be needed to decide one of those that are not shown, gathering as little personal data as possible.
+- [ ] I said which new record would be needed to decide one of those that are not shown, gathering as little personal data as possible. <!-- c15 -->
 
 ## 4. Decide whether a token is accepted · essential
 
 Achieved:
 
-- [ ] I decided both correctly.
-- [ ] I named the field that decides the rejection, and what it is compared with.
-- [ ] I said why something odd in the other one is not enough to reject it.
-- [ ] I said two things the accepted token does not say.
+- [ ] I decided both correctly. <!-- c16 -->
+- [ ] I named the field that decides the rejection, and what it is compared with. <!-- c17 -->
+- [ ] I said why something odd in the other one is not enough to reject it. <!-- c18 -->
+- [ ] I said two things the accepted token does not say. <!-- c19 -->
 
 Outstanding:
 
-- [ ] I said what would change if whoever receives it did not make that check, with an example from the case.
+- [ ] I said what would change if whoever receives it did not make that check, with an example from the case. <!-- c20 -->
 
 ## 5. Explain a decision about permissions · essential
 
 Achieved:
 
-- [ ] For each proposal in the case I said what it achieves and what it does not, or what it leaves too open.
-- [ ] My choice gives only what is needed: I said who, what and on what.
-- [ ] I gave one test that has to pass and one that has to fail, with the account that does them.
+- [ ] For each proposal in the case I said what it achieves and what it does not, or what it leaves too open. <!-- c21 -->
+- [ ] My choice gives only what is needed: I said who, what and on what. <!-- c22 -->
+- [ ] I gave one test that has to pass and one that has to fail, with the account that does them. <!-- c23 -->
 
 Outstanding:
 
-- [ ] I said when that permission should be looked at again, or who answers for it.
+- [ ] I said when that permission should be looked at again, or who answers for it. <!-- c24 -->
 
 ## 6. Use ideas from two earlier stages · essential
 
 Achieved:
 
-- [ ] I answered the one from Computer architecture and operating systems, and said why with a fact from the case.
-- [ ] I answered the one from Introduction to security, and said why with a fact from the case.
+- [ ] I answered the one from Computer architecture and operating systems, and said why with a fact from the case. <!-- c25 -->
+- [ ] I answered the one from Introduction to security, and said why with a fact from the case. <!-- c26 -->
 
 Outstanding:
 
-- [ ] I used one of those ideas in another answer of the same case.
+- [ ] I used one of those ideas in another answer of the same case. <!-- c27 -->
 
 ## What to review if a criterion stayed at “not yet”
 
