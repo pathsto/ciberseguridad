@@ -1,0 +1,142 @@
+{
+  "id": "agentes-en-operaciones/04",
+  "titulo": "Priorizar: el agente puede subir una alerta, no enterrarla",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con `if`, `for` y listas. Hay una vía sin correr nada.",
+    "Ordenar una cola de alertas con un criterio escrito, como en la clase 10 de Detección y operaciones de seguridad. La cola de hoy ya viene ordenada.",
+    "Saber que un permiso se pone en el programa y no en el prompt, como en la clase 6 de Diseño y verificación de agentes. La clase recuerda qué es un agente.",
+    "Multiplicar fracciones. La probabilidad que hace falta se explica acá.",
+    "No hace falta haber hecho otra clase de este tramo: lo que se usa de la clase 2 se recuerda en pocas frases."
+  ],
+  "entender": [
+    "Por qué subir, bajar y cerrar una alerta piden permisos distintos.",
+    "Por qué una alerta puede estar mal bajada aunque todos los hechos citados sean ciertos.",
+    "Por qué una muestra sin errores no quiere decir que no haya errores."
+  ],
+  "construir": {
+    "que": "Tres reglas en Python que deciden qué hace el programa con cada pedido de un agente sobre una cola de sesenta alertas, un control que compara el comienzo con el final, y un plan escrito para revisar por sorteo lo que se bajó.",
+    "comprobar": "Corré `python3 revisar.py`: prueba tus reglas con pedidos que tienen que pasar y otros que no. Después corré `python3 correr.py`: la cuenta tiene que dar sesenta y N-23 tiene que estar en la lista de bajadas. Si hacés que tu regla baje un pedido sin afirmaciones, `revisar.py` tiene que marcar una falla."
+  },
+  "objetivos": [
+    "Elegir qué permiso darle a un agente para subir, bajar y cerrar, según quién se entera si se equivoca.",
+    "Programar las tres reglas, con un tope de subidas y sin que ningún pedido se descarte en silencio.",
+    "Comprobar que al terminar están las mismas alertas, una vez cada una, y que cada pedido tiene su motivo.",
+    "Encontrar una alerta mal bajada comparando lo que citó el agente con los registros enteros.",
+    "Calcular y elegir el tamaño de una muestra al azar, y escribir qué riesgo se acepta."
+  ],
+  "requiere": [
+    "agentes/06",
+    "deteccion/10"
+  ],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "alert-bench-juez",
+      "grupo": "base",
+      "para_que": "En inglés, el resumen y el §V.A. Es la primera lectura de la práctica: pide más evidencia para descartar una alerta que para escalarla. De ahí salen también los resultados de la lectura 1."
+    },
+    {
+      "ref": "ncsc-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, «Triage quality». Es la segunda lectura, de un párrafo: anotar lo que se hace con cada alerta y revisar cada tanto que ninguna se descarte sin un buen motivo."
+    },
+    {
+      "ref": "wiki-hipergeometrica",
+      "grupo": "profundizar",
+      "para_que": "En inglés, la introducción y «Working example». La cuenta de sortear sin repetir, para calcular también la probabilidad de que aparezcan una, dos o más."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La primera de la cola (7 min)",
+      "texto": "Caso ficticio. En un complejo de aguas termales, un agente, un programa donde un modelo de lenguaje elige los pasos, acomoda de noche la cola de alertas de seguridad: puede pasar una al comienzo, mandarla al fondo o cerrarla. Una mañana hay sesenta, y quien las atiende llega a mirar veinte. La que estaba primera está ahora casi al final. El agente escribió: «Es la copia de seguridad de todas las noches». ¿Qué puede pasar con esa alerta? ¿Qué le dejarías hacer solo al agente, qué con alguna condición y qué no? ¿Cómo te enterarías de que se equivocó? Contestá sin buscar nada. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Tres errores, tres permisos (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Quién se entera? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Qué mira el programa antes de mover (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Dónde termina? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Revisar lo bajado por sorteo (9 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué dice una muestra (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Sesenta alertas para las termas (175 min)",
+      "archivo": "practica.md",
+      "lab": "labs/04-priorizar",
+      "verifica": "labs/04-priorizar/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen para Damián (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá la lista, el registro o la cuenta de donde sale, y fijate si dice exactamente eso."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

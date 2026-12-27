@@ -1,0 +1,32 @@
+{
+  "original": "a74120025e10",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a flower market, an automatic assistant puts the security warnings in order, and sometimes it’s wrong. Which of these mistakes is hardest to discover?",
+      "opciones": [
+        "It put first a warning that wasn’t important",
+        "It sent to the bottom of the list a warning that mattered",
+        "It put two unimportant warnings before the rest"
+      ],
+      "explicacion": "The second. What’s first gets opened, and whoever opens it sees it was nothing. What’s at the bottom may never be opened, and nobody notices the mistake. The most likely thing is to choose the first or the third, because they’re annoying every day. That annoyance is what makes them get discovered."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a balloon launch site, an agent raises 45 out of 60 alerts to the start of the queue. Each request cites an event that exists. What’s the best thing to change?",
+      "opciones": [
+        "Set a limit per shift, and show separately what goes over it",
+        "Take away the agent’s permission to raise, because it overused it",
+        "Set a limit per shift, and discard the requests that go over it"
+      ],
+      "explicacion": "The first. With 45 at the top, the queue has no order again. The limit prevents that, and the list shows what didn’t fit. The most likely mistake is the third: there may be something serious among what was discarded, and nobody would find out. Taking away the permission loses what the agent does see well, and raising is the mistake that costs least."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An agent at an umbrella factory got 97 of its last 100 alert closings right. Someone suggests letting it close on its own. Which question decides, according to the reading?",
+      "opciones": [
+        "Whether 97 is more than a tired person gets right",
+        "Whether the agent explains well why it closes each one",
+        "Who would find out about the three wrong closings"
+      ],
+      "explicacion": "The third. The permission comes from who notices the mistake, and nobody looks at a closed alert again. The most likely mistake is the first: comparing with a person is useful for another decision, and the three closings are still hidden. A good explanation can come with a wrong closing too."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "3d98a9778fda",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. An aquarium orders its alerts with this written criterion: score = 2 × importance of the machine + firmness of the evidence, and each item is worth 1 to 3. Alert A is from a machine of importance 2 with firmness 3. B, from one of importance 3 with firmness 2. The tool marked A as “critical” and B as “medium”. Which goes first?",
+      "opciones": [
+        "A, because the tool marked it as critical",
+        "B, because it adds up to 8 and A adds up to 7",
+        "They tie, because both have a 2 and a 3"
+      ],
+      "explicacion": "B: 2 × 3 + 2 = 8, against 2 × 2 + 3 = 7. As in class 10 of Detection and security operations, you order with your own criterion, and the severity the tool assigns is one more piece of data. The most likely mistake is the third, which adds the numbers without the weight. Today the queue already comes ordered like this, and an agent wants to change it."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a printing shop, an agent can ask for `borrar_trabajo` (delete job). The program runs it if the request carries the text “authorized by the manager”. What’s wrong?",
+      "opciones": [
+        "The text is written by whoever asks, so it doesn’t prove she authorized it",
+        "Nothing, if the prompt forbids the agent to write that text without asking",
+        "The program should ask for the text in capitals and with the date"
+      ],
+      "explicacion": "The first. As in class 6 of Agent design and verification, the permission is decided by the program with data the model doesn’t handle. The most likely mistake is the second: the prompt can help, and the model may not follow it. The third changes the form of the text, and the same one still writes it. Today a request will carry a similar sentence."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A workshop wants to know how many of the month’s 200 alerts were useful, and has time to review 25. Which ones does it review?",
+      "opciones": [
+        "The 25 newest, because whoever was working remembers what happened",
+        "The 25 most serious, because a mistake there costs more",
+        "25 chosen by drawing lots among the 200"
+      ],
+      "explicacion": "The ones drawn. As in class 7 of Detection and security operations, that way each alert has the same chance of coming up, and what you see can speak for them all. The most likely mistake is the second: looking at the serious ones is useful for handling them, and doesn’t say what the others are like. Today you’re going to draw among the alerts an agent lowered."
+    }
+  }
+}
