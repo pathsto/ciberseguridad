@@ -1,0 +1,32 @@
+{
+  "original": "ae6f1e559548",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At the salt works, the model said “leave” with a humidity of 40 and “cover” with 43. What is known after asking about 41 and 42 as well?",
+      "opciones": [
+        "Between which two consecutive whole numbers it starts to say “cover”",
+        "The probability the model gives to each humidity",
+        "Nothing new, because the page shows only the category"
+      ],
+      "explicacion": "Between which two whole numbers the threshold is. Two more queries are enough, and sometimes one: if 41 already gives “cover”, 42 is not needed. The copy knows when to cover. It does not know the probability of each value, which is what the second believes. The third forgets that each category rules out part of the possible values. Compare it with what you completed."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A spinning-top club measures a copy of its model. It agrees in 180 of 200 new cases, 90%. The original answers “spins well” in 178 of those 200. What can be said about the copy?",
+      "opciones": [
+        "That it is very good: 90% is a high agreement over as many as 200 new cases",
+        "That it learned little: always answering “spins well” already agrees in 178",
+        "That it is identical to the original in most of its numbers"
+      ],
+      "explicacion": "That it learned little. Without making a single query you agree in 178, and the copy gets to 180. The first looks at the percentage without comparing it with anything. The third says something that was not measured: agreeing on the category does not show the numbers inside."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. With 60 queries and only the category, someone builds a copy that agrees in 291 of 300 new cases, from 94.4% to 98.4%. What is missing in order to say that “60 queries are enough” with that model?",
+      "opciones": [
+        "More new cases, so that the interval is narrower",
+        "Checking that the copy has the same weights as the original",
+        "Building other copies, each with another 60 queries"
+      ],
+      "explicacion": "Other copies with other questions. That set may have come out well by luck, and the interval does not show it: it is about the draw of the 300 cases. With more cases you know this copy better, not the others. The weights need not be the same: with only the category, the scale is lost and the copy can still decide the same."
+    }
+  }
+}

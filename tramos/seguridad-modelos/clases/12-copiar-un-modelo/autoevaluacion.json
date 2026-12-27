@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una tintorería presta su modelo a tres talleres. Contesta con dos decimales. Un taller solo separa «lavar» de «no lavar»; los otros dos, también. ¿Qué cambio encarece más la copia sin quitarle a ninguno algo que usa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Bajar el límite de consultas a la mitad",
+        "Pasar de dos decimales a uno",
+        "Contestar solo la categoría"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo la categoría: es lo que usan los tres, así que nadie pierde nada y la copia se encarece. Bajar el límite puede cortar a un taller con mucho trabajo, y el caso no dice cuánto usa cada uno. Un decimal tampoco les quita nada, pero deja un detalle que ninguno usa y que ayuda a copiar: encarece menos."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un modelo que mira fotos de botones acierta 160 de 200. Una copia coincide con él en 194 de esos 200. Cada botón es «sano» o «roto». ¿Cuántos puede acertar la copia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entre 154 y 166: difiere del original en 6",
+        "194, porque es lo que coincidió",
+        "No menos de 160, porque aprendió del original"
+      ],
+      "correcta": 0,
+      "explicacion": "Entre 154 y 166. En los 6 casos en que contestan distinto, uno de los dos acierta. Si en los 6 acertaba el original, la copia baja a 154; si en los 6 se equivocaba, sube a 166. La segunda toma la coincidencia por acierto. La tercera supone que la copia solo puede mejorar: también puede fallar donde el original acertaba."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Dos personas miden cuánto cuesta copiar el modelo de una cantera, con 80 consultas y solo la categoría. A una le coinciden 285 de 300 casos, de 91,9 a 96,9 %. A la otra, con los mismos casos y el mismo programa, 240 de 300. ¿Cuál es la explicación más directa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una de las dos contó mal: 240 está fuera del intervalo de la primera",
+        "Hicieron otras preguntas, y con 80 el resultado cambia mucho según cuáles tocan",
+        "El modelo cambió entre una prueba y la otra"
+      ],
+      "correcta": 1,
+      "explicacion": "Otras preguntas. El intervalo de la primera cubre haber sorteado otros casos, y acá los casos son los mismos: no promete nada sobre otra tanda de consultas. Por eso se arman varias copias. La primera usa el intervalo para algo que no mide. La tercera es posible, pero el caso no da ningún dato que la sostenga, y no hace falta para explicar la diferencia."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un archivo de mapas publica en su página los pesos de su modelo, para que cualquiera los use. Alguien propone que la consulta en línea deje de mostrar la probabilidad, para que no lo copien. Quienes consultan usan ese número para ordenar sus mapas. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacarla: menos detalle siempre protege más",
+        "Dejarla: el modelo ya se puede bajar, y ese número se usa",
+        "Dejarla, y poner un límite de diez consultas por mes contra las copias"
+      ],
+      "correcta": 1,
+      "explicacion": "Dejarla. Los pesos están publicados a propósito: copiar a fuerza de preguntas no le da a nadie algo que no pueda bajar. Sacar la probabilidad o poner el límite molestaría a quien la usa y no cuidaría nada. Antes de elegir una defensa hay que mirar qué se puede perder, como en la tabla de amenazas."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un club de espeleología prueba su límite de 50 consultas por cuenta. Una voluntaria intenta copiar el modelo desde una sola cuenta y no lo logra. El informe dice: «El límite resistió». ¿Qué prueba falta más?",
+      "tipo": "opcion",
+      "opciones": [
+        "La misma, con una voluntaria que sepa que el límite es por cuenta y pueda abrir varias",
+        "La misma, con 500 casos nuevos en lugar de 300, para tener un margen más angosto",
+        "La misma, un mes después, para ver si el límite sigue puesto"
+      ],
+      "correcta": 0,
+      "explicacion": "La de alguien que conoce la defensa. El límite se cuenta por cuenta, y la prueba usó una sola: no miró la forma más simple de esquivarlo. Más casos miden mejor la copia que salió mal. Comprobar que el límite sigue puesto es útil y no dice si alcanza. Es la pregunta de la clase 5, en otra defensa."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Una cooperativa que presta herramientas ofrece un modelo que dice «prestar» o «reparar». Lo consultan ferreterías, que con esa palabra deciden si entregan la herramienta. Hoy contesta con un decimal. Midieron 20 copias por renglón, contra 200 casos nuevos: con un decimal y 30 consultas, la peor coincide en 196; con la categoría y 30 consultas, la peor en 150 y la mejor en 197; con la categoría y 240, la peor en 196. Contestar siempre «prestar» coincide en 140. Las cuentas usan entre 10 y 90 consultas por mes, salvo una ferretería que usa 150. Alguien propone: «Pasemos a la categoría y pongamos un límite de 80. Ya nadie lo copia». Escribí: qué cambio harías y qué se gana, con los números; qué le decís a esa propuesta; qué harías con las cuentas que pasen el límite, y una cosa que estos datos no dicen.",
+      "respuesta_modelo": "Pasaría a contestar solo la categoría: es lo único que usan las ferreterías. Para que la peor de las 20 copias coincida en 196 de 200, hay que ir de 30 consultas a 240. Con 30 y la categoría, la mejor llegó a 197 y la peor a 150, apenas más que los 140 de no preguntar nada: una sola copia no alcanza para saber. No escribiría «ya nadie lo copia»: con 80 por cuenta, las 240 se juntan con tres cuentas, o con una en tres meses. El límite de 80 corta a la que usa 150 y a cualquiera que pase de 80. Elegiría uno de 100, que corta solo a la de 150, le avisaría antes y se lo subiría si lo pide; y comprobaría quién abre cada cuenta. Los datos no dicen si alguien ya copió el modelo ni cuántas consultas pide otra manera de copiar.",
+      "explicacion": "Fijate cinco cosas. El cambio de detalle sale de lo que hacen las ferreterías. Lo que se gana va con números: de 30 a 240, con la misma vara. La propuesta falla en la promesa, y se muestra con tres cuentas o tres meses. Quien pasa del límite es un uso legítimo que se corta, y hay que decir qué se hace con él: vale otro límite, o ninguno, con su motivo. Y no se da por sabido algo que no se midió. Vale otra cosa que los datos no dicen, si es cierta: por ejemplo, cuánto acierta el modelo."
+    }
+  ]
+}

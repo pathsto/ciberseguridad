@@ -1,0 +1,32 @@
+{
+  "original": "2b9ff753f9d6",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A kite workshop lets people query its model on a page: you type the details of a fabric and it answers with a probability. The file is well guarded and nobody from outside can read it. Can someone from outside end up with a model that answers almost the same?",
+      "opciones": [
+        "No: without the file, there is nowhere to get the weights from",
+        "Only if they get hold of the data it was trained with",
+        "Yes: by collecting questions and answers from the page"
+      ],
+      "explicacion": "Yes. Each answer says something about the numbers inside, and with enough of them you can build a copy. The first thinks of stealing the file, which is another route. So does the second: the training data would help to make a similar model, but they are not needed, because the page answers every question it is asked."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A model like the windmill one looks at a single input and answers with the full score. With 10 it gives 2 and with 20 it gives 7. What does it give with 30?",
+      "opciones": [
+        "12, because each unit adds 0.5",
+        "14, because it is double what it gives with 20",
+        "You cannot know without asking it"
+      ],
+      "explicacion": "Twelve. From 10 to 20 the score went up by 5: each unit adds 0.5, and ten more add another 5. The second doubles the score and forgets the base, which here is −3. The third would be true with a single answer: with two, you already have both numbers."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A lavender distillery's model gets 80% of the cases in a test right. Someone builds a copy that answers the same as it does in every case of that test. What is known about how often the copy is right there?",
+      "opciones": [
+        "That it is always right, because it agreed in all of them",
+        "That it is right as often as the original, 80%",
+        "That it is right less often: a copy always loses something"
+      ],
+      "explicacion": "As often as the original in those cases. If they answer the same, they are right and wrong together. The first confuses agreeing with being right: the comparison was with the model, not with the correct answer. The third would be reasonable if there were differences, but the case says there were none."
+    }
+  }
+}

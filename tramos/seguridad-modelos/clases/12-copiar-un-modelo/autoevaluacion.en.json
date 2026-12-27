@@ -1,0 +1,55 @@
+{
+  "original": "fc3bf689d463",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A dry cleaner's lends its model to three workshops. It answers with two decimals. One workshop only separates “wash” from “do not wash”; so do the other two. Which change makes the copy most expensive without taking from any of them something they use?",
+      "opciones": [
+        "Cutting the query limit by half",
+        "Going from two decimals to one",
+        "Answering only the category"
+      ],
+      "explicacion": "Only the category: it is what all three use, so nobody loses anything and the copy becomes more expensive. Lowering the limit may cut off a workshop with a lot of work, and the case does not say how much each one uses. One decimal does not take anything from them either, but it leaves a detail that none of them uses and that helps to copy: it adds less cost."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A model that looks at photos of buttons gets 160 of 200 right. A copy agrees with it in 194 of those 200. Each button is “sound” or “broken”. How many can the copy get right?",
+      "opciones": [
+        "Between 154 and 166: it differs from the original in 6",
+        "194, because that is how many it agreed on",
+        "No fewer than 160, because it learned from the original"
+      ],
+      "explicacion": "Between 154 and 166. In the 6 cases where they answer differently, one of the two is right. If the original was right in all 6, the copy drops to 154; if it was wrong in all 6, the copy rises to 166. The second takes agreement for being right. The third assumes that the copy can only improve: it can also fail where the original was right."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Two people measure how much it costs to copy a quarry's model, with 80 queries and only the category. One gets agreement in 285 of 300 cases, from 91.9 to 96.9%. The other, with the same cases and the same program, in 240 of 300. What is the most direct explanation?",
+      "opciones": [
+        "One of the two counted wrong: 240 is outside the first one's interval",
+        "They asked other questions, and with 80 the result changes a lot depending on which ones come up",
+        "The model changed between one test and the other"
+      ],
+      "explicacion": "Other questions. The first one's interval covers having drawn other cases, and here the cases are the same: it promises nothing about another set of queries. That is why several copies are built. The first uses the interval for something it does not measure. The third is possible, but the case gives no fact to support it, and it is not needed to explain the difference."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A map archive publishes its model's weights on its page, for anyone to use. Someone proposes that the online query stop showing the probability, so that it is not copied. Whoever queries it uses that number to sort their maps. What is best?",
+      "opciones": [
+        "Remove it: less detail always protects more",
+        "Keep it: the model can already be downloaded, and that number is used",
+        "Keep it, and set a limit of ten queries a month against copies"
+      ],
+      "explicacion": "Keep it. The weights are published on purpose: copying by asking gives nobody anything they cannot download. Removing the probability or setting the limit would bother those who use it and would protect nothing. Before choosing a defense you have to look at what can be lost, as in the threat table."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A caving club tests its limit of 50 queries per account. A volunteer tries to copy the model from a single account and does not manage it. The report says: “The limit held”. Which test is most needed?",
+      "opciones": [
+        "The same, with a volunteer who knows the limit is per account and can open several",
+        "The same, with 500 new cases instead of 300, to have a narrower margin",
+        "The same, a month later, to see whether the limit is still in place"
+      ],
+      "explicacion": "The one with someone who knows the defense. The limit is counted per account, and the test used a single one: it did not look at the simplest way round it. More cases measure better the copy that came out badly. Checking that the limit is still in place is useful and does not say whether it is enough. It is the question from class 5, in another defense."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. A cooperative that lends tools offers a model that says “lend” or “repair”. Hardware shops query it, and with that word they decide whether to hand over the tool. Today it answers with one decimal. They measured 20 copies per line, against 200 new cases: with one decimal and 30 queries, the worst agrees in 196; with the category and 30 queries, the worst in 150 and the best in 197; with the category and 240, the worst in 196. Always answering “lend” agrees in 140. The accounts use between 10 and 90 queries a month, except for one hardware shop that uses 150. Someone proposes: “Let's move to the category and set a limit of 80. Then nobody can copy it”. Write: which change you would make and what is gained, with the numbers; what you say to that proposal; what you would do with the accounts that go over the limit, and one thing these data do not say.",
+      "respuesta_modelo": "I would move to answering only the category: it is all the hardware shops use. For the worst of the 20 copies to agree in 196 of 200, you have to go from 30 queries to 240. With 30 and the category, the best got to 197 and the worst to 150, barely more than the 140 of asking nothing: a single copy is not enough to know. I would not write “nobody can copy it”: at 80 per account, the 240 are collected with three accounts, or with one in three months. The limit of 80 cuts off the one that uses 150 and any that goes over 80. I would choose one of 100, which cuts off only the one with 150, tell them beforehand and raise it if they ask; and I would check who opens each account. The data do not say whether someone has already copied the model or how many queries another way of copying takes.",
+      "explicacion": "Look at five things. The change in detail comes from what the hardware shops do. What is gained goes with numbers: from 30 to 240, with the same yardstick. The proposal fails in its promise, and it is shown with three accounts or three months. Whoever goes over the limit is a legitimate use that gets cut off, and you have to say what is done with it: another limit, or none, is valid too, with its reason. And nothing that was not measured is taken as known. Something else the data do not say is also valid, if it is true: for example, how often the model is right."
+    }
+  }
+}
