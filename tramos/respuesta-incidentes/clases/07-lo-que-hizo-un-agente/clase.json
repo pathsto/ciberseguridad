@@ -1,0 +1,136 @@
+{
+  "id": "respuesta-incidentes/07",
+  "titulo": "Lo que hizo un agente: reconstruir, frenar y deshacer",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Abrir una terminal, entrar en una carpeta y correr un programa de Python que ya está escrito.",
+    "Hacer una consulta simple en una base de SQLite. Las órdenes para cambiar, borrar y copiar filas están explicadas acá, con ejemplos.",
+    "No hace falta haber hecho otra clase de este tramo ni saber cómo funciona un agente por dentro. Qué es un agente, qué hace pausar y cómo se escribe la bitácora está explicado acá."
+  ],
+  "entender": [
+    "Por qué el mensaje final de un agente no alcanza para saber qué hizo, y qué agregan el registro y la base.",
+    "Por qué volver a la copia de antes puede borrar el trabajo de una persona.",
+    "Por qué un agente puede repetir el daño después de arreglar la base, y qué prueba y qué no prueba un ensayo."
+  ],
+  "construir": {
+    "que": "La reconstrucción de una corrida de 30 pasos, una grilla reparada sin perder lo que corrigió una persona, dos notas apartadas de la memoria del agente y la bitácora de todo eso.",
+    "comprobar": "Un script compara la grilla final, revisa que siga el cambio de la persona y vuelve a correr al agente. Volvé a poner una de las notas apartadas y reanudalo: tiene que repetir el daño. Si no podés decir por qué, falta entender esa nota."
+  },
+  "objetivos": [
+    "Clasificar cada paso de un agente como rechazado, fallido o ejecutado, con el registro y la base, y marcar los que se repiten.",
+    "Copiar, antes de reiniciar a un agente, lo que un reinicio se lleva, y mostrar que la copia no cambió.",
+    "Decidir para cada efecto si se deja, se revierte, se compensa o ya no tiene vuelta.",
+    "Revertir un cambio con una orden que no toque lo que una persona corrigió después.",
+    "Apartar de la memoria lo que vino de un texto ajeno, con su origen, y comprobarlo en un ensayo."
+  ],
+  "minutos": 290,
+  "bibliografia": [
+    {
+      "ref": "cosai-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, los §§3.3.3 y 3.3.3.1, en las páginas 15 a 18. Qué se guarda de un sistema de IA y por qué no se puede volver a producir. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés, «Memory Write and Read Path». La fila «Recover» pide conservar lo que está en cuarentena y sacarlo de toda búsqueda. También la parte 1."
+    },
+    {
+      "ref": "nist-incidentes",
+      "grupo": "profundizar",
+      "para_que": "En inglés, RS.MI y RC.RP, en las páginas 32 a 35. Para ver contener, erradicar y recuperar como resultados distintos en cualquier incidente, también sin un agente."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "El salón de fiestas (8 min)",
+      "texto": "Caso ficticio. En un salón de fiestas, un agente de IA maneja las reservas. Anoche terminó con este mensaje: «Reordené 9 reservas, todo en orden». Esta mañana hay dos fiestas en el mismo horario, y tres familias recibieron un correo con otra fecha. Nora ya corrigió a mano dos reservas. Dalmiro quiere volver a la copia de ayer, que está completa. El agente empieza otra tarea en una hora. ¿Qué harías primero? ¿Cómo sabrías qué hizo el agente? ¿Volverías a la copia de ayer? ¿Qué harías con los correos? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que dijo, lo que pidió y lo que quedó (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué pasó de verdad? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Deshacer sin pisar a nadie (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Se vuelve atrás? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Apartar lo que lo haría volver (9 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué queda en la memoria? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Treinta pasos y un mensaje (175 min)",
+      "archivo": "practica.md",
+      "lab": "labs/07-lo-que-hizo-un-agente",
+      "verifica": "labs/07-lo-que-hizo-un-agente/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen para Marta (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Cuando una afirmación dice que algo quedó resuelto o comprobado, buscá la orden o el paso que lo hizo. Preguntate qué habría pasado si otra persona hubiera tocado eso, y qué efectos no están en la grilla."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (23 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "d71302260689",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. An agent's log says: `add appointment: timeout, 10 s without an answer`. What happened to that appointment?",
+      "opciones": [
+        "It wasn't added: the tool didn't answer",
+        "It was added: the request was allowed",
+        "That line doesn't tell: you have to look at the diary"
+      ],
+      "explicacion": "That line doesn't tell. The timeout says the waiting ran out, and the tool may have worked all the same. The most likely mistake is to read it as a failure and request the appointment again: it may end up there twice. That it was allowed isn't enough either, because allowing isn't doing."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The agent of an optician's is paused. Emilia proposes restarting it so that it starts clean: “The log stays on disk, so nothing is lost”. What do you answer?",
+      "opciones": [
+        "That the responses and the documents it read may be lost",
+        "That it's right: the log is enough to reconstruct everything",
+        "That later you give it the same request and see what it answers"
+      ],
+      "explicacion": "You may lose what the log doesn't have: what the model answered, which documents it read and with which versions it was working. Repeating the request doesn't recover it, because a model in general doesn't answer exactly the same way twice, and besides, the situation has already changed. First you copy everything and then you restart."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An agent finishes with “I couldn't delete record 40: there was an error”. The log says `delete record 40: 1 record deleted`, and the record isn't there. What is noted?",
+      "opciones": [
+        "That it failed: the agent itself admits it",
+        "That it was deleted, and that the final message says something else",
+        "That it can't be known, because the accounts contradict each other"
+      ],
+      "explicacion": "That it was deleted. The log and the database agree, and the message is only what the model told. A wrong message can also say too little, and it seems more believable because it admits a mistake. The contradiction is noted, but it doesn't leave the doubt open: two of the three accounts show what happened."
+    }
+  }
+}

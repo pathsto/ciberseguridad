@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Anoche un agente puso mal 40 precios de una ferretería. A la mañana, alguien corrigió a mano unos cuantos. Hay una copia de los precios de ayer. ¿Cómo se arregla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a la copia de ayer, porque es un estado conocido y completo",
+        "Volver atrás cada precio que siga como lo dejó el agente",
+        "Pedirle al agente que deshaga lo que hizo"
+      ],
+      "correcta": 1,
+      "explicacion": "Precio por precio, y solo los que siguen como los dejó el agente. La copia entera es tentadora porque es rápida, pero borra lo que se corrigió esta mañana. El agente ya se equivocó con esos precios, y tampoco sabe qué cambió una persona después. Lo que hay que comparar es qué había, qué puso el agente y qué hay ahora."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Una orden dice `UPDATE turnos SET hora = '15:00' WHERE id = 8 AND hora = '05:00'`. El agente había puesto `05:00`. SQLite informa 0 filas tocadas. ¿Qué sigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sacar la última condición y correrla otra vez",
+        "Darlo por arreglado: no hubo error",
+        "Mirar qué hora tiene hoy el turno 8"
+      ],
+      "correcta": 2,
+      "explicacion": "Mirar el turno. Cero filas quiere decir que ninguna cumple las dos condiciones: el turno ya tiene otra hora, o ya no está. Sacar la condición es justo lo que no va, porque pisa lo que haya puesto otra persona. Y que no haya error no dice que haya quedado bien."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un agente le mandó a un cliente el presupuesto de otra persona, con su dirección. La base está bien. ¿Qué se anota sobre ese correo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no tiene vuelta, a quién se le avisa y qué se le pide a quien lo recibió",
+        "Que se revirtió, porque la base ya está como antes",
+        "Que se compensó al mandarle al cliente el presupuesto correcto"
+      ],
+      "correcta": 0,
+      "explicacion": "No tiene vuelta. La dirección ya salió, y nadie sabe si se copió. Mandar el presupuesto correcto arregla la confusión del cliente, y no lo que se reveló de otra persona: a ella hay que avisarle. Que la base esté bien habla de la base. Cada correo se cuenta como un efecto aparte."
+    }
+  ]
+}
