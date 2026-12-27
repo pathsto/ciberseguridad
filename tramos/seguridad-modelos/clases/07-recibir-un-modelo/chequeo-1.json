@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un coro recibe un modelo en un archivo pickle, un formato de Python. Alguien propone: «Lo cargamos, miramos qué trae y, si no nos gusta, lo borramos». ¿Desde qué momento puede correr código que venga adentro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Desde que se baja",
+        "Desde que se carga",
+        "Desde que se le pide una respuesta"
+      ],
+      "correcta": 1,
+      "explicacion": "Desde que se carga. Un pickle es una lista de instrucciones, y cargarlo es seguirlas: borrarlo después llega tarde. Bajarlo solo copia el archivo. La tercera es el error más común: pensar que mientras no se use, no hace nada. Para mirar sin cargar está pickletools."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "La lista de un pickle tiene, seguidos: SHORT_BINUNICODE 'datetime', SHORT_BINUNICODE 'date', STACK_GLOBAL, y más abajo un REDUCE. ¿Qué decís?",
+      "tipo": "opcion",
+      "opciones": [
+        "Trae algo de afuera del archivo y lo llama",
+        "Es dañino, porque tiene un REDUCE",
+        "Son textos: solo arma datos"
+      ],
+      "correcta": 0,
+      "explicacion": "Trae algo y lo llama. STACK_GLOBAL busca date en el módulo datetime, y REDUCE lo llama. Acá crea una fecha. La segunda confunde llamar con hacer daño: hay que mirar a qué se llama. La tercera valdría si después de esos dos textos no hubiera nada que los buscara."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un museo recibe una carpeta con pesos.safetensors y usar.py, y quiere saber qué puede ejecutar código. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno: con safetensors, la carpeta es segura",
+        "pesos.safetensors, al cargarlo",
+        "usar.py, cuando alguien lo corra"
+      ],
+      "correcta": 2,
+      "explicacion": "usar.py. Es un programa: hace lo que diga. El formato safetensors guarda números y no tiene dónde poner una llamada, así que la segunda no va. La primera estira una propiedad de un archivo a toda la carpeta. Antes de correr usar.py hay que leerlo, o usar un programa propio."
+    }
+  ]
+}

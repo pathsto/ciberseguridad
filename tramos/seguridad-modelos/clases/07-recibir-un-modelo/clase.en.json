@@ -1,0 +1,90 @@
+{
+  "original": "6caa1025ee7b",
+  "titulo": "Receiving a model without running anything",
+  "saber_antes": [
+    "Read and change a short program in Python: a list, a dictionary, a for and an if. Run a command in the terminal.",
+    "Know that a trained model is saved as numbers, the weights, and that a hash changes if the file changes, as in Applied cryptography. The class recalls both things."
+  ],
+  "entender": [
+    "Why loading a model file can run code, and how to look at it without loading it.",
+    "What a manifest with each file's hash shows, and why it is not enough if it came in the same folder.",
+    "Why a file without code, which is also the published one, can still be a bad model."
+  ],
+  "construir": {
+    "que": "A function that compares a folder with its manifest, a table with what each control detected in five copies and an intake rule with the exact version.",
+    "comprobar": "Run the checker: it tests your function with the five copies and with other cases. As a reference, you have an intact copy. To see a mistake, go through only the manifest: the extra file does not show up."
+  },
+  "objetivos": [
+    "List a pickle's instructions without loading it and point out whether it calls a function.",
+    "Read a safetensors header and work out how big the file has to be.",
+    "Compare a folder with its manifest and detect what changed, is missing or is extra.",
+    "Explain when a hash obtained through another route or a signature is needed.",
+    "Write an intake rule with the exact version, and say what remains unknown."
+  ],
+  "bibliografia": {
+    "python-pickle-es": {
+      "para_que": "In Spanish, with parts in English. The same page as the next one."
+    },
+    "python-pickle-en": {
+      "para_que": "In English. The beginning gives that loading someone else's can run code; “Pickle structure and opcodes”, that a pickle is a program; “Command-line interface”, the difference with pickletools. It is read in part 1 of the practice."
+    },
+    "python-pickletools-es": {
+      "para_que": "In Spanish, with parts in English. The same page as the next one."
+    },
+    "python-pickletools-en": {
+      "para_que": "In English. It is the manual for the command that lists the instructions without running them. It is read in part 1 of the practice."
+    },
+    "safetensors": {
+      "para_que": "In English. “Format” describes the three parts of the file and warns that values are not checked. It is read in part 1 of the practice."
+    },
+    "firma-modelos-openssf": {
+      "para_que": "In English. “What Model Signing is NOT” says what a signature does not guarantee. It is read in part 1 of the practice. “OMS Signature Format” gives the idea of gathering all the files in one list of hashes."
+    },
+    "owasp-suministro-2026": {
+      "para_que": "In English. It gives that a signature proves origin and integrity, not that the model is safe, and that a corrupted file can run something before the error."
+    },
+    "hf-pickle": {
+      "para_que": "In English. It explains a pickle's instructions with more examples and how a scanner looks for them, which may not see everything. One of its examples builds a file that runs code: reading it is enough."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Would you load it? (7 min)",
+      "texto": "Fictional case. Irma looks after the programs of a network of toy libraries. A model made elsewhere arrives: a file and, next to it, a note with its hash, a summary that changes if the file changes. Irma computes it and it matches. Whoever sent it writes: “Load it and see what it has. If it does not convince you, delete it”. Would you load it? What does the matching hash tell you? What do you still need to know before using it? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Can the file run something? (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Only numbers? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Is it the file that was published? (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What did the comparison show? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A rule for receiving (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What is missing before using it? (5 min)"
+    },
+    "practica": {
+      "titulo": "Two files and five copies (155 min)"
+    },
+    "error": {
+      "titulo": "The March report (17 min)",
+      "pista": "For each statement, ask yourself which two things were compared, and who could change each one."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

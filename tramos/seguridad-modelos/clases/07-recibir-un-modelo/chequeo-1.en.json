@@ -1,0 +1,32 @@
+{
+  "original": "f98f1edb88a8",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A choir receives a model in a pickle file, a Python format. Someone suggests: “Let's load it, look at what it has and, if we don't like it, delete it”. From what moment can code that comes inside it run?",
+      "opciones": [
+        "From when it is downloaded",
+        "From when it is loaded",
+        "From when it is asked for an answer"
+      ],
+      "explicacion": "From when it is loaded. A pickle is a list of instructions, and loading it means following them: deleting it afterwards is too late. Downloading only copies the file. The third option is the most common mistake: thinking that as long as it is not used, it does nothing. To look without loading there is pickletools."
+    },
+    "c1-2": {
+      "enunciado": "A pickle's list has, one after the other: SHORT_BINUNICODE 'datetime', SHORT_BINUNICODE 'date', STACK_GLOBAL, and further down a REDUCE. What do you say?",
+      "opciones": [
+        "It brings something from outside the file and calls it",
+        "It is harmful, because it has a REDUCE",
+        "They are texts: it only builds data"
+      ],
+      "explicacion": "It brings something and calls it. STACK_GLOBAL looks for date in the datetime module, and REDUCE calls it. Here it creates a date. The second option confuses calling with doing harm: you have to look at what is called. The third would hold if nothing after those two texts looked them up."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A museum receives a folder with pesos.safetensors and usar.py, and wants to know what can run code. What do you answer?",
+      "opciones": [
+        "Neither: with safetensors, the folder is safe",
+        "pesos.safetensors, when it is loaded",
+        "usar.py, when someone runs it"
+      ],
+      "explicacion": "usar.py. It is a program: it does whatever it says. The safetensors format stores numbers and has nowhere to put a call, so the second option does not hold. The first stretches a property of one file to the whole folder. Before running usar.py you have to read it, or use a program of your own."
+    }
+  }
+}
