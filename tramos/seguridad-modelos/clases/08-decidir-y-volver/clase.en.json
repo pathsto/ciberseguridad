@@ -1,0 +1,79 @@
+{
+  "original": "17500f388d00",
+  "titulo": "Deciding whether to use it, within what limits and when to roll back",
+  "saber_antes": [
+    "Run a command in the terminal and edit a text file. No programming is needed.",
+    "Know what a rate with its 95% interval and a hash say, as in classes 2 and 7 of this stage. The class recalls both things.",
+    "The closing mixes questions from classes 1 to 8. If one is hard for you, the explanation is enough to carry on."
+  ],
+  "entender": [
+    "Why each claim in a card needs its evidence, and why that evidence holds for a single version.",
+    "Why the same failure rate can lead to using a model in one place and not using it in another.",
+    "Why the signal to roll back is chosen before looking at the data, and what can go wrong when rolling back."
+  ],
+  "construir": {
+    "que": "A model's card with its decision, a rule to review, roll back or switch off, and the week in which that rule forces you to act.",
+    "comprobar": "Run the checker: it compares each number in your card with the results folder. As a reference, the solution has a whole card. To see a mistake, put October's total in the card: it is from another version."
+  },
+  "objetivos": [
+    "Write a model's card, with each number next to its evidence.",
+    "Say what was not tested and choose between using it, using it within limits or not using it.",
+    "Set, before seeing the data from use, from which rate you review, roll back or switch off.",
+    "Apply that rule to six weeks and propose changes only from then on.",
+    "Review a toy model without help and compare what you found with the faults it had."
+  ],
+  "bibliografia": {
+    "hf-ficha-comentada": {
+      "para_que": "In English. “Uses”, “Bias, Risks, and Limitations” and “Evaluation” give what goes in a card, and “Model Card Contact”, that it should name someone. It has no section on attacks. It is read in part 1 of the practice."
+    },
+    "aesia-guia11": {
+      "para_que": "In Spanish. §5 gives documenting the weak points, the controls and how the system's security is measured. It is read in part 1 of the practice."
+    },
+    "wilson-nist": {
+      "para_que": "In English. It has the formula for the interval that the class programs use. You do not need to read it for the practice."
+    },
+    "nist-monitoreo-ia": {
+      "para_que": "In English. In §3.2.1, what is hard about monitoring a model in use: choosing what to compare against and from which number to alert."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Do we put it in on Monday? (7 min)",
+      "texto": "Fictional case. Nélida coordinates a network of toy libraries. A model separates the messages from the page into “legitimate” and “junk”, and the junk is deleted after seven days without anyone reading it. There is a new version. Whoever trained it writes: “It works very well and it is resistant to attacks. Do we put it in on Monday?”. What would you ask for before answering? With which answers would you say yes, and within what limits? If they put it in, what would have to happen for you to take it out? Answer without looking anything up and explain why. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Each claim with its evidence (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What supports this sentence? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "What was not tested, and what gets decided (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What happens when it fails? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "The signal, before looking (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "When do you act? (5 min)"
+    },
+    "practica": {
+      "titulo": "A card, a rule and six weeks (170 min)"
+    },
+    "error": {
+      "titulo": "The card for the drawings model (20 min)",
+      "pista": "For each sentence, find the row in the table that supports it and look at all its columns."
+    },
+    "final": {
+      "titulo": "From class 1 to 8, mixed (29 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

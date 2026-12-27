@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. La ficha de un modelo que cuenta abejas dice «falla el 4 %». La planilla de esa prueba es de la versión 2. Hoy se usa la 3, que se entrenó de nuevo. ¿Qué se puede escribir sobre la 3?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que falla el 4 % o menos, porque es más nueva",
+        "Que su tasa todavía no se midió",
+        "Que falla el 4 %, con un intervalo más ancho"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no se midió. Entrenar de nuevo da otros pesos, y los resultados de la 2 son de la 2. Más nueva no quiere decir mejor: puede haber aprendido de datos peores. Ensanchar el intervalo tampoco sirve: el intervalo habla de casos sorteados para un mismo modelo, no de otro modelo."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un modelo ordena llaves por marca. Falló 9 de 200 sorteadas: 2 de 140 nuevas y 7 de 60 antiguas. La cerrajería que lo quiere usar trabaja casi solo con antiguas. ¿Qué no puede faltar en la ficha?",
+      "tipo": "opcion",
+      "opciones": [
+        "El 4,5 % total, que usa todos los casos",
+        "El resultado de las antiguas, con sus 60 casos",
+        "El de las nuevas, que tiene más casos"
+      ],
+      "correcta": 1,
+      "explicacion": "El de las antiguas: 7 de 60, cerca del 12 %. Es el grupo que esa cerrajería va a usar, y el total lo esconde porque la prueba tuvo muchas más nuevas. El total también va, pero solo engaña a quien decide. Tener más casos hace más firme el número de las nuevas; no lo hace más útil para este uso."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una ficha dice «resistente a ataques». En la carpeta hay una sola prueba: 15 mensajes que escribió quien programa, sin ver los pesos; engañaron al modelo 2. ¿Cómo queda la frase?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Resiste el 87 % de los ataques»",
+        "«No resiste ataques»",
+        "«Con 15 mensajes de alguien que no vio los pesos, falló 2»"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera dice lo que se hizo y se puede comprobar en la carpeta. La primera toma quince mensajes de una persona como si fueran todos los ataques. La segunda también dice de más: hubo dos fallas con esos mensajes, y eso no alcanza para contestar por todos. La palabra «resistente» no dice contra qué: por eso se cambia por la prueba."
+    }
+  ]
+}

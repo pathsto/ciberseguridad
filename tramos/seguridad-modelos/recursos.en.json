@@ -1,5 +1,5 @@
 {
-  "original": "868f624e6193",
+  "original": "525da5342052",
   "recursos": {
     "nist-ataques-ia": {
       "titulo": "NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations",
@@ -11,7 +11,7 @@
     },
     "wilson-nist": {
       "titulo": "e-Handbook of Statistical Methods, §7.2.4.1, “Confidence intervals”",
-      "por_que": "Classes 2, 3, 4 and 5. Read: §7.2.4.1. Gives the Wilson formula for a proportion, which also works with few failures and never goes below zero."
+      "por_que": "Classes 2, 3, 4, 5 and 8. Read: §7.2.4.1. Gives the Wilson formula for a proportion, which also works with few failures and never goes below zero."
     },
     "badnets": {
       "titulo": "BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain",
@@ -91,11 +91,11 @@
     },
     "python-pickle-es": {
       "titulo": "pickle, Python documentation in Spanish",
-      "por_que": "Class 7. Read: beginning and “Command-line interface”. Warns that loading a pickle can run code. This card opens the Spanish edition."
+      "por_que": "Class 7. Read: beginning, “Pickle structure and opcodes” and “Command-line interface”. Warns that loading a pickle can run code. This card opens the Spanish edition."
     },
     "python-pickle-en": {
       "titulo": "pickle, Python documentation",
-      "por_que": "Class 7. Read: beginning and “Command-line interface”. Warns that loading a pickle can run code."
+      "por_que": "Class 7. Read: beginning, “Pickle structure and opcodes” and “Command-line interface”. Warns that loading a pickle can run code."
     },
     "python-pickletools-es": {
       "titulo": "pickletools, Python documentation in Spanish",
@@ -123,7 +123,7 @@
     },
     "nist-monitoreo-ia": {
       "titulo": "NIST AI 800-4, Challenges to the Monitoring of Deployed AI Systems",
-      "por_que": "Class 13. Read: §§2, 3.2.1 and 3.2.4. Sorts out what is monitored and explains the difficulties: choosing the baseline and the thresholds, and not having the right answer. It dates from March 2026."
+      "por_que": "Class 13 and, to go deeper, class 8. Read: §§2, 3.2.1 and 3.2.4. Sorts out what is monitored and explains the difficulties: choosing the baseline and the thresholds, and not having the right answer. It dates from March 2026."
     },
     "d2l-cambio": {
       "titulo": "Dive into Deep Learning, §3.6, “Environment and Distribution Shift”",
@@ -131,7 +131,7 @@
     },
     "hf-ficha-comentada": {
       "titulo": "Annotated Model Card Template",
-      "por_que": "Class 8. Read: “Uses”, “Bias, Risks, and Limitations” and “Evaluation”. Says what goes in each part of the card. It has no section on attacks: the class adds it."
+      "por_que": "Class 8. Read: “Uses”, “Bias, Risks, and Limitations”, “Evaluation” and “Model Card Contact”. Says what goes in each part of the card. It has no section on attacks: the class adds it."
     }
   }
 }

@@ -82,6 +82,7 @@
     {
       "numero": 8,
       "titulo": "Decidir si se usa, con qué límites y cuándo volver atrás",
+      "carpeta": "08-decidir-y-volver",
       "practica": "Qué se aprende: la ficha de un modelo une cada afirmación con su prueba, dice qué no se probó y deja escrito qué señal obliga a volver atrás. Leer en inglés «Uses», «Bias, Risks, and Limitations» y «Evaluation» en la plantilla comentada de Hugging Face para fichas de modelos y, en español, §5 de la Guía 11 de la AESIA. Con una carpeta de resultados que la clase trae hecha, escribir la ficha del clasificador de mensajes: para qué es y para qué no, origen de los datos, ataques probados, tasas con denominador y, si corresponde, margen, qué no se probó, versión, hash y quién responde. Un programa corto comprueba que cada número salga de la carpeta. Se puede parar acá y seguir en otro momento. Después, elegir y anotar desde qué tasa de fallas se revisa, se vuelve a la versión anterior o se apaga; recién entonces abrir seis semanas de uso inventadas, con una muestra etiquetada por semana, y aplicar la regla. Corregir también una ficha ficticia que dice «resistente a ataques» y describe otra versión. Resultado: la ficha con su decisión, la semana en la que habría que actuar y por qué. Cierra con preguntas mezcladas de las clases 1 a 8 y con un script que pone fallas al azar en un modelo de juguete, entrega sus datos, su archivo y el hash publicado, y guarda la respuesta aparte, para ensayar la práctica sin ayuda. Se apoya en las clases 2 y 7; los demás resultados vienen en la carpeta."
     },
     {

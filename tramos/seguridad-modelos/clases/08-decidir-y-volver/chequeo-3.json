@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un acuario revisa cada semana 50 respuestas de su modelo, sorteadas. Las fallas fueron 2, 5 y 6. El lunes discuten: para una persona 6 es poco; para otra, hay que apagarlo. ¿Qué habría evitado mejor esa discusión?",
+      "tipo": "opcion",
+      "opciones": [
+        "Revisar 200 respuestas por semana en lugar de 50",
+        "Haber escrito antes desde cuántas fallas se actúa, y cómo",
+        "Comprobar cada semana que el archivo sea el mismo"
+      ],
+      "correcta": 1,
+      "explicacion": "Haberlo escrito antes. La discusión no es sobre cuántas fallas hubo, sino sobre cuántas son demasiadas. Con 200 respuestas la tasa sería más firme, y seguirían sin acordar qué número obliga a hacer algo. Comprobar el archivo ayuda a buscar la causa; tampoco dice cuándo actuar."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "El taller de alfombras. La regla dice: con 8 de 40 o más se vuelve a la 1.3. Hubo 8. «Es justo el borde, fue mala suerte. Pasemos el umbral a 10 y esperemos otra semana». ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver hoy, y discutir el umbral para las próximas semanas",
+        "Esperar: una sola semana no prueba que el modelo empeoró",
+        "Subir el umbral a 10, anotando el motivo en la ficha"
+      ],
+      "correcta": 0,
+      "explicacion": "Volver hoy. La regla decía «8 o más», y se escribió para no discutirlo con el número a la vista. Es cierto que una semana no prueba que el modelo empeoró, pero la regla no pide una prueba: elige qué hacer con la duda. Y con un 6 % de fallas, 8 de 40 sale por azar 2 de cada 1000 semanas. Cambiar el umbral se puede, para adelante. Antes de volver se comprueba el hash de la 1.3, y después se la mide con las mismas 40 fotos."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. La versión 5 del modelo de un hotel empezó a fallar cuando abrió el restaurante: llegan mensajes sobre el menú, y antes no llegaban. El archivo no cambió. La regla manda volver a la 4, entrenada un mes antes que la 5. ¿Qué comprobás primero sobre la 4?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que su ficha tenga una tasa más baja que la de la 5",
+        "Que sea más chica y conteste más rápido",
+        "Cómo le va con los mensajes de esta semana"
+      ],
+      "correcta": 2,
+      "explicacion": "Con los mensajes de esta semana. Lo que cambió es lo que llega, y la 4 tampoco vio mensajes sobre el menú: puede fallar igual. Su ficha se hizo con mensajes de antes, así que una tasa más baja ahí no contesta. Si con los de ahora también falla, volver no alcanza y queda apagar."
+    }
+  ]
+}

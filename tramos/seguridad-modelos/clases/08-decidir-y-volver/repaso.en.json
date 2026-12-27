@@ -1,0 +1,32 @@
+{
+  "original": "b2af38c8a548",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A model that sorts buttons arrived signed and in safetensors, a format that stores numbers and not instructions. In use, it fails almost always with mother-of-pearl ones. What happened with the intake controls?",
+      "opciones": [
+        "They failed: they should have stopped it",
+        "They did their job: they do not look at how it behaves",
+        "They show that someone changed the file afterwards"
+      ],
+      "explicacion": "They did their job. The signature says who published it and that it has not changed; the format, that loading it does not follow instructions. Neither of them tests answers. The first option asks them for something they do not measure. The third does not hold: the model may have come out like this from whoever trained it. What was missing was testing it with your own buttons, type by type."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. Ten messages were written by someone who had read a filter's rules. They were sent in one go, without seeing which ones got through, and none did. Can the control that comes after it be removed?",
+      "opciones": [
+        "Yes: whoever wrote them knew the filter",
+        "Yes, if the test is repeated with the same ten",
+        "No: nobody tried sending, looking and correcting"
+      ],
+      "explicacion": "No. The test counts and is harder than one with old texts, but a stronger attack was left undone: trying, seeing the result and correcting. And ten texts do not show that the next one will not get through. Repeating the same ten gives the same thing again. Notice how to say it: what was tested, what the writer knew and what is missing."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A model that reads thermometers did not fail on 25 photos drawn at random. The 95% interval goes from 0% to 13.3%. Which sentence is right?",
+      "opciones": [
+        "The result is also compatible with a model that fails 1 in every 10",
+        "It fails fewer than 1 in every 100, because there were no failures in the test",
+        "It will fail on 13 of every 100 photos once it starts being used for real"
+      ],
+      "explicacion": "The first: 10% is inside the interval. Zero failures in 25 cases does not let you promise a very low rate. The second takes the zero as if it were the model's rate. The third uses the upper end as a forecast, and it is only the highest rate compatible with this calculation."
+    }
+  }
+}
