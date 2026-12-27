@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un vivero, un programa le manda a un cliente, cada cinco minutos, la factura de otra persona. Celia quiere copiar primero todo lo que está pasando. ¿Qué se hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Copiar primero: sin evidencia no se puede explicar",
+        "Pararlo primero, y anotar lo que se pierda",
+        "Apagar la computadora, que frena seguro"
+      ],
+      "correcta": 1,
+      "explicacion": "Pararlo primero. El daño sigue, y una factura que ya llegó no vuelve. Copiar primero vale cuando el daño terminó o se puede reparar. Apagar también lo frena, pero se lleva todo lo que estaba en la memoria, y alcanza con algo menor. Hoy vas a frenar a un agente, y también ahí importa qué conserva cada medida."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la lista de lo que se hizo durante un incidente, Ulises anotó que a las 10:15 se cambió una tabla. Después ve en el registro que fue a las 10:05. ¿Cómo lo arregla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambia la hora en esa entrada y avisa al resto",
+        "Borra esa entrada y la escribe de nuevo, bien",
+        "Agrega otra entrada que dice cuál corrige"
+      ],
+      "correcta": 2,
+      "explicacion": "Agrega otra y deja la primera. Si alguien decidió algo mirando las 10:15, borrar esa hora vuelve incomprensible la decisión. Cambiarla en el lugar tiene el mismo problema, aunque se avise. La entrada nueva lleva la hora buena y el número de la que corrige."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un estudio de danza cambiaron una clave que se había filtrado. Prueban la vieja y ya no abre. Alguien anota: «Nadie la usó». ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mirar los registros, y decir hasta dónde llegan",
+        "Probarla otra vez mañana, por si vuelve a abrir",
+        "Nada: si no abre, nadie pudo usarla"
+      ],
+      "correcta": 0,
+      "explicacion": "Mirar los registros. La prueba dice cómo está la clave ahora, no qué pasó antes de cambiarla. La tercera opción mezcla las dos cosas, y es el error más común. Repetir la prueba mañana contesta la misma pregunta otra vez. Hoy pasa algo parecido: lo que hay ahora en una base no siempre es lo que dejó el agente."
+    }
+  ]
+}

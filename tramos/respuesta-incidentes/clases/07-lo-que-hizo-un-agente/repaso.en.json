@@ -1,0 +1,32 @@
+{
+  "original": "67add6b0d909",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. In a plant nursery, a program sends a customer someone else's invoice every five minutes. Celia wants to copy everything that is happening first. What is done?",
+      "opciones": [
+        "Copy first: without evidence it can't be explained",
+        "Stop it first, and note whatever is lost",
+        "Switch the computer off, which surely stops it"
+      ],
+      "explicacion": "Stop it first. The damage goes on, and an invoice that has already arrived doesn't come back. Copying first is valid when the damage has ended or can be repaired. Switching off stops it too, but it takes away everything that was in memory, and something smaller is enough. Today you are going to stop an agent, and there too it matters what each measure keeps."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In the list of what was done during an incident, Ulises noted that a table was changed at 10:15. Later Ulises sees in the log that it was at 10:05. How is it fixed?",
+      "opciones": [
+        "Change the time in that entry and tell the rest",
+        "Delete that entry and write it again, correctly",
+        "Add another entry that says which one it corrects"
+      ],
+      "explicacion": "Add another and leave the first. If someone decided something looking at the 10:15, erasing that time makes the decision impossible to understand. Changing it in place has the same problem, even if people are told. The new entry has the right time and the number of the one it corrects."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a dance studio they changed a key that had leaked. They try the old one and it no longer opens. Someone notes: “Nobody used it”. What is missing?",
+      "opciones": [
+        "Looking at the logs, and saying how far they reach",
+        "Trying it again tomorrow, in case it opens again",
+        "Nothing: if it doesn't open, nobody could use it"
+      ],
+      "explicacion": "Looking at the logs. The test says how the key is now, not what happened before it was changed. The third option mixes the two things, and it is the most common mistake. Repeating the test tomorrow answers the same question again. Something similar happens today: what is in a database now isn't always what the agent left."
+    }
+  }
+}

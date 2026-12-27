@@ -1,0 +1,76 @@
+{
+  "original": "0bc50914f0fb",
+  "titulo": "What an agent did: reconstruct, stop and undo",
+  "saber_antes": [
+    "Open a terminal, go into a folder and run a Python program that is already written.",
+    "Make a simple query in an SQLite database. The statements for changing, deleting and copying rows are explained here, with examples.",
+    "You don't need to have done another class of this stage or to know how an agent works inside. What an agent is, what pausing does and how the incident log is written are explained here."
+  ],
+  "entender": [
+    "Why an agent's final message isn't enough to know what it did, and what the log and the database add.",
+    "Why going back to the earlier copy can erase a person's work.",
+    "Why an agent can repeat the damage after the database is repaired, and what a rehearsal proves and doesn't prove."
+  ],
+  "construir": {
+    "que": "The reconstruction of a 30-step run, a schedule repaired without losing what a person corrected, two notes set aside from the agent's memory and the incident log of it all.",
+    "comprobar": "A script compares the final schedule, checks that the person's change is still there and runs the agent again. Put one of the notes you set aside back and resume it: it has to repeat the damage. If you can't say why, you still have to understand that note."
+  },
+  "objetivos": [
+    "Classify each step of an agent as rejected, failed or executed, with the log and the database, and mark the ones that are repeated.",
+    "Copy, before restarting an agent, what a restart takes away, and show that the copy didn't change.",
+    "Decide for each effect whether it is left, reverted, compensated or has no way back.",
+    "Revert a change with a statement that doesn't touch what a person corrected afterwards.",
+    "Set aside from the memory what came from an outside text, with its origin, and check it in a rehearsal."
+  ],
+  "bibliografia": {
+    "cosai-incidentes": {
+      "para_que": "§§3.3.3 and 3.3.3.1, on pages 15 to 18. What is kept from an AI system and why it can't be produced again. It is read in part 1 of the practice."
+    },
+    "owasp-agentes": {
+      "para_que": "“Memory Write and Read Path”. The “Recover” row asks for keeping what is in quarantine and taking it out of every search. Also part 1."
+    },
+    "nist-incidentes": {
+      "para_que": "RS.MI and RC.RP, on pages 32 to 34. To see containing, eradicating and recovering as different outcomes in any incident, also without an agent."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The party venue (8 min)",
+      "texto": "Fictional case. At a party venue, an AI agent handles the bookings. Last night it finished with this message: “I rearranged 9 bookings, all in order”. This morning there are two parties at the same time, and three families received an email with another date. Nora has already corrected two bookings by hand. Dalmiro wants to go back to yesterday's copy, which is complete. The agent starts another task in an hour. What would you do first? How would you know what the agent did? Would you go back to yesterday's copy? What would you do about the emails? Answer without looking anything up and explain why. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (6 min)"
+    },
+    "lectura": {
+      "titulo": "What it said, what it requested and what was left (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What really happened? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Undoing without trampling on anyone (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Does it go back? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Setting aside what would make it come back (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What stays in the memory? (5 min)"
+    },
+    "practica": {
+      "titulo": "Thirty steps and a message (175 min)"
+    },
+    "error": {
+      "titulo": "The summary for Marta (20 min)",
+      "pista": "When a statement says that something was resolved or checked, look for the SQL statement or the step that did it. Ask yourself what would have happened if someone else had touched it, and which effects aren't in the schedule."
+    },
+    "final": {
+      "titulo": "New cases (23 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (18 min)"
+    }
+  }
+}

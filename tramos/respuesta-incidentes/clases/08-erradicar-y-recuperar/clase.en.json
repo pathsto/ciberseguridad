@@ -1,0 +1,97 @@
+{
+  "original": "22d14939f796",
+  "titulo": "Eradicate and recover: return without leaving a route open",
+  "saber_antes": [
+    "Open a terminal, go into a folder and run a Python program that is already written.",
+    "Know what an account, a permission, an SSH key and a scheduled task are on a Linux machine.",
+    "You don't need to have done another class of this stage. The timeline and the list of credentials come already solved, and how an incident log is written is explained here."
+  ],
+  "entender": [
+    "Why removing everything the intruder left may not be enough to stop them coming back.",
+    "Why you decide between cleaning and reinstalling by what they could do, and not by what was found.",
+    "Why a backup that passes the database check may have altered data."
+  ],
+  "construir": {
+    "que": "The repaired configuration of a machine, a database restored with the legitimate operations loaded again, and the report used to decide whether to open.",
+    "comprobar": "A script tries five routes back on your folder, checks that the legitimate changes are still there and compares the rows and totals of your database. Put back the key they got in with and run it: it has to say they can come back, even though nothing they left remains."
+  },
+  "objetivos": [
+    "Separate, line by line, the changes a job explains from the ones nobody explains.",
+    "Close the entry point, as well as removing what was left behind, and check that none of the routes tried allows a return.",
+    "Decide between cleaning and reinstalling according to what permissions the intruder had and what couldn't be reviewed.",
+    "Find the first altered record, restore the backup before it and load only what is legitimate again.",
+    "Write what has to be true to open, which signal forces you to go back and until when it is watched."
+  ],
+  "bibliografia": {
+    "debian-comprometida-es": {
+      "para_que": "The Spanish edition of §14.7.4: when to reinstall and from which backups not to. In English, read the edition listed under further reading; it is part 1 of the practice."
+    },
+    "nist-incidentes": {
+      "para_que": "RS.MI-02 and RC.RP-03 to RC.RP-06, on pages 33 and 34. What is eliminated, what is checked before restoring and before opening, and when it is over. Also part 1."
+    },
+    "nist-recuperar": {
+      "para_que": "§2.3.4, on pages 10 and 11. What it is best to know before starting to recover. Also part 1."
+    },
+    "sqlite-pragma": {
+      "para_que": "“integrity_check”. The list of what the check looks at: no point is about whether a value is true."
+    },
+    "diff-man": {
+      "para_que": "The options -r, -q, -u and -N, used to compare the two trees."
+    },
+    "sshd-man": {
+      "para_que": "“AUTHORIZED_KEYS FILE FORMAT”. Which part of each line is the key and which is the comment."
+    },
+    "cron-man": {
+      "para_que": "The part about /etc/cron.d. Why a file there is enough for something to run by itself."
+    },
+    "sudoers-man": {
+      "para_que": "“PASSWD and NOPASSWD”. How to read a rule that doesn't ask for a password."
+    },
+    "debian-comprometida-en": {
+      "para_que": "The English edition of the same chapter, with the parts the Spanish edition didn't translate. It is the one read in part 1 in English."
+    },
+    "google-recuperar": {
+      "para_que": "“Will your recovery reintroduce attack vectors?”. How a rushed recovery brings back what had been removed, in large systems."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The hairdresser's opens again (8 min)",
+      "texto": "Fictional case. At a hairdresser's, someone got into the appointments computer four days ago. A program nobody had put there was found and deleted. Last night's backup opens fine. Noemí says: “We restore last night's and open tomorrow”. Two clients report that their appointments are listed at another time. Can it open tomorrow? What would you want to know first? Would you use last night's backup? What would you do with the appointments made in these days? Answer without looking anything up and explain why. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (6 min)"
+    },
+    "lectura": {
+      "titulo": "What was left behind, and how they got in (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Is it closed? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Clean or reinstall? (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "What can be stated? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Which backup, and when to open (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Is this backup any use? (5 min)"
+    },
+    "practica": {
+      "titulo": "Open the shop again (205 min)"
+    },
+    "error": {
+      "titulo": "The report for opening (20 min)",
+      "pista": "For each statement, separate what the output shows today from what it promises, what it assumes and what it counts. What is missing appears in no output: you have to look for it in a list."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (18 min)"
+    }
+  }
+}

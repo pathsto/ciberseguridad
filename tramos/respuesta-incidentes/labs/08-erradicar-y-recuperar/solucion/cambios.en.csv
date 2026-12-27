@@ -1,0 +1,14 @@
+file,what_changed,job,why
+/etc/tienda.conf,The notices also go to omar,T-31,It is what the job says
+/usr/local/bin/respaldo.sh,Keeps seven days instead of five,T-33,It is what the job says
+/usr/local/bin/respaldo.sh,A line adds a key to root,nobody,T-33 is about the days. It says nothing about keys
+/usr/local/bin/reporte-semanal.sh,New file,T-34,The report program
+/etc/cron.d/reporte-semanal,New file,T-34,The Monday task that runs it
+/home/lucia/.ssh/authorized_keys,Key ending in 7Q2M,T-36,The job says how it ends
+/home/lucia/.ssh/authorized_keys,Key ending in K9XD,nobody,It says lucia@notebook and it isn't the one from that laptop
+/etc/cron.d/aviso-viejo,It was deleted,T-38,It is what the job says
+/etc/sudoers.d/tienda,Lucía can reload the shop,T-39,It is what the job says
+/etc/sudoers.d/tienda,Lucía can do everything without a password,nobody,T-39 is about reloading and nothing else
+/etc/cron.d/sincronizar,New file,nobody,It runs a program as root every half hour
+/usr/local/lib/sincronizar.sh,New file,nobody,It is the program that task runs
+/root/.ssh/authorized_keys,The key K9XD three times,nobody,One per night: respaldo.sh adds it

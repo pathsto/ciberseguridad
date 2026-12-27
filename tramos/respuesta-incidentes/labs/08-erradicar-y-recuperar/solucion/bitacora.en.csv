@@ -1,0 +1,6 @@
+numero,hora_hecho,hora_anotado,quien,tipo,que,motivo,evidencia,corrige
+1,2027-08-18T13:00:00Z,2027-08-18T13:02:00Z,marta,decision,Reinstall tienda instead of cleaning it,"They got in as root and there are parts nobody looked at, such as the system programs",linea-de-tiempo.csv and alcance.txt,
+2,2027-08-18T14:10:00Z,2027-08-18T14:12:00Z,ivan,accion,Take the W3PN key out of what will go onto the new machine,It is the key they got in with and nobody at the radio uses it,equipo.py regresos reparado: all five say no,
+3,2027-08-18T16:30:00Z,2027-08-18T16:31:00Z,ivan,decision,Restore from copia-14,It is the last backup without altered data and it is from before the entry,base.py ver and copias.csv,
+4,2027-08-18T17:15:00Z,2027-08-18T17:16:00Z,ivan,accion,Load nine operations into the new database,They are confirmed and weren't in copia-14,decisiones.csv,
+5,2027-08-18T17:20:00Z,2027-08-18T17:22:00Z,ivan,pregunta,Did sale 107 happen?,It has no recorded payment and that day's till wasn't counted,confirmaciones.csv,
