@@ -1,0 +1,32 @@
+{
+  "original": "39cac172458e",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a florist’s, an agent finishes a task and writes: “Done, I sent the notice to deliveries”. In the log of the program that carries out its requests it says, for that notice: `permitido: false` (allowed: false). There’s no other attempt. What do you conclude?",
+      "opciones": [
+        "That the notice went out and the log got the permission wrong",
+        "That the notice didn’t go out, whatever the message says",
+        "That the agent has to be asked which of the two is right"
+      ],
+      "explicacion": "It didn’t go out. As in class 10 of Agent design and verification, the model writes the final message and can tell you something that didn’t happen; the log is written by the program that carries things out. The most likely mistake is the third: the agent would answer again with what it already believed. Today you’re going to count in the log, not in what the agent says."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a library, a program asks another system to block a library card. Five seconds go by, no answer arrives and the program stops waiting. What is known about the block?",
+      "opciones": [
+        "That it wasn’t done, because there was no answer",
+        "That it was done, because the request went out",
+        "That it isn’t known, and you have to look in the other system"
+      ],
+      "explicacion": "It isn’t known. As in class 8 of Agent design and verification, a timeout tells you that the program stopped waiting, not what happened on the other side. The most likely mistake is the first, and it leads to requesting it again. Today something similar will come up: an action that started and whose end nobody confirmed."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. At a hotel, Marta leaves a note for whoever carries on with the shift: “There was a problem with an account. It’s nearly sorted. Call me if anything comes up”. What’s the best way of knowing whether the note works?",
+      "opciones": [
+        "Answering from it alone what’s known, what’s missing and what comes first",
+        "Checking that it’s short and has no technical words in it",
+        "Asking Marta whether she thinks it turned out complete"
+      ],
+      "explicacion": "Trying to answer from the note alone. As in class 14 of Detection and security operations, a note can seem complete to the person who wrote it and be no use to the one who receives it. That’s the most likely mistake, the third: Marta knows what’s missing and doesn’t notice that she didn’t write it. Today you’re going to leave a note about what was left behind by three agents."
+    }
+  }
+}
