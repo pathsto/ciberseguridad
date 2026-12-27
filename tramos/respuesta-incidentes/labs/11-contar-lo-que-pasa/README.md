@@ -42,7 +42,7 @@ no sabemos: Todavía no sabemos quién fue.
 
 - **Un renglón por dato,** con su nombre, dos puntos y el texto. Si lo cortás en dos renglones, cuentan como uno. Entran 40 palabras.
 - **Una frase termina** en un punto, un signo de pregunta o uno de exclamación. La cita va antes o justo después.
-- **Para decir que algo no se sabe** valen «todavía no sabemos», «no se sabe», «falta saber», «nadie sabe» y «no está confirmado». En `no sabemos` también vale citar una pregunta de la bitácora.
+- **Para decir que algo no se sabe** valen «todavía no sabemos», «no se sabe», «falta saber», «nadie sabe», «no está claro» y «no está confirmado». En `no sabemos` también vale citar una pregunta de la bitácora.
 - **`canal`** lleva solo nombres de `trabajo/canales.txt`.
 - **Las horas** van en la hora de la radio, UTC−3. En `proximo` también vale la de la bitácora si escribís `UTC`.
 

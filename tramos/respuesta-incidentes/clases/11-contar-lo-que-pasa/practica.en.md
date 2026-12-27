@@ -1,5 +1,5 @@
 ---
-original: 820eec4656cb
+original: 61d40d72b577
 ---
 # Nine updates (175 min)
 
@@ -140,7 +140,7 @@ This is another fictional case, at a skating rink.
    ```
 
    (`pista` means rink.)
-2. Before touching it, find its four problems on paper: an assumed cause, a promised return time, a reassuring sentence without evidence and something that is **missing**. Next to the first three, write what the log says about it.
+2. Before touching it, find its four problems on paper: an assumed cause, a promised return time, a reassuring sentence without evidence and one of the five lines that is **missing**, although the log already had it decided. Next to the first three, write what the log says about it.
 3. Write it again in `trabajo/reparado.txt` (repaired), with the same five lines. It goes in local time, which is also UTC−3.
 4. **Predict** and check:
 
@@ -155,7 +155,7 @@ This is another fictional case, at a skating rink.
 
 On paper and with **no help**. Fictional case.
 
-A boat storage looks after 40 motorboats. The gate is opened from an app, and that app is also used to send messages to the owners. Zulma runs it and Beto looks after the systems. The place is in UTC−3. At 14:00 UTC, Zulma sent this through the app:
+A boat storage looks after 40 motorboats. The gate is opened from an app, and that app is also used to send messages to the owners. Their phone numbers are also on a paper sheet. Zulma runs it and Beto looks after the systems. The place is in UTC−3. At 14:00 UTC, Zulma sent this through the app:
 
 > “There was a minor fault. The gate was not affected. Everything is back to normal today.”
 

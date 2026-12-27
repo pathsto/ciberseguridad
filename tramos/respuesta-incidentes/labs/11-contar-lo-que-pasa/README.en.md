@@ -1,5 +1,5 @@
 ---
-original: 47371d57107b
+original: e123ac854edf
 ---
 # Nine updates and one to repair
 
@@ -45,7 +45,7 @@ unknown: We do not know yet who it was.
 
 - **One line per item,** with its name, a colon and the text. If you split it over two lines, they count as one. 40 words fit.
 - **A sentence ends** in a full stop, a question mark or an exclamation mark. The citation goes before it or right after it.
-- **To say that something isn't known**, “we do not know yet”, “it is not known”, “unknown”, “nobody knows” and “it is not confirmed” are all fine. In `unknown` you can also cite a question from the log.
+- **To say that something isn't known**, “we do not know yet”, “it is not known”, “unknown”, “nobody knows”, “it is unclear” and “it is not confirmed” are all fine. In `unknown` you can also cite a question from the log.
 - **`channel`** takes only names from `trabajo/canales.txt`.
 - **Times** go in the radio's time, UTC−3. In `next`, the log's time is also fine if you write `UTC`.
 

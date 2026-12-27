@@ -124,7 +124,7 @@ proximo: Mañana, 15 de octubre, a las 9:00 [40].
 1. **La causa supuesta:** «Por una falla en la actualización que instaló nuestro proveedor». La 6 lo pregunta. Además le echa la culpa a alguien.
 2. **La hora prometida:** «A las 18:00 va a estar todo listo». Sale de la 8, que son las 21:00 UTC, y también es una pregunta: falta probar la copia.
 3. **La que tranquiliza:** «Tus datos están a salvo». La 7 pregunta justo eso.
-4. **Lo que falta:** qué tiene que hacer quien llega hoy con su entrada. Está en la 5 y en la 9.
+4. **Lo que falta:** qué tiene que hacer quien llega hoy con su entrada. Está en la 5 y en la 9. Tampoco dice qué no se sabe, y conviene agregarlo: sale de las tres preguntas que el aviso dio por contestadas.
 
 «Los turnos de hoy se hacen» y «Volvemos a informar a las 16:00» están bien, y se quedan.
 

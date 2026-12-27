@@ -17,11 +17,14 @@ CANALES = {"correo": r"correo|mail", "chat": r"chat", "telefono": r"telefono|pho
 PUBLICOS = {"aire", "pagina", "puerta"}
 # Decir que algo no se sabe, con las formas más comunes.
 NO_SE_SABE = (r"\bno (lo )?(sabemos|se sabe)\b|\bnadie (lo )?sabe\b|\bsin saber(se)?\b|\bfalta(n)? saber\b|\bdesconocemos\b"
-              r"|\bno (esta|hay|tenemos) (confirma\w+|certeza)\b|\bsin confirmar\b|\b(not( yet)?|isn't) confirmed\b|\bcan(no|')t confirm\b"
+              r"|\bse desconoce\b|\bno se conoce\b|\bno (esta|hay|tenemos) (confirma\w+|certeza|claro)\b|\bno (pudimos|podemos) confirmar\b|\bsin confirmar\b|\b(not|isn't|haven't|hasn't)( yet)?( been)? confirmed\b|\bunclear\b|\bcan(no|')t confirm\b"
               r"|\bwe (still )?(do not|don't)( yet)?( know)|\bnot( yet)? known\b|\bisn't known\b|\bunknown\b|\b(nobody|no one) knows\b")
-CORRIGE = (r"dij|deci|aviso|inform|escrib|anterior|publicamos|cierto|falso|equivoc|\bmal\b|correg|rectific"
-           r"|\bsaid\b|\btold\b|\bwrote\b|update|notice|earlier|wrong|mistake|correct|\btrue\b")
+CORRIGE = (r"dij|deci|aviso|informamos|informaron|informado|anunciamos|escrib|anterior|publicamos|cierto|falso|equivoc|\bmal\b|correg|rectific"
+           r"|\bsaid\b|\btold\b|\bwrote\b|\binformed\b|\breported\b|\bannounced\b|\bupdates?\b|notice|earlier|wrong|mistake|correct|\btrue\b")
 CALMA = r"tranquil|a salvo|seguros?\b|bajo control|garantiz|no hay peligro|100 ?%|\bsafe\b|\bsecure\b|under control|guarantee|no danger|don't worry|do not worry"
+# Una fecha no es una hora: «14 de octubre», «14/10», «el 14», «viernes 15», «October 14».
+FECHA = (r"\b(\d{4}-)?\d{1,2}[/-]\d{1,2}([/-]\d{2,4})?\b|\b\d{1,2}(st|nd|rd|th)\b|\b\d{1,2}(st|nd|rd|th)?( de| of)? (octubre|october)\b|\boctober \d{1,2}(st|nd|rd|th)?\b"
+         r"|\b(el|del|jueves|viernes|thursday|friday),? 1[45]\b(?![:.]\d| ?(h|hs|horas|am|pm|a\.m|p\.m)\b)")
 VAGO = r"\bpronto\b|en breve|enseguida|a la brevedad|en un rato|cuanto antes|\bsoon\b|shortly|as soon as possible"
 # Lo que le permitiría a cualquiera probar la misma entrada, que sigue abierta en los momentos 1 y 2.
 DETALLE = r"operador ?2|fonoteca"
@@ -68,15 +71,17 @@ def revisar_proximo(i, donde, texto, esperada, otro_dia):
     """La hora del próximo aviso, en la hora de la radio. También vale en UTC, si lo dice."""
     utc = comun.hora(esperada)
     minutos = utc.hour * 60 + utc.minute
-    limpio, escritas = simple(texto), horas_escritas(comun.sin_citas(texto))
-    if minutos - 180 not in escritas and not (minutos in escritas and "utc" in limpio):
+    limpio = simple(comun.sin_citas(texto))
+    escritas = horas_escritas(re.sub(FECHA, " ", limpio))
+    en_utc = re.search(r"\butc\b(?! ?([-−–]|menos|minus) ?(0?3|tres|three)\b)", limpio)
+    if not (minutos in escritas if en_utc else minutos - 180 in escritas):
         if minutos in escritas:
             i.falla(f"{donde}: esa hora está en UTC, como en la bitácora. Pasala a la hora de la radio: son tres horas menos",
                     f"{donde}: that time is in UTC, as in the log. Convert it to the radio's time: three hours earlier")
         else:
             i.falla(f"{donde}: no encuentro la hora del próximo aviso que decidieron en la bitácora, pasada a la hora de la radio",
                     f"{donde}: I can't find the time of the next update decided in the log, converted to the radio's time")
-    elif otro_dia and not re.search(r"manana|viernes|\b15\b|tomorrow|friday", limpio):
+    elif otro_dia and not re.search(r"(?<!\bla )manana|manana siguiente|viernes|\b15(th)?\b(?!:)|tomorrow|friday", limpio):
         i.falla(f"{donde}: falta decir de qué día es esa hora", f"{donde}: it has to say which day that time is on")
 
 
@@ -128,7 +133,7 @@ def revisar_aviso(i, grupo, renglones, entradas, todas, esperada, otro_dia=False
         if clave == "canal" or not renglon:
             continue
         donde = f"[{nombre(grupo)}] {nombre(clave)}"
-        cuantas = len(re.findall(r"\w[\w'’]*", comun.sin_citas(renglon)))
+        cuantas = len(re.findall(r"\d+[:.]\d+|\w[\w'’]*", comun.sin_citas(renglon)))
         if cuantas > PALABRAS:
             i.falla(f"{donde}: tiene {cuantas} palabras y entran {PALABRAS}", f"{donde}: it has {cuantas} words and {PALABRAS} fit")
         partes = comun.frases(renglon)
@@ -156,7 +161,7 @@ def revisar_aviso(i, grupo, renglones, entradas, todas, esperada, otro_dia=False
         donde = f"[{nombre(grupo)}] {nombre('corrige')}"
         if corregir not in comun.citas(renglones["corrige"]):
             i.falla(f"{donde}: falta citar la entrada que desmiente el aviso anterior", f"{donde}: it has to cite the entry that contradicts the earlier update")
-        if not re.search(CORRIGE, simple(renglones["corrige"])):
+        if 16 not in comun.citas(renglones["corrige"]) and not re.search(CORRIGE, simple(renglones["corrige"])):
             i.falla(f"{donde}: decí también qué se había dicho antes", f"{donde}: say also what had been said before")
 
 

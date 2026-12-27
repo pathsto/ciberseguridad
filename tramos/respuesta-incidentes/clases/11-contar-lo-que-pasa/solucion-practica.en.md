@@ -1,5 +1,5 @@
 ---
-original: 933f85850d30
+original: 86d20a46ab1e
 ---
 # Solution: nine updates
 
@@ -127,7 +127,7 @@ next: Tomorrow, 15 October, at 9:00 [40].
 1. **The assumed cause:** “Because of a fault in the update our supplier installed”. Entry 6 asks about it. It also blames someone.
 2. **The promised time:** “Everything will be ready at 18:00”. It comes from entry 8, which is 21:00 UTC, and that is a question too: the backup still has to be tested.
 3. **The reassuring one:** “Your data is safe”. Entry 7 asks exactly that.
-4. **What is missing:** what someone arriving today with a ticket has to do. It is in entries 5 and 9.
+4. **What is missing:** what someone arriving today with a ticket has to do. It is in entries 5 and 9. It doesn't say what isn't known either, and that is worth adding: it comes from the three questions the update treated as answered.
 
 “Today's sessions go ahead” and “We will post again at 16:00” are fine, and they stay.
 

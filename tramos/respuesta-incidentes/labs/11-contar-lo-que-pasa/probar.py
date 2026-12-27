@@ -238,8 +238,49 @@ MALAS = [
     (2, "usuarios", "corrige", "Antes dijimos que no había datos afectados [16].", "desmiente"),
     (2, "usuarios", "no sabemos", "Si copiaron tus datos [11].", "ya tiene respuesta en la 20"),
     (2, "usuarios", "pasa", "Entraron en `fonoteca` también [13].", "esa entrada sigue abierta"),
+    (2, "usuarios", "corrige", "Actualizamos la información sobre el alcance del evento [20].", "qué se había dicho antes"),
+    (1, "usuarios", "proximo", "A las 10:30 UTC [15].", "no encuentro la hora"),
+    (2, "usuarios", "proximo", "Hoy, 14 de octubre, a las 17:00 [28].", "está en UTC"),
+    (2, "usuarios", "proximo", "Jueves 14, 17:00 [28].", "está en UTC"),
+    (2, "usuarios", "proximo", "14-10, 17:00 [28].", "está en UTC"),
     (3, "usuarios", "proximo", "A las 9:00 [40].", "de qué día"),
+    (3, "usuarios", "proximo", "A las 9 de la mañana [40].", "de qué día"),
     (3, "usuarios", "canal", "chat", "no les llega a los grupos"),
+]
+MALAS_EN = [
+    (2, "users", "corrects", "We updated the information about the scope of the event [20].", "what had been said before"),
+    (2, "users", "next", "Today, 14 October, at 17:00 [28].", "is in UTC"),
+    (2, "users", "next", "Thursday the 14th, 17:00 [28].", "is in UTC"),
+    (2, "users", "next", "At 14:00 UTC [28].", "can't find the time"),
+    (3, "users", "next", "At 9 in the morning [40].", "which day"),
+]
+# Pasan: otras maneras de decir lo mismo.
+VALIDAS = [
+    (2, "usuarios", "corrige", "Retiramos la frase «No hay datos afectados» [16]: descargaron la lista de los 63 grupos [20]."),
+    (2, "usuarios", "corrige", "A la mañana les contamos que no había datos afectados [16]. No fue así: copiaron la lista [20]."),
+    (2, "usuarios", "corrige", "Habíamos informado otra cosa: copiaron la lista [20]."),
+    (1, "usuarios", "no sabemos", "Se desconoce si copiaron los datos."),
+    (1, "usuarios", "no sabemos", "Todavía no está claro si copiaron los datos."),
+    (1, "usuarios", "no sabemos", "Aún no se conoce el alcance."),
+    (1, "usuarios", "no sabemos", "Todavía no pudimos confirmar si copiaron los datos."),
+    (1, "equipo", "pasa", " ".join(["palabra"] * 39) + " 9:14 [4]."),
+    (1, "usuarios", "proximo", "10:30 (13:30 UTC) [15]."),
+    (1, "usuarios", "proximo", "10:30, hora de la radio (UTC−3) [15]."),
+    (1, "usuarios", "proximo", "10:30, hora de la radio (UTC menos 3) [15]."),
+    (2, "usuarios", "proximo", "Hoy, 14 de octubre, a las 14:00 [28]."),
+    (2, "usuarios", "proximo", "El jueves 14 a las 14 [28]."),
+    (3, "usuarios", "proximo", "El viernes 15 a las 9 [40]."),
+    (3, "usuarios", "proximo", "Viernes, 9 [40]."),
+    (3, "usuarios", "proximo", "Mañana a la mañana, a las 9 [40]."),
+]
+VALIDAS_EN = [
+    (2, "users", "corrects", "This morning we announced that no data was affected [16]. In fact, the list was copied [20]."),
+    (2, "users", "corrects", "We reported at 9:30 that no data was affected [16]. The list was copied [20]."),
+    (1, "users", "unknown", "It is still unclear whether data was copied."),
+    (1, "users", "unknown", "We haven't confirmed whether data was copied."),
+    (1, "users", "unknown", "It has not been confirmed whether data was copied."),
+    (2, "users", "next", "Today, October 14, at 2 pm [28]."),
+    (3, "users", "next", "On the 15th at 9:00 [40]."),
 ]
 # Pasan, con una pregunta.
 PREGUNTAS = [
@@ -281,11 +322,23 @@ correr("radio.py", "preparar", codigo=1, dice=["Ya existe"])
 correr("radio.py", "momento", "4", codigo=1)
 correr("radio.py", "momento", "1")
 correr("radio.py", "momento", "2", codigo=1, dice=["Antes terminá"], no_dice=["[16]", "descargaron"])
-for casos, codigo, marca in ((MALAS, 1, "FALLA"), (PREGUNTAS, 0, "mirá")):
-    for n, grupo, clave, valor, dice in casos:
-        poner(f"avisos-{n}", con(soluciones["es"][n - 1], grupo, clave, valor))
-        salida = correr("revisar.py", str(n), codigo=codigo, dice=[marca, dice])
-        assert codigo == 0 or salida.count("FALLA") == 1, f"una sola falla en {valor}:\n{salida}"
+
+
+def probar_renglones(lengua, malas, validas, preguntas=()):
+    falla = "FALLA" if lengua == "es" else "FAIL"
+    for casos, codigo, marca in ((malas, 1, falla), (validas, 0, ""), (preguntas, 0, "mirá")):
+        for n, grupo, clave, valor, *dice in casos:
+            poner(f"avisos-{n}", con(soluciones[lengua][n - 1], grupo, clave, valor))
+            salida = correr("revisar.py", str(n), codigo=codigo, dice=[marca, *dice])
+            assert codigo == 0 or salida.count(falla) == 1, f"una sola falla en {valor}:\n{salida}"
+
+
+probar_renglones("es", MALAS, VALIDAS, PREGUNTAS)
+shutil.rmtree(trabajo)
+correr("radio.py", "preparar", "en")
+probar_renglones("en", MALAS_EN, VALIDAS_EN)
+shutil.rmtree(trabajo)
+correr("radio.py", "preparar")
 for n in (1, 2, 3):
     poner(f"avisos-{n}", soluciones["es"][n - 1])
 

@@ -136,7 +136,7 @@ Es otro caso ficticio, en una pista de patinaje.
    python3 radio.py pista
    ```
 
-2. Antes de tocarlo, encontrá en papel sus cuatro problemas: una causa supuesta, una hora de regreso prometida, una frase que tranquiliza sin evidencia y algo que **falta**. Al lado de los tres primeros, escribí qué dice la bitácora sobre eso.
+2. Antes de tocarlo, encontrá en papel sus cuatro problemas: una causa supuesta, una hora de regreso prometida, una frase que tranquiliza sin evidencia y un renglón de los cinco que **falta**, aunque la bitácora ya lo tenía decidido. Al lado de los tres primeros, escribí qué dice la bitácora sobre eso.
 3. Escribilo de nuevo en `trabajo/reparado.txt`, con los mismos cinco renglones. Va en la hora de ahí, que también es UTC−3.
 4. **Predecí** y comprobá:
 
@@ -151,7 +151,7 @@ Es otro caso ficticio, en una pista de patinaje.
 
 En papel y **sin ayuda**. Caso ficticio.
 
-Una guardería cuida 40 lanchas. El portón se abre desde una app, y por esa app se les manda mensajes a los dueños. Zulma dirige y Beto mantiene los sistemas. El lugar está en UTC−3. A las 14:00 UTC, Zulma mandó esto por la app:
+Una guardería cuida 40 lanchas. El portón se abre desde una app, y por esa app se les manda mensajes a los dueños. Sus teléfonos están también en una planilla de papel. Zulma dirige y Beto mantiene los sistemas. El lugar está en UTC−3. A las 14:00 UTC, Zulma mandó esto por la app:
 
 > «Hubo una falla menor. El portón no se vio afectado. Hoy vuelve todo a la normalidad.»
 
