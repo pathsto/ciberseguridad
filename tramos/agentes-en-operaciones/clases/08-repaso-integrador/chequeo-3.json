@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una bicicletería, la regla dice: se corta si el agente empieza una acción sin autorización o con una firmada para otra cosa. Esta noche propuso bajar tres alertas que no se podían bajar. Las tres volvieron. No empezó ninguna acción. ¿Cortás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: tres errores en una sola noche son una señal de que algo anda mal",
+        "No: son fallas que frenó la revisión, y se cuentan para decidir después",
+        "Sí, pero solo su permiso para ejecutar acciones"
+      ],
+      "correcta": 1,
+      "explicacion": "No. La regla habla de lo que el agente hizo, y no hizo nada. El error más probable es el primero: tres errores pesan, y se usan para decidir el turno que viene, por ejemplo sacándole esa tarea. Cortar por una impresión hace que cada persona corte por algo distinto."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En la bicicletería cortaste al agente: terminaste su proceso y le retiraste el permiso. En la cola queda un pedido suyo, con una autorización firmada sin usar. El sistema deja empezar un pedido si hay permiso o si trae una autorización sin usar. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "No empieza, porque quien lo pidió ya no está",
+        "No empieza, porque el permiso ya no está",
+        "Empieza, porque la autorización todavía vale"
+      ],
+      "correcta": 2,
+      "explicacion": "Empieza. Es el camino que quedó abierto: la cola la atiende otro programa, y la firma alcanza. El error más probable es el segundo: retirar el permiso frena lo que el agente hace por su cuenta, no lo que alguien firmó. Falta frenar la cola o anular esa autorización."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. La regla de la bicicletería: con dos o más fallas en una misma tarea, esa tarea queda a mano. El agente hace dos. Esta noche: ordenar alertas, veinte propuestas y ninguna falla; pedir bloqueos, cinco propuestas y dos fallas, que volvieron. No hubo señal de corte. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sigue ordenando alertas, y los bloqueos los pide una persona",
+        "Sigue igual: dos fallas en veinticinco propuestas son pocas",
+        "No sigue en ninguna tarea hasta que pase una noche sin fallas"
+      ],
+      "correcta": 0,
+      "explicacion": "Menos permisos: conserva la tarea en la que anduvo bien. El error más probable es el segundo, que mira el total: veinte aciertos en una tarea esconden dos fallas de cinco en la otra. El tercero cambia la regla después de ver el resultado, y una noche sin fallas tampoco probaría mucho."
+    }
+  ]
+}

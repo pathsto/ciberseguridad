@@ -1,0 +1,32 @@
+{
+  "original": "a549e0534bc5",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a bicycle shop, the rule says: the agent is stopped if it starts an action without authorization or with one signed for something else. Tonight it proposed lowering three alerts that couldn’t be lowered. All three went back. It started no action. Do you stop it?",
+      "opciones": [
+        "Yes: three mistakes in a single night are a signal that something is wrong",
+        "No: they’re faults the review caught, and they count for deciding later",
+        "Yes, but only its permission to carry out actions"
+      ],
+      "explicacion": "No. The rule is about what the agent did, and it did nothing. The most likely mistake is the first: three mistakes carry weight, and they’re used to decide the next shift, for example by taking that task away from it. Stopping on an impression makes each person stop it over something different."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At the bicycle shop you stopped the agent: you ended its process and withdrew its permission. One of its requests is left in the queue, with a signed, unused authorization. The system lets a request start if there’s permission or if it brings an unused authorization. What happens?",
+      "opciones": [
+        "It doesn’t start, because whoever asked for it is gone",
+        "It doesn’t start, because the permission is gone",
+        "It starts, because the authorization is still valid"
+      ],
+      "explicacion": "It starts. That’s the path left open: another program serves the queue, and the signature is enough. The most likely mistake is the second: withdrawing the permission stops what the agent does on its own, not what somebody signed. What’s missing is holding the queue or cancelling that authorization."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. The bicycle shop’s rule: with two or more faults in the same task, that task goes back to people. The agent does two. Tonight: ordering alerts, twenty proposals and no faults; asking for blocks, five proposals and two faults, which went back. There was no signal to stop. What applies?",
+      "opciones": [
+        "It keeps ordering alerts, and a person asks for the blocks",
+        "It continues the same: two faults in twenty-five proposals are few",
+        "It doesn’t continue in any task until a night goes by without faults"
+      ],
+      "explicacion": "Fewer permissions: it keeps the task it did well. The most likely mistake is the second, which looks at the total: twenty right answers in one task hide two faults out of five in the other. The third changes the rule after seeing the result, and a night without faults wouldn’t prove much either."
+    }
+  }
+}

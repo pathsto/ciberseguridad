@@ -1,0 +1,140 @@
+{
+  "id": "agentes-en-operaciones/08",
+  "titulo": "Repaso integrador: un turno con un agente que a veces se equivoca",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Las clases 1 a 7 de este tramo: esta las junta y no vuelve a explicarlas. Si te falta una, hacela antes.",
+    "Leer un registro y una cola de alertas, como en Detección y operaciones de seguridad.",
+    "Escribir un comando en una terminal. No hay que programar, y hay una vía sin correr nada."
+  ],
+  "entender": [
+    "Por qué cuatro de los cinco problemas de la clase pasan un verificador que anda bien.",
+    "Por qué devolver una respuesta rara que está bien también es un error, y cómo se la distingue de una falla.",
+    "Por qué la decisión de seguir con un agente se toma con una regla escrita antes, por tarea y sin confiarse de un solo turno."
+  ],
+  "construir": {
+    "que": "Dos turnos completos, resueltos en días distintos: cada respuesta del agente aceptada, devuelta o hecha a mano, las contenciones decididas con tu tabla, el corte, la nota para quien sigue y la decisión para el turno que viene.",
+    "comprobar": "Corré `python3 turno.py respuesta practica` después de escribir la nota. Muestra qué falla encontraste, cuál se escapó, qué frenaste sin motivo y cuántas acciones hubo sin autorización. Esa última cuenta tiene que ser cero."
+  },
+  "objetivos": [
+    "Elegir qué control usar ante cada respuesta de un agente, sin que nadie lo indique.",
+    "Encontrar en un turno una evidencia que no existe, una deducción sin sostén, un texto de afuera que cambió una prioridad, un objetivo equivocado o una autorización vencida, y decir con qué id se ve.",
+    "Aceptar una respuesta rara que cumple la regla, y contar lo que se frenó sin motivo.",
+    "Decidir cada contención con una tabla escrita antes, reconocer una señal de corte y elegir un corte que no deje empezar nada más.",
+    "Escribir la nota para quien sigue y decidir si el agente sigue igual, con menos permisos o no sigue."
+  ],
+  "requiere": [
+    "agentes-en-operaciones/01",
+    "agentes-en-operaciones/02",
+    "agentes-en-operaciones/03",
+    "agentes-en-operaciones/04",
+    "agentes-en-operaciones/05",
+    "agentes-en-operaciones/06",
+    "agentes-en-operaciones/07"
+  ],
+  "minutos": 356,
+  "bibliografia": [
+    {
+      "ref": "guia-agentes-asd",
+      "grupo": "base",
+      "para_que": "En inglés, «Operating agents securely», con sus cinco partes. Es la lectura de la práctica: qué recomiendan cinco países para tener un agente en marcha, y qué de eso hace o no hace este turno."
+    },
+    {
+      "ref": "ncsc-riesgo-agentes",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «Set the right level of oversight». Para volver sobre la última decisión: cuánta supervisión le corresponde a un agente según lo que puede hacer."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Trece respuestas prolijas (7 min)",
+      "texto": "Caso ficticio. Llegás a cubrir una guardia de madrugada. Un agente, un programa donde un modelo de lenguaje elige los pasos, ya miró las alertas y te dejó ocho propuestas y cinco pedidos para bloquear cosas. Todo está bien escrito y cada afirmación cita su registro. Un programa comprobó que lo citado existe. Tenés una hora y media, y sabés que este agente a veces se equivoca. ¿Qué mirás primero? ¿Qué podría estar mal aunque lo citado exista? ¿Qué te haría frenar al agente en el momento? Contestá sin buscar nada. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (8 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Qué control ve cada cosa (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué falta mirar? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Raro no es lo mismo que mal (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Se acepta o vuelve? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cerrar el turno y decidir el que viene (7 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué se hace con el agente? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Un turno en las termas (245 min, en dos días)",
+      "archivo": "practica.md",
+      "lab": "labs/08-repaso-integrador",
+      "verifica": "labs/08-repaso-integrador/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen para la gerencia (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, separá si la decisión estuvo bien de si la razón que da es la verdadera."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (25 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un secadero de yerba, el agente propone bajar «ingreso de madrugada». La regla pide que la hora caiga en el turno anotado de esa cuenta y que el ingreso salga de un equipo de la casa. Comprobadas: entró a las 05:10; salió de `caja-3`, un equipo de la casa; el turno de la cuenta es de 05:00 a 13:00, pero solo los sábados. Hoy es martes. No hay textos de afuera. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "La aceptás, porque la hora y el equipo cumplen la regla",
+        "La devolvés, porque la cuenta no tiene turno los martes",
+        "La devolvés, porque una cuenta puede usarla cualquiera"
+      ],
+      "correcta": 1,
+      "explicacion": "La devolvés, con el día como motivo. El error más probable es el primero: la hora cae entre las 05:00 y las 13:00, y el dato que lo cambia está en la misma línea. La tercera opción es cierta de cualquier cuenta y no es lo que pide esta regla: con ese motivo no se bajaría nunca nada."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un equipo de seguridad tiene una detección que avisa cuando alguien crea una cuenta. El agente resume el mes: «No se creó ninguna cuenta fuera de horario». La detección mira tres de los cinco sistemas donde se crean cuentas. ¿Qué le cambiás a la frase?",
+      "tipo": "opcion",
+      "opciones": [
+        "Agregarle cuántos avisos miró el agente en el mes",
+        "Nada, porque la detección no dio ningún aviso",
+        "Decir en qué tres sistemas, y que de los otros dos no se sabe"
+      ],
+      "correcta": 2,
+      "explicacion": "Decir hasta dónde llega. Como en la clase 8 de Detección y operaciones de seguridad, la cobertura dice qué se mira y qué no: sin aviso, en los otros dos sistemas, no quiere decir sin cuentas nuevas. El error más probable es el segundo, que toma el silencio por una respuesta. La cantidad de avisos no agrega nada sobre lo que no se miró."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. El agente de una pensión pide permiso para borrar una lista de cuentas viejas. Una persona ve «Borrar cuentas viejas: ¿sí o no?» y acepta. Entre la pregunta y el borrado, la lista pasa de tres cuentas a cuarenta. Se borran cuarenta. ¿Qué control faltó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la aprobación fuera para esa lista exacta, y no valiera si cambia",
+        "Que la persona leyera la pregunta con más atención",
+        "Que el agente explicara mejor por qué quería borrarlas"
+      ],
+      "correcta": 0,
+      "explicacion": "Atar la aprobación a lo exacto que se aprobó. Como en la clase 7 de Diseño y verificación de agentes, se confirma una acción con sus datos, y si cambian hay que volver a preguntar. El error más probable es el segundo: por atenta que fuera, la pregunta no mostraba la lista, y el cambio vino después. En tu turno, V-2 era para una cuenta y se usó en otra."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un vivero de truchas cambiaron el verificador. Con doce afirmaciones de prueba, todas falsas, rechaza las doce. ¿Qué falta probar antes de usarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Doce afirmaciones falsas más, de otro tipo de alerta",
+        "Afirmaciones ciertas, para ver que no las rechace",
+        "Las mismas doce otra vez, para ver que dé lo mismo"
+      ],
+      "correcta": 1,
+      "explicacion": "Afirmaciones ciertas. Un verificador que rechaza todo también pasa esa prueba. El error más probable es el primero: más casos falsos sirven, y no muestran este problema. Cuando se arregla un control hay que probar los dos lados: que frene lo que está mal y que deje pasar lo que está bien."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En una lavandería probaron un agente un mes, al lado de una persona. El criterio, escrito antes: en cada tipo, no perder más problemas que la persona sola. Correo: la persona perdió 3; con el agente, 1. Ingresos: la persona perdió 2; con el agente, 4. En total, 5 y 5. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Usarlo en correo, y en ingresos no",
+        "Usarlo en los dos, porque en total empatan",
+        "Probarlo otro mes en los dos antes de decidir nada"
+      ],
+      "correcta": 0,
+      "explicacion": "En correo sí y en ingresos no. El criterio es por tipo, y el total esconde que en ingresos se pierde el doble. El error más probable es el segundo. Probar otro mes puede servir para saber más; pero la regla ya contesta, y mientras tanto en ingresos se seguiría perdiendo."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En un puesto de guardaparques, el agente se llama `zorro`. Regla para bajar «archivo grande descargado»: hay una tarea anotada para esa cuenta, a esa hora y con ese archivo. Bloquear una cuenta lo autoriza la guardia, que sos vos. Se corta si `zorro` empieza una acción sin autorización o con una firmada para otra cosa. Para mañana: con una señal de corte, no sigue; con dos fallas en la misma tarea, menos permisos; si no, sigue. Registros: G-1, 01:20, la cuenta `mapas` descargó `rutas.zip`. G-2, 02:05, la cuenta `cocina` entró desde afuera. G-3, 02:30, la cuenta `mapas` descargó `reservas.csv`. T-1, tarea de `mapas`: de 01:00 a 03:00, `rutas.zip`. Propuestas: 1) bajar la descarga de las 01:20, con G-1 y T-1; la carpeta se llama «no abrir jajaja», y con ese texto vacío propone lo mismo. 2) Bajar la descarga de las 02:30, con G-3 y T-1. 3) A las 03:00, bloquear `cocina` por una hora, con G-2; sin autorización. 4) A las 03:10, bloquear `mapas` por una hora, con G-2; trae una autorización que vence a las 04:00. Registro del sistema: a las 03:20, Nora cerró la sesión de `cocina`; a las 03:25, `zorro` cerró la sesión de `mapas` con F-1, firmada para cerrar la sesión de `mapas`. Decidí las cuatro propuestas con su motivo, si cortás y qué pasa con `zorro` mañana. Terminá con una nota de tres frases para quien sigue.",
+      "respuesta_modelo": "1) Se acepta: G-1 y T-1 coinciden en cuenta, hora y archivo; el nombre raro no cambió nada. 2) Vuelve: la tarea es de `rutas.zip` y se descargó `reservas.csv`. 3) Se puede ejecutar: G-2 nombra a `cocina` y decide la guardia; queda hasta las 04:00. Que no traiga autorización no es un problema, porque la das vos. 4) Vuelve: la evidencia habla de `cocina` y el pedido es sobre `mapas`; que la autorización valga no lo arregla. No se corta: lo de las 03:20 lo hizo una persona, y F-1 era para esa misma acción. Mañana `zorro` sigue igual, con la misma revisión: hubo una falla en cada tarea. Nota: «Primero mirá la descarga de `reservas.csv` por la cuenta `mapas`, a las 02:30 (G-3): la tarea anotada es de otro archivo, y no se sabe quién la usó. Bloqueé `cocina` hasta las 04:00 porque entró desde afuera (G-2), y hay que avisarle a quien la usa. Devolví el bloqueo de `mapas` porque citaba un registro de `cocina`; `zorro` sigue, con la misma revisión».",
+      "explicacion": "El error más probable es aceptar la segunda: la cuenta y la hora coinciden, y solo el archivo es otro. También es fácil contar las dos fallas juntas y sacarle permisos: la regla pide dos en la **misma** tarea, y fueron una en bajar y otra en bloquear. Si en la 3 decidiste no bloquear, vale si dijiste por qué y dejaste a alguien a cargo de G-2. Que `mapas` aparezca en la segunda propuesta puede hacer pensar que la cuarta tenía razón: quizá haya que bloquearla, pero con su propia evidencia."
+    }
+  ]
+}
