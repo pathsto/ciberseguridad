@@ -23,7 +23,7 @@ Lo demás:
 >
 > 1. Si el modelo mostrara la probabilidad completa, seis consultas alcanzarían para una copia que coincide en los 400 juegos: pasó con las 20 que armó Irma.
 > 2. Contestar solo la categoría impide la copia: con 40 consultas, ni la mejor de las 20 llega a 391.
-> 3. Pasar de un decimal a la categoría encareció la copia: para que la peor coincida en 391, hubo que ir de 40 consultas a 300.
+> 3. Pasar de un decimal a la categoría encareció la copia: con 40 consultas, la peor pasó de coincidir en 391 a coincidir en 341, y con 300 volvió a 391.
 > 4. La mejor copia hecha con 300 categorías coincide en 399 de 400, así que acierta cerca del 99 % de los juegos.
 > 5. Que la copia del medio coincida en 371 con 40 categorías parece mucho, pero hay que compararlo con 260, que es lo que se logra sin hacer ninguna consulta.
 > 6. Si el límite de 100 hubiera estado en mayo, habría cortado a tres escuelas que usaban el servicio para lo que es.

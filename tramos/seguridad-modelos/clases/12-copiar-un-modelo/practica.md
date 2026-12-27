@@ -10,7 +10,7 @@ La práctica suma 135 minutos en cinco partes. Podés cortar al terminar cualqui
 
 ## 1. Dos lecturas (20 min)
 
-1. En español, en la [Guía 11, Ciberseguridad](https://aesia.digital.gob.es/storage/media/11-guia-ciberseguridad.pdf), de la AESIA, buscá en §4.4.1, página 39 del documento, la fila «No considerar la existencia de posibilidad de ataques de extracción». Leé también la definición de «Ataque Extracción», en la página 62.
+1. En español, en la [Guía 11, Ciberseguridad](https://aesia.digital.gob.es/storage/media/11-guia-ciberseguridad.pdf), de la AESIA, buscá en §4.4.1, página 39 del documento (40 del PDF), la fila «No considerar la existencia de posibilidad de ataques de extracción». Leé también la definición de «Ataque Extracción», en la página 62 (63 del PDF).
 2. En inglés, en [Stealing Machine Learning Models via Prediction APIs](https://arxiv.org/pdf/1609.02943), leé §7, «Extraction Countermeasures», hasta el final de «Rounding confidences». Son las páginas 14 y 15 del PDF. *Confidence* es la probabilidad que muestra el modelo; *class label*, la categoría, y *query*, cada consulta.
 3. Contestá con tus palabras y anotá en qué fuente lo encontraste:
    - ¿Qué dos cosas pide controlar la AESIA?

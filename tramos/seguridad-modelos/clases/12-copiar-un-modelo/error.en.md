@@ -1,5 +1,5 @@
 ---
-original: c946d96bd9b6
+original: b110200d0d77
 ---
 # The travelling box service
 
@@ -26,7 +26,7 @@ The rest:
 >
 > 1. If the model showed the full probability, six queries would be enough for a copy that agrees in all 400 games: it happened with the 20 Irma built.
 > 2. Answering only the category prevents the copy: with 40 queries, not even the best of the 20 reaches 391.
-> 3. Going from one decimal to the category made the copy more expensive: for the worst to agree in 391, it had to go from 40 queries to 300.
+> 3. Going from one decimal to the category made the copy more expensive: with 40 queries, the worst went from agreeing in 391 to agreeing in 341, and with 300 it was back at 391.
 > 4. The best copy made with 300 categories agrees in 399 of 400, so it is right in about 99% of the games.
 > 5. The middle copy agreeing in 371 with 40 categories seems a lot, but it has to be compared with 260, which is what you get without making any query.
 > 6. If the limit of 100 had been there in May, it would have cut off three schools that were using the service for what it is for.

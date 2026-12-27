@@ -26,7 +26,7 @@ El club saca el puntaje. La página contesta «frenar» o «girar», y nada más
 | 18 km/h | frenar | 16 y 18 |
 | 17 km/h | girar | 17 y 18 |
 
-Con seis consultas, la persona sabe cuándo frenar casi igual que el original. No sabe el puntaje de cada viento: eso la página ya no lo muestra. Para copiar la decisión no le hace falta.
+Con seis consultas, la persona sabe cuándo frenar casi igual que el original. No sabe el puntaje de cada viento: eso la página ya no lo muestra. Tampoco sabe la **escala**: un modelo con el doble de peso y el doble de base da otros puntajes y frena con el mismo viento. Para copiar la decisión no le hace falta.
 
 Esa es la idea de la clase: **dar menos detalle encarece la copia, no la impide**. Mientras la respuesta sirva para algo, enseña algo.
 

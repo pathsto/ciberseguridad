@@ -1,5 +1,5 @@
 ---
-original: c109162767c7
+original: 48f99623f6d8
 ---
 # With less detail, more questions
 
@@ -29,7 +29,7 @@ The club takes the score away. The page answers “brake” or “turn”, and n
 | 18 km/h | brake | 16 and 18 |
 | 17 km/h | turn | 17 and 18 |
 
-With six queries, the person knows when to brake almost as well as the original. They do not know the score for each wind: the page no longer shows that. To copy the decision, they do not need it.
+With six queries, the person knows when to brake almost as well as the original. They do not know the score for each wind: the page no longer shows that. They do not know the **scale** either: a model with twice the weight and twice the base gives other scores and brakes at the same wind. To copy the decision, they do not need it.
 
 That is the idea of the class: **giving less detail makes the copy more expensive, it does not prevent it**. As long as the answer is useful for something, it teaches something.
 

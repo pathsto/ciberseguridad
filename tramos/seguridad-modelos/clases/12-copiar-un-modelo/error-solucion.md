@@ -13,7 +13,7 @@ Las equivocadas son la **2**, la **4** y la **7**.
 ## Las correctas
 
 - **1** es correcta: la peor de las 20 coincide en 400 de 400. Habla de esos juegos y de esas copias.
-- **3** es correcta: la peor da 391 con 40 consultas y un decimal, y 391 con 300 y solo la categoría.
+- **3** es correcta: con 40 consultas, la peor da 391 con un decimal y 341 con la categoría; con 300 categorías da 391. No dice cuál es la cantidad justa: entre 40 y 300 nadie midió.
 - **5** es correcta: siempre «queda» coincide en 260. Lo que la copia aprendió se mide desde ahí.
 - **6** es correcta: 130, 180 y 410 pasan de 100, y Nélida confirmó para qué usaban el servicio.
 - **8** es correcta: nadie buscó copias de afuera. Hasta mayo el servicio mostraba un decimal, y tres cuentas, por lo menos, hicieron más de 40 consultas: era posible, y nada muestra que haya pasado.

@@ -1,5 +1,5 @@
 ---
-original: a47ff33c0371
+original: 56b78567f7f9
 ---
 # Six questions and a copy
 
@@ -13,7 +13,7 @@ The practice adds up to 135 minutes in five parts. You can stop at the end of an
 
 ## 1. Two readings (20 min)
 
-1. In Spanish, in [Guía 11, Ciberseguridad](https://aesia.digital.gob.es/storage/media/11-guia-ciberseguridad.pdf), by AESIA, the Spanish agency that supervises artificial intelligence, find in §4.4.1, page 39 of the document, the row “No considerar la existencia de posibilidad de ataques de extracción” (not considering that extraction attacks may happen). Read also the definition of “Ataque Extracción”, on page 62.
+1. In Spanish, in [Guía 11, Ciberseguridad](https://aesia.digital.gob.es/storage/media/11-guia-ciberseguridad.pdf), by AESIA, the Spanish agency that supervises artificial intelligence, find in §4.4.1, page 39 of the document (40 of the PDF), the row “No considerar la existencia de posibilidad de ataques de extracción” (not considering that extraction attacks may happen). Read also the definition of “Ataque Extracción”, on page 62 (63 of the PDF).
 2. In [Stealing Machine Learning Models via Prediction APIs](https://arxiv.org/pdf/1609.02943), read §7, “Extraction Countermeasures”, to the end of “Rounding confidences”. It is on pages 14 and 15 of the PDF. *Confidence* is the probability the model shows; *class label*, the category.
 3. Answer in your own words and write down in which source you found it:
    - Which two things does AESIA ask to control?

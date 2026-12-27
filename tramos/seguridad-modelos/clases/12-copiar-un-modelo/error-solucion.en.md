@@ -1,5 +1,5 @@
 ---
-original: d80ba0b9314c
+original: b5aa8ed25884
 ---
 # Solution: the travelling box service
 
@@ -16,7 +16,7 @@ The wrong ones are **2**, **4** and **7**.
 ## The correct ones
 
 - **1** is correct: the worst of the 20 agrees in 400 of 400. It is about those games and those copies.
-- **3** is correct: the worst gives 391 with 40 queries and one decimal, and 391 with 300 and only the category.
+- **3** is correct: with 40 queries, the worst gives 391 with one decimal and 341 with the category; with 300 categories it gives 391. It does not say what the exact amount is: nobody measured between 40 and 300.
 - **5** is correct: always “stays” agrees in 260. What the copy learned is measured from there.
 - **6** is correct: 130, 180 and 410 are over 100, and Nélida confirmed what they used the service for.
 - **8** is correct: nobody looked for copies outside. Until May the service showed one decimal, and at least three accounts made more than 40 queries: it was possible, and nothing shows that it happened.
