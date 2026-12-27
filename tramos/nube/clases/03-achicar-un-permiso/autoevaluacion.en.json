@@ -1,0 +1,55 @@
+{
+  "original": "625cf55d0023",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A community kitchen gives an agent the permissions `s3:Get*` and `s3:List*` on all its storage. It has to answer what is on the menu today, which is in `menu/`. They say: “It can't write, so it's limited to its task”. What is wrong?",
+      "opciones": [
+        "Nothing: without writing or deleting, it's limited to its task",
+        "It can read files its task doesn't mention",
+        "It can change the menu with some action that starts with `Get`"
+      ],
+      "explicacion": "It can read everything else: the medical records of the people who eat there, if they are stored there. The task limits two things, the action **and** the place, and here only the first was looked at. Not writing stops it from changing something, but not from showing it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. The task sheet for «carteles» (posters) says everything it does: it reads `diseños/` and saves in `listos/`. Today it can also delete in `listos/`, and in six months it hasn't used that. What do you do with that permission, and why?",
+      "opciones": [
+        "Remove it, because the task sheet doesn't ask for it",
+        "Leave it, because it may be needed once a year",
+        "Wait until there is a year of log to decide"
+      ],
+      "explicacion": "Remove it, because the task sheet describes the whole task and it doesn't delete. The zero isn't the reason: with the same zero, if the sheet said “in December it deletes the year's posters”, it would have to stay. More log doesn't answer the question the task sheet already answers."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. An architecture practice allows a program to read `planos/*` (plans). Next to it there is a folder `planos-reservados/` (confidential plans). Someone, in a hurry, leaves the rule as `planos*`. Which row of the table notices?",
+      "opciones": [
+        "Read `planos/casa-7.pdf`, allowed",
+        "Delete `planos/casa-7.pdf`, rejected",
+        "Read `planos-reservados/banco.pdf`, rejected"
+      ],
+      "explicacion": "The third: it's the neighbour that starts the same way, and it goes from rejected to allowed. The other two give the same before and after. Deleting looks like the most serious one, but the rule's action didn't change: how far it reaches did."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a historical archive, «respaldo» (backup) has a well-fitted policy: it saves and downloads copies in `respaldo/`. They add an agent that sorts those copies and, to avoid creating another identity, it uses the one of «respaldo». The table comes out fine. What problem remains?",
+      "opciones": [
+        "None: the policy is small and the table comes out fine",
+        "A row for the agent is missing in the table",
+        "The log doesn't let you know which of the two made each request"
+      ],
+      "explicacion": "The log notes the identity, and both use the same one. If a copy is missing, nobody knows who overwrote it. Nor can one be given less without taking it away from the other. One more row doesn't fix it, because the table tests the identity and not who uses it. It is the criterion from System security and identity 14: each with its own."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A policy uses `NotAction`, a field your evaluator doesn't know. In the row “read the salaries, rejected” it answers «no lo puedo evaluar» (I can't evaluate this). What do you write down?",
+      "opciones": [
+        "That it's rejected: it didn't say “allowed”",
+        "That this row was left unchecked",
+        "That the policy is badly written"
+      ],
+      "explicacion": "Unchecked. The evaluator says it doesn't know, and that isn't a “no”. The most likely mistake is to take it as a rejection: in the cloud, that request may be allowed. The policy needn't be wrong either: the field exists and the evaluator is for studying. It remains to test it with another tool, or to write the rule with actions by name."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, no help. A music school has the bucket `escuela-musica`. The program «partituras» (sheet music) can do anything there. Its task sheet says everything it does: “Every Monday it asks for the list of `nuevas/` and reads what is there. It saves each converted score in `convertidas/`. It doesn't delete”. Next to `nuevas/` is `nuevas-inscripciones/`, with students' data. The log for one week, from Tuesday to Friday, has no requests. Write the table, with three allowed rows and three rejected ones, and the rules: action, resource and condition if needed. Then choose an opening and say which row notices it. Finally, say what would show you that your policy is wrong.",
+      "explicacion": "The most likely mistake is to use the empty log to remove permissions. Three others: forgetting the slash in `nuevas/*`; putting `nuevas/*` as the resource for the list, which is asked for on the bucket; and allowing reads in `convertidas/`, where the task sheet only saves. Another table is also valid if each row comes from the task sheet, and if the row you chose changes its result with your opening. Look at that: deleting `nuevas/vals.pdf` doesn't notice a `nuevas*`.",
+      "respuesta_modelo": "Allowed: ask for the list with prefix `nuevas/`; read `nuevas/vals.pdf`; save `convertidas/vals.pdf`. Rejected: read `nuevas-inscripciones/ana.csv`; ask for the list with no prefix; delete `nuevas/vals.pdf`. Rules: `s3:ListBucket` on `escuela-musica`, with `s3:prefix` equal to `nuevas/`; `s3:GetObject` on `escuela-musica/nuevas/*`; `s3:PutObject` on `escuela-musica/convertidas/*`. Opening: the resource for reading becomes `nuevas*`. The `nuevas-inscripciones/` row notices it. It would be wrong if an allowed row is rejected, if a rejected one gets through, or if on Monday the program fails because of a permission the task sheet asks for. The empty log changes nothing: the program works on Mondays, and there is none in those days."
+    }
+  }
+}

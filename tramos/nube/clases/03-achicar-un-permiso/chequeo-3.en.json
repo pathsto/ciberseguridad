@@ -1,0 +1,32 @@
+{
+  "original": "b95e6c86a597",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A theatre cut down a program's permission. Its table has eight rows, all “allowed”, and all eight come out fine. What does it show?",
+      "opciones": [
+        "That the new policy gives only what is needed",
+        "That the program can do those eight things",
+        "That the new policy is smaller than the old one"
+      ],
+      "explicacion": "That it can do those eight things. A permission for everything passes those rows too. The most likely mistake is the first one: “all fine” sounds as if nothing were in excess, and for that you need “rejected” rows."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A program can read `recetas/*` (recipes). Its table has two “rejected” rows: reading `clientes/ana.csv` and asking for the bucket's list. In a copy, they change that rule's action to `s3:*`. Does the table notice?",
+      "opciones": [
+        "Yes: `s3:*` allows everything, so both fail",
+        "Yes: the list one fails, as it's another action",
+        "No: a row is missing with another action on `recetas/`"
+      ],
+      "explicacion": "It doesn't notice. The resource is still `recetas/*`. `clientes/` is somewhere else, and the list is asked for on the bucket. What was opened is deleting, saving and changing permissions in `recetas/`. A row like “delete `recetas/pan.pdf`” is needed."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A week after a permission was cut down, a program's monthly report fails: “there is no permission” to save in `informes/`. The written task says it saves it. What fixes it without reopening the rest?",
+      "opciones": [
+        "Adding that action on `informes/`, and its row in the table",
+        "Going back to the old policy and leaving it there",
+        "Allowing `s3:*` on the whole bucket until the end of the month"
+      ],
+      "explicacion": "Adding that action on that resource. The task asks for it and the table didn't have it: that's why nobody saw it before, and the new row stops it from happening again. Going back also makes the report work, and reopens everything. “Until the end of the month” tends to stay."
+    }
+  }
+}

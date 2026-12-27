@@ -1,0 +1,32 @@
+{
+  "original": "4a09f6fbf170",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a sawmill, the program `etiquetas` has to read `medidas` (measurements) and can't read `clientes` (customers). Today they run a single test: `etiquetas` reads `medidas`, and it works. What is known about the permission?",
+      "opciones": [
+        "That it is right: it does what it had to do",
+        "That it is enough for the task, not whether it is too much",
+        "That it can't read `clientes`, because nobody gave it that"
+      ],
+      "explicacion": "That it is enough. Full access would have passed that test too. What is missing is asking for `clientes` and seeing the rejection. The most likely mistake is the third: it takes for granted exactly what wasn't tested. Today you will decide both sides by reading the rule, before testing."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A neighbourhood library contracts file storage in the cloud from another company. Who decides which of the library's programs can read each file?",
+      "opciones": [
+        "The library, with the settings the service offers",
+        "The company, because the machines are its own",
+        "Nobody: whatever is in the cloud can be read by anyone who has the address"
+      ],
+      "explicacion": "The library. The company maintains the machines and offers the way to give permissions; only the library knows what each program needs. The most likely mistake is thinking that the company decides: looking after the machine is not deciding who gets in. Today you will read those settings."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A system receives a signed message proving that whoever is asking is `role/etiquetas`. The message is authentic and hasn't expired. What is missing before letting it delete a file?",
+      "opciones": [
+        "Nothing: it has already proved who it is",
+        "Asking it for a second proof of identity",
+        "Seeing whether that identity has permission to delete"
+      ],
+      "explicacion": "Seeing the permission. Who you are and what you can do are two questions, and the message answers the first. The second option repeats the one already answered. Today we take identity as checked and work only on the other one."
+    }
+  }
+}

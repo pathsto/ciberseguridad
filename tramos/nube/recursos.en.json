@@ -1,5 +1,5 @@
 {
-  "original": "afc748630f16",
+  "original": "664c314826a4",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -25,13 +25,37 @@
       "titulo": "IAM JSON policy elements: Condition operators",
       "por_que": "Class 2. Read: the opening notice, on what a condition gives when the request does not carry the value. Link only."
     },
+    "aws-varias-condiciones": {
+      "titulo": "IAM: Conditions with multiple context keys or values",
+      "por_que": "Class 2. Read: “Evaluation logic for multiple context keys or values”. How several values and several conditions are combined. Link only."
+    },
+    "aws-notaction": {
+      "titulo": "IAM JSON policy elements: NotAction",
+      "por_que": "Class 2. Read: the beginning and “NotAction with Allow”. It is one of the elements the class’s evaluator doesn’t read. Link only."
+    },
+    "aws-errores-403": {
+      "titulo": "Troubleshoot access denied (403 Forbidden) errors in Amazon S3",
+      "por_que": "Class 2. Read: the beginning and “Access denied message examples and how to troubleshoot them”. Within the same account, the error says which type of policy rejected the request and why. Link only."
+    },
     "aws-practicas": {
       "titulo": "Security best practices in IAM",
       "por_que": "Classes 3 and 4. Read: the first two sections, on temporary credentials, and “Apply least-privilege permissions”. Link only."
     },
     "aws-recurso": {
       "titulo": "IAM JSON policy elements: Resource",
-      "por_que": "Class 3. Read: “Using wildcards in resource ARNs”. It shows how far a wildcard reaches. Link only."
+      "por_que": "Classes 2 and 3. Read: “Using wildcards in resource ARNs”. It shows how far a wildcard reaches. Link only."
+    },
+    "aws-s3-condiciones": {
+      "titulo": "Bucket policy examples using condition keys",
+      "por_que": "Class 3. Read: “Example 2: Getting a list of objects in a bucket with a specific prefix”. It shows the condition on s3:prefix. Link only."
+    },
+    "aws-s3-guardar": {
+      "titulo": "Amazon S3 API Reference: PutObject",
+      "por_que": "Class 3. Read: the description. It says that saving can overwrite a file and what defences there are, such as keeping versions. Link only."
+    },
+    "aws-generar-politica": {
+      "titulo": "IAM Access Analyzer policy generation",
+      "por_que": "Class 3. Read: “How policy generation works” and “Things to know about generating policies”. It shows what a policy built from the log sees and doesn't see. Link only."
     },
     "google-federacion": {
       "titulo": "Best practices for using Workload Identity Federation",

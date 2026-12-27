@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un programa de una biblioteca escolar puede tocar todos los archivos. Quieren dejarle solo lo que necesita. El registro del último mes dice que leyó dos carpetas. ¿Con qué conviene decidir qué permisos le quedan?",
+      "tipo": "opcion",
+      "opciones": [
+        "Con el registro del mes: lo que no usó, sobra",
+        "Con el registro de un año, que muestra más casos",
+        "Con su tarea escrita, también lo que hace pocas veces"
+      ],
+      "correcta": 2,
+      "explicacion": "Con la tarea escrita. El registro cuenta lo que pasó, y no lo que hace falta. Un año muestra más, y tiene los mismos dos problemas: puede faltar algo que se usa solo en una emergencia, y puede haber algo que se usó por error. El registro sirve para hacerle preguntas a la tarea."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. La tarea de «etiquetas» es imprimir los precios de `productos/`, y nada más. El registro muestra que leyó `sueldos/` tres veces este mes. ¿Qué hacés con ese permiso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarlo, porque si lo usa es que lo necesita",
+        "Sacarlo, y averiguar por qué lo pidió",
+        "Dejarlo solo para leer, que no cambia nada"
+      ],
+      "correcta": 1,
+      "explicacion": "Sacarlo y averiguar. La tarea no nombra los sueldos. Usarlo no lo justifica: puede ser un error o algo peor. Averiguar importa, porque si la tarea estaba incompleta se corrige ahí, y después se da el permiso. Dejarlo «solo para leer» deja los sueldos a la vista del programa."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Una política tiene dos reglas, en este orden. La primera permite leer todo lo que hay en `actas/`. La segunda, `Deny`, prohíbe cualquier acción sobre `actas/reservadas/`. Llega un pedido para leer `actas/reservadas/mayo.pdf`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se rechaza, porque la prohibición que coincide gana",
+        "Se permite, porque la primera regla coincide y va antes",
+        "Se permite, porque leer no cambia el archivo"
+      ],
+      "correcta": 0,
+      "explicacion": "Se rechaza. Las dos reglas alcanzan al pedido, y un `Deny` que coincide gana siempre. El error más probable es leer las reglas de arriba abajo y parar en la primera. El orden no decide."
+    }
+  ]
+}

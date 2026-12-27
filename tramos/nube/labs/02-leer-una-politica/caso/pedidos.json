@@ -1,0 +1,8 @@
+[
+  {"id": "a", "quien": "arn:aws:iam::111122223333:role/presupuestos", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::imprenta-ejemplo-pedidos/2026/0031.json", "datos": {}},
+  {"id": "b", "quien": "arn:aws:iam::111122223333:role/presupuestos", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::imprenta-ejemplo-facturas/0088.pdf", "datos": {}},
+  {"id": "c", "quien": "arn:aws:iam::111122223333:user/olga", "accion": "s3:PutObject", "recurso": "arn:aws:s3:::imprenta-ejemplo-pedidos/2025/0912.json", "datos": {}},
+  {"id": "d", "quien": "arn:aws:iam::111122223333:user/ramiro", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::imprenta-ejemplo-pedidos/2026/0031.json", "datos": {}},
+  {"id": "e", "quien": "arn:aws:iam::111122223333:user/olga", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::imprenta-ejemplo-facturas/0088.pdf", "datos": {}},
+  {"id": "f", "quien": "arn:aws:iam::111122223333:role/presupuestos", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::imprenta-ejemplo-pedidos/2026-anulados/0004.json", "datos": {}}
+]

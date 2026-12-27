@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En el equipo de una imprenta hay esta regla de `sudo`: `vera ALL=(root) /usr/bin/cat /var/log/*`. Quien la escribió dice: «Solo puede leer los registros». ¿Es así?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el asterisco termina donde termina la carpeta",
+        "No: `cat` también puede escribir en esos archivos",
+        "No: el asterisco también acepta otra ruta después de un espacio"
+      ],
+      "correcta": 2,
+      "explicacion": "No. En los argumentos de `sudo`, `*` acepta cualquier texto, también espacios y barras, así que se puede agregar otro archivo del equipo. `cat` solo lee, y con eso alcanza para mostrar lo que no debía. Es el criterio de Seguridad de sistemas e identidad 5. Hoy vas a ver un comodín parecido en la nube, y qué signo lo frena."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un club, un servicio tiene que leer `turnos` y no puede leer `cuotas`. Le achican el permiso y prueban una sola cosa: que `cuotas` se rechaza. ¿Qué puede haber salido mal sin que lo noten?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ahora también se rechace `turnos`",
+        "Que `cuotas` se pueda leer",
+        "Nada: probaron lo que importaba"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se rechace `turnos`. Un permiso vacío también rechaza `cuotas`, y el servicio queda cortado. El error más probable es pensar que en seguridad solo cuenta lo que se bloquea. Hacen falta los dos lados, como en Seguridad de sistemas e identidad 14. Hoy los vas a escribir en una tabla."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una editorial guarda sus archivos en el almacenamiento de un proveedor de nube. Uno de sus programas puede borrar todo. ¿A quién le toca achicar ese permiso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Al proveedor, porque el almacenamiento es suyo",
+        "A la editorial, porque sabe qué necesita el programa",
+        "A nadie: el proveedor recupera lo que se borra"
+      ],
+      "correcta": 1,
+      "explicacion": "A la editorial. El proveedor mantiene los equipos y ofrece los permisos, pero no sabe para qué es ese programa. Quien contrata decide quién puede qué. La tercera opción da por hecho algo que habría que leer en el contrato."
+    }
+  ]
+}

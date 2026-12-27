@@ -1,0 +1,157 @@
+{
+  "id": "nube/02",
+  "titulo": "Leer una política: quién, qué, sobre qué y cuándo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un archivo JSON y completar funciones cortas en Python: recorrer una lista y devolver un valor.",
+    "Abrir una terminal, entrar en una carpeta y correr un programa de Python.",
+    "Saber que decir quién sos y tener permiso son dos cosas distintas, como en Seguridad de sistemas e identidad.",
+    "No hace falta haber usado AWS ni haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué un pedido que ninguna línea nombra se rechaza, y por qué una prohibición gana aunque haya un permiso.",
+    "Por qué una política que parece cuidadosa puede dejar pasar algo que nadie quiso.",
+    "Por qué dos pedidos que hoy se rechazan pueden dar resultados distintos mañana."
+  ],
+  "construir": {
+    "que": "Un evaluador en Python que lee políticas en el formato de AWS, con un recorte declarado, y tres tablas con lo que predijiste, lo que dio y la línea que decidió.",
+    "comprobar": "El laboratorio prueba tu evaluador con 36 casos chicos y compara tus predicciones una por una. Para saber si sirve, hacé que conteste «permitido» apenas encuentra un `Allow`: tienen que fallar los casos con un `Deny` más abajo. Si no falla ninguno, no estás probando las prohibiciones."
+  },
+  "objetivos": [
+    "Decidir si un pedido se permite, está prohibido o no tiene permiso, y nombrar la línea que lo decide.",
+    "Predecir hasta dónde llega un comodín, en un permiso y en una prohibición.",
+    "Decir qué da cada condición cuando el pedido no trae el dato.",
+    "Completar un evaluador que contesta «no lo puedo evaluar» ante lo que no sabe leer.",
+    "Distinguir un rechazo que un permiso nuevo abriría de uno que no."
+  ],
+  "minutos": 260,
+  "bibliografia": [
+    {
+      "ref": "aws-denegacion",
+      "grupo": "base",
+      "para_que": "En inglés. La regla de decisión: todo empieza denegado y una prohibición que se aplica gana. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "aws-una-cuenta",
+      "grupo": "base",
+      "para_que": "En inglés. El ejemplo de Carlos, con una política suya y otra del depósito. También la parte 1."
+    },
+    {
+      "ref": "aws-condiciones",
+      "grupo": "base",
+      "para_que": "En inglés, el recuadro del comienzo: qué da una condición cuando falta el dato. También la parte 1."
+    },
+    {
+      "ref": "aws-recurso",
+      "grupo": "base",
+      "para_que": "En inglés, «Using wildcards in resource ARNs»: qué cubre un comodín, con ejemplos que coinciden y otros que no."
+    },
+    {
+      "ref": "aws-varias-condiciones",
+      "grupo": "base",
+      "para_que": "En inglés. Cómo se combinan varios valores y varias condiciones en una misma línea."
+    },
+    {
+      "ref": "aws-errores-403",
+      "grupo": "base",
+      "para_que": "En inglés, «Access denied message examples»: qué dice S3 cuando rechaza un pedido, y cómo nombra los dos rechazos."
+    },
+    {
+      "ref": "aws-notaction",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Qué quiere decir `NotAction`, uno de los elementos que el evaluador de la clase no lee."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Tres pedidos (8 min)",
+      "texto": "Caso ficticio. La Red de Bibliotecas Populares Calafate guarda archivos en la nube. Mirá tres de sus reglas; ninguna otra toca estos pedidos. Una: el programa «copias» puede leer y guardar en todo lo que se llame `red-calafate-copias*`, donde el asterisco es «cualquier cosa que siga». Dos: Nahuel, que se ocupa de los sistemas, puede hacer todo en los archivos de la Red. Tres: Nahuel no puede tocar nada que tenga `prestamos` en el nombre. Llegan tres pedidos. «copias» quiere leer `red-calafate-copias-viejas/2019/socios.db`. Nahuel quiere abrir un manual que escribió él, `red-calafate-nahuel/manual-prestamos.pdf`. Y «asistente-consultas», un agente que contesta preguntas del público, quiere leer una planilla que ninguna regla nombra para él. ¿Cuáles se aceptan y cuáles se rechazan? ¿Qué regla decide cada uno? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Quién, qué y sobre qué (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué línea decide? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Hasta dónde llega un comodín (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Entra o no entra? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Cuándo, y lo que no se puede saber (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Y si el dato no viene? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Diez pedidos y un evaluador (155 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/02-leer-una-politica",
+      "verifica": "labs/02-leer-una-politica/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del vivero (17 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, escribí el pedido completo: quién, qué, sobre qué y qué datos trae. Después recorré todas las líneas, también las que no nombra el informe."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (21 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

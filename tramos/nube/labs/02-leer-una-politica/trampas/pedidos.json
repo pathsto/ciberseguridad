@@ -1,0 +1,12 @@
+[
+  {"id": "1a", "quien": "arn:aws:iam::111122223333:user/celia", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-celia/notas.txt", "datos": {}},
+  {"id": "1b", "quien": "arn:aws:iam::111122223333:user/celia", "accion": "s3:PutObject", "recurso": "arn:aws:s3:::red-calafate-celia/carta-a-socios.txt", "datos": {}},
+  {"id": "2a", "quien": "arn:aws:iam::111122223333:role/copias", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-copias-viejas/2019/socios.db", "datos": {}},
+  {"id": "2b", "quien": "arn:aws:iam::111122223333:role/catalogo-web", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-catalogo-privado/precios.csv", "datos": {}},
+  {"id": "3a", "quien": "arn:aws:iam::111122223333:role/asistente-consultas", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-fichas/0460.json", "datos": {}},
+  {"id": "3b", "quien": "arn:aws:iam::111122223333:role/asistente-consultas", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-fotos/0460.jpg", "datos": {}},
+  {"id": "4a", "quien": "arn:aws:iam::111122223333:role/copias", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-planillas/prestamos/2027-02.csv", "datos": {}},
+  {"id": "4b", "quien": "arn:aws:iam::111122223333:role/asistente-consultas", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-planillas/prestamos/2027-02.csv", "datos": {}},
+  {"id": "4c", "quien": "arn:aws:iam::111122223333:role/copias", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-planillas/prestamos/2027-02.csv", "datos": {}, "con_permiso": true},
+  {"id": "4d", "quien": "arn:aws:iam::111122223333:role/asistente-consultas", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-planillas/prestamos/2027-02.csv", "datos": {}, "con_permiso": true}
+]

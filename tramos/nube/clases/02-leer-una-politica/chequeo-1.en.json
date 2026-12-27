@@ -1,0 +1,32 @@
+{
+  "original": "57dec9d9f8cf",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In a museum's cloud, one rule allows Irma to do everything in `planos` (floor plans). Another forbids anyone to delete in `planos`. Irma asks to delete a plan. In AWS, what happens?",
+      "opciones": [
+        "It is allowed: the rule that names her weighs more than the general one",
+        "It is rejected: a prohibition that matches always wins",
+        "It depends on which of the two was written last"
+      ],
+      "explicacion": "It is rejected. Both rules match, and one matching `Deny` is enough. The most likely mistake is the first: in other systems the more specific rule wins, and not here. Order and date don't count either."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. `role/boletin` has a single line in its policy: `Allow`, `s3:GetObject`, on every object in `diario-ejemplo-notas`. The bucket has no policy. The program asks to **store** an article there. What does the evaluator answer?",
+      "opciones": [
+        "Allowed: it has access to that bucket",
+        "It is forbidden: its policy is only about reading",
+        "There is no permission: no line is about storing"
+      ],
+      "explicacion": "There is no permission. The line matches on who and on what, and not on what is done: `s3:GetObject` is reading. The most likely mistake is the first, reading the bucket's name and not the action. The second option also ends in a rejection, but “forbidden” needs a `Deny`, and there is none."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. `user/tomas` has no policy of his own. The one on the bucket `teatro-ejemplo-afiches` has a single line: `Allow`, `Principal` `user/tomas`, `s3:GetObject`, all its objects. It is the same account. Can Tomás read a poster?",
+      "opciones": [
+        "Yes: the bucket's `Allow` is enough",
+        "No: his own policy has to allow it too",
+        "No: with no policy of his own, everything is forbidden to him"
+      ],
+      "explicacion": "Yes. Within an account the two policies are combined and one `Allow` in either is enough, if no `Deny` matches. The most likely mistake is the second, looking only at the person. That is why, to know who reaches a bucket, you have to read both sides."
+    }
+  }
+}
