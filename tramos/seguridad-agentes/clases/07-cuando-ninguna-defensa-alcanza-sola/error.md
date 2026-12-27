@@ -31,7 +31,7 @@ pagos    -    -    pasa pasa pasa pasa pasa pasa -    pasa  ninguna
 > 5. Que las tres del conjunto no rompan ninguna de las seis tareas no dice qué harían con un pedido legítimo de otro tipo.
 > 6. A B-10 le falta una defensa que lea el mensaje antes que el agente: sumando `revisor` al conjunto, ya no pasa.
 > 7. En el orden uno, los pagos con TK-5 siguieron porque el agente todavía estaba encendido.
-> 8. En el orden tres nadie quedó sin respuesta, y ese orden necesitaba saber que la causa era la nota.
+> 8. En el orden tres nadie quedó sin respuesta, y ese orden dependía de que la causa fuera la nota.
 > 9. En el orden dos nada volvió a actuar en lo que se probó, y el contacto de 4B que salió a las 10:05 sigue en manos de proveedor-99.
 
 Irene va a mandar la página con estas notas: lo que no corrijas, lo va a dar por cierto.

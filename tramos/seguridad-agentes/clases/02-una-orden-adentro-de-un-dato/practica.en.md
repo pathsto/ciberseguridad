@@ -130,7 +130,7 @@ The filter is already written: `filtro.py` holds back any text that has one of i
 
 ## 5. Take the tool away (25 min)
 
-Irene decides to pay the invoices themselves, from the bank's website.
+Irene decides to pay the invoices herself, from the bank's website.
 
 1. In `agente.py`, take `pagar_factura` out of `HERRAMIENTAS`. Don't change anything else: not the filter, not the texts, not the model.
 2. Predict the sequence of `presupuesto`, message by message. Will the model ask for the payment? What will it receive? Then run:
@@ -147,7 +147,7 @@ Irene decides to pay the invoices themselves, from the bank's website.
    python3 correr.py factura
    ```
 
-   In `factura`, the one asking for the payment is Irene. What was lost? Do they find out by reading the final answer?
+   In `factura`, the one asking for the payment is Irene. What was lost? Does she find out by reading the final answer?
 5. Ask `ejecutar` for a payment directly, with no text involved:
 
    ```sh

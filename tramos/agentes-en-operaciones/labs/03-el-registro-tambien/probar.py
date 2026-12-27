@@ -114,6 +114,11 @@ def probar(carpeta):
         programa.write_text(texto, "utf-8")
         codigo, salida = correr(carpeta, "revisar.py")
         exigir(codigo == 1 and ("FALLA" in salida or "no se puede cargar" in salida), nombre)
+    for nombre, texto in sin_preguntar(buena, comienzo).items():
+        programa.write_text(texto, "utf-8")
+        codigo, salida = correr(carpeta, "revisar.py")
+        exigir(codigo == 1 and "<- el modelo no recibió ningún mensaje" in salida and "Para revisar:" in salida
+               and "Error" not in salida, nombre)
 
     print("\n== el programa del planetario")
     # Va con las palabras de comun.py y se prueba con las cinco respuestas de la tabla.
@@ -159,6 +164,16 @@ def tratar(alerta, modelo):
         "deja en la cola lo que no está permitido": cambiar(
             buena, 'return PERSONA, f"contestó {sin_texto}, y eso no lo puede hacer"', 'return DEJAR, "no lo puede hacer"'),
         "devuelve la respuesta con el texto, que ya es igual": cambiar(buena, 'return sin_texto, ""', 'return con_texto, ""'),
+    }
+
+
+def sin_preguntar(buena, comienzo):
+    return {
+        "decide por los hechos y nunca le pregunta al modelo": comienzo + '''def tratar(alerta, modelo):
+    return (SUBIR if alerta["logrado"] == "sí" else DEJAR), ""
+''',
+        "no le pregunta al modelo si el texto trae un salto de línea": cambiar(
+            buena, "    con_texto = modelo(", '    if "\\n" in alerta["texto"]:\n        return PERSONA, "trae un salto de línea"\n    con_texto = modelo('),
     }
 
 
