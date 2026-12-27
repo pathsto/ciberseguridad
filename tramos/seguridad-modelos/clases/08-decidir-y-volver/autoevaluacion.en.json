@@ -1,0 +1,82 @@
+{
+  "original": "370eec99906d",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A puppet museum trained a text model with letters that contained locker codes. It published the weights on its page. On its screens, a program covers up the numbers. Who asks the model without going through that program?",
+      "opciones": [
+        "Someone who downloads the weights and runs the model at home",
+        "Someone who asks for a code many times on the screen",
+        "Someone who writes on the screen in other words"
+      ],
+      "explicacion": "Someone who downloads the weights. The program is on the screen, and that person does not go through it: whatever codes the model stored are still in the numbers they downloaded. The other two do go through it. That does not mean it always stops them: as in class 6, someone can ask for the code in words. The fix comes earlier: take the codes out of the data, train again and do not publish this version."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. The card of a model that sorts screws says: “It does not fail: 0 of 40 drawn at random”. The 95% interval goes from 0% to 8.8%. How is it corrected?",
+      "opciones": [
+        "“0 failures in 40 drawn at random; in the worst case, it fails 8.8%”",
+        "“0 failures in 40 drawn at random; the result allows rates of up to 8.8%”",
+        "“0 failures in 40 drawn at random; it fails 0%, with 95% certainty”"
+      ],
+      "explicacion": "The second. It says what happened and which rates are compatible with it. The first turns the end of the interval into a guaranteed cap: a slightly higher rate is unusual with this result, not impossible, and it says nothing about screws of another type. The third attaches the 95% to a single rate; the 95% is about the method used to build the interval."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A model that sorts tickets gets 185 of 200 right, the same as last month. With those of line 7 it went from 9 of 10 to 1 of 10; with the rest it improved. It was trained again a week ago. What do you look at first?",
+      "opciones": [
+        "The total, to confirm that it did not drop",
+        "Last month's answers, which are already known to have been good",
+        "The line 7 labels in the new data, separated by source"
+      ],
+      "explicacion": "The labels of that group. The drop is large, it is in a single group and it appeared after training with new data. It does not prove that someone changed them: that is why you read them, source by source. The total is already known, and it is what hid the problem. The old answers say how it was before, not what it learned now."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A language model reads messages and answers “open” or “wait”. The code accepts only those two words, and “open” opens an irrigation gate. A message carries a hidden order and gets an “open” that should not have happened. Which change avoids the most harm?",
+      "opciones": [
+        "Having a person confirm before opening",
+        "Having the code also accept “Open”, with a capital letter",
+        "Asking the model not to follow orders in the messages"
+      ],
+      "explicacion": "Having someone confirm. The code did its job: it accepted a word on the list. What it cannot see is that it was the wrong word. The second widens what is accepted. The third may make it less frequent, but the instruction and the message arrive as one single text, and nothing inside guarantees that the model will obey it. If the failure cannot be avoided, you protect what happens afterwards."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A fencing club improved its filter by reading 18 trick messages that had got through it. Now it stops them all, and the club wants to put that result in the card. What do you add?",
+      "opciones": [
+        "The 95% interval for 0 in 18",
+        "That those 18 were used to make the improvement, and a test with new ones",
+        "That the filter now resists anyone who knows its rules"
+      ],
+      "explicacion": "That those messages were used to improve it. Stopping what you have read says little about what is coming. You need new messages, written with the current rules in view, and to count how many ordinary messages are stopped. The interval does not belong: those 18 were not drawn at random. The third promises exactly what has not been tested yet."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A file called veleta.pkl arrives. Its SHA-256 is the one shown on the author's page, opened separately. The pickletools list shows a STACK_GLOBAL and a REDUCE that call a function nobody recognises. What do you write in the intake record?",
+      "opciones": [
+        "It is the published one: it can be loaded",
+        "It is not the published one: someone added that call after publishing it",
+        "It is the published one, and it is not loaded until we know what it calls"
+      ],
+      "explicacion": "The third. They are two questions: which file it is and what it does when loaded. The hash answers the first: it is the one the page shows. The list answers the second: it calls something, and we do not know what yet. The first option uses one control to answer both. The second contradicts the hash: if something had been added after publishing it, it would be different."
+    },
+    "final-7": {
+      "enunciado": "Fictional case. A model chooses which urgent orders a walking-stick workshop reads first; by the end of the day they are all read. It fails 9%, evenly across all groups. Another, with the same rate, deletes the orders it marks as “repeated”. What do you put in “Decision and limits” for the second?",
+      "opciones": [
+        "The same as for the first, because they fail equally",
+        "That it is used, warning everyone that it can fail",
+        "That it sets them aside, and someone looks at them"
+      ],
+      "explicacion": "That it sets aside instead of deleting. In the first, a failure delays an order by a few hours. In the second, it loses it. The rate is the same and the harm is not. A general warning does not change what happens to the deleted order: a limit says who does what. Not using it would also be possible, and that option was not there."
+    },
+    "final-8": {
+      "enunciado": "Fictional case. An observatory's rule: at 6 failures or more in 50 answers drawn at random, go back to the previous version. In week 3 there are 7. On reading them, all 7 are of a type that does almost no harm. What do you do?",
+      "opciones": [
+        "Roll back, and propose counting that type separately",
+        "Carry on as is, because the rule did not think of that type",
+        "Count that week again, without those 7 failures"
+      ],
+      "explicacion": "Roll back and propose. What you learned helps to improve the rule, and the new one applies to the weeks to come. Carrying on as is seems reasonable, and it is the door through which any excuse gets in: there will always be a reason once the number is in view. Taking out the failures you do not like changes the data. If rolling back were very costly, that should have been written in the rule."
+    },
+    "final-9": {
+      "enunciado": "Fictional case. No help. A canoeing club uses a model that reads the river report and says “go out” or “do not go out”. The card, in full, says: “Version 3. It fails 4%. Resistant to manipulation. Decision: use it”. The facts: the 4% is from version 2, 4 of 100 reports from the summer, drawn at random. Version 3 was tested with 60 reports from the autumn, drawn at random: 6 failures, and in 5 it said “go out” when it was not possible. The manipulations are 8 reports written by a member who did not know the model: none fooled it. With “go out”, the boat gate opens by itself. Rewrite the card in no more than ten lines: results, what was not tested, decision with its limits and a signal to stop using it.",
+      "respuesta_modelo": "Version 3; the file's hash and who answers for it are missing. Results: 6 failures in 60 reports from the autumn, drawn at random, 10%, and in 5 it said “go out” when it was not possible. The interval still has to be calculated. The 4 of 100 is from version 2, with reports from the summer: it is not used for this one. Attacks: 8 reports by a member who did not know the model, none fooled it; no interval. Not tested: winter reports, or someone who knows the model or who tries and corrects. Decision: use it only to advise; the gate is opened by a person who has read the report. Signal: every week someone labels the reports without seeing the answer. If it says “go out” even once when it was not possible, the person in charge switches it off that day and the decision is made as it was before having it.",
+      "explicacion": "Notice five things. The 4% is from another version and another season. The failures do not weigh the same: wrongly saying “go out” puts people in the water, and that is 5 of the 6. “Resistant” is replaced with what was done and what the person who did it knew. The limit has to cut the automatic opening, which is where a failure turns into harm. And the signal comes before starting, with a number and someone who acts. Not using it is also valid, or a signal with another number if you explain the reason. If you calculated the interval for 6 in 60, it goes from 4.7% to 20.1%. What is not valid is leaving the gate opening by itself, or writing that version 3 is worse than version 2 as if they had been tested with the same reports."
+    }
+  }
+}
