@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En el registro de una imprenta, `PutBucketPolicy` figura a las 10:05 con `errorCode: AccessDenied`, y otra vez a las 10:20, igual y sin `errorCode`. ¿Desde cuándo rige la política nueva?",
+      "tipo": "opcion",
+      "opciones": [
+        "Desde las 10:05, cuando se pidió",
+        "Desde las 10:20, cuando se cumplió",
+        "No rige: el primer rechazo la anuló"
+      ],
+      "correcta": 1,
+      "explicacion": "Desde las 10:20. A las 10:05 se pidió y se rechazó, así que nada cambió. El error más probable es quedarse con la primera vez que aparece el nombre del pedido. Un rechazo tampoco impide que el siguiente se cumpla: cada pedido se decide por separado."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. A las 9:50, un programa pide una credencial temporal que dura una hora. A las 10, alguien reduce a 15 minutos la duración de las credenciales que se entreguen de ahí en más. ¿Hasta cuándo sirve la que ya tiene el programa, si nadie hace otra cosa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hasta las 10:05",
+        "Hasta las 10:15",
+        "Hasta las 10:50"
+      ],
+      "correcta": 2,
+      "explicacion": "Hasta las 10:50. La duración quedó fijada al entregarla, y el cambio alcanza a las que se entreguen después. El error más probable es pensar que la regla nueva acorta lo que ya está en uso. Por eso un arreglo en las credenciales puede tardar en hacer efecto."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El sitio de un club corre en un contenedor sin root y con la carpeta de fotos montada para leer. También tiene montado, para leer, el socket de Docker, por donde se le dan órdenes a Docker. Alguien toma el control del sitio y ese socket le responde. ¿A qué llega?",
+      "tipo": "opcion",
+      "opciones": [
+        "A toda la máquina: le puede dar órdenes a Docker",
+        "Solo a leer las fotos: los dos montajes son de lectura",
+        "Solo a lo de adentro del contenedor: no corre como root"
+      ],
+      "correcta": 0,
+      "explicacion": "A toda la máquina. Con el socket puede pedirle a Docker otro contenedor, con lo que quiera montado. El error más probable es el segundo: montarlo para leer cuida el archivo, no las órdenes que pasan por él. Una sola opción puede dejar sin efecto a las demás."
+    }
+  ]
+}
