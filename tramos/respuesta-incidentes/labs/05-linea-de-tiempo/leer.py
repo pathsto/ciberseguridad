@@ -12,6 +12,8 @@ import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
+# fls muestra primero, en la carpeta raíz, las que suelen tener archivos de personas, y después las demás.
+PRIMERO, DESPUES, AL_FINAL = ("users", "documents and settings", "home", "programdata"), ("windows",), ("pagefile", "hiberfil")
 TIPOS = {1: "r", 2: "d", 3: "c", 4: "b", 5: "p", 6: "s", 7: "l"}
 
 
@@ -67,17 +69,25 @@ class Imagen:
             salida[inicio:inicio + len(pedazo)] = pedazo
         return bytes(salida[:i["tamano"]])
 
-    def recorrer(self, n=2, carpeta="/"):
-        """(ruta, inodo, letra del tipo) de cada nombre, en el orden en que están en el disco."""
+    def nombres(self, n):
+        """(nombre, inodo, tipo) de lo que hay en una carpeta, en el orden en que está en el disco."""
         datos, lugar = self.contenido(n), 0
         while lugar + 8 <= len(datos):
             hijo, largo, del_nombre, tipo = self.numero(datos, lugar), self.numero(datos, lugar + 4, 2), datos[lugar + 6], datos[lugar + 7]
             nombre = datos[lugar + 8:lugar + 8 + del_nombre].decode("utf-8", "replace")
             if hijo and nombre not in (".", "..") and tipo in TIPOS:
-                yield carpeta + nombre, hijo, TIPOS[tipo]
-                if tipo == 2:
-                    yield from self.recorrer(hijo, carpeta + nombre + "/")
+                yield nombre, hijo, tipo
             lugar += max(largo, 8)
+
+    def recorrer(self, n=2, carpeta="/"):
+        """(ruta, inodo, letra del tipo) de cada nombre, en el orden en que los muestra fls."""
+        lista = list(self.nombres(n))
+        if n == 2:
+            lista.sort(key=lambda e: 0 if e[0].lower().startswith(PRIMERO) else 2 if e[0].lower().startswith(DESPUES) else 3 if e[0].lower().startswith(AL_FINAL) else 1)
+        for nombre, hijo, tipo in lista:
+            yield carpeta + nombre, hijo, TIPOS[tipo]
+            if tipo == 2:
+                yield from self.recorrer(hijo, carpeta + nombre + "/")
 
 
 def fls(ruta):

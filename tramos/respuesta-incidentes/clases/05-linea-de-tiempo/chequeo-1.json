@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Un archivo que existe hace un año se editó el lunes y otra vez el miércoles. El jueves mirás sus fechas en ese disco. ¿Qué te dicen de la edición del lunes?",
+      "tipo": "opcion",
+      "opciones": [
+        "La hora, porque cada edición agrega una fecha al archivo",
+        "Nada: la fecha de contenido es la del miércoles",
+        "La hora, porque queda como fecha de creación"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada. Hay una sola fecha de contenido, y cada cambio pisa la anterior. La primera opción imagina que el archivo lleva una lista, como un registro. La creación tampoco sirve: es de cuando apareció el archivo en ese disco, hace un año. La edición del lunes puede estar en un registro, en una copia de seguridad o en ningún lado."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una veterinaria, `turnos.txt` tiene fecha de contenido y de creación de marzo de 2026. La de metadatos es de hoy, 10:15. ¿Qué pudo pasar a las 10:15?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alguien le cambió el nombre o los permisos",
+        "Alguien lo leyó sin cambiarle nada",
+        "Alguien lo copió encima, y es un archivo nuevo"
+      ],
+      "correcta": 0,
+      "explicacion": "El nombre, los permisos, el dueño o alguna fecha: eso mueve la de metadatos y deja quieta la de contenido. Leer puede mover la de acceso, no esta. Un archivo nuevo tendría creación de hoy. El error más común es leer la `c` como «creado»."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En el disco de una inmobiliaria hay un archivo con fecha de contenido de 2023 y de creación de ayer. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está en ese disco desde 2023, y que ayer alguien lo abrió y le cambió los permisos",
+        "Que alguien falsificó la fecha para esconderlo",
+        "Que en este disco apareció ayer, y la fecha de 2023 vino con él o se la pusieron"
+      ],
+      "correcta": 2,
+      "explicacion": "Que apareció ayer. La fecha de contenido puede viajar con el archivo: pasa al copiarlo conservando fechas o al instalar un paquete. También se puede poner a mano. La segunda opción es posible y las fechas solas no alcanzan para decirla: hace falta otra fuente, como el historial."
+    }
+  ]
+}

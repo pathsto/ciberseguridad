@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una gráfica, los hashes de un disco y de su copia coinciden. Alguien concluye que nadie tocó ese disco antes de copiarlo. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es así, porque un solo byte distinto cambiaría el hash",
+        "Que para afirmarlo falta calcular otra vez el hash de la copia, y ver si sigue igual",
+        "Que los hashes comparan el disco y la copia, y no dicen nada de lo anterior"
+      ],
+      "correcta": 2,
+      "explicacion": "Que hablan de otra cosa. El hash compara dos contenidos en el momento en que se calcula. Un disco alterado y su copia también coinciden. La primera opción es cierta en su segunda mitad: por eso convence. Repetir el hash de la copia muestra que la copia no cambió desde entonces. Lo que pasó antes hay que buscarlo adentro del disco, y es lo que vas a hacer hoy."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un club de bochas, la cuenta `cantina` la usan cinco personas. El registro dice que esa cuenta entró a las 3:20 desde una dirección de internet que nadie reconoce. ¿Qué se puede anotar como hecho?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se entró con `cantina` a las 3:20, desde esa dirección",
+        "Que entró una de las cinco personas, porque hace falta la contraseña",
+        "Que entró alguien ajeno al club, porque nadie reconoce la dirección"
+      ],
+      "correcta": 0,
+      "explicacion": "La cuenta, la hora y la dirección. Quién la usó es una deducción. Pudo ser una de las cinco desde un lugar nuevo, o alguien que consiguió la contraseña. Las otras dos opciones eligen una historia, y con ese renglón no se puede descartar la otra."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una biblioteca tiene la imagen del disco de un equipo que ya se apagó. ¿Cuál de estas preguntas no se va a poder contestar con esa imagen, aunque esté bien hecha?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué archivos había en la carpeta de socios al apagarlo",
+        "Qué conexiones de red estaban abiertas justo antes de apagarlo",
+        "Qué tareas programadas tenía configuradas el equipo, y a qué hora corrían"
+      ],
+      "correcta": 1,
+      "explicacion": "Las conexiones. Vivían en la memoria y se fueron al apagar, salvo que algún programa las haya anotado. Los archivos y las tareas configuradas están en el disco. Antes de estudiar una imagen conviene saber qué preguntas ya quedaron afuera."
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Solución: la madrugada de la cabina
 
-Tus frases y tu elección de renglones pueden ser otras. La imagen es la misma para todos, así que los inodos, las horas y los hashes tienen que coincidir. Las salidas de esta página se hicieron con `leer.py`.
+Tus frases y tu elección de renglones pueden ser otras. La imagen es la misma para todos, así que los inodos, las horas y los hashes tienen que coincidir. Las de las partes 3 y 6 salen de una corrida real de Sleuth Kit 4.12.1 en Debian 13, del 27 de diciembre de 2026, que está completa en `ejemplo/sleuthkit.txt`. Con `leer.py` dan lo mismo.
 
 ## 1. Leer sobre las herramientas
 

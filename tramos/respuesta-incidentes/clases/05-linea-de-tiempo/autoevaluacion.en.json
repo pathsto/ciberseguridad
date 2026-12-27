@@ -1,0 +1,55 @@
+{
+  "original": "01fe4e032d15",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a dance school there was a suspicious session from 3:05Z to 3:20Z on 14 September 2027. This is known about `inscripciones.txt` (enrolments): content and creation, November 2026; metadata, 2027-09-14T03:12:09Z. The history, with no times, says `chmod 666 inscripciones.txt`, which lets anyone write to it. What goes in the report?",
+      "opciones": [
+        "That nobody touched that file in the session: its content and its creation are from 2026",
+        "That its metadata changed at 03:12:09Z, and that it could have been that `chmod`",
+        "That someone changed the enrolments at 03:12:09Z"
+      ],
+      "explicacion": "The metadata, and the deduction with “could”. `chmod` moves exactly that date and leaves the content one as it was. The first option forgets the metadata date. The third confuses metadata with content. Something is missing: with open permissions, another account could have written later, and then the content date would have changed or someone would have set it back."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A machine in Bogotá is five hours behind UTC. Logins: `2027-10-05T23:50:10-05:00`, `deposito` comes in. Packages: `2027-10-05 23:58:00`, `lector` is updated. Dates: `2027-10-06T04:52:30Z`, `nota.txt` is created. In what order did they happen?",
+      "opciones": [
+        "Login, creation of `nota.txt`, update",
+        "Login, update, creation of `nota.txt`",
+        "Creation of `nota.txt`, login, update"
+      ],
+      "explicacion": "In UTC they are 04:50:10, 04:52:30 and 04:58:00, all three on 6 October. The second option comes from reading the times as they are: the file seems to be from the next day. Adding five hours changes the date too, and that is where it is easy to get lost."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a town archive, 2,400 documents have the same metadata date, within one minute. The content dates are from different years and the creation dates, from when each one was loaded. `dpkg.log` is complete and says nothing about that minute. What is best to note?",
+      "opciones": [
+        "That it was an update: it is the only thing that changes so many files at once",
+        "That someone got in and altered the documents, because there are many in one minute and no package explains it",
+        "That something in the metadata changed, with no explanation yet, and to look for a change of permissions or owner"
+      ],
+      "explicacion": "That it is unexplained, and what to look for. A command that changes permissions or the owner across a whole folder leaves exactly that. Packages aren't the only thing that touches many files, so ruling them out doesn't lead to an attack. And the content shows no changes: “altered the documents” says more than what is there."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. The `auth.log` of a pasta factory starts on 3 August at 6:00Z. In the image, a file nobody recognises was created that day at 2:10Z. You look for logins between 2:00Z and 2:20Z and there are none. What do you note?",
+      "opciones": [
+        "That nobody came in at that time, so a scheduled task created it",
+        "That this log doesn't reach back to that time, and it remains to be seen whether there is an earlier one",
+        "That someone deleted that night's lines, because the file proves that there was a login at that time"
+      ],
+      "explicacion": "That there is no data for that time. The log starts almost four hours later: a login not showing up says nothing. Many machines keep the older part in another file, such as `auth.log.1`. That it was deleted is possible, and nothing shows it today: a task can create a file too."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, without help. A bakery in Montevideo, three hours behind UTC, found its best-selling recipe changed. The image is properly copied and has this. Logins: `2027-03-09T21:14:02-03:00`, `horno` (oven) comes in from 198.51.100.61, an address nobody recognises; `2027-03-09T21:31:40-03:00`, it leaves. Packages: `2027-03-09 05:00:12`, `balanza` (scales) is updated. Dates of `receta.txt` (recipe): creation, 2027-03-10T00:19:25Z; content, 2025-07-01T15:00:00Z; metadata, 2027-03-10T00:19:25Z. History of `horno`, with no times: `cp -p /media/usb/receta.txt receta.txt`. Write the timeline in UTC, with four lines or more and the source of each one. Then, what you answer the owner, what can't be known and which result would make you change your mind.",
+      "respuesta_modelo": "2027-03-09T08:00:12Z, `balanza` is updated, according to the package log, which is in local time. 2027-03-10T00:14:02Z, `horno` comes in from 198.51.100.61, according to the logins. 2027-03-10T00:19:25Z, today's `receta.txt` appears on this disk: creation and metadata. No time, `cp -p` from a USB stick, according to the history; I put it next to the previous one because it explains the three dates. 2027-03-10T00:31:40Z, `horno` leaves. To the owner: today's file appeared during that session, and its content may be from 2025, because `cp -p` keeps the original's date. It wasn't the update, which finished more than fifteen hours earlier. It isn't known who used `horno`, what the previous recipe said or who plugged in the USB stick: if the session was remote, someone had to put it in the machine before or at that moment. I would change my mind if someone from the bakery says they came in from another house at that time, or if a backup shows that the recipe was already that one.",
+      "explicacion": "There are three places where it is easy to fall. The times on the evening of the 9th are on the 10th in UTC. The 2025 content date doesn't put the file on this disk in 2025. And the history has no time: joining it to 00:19:25Z is a deduction, and it is written as one. Another order for the line with no time is valid if you say what you rest on. Stating who it was isn't valid, nor that the recipe was written that night."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. You receive a suspicious file with its record. It says which image it came from, which folder it was in and its hash. You compute the hash of the file and it doesn't match the one in the record. What do you do?",
+      "opciones": [
+        "Ask for it to be taken out of the image again, and note both hashes",
+        "Go on, and correct the hash in the record with the one you got",
+        "Run it on a separate machine, to see whether it is the one the record describes"
+      ],
+      "explicacion": "Go back to the image. The file you have isn't the one that was described: it could have been cut short when copied, it could be another one or it could have changed. The image is still the source, and taking it out again takes a minute. Correcting the record hides the problem. Running it is dangerous, and it doesn't answer the question either."
+    }
+  }
+}

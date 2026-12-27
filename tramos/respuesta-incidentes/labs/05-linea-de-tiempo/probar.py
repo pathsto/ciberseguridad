@@ -259,6 +259,13 @@ def local():
             directo = subprocess.run([shutil.which("debugfs", path="/usr/sbin:/sbin"), "-R", f"cat {ruta}", str(trabajo / "copia.img")], capture_output=True).stdout
             comprobar(ruta, directo and directo == (trabajo / nombre).read_bytes())
 
+        # leer.py da la salida guardada de Sleuth Kit en Debian 13. Los dos avisos de mactime van a la terminal, no al archivo.
+        ejemplo = re.sub(r"^Old package separator .*\n", "", (copia / "ejemplo/sleuthkit.txt").read_text(encoding="utf-8"), flags=re.M)
+        guardada = dict(b.split("\n", 1) for b in ejemplo.split("\n$ ")[1:])
+        for comienzo, nombre in (("fls -r -m", "fechas.txt"), ("mactime -d", "cronologia.csv"), *(("icat trabajo/copia.img", n) for n in REGISTROS)):
+            orden = publicada(comienzo).replace("INODO", inodos()[REGISTROS[nombre]] if nombre in REGISTROS else "").replace("auth.log", nombre)
+            comprobar(f"{nombre} no es el de ejemplo/sleuthkit.txt", guardada[orden].strip("\n") == (trabajo / nombre).read_text(encoding="utf-8").strip("\n"))
+
         # Lo que muestra la solución es lo que sale.
         salidas = bloques(archivo, "text")
         for comienzo in ("cut -c1-16", "grep actualizar.sh"):

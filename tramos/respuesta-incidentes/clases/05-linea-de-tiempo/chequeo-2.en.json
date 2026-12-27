@@ -1,0 +1,32 @@
+{
+  "original": "6aae8209c29e",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A machine is set to Mexico City time, six hours behind UTC. Its `dpkg.log` says `2027-08-02 09:15:00`. Which time goes in the timeline?",
+      "opciones": [
+        "2027-08-02T03:15:00Z",
+        "2027-08-02T09:15:00Z",
+        "2027-08-02T15:15:00Z"
+      ],
+      "explicacion": "15:15:00Z. If the machine is six hours behind, in UTC it is six hours later: you add them. Subtracting them is the most common mistake. Copying the time with a Z at the end is worse, because it looks converted and nobody looks at it again."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. The history of an account lists `rm presupuesto.txt` (it deletes a budget), with no time. The content date of the history is 18:20Z. What can be noted?",
+      "opciones": [
+        "That the command is listed in the history, and that its time isn't known",
+        "That the budget was deleted at 18:20Z, which is the date of that history",
+        "That it was deleted by whoever used the account last"
+      ],
+      "explicacion": "That it is listed, with no time. 18:20Z is when the history was saved, which is usually written when the session closes: the command could be from minutes before or from another, older session. That is why it isn't enough to point at the last person either. And being listed doesn't say whether it worked."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At an accountant's, `cron.log` says that at 3:00 `/opt/resguardo.sh` (“backup”) was launched with the account `admin`. What does that line show?",
+      "opciones": [
+        "That the backup was made at 3:00",
+        "That the task was launched at that time; it doesn't say what it did or whether it ended well",
+        "That whoever uses `admin` was connected at that time, because the task ran with their account"
+      ],
+      "explicacion": "That it was launched. The log notes the start, not the result. The name of the file suggests a backup, and anyone can choose a name. Nobody needs to be connected either: that is what scheduled tasks are for."
+    }
+  }
+}

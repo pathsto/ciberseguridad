@@ -6,7 +6,7 @@ La práctica suma 175 minutos en ocho partes. Podés cortar al terminar cualquie
 
 **Antes de comprobar** escribí qué esperás ver. **Después** compará y explicá la diferencia.
 
-**Elegí con qué leer la imagen** y anotalo. Las dos formas dan lo mismo y ninguna pide ser root:
+**Elegí con qué leer la imagen** y anotalo. Ninguna de las dos formas pide ser root, y con esta imagen dan lo mismo, byte por byte: lo comparamos en un Debian 13, con Sleuth Kit 4.12.1.
 
 - **Con `leer.py`**, que viene en el laboratorio. Hace falta Python 3.9 o posterior, y nada más.
 - **Con Sleuth Kit**, el programa que se usa en el oficio, si ya lo tenés o querés sumarlo a tu máquina virtual. En Debian 13 está en el paquete `sleuthkit`. No hace falta para esta clase.
@@ -93,6 +93,7 @@ Si una página no abre, seguí con las otras y anotá cuál faltó.
    - `-y` escribe las fechas como `2027-06-23T05:13:05Z`, en UTC.
    - `-z UTC` fija el huso. Con `-y` no cambia lo que se ve; se pone para que nada dependa del huso de tu computadora.
    - `-d` separa las columnas con comas y repite la hora en cada renglón. Sin `-d`, si varios renglones tienen la misma hora, la muestra solo en el primero.
+   - En Debian 13, `mactime` puede mostrar dos avisos que empiezan con `Old package separator`. No son errores: la salida se guarda igual.
 3. Abrí `trabajo/cronologia.csv` con un editor de texto. Las columnas que vas a usar son la fecha, `Type`, con las letras `macb`; `Meta`, con el número de inodo, y `File Name`, con la ruta.
 4. **Predecí:** ¿en qué minuto cambiaron más archivos? ¿Va a ser el momento del problema? Después contá los renglones de cada minuto:
 

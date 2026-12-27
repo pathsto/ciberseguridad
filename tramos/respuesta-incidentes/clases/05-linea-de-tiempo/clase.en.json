@@ -1,0 +1,105 @@
+{
+  "original": "221ae8be2086",
+  "titulo": "The timeline of a machine",
+  "saber_antes": [
+    "Use a terminal: go into a folder, run a command and save its output to a file.",
+    "Know what a file, a folder, a permission and the owner of a file are.",
+    "Edit a text file with columns separated by commas.",
+    "You don't need to have done another class of this stage. What a hash is, what UTC is and why you work on a copy are explained here."
+  ],
+  "entender": [
+    "What each of a file's four dates records, and why none of them tells the whole story.",
+    "Why the times from several sources can't be put in order until they are turned into the same time zone.",
+    "What the difference is between a fact, what is deduced from it and what that disk can't say."
+  ],
+  "construir": {
+    "que": "A timeline of ten lines, taken from the image of a machine, with the time in UTC, the source, the quote, what is deduced and what is missing. And the record of a suspicious file, ready for whoever studies it.",
+    "comprobar": "A program looks for each quote in the image and compares the times and the order. You compare what you deduce with the solution yourself. If any deduction of yours names a person, or uses the 2025 date as the time of an event, look again at what you rested on. At the end, the hash of the image has to be the one from the beginning."
+  },
+  "objetivos": [
+    "Say which date of a file changes with each action, and which earlier change can no longer be seen.",
+    "Get the dates out of an image, put them in order in UTC and join them with three logs, one of them in local time.",
+    "Reduce hundreds of lines to ten that someone else can check.",
+    "Separate a big change that has an explanation from another that doesn't have one yet.",
+    "Hand over a suspicious file with its hash and its record, without running it.",
+    "Recognise a question that disk can't answer, and say which source would be needed."
+  ],
+  "bibliografia": {
+    "fls-man": {
+      "para_que": "The description and the `-m` and `-r` options. How the dates are taken out of an image. It is read in part 1 of the practice."
+    },
+    "mactime-man": {
+      "para_que": "The `-b`, `-d`, `-y` and `-z` options. How those dates are put in order, and in which time zone they come out. Also part 1."
+    },
+    "debian-comprometida-es": {
+      "para_que": "§§14.7.5 and 14.7.6. Where to look and how the pieces are put together. The example is a real attack from 2004. This card opens the Spanish edition; the practice links to the English one."
+    },
+    "inode-man": {
+      "para_que": "The part on dates, “Timestamps”. What each one records and what changes it."
+    },
+    "icat-man": {
+      "para_que": "The description. It takes a file out of the image by its inode number."
+    },
+    "mount-man": {
+      "para_que": "The `relatime` option. Why many reads aren't recorded."
+    },
+    "touch-man": {
+      "para_que": "The `-d` option. Which dates can be set by hand."
+    },
+    "bash-man": {
+      "para_que": "The part on the history, “HISTORY”, and `HISTTIMEFORMAT`. When the file is written and when it keeps the time."
+    },
+    "dpkg-man": {
+      "para_que": "The `--log` option. What `dpkg` writes on each line of its log."
+    },
+    "dpkg-codigo": {
+      "para_que": "The `log_message` function. That is where it comes from that the time in the log is the local one. You don't need to read it to do the class."
+    },
+    "mke2fs-man": {
+      "para_que": "The `-d` option. The first step in building the image: creating it from a folder."
+    },
+    "debugfs-man": {
+      "para_que": "The `-w`, `-R` and `-f` options, and `set_inode_field`. The second step: setting the metadata date."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The hardware store's prices (8 min)",
+      "texto": "Fictional case. On Monday morning, at a hardware store, the price list on the counter's computer has three wrong prices. The file says it was last modified on Sunday at 23:40, with the shop closed. Nélida, the owner, wants to know what happened. What does that time tell you and what doesn't it tell you? Where else on that computer would you look? How would you put in order what you find? What would make you distrust a date? Answer without looking anything up and explain why. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (6 min)"
+    },
+    "lectura": {
+      "titulo": "Four dates, and no story (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What each date says (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "The logs fill in the rest (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Three lines, three limits (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Ten lines you can defend (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What goes in the report (5 min)"
+    },
+    "practica": {
+      "titulo": "The early hours at the booth (175 min)"
+    },
+    "error": {
+      "titulo": "The report for Marta (20 min)",
+      "pista": "In each statement that rests on a date, ask yourself which of the four it is, whether it can be set by hand and whether it keeps one time or all of them. Then look for another source that talks about the same thing."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (18 min)"
+    }
+  }
+}
