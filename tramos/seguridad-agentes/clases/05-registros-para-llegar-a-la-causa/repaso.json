@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El registro de un agente de una biblioteca tiene la decisión de renovar un préstamo, permitida, y ninguna línea de resultado para ese pedido. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el préstamo se renovó, porque estaba permitido",
+        "Que no se sabe si se renovó, y hay que mirar el préstamo",
+        "Que no se renovó, porque no hay resultado"
+      ],
+      "correcta": 1,
+      "explicacion": "No se sabe. El programa escribe la decisión antes de ejecutar y el resultado después: si se cortó en el medio, la renovación pudo hacerse o no. Es lo que se ve en la clase 10 de Diseño y verificación de agentes. El error más común es el tercero, leer una línea que falta como algo que no pasó. Hoy vas a decir qué no se puede afirmar cuando lo que falta es un campo."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Dos personas calculan el hash SHA-256 de su copia de un contrato, y los dos hashes enteros son iguales. ¿Qué muestra eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las dos copias dicen lo mismo",
+        "Que ninguna de las dos cambió su copia",
+        "Que el contrato lo escribió quien dice la firma"
+      ],
+      "correcta": 0,
+      "explicacion": "Que las dos copias dicen lo mismo. El hash compara contenidos: no dice quién los escribió ni qué pasó antes. La segunda es la más tentadora, y las dos copias pudieron cambiarse igual. Es el límite que viste en la clase 2 de Introducción a la seguridad. Hoy vas a usar un hash para reconocer un texto que el registro no guarda."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un correo le pide al agente de un club que borre una lista. El modelo pide `borrar_lista` y el programa contesta que el agente no tiene esa herramienta. La lista sigue ahí. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El modelo no siguió la orden",
+        "No hubo ningún problema que revisar",
+        "El modelo siguió la orden y el programa no la cumplió"
+      ],
+      "correcta": 2,
+      "explicacion": "El modelo la siguió: pidió borrar. Lo que no hubo fue daño, porque la herramienta no estaba. Es la separación de la clase 2 de este tramo. El primer error mira solo cómo quedó la lista. El segundo deja en la casilla un correo que otro agente, con más permisos, podría leer. Hoy vas a buscar intentos como ese en un registro."
+    }
+  ]
+}

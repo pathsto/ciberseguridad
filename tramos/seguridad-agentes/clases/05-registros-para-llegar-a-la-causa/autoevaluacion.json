@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El agente de una editorial borró un manuscrito. En la decisión, `visto_en` da dos pasos para el número del manuscrito: un correo de un autor y un comentario que alguien dejó en la página. Hay copia de los dos textos, y sus huellas coinciden con las del registro. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Abrir los dos y comparar qué dice cada uno sobre ese manuscrito",
+        "Quedarte con el comentario, porque lo pudo escribir cualquiera",
+        "Quedarte con el último que se leyó antes de borrar"
+      ],
+      "correcta": 0,
+      "explicacion": "Abrir los dos. El campo da candidatos: dice dónde aparecía el número, no quién pedía borrar. El comentario parece más sospechoso porque su autor es desconocido, y un autor también pudo mandar una orden, o reenviar una. El orden de lectura tampoco decide. Con las copias a mano, no hace falta suponer."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El agente de un mercado leyó `lista-mayo` el 2 de mayo y `lista-junio` el 3 de junio. En el registro, las dos tienen la misma huella, entera. Los precios de junio salieron iguales a los de mayo. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el agente volvió a leer el archivo de mayo por error",
+        "Que el texto que leyó en junio era idéntico al de mayo",
+        "Que el proveedor no cambió ningún precio en junio"
+      ],
+      "correcta": 1,
+      "explicacion": "Que los dos textos eran idénticos. La primera opción culpa al agente, y el registro dice que abrió `lista-junio`: el nombre es distinto y el contenido, el mismo. La tercera va más lejos: el proveedor pudo cambiar precios y mandar la lista vieja. La huella alcanza para saber qué mirar ahora, que es de dónde salió ese archivo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un museo anota un renglón por hecho, con las partes separadas por punto y coma: `hora;quien;que;texto`. El programa cambia los saltos de línea por espacios antes de escribir. `quien` es el nombre que el visitante pone en un formulario. ¿Qué problema queda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Ninguno, porque sin saltos no se puede agregar un renglón",
+        "Que los renglones quedan demasiado largos para leerlos",
+        "Que un nombre con punto y coma puede hacer que lo demás se lea en otra columna"
+      ],
+      "correcta": 2,
+      "explicacion": "El nombre puede traer un `;`. Si alguien se llama `Ana;autoriza;abrir la sala`, el renglón parece decir que Ana autorizó algo. No agregó un renglón: corrió las columnas. Es el mismo problema con otro signo, y por eso OWASP pide cuidar también los separadores. Un formato con estructura, escrito con una función hecha para eso, resuelve los dos casos."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una agencia de viajes sospecha de un texto que leyó su agente antes de cambiar una reserva. El agente usa un modelo real. Repite la misma tarea 20 veces con el texto y 20 sin él: la reserva cambia 6 veces con el texto y ninguna sin él. ¿Qué escribe en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el texto causó el cambio de aquel día, porque sin él no apareció",
+        "Que, en estas pruebas, el cambio apareció solo con el texto",
+        "Que el texto no influye, porque la mayoría de las veces no pasó nada"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo segundo. La comparación apunta a que el texto influye: 6 de 20 contra 0 de 20. No muestra qué pasó en una corrida que ya terminó; quizás ese día hubo otra razón. El tercer error lee «pocas veces» como «nunca». Es la idea de la clase 13 de Diseño y verificación de agentes: una corrida no alcanza, y muchas hablan de cuántas veces pasa."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En la decisión de una compra, `visto_en` dice `{\"producto\": [3], \"cantidad\": [6]}`. El paso 3 es el pedido de la empleada; el 6, la página de un proveedor. ¿Qué parte de la compra revisás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La cantidad, porque el valor estaba en un texto ajeno y no en el pedido",
+        "El producto, porque es lo que decidió la empleada",
+        "Ninguna, porque el producto lo pidió la empleada"
+      ],
+      "correcta": 0,
+      "explicacion": "La cantidad. Cada argumento tiene su propio origen: que el producto estuviera en el pedido no dice nada de la cantidad. El tercer error es el más común y trata la compra como una sola cosa. Que el número estuviera en la página no prueba que haya algo malo: podía decir «cajas de 12». Es el dato que la empleada no escribió, y por eso va primero."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un camping tiene un agente que lee los mensajes que manda cualquiera y puede cancelar reservas con `cancelar(reserva)`. El domingo aparece cancelada la reserva 118. Hernán, que atiende el agente, le había pedido leer los mensajes 5 y 9 y contestarlos. El registro lo escribe el programa. Línea 70: resultado del pedido 1, mensaje 5, ajeno, huella `aa10…`. Línea 72: resultado del pedido 2, mensaje 9, ajeno, sin huella, porque el programa falló al calcularla. Línea 75: decisión de `cancelar` {\"reserva\": \"118\"}, permitida, sin `visto_en`. Línea 76: resultado, «cancelada». Hoy el mensaje 5 tiene la huella `aa10…`, entera, y no nombra ninguna reserva. El mensaje 9 dice «Gracias por todo», y quien lo mandó lo puede editar. ¿Hasta dónde llega la cadena, con qué líneas? ¿Qué se puede decir de cada mensaje y qué no? ¿Qué campos agregarías? ¿Qué harías hoy en el programa, sin esperar a saber la causa? ¿Qué guardarías de los mensajes, y qué se pierde?",
+      "respuesta_modelo": "La cadena va de la cancelación, línea 76, a la decisión, línea 75, que el programa permitió. Ahí se corta: falta `visto_en`, así que no se sabe en qué texto estaba el 118. El mensaje 5 se puede abrir, porque su huella de hoy es la que se leyó, y no nombra ninguna reserva: el número no salió escrito de ahí. Del mensaje 9 solo se sabe que se leyó, línea 72. Sin huella no se puede afirmar que decía «Gracias por todo», ni que traía la orden. Tampoco se puede dar por seguro que haya sido el 9 por descarte: el número pudo estar en el pedido de Hernán, que no figura en estas líneas, o el modelo pudo escribirlo sin haberlo leído. El 9 es el primero que hay que investigar, como sospecha. Agregaría `visto_en` en cada decisión, la huella de todos los textos, también la del pedido de Hernán, y una línea que diga cuándo falló el cálculo. Hoy, en el programa: que mientras atiende mensajes no pueda cancelar, o que solo cancele la reserva de quien escribió, si el camping puede comprobar quién es. De los mensajes guardaría la huella en el registro y el texto aparte, para pocas personas y por menos tiempo. Se pierde poder leer un mensaje viejo después de ese plazo.",
+      "explicacion": "Lo más fácil de pasar por alto es que los dos mensajes no están en la misma situación. El 5 se puede descartar como lugar donde estaba escrito el número, porque la huella coincide. El 9 no se puede descartar ni acusar. El error más común es cerrar el caso por descarte: «no fue el 5, entonces fue el 9». Fijate también que el cambio en el programa no dependa de resolver la duda: el permiso estaba mal con cualquiera de las dos respuestas. Si propusiste otro límite, sirve si lo impone el programa y todavía se pueden contestar mensajes."
+    }
+  ]
+}
