@@ -1,5 +1,5 @@
 ---
-original: 4f1f8038f1f4
+original: 323bc24d5f01
 ---
 # What is inside an image
 
@@ -72,7 +72,7 @@ They are separated with commas or with semicolons. If a text has commas, it goes
 
 The commands are `bajar-catalogo --clave-en FILE`, `bajar-catalogo --clave KEY`, `rm`, `rm -r` and `cp SOURCE DESTINATION`. Paths are written in full, from `/`. You can use `$NAME` and `$(cat FILE)`. For anything else it answers “doesn't understand” and says on which line: that doesn't mean it is wrong in Docker.
 
-How it differs from a real image: the layers aren't compressed, it doesn't keep dates or owners of the files, there are no links or several architectures, and it only writes named markers. In a compressed image, the digest in the manifest is that of the compressed file.
+How it differs from a real image: the layers aren't compressed, it doesn't keep dates or owners of the files, there are no links or several architectures, and it only writes named markers. If the layers are compressed, the digest the manifest writes down for each one is that of the compressed file.
 
 `buscar` finds a text exactly as you write it. It doesn't see a key that is compressed, encrypted or written another way. It is for studying: don't use it to declare a real image clean.
 

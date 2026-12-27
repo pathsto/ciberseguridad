@@ -54,7 +54,7 @@ layer 1   usr/bin/bajar-catalogo
 - **`leeme.txt` is visible, and comes from layer 4.** Layer 3 deleted the base's and layer 4 brought another one.
 - **`config.ini` comes from layer 2.** The one from layer 1 was left underneath.
 
-**What Nahuel said.** Nahuel is right that a container launched from this image doesn't show the key. Not that the image doesn't carry it: it is whole in layer 2, and anyone who has the image can read it.
+**What Nahuel said.** Nahuel is right that a container launched from this image doesn't show the key. Nahuel is wrong that the image doesn't carry it: the key is whole in layer 2, and anyone who has the image can read it.
 
 ## 3. The program
 

@@ -179,9 +179,9 @@ def programa():
         probar(2, (es, en), mia, suya)
     tuyo.tapar = ref.tapar  # así el hueco 3 se prueba solo
     for es, en, datos in APLICAR:
-        probar(3, (es, en), llamar(tuyo.aplicar, datos), ref.aplicar(datos))
+        probar(3, (es, en), llamar(tuyo.aplicar, [dict(c) for c in datos]), ref.aplicar(datos))
     for es, en, datos, texto in BUSCAR:
-        da = llamar(tuyo.buscar, datos, texto)
+        da = llamar(tuyo.buscar, [dict(c) for c in datos], texto)
         try:
             da = sorted({(n, r) for n, r in da})
         except (TypeError, ValueError):

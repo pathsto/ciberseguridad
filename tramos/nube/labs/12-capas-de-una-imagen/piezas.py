@@ -208,7 +208,9 @@ class Obra:
         self.numero = numero
         orden, _, resto = linea.partition(" ")
         orden, resto = orden.upper(), resto.strip()
-        if orden != "FROM" and not self.tares and orden != "ARG":
+        if orden == "ARG" and not self.tares:
+            raise self.no_entiendo(t("ARG antes de FROM", "ARG before FROM"))
+        if orden != "FROM" and not self.tares:
             raise self.error("antes va FROM.", "FROM goes first.")
         hacer = {"FROM": self.desde, "ARG": self.arg, "ENV": self.poner_env, "COPY": self.copiar, "RUN": self.correr, "CMD": self.poner_cmd, "USER": self.poner_usuario}.get(orden)
         if not hacer:

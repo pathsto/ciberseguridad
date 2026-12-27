@@ -111,6 +111,7 @@ BUSCA = "        for ruta, contenido in capa.items():\n            if texto in c
 BORRA = P[P.index("    borrado = carpeta"):P.index("\n\ndef aplicar")]
 for texto in (
     cambio(P, (UNA, "        marcas = [r for r in capa if es_marca(r)]\n        for marca in marcas:\n            tapar(vista, marca)\n        vista.update({r: numero for r in capa if r not in marcas})\n")),
+    cambio(P, (UNA, "        for ruta in list(capa):\n            if es_marca(ruta):\n                tapar(vista, ruta)\n                del capa[ruta]\n        for ruta in capa:\n            vista[ruta] = numero\n")),
     cambio(P, (BUSCA, "        for ruta in capa:\n            if capa[ruta].find(texto) >= 0:\n                hallados.insert(0, [numero, ruta])\n")),
     cambio(P, (BORRA, "    if nombre == OPACA:\n        fuera = [r for r in vista if r.startswith(carpeta)]\n    else:\n        cual = carpeta + nombre.replace(MARCA, '', 1)\n        fuera = [r for r in vista if (r + '/').startswith(cual + '/')]\n    for r in fuera:\n        vista.pop(r)\n")),
     cambio(P, ('"sha256:" + hashlib.sha256(datos).hexdigest()', 'f"sha256:{hashlib.new(\'sha256\', datos).hexdigest()}"')),
@@ -147,7 +148,7 @@ de_nuevo("en")
 poner("recetas.csv", "recipe,in_layer,in_config,explanation\nuno,layer 2,no,\ndos,none,yes: twice,\ntres,yes,no,I thought the mount stayed\n")
 poner("faro.csv", cambio(leer("solucion/faro.en.csv"), ("yes,3,2,", "yes,layer 3,only in layer 2,"), ("configuracion,,,no,", "config,,,none,")))
 correr("revisar.py", dice=["Done", "explained: tres"])
-print("15 entregas distintas que cumplen: pasan")
+print("16 entregas distintas que cumplen: pasan")
 
 # 6. Las que no cumplen se notan.
 for hueco, texto in (
@@ -187,6 +188,7 @@ for texto, dice in (
     (cambio(D, ("servidor.py config.ini leeme.txt", ".")), "no entiende «COPY"),
     (cambio(D, ("&&", ";")), "no entiende"),
     (cambio(D, ('"python3",', "'python3',")), "comillas dobles"),
+    ("ARG CLAVE\n" + D, "no entiende ARG antes de FROM"),
     ("", "falta la instrucción FROM"),
 ):
     de_nuevo()

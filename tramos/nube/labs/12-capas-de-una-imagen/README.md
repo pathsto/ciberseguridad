@@ -69,7 +69,7 @@ Se separan con coma o con punto y coma. Si un texto lleva comas, va entre comill
 
 Las órdenes son `bajar-catalogo --clave-en ARCHIVO`, `bajar-catalogo --clave CLAVE`, `rm`, `rm -r` y `cp ORIGEN DESTINO`. Las rutas van completas, desde `/`. Se puede usar `$NOMBRE` y `$(cat ARCHIVO)`. Ante otra cosa contesta «no entiende» y dice en qué renglón: no quiere decir que en Docker esté mal.
 
-En qué se aparta de una imagen de verdad: las capas no están comprimidas, no guarda fechas ni dueños de los archivos, no hay enlaces ni varias arquitecturas, y las marcas con nombre son las únicas que escribe. En una imagen comprimida, el digest del manifiesto es el del archivo comprimido.
+En qué se aparta de una imagen de verdad: las capas no están comprimidas, no guarda fechas ni dueños de los archivos, no hay enlaces ni varias arquitecturas, y las marcas con nombre son las únicas que escribe. Si las capas están comprimidas, el digest que el manifiesto anota para cada una es el del archivo comprimido.
 
 `buscar` encuentra un texto tal como lo escribís. No ve una clave comprimida, cifrada o escrita de otra forma. Es para estudiar: no lo uses para dar por limpia una imagen real.
 
