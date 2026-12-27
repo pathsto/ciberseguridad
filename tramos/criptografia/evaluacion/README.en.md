@@ -1,5 +1,5 @@
 ---
-original: 00ec7779cf12
+original: 742a4f6b7255
 ---
 
 # Applied cryptography assessment
