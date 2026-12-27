@@ -136,7 +136,7 @@ controlar_agente() {
             problema "$1" "falta $archivo"
         elif ! legible "$1/$archivo"; then
             problema "$1" "$archivo no se puede leer como un objeto JSON"
-        elif ! jq -e '.preguntas | type == "array" and length >= 1 and length <= 5' "$1/$archivo" >/dev/null 2>&1; then
+        elif ! jq -e --arg en "$archivo" '.preguntas | type == (if $en == "autoevaluacion.en.json" then "object" else "array" end) and length >= 1 and length <= 5' "$1/$archivo" >/dev/null 2>&1; then
             problema "$1" "$archivo tiene que traer de 1 a 5 preguntas"
         fi
     done
