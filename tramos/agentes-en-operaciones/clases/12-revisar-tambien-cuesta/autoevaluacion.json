@@ -38,7 +38,7 @@
     },
     {
       "id": "final-4",
-      "enunciado": "Caso ficticio. En una fábrica de dominós, el día de pico el agente propone cerrar 120 alertas: «son iguales y son ruido». Nadie las abrió. Valen los permisos de la clase 4 de este tramo. ¿Qué se hace al terminar el turno?",
+      "enunciado": "Caso ficticio. En una fábrica de dominós, el día de pico el agente propone cerrar 120 alertas: «son iguales y son ruido». Nadie las abrió. Una regla escrita dice que cerrar una alerta lo decide una persona. ¿Qué se hace al terminar el turno?",
       "tipo": "opcion",
       "opciones": [
         "Las cierra el agente, y se anotan como atendidas",
@@ -46,7 +46,7 @@
         "Las cierra el programa, porque comprobó que son iguales"
       ],
       "correcta": 1,
-      "explicacion": "La segunda. En la clase 4, cerrar es solo de una persona, porque una alerta cerrada no la vuelve a mirar nadie. El error más probable es el tercero: que se parezcan no prueba que la real no esté entre ellas. Si una persona decide cerrarlas sin abrirlas, se anotan como «cerradas sin mirar», nunca como atendidas."
+      "explicacion": "La segunda. Como en la clase 4 de este tramo, cerrar es solo de una persona, porque una alerta cerrada no la vuelve a mirar nadie. El error más probable es el tercero: que se parezcan no prueba que la real no esté entre ellas. Si una persona decide cerrarlas sin abrirlas, se anotan como «cerradas sin mirar», nunca como atendidas."
     },
     {
       "id": "final-5",

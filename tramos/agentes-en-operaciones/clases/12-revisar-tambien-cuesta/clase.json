@@ -12,7 +12,7 @@
   "entender": [
     "Por qué un agente puede ahorrar tiempo en cada alerta y dejar igual una cola que crece.",
     "Por qué revisar más rápido puede mejorar los números y empeorar el control.",
-    "Por qué lo que no entra en un turno tiene que quedar a la vista, y en un orden que no maneje quien ataca."
+    "Por qué lo que no entra en un turno tiene que quedar a la vista, y en un orden que no dependa de lo que escribe quien ataca."
   ],
   "construir": {
     "que": "Tres cuentas y una regla en Python: cuánto lleva cada alerta con un agente, hasta cuánto puede llevar revisarla, qué días no cierran y en qué orden se atiende un día de pico. Con ellas, la tabla de un turno, sus dos límites y la regla escrita para el día en que no entra todo.",
@@ -28,7 +28,7 @@
   "requiere": [
     "deteccion/10"
   ],
-  "minutos": 279,
+  "minutos": 289,
   "bibliografia": [
     {
       "ref": "alert-bench",
@@ -102,7 +102,7 @@
     {
       "id": "practica",
       "tipo": "practica",
-      "titulo": "¿Cuántas entran en un turno? (170 min)",
+      "titulo": "¿Cuántas entran en un turno? (180 min)",
       "archivo": "practica.md",
       "lab": "labs/12-revisar-tambien-cuesta",
       "verifica": "labs/12-revisar-tambien-cuesta/check.sh",

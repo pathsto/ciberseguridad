@@ -169,6 +169,8 @@ def incorrectas(buena, corte):
         "devuelve cuántos días fallan": cambiar(buena, "return fallan", "return len(fallan)"),
         "la regla lee el texto": con_regla('    return ("urgente" not in alerta["texto"].lower(), alerta["hora"])'),
         "la regla mira el largo del texto": con_regla('    return (-alerta["importancia"], len(alerta["texto"]))'),
+        "la regla busca una palabra que no está en las pruebas": con_regla('    return ("caída" not in alerta["texto"], alerta["hora"])'),
+        "la regla busca un signo, con get": con_regla('    return ("!" not in alerta.get("texto", ""), alerta["hora"])'),
         "la regla es al azar": con_regla("    return random.random()", "import random\n\n\n"),
         "la regla mezcla números y textos": con_regla('    return 0 if alerta["importancia"] == 3 else alerta["hora"]'),
         "la regla no contesta siempre": con_regla('    if alerta["importancia"] > 1:\n        return 0'),

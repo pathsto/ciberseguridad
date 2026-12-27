@@ -22,7 +22,7 @@ Necesitás Python 3.9 o posterior. No se instala nada más. En Windows, escribí
 - **`no_cierran(dias)`** devuelve una lista con el número (`dia`) de cada día que no cierra, sin repetir y en cualquier orden. Si cierran todos, la lista vacía. Un día no cierra si:
   - `esperaban + entraron` no es igual a `atendidas + cerradas + quedan`, o
   - `esperaban` no es igual a `quedan` del día anterior de la lista. Al primero no se le pide esto.
-- **`regla(alerta)`** devuelve un valor, y va primero la alerta que tiene el más chico. Puede ser un número, un texto o varios valores entre paréntesis, siempre de la misma forma. Si dos empatan, va primero la que llegó antes. Vale cualquier orden, si con la misma alerta da siempre lo mismo y no cambia con `texto`.
+- **`regla(alerta)`** devuelve un valor, y va primero la alerta que tiene el más chico. Puede ser un número, un texto o varios valores entre paréntesis, siempre de la misma forma. Si dos empatan, va primero la que llegó antes. Vale cualquier orden, si con la misma alerta da siempre lo mismo y no lee `texto`.
 
 No redondees los minutos: se aceptan con dos decimales, y con menos no.
 

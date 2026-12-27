@@ -6,7 +6,7 @@ Para cada una, decidí si es correcta. Para las que marques como equivocadas, es
 
 > **Qué aprendimos sobre el tiempo de Elsa**
 >
-> 1. En un día de 120 alertas, a Elsa le sobran 96 minutos.
+> 1. Con el agente, en un día de 120 alertas y ninguna en espera, a Elsa le sobran 96 minutos.
 > 2. El agente ahorra 2,8 minutos por alerta, así que el día de 300 le dejó 840 minutos libres.
 > 3. Si revisar cada propuesta llevara 4,8 minutos, el agente no ahorraría tiempo: cada alerta llevaría lo mismo que a mano.
 > 4. Con lo que sobra en espera y 120 alertas por día, la cola del pico llega a cero al terminar el día 7.

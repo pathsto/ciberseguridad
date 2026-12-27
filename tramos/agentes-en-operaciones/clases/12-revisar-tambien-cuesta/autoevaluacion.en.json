@@ -1,5 +1,5 @@
 {
-  "original": "5d683fccbbc2",
+  "original": "e6a860812be2",
   "preguntas": {
     "final-1": {
       "enunciado": "Fictional case. At a rug factory, the shift has 240 minutes, 50 alerts arrive and by hand each one takes 8. They try two agents. With **A**, reviewing takes 2 minutes and one in two is redone. With **B**, reviewing takes 3 and one in eight is redone. With which one do the 50 fit?",
@@ -29,13 +29,13 @@
       "explicacion": "6: each shift handles 60 and receives 45, so it catches up on 15, and 90 ÷ 15 = 6. The most likely mistake is 2, which comes from 90 ÷ 60 and forgets that another 45 arrive tomorrow. That’s why a one-day peak is paid for over several."
     },
     "final-4": {
-      "enunciado": "Fictional case. At a domino factory, on the peak day the agent proposes closing 120 alerts: “they’re the same and they’re noise”. Nobody opened them. The permissions from class 4 of this stage apply. What’s done at the end of the shift?",
+      "enunciado": "Fictional case. At a domino factory, on the peak day the agent proposes closing 120 alerts: “they’re the same and they’re noise”. Nobody opened them. A written rule says that closing an alert is a person’s decision. What’s done at the end of the shift?",
       "opciones": [
         "The agent closes them, and they’re noted as handled",
         "They stay waiting, in plain view, until a person decides",
         "The program closes them, because it checked they’re the same"
       ],
-      "explicacion": "The second. In class 4, only a person closes, because nobody looks at a closed alert again. The most likely mistake is the third: looking alike doesn’t prove the real one isn’t among them. If a person decides to close them without opening them, they’re noted as “closed without looking”, never as handled."
+      "explicacion": "The second. As in class 4 of this stage, only a person closes, because nobody looks at a closed alert again. The most likely mistake is the third: looking alike doesn’t prove the real one isn’t among them. If a person decides to close them without opening them, they’re noted as “closed without looking”, never as handled."
     },
     "final-5": {
       "enunciado": "Fictional case. At a whistle factory they redo one in three proposals. Someone wants to pay for a configuration that spends eight times as many tokens: “there’ll be less to redo”. Think of the study in the class. What do you answer?",

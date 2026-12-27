@@ -38,6 +38,7 @@ T = {
            "r_todas": "da un valor para cada alerta, y se pueden ordenar", "r_orden": "los valores no se pueden comparar entre sí: {}",
            "r_fija": "con la misma alerta da siempre lo mismo", "r_fija_mal": "dio dos valores distintos para {}",
            "r_texto": "no depende de lo que escribe quien manda la alerta", "r_texto_mal": "al cambiar solo el campo texto de {}, cambió el valor",
+           "r_texto_lee": "lee el campo texto de {}: sacalo de la regla",
            "r_nan": "dio un valor que no es un número (nan) para {}",
            "mal": "Para revisar: {}.", "todo": "Todo bien. Prueba las cuentas y que tu regla sea fija. No dice si tu regla te conviene."},
     "en": {"nada": "it returned nothing: it isn't written yet or the return is missing", "error": "stops with {}: {}", "espera": "expected {} and got {}",
@@ -45,9 +46,23 @@ T = {
            "r_todas": "gives a value for each alert, and they can be sorted", "r_orden": "the values can't be compared with each other: {}",
            "r_fija": "always gives the same for the same alert", "r_fija_mal": "it gave two different values for {}",
            "r_texto": "doesn't depend on what the sender of the alert writes", "r_texto_mal": "changing only the texto field of {} changed the value",
+           "r_texto_lee": "it reads the texto field of {}: take it out of the rule",
            "r_nan": "it gave a value that isn't a number (nan) for {}",
            "mal": "To review: {}.", "todo": "All good. It tests the counts and that your rule is fixed. It doesn't say whether your rule suits you."},
 }
+
+
+class Vigilada(dict):
+    """Una alerta que anota si alguien leyó el campo texto."""
+    leyo = False
+
+    def __getitem__(self, campo):
+        self.leyo = self.leyo or campo == "texto"
+        return super().__getitem__(campo)
+
+    def get(self, campo, otro=None):
+        self.leyo = self.leyo or campo == "texto"
+        return super().get(campo, otro)
 
 
 def principal():
@@ -123,7 +138,15 @@ def revisar_regla(regla, t, decir, intentar):
     if cambio:
         return
     cambio = next((a["id"] for a, valor in zip(alertas, valores) for texto in TEXTOS if intentar(regla, {**a, "texto": texto})[0] != valor), None)
-    decir("regla", t["r_texto"], cambio and t["r_texto_mal"].format(cambio))
+    if cambio:
+        decir("regla", t["r_texto"], t["r_texto_mal"].format(cambio))
+        return
+    # Una palabra que no está en TEXTOS no cambiaría el valor: por eso también se mira si la regla lee el campo
+    vigiladas = [Vigilada(a) for a in alertas]
+    for alerta in vigiladas:
+        intentar(regla, alerta)
+    lee = next((a["id"] for a in vigiladas if a.leyo), None)
+    decir("regla", t["r_texto"], lee and t["r_texto_lee"].format(lee))
 
 
 if __name__ == "__main__":

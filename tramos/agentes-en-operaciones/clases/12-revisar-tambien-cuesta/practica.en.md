@@ -1,11 +1,11 @@
 ---
-original: e8ed517648ce
+original: 07b52da80d82
 ---
 # How many fit in a shift?
 
 To compare with your notes from reading 3: **a**, 100 handled and 40 + 240 − 100 = 180 left; **b**, 100 fit and 70 arrive, so you catch up on 30 per day: 6 days; **c**, under “closed without looking”, and if one was real nobody will see it; **d**, that the limit was reached, that 240 − 150 = 90 were left with no proposal, which ones they are and who can raise it.
 
-The practice adds up to 170 minutes in seven parts. You can stop at the end of any of them: “To pick up again” says what to save. The best place is the end of part 3.
+The practice adds up to 180 minutes in seven parts. You can stop at the end of any of them: “To pick up again” says what to save. The best place is the end of part 3.
 
 **Help allowed: documentation** in parts 1 to 6: the texts of the class, the lab’s README, the linked texts and the [Python documentation](https://docs.python.org/3/). In part 7, **no help**. Everything is free and needs no account.
 
@@ -121,7 +121,7 @@ Without running anything: use the saved output of `pico`.
 
 **To pick up again:** save the calculations.
 
-## 5. Your rule for the peak day (25 min)
+## 5. Your rule for the peak day (35 min)
 
 Each alert comes with `importancia` (importance), from 1 to 3, according to the inventory (3 is the highest); `dia` (day) and `hora` (time) it arrived; `equipo` (machine); `tipo` (type); `repetida` (repeated), how many that machine has had that night, counting this one; and `texto` (text), written by whoever sends the request.
 

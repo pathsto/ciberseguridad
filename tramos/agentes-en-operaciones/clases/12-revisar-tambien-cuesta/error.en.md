@@ -1,5 +1,5 @@
 ---
-original: 8af1d3a0a0be
+original: 0cf11f511d92
 ---
 # The report for management
 
@@ -9,7 +9,7 @@ For each one, decide whether it’s correct. For the ones you mark as wrong, wri
 
 > **What we learned about Elsa’s time**
 >
-> 1. On a day with 120 alerts, Elsa has 96 minutes left over.
+> 1. With the agent, on a day with 120 alerts and none waiting, Elsa has 96 minutes left over.
 > 2. The agent saves 2.8 minutes per alert, so the day with 300 left her 840 minutes free.
 > 3. If reviewing each proposal took 4.8 minutes, the agent wouldn’t save time: each alert would take the same as by hand.
 > 4. With what doesn’t fit left waiting and 120 alerts per day, the queue from the peak reaches zero at the end of day 7.

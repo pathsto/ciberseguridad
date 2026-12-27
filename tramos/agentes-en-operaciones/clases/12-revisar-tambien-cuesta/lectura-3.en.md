@@ -1,5 +1,5 @@
 ---
-original: 2e73a05ab0c1
+original: 15a4982f5e2c
 ---
 # The day too many arrive
 
@@ -23,14 +23,15 @@ The first isn’t always ruled out: maybe reviewing was taking longer than it ne
 
 The third works if what’s waiting is **in plain view** and in an order that isn’t argued about that day.
 
-## A rule the attacker doesn’t control
+## A rule the attacker doesn’t write
 
 An order comes from a **fixed rule**: with the same data, it always gives the same. What matters is where that data comes from:
 
-- **The organization sets it:** how important each machine is in the inventory, what time the alert arrived, how many that machine has had that night.
+- **The organization sets it:** how important each machine is in the inventory.
+- **The system records it, but the attacker can shift it:** what time the alert arrived and how many that machine has had that night. They don’t write those numbers, but they choose when to send and how much.
 - **The sender writes it:** the text of a form, an account name. If the rule says “first whatever says urgent”, the attacker writes “urgent”.
 
-No rule handles everything first. Ordering by importance leaves for later a real alert on a machine that matters little. Ordering by arrival leaves for later what arrived behind the noise. The attacker can’t change how important a machine is, but they can choose **which one to send the noise to**. You choose the rule knowing what it leaves for last, and you look at how long the one that waits longest ends up waiting.
+No rule handles everything first. Ordering by importance leaves for later a real alert on a machine that matters little. Ordering by arrival leaves for later what arrived behind the noise. The attacker can’t change how important a machine is, but they can choose **which one to send the noise to, when and how much**. You choose the rule knowing what it leaves for last, and you look at how long the one that waits longest ends up waiting.
 
 ## A spending limit, and what’s seen when it’s reached
 

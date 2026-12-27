@@ -20,14 +20,15 @@ La primera no se descarta siempre: puede ser que revisar llevara más de lo nece
 
 La tercera sirve si lo que espera está **a la vista** y en un orden que no se discute ese día.
 
-## Una regla que no maneja quien ataca
+## Una regla que no escribe quien ataca
 
 Un orden sale de una **regla fija**: con los mismos datos, da siempre lo mismo. Lo que importa es de dónde salen esos datos:
 
-- **Los pone la organización:** qué importancia tiene cada equipo en el inventario, a qué hora llegó la alerta, cuántas lleva ese equipo esa noche.
+- **Los pone la organización:** qué importancia tiene cada equipo en el inventario.
+- **Los anota el sistema, pero quien ataca los puede mover:** a qué hora llegó la alerta y cuántas lleva ese equipo esa noche. No escribe esos números, pero elige cuándo manda y cuánto.
 - **Los escribe quien manda:** el texto de un formulario, un nombre de cuenta. Si la regla dice «primero lo que diga urgente», quien ataca escribe «urgente».
 
-Ninguna regla atiende todo primero. Ordenar por importancia deja para después una alerta real en un equipo que importa poco. Ordenar por llegada deja para después lo que llegó detrás del ruido. Quien ataca no puede cambiar la importancia de un equipo, pero sí **a cuál le manda el ruido**. La regla se elige sabiendo qué deja para el final, y se mira cuánto llega a esperar la que más espera.
+Ninguna regla atiende todo primero. Ordenar por importancia deja para después una alerta real en un equipo que importa poco. Ordenar por llegada deja para después lo que llegó detrás del ruido. Quien ataca no puede cambiar la importancia de un equipo, pero sí **a cuál le manda el ruido, cuándo y cuánto**. La regla se elige sabiendo qué deja para el final, y se mira cuánto llega a esperar la que más espera.
 
 ## Un tope de gasto, y qué se ve cuando se alcanza
 

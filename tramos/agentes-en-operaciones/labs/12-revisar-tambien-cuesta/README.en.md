@@ -1,5 +1,5 @@
 ---
-original: dfa265718d45
+original: 6b8e46fd2d7b
 ---
 # Reviewing costs too: how many alerts fit in a shift
 
@@ -25,7 +25,7 @@ You need Python 3.9 or later. Nothing else is installed. On Windows, type `py` i
 - **`no_cierran(dias)`** (don’t balance) returns a list with the number (`dia`) of each day that doesn’t balance, with no repeats and in any order. If they all balance, the empty list. A day doesn’t balance if:
   - `esperaban + entraron` (waiting + came in) isn’t equal to `atendidas + cerradas + quedan` (handled + closed + left), or
   - `esperaban` isn’t equal to `quedan` of the previous day in the list. This isn’t asked of the first one.
-- **`regla(alerta)`** (rule) returns a value, and the alert with the smallest goes first. It can be a number, a text or several values in parentheses, always in the same form. If two tie, the one that arrived earlier goes first. Any order is valid, if it always gives the same for the same alert and doesn’t change with `texto`.
+- **`regla(alerta)`** (rule) returns a value, and the alert with the smallest goes first. It can be a number, a text or several values in parentheses, always in the same form. If two tie, the one that arrived earlier goes first. Any order is valid, if it always gives the same for the same alert and doesn’t read `texto`.
 
 Don’t round the minutes: two decimals are accepted, fewer aren’t.
 

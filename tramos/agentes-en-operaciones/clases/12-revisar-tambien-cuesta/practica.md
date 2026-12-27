@@ -2,7 +2,7 @@
 
 Para comparar con tus notas de la lectura 3: **a**, 100 atendidas y 40 + 240 − 100 = 180 que quedan; **b**, entran 100 y llegan 70, así que se recuperan 30 por día: 6 días; **c**, en «cerradas sin mirar», y si una era real nadie la va a ver; **d**, que se llegó al tope, que 240 − 150 = 90 quedaron sin propuesta, cuáles son y quién puede subirlo.
 
-La práctica suma 170 minutos en siete partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. El mejor corte es al final de la parte 3.
+La práctica suma 180 minutos en siete partes. Podés cortar al terminar cualquiera: «Para retomar» dice qué guardar. El mejor corte es al final de la parte 3.
 
 **Ayuda permitida: documentación** en las partes 1 a 6: los textos de la clase, el README del laboratorio, los textos enlazados y la [documentación de Python](https://docs.python.org/es/3/). En la parte 7, **sin ayuda**. Todo es gratis y sin cuenta.
 
@@ -116,7 +116,7 @@ Sin correr nada: usá la salida guardada de `pico`.
 
 **Para retomar:** guardá las cuentas.
 
-## 5. Tu regla para el día de pico (25 min)
+## 5. Tu regla para el día de pico (35 min)
 
 Cada alerta trae `importancia`, de 1 a 3, según el inventario (3 es la más alta); `dia` y `hora` en que llegó; `equipo`; `tipo`; `repetida`, cuántas lleva ese equipo esa noche, contando esta; y `texto`, que lo escribe quien manda el pedido.
 
