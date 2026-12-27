@@ -309,6 +309,28 @@
       "revisado": null
     },
     {
+      "id": "timeout-man",
+      "titulo": "timeout(1), manual de Debian 13",
+      "autor": "Padraig Brady y el proyecto GNU",
+      "url": "https://manpages.debian.org/trixie/coreutils/timeout.1.en.html",
+      "licencia": "GPL-3.0 o posterior (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído entero. Dice que al cumplirse el tiempo manda TERM, que un programa puede ignorarla, y para qué sirven --signal y --kill-after.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ubuntu-2404-notas",
+      "titulo": "Ubuntu 24.04 LTS (Noble Numbat) release notes",
+      "autor": "Canonical y la comunidad de Ubuntu",
+      "url": "https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890",
+      "licencia": "Sin licencia abierta declarada (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: la parte sobre unprivileged user namespaces. Explica por qué AppArmor los limita, que es lo que impide usar bwrap tal cual.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "python-json-es",
       "titulo": "json: codificador y decodificador JSON (edición en español)",
       "autor": "Python Software Foundation",

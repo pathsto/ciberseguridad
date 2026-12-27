@@ -1,0 +1,146 @@
+{
+  "id": "seguridad-agentes/14",
+  "titulo": "Sandbox: cuando el agente corre código",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Moverte entre carpetas y correr un programa de Python en la terminal, como en Resolución de problemas y programación.",
+    "Ayuda, pero no hace falta: tener una máquina virtual con Debian 13, como en Arquitectura de computadoras y sistemas operativos. Sin ella, la clase se hace con salidas guardadas."
+  ],
+  "entender": [
+    "Por qué revisar el pedido no dice qué va a hacer el código que escribió el agente.",
+    "Por qué un encierro que parte de vacío falla de otra manera que uno que tapa lo peligroso.",
+    "Qué deja pasar un encierro aunque cada opción haga lo suyo."
+  ],
+  "construir": {
+    "que": "Un comando que encierra código generado con bubblewrap y `timeout`, con el motivo de cada opción, y una tabla de seis intentos antes y después. Con tu máquina virtual o con salidas guardadas.",
+    "comprobar": "Corré con el mismo encierro un programa que intenta seis cosas y otro que hace la tarea, y mirá desde afuera qué lograron, o leelo en las salidas guardadas. Después montá la carpeta personal entera: las claves tienen que volver a aparecer. Si solo mirás la suma, los dos encierros parecen iguales."
+  },
+  "objetivos": [
+    "Explicar qué alcanza un programa que corre con tu cuenta y por qué el pedido no lo limita.",
+    "Armar un encierro que parta de vacío, con un motivo para cada opción.",
+    "Comprobar desde afuera qué logró un programa, sin tomar por evidencia lo que él dice.",
+    "Decir qué vuelve a quedar a mano cuando se monta una carpeta de más.",
+    "Nombrar lo que un encierro no cubre y tratar su resultado como texto ajeno."
+  ],
+  "requiere": [],
+  "minutos": 282,
+  "bibliografia": [
+    {
+      "ref": "bubblewrap",
+      "grupo": "base",
+      "para_que": "En inglés. «Sandbox security» y «Limitations»: por qué la protección depende de las opciones y qué puede servir para salir."
+    },
+    {
+      "ref": "bwrap-manual",
+      "grupo": "base",
+      "para_que": "En inglés. Qué hace cada opción de la práctica y en qué orden se aplican."
+    },
+    {
+      "ref": "timeout-man",
+      "grupo": "base",
+      "para_que": "En inglés. Qué señal manda al cortar y por qué un programa puede ignorarla."
+    },
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «Scoping Tools»: por qué una herramienta que corre cualquier comando necesita un límite afuera del modelo."
+    },
+    {
+      "ref": "ubuntu-2404-notas",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La parte sobre *unprivileged user namespaces* explica por qué `bwrap` no anda tal cual en Ubuntu 24.04."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Un programa para la calesita (7 min)",
+      "texto": "Caso ficticio. Un taller que repara calesitas usa un agente que escribe programas chicos y los corre en la computadora de Ulises. Antes de correr uno, le muestra el pedido: «Sumar las horas de trabajo de la planilla». Ulises lo aprueba. El total sale bien. Una semana después aparece, en la carpeta de resultados que ve todo el taller, una copia de la clave del banco. ¿Qué sabía Ulises cuando aprobó? ¿Qué cosas de su computadora tenía al alcance ese programa? Si pudieras elegir qué ponerle al alcance, ¿qué le darías para esa tarea, y nada más? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "El pedido era sumar una planilla (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "El pedido, el código y el límite (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Cada opción abre o cierra una cosa (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Leer un encierro (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que queda después del encierro (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Cortes, resultados y permisos de más (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/14-sandbox-cuando-el-agente-corre-codigo",
+      "verifica": "labs/14-sandbox-cuando-el-agente-corre-codigo/check.sh",
+      "titulo": "Un límite por vez (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, separá tres cosas: qué dice el programa, qué se vio desde afuera y qué hizo el comando.",
+      "titulo": "Las notas para el encierro definitivo (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (17 min)"
+    }
+  ]
+}

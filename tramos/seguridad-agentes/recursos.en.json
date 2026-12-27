@@ -1,5 +1,5 @@
 {
-  "original": "f2dbd50e867b",
+  "original": "fa0e2e8fbabf",
   "recursos": {
     "owasp-agentes": {
       "titulo": "AI Agent Security Cheat Sheet",
@@ -112,6 +112,14 @@
     "bwrap-manual": {
       "titulo": "bwrap(1), Debian 13 manual",
       "por_que": "Class 14. Read: the description and the options on files, network, environment and session. It is the reference for each option, in the version that Debian 13 carries."
+    },
+    "timeout-man": {
+      "titulo": "timeout(1), Debian 13 manual",
+      "por_que": "Class 14. Read in full. It says that when the time is up it sends TERM, that a program can ignore it, and what --signal and --kill-after are for."
+    },
+    "ubuntu-2404-notas": {
+      "titulo": "Ubuntu 24.04 LTS (Noble Numbat) release notes",
+      "por_que": "Class 14. Read: the part on unprivileged user namespaces. It explains why AppArmor limits them, which is what prevents using bwrap as is."
     },
     "python-json-es": {
       "titulo": "json: JSON encoder and decoder (Spanish edition)",

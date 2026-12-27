@@ -1,0 +1,81 @@
+{
+  "original": "dc3452d80994",
+  "titulo": "Sandbox: when the agent runs code",
+  "objetivos": [
+    "Explain what a program running under your account can reach and why the request doesn't limit it.",
+    "Build an enclosure that starts from empty, with a reason for each option.",
+    "Check from outside what a program achieved, without taking what it says as evidence.",
+    "Say what comes back within reach when one folder too many is mounted.",
+    "Name what an enclosure doesn't cover and treat its result as outside text."
+  ],
+  "saber_antes": [
+    "Move between folders and run a Python program in the terminal, as in Problem solving and programming.",
+    "It helps, but isn't needed: having a virtual machine with Debian 13, as in Computer architecture and operating systems. Without it, the class is done with saved outputs."
+  ],
+  "entender": [
+    "Why reviewing the request doesn't say what the code the agent wrote will do.",
+    "Why an enclosure that starts from empty fails differently from one that covers what's dangerous.",
+    "What an enclosure lets through even if each option does its job."
+  ],
+  "construir": {
+    "que": "A command that encloses generated code with bubblewrap and `timeout`, with the reason for each option, and a table of six attempts before and after. With your virtual machine or with saved outputs.",
+    "comprobar": "With the same enclosure, run a program that attempts six things and another that does the task, and look from outside at what they achieved, or read it in the saved outputs. Then mount the whole personal folder: the keys have to appear again. If you only look at the sum, both enclosures seem the same."
+  },
+  "bibliografia": {
+    "bubblewrap": {
+      "para_que": "In English. “Sandbox security” and “Limitations”: why protection depends on the options and what can be used to get out."
+    },
+    "bwrap-manual": {
+      "para_que": "In English. What each option in the practice does and in what order they're applied."
+    },
+    "timeout-man": {
+      "para_que": "In English. Which signal it sends when it cuts and why a program can ignore it."
+    },
+    "owasp-agentes": {
+      "para_que": "In English. “Scoping Tools”: why a tool that runs any command needs a limit outside the model."
+    },
+    "ubuntu-2404-notas": {
+      "para_que": "In English. The part on unprivileged user namespaces explains why `bwrap` doesn't work as is on Ubuntu 24.04."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A program for the merry-go-round (7 min)",
+      "texto": "Fictional case. A workshop that repairs merry-go-rounds uses an agent that writes small programs and runs them on Ulises's computer. Before running one, it shows the request: “Add up the working hours in the spreadsheet”. Ulises approves it. The total comes out right. A week later, in the results folder that the whole workshop sees, a copy of the bank key appears. What did Ulises know when approving? What things on that computer were within the program's reach? If you could choose what to put within its reach, what would you give it for that task, and nothing else? Answer without looking anything up. Also write down which piece of data would make you change your mind. Save your answer: you're going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "The request was to add up a spreadsheet (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "The request, the code and the limit (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "Each option opens or closes one thing (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Reading an enclosure (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What's left after the enclosure (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Cuts, results and permissions to spare (6 min)"
+    },
+    "practica": {
+      "titulo": "One limit at a time (170 min)"
+    },
+    "error": {
+      "titulo": "The notes for the final enclosure (18 min)",
+      "pista": "For each note, separate three things: what the program says, what was seen from outside and what the command did."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (17 min)"
+    }
+  }
+}

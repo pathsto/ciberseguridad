@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un taller de barriletes corre el código de su agente con `bwrap --bind / / --unshare-net`. ¿Qué puede hacer ese código con las claves que están en archivos de la misma cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Leerlas y dejarlas escritas en otro archivo",
+        "Nada: bubblewrap parte de un sistema de archivos vacío",
+        "Leerlas y mandarlas a un servidor por la red"
+      ],
+      "correcta": 0,
+      "explicacion": "Leerlas y escribirlas en otro lado. `--bind / /` puso el disco entero adentro, con permiso para escribir. Es cierto que bubblewrap parte de vacío, y esa opción lo llenó. Mandarlas por la red no puede, porque `--unshare-net` le da una red vacía. Pero un archivo que después lee alguien, o el propio agente, también es una salida."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una fábrica de velas, el código del agente necesita leer `pedidos/`. En la misma carpeta alguien dejó `clave.txt`. Montan todo con `--ro-bind`, para protegerla. ¿Qué pasa con la clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "Está protegida: en solo lectura no se puede sacar de ahí",
+        "Está protegida mientras el programa no sepa cómo se llama",
+        "El programa la puede leer; lo que no puede es cambiarla"
+      ],
+      "correcta": 2,
+      "explicacion": "La puede leer. Solo lectura impide cambiar, no leer ni copiar. El segundo error confía en que nadie sepa el nombre, y un programa puede pedir la lista de la carpeta. Lo que conviene es que la clave no entre: moverla a otra carpeta, o montar solo los archivos que la tarea usa."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Un encierro tiene estos dos renglones, en este orden: `--bind /home/tomas/salida /home/tomas/salida` y `--ro-bind /home/tomas /home/tomas`. El programa quiere dejar su resultado en `salida`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo deja: `salida` entró con permiso para escribir",
+        "No puede: el segundo renglón tapa a `salida` con solo lectura",
+        "Lo deja, y además puede escribir en toda la carpeta de Tomás"
+      ],
+      "correcta": 1,
+      "explicacion": "No puede. Las opciones se aplican en orden, y la carpeta grande, que llegó después, tapa a la chica. Con los renglones al revés, `salida` quedaría encima y se podría escribir. Además, los dos órdenes dejan leer toda la carpeta de Tomás, que es un problema aparte. El tercer error le pasa a todo el permiso de una parte."
+    }
+  ]
+}

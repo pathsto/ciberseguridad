@@ -1,0 +1,4 @@
+--ro-bind /usr /usr          # Python y las bibliotecas que usa, sin poder cambiarlos
+--symlink usr/bin /bin       # en Debian, /bin es un enlace a /usr/bin
+--symlink usr/lib /lib       # igual, para las bibliotecas
+--symlink usr/lib64 /lib64   # igual: de ahí sale lo que arranca a Python
