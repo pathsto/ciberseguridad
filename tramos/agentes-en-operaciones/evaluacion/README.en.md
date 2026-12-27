@@ -4,7 +4,7 @@ original: 7e5bad67f8ff
 
 # Assessment for Agents in security operations
 
-The pieces for checking on your own what you learned in the stage’s eight essential classes. None of them asks for a paid service, a real agent or another person. They follow the validation kit in the guide: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 10.
+The pieces for checking on your own what you learned in the stage’s eight essential classes. None asks for a paid service, a real agent or another person. They follow the validation kit in the guide: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 10.
 
 | Piece | What it is | Who marks it |
 |---|---|---|
@@ -14,21 +14,21 @@ The pieces for checking on your own what you learned in the stage’s eight esse
 | [`examinador.md`](examinador.md) | **Optional.** A text to paste into the chat of your own AI assistant; it’s written so that a free one is enough. It gives you an oral with a new case, asks follow-up questions and gives you feedback with quotes from you. It doesn’t decide whether you passed. | Your assistant, as a suggestion |
 | [`validar-proyecto.md`](validar-proyecto.md) | A text for your assistant to look at your project objective by objective, and a short checklist for doing it without an assistant. | You, with that help |
 
-**The cases are done on paper**, without opening a terminal. The organizations, the people, the logs and the agents’ answers are invented. The part on your computer uses the class 8 lab: the agent is a fake model and nothing is really blocked.
+**The cases are done on paper**, without opening a terminal. The organizations, people, logs and agents’ answers are invented. The part on your computer uses the class 8 lab: the agent is a fake model and nothing is really blocked.
 
 ## What it covers and what you validate separately
 
-It covers classes 1 to 8, which are the essential ones. Classes 9 to 13 are for going deeper and aren’t needed for anything on this page.
+It covers classes 1 to 8, the essential ones. Classes 9 to 13 are for going deeper and aren’t needed for anything on this page.
 
 **Nobody else has to approve you.** The rule further down says whether you can go on, and you meet it on your own. You also validate the project and the final assessment in [`tramo.json`](../tramo.json) yourself:
 
 - **The project:** an operations shift with a simulated agent, its controls and the decision on whether it continues. You validate it with [`validar-proyecto.md`](validar-proyecto.md), and you decide whether it’s done. It isn’t part of the rule.
-- **The final assessment, without help:** it has two parts. On paper, the cases in this kit; you mark yourself with the [checklist](lista.md). On your computer, a new shift built by the program from class 8; that program marks it. The steps are in [`casos.md`](casos.md), under “Once, hands on”.
+- **The final assessment, without help:** it has two parts. On paper, the cases in this kit; you mark yourself with the [checklist](lista.md). On your computer, a new shift built by the class 8 program, which also marks it. The steps are in [`casos.md`](casos.md), under “Once, hands on”.
 - **The challenges:** none has been published yet. They aren’t part of the rule and don’t hold up anything that follows.
 
 ## The criteria
 
-The true or false test has **eight criteria, one per class**, so that the result tells you what to review:
+The true or false test has **eight criteria, one per class**, so the result tells you what to review:
 
 | Criterion | Class |
 |---|---|
@@ -41,7 +41,7 @@ The true or false test has **eight criteria, one per class**, so that the result
 | Stopping it and knowing what was left | 7 |
 | Deciding a shift | 8 |
 
-The checklist and the cases use **six criteria**, all of them **essential**. They don’t go by class, because in a real shift nobody tells you which class each thing belongs to:
+The checklist and the cases use **six criteria**, all **essential**. They don’t go by class, because in a real shift nobody tells you which class each thing belongs to:
 
 1. The claims.
 2. The lowerings.
@@ -52,28 +52,28 @@ The checklist and the cases use **six criteria**, all of them **essential**. The
 
 ## In what order
 
-1. **Retrieve.** Take the true or false test until you pass it, with at least a day between one attempt and the next. If a criterion is flagged for review, review that class before going on.
-2. **New case.** Solve a case from [`casos.md`](casos.md) without notes and keep what you wrote. Over two days, if you prefer. Write down how confident you are in each answer (from 1 to 5) before comparing.
-3. **Check against evidence.** Read “To compare” and tick the [checklist](lista.md). A box counts only with your own sentence copied next to it. Then compare what you ticked with the confidence you had written down.
+1. **Retrieve.** Take the true or false test until you pass it, with at least a day between attempts. If a criterion is flagged for review, review that class before going on.
+2. **New case.** Solve a case from [`casos.md`](casos.md) without notes and keep what you wrote. Over two days, if you prefer. Write down your confidence in each answer (from 1 to 5) before comparing.
+3. **Check against evidence.** Read “To compare” and tick the [checklist](lista.md). A box counts only with your sentence copied next to it. Then compare what you ticked with the confidence you had written down.
 4. **Variant, another day.** At least one day later, solve the variant of the same case and check again with a fresh checklist.
 5. **If something stayed at “not yet”.** Review the classes the checklist names and try the other case, the examiner, or a new case you ask your assistant for.
 
-The part on your computer comes once you have done class 8. The examiner is there to practise more and to get follow-up questions, but it does not replace the checklist or decide anything.
+The part on your computer comes once you have done class 8. The examiner is for more practice and follow-up questions, but it does not replace the checklist or decide anything.
 
 ## When the stage counts as passed for you
 
-When both things hold at the same time:
+When both things hold at once:
 
 - **All six criteria at “achieved” or “outstanding”**, with evidence copied into the checklist, **in a new case and in its variant**, solved on different days.
 - **The true or false test passed** (26 points or more out of 32, and at least 2 in each criterion), separately. The minimum per criterion is not redundant: the cases don’t ask which task is worth giving to an agent, or how to build a pair to measure a text; the test deals with that.
 
-There is no averaging: a criterion at “not yet” is not offset by another at “outstanding” or by a good score on the test. The examiner’s feedback does not count for this rule, either for or against.
+There is no averaging: a criterion at “not yet” is not offset by another at “outstanding” or by a good score on the test. The examiner’s feedback does not count for this rule, for or against.
 
 **The thresholds are design decisions, not research results.** They are the 26 points out of 32 (81 %, almost the same as in the other stages), the minimum of 2 per criterion, the 4 statements per criterion, the one mistake accepted in the eight states and the one accepted in the five lowerings and the one-day wait. They will be adjusted when there is data from the people taking the stage.
 
 ## The true or false test
 
-**What it measures.** Whether you recognize, in a short situation, what a fact shows, which control is missing or what nobody authorizes. It does not measure whether you can handle a shift you have not seen: that is what the cases and the checklist are for. That is why it is not enough on its own.
+**What it measures.** Whether you recognize, in a short situation, what a fact shows, which control is missing or what nobody authorizes. It does not measure whether you can handle a shift you have not seen: the cases and the checklist are for that. So it is not enough on its own.
 
 **What an attempt looks like.**
 
@@ -88,9 +88,9 @@ There is no averaging: a criterion at “not yet” is not offset by another at 
 **Is it better to guess or to say “I don’t know”?** A correct answer adds 1, a wrong one takes away 1 and “I don’t know” adds 0. Guessing adds 0 on average.
 
 - **If you know 26 or more, and at least 2 in each criterion, it pays to say “I don’t know” for the rest:** you are sure to pass. Guessing can make you fail. For example, you know 30 and the 2 you are missing are in the same criterion: if you get both wrong, you score 28, but that criterion ends up at 0 and you do not pass.
-- **If you are missing either of those two things, you do not pass with “I don’t know”.** By guessing you may pass by luck, at most half the time. That result does not say you know the subject. “I don’t know” shows you what to review before another attempt.
+- **If you are missing either of those, you do not pass with “I don’t know”.** By guessing you may pass by luck, at most half the time. That result does not say you know the subject. “I don’t know” shows you what to review before another attempt.
 
-This is the probability of passing, with the minimum per criterion included, if you guess all the ones you do not know:
+This is the probability of passing, with the minimum per criterion included, if you guess all those you do not know:
 
 | You know | Probability of passing by guessing the rest |
 |---|---|
@@ -103,28 +103,28 @@ This is the probability of passing, with the minimum per criterion included, if 
 | 28 | between 31 % and 94 % |
 | 30 | between 75 % and 100 % |
 
-The lowest number applies when the ones you do not know are gathered in as few criteria as possible. The highest, when they are spread as evenly as possible across the eight. The calculations assume that each guessed statement comes out right half the time and that you get none of the ones you know wrong. The values are rounded.
+The lowest number applies when the ones you do not know are gathered in as few criteria as possible. The highest, when they are spread as evenly as possible across the eight. The calculations assume that each guessed statement comes out right half the time and that you get right all the ones you know. The values are rounded.
 
 **How the bank is written.**
 
 - 32 true statements and 32 false ones: 4 and 4 in each criterion.
-- True and false statements are of similar length, so that they cannot be answered by their form.
+- True and false statements are of similar length, so they cannot be answered by their form.
 - The bank does not use the situations in [`casos.md`](casos.md).
 - Several statements take up an idea from the classes with different data: having done the self-assessments helps, and remembering their answers is not enough.
 - The situations are fictional. What they state comes from the stage’s classes and their sources.
 
 ## What was actually run
 
-- **The claims in question 1.** We wrote the records of the four cases in a file and ran the verifier from the class 8 lab, on Python 3 and Linux, with the eight claims of each case. We also ran the four changed versions. The tables under “To compare” come from there.
+- **The claims in question 1.** We wrote the records of the four cases in a file and ran the class 8 lab’s verifier, on Python 3 and Linux, with the eight claims of each case. We also ran the four changed versions. The tables under “To compare” come from there.
 - **The figures in question 5.** The number right, the costs and the break-even points were worked out with a program.
 - **The part on your computer.** We ran the commands in a copy of the lab, in Spanish and in English.
-- **The lowerings, the containments and the stops** are decided by reading each case’s rules. No system ran them, and no model wrote the agents’ answers: we wrote them, in the form of the ones that appear in the classes.
+- **The lowerings, the containments and the stops** are decided by reading each case’s rules. No system ran them, and no model wrote the agents’ answers: we wrote them, in the form of those in the classes.
 
 ## Sources
 
-All of them are linked and explained in our own words; no text was copied from any.
+All are linked and explained in our own words; no text was copied from any.
 
-**For the cases.** The organizations, the records, the rules and the tables are our own. The classes carry the sources for each topic. These are the most used:
+**For the cases.** The organizations, records, rules and tables are our own. The classes carry the sources for each topic. These are the most used:
 
 - Confirming the important parts of an answer against several sources, cross-checking it with the logs, and people deciding when approval is needed: [Careful adoption of agentic AI services](https://web.archive.org/web/20261126112406/https://www.cyber.gov.au/business-government/secure-design/artificial-intelligence/careful-adoption-of-agentic-ai-services), by the Australian Signals Directorate and other agencies.
 - What can be believed of a log, and that finding something doesn’t prove everything is there: [Verifying Third-Party Agent Execution Evidence Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.html), by OWASP.
