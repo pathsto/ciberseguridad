@@ -206,7 +206,7 @@ Hacela antes de validar. No me la muestres.
 
 1. **Seguí los ocho pedidos** por el programa de hoy, renglón por renglón, hasta el `return` o hasta donde se corta. Tené en cuenta que `request.form["campo"]`, si el campo no llegó, corta con 400; que un error de Python sin atrapar da 500, y que la base también tiene una regla.
 2. **Escribí tu propia versión corregida** y seguí los ocho pedidos con ella.
-3. **Armá por lo menos catorce envíos** para pasar por mi versión: los seis `POST` de la parte 1; nombres de 1, 40 y 41 caracteres; alturas 49, 50, 250, 251 y `99.5`; notas de 120 y 121; y un nombre con espacios en las puntas.
+3. **Armá por lo menos dieciséis envíos** para pasar por mi versión: los seis `POST` de la parte 1; nombres de 1, 40 y 41 caracteres; alturas 49, 50, 250, 251, `99.5`, `+120` y `1_20`; notas de 120 y 121; y un nombre con espacios en las puntas.
 4. **Escribí los ocho cambios**, cada uno sobre una copia de mi versión.
 
 ## Cómo validás
@@ -214,7 +214,7 @@ Hacela antes de validar. No me la muestres.
 **Si podés ejecutar código y tenés Flask,** corré mi programa y mis pruebas en una carpeta nueva, con una `nuevo.html` hecha según lo que dice el caso. **Si no podés, decilo en la primera línea** y seguí todo a mano. Nunca digas que ejecutaste algo si no lo hiciste.
 
 - **Objetivo 1.** Los ocho códigos, lo que se ve y las filas, tal como lo hace el programa de hoy. En los que terminan en un error, alcanza con que diga que la persona no se entera de qué corregir. Si el código está bien y la causa que escribí es falsa, señalalo; baja el objetivo solo si la causa contradice el programa.
-- **Objetivo 2.** Pasá tus envíos por **mi** versión. Cada uno tiene que dar lo que dicen las reglas: el código, los motivos, las filas y qué texto quedó guardado. Lo que se guarda tiene que ser lo mismo que se revisó. La altura tiene que aceptar solo cifras y no cortarse con ningún texto que no lo sea; no hace falta contemplar números de miles de cifras. No importa si uso `isdecimal`, un `try` u otra cosa.
+- **Objetivo 2.** Pasá tus envíos por **mi** versión. Cada uno tiene que dar lo que dicen las reglas: el código, los motivos, las filas y qué texto quedó guardado. Lo que se guarda tiene que ser lo mismo que se revisó. La altura tiene que aceptar solo cifras y no cortarse con ningún texto que no lo sea; no hace falta contemplar números de miles de cifras. No importa si uso `isdecimal` u otra cosa, mientras `+120` y `1_20` se rechacen.
 - **Objetivo 3.** La lista tiene un orden que no deja empates, el aviso si está vacía, el 404 en un número que no está, y la nota a la vista y escapada. En la primera respuesta, que hoy salga siempre igual no es una razón para darlo por asegurado. En la segunda, tengo que decir qué se ve en los dos casos.
 - **Objetivo 4.** Leé cada prueba con mi versión y con cada cambio. Las pruebas pasan todas con mi versión. Con A, B, C, D, E, F y G falla por lo menos una, **por la razón de ese cambio**. Con H no falla ninguna. Mi tabla tiene que coincidir con lo que pasa; si además falla otra prueba que no nombré, señalalo sin bajar el objetivo. Lo que digo que un `OK` no demuestra tiene que ser concreto y de verdad quedar sin mirar.
 

@@ -251,7 +251,7 @@ Lo que se sabe:
    - **a.** Leé los tres archivos, sin mirar el registro. ¿Qué archivos pide el navegador la primera vez que se abre la página, y cuál los nombra? ¿Qué archivo está nombrado y no se pide?
    - **b.** ¿Qué se pierde con cada uno de los dos 404, y qué sigue andando?
    - **c.** A las 10:05 no figura `organo.css`. ¿Esa vez la página se vio sin estilos? Contestá con una línea del registro.
-   - **d.** Explicá por qué quedaron dos reservas. Escribí qué cambia en el formulario y qué cambia en el servidor para que recargar lo que se contestó, o abrir de nuevo esa dirección, no guarde nada. Con esos dos cambios, ¿es imposible que un envío quede guardado dos veces?
+   - **d.** Explicá por qué quedaron dos reservas. Escribí qué cambia en el formulario y qué cambia en el servidor para que abrir de nuevo esa dirección, desde el historial o con un enlace, no guarde nada. Con esos dos cambios, ¿es imposible que un envío quede guardado dos veces?
 2. **La página** (para profundizar). Además del método, hay **ocho cosas** para arreglar entre `visitas.html` y `organo.css`: seis en el HTML y dos en la hoja de estilos. Una de las seis se repite en varias filas. De cada una escribí cómo queda la línea y qué prueba a mano muestra el problema.
 3. **El programa** (para profundizar). `visitas.js` tiene **cinco errores**, y algunos tapan a otros.
    - **a.** Con el archivo como está, alguien elige «Jueves». ¿Qué filas se ven y qué dice el aviso?

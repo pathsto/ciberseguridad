@@ -1,5 +1,5 @@
 ---
-original: a5e810cee604
+original: de3895d70543
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before moving on to the next. If you use an assistant, it also helps you check what it answers.
@@ -26,7 +26,7 @@ It follows the same order as the assignment: you can read one part and fix yours
 
 - In the form: `<form method="post" action="/reservas">`.
 - On the server: store only when a `POST` arrives. A `GET` to `/reservas` stores nothing. Without this, the old address, kept in the history or in a link, goes on creating bookings.
-- **It is not impossible.** `POST` promises nothing about repeating: if the same submission arrives twice, the server can store two.
+- **It is not impossible.** `POST` promises nothing about repeating: if the same submission arrives twice, the server can store two. It happens, for example, when you reload the answer to a `POST`: the browser usually asks first and, if you agree, sends it again. Class 7 shows how to avoid that case.
 
 **Objective 1 is “achieved”** with the five files and what names them, the two 404s, the `papel.png` line, the two changes and the “no” at the end. Changing only the form is not enough.
 

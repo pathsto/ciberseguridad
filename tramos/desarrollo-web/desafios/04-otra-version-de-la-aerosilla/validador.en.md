@@ -1,5 +1,5 @@
 ---
-original: d61864ecba2f
+original: 7446b901a6ab
 ---
 
 Act as the **validator** of a web development exercise: dependencies, configuration and changing a database that has data. I am going to paste my work, in four parts, and you will tell me, objective by objective, whether it is achieved and which fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
@@ -149,7 +149,7 @@ The corrected migration was run on April 5 at 7, with the application closed. Th
 
      What does the application do **today** with the variables in 6?
    - **c.** Write how `/estado` and `serve` end up. What does `/estado` answer today if the database file is empty?
-   - **d.** Someone follows the `README` to the letter on the second computer, with a new terminal and nothing but Python and Git. Which steps are missing for the application to work with your version of `servir.py`? Write them where they go.
+   - **d.** Someone follows the `README` to the letter on the second computer, with a new terminal and nothing but Python and Git. The folder `/srv/cerro` already exists and they can write in it. Which steps are missing for the application to work with your version of `servir.py`? Write them where they go.
 3. **The migration.**
    - **a.** The power goes out. Say how the database is left (whether the column is there and what `user_version` says), which copy there is and what happens when it is run again. Do it for two moments of today's migration: right after the `ALTER TABLE` and right after the `VACUUM INTO`.
    - **b.** What would the 64 rows say with that `DEFAULT`, and why is it wrong? What do you put in its place?

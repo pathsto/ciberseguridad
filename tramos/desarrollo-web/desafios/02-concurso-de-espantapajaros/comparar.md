@@ -77,7 +77,7 @@ def anotar():
 | e | 303. La nota se guarda vacía | Una: `Sol, Paja, 120` |
 | f | 422, con tres motivos | Ninguna |
 
-**También vale:** otra manera de comprobar la altura, como un `try` con `int` que atrape el error, si rechaza `alta`, `49`, `251` y `99.5`; una lista o un conjunto en lugar de la tupla; escribir los cuatro campos uno por uno en `limpiar`, y otras palabras en los motivos si dicen lo mismo.
+**También vale:** otra manera de comprobar la altura, si rechaza `alta`, `49`, `251`, `99.5`, `+120` y `1_20`. Un `try` con `int` solo no alcanza: `int` acepta los dos últimos, y la regla pide solo cifras. También valen una lista o un conjunto en lugar de la tupla; escribir los cuatro campos uno por uno en `limpiar`, y otras palabras en los motivos si dicen lo mismo.
 
 **Parece bien y no alcanza:**
 

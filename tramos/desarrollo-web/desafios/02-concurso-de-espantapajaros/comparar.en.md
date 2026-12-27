@@ -1,5 +1,5 @@
 ---
-original: 979e48fb11a2
+original: 2b75217bcaa0
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before moving on to the next. If you use an assistant, it also helps you check what it answers.
@@ -81,7 +81,7 @@ def anotar():
 | e | 303. The note is stored empty | One: `Sol, Paja, 120` |
 | f | 422, with three reasons | None |
 
-**This works too:** another way of checking the height, such as a `try` with `int` that catches the error, if it rejects `alta`, `49`, `251` and `99.5`; a list or a set instead of the tuple; writing the four fields one by one in `limpiar`; and other words in the reasons if they say the same.
+**This works too:** another way of checking the height, if it rejects `alta`, `49`, `251`, `99.5`, `+120` and `1_20`. A `try` with `int` on its own is not enough: `int` accepts the last two, and the rule asks for digits only. A list or a set instead of the tuple is fine too, and so are writing the four fields one by one in `limpiar` and other words in the reasons if they say the same.
 
 **This looks fine and is not enough:**
 

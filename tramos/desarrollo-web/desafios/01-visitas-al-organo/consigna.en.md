@@ -1,5 +1,5 @@
 ---
-original: 0125025be46b
+original: b6ad6986d863
 ---
 
 You get a page that looks fine and fails when it is used, the log of what the browser requested, and a repository with several changes mixed together. You find out why it fails, fix it and save each change separately.
@@ -265,7 +265,7 @@ What is known:
    - **a.** Read the three files, without looking at the log. Which files does the browser request the first time the page is opened, and which file names each one? Which file is named but not requested?
    - **b.** What is lost with each of the two 404s, and what keeps working?
    - **c.** At 10:05 there is no `organo.css`. Was the page shown without styles that time? Answer with a line from the log.
-   - **d.** Explain why two bookings were stored. Write what changes in the form and what changes on the server so that reloading the answer, or opening that address again, stores nothing. With those two changes, is it impossible for one submission to be stored twice?
+   - **d.** Explain why two bookings were stored. Write what changes in the form and what changes on the server so that opening that address again, from the history or through a link, stores nothing. With those two changes, is it impossible for one submission to be stored twice?
 2. **The page** (to go deeper). Apart from the method, there are **eight things** to fix between `visitas.html` and `organo.css`: six in the HTML and two in the style sheet. One of the six is repeated in several rows. For each one, write how the line ends up and which test by hand shows the problem.
 3. **The program** (to go deeper). `visitas.js` has **five errors**, and some hide others.
    - **a.** With the file as it is, someone chooses “Jueves”. Which rows are shown and what does the notice say?

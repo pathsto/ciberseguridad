@@ -1,5 +1,5 @@
 ---
-original: 6b5eb300be5b
+original: 7539467037f0
 ---
 
 An application that works every day has to change three things: a library, the way it starts and a table with data. You decide each step, write it down and prepare how to go back if something goes wrong.
@@ -155,7 +155,7 @@ The corrected migration was run on April 5 at 7, with the application closed. Th
 
      What does the application do **today** with the variables in 6?
    - **c.** Write how `/estado` and `serve` end up. What does `/estado` answer today if the database file is empty?
-   - **d.** Someone follows the `README` to the letter on the second computer, with a new terminal and nothing but Python and Git. Which steps are missing for the application to work with your version of `servir.py`? Write them where they go.
+   - **d.** Someone follows the `README` to the letter on the second computer, with a new terminal and nothing but Python and Git. The folder `/srv/cerro` already exists and they can write in it. Which steps are missing for the application to work with your version of `servir.py`? Write them where they go.
 3. **The migration.**
    - **a.** The power goes out. Say how the database is left (whether the column is there and what `user_version` says), which copy there is and what happens when it is run again. Do it for two moments of today's migration: right after the `ALTER TABLE` and right after the `VACUUM INTO`.
    - **b.** What would the 64 rows say with that `DEFAULT`, and why is it wrong? What do you put in its place?

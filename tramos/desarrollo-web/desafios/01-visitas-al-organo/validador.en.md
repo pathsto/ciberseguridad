@@ -1,5 +1,5 @@
 ---
-original: 5bbcea566fe5
+original: c5f58992d911
 ---
 
 Act as the **validator** of a web development exercise: reading requests, fixing a page and its program, and saving changes with Git. I am going to paste my work and you will tell me, objective by objective, whether it is achieved and which fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
@@ -268,7 +268,7 @@ What is known:
    - **a.** Read the three files, without looking at the log. Which files does the browser request the first time the page is opened, and which file names each one? Which file is named but not requested?
    - **b.** What is lost with each of the two 404s, and what keeps working?
    - **c.** At 10:05 there is no `organo.css`. Was the page shown without styles that time? Answer with a line from the log.
-   - **d.** Explain why two bookings were stored. Write what changes in the form and what changes on the server so that reloading the answer, or opening that address again, stores nothing. With those two changes, is it impossible for one submission to be stored twice?
+   - **d.** Explain why two bookings were stored. Write what changes in the form and what changes on the server so that opening that address again, from the history or through a link, stores nothing. With those two changes, is it impossible for one submission to be stored twice?
 2. **The page** (to go deeper). Apart from the method, there are **eight things** to fix between `visitas.html` and `organo.css`: six in the HTML and two in the style sheet. One of the six is repeated in several rows. For each one, write how the line ends up and which test by hand shows the problem.
 3. **The program** (to go deeper). `visitas.js` has **five errors**, and some hide others.
    - **a.** With the file as it is, someone chooses “Jueves”. Which rows are shown and what does the notice say?
@@ -283,7 +283,7 @@ What is known:
 
 ## The four objectives
 
-1. **I predict what the page requests, read the log without reading too much into it,** and prevent a reload from storing another booking.
+1. **I predict what the page requests, read the log without reading too much into it,** and prevent opening an address from storing another booking.
 2. **I fix the page** so that it makes sense without styles, can be used with the keyboard and fits in 320 pixels, with the test that shows it.
 3. **I fix the page's program** and predict what is seen in each case.
 4. **I save each change separately** and take a single one back without losing the others.
@@ -302,7 +302,7 @@ Do it before validating. Do not show it to me.
 
 **If you can run code,** run my program or my Git commands in a new folder. **If you cannot, say so in the first line** and follow everything by hand. Never say you ran something if you did not.
 
-- **Objective 1.** The files of the first visit, each with what names it, and the one that is named and not requested. `favicon.ico` may be there or not. What is lost with each 404. For c, saying “it used a stored copy” is not enough: it takes the line in the log that can only be explained if that sheet was used. For d, one change in the form and another on the server, and saying that a submission can still be stored twice.
+- **Objective 1.** The files of the first visit, each with what names it, and the one that is named and not requested. `favicon.ico` may be there or not. What is lost with each 404. For c, saying “it used a stored copy” is not enough: it takes the line in the log that can only be explained if that sheet was used. For d, one change in the form and another on the server, and saying that a submission can still be stored twice. If I say that reloading the answer to a `POST` can no longer store another one, with nothing that prevents it, point it out as an error. Adding a 303 after storing is fine, and not needed.
 - **Objective 2.** The eight things, each with its line and a test where the problem is noticeable. Check the effect of each line: the focus reaches a `<div>` with `tabindex`, but the keyboard does not activate it; a fixed width stays fixed even if a rule for large screens is added; what only a color says is not understood without styles. Any text that describes the photo and the places is fine, in Spanish or in English. Extra improvements do not lower anything if they do not break something.
 - **Objective 3.** Answers a, b and c have to match what the file does, including what the notice says when no row is shown and the exact characters of the total. The five fixes together have to deliver what the page promises, including the notice when it opens and showing what was typed exactly as it is. Each one needs a case that shows it. The list being lost on reload is not an error.
 - **Objective 4.** One commit per reason: what would be undone together goes together, even if it is in two files, and what would be undone separately goes separately, even if it is in one. The messages say the reason. The `git diff --staged` output I expect has to be that commit's, without lines from another. The two files stay in the folder and out of the new commits: look at which one was already tracked. The password is changed before anything else, and I say why a commit does not take it out of the history. At the end the price is 800, the line about counting people keeps the limit, and the log still has the three commits from the beginning plus mine.

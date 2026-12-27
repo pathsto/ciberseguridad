@@ -22,7 +22,7 @@ Va en el mismo orden que la consigna: podés leer una parte y corregir antes de 
 
 - En el formulario: `<form method="post" action="/reservas">`.
 - En el servidor: guardar solo cuando llega un `POST`. Un `GET` a `/reservas` no guarda nada. Sin esto, la dirección vieja, guardada en el historial o en un enlace, sigue creando reservas.
-- **No es imposible.** `POST` no promete nada sobre repetir: si el mismo envío llega dos veces, el servidor puede guardar dos.
+- **No es imposible.** `POST` no promete nada sobre repetir: si el mismo envío llega dos veces, el servidor puede guardar dos. Pasa, por ejemplo, al recargar lo que contestó un `POST`: el navegador suele preguntar antes y, si se acepta, lo manda otra vez. Cómo evitar ese caso se ve en la clase 7.
 
 **El objetivo 1 queda en «logrado»** con los cinco archivos y quién los nombra, los dos 404, la línea de `papel.png`, los dos cambios y el «no» del final. No alcanza con cambiar solo el formulario.
 

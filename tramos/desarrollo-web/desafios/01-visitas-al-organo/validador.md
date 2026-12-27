@@ -254,7 +254,7 @@ Lo que se sabe:
    - **a.** Leé los tres archivos, sin mirar el registro. ¿Qué archivos pide el navegador la primera vez que se abre la página, y cuál los nombra? ¿Qué archivo está nombrado y no se pide?
    - **b.** ¿Qué se pierde con cada uno de los dos 404, y qué sigue andando?
    - **c.** A las 10:05 no figura `organo.css`. ¿Esa vez la página se vio sin estilos? Contestá con una línea del registro.
-   - **d.** Explicá por qué quedaron dos reservas. Escribí qué cambia en el formulario y qué cambia en el servidor para que recargar lo que se contestó, o abrir de nuevo esa dirección, no guarde nada. Con esos dos cambios, ¿es imposible que un envío quede guardado dos veces?
+   - **d.** Explicá por qué quedaron dos reservas. Escribí qué cambia en el formulario y qué cambia en el servidor para que abrir de nuevo esa dirección, desde el historial o con un enlace, no guarde nada. Con esos dos cambios, ¿es imposible que un envío quede guardado dos veces?
 2. **La página** (para profundizar). Además del método, hay **ocho cosas** para arreglar entre `visitas.html` y `organo.css`: seis en el HTML y dos en la hoja de estilos. Una de las seis se repite en varias filas. De cada una escribí cómo queda la línea y qué prueba a mano muestra el problema.
 3. **El programa** (para profundizar). `visitas.js` tiene **cinco errores**, y algunos tapan a otros.
    - **a.** Con el archivo como está, alguien elige «Jueves». ¿Qué filas se ven y qué dice el aviso?
@@ -269,7 +269,7 @@ Lo que se sabe:
 
 ## Los cuatro objetivos
 
-1. **Predigo qué pide la página, leo el registro sin sacar de más** y evito que recargar guarde otra reserva.
+1. **Predigo qué pide la página, leo el registro sin sacar de más** y evito que abrir una dirección guarde otra reserva.
 2. **Arreglo la página** para que se entienda sin estilos, se use con el teclado y entre en 320 píxeles, con la prueba que lo muestra.
 3. **Arreglo el programa de la página** y predigo qué se ve en cada caso.
 4. **Guardo cada cambio por separado** y vuelvo atrás uno solo sin perder los demás.
@@ -288,7 +288,7 @@ Hacela antes de validar. No me la muestres.
 
 **Si podés ejecutar código,** corré mi programa o mis órdenes de Git en una carpeta nueva. **Si no podés, decilo en la primera línea** y seguí todo a mano. Nunca digas que ejecutaste algo si no lo hiciste.
 
-- **Objetivo 1.** Los archivos de la primera visita, cada uno con quién lo nombra, y el que está nombrado y no se pide. `favicon.ico` puede estar o no. Qué se pierde con cada 404. En c no alcanza con decir «usó una copia guardada»: hace falta la línea del registro que solo se explica si esa hoja se usó. En d, un cambio en el formulario y otro en el servidor, y decir que un envío todavía se puede guardar dos veces.
+- **Objetivo 1.** Los archivos de la primera visita, cada uno con quién lo nombra, y el que está nombrado y no se pide. `favicon.ico` puede estar o no. Qué se pierde con cada 404. En c no alcanza con decir «usó una copia guardada»: hace falta la línea del registro que solo se explica si esa hoja se usó. En d, un cambio en el formulario y otro en el servidor, y decir que un envío todavía se puede guardar dos veces. Si digo que recargar la respuesta a un `POST` ya no puede guardar otra, sin nada que lo evite, señalalo como error. Vale sumar un 303 después de guardar, y no hace falta.
 - **Objetivo 2.** Las ocho cosas, con su línea y una prueba en la que el problema se note. Comprobá el efecto de cada línea: a un `<div>` con `tabindex` llega el foco, pero el teclado no lo activa; un ancho fijo sigue fijo aunque se agregue una regla para pantallas grandes; lo que dice solo un color no se entiende sin estilos. Vale cualquier texto que describa la foto y los lugares. Las mejoras de más no bajan nada si no rompen algo.
 - **Objetivo 3.** Las respuestas a, b y c tienen que coincidir con lo que hace el archivo, también en lo que dice el aviso cuando no se ve ninguna fila y en los caracteres exactos del total. Los cinco arreglos juntos tienen que cumplir lo que la página promete, incluido el aviso al abrirla y mostrar tal cual lo que se escribió. Cada uno necesita un caso que lo muestre. Que la lista se pierda al recargar no es un error.
 - **Objetivo 4.** Un commit por motivo: lo que se desharía junto va junto, aunque esté en dos archivos, y lo que se desharía por separado va separado, aunque esté en uno. Los mensajes dicen el motivo. La salida de `git diff --staged` que espero tiene que ser la de ese commit, sin líneas de otro. Los dos archivos quedan en la carpeta y fuera de los commits nuevos: fijate cuál ya estaba registrado. La contraseña se cambia antes que nada, y digo por qué un commit no la saca de la historia. Al final el precio es 800, el renglón de contar gente conserva el tope, y en el registro siguen los tres commits del comienzo más los míos.

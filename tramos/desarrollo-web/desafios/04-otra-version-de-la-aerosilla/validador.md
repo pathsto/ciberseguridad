@@ -145,7 +145,7 @@ La migración corregida se corrió el 5 de abril a las 7, con la aplicación cer
 
      ¿Qué hace **hoy** la aplicación con las variables del 6?
    - **c.** Escribí cómo quedan `/estado` y `serve`. ¿Qué contesta hoy `/estado` si el archivo de la base está vacío?
-   - **d.** Alguien sigue el `README` al pie de la letra en la segunda computadora, con una terminal nueva y sin nada más que Python y Git. ¿Qué pasos le faltan para que la aplicación ande con tu versión de `servir.py`? Escribilos donde van.
+   - **d.** Alguien sigue el `README` al pie de la letra en la segunda computadora, con una terminal nueva y sin nada más que Python y Git. La carpeta `/srv/cerro` ya existe y puede escribir ahí. ¿Qué pasos le faltan para que la aplicación ande con tu versión de `servir.py`? Escribilos donde van.
 3. **La migración.**
    - **a.** Se corta la luz. Decí cómo queda la base (si está la columna y qué dice `user_version`), qué copia hay y qué pasa al correrla otra vez. Hacelo para dos momentos de la migración de hoy: justo después del `ALTER TABLE` y justo después del `VACUUM INTO`.
    - **b.** ¿Qué dirían las 64 filas con ese `DEFAULT`, y por qué está mal? ¿Qué ponés en su lugar?
