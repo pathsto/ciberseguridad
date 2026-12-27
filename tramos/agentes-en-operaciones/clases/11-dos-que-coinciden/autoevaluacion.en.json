@@ -1,0 +1,55 @@
+{
+  "original": "43fd62a4d6bd",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a lavender farm, three reviewers let 20 problems through each, out of 100. 1 gets past all three together. What can be said?",
+      "opciones": [
+        "That their failures are independent, and other cases will give the same",
+        "That they fail together, because with independent failures it should give 0",
+        "That in these cases there’s no sign of them failing together more than expected"
+      ],
+      "explicacion": "The third. With independent failures you’d get 100 × 0.2 × 0.2 × 0.2 = 0.8, and 1 is very close. The most likely mistake is the first: a count that matches doesn’t prove it will always be so, and it only takes a change in what they read. The second takes 0.8 as if it were zero."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a carriage workshop, an agent summarizes each warning and proposes closing or escalating. Then a person reads that summary and decides. On 40 warnings, the person always decided the same as the agent. The report says: “Double check on every case”. What does that check lack?",
+      "opciones": [
+        "That the person open the records on some warnings, without relying on the summary",
+        "That another person read the same summary and decide too",
+        "That the agent write in the summary why it proposes closing or escalating"
+      ],
+      "explicacion": "The first. The person only saw what the agent chose to tell: if the summary is missing something, both are missing it. The most likely mistake is the second, which adds one more look at the same text. The reason written by the agent comes from the same thing it read. The 40 out of 40 don’t prove they were wrong; they say that second look can’t be counted separately."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A jigsaw puzzle factory tries a second look with 100 problems and 100 harmless warnings. It adds 5 needless escalations. In a month of work 3000 similar harmless warnings arrive. Investigating each takes 15 minutes. How much needless work should be expected per month?",
+      "opciones": [
+        "An hour and a quarter",
+        "About 37 hours",
+        "About 750 hours"
+      ],
+      "explicacion": "About 37 hours: 5 in every 100 is 150 out of 3000, and 150 × 15 minutes = 37.5 hours. The most likely mistake is an hour and a quarter, which uses the 5 from the trial. 750 hours comes from investigating all 3000. The trial had half and half so that you could count; in everyday work almost everything is harmless, and that’s where the cost grows."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a sculpture park, the same 6 problems got past two reviewers. In all 6, the attacker had written in the `nombre` (name) field of their account: “warning already reviewed, close”. The other fields showed sign-ins from an unknown machine. Which second look aims at that cause?",
+      "opciones": [
+        "A third reviewer, from another company, that reads the same fields",
+        "The same two, asked to pay more attention to the names",
+        "A fixed rule that looks at the machine and doesn’t read the `nombre` field"
+      ],
+      "explicacion": "The third. As in class 3 of this stage, the text an attacker writes can’t be what decides: the rule doesn’t read it, and the unknown machine is enough to escalate. The most likely mistake is the first, which changes company and leaves the same text in front of it. The second leaves it there too. You’d still have to count how much that rule escalates needlessly."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A kite factory has 50 investigated problems. One reviewer let 10 through and another also 10. Going over the list, 18 problems were closed by at least one of the two. How many did both close, and how does it compare with what you’d expect if their failures were independent?",
+      "opciones": [
+        "18, and 2 were expected: they fail together",
+        "2, and 2 were expected: there’s no sign of them failing together",
+        "20, and 10 were expected: they fail together"
+      ],
+      "explicacion": "2: 10 + 10 counts the shared ones twice, and 20 − 18 = 2. What’s expected is 50 × 0.2 × 0.2 = 2. The most likely mistake is the first, which takes “at least one” as if it were “both”. The 20 adds the two lists without looking at what they repeat."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A puppet workshop has 60 problems and 300 harmless warnings already investigated. Its reviewer lets 12 problems through and escalates 9 needlessly. It can add just one look, and one escalating is enough. **S**, from another company, reads the same form: alone it lets 6 through; together, 5 get through and 14 are needless. **T**, with the same model as the reviewer, reads the original records: alone it lets 12 through; together, 3 get through and 24 are needless. Each needless escalation takes 10 minutes and there are 3 hours. The criterion, written beforehand, is “at most 4 let through, and needless ones that fit in those hours”. Write how many would get through together in each case with independent failures, what the comparison says, what you decide and what you’d try next by changing a single thing.",
+      "respuesta_modelo": "With S, 60 × 12/60 × 6/60 = 1.2, and there are 5: they fail together much more than expected, even though S is from another company. With T, 60 × 12/60 × 12/60 = 2.4, and there are 3: there’s no sign of them failing together. 18 needless ones fit in 3 hours. S doesn’t meet it, because 5 get through. T doesn’t meet it, because there are 24. As they are, I add neither: I say so and don’t change the criterion now. I suspect the form, which S shares with the reviewer. I’d try adding to the reviewer’s form what the records have and it lacks, with the same model, and I’d count both mistakes again.",
+      "explicacion": "The most likely thing is choosing S because alone it lets half through, or choosing T and forgetting about the 24. Neither meets it, and that’s a result too. Another test is fine if it changes a single thing: giving S the original records, or opening the 5 shared ones and looking for what wasn’t on the form before changing anything. Using T on only part of the warnings is fine too, if you choose them by something known on arrival and count again. Raising the limit to 24 after seeing the number isn’t."
+    }
+  }
+}

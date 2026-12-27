@@ -1,0 +1,74 @@
+{
+  "original": "15346e63bd52",
+  "titulo": "Two that agree are not two proofs",
+  "saber_antes": [
+    "Know when two events are independent, as in class 3 of Probability and statistics. The class recalls it with an example.",
+    "Tell a problem that was let through from a case escalated needlessly, as in class 5 of this stage. The class explains it again.",
+    "Complete a short Python function with `for`, `if` and lists. There’s a way to do it without running anything.",
+    "You don’t need to have done another class of this stage."
+  ],
+  "entender": [
+    "Why two reviewers that agree may be failing together.",
+    "Why changing model or company isn’t enough if both read the same thing.",
+    "Why a second look is chosen for what it adds, and not for how good it is alone."
+  ],
+  "construir": {
+    "que": "Three counts in Python that say how many problems several reviewers let through together, how many they’d let through if their failures were independent and how many cases they escalate needlessly. With them, the table of shared failures and the decision about which second look to add.",
+    "comprobar": "Run `python3 revisar.py en`: it tests your counts with twelve cases you also counted by hand. Then run `python3 correr.py en`: each reviewer alone has to let 20 through and find 180. If in `dejan_pasar` you count the ones that got past any of them instead of all of them, `revisar.py` has to flag a failure."
+  },
+  "objetivos": [
+    "Work out how many problems several reviewers would let through at once if their failures were independent, and compare it with the ones they did let through.",
+    "Count separately the problems that get through and the cases escalated needlessly when reviewers are put together.",
+    "Look in the shared failures for what the reviewers have in common, comparing with the rest of the cases.",
+    "Test a cause by changing a single thing at a time.",
+    "Decide which second look is worth it, with a criterion written before counting."
+  ],
+  "bibliografia": {
+    "errores-correlacionados": {
+      "para_que": "The abstract, the start of §3.2 and §6. It’s the first reading of the practice: it measures how much models coincide when they’re wrong. Reading 1 also uses §3.1."
+    },
+    "alert-bench": {
+      "para_que": "§5.4. It’s the second reading: with security alerts, many failures don’t coincide. That’s why you measure it instead of assuming it."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“Close” three times (7 min)",
+      "texto": "Fictional case. A hot springs resort uses three automatic reviewers for odd sign-ins to its email accounts. Each one passes the case to a language model from a different company and answers “close” or “escalate”. It’s known, because everything was investigated afterwards, that each one lets 1 in 10 problems through. Today a sign-in arrives and all three say “close”. How much calmer does it make you that there are three and not one? Out of every 1000 problems, how many do you think get past all three at once? What would you want to know about those reviewers before trusting them? Answer without looking anything up. Also note what data would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "How many get past both (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Are they two proofs? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Where the agreement comes from (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Why do they fail together? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Which second look is worth it (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What does the second one add? (5 min)"
+    },
+    "practica": {
+      "titulo": "How many get past all three? (170 min)"
+    },
+    "error": {
+      "titulo": "The report for management (18 min)",
+      "pista": "For each number, ask where it comes from: from counting cases, or from a calculation that assumes something? And out of what total?"
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

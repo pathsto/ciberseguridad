@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una fábrica de vidrio recibe 500 alertas por semana. Solo 10 vienen de la fuente `horno`. Esa fuente cambia de formato y el agente se equivoca en las 10. La muestra de 40, sorteada y a ciegas, da 2 distintas, como siempre, y ninguna es de `horno`. ¿Cómo se explica?",
+      "tipo": "opcion",
+      "opciones": [
+        "La falla es leve, y por eso la muestra no la marca",
+        "A una fuente tan chica, un sorteo de 40 casi no la mira",
+        "La persona que resolvió la muestra se equivocó igual que el agente"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Se miran 40 de 500, así que de las 10 se espera ver menos de una. El error más probable es el primero: la muestra mide cuántas salen distintas, no cuánto daño hacen. Del tercero no hay ningún indicio, porque ninguna de la muestra es de `horno`. Para una fuente chica e importante se sortean algunas aparte."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una destilería se apagó del todo a un agente después de una semana mala. Volver a «propone» pedía tres semanas seguidas con hasta 2 distintas. Pasaron tres semanas y alguien dice: «Cero distintas, ya puede volver». ¿Qué falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que después de tres semanas buenas corresponde pasarlo a «solo»",
+        "Que tres semanas son pocas para cualquier agente",
+        "Que no contestó nada en ese tiempo, y no hay con qué comparar"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Cero distintas sobre cero respuestas no muestra nada. Tenía que seguir contestando aparte, sin que nadie usara lo que decía. El error más probable es el segundo: cuántas semanas pedir ya estaba escrito, y el problema no es ese. El primero salta un escalón."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un viñedo, a las 10 le quitan a un agente el permiso de cambiar prioridades. En la cola del programa quedan cuatro cambios que había pedido a las 9:58 y todavía no se aplicaron. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Frenar esos cuatro y que una persona decida cada uno",
+        "Nada, porque el permiso ya se quitó",
+        "Vaciar toda la cola, con los pedidos de las personas"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Como en la clase 7 de este tramo, quitarle el permiso no vacía lo que ya había pedido. El error más probable es el segundo: los cuatro se aplicarían después del corte. El tercero los frena, pero borra también trabajo que nadie puso en duda."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una fábrica de tapices, una fuente trae 30 alertas por día. Cambió al empezar el jueves. El recuento salió al terminar el domingo y pasaba el umbral, pero nadie lo leyó: el agente siguió decidiendo solo hasta el final del martes. ¿Cuántas decisiones de esa fuente hay que revisar?",
+      "tipo": "opcion",
+      "opciones": [
+        "120",
+        "180",
+        "210"
+      ],
+      "correcta": 1,
+      "explicacion": "180: jueves, viernes, sábado, domingo, lunes y martes son 6 días × 30. El error más probable es 120, que corta en el recuento. El recuento no frena nada: frena el cambio de nivel. 210 cuenta siete días, una semana entera, y la falla no empezó un lunes. Conviene que el programa baje el nivel sin esperar a que alguien lea."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En una fábrica de campanillas, el ensayo mensual pide resolver cinco alertas. Este mes, quien lo hizo tuvo a la vista la respuesta del agente, acertó las cinco y tardó la mitad que el mes pasado. ¿Qué muestra ese ensayo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que puede hacerlo con la respuesta a la vista",
+        "Que ya no le hace falta ensayar todos los meses",
+        "Que mejoró, porque acertó más rápido"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. El ensayo existe para el día en que el agente no esté, y tenía que ser sin ayuda. El error más probable es el tercero: la mitad del tiempo puede venir de haber leído la respuesta. Con eso tampoco se puede espaciar el ensayo. Se repite con otras cinco, sin la respuesta."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. En una fábrica de clarinetes, un agente hace dos tareas con cada alerta: dice si repite otra anterior y a qué equipo le toca. Las dos están en «solo». Los umbrales, escritos antes, son iguales: quitar desde 5, dejar desde 10, volver con dos semanas seguidas de hasta 2. Esta semana, de 40 a ciegas: repetidas, 2 distintas; equipo, 7. De esas 7, 5 son de la fuente `turnos`, que cambió los nombres de los equipos el jueves al empezar el día y trae 15 alertas por día. La semana cierra al terminar el domingo. Escribí el nivel de cada tarea, qué hay que revisar y cuántas son, qué tiene que mostrar para volver y a qué nivel, y qué ensayarías desde ahora.",
+      "respuesta_modelo": "Repetidas sigue en «solo»: 2 no llega a 5. Equipo pasa a «propone»: 7 llega a 5 y no a 10. Desde el lunes, una persona acepta o cambia cada equipo que propone, con el aviso de que en `turnos` puede venir mal. Reviso las de `turnos` desde el jueves: 4 días × 15 = 60. Abro también las 2 que no son de `turnos`, que es lo de siempre. Para volver a «solo», dos semanas seguidas con hasta 2 distintas, contadas desde este lunes. Ensayo: cada dos semanas, dos personas asignan cinco alertas sorteadas, sin ver la respuesta y con reloj.",
+      "explicacion": "Lo más probable es pasar las dos tareas a «propone», o revisar solo las 5 que encontró la muestra. También vale pasar equipo a «a mano» en `turnos` como cuidado extra, si decís que el umbral pedía «propone». No vale dejarla en «solo» porque ya se conoce la causa: conocerla no arregla las 60, y falta mostrar que quedó bien. Cada cuánto ensayar es una elección: alcanza con que tenga un motivo, sea sin ayuda y lo haga más de una persona."
+    }
+  ]
+}

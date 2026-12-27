@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una fábrica de helados, un agente clasifica cada aviso y también busca a qué sector pertenece. Cada tarea se deja desde 8 distintas de 40. Esta semana: clasificar, 9; sector, 0. ¿Qué se hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Clasificar pasa a mano, y el sector sigue como estaba",
+        "Las dos pasan a mano, porque las hace el mismo agente",
+        "Las dos siguen, porque el promedio es menos de 5"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Cada tarea tiene su cuenta. El error más probable es el segundo: apagar lo que anda bien suma trabajo a mano justo cuando faltan horas. El promedio esconde la que falla. Si más adelante el sector también empieza a salir distinto, su propio umbral lo va a mostrar."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En una pista de trineos, una fuente cambió de formato el martes a las 8. El domingo saltó el umbral: la muestra tenía 6 mal, todas de esa fuente, y esas 6 ya se corrigieron. Las demás fuentes dieron lo de siempre. Hay pocas horas. ¿Qué se revisa ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada más: las que estaban mal ya se corrigieron",
+        "Las de toda la semana, de todas las fuentes, en orden",
+        "Las de esa fuente, desde el martes a las 8"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Ahí se aplicó el dato mal leído, y la muestra vio solo una parte. El error más probable es el primero, que toma la muestra como la lista completa de lo que está mal. El segundo llega a las mismas, pero gasta las pocas horas en decisiones donde no hay ninguna señal."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En una fábrica de lupas, alguien propone no ensayar más a mano: «Un estudio con 13 endoscopistas no encontró un cambio significativo después de sacarles la IA». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: el estudio probó que la práctica no se pierde",
+        "Que no encontrar un cambio no prueba que no lo haya, y menos acá",
+        "Que otro estudio encontró lo contrario, así que la práctica se pierde"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Son pocas personas y otra tarea: el estudio no dice qué pasa en esa fábrica. El ensayo sí lo muestra. El error más probable es el primero, que cambia «no se encontró» por «no hay». El tercero hace lo mismo al revés: el otro estudio también es de otro campo, y sus autores escriben que «podría» reducir la detección."
+    }
+  ]
+}

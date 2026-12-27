@@ -1,0 +1,135 @@
+{
+  "id": "agentes-en-operaciones/11",
+  "titulo": "Dos que coinciden no son dos pruebas",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Saber cuándo dos hechos son independientes, como en la clase 3 de Probabilidad y estadística. La clase lo recuerda con un ejemplo.",
+    "Separar un problema que se dejó pasar de un caso escalado de más, como en la clase 5 de este tramo. La clase lo explica de nuevo.",
+    "Completar una función corta de Python con `for`, `if` y listas. Hay una vía sin correr nada.",
+    "No hace falta haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué dos revisores que coinciden pueden estar fallando juntos.",
+    "Por qué cambiar de modelo o de empresa no alcanza si los dos leen lo mismo.",
+    "Por qué una segunda mirada se elige por lo que agrega, y no por lo buena que es sola."
+  ],
+  "construir": {
+    "que": "Tres cuentas en Python que dicen cuántos problemas dejan pasar juntos varios revisores, cuántos dejarían pasar si sus fallas fueran independientes y cuántos casos escalan de más. Con ellas, la tabla de fallas compartidas y la decisión de qué segunda mirada sumar.",
+    "comprobar": "Corré `python3 revisar.py`: prueba tus cuentas con doce casos que también contaste a mano. Después corré `python3 correr.py`: cada revisor solo tiene que dejar pasar 20 y encontrar 180. Si en `dejan_pasar` contás los que se le escaparon a alguno en lugar de a todos, `revisar.py` tiene que marcar una falla."
+  },
+  "objetivos": [
+    "Calcular cuántos problemas dejarían pasar varios revisores a la vez si sus fallas fueran independientes, y compararlo con los que dejaron pasar.",
+    "Contar por separado los problemas que se escapan y los casos que se escalan de más al juntar revisores.",
+    "Buscar en las fallas compartidas qué tienen en común los revisores, comparando con los demás casos.",
+    "Poner a prueba una causa cambiando una sola cosa por vez.",
+    "Decidir qué segunda mirada vale la pena, con un criterio escrito antes de contar."
+  ],
+  "requiere": [
+    "probabilidad/03"
+  ],
+  "minutos": 278,
+  "bibliografia": [
+    {
+      "ref": "errores-correlacionados",
+      "grupo": "base",
+      "para_que": "En inglés, el resumen, el comienzo del §3.2 y el §6. Es la primera lectura de la práctica: mide cuánto coinciden los modelos cuando se equivocan. La lectura 1 usa además el §3.1."
+    },
+    {
+      "ref": "alert-bench",
+      "grupo": "base",
+      "para_que": "En inglés, el §5.4. Es la segunda lectura: con alertas de seguridad, muchas fallas no coinciden. Por eso se mide y no se supone."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Tres veces «cerrar» (7 min)",
+      "texto": "Caso ficticio. Un complejo de aguas termales usa tres revisores automáticos para los ingresos raros a sus cuentas de correo. Cada uno le pasa el caso a un modelo de lenguaje de una empresa distinta y contesta «cerrar» o «escalar». Se sabe, porque después se investigó todo, que cada uno deja pasar 1 de cada 10 problemas. Hoy llega un ingreso y los tres dicen «cerrar». ¿Cuánto más tranquilo te deja que sean tres y no uno? ¿De cada 1000 problemas, cuántos pensás que se les escapan a los tres a la vez? ¿Qué querrías saber de esos revisores antes de confiar? Contestá sin buscar nada. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Cuántos se les escapan a los dos (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Son dos pruebas? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "De dónde sale la coincidencia (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Por qué fallan juntos? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué segunda mirada vale la pena (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué agrega la segunda? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "¿Cuántos se les escapan a los tres? (170 min)",
+      "archivo": "practica.md",
+      "lab": "labs/11-dos-que-coinciden",
+      "verifica": "labs/11-dos-que-coinciden/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe para la gerencia (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada número, preguntá de dónde sale: ¿de contar casos o de una cuenta que supone algo? ¿Y sobre qué total?"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

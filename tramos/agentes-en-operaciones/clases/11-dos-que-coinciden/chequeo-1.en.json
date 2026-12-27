@@ -1,0 +1,32 @@
+{
+  "original": "037b9ea7c024",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a stuffed toy factory, two programs with different models review the same warning. Both say it’s nothing. What do you still need to know to count that as two proofs?",
+      "opciones": [
+        "Nothing else: two different models aren’t wrong on the same things",
+        "Whether they tend to be wrong on the same warnings",
+        "How sure each one says it is of its answer"
+      ],
+      "explicacion": "The second. If the same problems get past both, the second “close” adds almost nothing. The most likely mistake is the first: being different doesn’t guarantee failing on different things. How sure a program says it is is one more answer of its own, and it can be just as sure when it’s wrong."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A weather station has 80 warnings that were a problem. One reviewer lets 20 through and another, 8. If their failures were independent, how many would both let through?",
+      "opciones": [
+        "8, those of the one that lets fewer through",
+        "14, the average of the two",
+        "2, a quarter of 8"
+      ],
+      "explicacion": "2: 80 × 20/80 × 8/80. The first lets 1 in 4 through, so also 1 in 4 of the other’s 8. The most likely mistake is 8: it’s the maximum possible, and it would happen if all the second one’s failures were also the first one’s. The average can’t be right, because the two can’t share more than 8."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A bonsai greenhouse ran 1000 warnings through two reviewers. They gave the same answer on 970, and almost all were harmless. What does that 970 say about whether they fail together?",
+      "opciones": [
+        "Very little: you have to count how many problems both let through",
+        "That they fail together 97% of the time",
+        "That their failures are independent, because they disagreed on 30"
+      ],
+      "explicacion": "The first. With so many easy warnings, they agree on almost all of them by being right. The failures that matter are in the few problems, and the 970 doesn’t separate them. The most likely mistake is the second, which reads every agreement as a failure. The 30 they disagreed on don’t say whether they were problems either."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "9432752a6c4f",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At a tower clock workshop, a program with a language model sorts the warnings and says how sure it is. One day the format of what it reads changes, without giving any error, and it starts getting things wrong. What should you rely on to find out?",
+      "opciones": [
+        "On the confidence it states going down",
+        "On comparing some answers, drawn at random, with those of someone who hasn’t seen them",
+        "On asking it every week whether it noticed anything odd in what it reads"
+      ],
+      "explicacion": "The second. It’s the only signal that doesn’t come from the program itself. The most likely mistake is the first: if it misread a value, it can be just as sure of a wrong conclusion. Asking it has the same problem, because to it the value looks normal. If you chose another one before reading, that’s useful: now you can say why it isn’t enough."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At an antiques market, each week a person resolves, without seeing the answer, the 20 alerts the agent marks as doubtful. For two months they’ve all matched. What does that say about the ones the agent doesn’t mark?",
+      "opciones": [
+        "Very little: the ones looked at weren’t drawn at random",
+        "That they’re even better, because it’s sure of those",
+        "That the agent is good at recognizing when it’s wrong"
+      ],
+      "explicacion": "The first. The agent chose them. If it fails while being sure, those alerts never reach the person. The most likely mistake is the second, which goes back to trusting how sure it says it is. The third can’t be known without looking at some of the ones it didn’t mark. You have to draw from all of them."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a fishing club, 2 different ones usually come out in a sample of 40. This week 11 came out. Nobody has opened the records yet. What can be stated?",
+      "opciones": [
+        "That the agent was wrong in those 11",
+        "That it was chance, because the draw changes every week",
+        "That something may have changed, and those 11 have to be opened"
+      ],
+      "explicacion": "The third. 11 is far from 2, and that’s why you investigate. The most likely mistake is the first: different doesn’t say who was wrong, and it may have been the person. The second rules it out without looking. The number moves from one week to the next, but going from 2 to 11 through the draw alone is very rare."
+    }
+  }
+}

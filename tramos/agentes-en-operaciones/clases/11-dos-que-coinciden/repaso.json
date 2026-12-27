@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. De 200 personas que pasaron por una feria de plantas, 50 compraron algo. Entre las 40 que fueron con chicos, compraron 10. En esos datos, ¿ir con chicos cambia la probabilidad de haber comprado?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: es 1 de cada 4 en los dos casos",
+        "Sí: compraron 10 de los que fueron con chicos y 40 de los otros",
+        "Sí: hay 10 personas que cumplen las dos cosas"
+      ],
+      "correcta": 0,
+      "explicacion": "No cambia: 50 de 200 y 10 de 40 son 1 de cada 4. Como en la clase 3 de Probabilidad y estadística, en esa tabla las dos cosas son **independientes**. El error más probable es el tercero: que haya casos en común no dice nada, porque con independencia también los hay. El segundo compara cantidades de grupos de distinto tamaño. Hoy vas a comparar los casos en común con los que daría la independencia."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una fábrica de tizas investigó 120 avisos, y 8 eran un problema. Un programa había escalado 15, y 6 de esos eran un problema. ¿Cuántos problemas dejó pasar y cuántos avisos escaló de más?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejó pasar 6 y escaló 9 de más",
+        "Dejó pasar 2 y escaló 9 de más",
+        "Dejó pasar 2 y escaló 15 de más"
+      ],
+      "correcta": 1,
+      "explicacion": "Dejó pasar 8 − 6 = 2 y escaló de más 15 − 6 = 9. Como en la clase 5 de este tramo, son dos errores distintos y se cuentan aparte. El error más probable es el tercero, que toma como «de más» todo lo escalado. El primero confunde los encontrados con los que pasaron. Hoy vas a contar los dos errores con más de un revisor."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una escuela de canto, los días que falta la profesora faltan también más alumnos. ¿Qué se puede decir con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que los alumnos faltan porque falta ella",
+        "Que es casualidad, porque nadie se pone de acuerdo",
+        "Que faltan juntos, y falta averiguar por qué"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Como en la clase 17 de Probabilidad y estadística, que dos cosas pasen juntas no dice cuál es la causa: puede ser una tercera, como la lluvia. El error más probable es el primero. El segundo descarta algo que habría que mirar. Hoy vas a encontrar revisores que fallan juntos y a buscar qué comparten."
+    }
+  ]
+}
