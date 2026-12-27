@@ -131,7 +131,7 @@ Destacado:
 | 7. Tres amenazas | 11 · Modelado de amenazas II: STRIDE; 8 · Ingeniería social y phishing; 9 · Malware y ransomware: cómo entran y qué hacen; 13 · Agentes como nueva superficie: indirect prompt injection y la lethal trifecta |
 | 8. Cuál primero y con qué capas | 12 · Árboles de ataque y cómo priorizar; 14 · Defensa en capas: prevenir, detectar, responder y privilegio mínimo; 9, para separar recuperar un dato de volver a trabajar |
 
-Las clases 15 y 16 no tienen un criterio propio en esta lista: las cubre `vf-rev` en el examen de verdadero o falso, y sobre todo el proyecto, que validás vos con [este prompt o su lista corta](validar-proyecto.md).
+Las clases 15 y 16 no tienen un criterio propio en esta lista: las cubre el criterio «Roles, revisión y cierre de un modelo» en el examen de verdadero o falso, y sobre todo el proyecto, que validás vos con [este prompt o su lista corta](validar-proyecto.md).
 
 ## De dónde sale
 
