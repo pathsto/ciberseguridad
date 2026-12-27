@@ -1,0 +1,55 @@
+{
+  "original": "2d24c2325830",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A suspicious laptop at a mutual society has about four minutes of battery left and there is no charger. You can collect one thing at a time: a folder of documents from the disk (2 minutes), the deleted program that is still running (2 minutes), the open connections (1 minute) and the login log, which is stored on the disk (1 minute). What do you collect?",
+      "opciones": [
+        "The documents, the log and the connections: they are more things",
+        "The connections and the program: the rest is still on the disk",
+        "The log and the documents: it is what later serves as evidence"
+      ],
+      "explicacion": "The connections and the program, in 3 minutes. When the battery runs out, the documents and the log will still be on the disk, although the latest messages may be missing. Counting how many things are collected is no use if the missing ones can't be recovered. The third option collects exactly what could wait."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. The device that shares the internet at a campsite keeps its log only in memory. It has been slow since last night and they suspect someone got in. The person who maintains it suggests restarting it, so that it works better, and reading the log afterwards. What do you say?",
+      "opciones": [
+        "Yes: a log is made to be kept",
+        "Never restart it, so that nothing is lost",
+        "First copy the log outside and then restart it"
+      ],
+      "explicacion": "Copy it first. On this device the log is as volatile as a connection. The most common mistake is to assume where something lives from its name. Never restarting it doesn't solve it either: a power cut does the same, and the campsite is still on slow internet. Copying the log doesn't prevent the loss of whatever else is in memory."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. On a cooperative's machine, at 11:02 `ps` shows no odd process. What can be written?",
+      "opciones": [
+        "At 11:02, `ps` on that machine showed no odd processes",
+        "At 11:02 there were no odd processes on that machine",
+        "Nobody ran odd programs on that machine that morning"
+      ],
+      "explicacion": "What it showed, with what and when. The second takes for granted that `ps` tells the truth, and if someone controls the machine it may not. The third stretches one moment to the whole morning: a process that ended at 11:01 doesn't show up."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A suspicious program was deleted while it was running. Before anyone copied it, the process ended. The machine is still on. What should be noted?",
+      "opciones": [
+        "That it can be copied from `/proc` all the same, with the PID that was noted",
+        "That it can no longer be read through `/proc`; something may be left on the disk, with no guarantee",
+        "That the contents disappeared completely when the process ended"
+      ],
+      "explicacion": "That that way is closed, and that it isn't known whether anything is left. When the last process using it ends, the space is free, but that doesn't wipe it: other data may overwrite it at any moment. The first option uses a number that no longer leads to that program. The third states something nobody checked."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, with no help. At a vet's, the appointments computer has a program that nobody recognises and it is still running. Sonia is going to restart it in ten minutes. What is known: `/tmp` lives in memory and there is a list there created by that program; the log is stored on the disk; the program's file is in its folder, not deleted. You can run three commands. Write which three things you collect, in what order and why. Then write what will be on that machine that you added, and what result would make you change the order.",
+      "respuesta_modelo": "First the connections, because they can close on their own. Second the process list, because the program may end and it shows when it began and with what command. Third the list in `/tmp`, because it is lost on a restart but doesn't go on its own. The log and the program's file can wait: both are on the disk. I added the processes of my commands, my connection if I came in from another machine, and one read of the list, which may change its access date. I would change the order if I saw that the program's file is no longer in its folder: then it would have to be copied from `/proc/PID/exe` before the list in `/tmp`, and with three commands something is left out.",
+      "explicacion": "The most likely mistake is to spend a command on copying the program, as in the practice. Here its file wasn't deleted: it is on the disk and will still be there after the restart. What changes isn't the type of trace, but whether there is another place to read it from. Starting with the processes is also valid if your reason is that the program may end. Leaving out the list in `/tmp` to collect the log isn't. If you thought of another result that changes the order, it works if it says which trace would go first."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. When collecting evidence at a club, the machine says it is 10:04 UTC and a reliable clock, 10:00. A message in that machine's log says 9:58. If the clock's error didn't change in that time, at what time was it written?",
+      "opciones": [
+        "At 10:02",
+        "At 9:58",
+        "At 9:54"
+      ],
+      "explicacion": "At 9:54. The machine's clock is 4 minutes fast, so things happened before what it shows. The most common mistake is the sign, and it gives 10:02. As in class 13 of Detection, to correct it you need to have compared the clocks: that is why the machine's time is noted while it is on."
+    }
+  }
+}

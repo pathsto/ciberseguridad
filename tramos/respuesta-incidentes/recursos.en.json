@@ -1,5 +1,5 @@
 {
-  "original": "129fe86a8a24",
+  "original": "cbf54eae4863",
   "recursos": {
     "nist-incidentes": {
       "titulo": "SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
@@ -43,11 +43,11 @@
     },
     "rfc-3227": {
       "titulo": "RFC 3227: Guidelines for Evidence Collection and Archiving",
-      "por_que": "Classes 2 and 3. Read: §§2, 2.1, 2.2 and 4. It gives an order of volatility and warns that shutting down early or using the machine’s own programs can destroy evidence. It is from 2002: the examples change, the criterion does not."
+      "por_que": "Classes 2 and 3. Read: §§2, 2.1, 2.2, 4 and 5. It gives an order of volatility and warns that shutting down early or using the machine’s own programs can destroy evidence. It is from 2002: the examples change, the criterion does not."
     },
     "nist-forense": {
       "titulo": "SP 800-86: Guide to Integrating Forensic Techniques into Incident Response",
-      "por_que": "Classes 2, 3, 4, 9 and 10. Read: §§3.1.3, 4.1.2, 4.1.3, 4.2.1 to 4.2.4, 5.2.1, 5.2.1.3 and 5.2.2. It explains what is lost by shutting down, how a disk is copied and what the dates say. It is from 2006: where it mentions SHA-1 and MD5, SHA-256 is used here, and its sentence about copying files is put to the test in class 10."
+      "por_que": "Classes 2, 3, 4, 9 and 10. Read: §§3.1.3, 4.1.2, 4.1.3, 4.2.1 to 4.2.4, 5.2.1, 5.2.1.1, 5.2.1.3 and 5.2.2. It explains what is lost by shutting down, how a disk is copied and what the dates say. It is from 2006: where it mentions SHA-1 and MD5, SHA-256 is used here, and its sentence about copying files is put to the test in class 10."
     },
     "proc-exe-man": {
       "titulo": "proc_pid_exe(5)",
@@ -55,7 +55,15 @@
     },
     "debian-tmp": {
       "titulo": "Release notes for Debian 13, §5.1.6: “The temporary-files directory /tmp is now stored in a tmpfs”",
-      "por_que": "Class 2. Read: §5.1.6. It explains why what is kept in /tmp may be lost on restart and what changes on an upgraded system."
+      "por_que": "Class 2. Read: §§5.1.6 and 5.2.1. It explains why what is kept in /tmp may be lost on restart, when it is cleaned and what changes on an upgraded system."
+    },
+    "tmpfiles-man": {
+      "titulo": "tmpfiles.d(5)",
+      "por_que": "Class 2. Read: the letters d, D and q. It explains the rule that empties a folder on start-up: that is why something stored on the disk may not be there after a restart."
+    },
+    "journald-conf-man": {
+      "titulo": "journald.conf(5)",
+      "por_que": "Class 2. Read: Storage= and SyncIntervalSec=. It says when the log is stored on disk and when only in memory, and how often it reaches the disk."
     },
     "cisa-respuesta": {
       "titulo": "Cybersecurity Incident & Vulnerability Response Playbooks",
@@ -63,7 +71,7 @@
     },
     "mount-man": {
       "titulo": "mount(8)",
-      "por_que": "Class 4. Read: the -r, --read-only option. It warns that ext3 and ext4 may write even when mounted read-only, and how to avoid it. Link only."
+      "por_que": "Classes 2 and 4. Read: the relatime and strictatime options, and -r, --read-only. It says when a read changes the access date, and warns that ext3 and ext4 may write even when mounted read-only, and how to avoid it. Link only."
     },
     "losetup-man": {
       "titulo": "losetup(8)",

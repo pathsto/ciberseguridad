@@ -1,0 +1,4 @@
+    PID    PPID USER                      STARTED COMMAND
+      1       0 radio    Sun Dec 27 03:07:55 2026 bash /mnt/dos.sh
+      6       1 radio    Sun Dec 27 03:07:59 2026 python3 -B guardar.py despues procesos.txt TZ=UTC0 ps -eo pid,ppid,user,lstart,args
+      7       6 radio    Sun Dec 27 03:07:59 2026 ps -eo pid,ppid,user,lstart,args

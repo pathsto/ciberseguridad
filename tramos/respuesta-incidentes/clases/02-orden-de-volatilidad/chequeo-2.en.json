@@ -1,0 +1,32 @@
+{
+  "original": "0896f8faf959",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Why does NIST put network connections before the contents of memory, if both are lost on switching off?",
+      "opciones": [
+        "Because connections say more than memory about an attack",
+        "Because a connection may close even if nobody switches anything off",
+        "Because connections aren't in the machine's memory"
+      ],
+      "explicacion": "Because it can go on its own: it times out or the other side cuts it. The first option can't be said in general, because it depends on what you are looking for. The third is false: the list of connections also lives in memory. The tie is broken with the other question: what may disappear while you look."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a hardware shop there is a machine switched on. You want to collect: the log, which is on the disk; the open connections; and a note in `/tmp`, which on that machine lives in memory. What order is best?",
+      "opciones": [
+        "Log, connections and note: the log tells the whole story",
+        "Note, log and connections: the note is the quickest to copy",
+        "Connections, note and log: from what lasts least to what lasts most"
+      ],
+      "explicacion": "Connections, note and log. The connection can go on its own, the note is lost on a restart and the log stays. The first option orders by how useful each thing seems, and leaves for the end what may be missing when you get there. The second orders by convenience."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. On a machine, a suspicious program starts, runs for some thirty seconds and ends, every so often. Another program has had a connection open for three days. The first one has just started. What do you copy first?",
+      "opciones": [
+        "The program that has just started",
+        "The list of connections",
+        "The log, to find out how often it starts"
+      ],
+      "explicacion": "The program. NIST's guide puts connections first because they often go on their own; here what goes in thirty seconds is the process, and the connection has already lasted three days. The criterion is what may disappear first, not the line number in a list. The log helps to understand, but it won't go in that time."
+    }
+  }
+}

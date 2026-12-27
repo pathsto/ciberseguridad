@@ -1,0 +1,55 @@
+{
+  "original": "1061f3fd8171",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A museum has three rows. High: “nobody can get into the museum today”. Medium: “someone got into an account that isn't theirs, or could have seen members' data”. Low: “something is wrong, without touching accounts or data”. The giant screen at the entrance, which everyone sees, has shown a photo upside down since yesterday. Around the same time, someone who isn't from the museum got into the shop's account once and left. What level does each thing have?",
+      "opciones": [
+        "The screen, medium, because everyone sees it; the account, low, because it was once",
+        "The screen, low; the account, medium",
+        "Both, medium, because they happened around the same time"
+      ],
+      "explicacion": "Low and medium. Being very visible isn't a row in the table, and having happened only once doesn't take the login out of its row either. The most common mistake is to sort by what is seen. The third joins them by time: that they coincide is a question to log, not a reason to give them the same level."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A print shop has an incident at high because it can't print. To close they wrote: “printing works, and it is known why it stopped”. At 17:00 it prints again and nobody knows the cause. What is right?",
+      "opciones": [
+        "Close it, because what put it at high is no longer happening",
+        "Leave it at high, because not everything in the closing is met yet",
+        "Find which row is met now and leave it open with another check"
+      ],
+      "explicacion": "Lower it if the row is no longer met, and leave it open. The level says how urgent it is and the closing, whether it is over: they are two different questions. The first option closes because it stopped being a nuisance, and it may happen again tomorrow. The second keeps the urgency of something that is no longer urgent."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. These are the messages from an incident at a bakery, in UTC. 08:10, Ana: “I'm leading”. 08:50, Ana: “Leo, can you take over?”. 08:58, Leo: “Give me a while, I'm at the oven”. 09:20, Leo: “Ready, I'm leading from now on”. Who was leading at 09:05?",
+      "opciones": [
+        "Ana",
+        "Leo",
+        "Nobody"
+      ],
+      "explicacion": "Ana, until 09:20. The 08:58 message is an answer, but it isn't a yes. The most likely mistake is to count the change from when Leo answered something. “Nobody” describes how it might have felt in the bakery; in the log, whoever was leading goes on until someone else accepts."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a campsite, Rosa says the barrier opened by itself at 2:00 and Beto, that it was at 3:00. The barrier keeps no log and nobody else was there. What stays in the log?",
+      "opciones": [
+        "Rosa's time, and an entry from Beto that corrects hers",
+        "Both versions, each with its source, and an open question",
+        "An entry saying it was between 2:00 and 3:00"
+      ],
+      "explicacion": "Both and the question. To correct, you need something that shows which one is wrong, and here there is nothing. The first picks one without a reason. The third looks careful and adds something nobody said: both speak of an exact time, and maybe neither is right. Closing with a written doubt is better than closing with an invented time."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, with no help. A choir keeps its sheet music on a computer that Inés administers. Its table: high-1, “no rehearsal is possible today”, every 30 minutes; medium-1, “sheet music is missing or changed and it isn't known why”, every hour; low-1, “something is a nuisance and doesn't touch sheet music”, every 4 hours. Inés authorises cuts. At 19:00 UTC, Pablo sees that six scores are missing. The log says the account `ines` deleted them at 18:20. Inés says it wasn't her. Today's rehearsal uses others. Write the 19:00 declaration, where you would keep the log and what information would make you change the level.",
+      "respuesta_modelo": "Known: six scores are missing, and they were deleted with the account `ines`; she says it wasn't her. Since: 18:20. Level: medium, by medium-1. Leads: Pablo. Next check: 20:00 at the latest. To close: the six scores back in place, the account `ines` used only by her and who deleted them written down, or that it couldn't be known. Pablo authorises a cut, because the case involves Inés's account. The log goes in a notebook or on another computer with another account, not on the one Inés administers. I would go up to high if today's rehearsal scores were missing too.",
+      "explicacion": "The most likely mistake is to put Inés in charge because she administers the computer and authorises cuts. From the moment it is known that the account is hers, someone else decides, without accusing her. The second is to write “Inés deleted the scores”: the log names an account. The third is to keep the log on the same computer. Your closing and your information for changing the level can be different if they can be checked and come from the table."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a planetarium, each computer sends one signal per hour to a central log. You search for logins to the computer `cupula` between 13:00 and 16:00 and none turns up. There are no signals from `cupula` for those hours either. What do you write in the incident log?",
+      "opciones": [
+        "Fact: nobody logged in to `cupula` between 13:00 and 16:00",
+        "Fact: `cupula` was switched off between 13:00 and 16:00",
+        "Fact: there is no data from `cupula` between 13:00 and 16:00"
+      ],
+      "explicacion": "That there is no data. As in class 1 of Detection, if the signal is missing, the empty search doesn't say that nothing happened. The first is the most reassuring and does the most harm: someone could lower the level because of it. The second is one possible explanation, not the only one. What is still to be found out goes in another entry, as a question."
+    }
+  }
+}

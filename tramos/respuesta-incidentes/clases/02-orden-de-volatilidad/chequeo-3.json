@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En una carpeta donde cada lectura cambia la fecha de acceso, copiaste con `cat` una nota sospechosa a las 10:05. A las 10:20 mirás sus fechas: última escritura, 9:40; última lectura, 10:05. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien la abrió a las 10:05, y hay que averiguar quién fue",
+        "Que nadie la había leído entre las 9:40 y las 10:05",
+        "Que a las 10:05 la leíste vos; de las lecturas anteriores, nada"
+      ],
+      "correcta": 2,
+      "explicacion": "Que esa lectura es la tuya. En esa carpeta queda anotada solo la última, así que las anteriores no se ven. La primera opción es el error más caro: sale a buscar a quien hizo lo que hiciste vos. La segunda toma un dato que se pisó como si dijera que no hubo nada."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Copiaste un programa sospechoso y anotaste el hash de la copia. Hoy lo calculás de nuevo y da igual. ¿Qué muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la copia tiene el mismo contenido que cuando lo anotaste",
+        "Que el programa es inofensivo, porque nadie lo modificó",
+        "Que el equipo te mostró el programa verdadero"
+      ],
+      "correcta": 0,
+      "explicacion": "Que tu copia no cambió. El hash compara contenidos: no dice qué hace un programa. Tampoco alcanza al equipo: si te mostró otra cosa, guardaste con mucho cuidado esa otra cosa. Son tres preguntas distintas, y el hash contesta una."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Buscás un mensaje en el registro y el comando contesta «insufficient permissions», que quiere decir que falta permiso. ¿Qué anotás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el mensaje no está en el registro",
+        "Que no se pudo mirar, y con qué cuenta se intentó",
+        "Que alguien borró el registro para que no se vea"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no se pudo mirar. Para escribir «no está» hace falta un comando que haya podido buscar. La tercera opción agrega un hecho que nadie vio: una cuenta común sin permiso para leer el registro es algo normal."
+    }
+  ]
+}

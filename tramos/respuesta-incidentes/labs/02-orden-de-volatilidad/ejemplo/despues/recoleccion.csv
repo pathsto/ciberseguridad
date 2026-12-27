@@ -1,0 +1,6 @@
+orden,hora,archivo,sha256,salida,comando
+1,2026-12-27T03:07:58Z,conexiones.txt,14f4ea5bdea2bd6f8d856ec28619243555e53de100d4bca155a751876e97a843,0,ss -tnp
+2,2026-12-27T03:08:00Z,procesos.txt,646a855f96ec0a6501e85f7bb281f3f76aac8f7318aedb8ea24f1d548978481d,0,"TZ=UTC0 ps -eo pid,ppid,user,lstart,args"
+3,2026-12-27T03:08:02Z,carpeta.txt,0ff12dfb0f7994db2178659c68dfc997434da1e2eaf313f1a7ce5615a58c27c8,0,ls -la ~/totoral-escena
+4,2026-12-27T03:08:05Z,nota.txt,991a3ff4e3a64b3f7bf9d3cdc55a82430609e2a110a6586358bcf6a044b8b0ca,1,cat /tmp/totoral-nota.txt
+5,2026-12-27T03:08:07Z,registro.txt,3340f01ef90e20183f6f2f5136ecd941391dd1cca4f89dca1c332a2605f6256c,0,journalctl -t totoral --utc -o short-iso --no-pager
