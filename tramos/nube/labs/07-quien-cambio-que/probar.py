@@ -149,6 +149,9 @@ for que, texto in malos.items():
     correr("revisar.py", "busquedas", codigo=1)
 de_nuevo()
 poner("busquedas.py", malos["no mira el error"])
+correr("revisar.py", "casos", codigo=1, dice=["r-10 dio lo contrario"])
+poner("casos.csv", "\n".join(f for f in leer("solucion/casos.csv").split("\n") if "r-10" not in f))
+correr("revisar.py", "casos")
 assert "r-10" in correr("registro.py", "buscar", "red") and "cambios_de_politica: 4" in correr("registro.py", "buscar", "red")
 L, O, C, M = (leer(f"solucion/{x}.csv") for x in ("linea", "ocho", "casos", "museo"))
 fila = {n: next(f for f in L.split("\n") if f.startswith(n)) for n in r if n in L}
@@ -160,6 +163,8 @@ for archivo, texto, dice in [
     ("linea.csv", L.replace(fila["r-06"], fila["r-06"].replace("198.51.100.40", "203.0.113.24")), "r-06: en «desde»"),
     ("linea.csv", L.replace("14:11:20", "11:11:20"), "r-06: la hora"),
     ("linea.csv", L.replace(fila["r-14"], fila["r-14"].replace("requestParameters.bucketPolicy", "motivo")), "r-14: en «campo»"),
+    ("linea.csv", L.replace(fila["r-10"], fila["r-10"].replace("errorCode", "eventName")), "r-10: en «campo» va el que muestra"),
+    ("linea.csv", L.replace(fila["r-05"], fila["r-05"].replace("role/asistente-consultas", "servidor")), "En los demás, el nombre del rol"),
     ("linea.csv", L.replace(fila["r-02"] + "\n" + fila["r-06"], fila["r-06"] + "\n" + fila["r-02"]), "ordenadas"),
     ("ocho.csv", O.replace("3,no se puede saber", "3,la contradice"), "3: el veredicto no es ese"),
     ("ocho.csv", O.replace("3,no se puede saber", "3,la muestra"), "3: el veredicto no es ese"),

@@ -1,5 +1,5 @@
 ---
-original: 32ececa80af9
+original: c329e67ad62d
 ---
 # Who changed what?
 
@@ -45,7 +45,7 @@ python3 revisar.py
 
 They are separated with commas or semicolons. If a text has commas, it goes in double quotes. Field names are written as in the file: `errorCode`, `sourceIPAddress`. You can put the whole path, `userIdentity.arn`, and more than one.
 
-- **`linea.csv`:** one row per request, in time order. `who` takes the session if the role is shared. `result` takes `done` or `rejected`. You can add more requests than the ones you are asked for.
+- **`linea.csv`:** one row per request, in time order. `who` takes the session if the role is shared. With the others, the role's name. `result` takes `done` or `rejected`. In a rejection, `field` takes `errorCode`. You can add more requests than the ones you are asked for.
 - **`ocho.csv` and `museo.csv`:** `verdict` takes `a field shows it`, `a field contradicts it` or `can't be known`. The first two take `event` and `field`; the third, `missing`.
 - **`casos.csv`:** `search` takes `policy` or `switched off`; `predicted`, `appears` or `doesn't appear`; and `why` can't be left empty. If your program gives the opposite and the program is right, don't change the prediction: write in `explanation` what you missed.
 

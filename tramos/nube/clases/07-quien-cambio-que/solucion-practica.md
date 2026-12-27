@@ -28,7 +28,7 @@ El error más común es anotar las 14:06:33 como la hora en que se abrió: el `e
 
 ## 3. La sesión
 
-1 y 2. Sin el nombre de la sesión, el `arn` de r-06 termina en `mantenimiento/???`. Quedan **dos**: `copias` tomó el rol a las 13:58:40 y `asistente-consultas`, a las 14:02:11. Las dos sesiones seguían abiertas y salen por la misma dirección. A Nahuel lo descarta `eventTime`: su sesión de las 12:31:05 duraba una hora. A `catalogo-web`, el `errorCode` de r-12: pidió el rol y no se lo dieron.
+1 y 2. Sin el nombre de la sesión, el `arn` de r-06 termina en `mantenimiento/???`. Quedan **dos**: `copias` tomó el rol a las 13:58:40 y `asistente-consultas`, a las 14:02:11. Las dos sesiones seguían abiertas y salen por la misma dirección. A Nahuel lo descarta `eventTime`: su sesión de las 12:31:05 duraba una hora. `sourceIPAddress` apunta para el mismo lado: r-06 salió del servidor y no de la biblioteca. Sola no alcanza, porque Nahuel podría haber entrado al servidor. A `catalogo-web` lo descarta el `errorCode` de r-12: pidió el rol y no se lo dieron.
 
 3. No. Con la sesión a la vista se sabe que fue el agente, porque r-05 muestra que él la tomó. Ningún campo dice quién le escribió, ni si alguien le escribió.
 

@@ -42,7 +42,7 @@ El último revisa todo junto. `bash check.sh` hace lo mismo. Para empezar de nue
 
 Se separan con coma o con punto y coma. Si un texto lleva comas, va entre comillas dobles. Los nombres de los campos van como en el archivo: `errorCode`, `sourceIPAddress`. Podés poner la ruta entera, `userIdentity.arn`, y más de uno.
 
-- **`linea.csv`:** una fila por pedido, ordenadas por hora. `quien` lleva la sesión si el rol es compartido. `resultado` lleva `hecho` o `rechazado`. Podés sumar más pedidos de los que se piden.
+- **`linea.csv`:** una fila por pedido, ordenadas por hora. `quien` lleva la sesión si el rol es compartido. En los demás, el nombre del rol. `resultado` lleva `hecho` o `rechazado`. En un rechazo, `campo` lleva `errorCode`. Podés sumar más pedidos de los que se piden.
 - **`ocho.csv` y `museo.csv`:** `veredicto` lleva `la muestra`, `la contradice` o `no se puede saber`. En los dos primeros van `evento` y `campo`; en el tercero, `falta`.
 - **`casos.csv`:** `busqueda` lleva `politica` o `apagado`; `previsto`, `aparece` o `no aparece`; y `porque` no puede quedar vacío. Si tu programa da lo contrario y el programa está bien, no cambies lo previsto: escribí en `explicacion` qué no miraste.
 

@@ -65,6 +65,8 @@ Esto es lo que se sabe además del registro:
    | `GetEventSelectors` / `PutEventSelectors` | Mirar / elegir qué anota el registro. En `dataResources` van los depósitos cuyas lecturas se anotan |
    | `GetObject` | Leer un archivo |
 
+   En una política, cada línea permite (`Allow`) o prohíbe (`Deny`). `Principal` dice a quién, y `"*"` es cualquiera; `Action`, qué puede hacer; `Resource`, sobre qué. Si dos se cruzan, gana la que prohíbe. `s3` es el almacenamiento de AWS.
+
 4. Completá `trabajo/linea.csv`, una fila por pedido, **ordenadas por hora**. Tienen que estar, por lo menos:
    - el que dejó de anotar las lecturas;
    - el que tomó el rol con el que se abrió el depósito;
@@ -74,7 +76,7 @@ Esto es lo que se sabe además del registro:
    | Columna | Qué va |
    | --- | --- |
    | `evento`, `hora` | Como `r-07` y `12:31:05` |
-   | `quien` | Quién pidió. En el rol compartido, la sesión |
+   | `quien` | Quién pidió. En el rol compartido, `mantenimiento`, la sesión. En los demás, el nombre del rol |
    | `desde` | La dirección |
    | `que` | El pedido, y qué cambia, en pocas palabras |
    | `resultado` | `hecho` o `rechazado` |
@@ -160,7 +162,7 @@ Un evento es un diccionario: `evento["eventName"]` es el nombre del pedido, y `"
    ```
 
    `busquedas` los prueba con veinte casos chicos. `casos` compara lo que previste con lo que dio tu programa. Si una falla te frena más de 15 minutos, escribí en castellano qué dos cosas hay que mirar en cada evento, y volvé al código.
-3. Rompé una a propósito: hacé que `salio_bien` devuelva siempre `True`. **Predecí** qué evento se suma, y corré `python3 registro.py buscar red`. Dejala como estaba.
+3. Rompé una a propósito: hacé que `salio_bien` devuelva siempre `True`. **Predecí** qué evento se suma, y corré `python3 registro.py buscar red` y `python3 revisar.py casos`. Si ninguna fila falla, a tus casos les falta un pedido rechazado: sumalo. Dejala como estaba.
 4. Los cambios de política son tres. ¿Cuál abrió el depósito? ¿Tu búsqueda te lo dice, o tuviste que mirar adentro? ¿Qué pedido de ese día, que también hizo falta para abrirlo, no aparece?
 
 **Para retomar:** guardá `trabajo/`.

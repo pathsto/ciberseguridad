@@ -1,5 +1,5 @@
 ---
-original: bfbafa51f0f0
+original: 087074cbd0cd
 ---
 # One day of the log (165 min)
 
@@ -66,6 +66,8 @@ This is what is known besides the log:
    | `GetEventSelectors` / `PutEventSelectors` | Looking at / choosing what the log records. `dataResources` has the buckets whose reads are recorded |
    | `GetObject` | Reading a file |
 
+   In a policy, each line allows (`Allow`) or forbids (`Deny`). `Principal` says who, and `"*"` is anyone; `Action`, what they can do; `Resource`, on what. If two clash, the one that forbids wins. `s3` is AWS's storage.
+
 4. Complete `trabajo/linea.csv`, one row per request, **in time order**. At least these have to be there:
    - the one that stopped recording reads;
    - the one that took the role the bucket was opened with;
@@ -75,7 +77,7 @@ This is what is known besides the log:
    | Column | What goes in it |
    | --- | --- |
    | `event`, `time` | Such as `r-07` and `12:31:05` |
-   | `who` | Who asked. With the shared role, the session |
+   | `who` | Who asked. With the shared role, `mantenimiento`, the session. With the others, the role's name |
    | `from` | The address |
    | `what` | The request, and what it changes, in a few words |
    | `result` | `done` or `rejected` |
@@ -161,7 +163,7 @@ An event is a dictionary: `evento["eventName"]` is the name of the request, and 
    ```
 
    `busquedas` tests them with twenty small cases. `casos` compares what you predicted with what your program gave. If a failure holds you up for more than 15 minutes, write in plain words which two things have to be looked at in each event, and go back to the code.
-3. Break one on purpose: make `salio_bien` always return `True`. **Predict** which event is added, and run `python3 registro.py buscar red`. Put it back as it was.
+3. Break one on purpose: make `salio_bien` always return `True`. **Predict** which event is added, and run `python3 registro.py buscar red` and `python3 revisar.py casos`. If no row fails, your cases are missing a rejected request: add it. Put it back as it was.
 4. There are three policy changes. Which one opened the bucket? Does your search tell you, or did you have to look inside? Which request of that day, which was also needed to open it, doesn't appear?
 
 **To resume:** keep `trabajo/`.

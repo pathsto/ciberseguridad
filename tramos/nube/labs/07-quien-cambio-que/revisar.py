@@ -131,7 +131,7 @@ def linea():
         if not escrita or not hora.startswith(escrita.group().zfill(5 if escrita.group(1) is None else 8)):
             falla(t(f"{nombre}: la hora no es la de eventTime", f"{nombre}: the time is not the one in eventTime"))
         if not any(q in simple(fila["quien"]) for q in nombres_de(evento)):
-            falla(t(f"{nombre}: en «quien» falta quién pidió. Si es un rol compartido, es la sesión: el final del arn", f"{nombre}: “who” doesn't say who asked. With a shared role, it is the session: the end of the arn"))
+            falla(t(f"{nombre}: en «quien» falta quién pidió. En el rol mantenimiento, es la sesión: el final del arn. En los demás, el nombre del rol", f"{nombre}: “who” doesn't say who asked. With the role mantenimiento, it is the session: the end of the arn. With the others, the role's name"))
         if evento["sourceIPAddress"] not in fila["desde"]:
             falla(t(f"{nombre}: en «desde» va la dirección de sourceIPAddress", f"{nombre}: “from” takes the address in sourceIPAddress"))
         if simple(fila["que"]) in VACIOS:
@@ -143,8 +143,9 @@ def linea():
             falla(t(f"{nombre}: en «resultado» va hecho o rechazado", f"{nombre}: “result” takes done or rejected"))
         elif rechazado != ("errorCode" in evento):
             falla(t(f"{nombre}: el resultado no coincide con el evento. ¿Trae errorCode?", f"{nombre}: the result doesn't match the event. Does it have an errorCode?"))
-        if not palabras(fila["campo"]) & campos_de(evento):
-            falla(t(f"{nombre}: en «campo» va el nombre de un campo de ese evento, escrito como en el archivo", f"{nombre}: “field” takes the name of a field in that event, written as in the file"))
+        sirven = {"errorcode", "errormessage"} if "errorCode" in evento else campos_de(evento)
+        if not palabras(fila["campo"]) & sirven:
+            falla(t(f"{nombre}: en «campo» va el que muestra ese hecho, escrito como en el archivo. En un rechazo, errorCode", f"{nombre}: “field” takes the one that shows that fact, written as in the file. In a rejection, errorCode"))
     if horas != sorted(horas):
         falla(t("las filas no están ordenadas por hora", "the rows are not in time order"))
     for franja in sorted({CLAVES[c] for c in set(CLAVES) - vistos}):

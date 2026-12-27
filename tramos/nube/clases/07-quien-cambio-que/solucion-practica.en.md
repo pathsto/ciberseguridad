@@ -1,5 +1,5 @@
 ---
-original: 4704ade935e0
+original: c2194ad7766e
 ---
 # Solution: one day of the log
 
@@ -31,7 +31,7 @@ The most common mistake is writing 14:06:33 as the time it was opened: the `even
 
 ## 3. The session
 
-1 and 2. Without the session name, the `arn` of r-06 ends in `mantenimiento/???`. **Two** are left: `copias` took the role at 13:58:40 and `asistente-consultas`, at 14:02:11. Both sessions were still open and go out through the same address. `eventTime` rules out Nahuel: the 12:31:05 session lasted an hour. `catalogo-web` (web catalogue) is ruled out by the `errorCode` of r-12: it asked for the role and wasn't given it.
+1 and 2. Without the session name, the `arn` of r-06 ends in `mantenimiento/???`. **Two** are left: `copias` took the role at 13:58:40 and `asistente-consultas`, at 14:02:11. Both sessions were still open and go out through the same address. `eventTime` rules out Nahuel: the 12:31:05 session lasted an hour. `sourceIPAddress` points the same way: r-06 went out from the server and not from the library. On its own it isn't enough, because Nahuel could have logged in to the server. `catalogo-web` (web catalogue) is ruled out by the `errorCode` of r-12: it asked for the role and wasn't given it.
 
 3. No. With the session in sight it is known that it was the agent, because r-05 shows that the agent took it. No field says who wrote to it, or whether anyone did.
 
