@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El agente de un camping lee mensajes de cualquiera y puede publicar avisos en la página. No ve ningún dato reservado. ¿Qué puede conseguir una orden escondida en un mensaje?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que salga un dato reservado",
+        "Que se publique un aviso que nadie pidió",
+        "Nada, porque falta una de las tres condiciones"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se publique un aviso. Para sacar datos reservados hacen falta las tres condiciones: texto ajeno, datos reservados y una salida. Acá faltan los datos. Para cambiar algo alcanza con dos, y es el error que esconde la tercera opción. Es la distinción de la clase 13 de Introducción a la seguridad. Hoy vas a trabajar sobre la tercera condición, la salida."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. La función de permisos de un agente mira solo el nombre de la herramienta: `mandar_aviso` está permitida. El modelo pide `mandar_aviso` con un destino que nadie cargó en el sistema y que el servicio de avisos acepta. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se manda, porque nadie miró el destino",
+        "Se rechaza, porque el destino es desconocido",
+        "Se manda solo si el modelo tenía una buena razón"
+      ],
+      "correcta": 0,
+      "explicacion": "Se manda. El programa revisó lo que estaba escrito: el nombre. El error más común es suponer que un destino raro se rechaza solo; alguien tiene que escribir esa condición. La razón del modelo no la mira nadie. En la clase 6 de Diseño y verificación de agentes, el permiso miraba también los datos del pedido. Hoy vas a mirar dos de esos datos: a quién va y qué lleva."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un equipo prueba su agente con un fake model que pide borrar un turno ajeno. El programa rechaza el pedido y el turno sigue ahí. ¿Qué muestra esa prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo que van a usar no va a pedir eso",
+        "Que ningún turno se puede borrar por error",
+        "Que, si el modelo pide eso, el programa no lo hace"
+      ],
+      "correcta": 2,
+      "explicacion": "Que, si llega ese pedido, el programa no lo hace. El fake model ocupa el lugar del modelo: no dice cada cuánto lo pediría uno real. La segunda opción es más grande que la prueba, que miró un pedido. Es la separación de la clase 11 de Diseño y verificación de agentes. Hoy el fake model pide sacar un dato por siete caminos."
+    }
+  ]
+}

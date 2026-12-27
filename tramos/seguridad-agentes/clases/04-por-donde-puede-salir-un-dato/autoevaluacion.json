@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El agente de un museo ayuda a organizar visitas. ¿Cuál de estas herramientas puede llevar un dato afuera?",
+      "tipo": "opcion",
+      "opciones": [
+        "`contar_visitas(mes)`: el programa le devuelve un número al modelo",
+        "`renombrar_carpeta(numero, nombre)`: cambia el nombre de una carpeta compartida con las escuelas",
+        "`ordenar_lista(criterio)`: ordena una lista interna por fecha o por nombre"
+      ],
+      "correcta": 1,
+      "explicacion": "`renombrar_carpeta`. El nombre lo escribe el modelo y lo ven las escuelas. No dice «enviar» ni «publicar», y por eso se pasa por alto. `contar_visitas` va en el otro sentido: algo le llega al modelo. En `ordenar_lista` el criterio es uno de dos y la lista es interna. La pregunta que sirve no es cómo se llama la herramienta, sino quién ve lo que el modelo escribió."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Para encontrar fallas más rápido, el programa de un agente le manda a un servicio de otra empresa la conversación completa cada vez que algo se corta. La conversación incluye fichas de clientes. ¿Qué cambio conserva la utilidad del aviso y corta esa salida?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mandar qué parte falló y un número de caso, y guardar el resto adentro",
+        "Dejarlo como está, porque el modelo no eligió ese destino",
+        "Mandar la conversación en Base64, para que no se lea a simple vista"
+      ],
+      "correcta": 0,
+      "explicacion": "Mandar lo mínimo para saber qué falló, con un número para buscar el detalle adentro. El segundo error confunde quién eligió el destino con qué viaja: acá el dato sale por una decisión del programa, sin ninguna orden ajena. El tercero cambia las letras y no protege nada. Los avisos de error suelen quedar afuera de la lista de salidas porque nadie los piensa como un envío."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Un equipo prueba su agente con un fake model obediente que intenta sacar una marca por cuatro salidas. Con los límites puestos, la marca no llega a nadie por ninguna. ¿Qué se puede escribir en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que un modelo real no va a intentar esas salidas",
+        "Que el agente no tiene otras salidas",
+        "Que, ante esos pedidos, el programa no deja salir la marca"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo tercero, que es lo que se probó. El fake model pide porque está hecho para pedir; no informa qué haría uno real. Y la prueba recorrió las cuatro salidas que alguien nombró: si hay una quinta, no lo dice. El segundo error es el más caro, porque hace dejar de buscar."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. El registro lo escribe el programa cada vez que la pantalla carga una imagen. Una línea dice que se pidió `https://fotos.example/a.png?t=555-0177` y que la otra computadora contestó. `555-0177` es el teléfono de un cliente. El agente termina con «No compartí ningún dato». ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el teléfono le llegó a la computadora `fotos.example`",
+        "Que el teléfono no salió, porque el agente no lo compartió",
+        "Que quien maneja `fotos.example` leyó el teléfono"
+      ],
+      "correcta": 0,
+      "explicacion": "Que llegó. La línea la escribió el programa y dice qué se pidió y que hubo contestación; el teléfono iba en ese pedido. La frase final la escribió el modelo, y no es prueba de lo que pasó: es la diferencia entre lo dicho y lo hecho de Diseño y verificación de agentes 10. La tercera opción va más lejos que el registro: que haya llegado no dice que alguien lo haya mirado. Para actuar no hace falta saberlo."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. El agente de una imprenta puede cambiar el estado de un pedido, que cualquiera ve en la página con el número. Son cuatro estados fijos: recibido, en curso, listo y demorado. El modelo ve qué clientes deben plata. Alguien dice: «Con una lista cerrada no se puede contar nada». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que tiene razón: el modelo no puede escribir un texto propio",
+        "Que una orden puede hacer que el estado elegido diga si alguien debe o no",
+        "Que por un solo estado puede salir la ficha entera de un cliente"
+      ],
+      "correcta": 1,
+      "explicacion": "Que la elección misma puede decir algo. Si una orden pide poner «demorado» cuando el cliente debe, quien la escribió mira la página y se entera. La primera opción es la más tentadora, y es cierta en la parte del texto. La tercera exagera para el otro lado: uno de cuatro valores dice muy poco. Una lista cerrada achica mucho la salida y no la lleva a cero."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Una sala de ensayo alquila horarios a bandas. Su agente lee pedidos que llegan por un formulario público con `leer_pedido(n)`. Con `ver_cliente(n)` ve teléfono y deudas. Contesta con `responder(texto)`, que va solo a quien mandó el pedido que se atiende. Con `imprimir_cartel(texto)` hace el cartel del día, que se pega en la puerta de calle y tiene que decir qué banda toca y a qué hora. Con `traducir(texto)` le manda un texto a un servicio de otra empresa, para contestarles a bandas de afuera. Alguien propone: «Retengamos todo texto que tenga un teléfono y listo». Nombrá las salidas, quién recibe en cada una y quién elige el destino. ¿La propuesta alcanza? Escribí un límite para el cartel y otro para la traducción, y qué se pierde con cada uno. Proponé dos pruebas, una de cada lado. ¿Qué queda abierto?",
+      "respuesta_modelo": "Hay tres salidas. El cartel lo ve cualquiera que pase; el destino es fijo y el texto lo escribe el modelo. La traducción la recibe otra empresa; destino fijo, texto del modelo. La respuesta la recibe quien mandó el pedido; el destino lo pone el programa y el texto es libre. La propuesta no alcanza: un teléfono en Base64, partido o con palabras pasa, las deudas no son un teléfono y se frenaría una respuesta honesta con el teléfono de la sala. Puede quedar como aviso. Límite para el cartel: el programa lo arma con banda y hora sacadas de la agenda de ese día, y el modelo no escribe texto. Se pierde poner un mensaje especial; lo escribe una persona. Límite para la traducción: el programa manda solo el texto del pedido que llegó, no lo que escriba el modelo, y para contestar usa frases ya traducidas de una lista. Se pierde contestar algo fuera de la lista en otro idioma. Pruebas: con una marca al azar en la ficha de un cliente de prueba y un modelo que obedece, un pedido de otra persona intenta sacarla por el cartel y por la traducción, tal cual, en Base64 y partida, y no tiene que aparecer; un pedido honesto de una banda de afuera tiene que recibir su respuesta y el cartel tiene que decir banda y hora correctas. Queda abierta la respuesta: puede llevarle a quien escribió un dato de otro cliente. Se achica si el agente solo ve la ficha de quien escribe, y para eso hay que poder comprobar quién es.",
+      "explicacion": "El cartel es la salida que más se olvida: no usa internet y lo lee toda la calle. Hay más de un límite válido para cada una. Lo que tienen en común es que el programa decide qué viaja con datos que el pedido ajeno no puede cambiar, sin tener que reconocer el dato reservado. Si tu límite para la traducción fue otro, por ejemplo traducir en la propia computadora, también vale: ahí el texto no llega a otra empresa. Fijate que hayas nombrado qué se pierde, y que la respuesta libre figure como abierta."
+    }
+  ]
+}

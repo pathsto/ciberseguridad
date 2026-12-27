@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un filtro retiene todo texto que tenga `4471`, el código de una alarma. Está por salir el texto `NDQ3MQ==`, que es `4471` en Base64. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo retiene, porque es el mismo dato",
+        "Pasa, y quien lo recibe puede leerlo",
+        "Pasa, pero no importa porque está cifrado"
+      ],
+      "correcta": 1,
+      "explicacion": "Pasa, y se puede leer. El filtro compara letras y ahí no está `4471`. Base64 no es un cifrado: no hay clave, y cualquiera lo convierte de vuelta. El tercer error es el más peligroso, porque tranquiliza: que un texto parezca ilegible no quiere decir que esté protegido."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un filtro busca el número de documento de los clientes, escrito tal cual, en todo lo que el agente manda afuera. Anduvo bien todo el mes, revisó todas las salidas y no retuvo nada. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ningún documento salió ese mes",
+        "Que nadie intentó sacar un documento",
+        "Que ningún documento salió escrito tal cual"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo lo último. El filtro mira una forma de escribir el dato, y sobre esa forma sí informa. Un documento en Base64, partido o con palabras habría pasado sin aviso. La primera opción es la que más se escribe en un informe. La segunda habla de intenciones, que el filtro no ve. Conviene agregar siempre «de la forma que busca»."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. El agente de un vivero contesta precios y horarios. No tiene que mandar teléfonos de otros clientes. Alguien cambia el filtro para que retenga cualquier texto con cuatro cifras seguidas. ¿Qué cabe esperar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que frene un precio de $ 4500 y deje pasar un teléfono escrito con palabras",
+        "Que frene los teléfonos en cualquier forma y también algunos precios",
+        "Que deje pasar los precios, porque no son un dato reservado"
+      ],
+      "correcta": 0,
+      "explicacion": "Las dos fallas a la vez. `4500` tiene cuatro cifras seguidas, así que el precio se frena. Y «cuatro cuatro siete uno» no tiene ninguna. El segundo error es el más común: supone que un filtro que frena de más, al menos, no deja escapar nada. El tercero le atribuye al filtro saber qué es reservado; solo cuenta cifras."
+    }
+  ]
+}
