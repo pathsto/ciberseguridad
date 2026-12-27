@@ -298,7 +298,7 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. La comparación da desconocido, y `CHECK` rechaza solo lo que da falso. Si la edad es obligatoria, hace falta `NOT NULL`. Clase 8."
+      "explicacion": "Verdadero. La comparación da desconocido, y `CHECK` rechaza solo lo que da falso. Si la edad es obligatoria, hace falta `NOT NULL`. Clases 3 y 8."
     },
     {
       "id": "vf-dis-02",
@@ -346,7 +346,7 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. `CHECK` mira la fila que entra. Esa regla la cuida el programa, dentro de una transacción, y se revisa con una consulta. Clase 8."
+      "explicacion": "Verdadero. `CHECK` mira la fila que entra. Esa regla la cuida el programa, dentro de una transacción, y se revisa con una consulta. Clases 3 y 8."
     },
     {
       "id": "vf-dis-06",
@@ -382,7 +382,7 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Por defecto, dos `NULL` no cuentan como iguales, ni en SQLite ni en PostgreSQL. Entran las dos. Clase 8."
+      "explicacion": "Falso. Por defecto, dos `NULL` no cuentan como iguales, ni en SQLite ni en PostgreSQL. Entran las dos. Clases 3 y 8."
     },
     {
       "id": "vf-dis-09",
@@ -694,7 +694,7 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. Agregar y leer son permisos distintos, y cada uno se da por separado. Clase 13."
+      "explicacion": "Verdadero. Agregar y leer son permisos distintos, y cada uno se da por separado. Clases 14 y 13."
     },
     {
       "id": "vf-per-03",
@@ -706,7 +706,7 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. `postgres` es superusuario y se saltea los permisos. Los intentos se hacen entrando como `caja`. Clase 13."
+      "explicacion": "Falso. `postgres` es superusuario y se saltea los permisos. Los intentos se hacen entrando como `caja`. Clases 14 y 13."
     },
     {
       "id": "vf-per-04",
@@ -730,7 +730,7 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. El intento falló por el nombre, antes de llegar al permiso. No dice nada de lo que `visor` puede leer. Clase 13."
+      "explicacion": "Verdadero. El intento falló por el nombre, antes de llegar al permiso. No dice nada de lo que `visor` puede leer. Clases 14 y 13."
     },
     {
       "id": "vf-per-06",
@@ -766,7 +766,7 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. `GRANT` agrega y no quita. Para sacarle el de cambiar hace falta `REVOKE UPDATE`. Clase 13."
+      "explicacion": "Falso. `GRANT` agrega y no quita. Para sacarle el de cambiar hace falta `REVOKE UPDATE`. Clases 14 y 13."
     },
     {
       "id": "vf-reg-01",
@@ -838,7 +838,7 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Prueba lo que se quitó. Falta correr también lo que ese rol necesita para trabajar, que pudo romperse. Clase 16."
+      "explicacion": "Falso. Prueba lo que se quitó. Falta correr también lo que ese rol necesita para trabajar, que pudo romperse. Clases 14 y 16."
     },
     {
       "id": "vf-reg-07",
@@ -862,7 +862,7 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. Las dos posibilidades dejan las mismas filas. Borrar una sin averiguarlo puede sacar un pago verdadero. Clase 16."
+      "explicacion": "Verdadero. Las dos posibilidades dejan las mismas filas. Borrar una sin averiguarlo puede sacar un pago verdadero. Clases 3 y 16."
     }
   ]
 }

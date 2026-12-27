@@ -1,5 +1,5 @@
 ---
-original: e55c8161b427
+original: b2bdf494fc8c
 ---
 # A reference solution
 
@@ -113,6 +113,8 @@ The total comes from adding the litres in `tanques` and those in `barricas`.
    ```
 
    `taller` keeps `SELECT`. If you left it `INSERT` on the whole table, it can add a repair already marked ready.
+
+   Another way that leaves the same permissions is fine. For example, taking everything away from `taller` with `REVOKE ALL` and giving it `SELECT` again along with the column permissions. The first statement is still needed.
 9. For example:
 
    | Role | Attempt | Code |

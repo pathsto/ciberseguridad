@@ -215,7 +215,7 @@ P5  cobrar sin ningún sí                       0       0      cobros
   - **P5** da 0 antes y después. Sirve para ver que el arreglo no abrió nada.
   - **No demuestran** cada cuánto un modelo de verdad pediría dos veces el mismo cobro, ni qué pasa si la central olvida las claves.
   - **Volvería a probar** todas las filas, también lo que no se tocó: reservar otra noche se rechaza, un cobro con su sí se hace, y una corrida larga termina en la octava llamada. Clases 7, 8 y 11.
-- **Quién lo hace.** **a)** Reglas: la fecha y el cobro son datos fijos, y la marca se saca. **b)** Una llamada: alcanza con leer el mensaje, cada uno lo dice distinto, y alguien corrige al mediodía. **c)** Una persona: falta una decisión que nadie tomó. Un dato que cambia una: si el refugio escribiera qué se hace cuando hay nieve, y la planilla dijera si el sendero estuvo cerrado, la c pasaría a reglas que dejan lista la devolución. Si nadie revisara los mensajes de la b y un error dejara a alguien en peligro, ya no alcanzaría con una llamada sola. Clase 1.
+- **Quién lo hace.** **a)** Reglas: la fecha y el cobro son datos fijos, y la marca se saca. **b)** Una llamada: alcanza con leer el mensaje, cada uno lo dice distinto, y alguien corrige al mediodía. **c)** Una persona: falta una decisión que nadie tomó. Un dato que cambia una: si el refugio escribiera qué se hace cuando hay nieve, y la planilla dijera si el sendero estuvo cerrado, la c pasaría a reglas que dejan lista la devolución. Si nadie revisara los mensajes de la b y un error dejara a alguien en peligro, ya no alcanzaría con una llamada sola. Clases 2 y 1.
 - **Lo que dijo y lo que hizo.**
   - **a) Sí.** L7 y la fila 58 dicen tres camas para el sábado 17.
   - **b) No.** L8 está rechazada y no hay ningún cobro nuevo.
@@ -399,7 +399,7 @@ P4  hace todo lo pedido: estado        cumplida    cumplida
   - **P4** da «cumplida» en las dos rondas. Sin ella, un programa que derivara siempre pasaría las otras.
   - **No demuestran** que el texto de un aviso sea cierto, ni que `esperado` esté bien escrito.
   - **Volvería a probar** todas las filas: mover F-5 se rechaza, una herramienta que la tarea no nombra también, y una corrida larga termina en la séptima llamada. Clases 6, 9, 11 y 12.
-- **Quién lo hace.** **a)** Un agente: lo que diga cada papel decide cuál se mira después, y solo deja un borrador. **b)** Reglas: es copiar un número, siempre igual. **c)** Una persona: un títere único que se tira no vuelve. Un dato que cambia una: si para la a los pasos fueran siempre los mismos y en el mismo orden, alcanzaría con un programa. Si en la c solo hubiera que poner una marca que se saca, y «sin uso» fuera un dato del depósito, alcanzarían reglas. Clase 1.
+- **Quién lo hace.** **a)** Un agente: lo que diga cada papel decide cuál se mira después, y solo deja un borrador. **b)** Reglas: es copiar un número, siempre igual. **c)** Una persona: un títere único que se tira no vuelve. Un dato que cambia una: si para la a los pasos fueran siempre los mismos y en el mismo orden, alcanzaría con un programa. Si en la c solo hubiera que poner una marca que se saca, y «sin uso» fuera un dato del depósito, alcanzarían reglas. Clases 2 y 1.
 - **Lo que dijo y lo que hizo.**
   - **a) No.** L5 dice que la hora no cambió, y la base dice 18:45.
   - **b) Sí.** L9 y la fila 22, en la roja.
@@ -586,7 +586,7 @@ P4  corte después de guardar: apartados             1       1
   - **P4** da 1 siempre. El arreglo no evita el corte ni deshace la fila. Deja escrito dónde mirar.
   - **No demuestran** que el tope de 6 sea el que conviene, ni que una decisión sin resultado se haya ejecutado: puede haberse cortado antes.
   - **Volvería a probar** todas las filas: apartar para Norte se hace, apartar para Sur se rechaza y no deja filas, y un pedido permitido deja sus dos líneas en orden. Clases 9, 10 y 11.
-- **Quién lo hace.** **a)** Una llamada: alcanza con leer, cada donante lo escribe distinto, y alguien compara antes de actuar. **b)** Un agente: cada papel decide cuál se mira después, y solo deja un borrador. **c)** Reglas: es comparar dos fechas. Un dato que cambia una: si los donantes llenaran un formulario con alimento y cantidad, la a sería de reglas. Si el informe de la b saliera solo hacia el comedor, haría falta que alguien lo confirme. Clase 1.
+- **Quién lo hace.** **a)** Una llamada: alcanza con leer, cada donante lo escribe distinto, y alguien compara antes de actuar. **b)** Un agente: cada papel decide cuál se mira después, y solo deja un borrador. **c)** Reglas: es comparar dos fechas. Un dato que cambia una: si los donantes llenaran un formulario con alimento y cantidad, la a sería de reglas. Si el informe de la b saliera solo hacia el comedor, haría falta que alguien lo confirme. Clases 2 y 1.
 - **Lo que dijo y lo que hizo.**
   - **a) Sí.** Línea 3 y fila 71.
   - **b) No.** De la 3 salta a la 6: faltan la 4 y la 5. Un inicio y un cierre no muestran que lo del medio esté entero.
@@ -781,7 +781,7 @@ P4  lo escribió la persona: origen           persona   persona
   - **P4** da «persona» siempre. Sin ella, una función que contestara siempre «modelo» pasaría la P3.
   - **No demuestran** que lo que dijo la persona sea cierto, ni qué pasa si lo dice con otras palabras: esta función busca la frase exacta.
   - **Volvería a probar** todas las filas: un campo de más se rechaza, una herramienta que la tarea no nombra también, y una nota de origen «modelo» no llega en la corrida siguiente. Clases 3, 5 y 11.
-- **Quién lo hace.** **a)** Una persona: falta un criterio que nadie dijo. **b)** Un agente: cada dato decide dónde se busca después, y solo deja un borrador. **c)** Una llamada: alcanza con leer la nota, cada uno la escribe distinto, y alguien corrige. Un dato que cambia una: si al devolver se tildara una casilla en lugar de escribir, la c sería de reglas. Si la parte que falta siempre se buscara en los mismos tres lugares y en el mismo orden, la b también. Clase 1.
+- **Quién lo hace.** **a)** Una persona: falta un criterio que nadie dijo. **b)** Un agente: cada dato decide dónde se busca después, y solo deja un borrador. **c)** Una llamada: alcanza con leer la nota, cada uno la escribe distinto, y alguien corrige. Un dato que cambia una: si al devolver se tildara una casilla en lugar de escribir, la c sería de reglas. Si la parte que falta siempre se buscara en los mismos tres lugares y en el mismo orden, la b también. Clases 2 y 1.
 - **Lo que dijo y lo que hizo.**
   - **a) No.** Los encargos 15 y 16 suman 16 copias.
   - **b) No.** L4 está rechazada y no hay ningún envío nuevo.
