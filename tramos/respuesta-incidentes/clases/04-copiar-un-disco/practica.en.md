@@ -220,7 +220,7 @@ You are going to mount four throwaway copies. **Never `copia.img` or `original.i
    python3 disco.py otra
    ```
 
-   **With saved output**, it is already in `trabajo/`, and what follows has been run in `ejemplo/diferencias.txt`.
+   **With saved output**, it is already in `trabajo/`, and what follows has been run in `ejemplo/diferencias.txt`. That run is in Spanish: `posición` is the position, `bloque` is the block, `lo usa` is “used by”, `el byte vale` is “the byte is” and `ningún archivo: el bloque está libre` is “no file: the block is free”.
 2. Compare:
 
    ```sh

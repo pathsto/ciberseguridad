@@ -8,7 +8,7 @@ Para cada afirmación que marques, escribí **la evidencia que la refuta**, con 
 
 > **Informe sobre el disco de la grilla**
 >
-> 1. Se copiaron 16.777.216 bytes con el `dd` de uutils coreutils, versión 0.10.0, y eso tiene que figurar en la ficha.
+> 1. Se copiaron 16.777.216 bytes con el `dd` de uutils coreutils, versión 0.10.0.
 > 2. El original y `copia.img` tienen el mismo contenido: sus hashes coinciden y `cmp` no mostró diferencias.
 > 3. Nadie cambió nada en ese disco entre el corte de corriente y la copia, porque su hash dio siempre igual.
 > 4. La copia archivo por archivo trae los siete días de la programación y la nota del equipo.

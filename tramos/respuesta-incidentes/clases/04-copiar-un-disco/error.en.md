@@ -1,5 +1,5 @@
 ---
-original: 08103b85556b
+original: 3b44e71e416e
 ---
 # The report for Iván
 
@@ -11,7 +11,7 @@ For each statement you mark, write **the evidence that refutes it**, with its fi
 
 > **Report on the disk of the schedule computer**
 >
-> 1. 16,777,216 bytes were copied with the `dd` from uutils coreutils, version 0.10.0, and that has to appear in the record.
+> 1. 16,777,216 bytes were copied with the `dd` from uutils coreutils, version 0.10.0.
 > 2. The original and `copia.img` have the same contents: their hashes match and `cmp` showed no differences.
 > 3. Nobody changed anything on that disk between the power cut and the copy, because its hash was always the same.
 > 4. The file-by-file copy brings the seven days of the schedule and the note about the machine.

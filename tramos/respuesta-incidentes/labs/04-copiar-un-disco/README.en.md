@@ -1,5 +1,5 @@
 ---
-original: 9a77a5b8942e
+original: a79d4d177415
 ---
 # A copy that can be checked
 
@@ -86,4 +86,4 @@ To finish, check with `losetup --list` that no device is left with files from `t
 
 `bash probar.sh` runs with an ordinary user, without `sudo`, in less than a minute. It creates disks, tests different valid submissions and rejects those with foreseeable errors. There the mounts are imitated with `e2fsck`.
 
-In CI it also runs the practice's command blocks, exactly as published, in a Debian 13 container where things do get mounted. A container uses the kernel of the machine it runs on: there it is Ubuntu 24.04's, not Debian 13's. Whoever publishes has to check that this part passed. The practice in a virtual machine with Debian 13 wasn't tested end to end. Windows and macOS weren't tested either.
+In CI it also runs the practice's command blocks, exactly as published, in a Debian 13 container where things do get mounted. It does so twice: with a new disk and with the one in `ejemplo/`. For the latter it shows the complete output, with the kernel version. A container uses the kernel of the machine it runs on: there it is Ubuntu 24.04's, not Debian 13's. Whoever publishes has to check that this part passed. The practice in a virtual machine with Debian 13 wasn't tested end to end. Windows and macOS weren't tested either.

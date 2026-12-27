@@ -1,5 +1,5 @@
 ---
-original: f9156bf17da3
+original: df956f5fcd35
 ---
 # What can be stated (8 min)
 
@@ -75,4 +75,4 @@ And two precautions with `dd`, the program that copies byte by byte:
 - `ro` doesn't stop ext4 from completing what is pending. A read-only device does.
 - A matching hash says that two contents are the same. It doesn't say that the disk was intact before.
 
-> **Source:** the write-blocker, what gets documented, keeping the hashes apart and who may copy, from §§4.2.1 and 4.2.2 of NIST [SP 800-86](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf), public domain in the United States. Changes: translation and paraphrase. **Link only:** `if=` and `of=`, from [dd(1)](https://manpages.debian.org/trixie/coreutils/dd.1.en.html); `cmp -l`, from [cmp(1)](https://manpages.debian.org/trixie/diffutils/cmp.1.en.html). The examples are our own.
+> **Source:** the write-blocker, what gets documented, keeping the hashes apart and who may copy, from §§4.2.1 and 4.2.2 of NIST [SP 800-86](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf), public domain in the United States. Changes: translation and paraphrase. **Link only:** `if=` and `of=`, from [dd(1)](https://manpages.debian.org/trixie/coreutils/dd.1.en.html); `cmp -l`, from [cmp(1)](https://manpages.debian.org/trixie/diffutils/cmp.1.en.html), and that it counts from 1 and shows the values in base 8, from the [diffutils manual](https://www.gnu.org/software/diffutils/manual/html_node/cmp-Options.html). The examples are our own.

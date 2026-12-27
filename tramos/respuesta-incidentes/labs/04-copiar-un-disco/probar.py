@@ -6,9 +6,9 @@
 """
 import gzip
 import hashlib
-import json
 import os
 import re
+import shlex
 import shutil
 import subprocess
 import sys
@@ -256,45 +256,59 @@ def local():
     limpiar()
 
 
-def montar():
-    """Los bloques publicados, como root. Acá sudo no hace falta: se lo reemplaza por nada."""
-    assert os.geteuid() == 0, "Esto se corre como root, en un contenedor descartable."
+def practica_montada(orden):
+    """La práctica con un disco: los bloques publicados, uno por uno. Devuelve la salida de los que montan."""
+    # Acá sudo no hace falta: se lo reemplaza por nada.
     sudo = 'sudo() { "$@"; }\n'
-    print(bash("grep PRETTY_NAME /etc/os-release; uname -r; dpkg-query -W -f '${Package} ${Version}\\n' coreutils diffutils e2fsprogs mount"))
-    try:
-        correr("disco.py", "crear")
-        antes = sha("original.img")
-        for contiene, cambia, aparece in (("dd if=trabajo/original.img", None, None), ("mkdir trabajo/montaje", None, None), ("trabajo/escribir.img", True, True), ("trabajo/ro.img", True, True),
-                                          ("cp trabajo/copia.img trabajo/noload.img", False, False), ("trabajo/directo.img", False, False), ("mkdir trabajo/archivos", None, False)):
-            texto = bloque(contiene)
-            salida = bash(sudo + "".join(f"echo {json.dumps('$ ' + r).replace('$', chr(92) + '$')}\n{r}\n" for r in texto.splitlines()), falla="directo" in contiene)
-            print(f"=== {contiene}\n{salida}", flush=True)
-            if aparece is not None:
-                comprobar(f"{contiene}: ultimo-cambio.txt", ("ultimo-cambio.txt" in salida) == aparece)
-            if cambia is not None:
-                nombre = re.search(r"\w+\.img$", contiene)[0]
-                comprobar(f"{nombre}: el hash {'no cambió' if cambia else 'cambió'}", (sha(nombre) != antes) == cambia)
-            if "directo" in contiene:
-                comprobar("directo.img montó", "read-only" in salida and not os.path.ismount(trabajo / "montaje"))
-                comprobar("el mensaje del kernel", "write access unavailable, cannot proceed (try mounting with noload)" in salida)
-        print(bash(bloque("grep -a -o")))
-        ficha()
-        montajes()
-        correr("revisar.py", "predicciones")
-        montajes(cambio="sí sí no no")
+    limpiar()
+    correr("disco.py", orden)
+    (trabajo / "ejemplo.txt").unlink(missing_ok=True)  # acá sí se monta: revisar.py tiene que mirar los hashes
+    antes, montadas = sha("original.img"), [f"$ sha256sum trabajo/copia.img\n{sha('original.img')}  trabajo/copia.img\n"]
+    for contiene, cambia, aparece in (("dd if=trabajo/original.img", None, None), ("mkdir trabajo/montaje", None, None), ("trabajo/escribir.img", True, True), ("trabajo/ro.img", True, True),
+                                      ("cp trabajo/copia.img trabajo/noload.img", False, False), ("trabajo/directo.img", False, False), ("mkdir trabajo/archivos", None, False)):
+        texto = bloque(contiene)
+        salida = bash(sudo + "".join(f"echo {shlex.quote('$ ' + r)}\n{r}\n" for r in texto.splitlines()), falla="directo" in contiene)
+        print(f"=== {contiene}\n{salida}", flush=True)
+        if aparece is not None:
+            comprobar(f"{contiene}: ultimo-cambio.txt", ("ultimo-cambio.txt" in salida) == aparece)
+        if cambia is not None:
+            nombre = re.search(r"\w+\.img$", contiene)[0]
+            comprobar(f"{nombre}: el hash {'no cambió' if cambia else 'cambió'}", (sha(nombre) != antes) == cambia)
+            montadas.append(salida)
+        if "directo" in contiene:
+            comprobar("directo.img montó", "read-only" in salida and not os.path.ismount(trabajo / "montaje"))
+            comprobar("el mensaje del kernel", "write access unavailable, cannot proceed (try mounting with noload)" in salida)
+    comprobar("copia.img cambió", sha("copia.img") == antes)
+    print(bash(bloque("grep -a -o")))
+    ficha()
+    montajes()
+    correr("revisar.py", "predicciones")
+    montajes(cambio="sí sí no no")
+    if orden == "crear":
         correr("disco.py", "otra")
-        diferencias(lugares_de_cmp())
-        print(correr("revisar.py"))
-        comprobar("el original cambió", sha("original.img") == antes)
+    diferencias(lugares_de_cmp())
+    print(correr("revisar.py"))
+    comprobar("el original cambió", sha("original.img") == antes)
 
-        # El caso de la segunda lectura: apagada en orden, sin nada pendiente, ro no cambia la imagen aunque el dispositivo deje escribir.
-        bash("cp trabajo/copia.img trabajo/enorden.img; e2fsck -y -E journal_only trabajo/enorden.img")
-        limpia = sha("enorden.img")
-        bash('disp=$(losetup --find --show trabajo/enorden.img) && mount -o ro "$disp" trabajo/montaje && umount trabajo/montaje; r=$?; losetup --detach "$disp"; exit $r')
-        comprobar("sin nada pendiente, ro cambió la imagen: hay que corregir la lectura 2 y final-4", sha("enorden.img") == limpia)
-        # Y con cambios pendientes, noload pide ro.
-        bash('disp=$(losetup --find --show trabajo/directo.img); mount -o rw,noload "$disp" trabajo/montaje; r=$?; losetup --detach "$disp"; [ $r -ne 0 ]')
-        comprobar("rw,noload cambió la copia", sha("directo.img") == antes)
+    # El caso de la segunda lectura: apagada en orden, sin nada pendiente, ro no cambia la imagen aunque el dispositivo deje escribir.
+    bash("cp trabajo/copia.img trabajo/enorden.img; e2fsck -y -E journal_only trabajo/enorden.img")
+    limpia = sha("enorden.img")
+    bash('disp=$(losetup --find --show trabajo/enorden.img) && mount -o ro "$disp" trabajo/montaje && umount trabajo/montaje; r=$?; losetup --detach "$disp"; exit $r')
+    comprobar("sin nada pendiente, ro cambió la imagen: hay que corregir la lectura 2 y final-4", sha("enorden.img") == limpia)
+    # Y con cambios pendientes, noload pide ro.
+    bash('disp=$(losetup --find --show trabajo/directo.img); mount -o rw,noload "$disp" trabajo/montaje; r=$?; losetup --detach "$disp"; [ $r -ne 0 ]')
+    comprobar("rw,noload cambió la copia", sha("directo.img") == antes)
+    return "\n".join(montadas)
+
+
+def montar():
+    """La práctica con un disco nuevo y con el del ejemplo. La salida del segundo es la que se guarda en ejemplo/montajes.txt."""
+    assert os.geteuid() == 0, "Esto se corre como root, en un contenedor descartable."
+    versiones = bash("grep PRETTY_NAME /etc/os-release; echo \"kernel $(uname -r)\"; dpkg-query -W -f '${Package} ${Version}\\n' coreutils diffutils e2fsprogs mount")
+    try:
+        practica_montada("crear")
+        salida = practica_montada("ejemplo")
+        print(f"##### PARA ejemplo/montajes.txt: EMPIEZA\n{versiones}\n{salida}##### PARA ejemplo/montajes.txt: TERMINA", flush=True)
     finally:
         bash("umount trabajo/montaje; for d in $(losetup --list --noheadings --output NAME,BACK-FILE | grep /copia/lab/ | cut -d ' ' -f 1); do losetup --detach $d; done", falla=True)
 
