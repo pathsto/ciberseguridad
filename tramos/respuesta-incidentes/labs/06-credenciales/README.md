@@ -43,7 +43,7 @@ python3 revisar.py
 - Con `edicion` conectado, quien entró lee en el momento lo que se crea ahí. Con `edicion` aislado, no lee nada nuevo en ese equipo, y desde ahí tampoco se puede cambiar nada.
 - Iván puede usar el teclado de `servidor`, aunque su clave de SSH no sirva.
 
-**Es una versión simple de la realidad.** Supone lo peor: que quien entró prueba todo, enseguida. De verdad, un paso puede llevar segundos u horas. Un programa a veces tiene que reiniciarse para tomar la clave nueva, y hay sistemas que no permiten dos claves a la vez. Acá, anular una clave de SSH cierra también lo que estaba abierto con ella; en un servidor de verdad hay que cerrarlo aparte. En algunos sitios, cambiar la contraseña sí cierra las sesiones: hay que comprobarlo antes.
+**Es una versión simple de la realidad.** Supone lo peor: que quien entró prueba todo, enseguida. De verdad, un paso puede llevar segundos u horas. Un programa a veces tiene que reiniciarse para tomar la clave nueva, y hay sistemas que no permiten dos claves a la vez. Acá, anular una clave de SSH cierra también lo que estaba abierto con ella; en un servidor de verdad hay que cerrarlo aparte. En algunos sitios, cambiar la contraseña sí cierra las sesiones: hay que comprobarlo antes. Tampoco muestra que quien entró a `servidor` pudo agregar una clave suya a la cuenta `ivan`: anular `ssh-ivan` no la saca. En un servidor de verdad se revisa también `~/.ssh/authorized_keys`, la lista de claves que la cuenta acepta.
 
 ## Cómo se escribe cada cosa
 

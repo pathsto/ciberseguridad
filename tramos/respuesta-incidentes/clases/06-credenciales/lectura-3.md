@@ -49,7 +49,7 @@ numero,hora_hecho,hora_anotado,quien,tipo,que,motivo,evidencia,corrige
 5,2027-05-04T15:20:00Z,2027-05-04T15:21:00Z,yanina,accion,Cambiar token-avisos,Entregado con ssh-taller ya anulada. Los avisos no pararon,pasos 2 a 4,
 ```
 
-En `tipo` va `hecho`, `decision`, `accion` o `pregunta`. La última columna es para el número de la entrada que se corrige.
+`hora_hecho` es cuándo pasó, y `hora_anotado`, cuándo se escribió. En `tipo` va `hecho`, `decision`, `accion` o `pregunta`. En `evidencia` va dónde se puede comprobar, como el paso del plan. La última columna es para el número de la entrada que se corrige.
 
 ## Para decidir sin ayuda
 

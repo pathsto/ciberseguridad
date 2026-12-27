@@ -170,7 +170,7 @@ Contestá en papel: ¿en cuál de los tres quien entró se quedó sin nada? ¿En
 
 En papel y **sin ayuda**. Caso ficticio.
 
-En un club de remo entraron a la computadora `boleteria`. A las 10:20 UTC la aislaron. Un agente, `avisador`, corre en otro equipo, `sede`, y les manda mensajes a los socios.
+En un club de remo entraron a la computadora `boleteria`. El 2 de agosto de 2027, a las 10:20 UTC, la aislaron. Un agente, `avisador`, corre en otro equipo, `sede`, y les manda mensajes a los socios.
 
 | Credencial | Tipo | Quién la usa | Qué abre | Desde dónde se lee |
 | --- | --- | --- | --- | --- |

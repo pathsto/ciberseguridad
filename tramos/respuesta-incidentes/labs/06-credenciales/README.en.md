@@ -1,5 +1,5 @@
 ---
-original: 6d28c8df9fee
+original: c8227e9b338d
 ---
 # Twelve credentials, and someone who already got in
 
@@ -46,7 +46,7 @@ python3 revisar.py
 - With `edicion` connected, the intruder reads right then whatever is created there. With `edicion` isolated, they read nothing new on that machine, and nothing can be changed from there either.
 - Iván can use `servidor`'s keyboard, even if the SSH key doesn't work.
 
-**It is a simple version of reality.** It assumes the worst: that the intruder tries everything, straight away. In reality, a step may take seconds or hours. A program sometimes has to be restarted to pick up the new key, and there are systems that don't allow two keys at once. Here, revoking an SSH key also closes what was open with it; on a real server that has to be closed separately. On some sites, changing the password does close the sessions: you have to check beforehand.
+**It is a simple version of reality.** It assumes the worst: that the intruder tries everything, straight away. In reality, a step may take seconds or hours. A program sometimes has to be restarted to pick up the new key, and there are systems that don't allow two keys at once. Here, revoking an SSH key also closes what was open with it; on a real server that has to be closed separately. On some sites, changing the password does close the sessions: you have to check beforehand. Nor does it show that someone who got into `servidor` could have added a key of their own to the account `ivan`: revoking `ssh-ivan` doesn't remove it. On a real server you also check `~/.ssh/authorized_keys`, the list of keys the account accepts.
 
 ## How to write each thing
 

@@ -1,5 +1,5 @@
 ---
-original: 0c228cbd7c9e
+original: a9de403d8839
 ---
 # Twelve credentials (170 min)
 
@@ -173,7 +173,7 @@ Answer on paper: in which of the three was the intruder left with nothing? Then 
 
 On paper and with **no help**. Fictional case.
 
-At a rowing club, someone got into the computer `boleteria`. At 10:20 UTC it was isolated. An agent, `avisador`, runs on another machine, `sede`, and sends messages to the members.
+At a rowing club, someone got into the computer `boleteria`. On 2 August 2027, at 10:20 UTC, it was isolated. An agent, `avisador`, runs on another machine, `sede`, and sends messages to the members.
 
 | Credential | Type | Who uses it | What it opens | Where it can be read from |
 | --- | --- | --- | --- | --- |
