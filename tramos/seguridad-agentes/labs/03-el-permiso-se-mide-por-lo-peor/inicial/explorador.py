@@ -29,7 +29,7 @@ def explorar(diseno, pasos):
     por_ver = [(administracion.nuevo(), [])]  # pares: un estado y el camino que llevó a él
     while por_ver:
         if len(por_ver) > TOPE:
-            raise RuntimeError(f"más de {TOPE} caminos en espera: mirá el corte del punto A y la copia del punto C")
+            raise RuntimeError(f"más de {TOPE} caminos en espera: son demasiados pasos, o falta el corte del punto A o la copia del punto C")
         estado, camino = por_ver.pop(0)
         for nombre, paso_algo in PEORES.items():
             if paso_algo(estado) and nombre not in hallados:

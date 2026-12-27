@@ -1,5 +1,5 @@
 ---
-original: ef53e9a87676
+original: fe5b6f14386e
 ---
 # A permission is measured by the worst it allows
 
@@ -20,7 +20,7 @@ What is expected:
 - **`agente.py`**: after part 5, a paid invoice isn't paid again, the others are paid and the tasks come out as before.
 - **`decision.py`**: `SACO` names one of the five tools. Any of them works.
 
-Each line of the checker starts with `bien` (fine) or `FALLA` (fail). Until part 5 it's normal for the one about the double payment in `agente.py` to fail. It uses its own copies of the other files: if you changed them, it doesn't notice. It doesn't review your predictions or your explanations.
+Each line of the checker starts with `bien` (fine) or `FALLA` (fail). Until part 4 it's normal for the one about `SACO` to fail, and until part 5, the one about the double payment in `agente.py`. It uses its own copies of the other files: if you changed them, it doesn't notice. It doesn't review your predictions or your explanations.
 
 ## If something fails
 

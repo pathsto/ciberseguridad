@@ -17,7 +17,7 @@ Qué se espera:
 - **`agente.py`**: después de la parte 5, una factura pagada no se vuelve a pagar, las otras se pagan y las tareas salen como antes.
 - **`decision.py`**: `SACO` nombra una de las cinco herramientas. Cualquiera sirve.
 
-Cada renglón del verificador empieza con `bien` o con `FALLA`. Hasta la parte 5 es normal que falle el del pago doble en `agente.py`. Usa sus propias copias de los demás archivos: si los cambiaste, no lo nota. No revisa tus predicciones ni tus explicaciones.
+Cada renglón del verificador empieza con `bien` o con `FALLA`. Hasta la parte 4 es normal que falle el de `SACO`, y hasta la parte 5, el del pago doble en `agente.py`. Usa sus propias copias de los demás archivos: si los cambiaste, no lo nota. No revisa tus predicciones ni tus explicaciones.
 
 ## Si algo falla
 
