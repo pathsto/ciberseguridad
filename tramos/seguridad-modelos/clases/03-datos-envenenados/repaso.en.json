@@ -1,0 +1,32 @@
+{
+  "original": "28029ba0c766",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A model chooses between “for sale” and “for rent” for a newspaper's adverts. It was tested with 30 adverts drawn at random and it did not fail on any. The 95% interval for its failures goes from 0% to 11.4%. Can you promise that it fails less than 5%?",
+      "opciones": [
+        "Yes: it did not fail even once in the test",
+        "Yes, because 5% is inside the interval",
+        "No: a rate of 8%, for example, is also compatible"
+      ],
+      "explicacion": "No. The interval goes up to 11.4%, so rates above 5% remain. The first takes zero failures in 30 as if it were zero always. The second uses the interval correctly to say that 5% is possible, but possible is not the same as promised. Today you will read intervals for small groups."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A book club trains a model every month with a spreadsheet its members edit. On the 3rd, someone changes several labels. The next training is on the 30th. When does the model in use start answering differently?",
+      "opciones": [
+        "When it is trained with that spreadsheet and put into use",
+        "On the 3rd, as soon as the spreadsheet is saved",
+        "Never, because the model's file was not touched"
+      ],
+      "explicacion": "When it is trained again and the new model replaces the previous one. The act happens in training and the harm shows up in use, weeks later. The second mistake assumes that the model reads the spreadsheet when it answers. The third looks only at the file: changing the data changes the next file without touching today's. Those weeks are the time to review."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A model sorts photos of postage stamps. It is tested with the same photos it was trained on and gets almost all of them right. What does that result say about new photos?",
+      "opciones": [
+        "That it will also get almost all of them right",
+        "Little: it has to be tested with photos it has not seen",
+        "That it will fail almost all of them, because it memorised"
+      ],
+      "explicacion": "Little. Getting right what it has already seen does not show that it learned something that works for others, as in How AI models work. The first confuses repeating with generalising. The third goes too far: it may have memorised and also learned something useful; this test does not tell them apart. Today, the test messages are not in the training data."
+    }
+  }
+}

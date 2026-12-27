@@ -1,0 +1,146 @@
+{
+  "id": "seguridad-modelos/03",
+  "titulo": "Datos envenenados: el promedio esconde un grupo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y cambiar un programa corto en Python: una función, un if y un return. Correr un comando en la terminal.",
+    "Leer una medición de un modelo por grupos, como en Cómo funcionan los modelos de IA.",
+    "Saber qué dice un intervalo del 95 %, como en la clase 2 de este tramo. La clase lo recuerda en una frase y el programa hace la cuenta."
+  ],
+  "entender": [
+    "Por qué quien puede cambiar los datos de entrenamiento puede cambiar lo que aprende el modelo, sin tocar el modelo.",
+    "Por qué la exactitud total puede moverse poco mientras un grupo entero queda mal.",
+    "Por qué apartar de más también rompe algo, y qué no puede ver una revisión."
+  ],
+  "construir": {
+    "que": "Una revisión de los datos de entrenamiento, con lo apartado guardado con su motivo, y una tabla que compara tres versiones del modelo, en total y por grupo, con denominador y margen.",
+    "comprobar": "Corré el verificador: vuelve a entrenar con tus archivos, mide y cuenta que no falte ninguna fila. Como referencia, tenés la versión con las etiquetas corregidas. Para ver un error, apartá toda la planilla de una sede: el grupo atacado mejora y otro grupo queda en cero."
+  },
+  "objetivos": [
+    "Explicar cómo unas etiquetas cambiadas en una fuente hacen fallar a un modelo con un grupo.",
+    "Comparar la exactitud total con la de cada grupo, con denominador y margen.",
+    "Revisar datos de entrenamiento por fuente y por grupo, buscar repetidos y leer una muestra.",
+    "Decidir qué filas apartar, con un motivo, sin perder los casos poco comunes que son legítimos.",
+    "Decir qué costó la revisión y qué no puede asegurar."
+  ],
+  "minutos": 265,
+  "bibliografia": [
+    {
+      "ref": "nist-ataques-ia",
+      "grupo": "base",
+      "para_que": "En inglés, solo enlace. De los §§2.3.1 y 2.3.2 salen los dos tipos de envenenamiento de la clase y qué límites tienen las defensas. Se leen en la parte 1 de la práctica."
+    },
+    {
+      "ref": "aesia-guia11",
+      "grupo": "base",
+      "para_que": "En español. El §4.3.1 lista controles sobre los datos y pide un diagnóstico antes de eliminar uno. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "wilson-nist",
+      "grupo": "base",
+      "para_que": "En inglés. De §7.2.4.1 sale la cuenta de los intervalos. No hace falta leerla para esta clase: el programa la hace."
+    },
+    {
+      "ref": "owasp-exchange-desarrollo",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El control «DATA QUALITY CONTROL» suma otras formas de buscar ejemplos raros y avisa que pueden sacar casos poco comunes que son válidos."
+    },
+    {
+      "ref": "envenenar-llm",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El resumen cuenta pruebas en las que una cantidad fija y chica de documentos alcanzó para cambiar modelos de lenguaje de distinto tamaño."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Un modelo que bajó un poco (7 min)",
+      "texto": "Caso ficticio. Una red de ludotecas usa un modelo que separa los mensajes de su página en «legítimo» y «basura». Aprende de ejemplos etiquetados que están en tres planillas, una por sede. El mes pasado acertaba 99 de cada 100 mensajes de una prueba. Lo entrenaron con las planillas de este mes y ahora acierta 91 de cada 100. Alguien dice: «Bajó un poco, sigue siendo muy bueno». ¿Lo dejarías en uso? ¿Qué más mirarías de esos 9 que falla? Si sospecharas que una planilla trae etiquetas mal puestas, ¿cómo encontrarías cuál, y qué sacarías antes de entrenar de nuevo? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un total que baja poco (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Falla en todo o en un grupo? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Tres miradas antes de entrenar (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Una pista no es una prueba (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Apartar no es borrar (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Qué apartás y qué prometés? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/03-datos-envenenados",
+      "verifica": "labs/03-datos-envenenados/check.sh",
+      "titulo": "Tres versiones de los mismos datos (155 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El informe de la revisión de febrero (17 min)",
+      "pista": "Para cada afirmación, preguntate qué filas se leyeron de verdad y qué dato de la tabla la sostiene."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}
