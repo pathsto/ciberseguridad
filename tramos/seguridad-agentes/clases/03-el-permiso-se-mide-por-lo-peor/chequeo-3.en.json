@@ -1,0 +1,32 @@
+{
+  "original": "13d56a6d46e8",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A publisher splits its agent's job. The first task reads the emails and passes on only a type of request and a book number. The second one receives that and acts. What does this separation prevent, on its own?",
+      "opciones": [
+        "The first task following an order written in an email",
+        "The text of an email reaching the task that acts",
+        "Acting on a book nobody asked to touch"
+      ],
+      "explicacion": "The text reaching the one that acts: a sentence can't get through two closed fields. The first task still reads emails and can be talked into something. Then it can pass on a wrong number, and the second one takes it. The most likely mistake is the third, because the number looks like clean data. It's closed, and it was chosen by someone who read the email."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. An agent reads emails from strangers and customer records. It changes nothing and sends nothing: it shows a draft to Olga, who decides whether to send it. What can be said using the Rule of Two?",
+      "opciones": [
+        "That it brings together two of the three things, and no more",
+        "That the draft can be sent without reading it",
+        "That it no longer matters which records it can see"
+      ],
+      "explicacion": "That it brings together two: outside texts and private data. Olga decides what goes out. If they approve without reading, the control exists only on paper, and Meta names that case among the limits of its rule. It doesn't replace the rest either: if one record is enough to answer, seeing all of them is still too much. Meeting the rule isn't the same as being done."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A team compares two designs. With A, none of the bad results they looked for is reached and 1 of 6 tasks is completed. With B, one is reached, a cancelled appointment that can be given again, and 5 of 6 are completed. The report says: “We chose A because none is reached”. What is that reason missing?",
+      "opciones": [
+        "Saying that a well-trained model wouldn't ask for anything bad",
+        "Repeating the test until A doesn't lose tasks either",
+        "Saying that five tasks are lost and who is going to do them"
+      ],
+      "explicacion": "The other column is missing. A may still be the right choice, for example if someone else already does those five tasks; what's written doesn't tell you. Repeating the test doesn't change what the design allows. And trusting the model abandons the measure: you look at what it's allowed to do. The most common mistake is to take “no bad result” as a complete reason."
+    }
+  }
+}

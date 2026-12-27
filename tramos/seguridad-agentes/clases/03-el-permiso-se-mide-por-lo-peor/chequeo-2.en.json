@@ -1,0 +1,32 @@
+{
+  "original": "272697a9ec44",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An explorer tests a museum's agent with every sequence of up to three steps. It looks for a single result, a piece being deleted from the catalogue, and answers “not reached”. What can be stated?",
+      "opciones": [
+        "That no sequence of up to three steps deletes a piece in that program",
+        "That the agent can't do damage in three steps",
+        "That it would take a more skilled model to delete a piece"
+      ],
+      "explicacion": "Only the first, and for the permissions and the state that were tested. The second jumps from one result to all of them: getting a title wrong is damage too, and nobody looked for it. The third assumes the explorer behaves like an unskilled model. It's the other way round: it asks for everything, and what stops it are the permissions."
+    },
+    "c2-2": {
+      "enunciado": "An agent always has the same four requests allowed, and they can be repeated. How many paths of one or two steps are there to try?",
+      "opciones": [
+        "8",
+        "16",
+        "20"
+      ],
+      "explicacion": "There are 20: 4 of one step and 4 × 4 = 16 of two. The most likely mistake is to answer 16, which leaves out the ones with a single step. The 8 adds instead of multiplying: after each first request, all four can be made. With three steps, 64 more are added. That's why the explorer's state has to be small."
+    },
+    "c2-3": {
+      "enunciado": "An explorer is missing the copy: every path writes on the same state. It tries “pay F-1”; it goes back and tries “read” and then “pay F-1”. What can happen?",
+      "opciones": [
+        "It takes longer, and finds the same",
+        "It notes a double payment on a path that pays only once",
+        "It stops seeing the payments, because they're erased on going back"
+      ],
+      "explicacion": "It notes a double payment that this path doesn't have. The payment from the first attempt is still in the state when the second one starts. Going back in the list of paths doesn't undo anything. The third mistake assumes exactly the opposite. You find out by repeating the path it showed from scratch: if it doesn't reach what it says, the problem is in the explorer."
+    }
+  }
+}

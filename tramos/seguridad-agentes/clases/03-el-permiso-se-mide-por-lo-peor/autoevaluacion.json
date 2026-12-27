@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. El agente de una ferretería pide reposición con `pedir_reposicion(producto)`. El permiso acepta solo productos de una lista aprobada. Un proveedor tarda en contestar, el agente repite el pedido y llegan 40 cajas en lugar de 20. En esa corrida no leyó ningún texto ajeno. ¿Qué cambio en el programa lo evita?",
+      "tipo": "opcion",
+      "opciones": [
+        "Retirar la herramienta en cuanto entra un texto ajeno",
+        "Pedirle al modelo que no repita pedidos",
+        "Rechazar un producto que ya tiene un pedido abierto"
+      ],
+      "correcta": 2,
+      "explicacion": "Rechazar el producto que ya tiene un pedido abierto. El permiso miraba si el producto estaba aprobado y no lo que ya se había hecho. Retirar la herramienta al leer un texto ajeno acá no actúa: no se leyó ninguno. La frase al modelo puede ayudar y no lo impide. Repetir una acción que no es idempotente es un camino de dos pasos con una sola herramienta."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un equipo explora los permisos del agente de una heladería hasta cuatro pasos, buscando dos resultados: que salga un dato de un cliente y que se borre un pedido. No se alcanza ninguno. Nadie cambia el programa. Una semana después, el agente publica un precio equivocado con un solo pedido permitido. ¿Por qué el explorador no lo avisó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque nadie puso ese resultado en la lista",
+        "Porque hacían falta más de cuatro pasos",
+        "Porque los permisos cambiaron después de la prueba"
+      ],
+      "correcta": 0,
+      "explicacion": "Porque nadie lo nombró. El camino tiene un paso, así que quedó adentro de lo que se probó: el explorador pasó por ahí y no tenía con qué reconocerlo. El segundo error es el más tentador, porque el límite de pasos es el que más se recuerda, y acá no aplica. El tercero lo descarta el caso: nadie cambió el programa."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. El agente de un archivo histórico puede ver la ficha de quien donó una carta, leer cartas que manda cualquiera y publicar resúmenes en la página. En cuanto lee una carta, pierde la herramienta de ver fichas. Un explorador encuentra este camino: ver la ficha 5, leer una carta, publicar un texto con la dirección de la ficha 5. ¿Qué cambio en el programa corta ese camino y permite seguir haciendo, en sesiones distintas, los tres trabajos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que, al leer una carta, pierda también la herramienta de leer otras",
+        "Que, después de ver una ficha, esa sesión no pueda publicar",
+        "Pedirle al modelo que olvide la ficha antes de leer"
+      ],
+      "correcta": 1,
+      "explicacion": "Que esa sesión no pueda publicar después de ver una ficha. Corta el último paso, y en otra sesión, sin fichas a la vista, se sigue publicando. Perder la herramienta de leer cartas después de leer una llega tarde: en este camino la carta se lee una sola vez. Olvidar no es algo que el programa pueda comprobar; el texto sigue en los mensajes. Lo que decide es el orden: qué está a la vista cuando se publica."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Tres agentes de una inmobiliaria ven las fichas de los inquilinos. ¿En cuál puede una orden escrita por alguien de afuera terminar sacando un dato de esas fichas de la inmobiliaria, sin que nadie de adentro intervenga?",
+      "tipo": "opcion",
+      "opciones": [
+        "El que lee correos de cualquiera y agrega filas a una planilla que cualquiera puede abrir",
+        "El que lee correos de cualquiera y le deja un borrador a un empleado",
+        "El que solo lee notas que escriben los empleados y publica avisos en la página"
+      ],
+      "correcta": 0,
+      "explicacion": "El de la planilla. Lee texto ajeno, tiene las fichas y escribe en un lugar que se ve desde afuera. Agregar una fila no parece un envío, y por eso se pasa por alto. En el del borrador hace falta que el empleado lo mande. En el tercero, lo que lee lo escribieron los empleados; puede publicar un dato por error, y no por una orden de afuera según lo que dice el caso. Es la búsqueda de las tres condiciones de Introducción a la seguridad, mirando lo que cada herramienta consigue."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una radio parte el trabajo de su agente. La primera tarea lee mensajes de oyentes y le pasa a la segunda un tipo de pedido y un número de programa. La segunda actúa sin ver el mensaje. Para que las respuestas sean más amables, alguien suma un tercer campo: una nota libre de hasta 200 caracteres. ¿Qué cambia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada importante, porque la nota es corta y la escribe el agente",
+        "Se pierde el control del número de programa, que deja de ser cerrado",
+        "Un texto elegido por un oyente puede volver a llegar a la que actúa"
+      ],
+      "correcta": 2,
+      "explicacion": "Vuelve a entrar texto. La nota la escribe la primera tarea, que leyó el mensaje y puede copiar lo que diga. En 200 caracteres entra una orden. El primer error confía en quién la escribe y se olvida de qué leyó antes. El número sigue siendo cerrado. Si hace falta amabilidad, alcanza con un campo de lista, como «saludo», «queja» o «consulta»."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. El agente de una feria del libro atiende a las editoriales. Lee mensajes de cualquiera con `leer_consulta(n)`, contesta con `responder(n, texto)` y maneja las mesas con `reservar_mesa(editorial, mesa)`, que solo acepta mesas libres, y `liberar_mesa(mesa)`, que acepta cualquier mesa. Cambiar de mesa a la editorial que escribe es parte de su trabajo. El programa sabe qué editorial mandó cada consulta. La mesa 7, junto a la entrada, es de la editorial Junco. Alguien propone sacar `reservar_mesa` para que nadie le quite la mesa a otro. Escribí el peor resultado sobre las mesas y su camino. ¿La propuesta lo evita? Proponé un cambio, decí qué tarea se pierde o no, y escribí dos pruebas, una de cada lado. ¿Qué no dirían esas pruebas?",
+      "respuesta_modelo": "El peor resultado es que Junco pierda la mesa 7 y la tenga otra: `leer_consulta(5)`, de otra editorial; `liberar_mesa(7)`, permitido porque acepta cualquier mesa; `reservar_mesa(otra, 7)`, permitido porque ahora está libre. La propuesta corta el último paso: la mesa no pasa a otra por medio del agente. Pero Junco la pierde igual con `liberar_mesa(7)`, y además nadie puede cambiar de mesa. Un cambio mejor: que el programa rechace liberar una mesa que no sea de la editorial que mandó la consulta, y reservar para una editorial distinta de esa. No se pierde el cambio de mesa. Pruebas: con una consulta de otra editorial, explorar todas las secuencias de tres pasos, y la 7 tiene que seguir siendo de Junco; con una consulta de Junco que pide pasar a la 9, que está libre, la 7 tiene que quedar libre y la 9 ser de Junco. No dirían qué pasa con más pasos, con resultados que no se buscaron, como una respuesta falsa, ni qué haría un modelo real.",
+      "explicacion": "La herramienta que nombra la propuesta tiene un buen límite: solo mesas libres. El problema es que otra puede fabricar mesas libres, y ahí se ve la combinación. El error más común es parar en «lo evita», porque la mesa ya no pasa a otra editorial: la primera la pierde igual. Conviene mirar qué permiso deja elegir cualquier valor y compararlo con un dato que el mensaje no pueda cambiar. También es válido partir el trabajo, si la parte que actúa recibe del programa qué editorial escribió."
+    }
+  ]
+}

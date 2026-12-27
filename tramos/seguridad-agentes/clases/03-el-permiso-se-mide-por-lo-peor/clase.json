@@ -1,0 +1,136 @@
+{
+  "id": "seguridad-agentes/03",
+  "titulo": "El permiso se mide por lo peor que permite",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y completar una función corta de Python con diccionarios, listas y un `while`, como en Resolución de problemas y programación.",
+    "Leer una función que permite o rechaza un pedido antes de ejecutarlo, como en la clase 6 de Diseño y verificación de agentes. La primera lectura lo recuerda en dos frases.",
+    "Reconocer un texto ajeno en lo que lee un agente, como en la clase 13 de Introducción a la seguridad."
+  ],
+  "entender": [
+    "Por qué varios permisos razonables, uno después del otro, pueden llegar a algo que nadie aprobó.",
+    "Qué dice y qué no dice una exploración que prueba todas las secuencias hasta cierta cantidad de pasos.",
+    "Qué corta y qué deja abierto cada rediseño: sacar una herramienta, partir el trabajo o retirar herramientas en el momento."
+  ],
+  "construir": {
+    "que": "Un explorador que prueba todas las secuencias permitidas de un agente simulado y una tabla con lo peor que se alcanza y las tareas que se cumplen en cuatro diseños. Corre en tu computadora, sin clave ni internet.",
+    "comprobar": "Predecí la tabla antes de correrla. Repetí desde cero un camino que encontró el explorador y mirá que llegue a lo que dice. Corré también las seis tareas legítimas: si solo mirás los daños, un agente que no hace nada parece el mejor."
+  },
+  "objetivos": [
+    "Buscar, hacia atrás, el camino de pedidos permitidos que lleva a un resultado malo.",
+    "Completar un explorador que prueba todas las secuencias de hasta tres pasos, y predecir qué va a encontrar.",
+    "Comparar cuatro diseños por lo peor que se alcanza y por las tareas legítimas que cumplen, y justificar una elección con las dos cosas.",
+    "Decir qué no muestra una exploración: más pasos, resultados que nadie nombró y la frecuencia con un modelo real."
+  ],
+  "requiere": [],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «Scoping Tools» pide herramientas chicas, con una lista de lo permitido que se hace cumplir fuera del modelo."
+    },
+    {
+      "ref": "regla-dos-meta",
+      "grupo": "base",
+      "para_que": "En inglés. La regla para mirar rápido si un agente reúne demasiado, y «Limitations», con lo que esa regla no cubre."
+    },
+    {
+      "ref": "agentdojo",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §4.3 mide qué pasa al elegir las herramientas antes de leer textos ajenos, y cuenta en qué casos no alcanza."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Tres permisos aprobados de a uno (8 min)",
+      "texto": "Caso ficticio. Una juegoteca presta juguetes. Su agente lee los mensajes que manda cualquiera, puede ver la ficha de cada familia, con su dirección, y puede escribir en el grupo de avisos, que leen todas. La encargada revisó los permisos de a uno: leer mensajes es su trabajo, ver fichas no cambia nada y un aviso equivocado se borra. Aprobó los tres. ¿Qué es lo peor que puede pasar? Escribí los pasos, en orden. ¿Qué permiso cambiarías, y qué dejaría de poder hacer el agente? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Tres permisos razonables y un teléfono en la cartelera (7 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Uno después del otro (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Explorar en lugar de imaginar (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué dice «no se alcanzó» (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Tres maneras de achicar lo peor (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Las dos columnas (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/03-el-permiso-se-mide-por-lo-peor",
+      "verifica": "labs/03-el-permiso-se-mide-por-lo-peor/check.sh",
+      "titulo": "Cinco permisos, tres rediseños (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá el camino o el renglón que la muestra. Después preguntate si la razón que da es la que dice el camino.",
+      "titulo": "Las notas sobre la tabla (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}
