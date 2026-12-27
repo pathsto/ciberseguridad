@@ -1,0 +1,156 @@
+{
+  "id": "respuesta-incidentes/03",
+  "titulo": "Contener: qué se corta y qué se pierde",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Abrir una terminal, entrar en una carpeta y correr un programa de Python que ya está escrito.",
+    "Saber qué es un proceso, una cuenta y una conexión. La clase recuerda en una tabla qué se pierde al apagar un equipo.",
+    "No hace falta haber hecho otra clase de este tramo. Qué es una bitácora y cómo se escribe una decisión está explicado acá."
+  ],
+  "entender": [
+    "Por qué cada medida frena un camino del daño y deja otros abiertos.",
+    "Cuándo hay que frenar antes de juntar evidencia, y cuándo hay tiempo de juntarla primero.",
+    "Por qué frenado no es resuelto, y qué pasa con una medida que nadie vuelve a mirar."
+  ],
+  "construir": {
+    "que": "Una tabla de seis medidas para frenar un daño, con lo que cada una cuesta, y cinco planes de una hora con sus decisiones anotadas y su hora de revisión.",
+    "comprobar": "Un simulador corre cada plan y muestra qué siguió pasando, quién quedó sin trabajar y qué preguntas ya no se pueden contestar. Si se pierde algo que tu tabla no preveía, tu tabla estaba incompleta. Repetí un caso con el orden invertido: tenés que poder explicar la diferencia."
+  },
+  "objetivos": [
+    "Predecir, para seis medidas, qué frena cada una, qué sigue, qué se pierde y a quién deja sin trabajar.",
+    "Decidir si primero se frena o primero se junta, según si el daño sigue y si se puede reparar.",
+    "Elegir, entre las medidas que alcanzan, la que cuesta menos en trabajo y en rastros.",
+    "Anotar cada medida con quién la autoriza, su motivo, cómo se vuelve atrás y una hora de revisión.",
+    "Explicar qué cambia cuando se invierte el orden entre frenar y juntar."
+  ],
+  "minutos": 290,
+  "bibliografia": [
+    {
+      "ref": "nist-forense",
+      "grupo": "base",
+      "para_que": "En inglés, el §3.1.3: en qué se basa la decisión de contener y qué le hace al trabajo. Se lee en la parte 1 de la práctica. El §5.2.2 compara apagar en orden con quitar la corriente."
+    },
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, RS.MI y RS.MI-01, en las páginas 32 y 33. Por qué conviene tener criterios escritos y pensar cuánto dura cada medida. También la parte 1."
+    },
+    {
+      "ref": "rfc-3227",
+      "grupo": "base",
+      "para_que": "En inglés, el §2.2. Pide no apagar antes de terminar de juntar, y avisa que desconectar puede disparar un borrado."
+    },
+    {
+      "ref": "guardia-seguridad",
+      "grupo": "base",
+      "para_que": "En inglés, «Attack Mitigation». La postura contraria: frenar lo antes posible, aunque haya que apagar servidores."
+    },
+    {
+      "ref": "cisa-respuesta",
+      "grupo": "base",
+      "para_que": "En inglés, «Containment», página 14. Tres cosas para comparar antes de elegir una medida."
+    },
+    {
+      "ref": "debian-tmp",
+      "grupo": "base",
+      "para_que": "En inglés. Por qué `/tmp` vive en memoria en Debian 13, y entonces se pierde al apagar."
+    },
+    {
+      "ref": "csf-es",
+      "grupo": "profundizar",
+      "para_que": "En español, la categoría RS.MI. Para ver contener y erradicar como dos resultados distintos, sin las recomendaciones de la guía en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Los pedidos del vivero (8 min)",
+      "texto": "Caso ficticio. En un vivero, la computadora de los pedidos está mandando a internet, de a poco, la lista de clientes con sus direcciones. Son las 9:20 y hay tres personas armando entregas con esa misma computadora. Rita quiere desenchufarla. Damián quiere dejarla como está hasta anotar todo lo que está pasando. ¿Qué harías en los primeros diez minutos, y en qué orden? ¿Qué frena eso, y qué puede seguir pasando? ¿Qué se pierde? ¿Quién se queda sin trabajar? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Seis maneras de frenar (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué frena, y qué se lleva? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "La que alcanza, y no la más grande (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Primero frenar o primero juntar? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Quién decide, y hasta cuándo (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Cómo queda escrito (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Una hora, de a diez minutos (175 min)",
+      "archivo": "practica.md",
+      "lab": "labs/03-contener",
+      "verifica": "labs/03-contener/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen para Norma (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Cuando una afirmación dice «porque», buscá qué medidas estaban puestas en ese turno. Preguntate cuál de ellas corta el camino del daño y qué pasaría si se la sacara."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

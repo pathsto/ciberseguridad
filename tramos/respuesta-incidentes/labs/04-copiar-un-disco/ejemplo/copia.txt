@@ -1,0 +1,17 @@
+$ date -u +%FT%TZ
+2026-12-27T04:12:49Z
+$ sha256sum trabajo/original.img
+7f36a27e478a7e9725d3250c4aa7089095a5b8261bc13fd3db4349b930c104aa  trabajo/original.img
+$ dd if=trabajo/original.img of=trabajo/copia.img bs=1M
+16+0 records in
+16+0 records out
+16777216 bytes (17 MB, 16 MiB) copied, 0.011793 s, 1.5 GB/s
+$ date -u +%FT%TZ
+2026-12-27T04:12:49Z
+$ sha256sum trabajo/copia.img
+7f36a27e478a7e9725d3250c4aa7089095a5b8261bc13fd3db4349b930c104aa  trabajo/copia.img
+$ cmp trabajo/original.img trabajo/copia.img
+$ sha256sum trabajo/original.img
+7f36a27e478a7e9725d3250c4aa7089095a5b8261bc13fd3db4349b930c104aa  trabajo/original.img
+$ dd --version | head -n 1
+dd (uutils coreutils) 0.10.0

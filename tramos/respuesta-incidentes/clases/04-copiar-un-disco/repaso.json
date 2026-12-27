@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una gomería, un programa desconocido copia facturas a internet. A las 16:00 le cortan la salida a ese equipo. A las 17:00 no salió nada más y el programa sigue corriendo. ¿Se puede levantar el corte?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: pasó una hora entera y no salió nada",
+        "Sí, si alguien se queda mirando el equipo",
+        "No: nadie sabe todavía qué pasa con el programa"
+      ],
+      "correcta": 2,
+      "explicacion": "Todavía no. No salió nada porque está cortado: el programa sigue ahí y puede volver a copiar. El error más común es tomar «no pasó nada» como prueba de que está resuelto. Que alguien mire no trae de vuelta lo que salga mientras tanto. Hoy vas a hacerte la misma pregunta con un hash: ¿no cambió porque está protegido, o porque no había nada para escribir?"
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una inmobiliaria van a apagar una computadora sospechosa para copiar su disco. ¿Qué hay que resolver antes de apagarla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué hace falta juntar de lo que vive en la memoria",
+        "Qué archivos conviene borrar para que la copia ocupe menos",
+        "Qué hash tiene cada archivo, porque apagada ya no se calcula"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo que vive en la memoria: procesos y conexiones no van a estar en ninguna copia del disco. Borrar archivos cambia justo lo que se quiere conservar. La tercera opción apura algo que puede esperar: los hashes se calculan después, sobre el disco o su copia."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. A las 10:00, Teo escribe en el chat de una editorial: «ahora copio el disco». A las 11:00 nadie sabe si terminó. En la bitácora del incidente, ¿qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una acción: Teo copió el disco a las 10:00",
+        "Una decisión, y una pregunta: si la copia se hizo",
+        "Nada, hasta que Teo confirme que terminó la copia"
+      ],
+      "correcta": 1,
+      "explicacion": "La decisión y la pregunta. Teo dijo lo que iba a hacer. Anotarlo como acción haría que alguien borre o reutilice el disco creyendo que hay una copia. No anotar nada pierde el anuncio, y nadie se acuerda de preguntar. Cuando la copia esté, la acción se anota con su hash."
+    }
+  ]
+}

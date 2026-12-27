@@ -1,0 +1,32 @@
+{
+  "original": "c8892c03d0b0",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. The power was cut on a pizzeria's computer. Someone mounts a copy of its disk with the `ro` option, on a loop device that allows writing. They don't open any file. Can that copy's hash change?",
+      "opciones": [
+        "Yes: ext4 may complete what was left pending",
+        "No: with `ro` nobody can write to the copy",
+        "No: without opening files there is nothing to change"
+      ],
+      "explicacion": "It can change. `ro` stops the programs, not ext4, which on mounting completes what was noted in its journal. The most common mistake is reading “read-only” as a promise about the whole system. Nobody opening a file isn't enough either: the write happens on mounting."
+    },
+    "c2-2": {
+      "enunciado": "You mount a copy with pending changes on a read-only device, with `ro` and without `noload`. `mount` answers with an error and shows nothing. What happened?",
+      "opciones": [
+        "The copy is damaged: it has to be made again",
+        "Permission is missing: it has to be repeated as root",
+        "ext4 needed to write, couldn't and didn't mount"
+      ],
+      "explicacion": "ext4 tried to complete what was pending and the device didn't let it. The error is the protection doing its job. Making another copy gives the same error, because it will bring the same pending changes. Root changes nothing either: the device is read-only for everyone."
+    },
+    "c2-3": {
+      "enunciado": "With `ro,noload` you mounted the copy of a machine whose power was cut. A file you expected doesn't appear. What do you note?",
+      "opciones": [
+        "That that file never existed on the machine",
+        "That it doesn't appear without completing the journal: it may be pending",
+        "That someone deleted that file before the power was cut"
+      ],
+      "explicacion": "What you saw, and with which option. `noload` shows the disk without the last change, and that file may be exactly that change. The other two turn “I don't see it this way” into a story. To go on, you complete the journal in **another** copy, a throwaway one, and look there."
+    }
+  }
+}

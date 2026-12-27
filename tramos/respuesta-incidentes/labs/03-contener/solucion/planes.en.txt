@@ -1,0 +1,35 @@
+[case 1]
+expect: With the cut, recordings stop going out and the address is lost. Lucía goes on working
+cut outbound traffic
+collect processes
+collect tmp
+
+[case 2]
+expect: Two more times are changed while I note the address. They can be undone with a button
+collect sessions
+suspend the account
+
+[case 3]
+expect: No more emails go out and nothing is lost. Lucía goes on replying
+pause the agent
+collect processes
+collect tmp
+
+[case 4]
+expect: No more files go out and reception still sees the appointments. The address is on the router
+cut outbound traffic
+collect processes
+collect tmp
+
+[case 5]
+expect: There is no damage to stop. I manage to collect the program before 12:30 and nothing is cut
+collect processes
+collect tmp
+
+[reversed]
+case: 1
+expect: 40 more recordings go out, and the address is lost anyway
+collect processes
+collect tmp
+cut outbound traffic
+difference: 40 more recordings went out and I didn't gain a single answer. The program and its list were still there after the cut, so they could wait

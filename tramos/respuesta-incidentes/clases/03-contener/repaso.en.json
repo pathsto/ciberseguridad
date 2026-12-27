@@ -1,0 +1,32 @@
+{
+  "original": "d8f2eaf55bd2",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. On a computer, `/tmp` is on the disk and a rule empties it on start-up. The log is stored in `/var/log/journal`, also on the disk. You have to choose one single thing to copy before restarting. Which one?",
+      "opciones": [
+        "The log, because it tells more",
+        "A suspicious file in `/tmp`",
+        "Neither: both are on the disk"
+      ],
+      "explicacion": "The file in `/tmp`. Both are on the disk, but only one is still there after start-up. Where something lives and whether it survives are two questions, and the most common mistake is to answer the second with the first. Today you add a third one: which measure takes it away."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. During an incident in a choir, the person leading the response finds out that the password that leaked is their own. Who decides whether the service is cut?",
+      "opciones": [
+        "The same person, who knows that account best",
+        "Nobody, until it is known how the password leaked",
+        "Another person, from the moment it is known"
+      ],
+      "explicacion": "Another person, and straight away. It isn't an accusation: whoever stole the account could read what is being decided, and nobody can vouch for what their own account did. The second option leaves the service with nobody to decide just when it is needed. The person goes on helping with what they know."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. On a suspicious machine, `ps` shows a program nobody recognises, and its file has already been deleted. The machine is still on. Until when can that program be copied from `/proc`?",
+      "opciones": [
+        "While that process goes on running",
+        "While the bin isn't emptied",
+        "Until the next start-up, even if the process ends"
+      ],
+      "explicacion": "While the process lives. Linux keeps the contents because someone is using them; if it ends, that path closes. The third option is right that a restart loses it, but it can be lost earlier. That is why today it matters whether a measure ends programs or leaves them running."
+    }
+  }
+}

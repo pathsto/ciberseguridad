@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El disco de una computadora se copió el jueves. Los tres hashes coinciden. ¿Qué se puede escribir en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie alteró esa computadora antes del jueves",
+        "Que la copia y el original tenían el jueves el mismo contenido",
+        "Que lo que dicen los archivos de ese disco es verdad"
+      ],
+      "correcta": 1,
+      "explicacion": "Que coincidían cuando se los calculó. Si alguien cambió algo el miércoles, el cambio está en el original y también en la copia, y los hashes dan igual. La tercera opción mezcla dos cosas: un archivo puede estar bien copiado y mentir."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Dos copias del mismo disco dan hashes que no se parecen en nada. ¿Qué dice eso sobre cuánto cambió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que cambió mucho: si no, los hashes se parecerían",
+        "Que cambió poco, porque los archivos pesan lo mismo",
+        "Nada: para saber cuánto hay que comparar los bytes"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. Un solo byte distinto ya da otro número, sin ningún parecido. Leer el parecido entre dos hashes como una medida es el error más común. El tamaño tampoco dice nada: se puede cambiar cualquier byte sin que el archivo pese ni uno más."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En un vivero, `cmp -l` muestra tres bytes distintos entre dos copias de un disco. La primera coincide con el hash del original. ¿Qué se puede afirmar de la segunda?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no es una copia fiel, y en qué tres posiciones difiere",
+        "Que se dañó al copiarla, porque son muy pocos bytes",
+        "Que alguien la modificó, porque los errores cambian más bytes"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no es fiel, y dónde. Las otras dos eligen una causa a partir de la cantidad, y tres bytes pueden salir de una falla o de una mano. Para acercarse a la causa hace falta otra cosa: qué hay en esas posiciones, y quién tuvo esa copia y cuándo."
+    }
+  ]
+}

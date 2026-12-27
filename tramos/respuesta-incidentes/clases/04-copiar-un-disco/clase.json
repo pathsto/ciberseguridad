@@ -1,0 +1,161 @@
+{
+  "id": "respuesta-incidentes/04",
+  "titulo": "Copiar un disco sin cambiarlo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Entrar a una máquina virtual Linux propia y correr comandos en su terminal, también con `sudo`, como en el tramo Arquitectura de computadoras y sistemas operativos. Quien no pueda usarla trabaja con salidas guardadas.",
+    "Saber qué es un archivo, una carpeta y un byte.",
+    "No hace falta haber hecho otra clase de este tramo. Qué es un hash, qué es montar un disco y qué es una bitácora está explicado acá."
+  ],
+  "entender": [
+    "Qué trae una copia del disco entero que no trae una copia archivo por archivo.",
+    "Por qué montar un disco en solo lectura puede cambiarlo igual, y qué lo impide.",
+    "Qué muestra un hash igual, qué muestra uno distinto y qué no muestra ninguno de los dos."
+  ],
+  "construir": {
+    "que": "Una copia completa de un disco chico, con su ficha: programa, horas, tres hashes y quién la hizo. Y una tabla de cuatro maneras de montarla, con lo que cambió en cada una.",
+    "comprobar": "Volvé a calcular el hash del original al final: tiene que ser el del comienzo. Si una copia que montaste cambió y no lo habías predicho, tu explicación de «solo lectura» estaba incompleta. Después compará la copia con otra que no coincide: tenés que poder decir cuántos bytes difieren y dónde, sin inventar quién los cambió."
+  },
+  "objetivos": [
+    "Copiar un disco completo y mostrar, con tres hashes, que ni el original ni la copia cambiaron.",
+    "Predecir qué maneras de montar una imagen la cambian, y explicar por qué.",
+    "Comparar una imagen con una copia archivo por archivo y decir qué falta en la segunda.",
+    "Ubicar los bytes distintos entre dos copias y separar lo que eso permite afirmar de lo que no.",
+    "Completar una ficha con la que otra persona pueda repetir y comprobar la copia."
+  ],
+  "minutos": 290,
+  "bibliografia": [
+    {
+      "ref": "nist-forense",
+      "grupo": "base",
+      "para_que": "En inglés, los §§4.2.1 y 4.2.2. Las dos maneras de copiar un disco, el bloqueador de escritura y los tres hashes. Se lee en la parte 1 de la práctica. El §4.1.3 explica qué queda de un archivo borrado."
+    },
+    {
+      "ref": "mount-man",
+      "grupo": "base",
+      "para_que": "En inglés, la opción `-r, --read-only`. El aviso de que ext4 puede escribir igual, y cómo evitarlo. También la parte 1."
+    },
+    {
+      "ref": "ext4-guia",
+      "grupo": "base",
+      "para_que": "En inglés, las opciones `ro` y `noload`. Qué hace ext4 con lo pendiente al montar, y qué riesgo tiene saltearlo."
+    },
+    {
+      "ref": "ext4-codigo",
+      "grupo": "base",
+      "para_que": "En inglés, la función `ext4_load_journal`. De ahí salen el error al montar y su mensaje. No hace falta leerlo para hacer la clase."
+    },
+    {
+      "ref": "losetup-man",
+      "grupo": "base",
+      "para_que": "En inglés, la opción `-r`. Cómo se prepara un dispositivo de solo lectura a partir de una imagen."
+    },
+    {
+      "ref": "dd-man",
+      "grupo": "base",
+      "para_que": "En inglés, `if=`, `of=` y `bs=`. De dónde lee, dónde escribe y de a cuánto."
+    },
+    {
+      "ref": "cmp-man",
+      "grupo": "base",
+      "para_que": "En inglés, la opción `-l`. Muestra la posición y el valor de cada byte distinto."
+    },
+    {
+      "ref": "rfc-3227",
+      "grupo": "profundizar",
+      "para_que": "En inglés, el §4. Qué anotar sobre la custodia y cómo guardar la evidencia después de juntarla."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La computadora de la cerrajería (8 min)",
+      "texto": "Caso ficticio. En una cerrajería, alguien usó la computadora de los pedidos para copiar datos de clientes. Ya está apagada. Elsa quiere saber qué pasó y te la deja una tarde, con otra computadora y un disco vacío. Dentro de un mes, un abogado puede preguntar si tocaste algo. ¿Cómo copiarías lo que hay en ese disco? ¿Qué copiarías: algunos archivos, todos o algo más? ¿Qué harías para poder mostrar que no cambiaste nada? ¿Qué cosa no vas a poder mostrar, aunque lo hagas todo bien? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "El disco entero, y no solo los archivos (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Qué copiar, y cómo mostrarlo (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Solo lectura no siempre es solo lectura (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Quién escribió? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué se puede afirmar (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Iguales, distintos y nada más (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "El disco de la grilla (175 min)",
+      "archivo": "practica.md",
+      "lab": "labs/04-copiar-un-disco",
+      "verifica": "labs/04-copiar-un-disco/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe para Iván (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación con «porque» o con dos puntos, separá el dato de la conclusión. El dato puede ser cierto y la conclusión no salir de ahí. Buscá qué renglón la sostiene."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}
