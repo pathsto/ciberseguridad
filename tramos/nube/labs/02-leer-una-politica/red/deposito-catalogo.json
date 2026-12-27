@@ -1,0 +1,28 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "LeeElCatalogoWeb",
+      "Effect": "Allow",
+      "Principal": {
+        "AWS": "arn:aws:iam::111122223333:role/catalogo-web"
+      },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::red-calafate-catalogo/*"
+    },
+    {
+      "Sid": "SinRevisarNoSale",
+      "Effect": "Deny",
+      "Principal": {
+        "AWS": "arn:aws:iam::111122223333:role/catalogo-web"
+      },
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::red-calafate-catalogo/*",
+      "Condition": {
+        "StringNotEquals": {
+          "s3:ExistingObjectTag/estado": "publicado"
+        }
+      }
+    }
+  ]
+}

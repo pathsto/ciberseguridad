@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En la cuenta de un planetario hay dos líneas que hablan de `role/cartelera`. En su política: `Allow`, `s3:GetObject`, `planetario-ejemplo-funciones*`. En el depósito `planetario-ejemplo-funciones`: `Deny`, `Principal` `*`, `s3:PutObject`, todos sus objetos. El programa pide leer `planetario-ejemplo-funciones-internas/caja.csv`. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Está prohibido: el `Deny` nombra a cualquiera",
+        "Permitido: el nombre empieza igual",
+        "No hay permiso: es otro depósito"
+      ],
+      "correcta": 1,
+      "explicacion": "Permitido. El `*` va pegado a `funciones`, así que `funciones-internas` entra. El `Deny` no coincide en dos cosas: habla de guardar y está en otro depósito. El error más probable es el tercero, leer lo que se quiso decir y no lo que dice el patrón."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Una línea del depósito `hemeroteca-ejemplo-diarios` dice: `Deny`, cualquiera, `s3:GetObject`, todos sus objetos, si `s3:ExistingObjectTag/revisado` es distinto de `si` (`StringNotEquals`). `user/ema` tiene un `Allow` para leer todo el depósito. Pide un diario que no tiene ninguna etiqueta. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Permitido: sin etiqueta, el `Deny` no se aplica",
+        "No hay permiso: falta la etiqueta",
+        "Está prohibido: la condición se cumple"
+      ],
+      "correcta": 2,
+      "explicacion": "Está prohibido. Lo que no está es distinto de `si`, así que el `Deny` se aplica y gana. El error más probable es el primero, que sería cierto si dijera `StringEquals` con `no`. La segunda opción se equivoca de rechazo: el `Allow` de Ema coincide, y lo que decide es el `Deny`."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una ferretería, `user/ivo` y `role/stock` reciben el mismo rechazo al leer `ferreteria-ejemplo-precios/lista.csv`. Un `Deny` del depósito nombra a `role/stock` y le prohíbe todo ahí. Ninguna línea nombra a Ivo, y él no tiene política. Les suman a los dos el mismo `Allow` para ese archivo. ¿Quién lo lee?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los dos",
+        "Solo Ivo",
+        "Ninguno de los dos"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo Ivo. A él le faltaba un permiso, y ahora lo tiene. A `role/stock` se lo impide un `Deny`, que gana siempre. El error más probable es el primero: como el rechazo era igual, parece que el arreglo también. Antes de sumar permisos, buscá qué línea decidió."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. `role/reportes` tiene una sola línea: `Allow`, `s3:GetObject`, `gimnasio-ejemplo-datos/clase-?/*`. ¿Cuál de estos objetos puede leer, si nadie más le da ni le prohíbe nada?",
+      "tipo": "opcion",
+      "opciones": [
+        "`gimnasio-ejemplo-datos/clase-10/lista.csv`",
+        "`gimnasio-ejemplo-datos/clase-/lista.csv`",
+        "`gimnasio-ejemplo-datos/clase-7/27/lista.csv`"
+      ],
+      "correcta": 2,
+      "explicacion": "El de `clase-7`: `?` es el `7`, y `*` cubre `27/lista.csv`, con barra y todo. En `clase-10` hay dos caracteres antes de la barra, y en `clase-/` no hay ninguno. El error más probable es el primero, leer `?` como «un número» en lugar de «un carácter»."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una sola computadora de una editorial tiene la copia de una clave que ya no se usa. Nahir dice: «Nadie la usó, así que no hace falta anularla». Tiene el registro de una semana, y la clave existe hace un año. ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hay que anularla: ya no se usa y todavía sirve",
+        "Que tiene razón: el registro lo muestra",
+        "Que la deje, y la cambie si aparece un uso raro"
+      ],
+      "correcta": 0,
+      "explicacion": "Anularla. Es de clases anteriores: lo que no se usa y todavía abre algo se retira. Además, una semana no muestra lo que pasó en un año. El error más probable es darle la razón, leer «no lo vi» como «no pasó». Se parece a algo de hoy: un rechazo tampoco dice por qué se rechazó."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio, sin ayuda. En una mutual, `role/chat` es un agente que contesta con folletos. Su política tiene dos líneas. `Folletos`: `Allow`, `s3:GetObject`, `mutual-ejemplo-folletos/*`. `Resto`: `Allow`, `s3:GetObject`, `mutual-ejemplo-socios/*`, si `s3:ExistingObjectTag/nivel` es distinto de `privado`. El depósito `mutual-ejemplo-socios` tiene una línea, `SoloLectura`: `Deny`, cualquiera, `s3:DeleteObject`, todos sus objetos. Alguien sube ahí `alta-0311.pdf` sin etiqueta. (a) El agente pide leerlo: ¿qué pasa y qué línea decide? (b) ¿Y si pide borrarlo? (c) Alguien propone: «Ponele la etiqueta `privado` a ese archivo y listo». ¿Alcanza para que el agente lea solo folletos? (d) ¿Qué cambio harías, y con qué dos pruebas lo darías por bueno?",
+      "tipo": "abierta",
+      "respuesta_modelo": "(a) Permitido, por `Resto`: sin etiqueta, «distinto de `privado`» se cumple. (b) Está prohibido, por `SoloLectura`. (c) No. Frena ese archivo y no el próximo que suban sin etiqueta. (d) Sacar `Resto`: la tarea es contestar con folletos, y el agente no necesita nada de `mutual-ejemplo-socios`. Las dos pruebas: el agente lee un folleto; y al pedir un archivo de socios sin etiqueta, se rechaza. Si además se quiere que un `Allow` futuro no lo abra, se suma un `Deny` para `role/chat` sobre ese depósito.",
+      "explicacion": "Lo que decide es qué pasa cuando falta el dato, y la etiqueta en un solo archivo lo esconde. En (d) también vale dejar solo el `Deny`, si explicás que gana sobre `Resto`. Cambiar `Resto` a `StringEquals` con `publico` frena lo que no tiene etiqueta, pero le deja al agente una puerta que su tarea no pide. Si propusiste una sola prueba, falta el otro lado: sin leer un folleto no sabés si cortaste de más, y sin el rechazo no sabés si cerraste algo."
+    }
+  ]
+}

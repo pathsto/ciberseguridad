@@ -1,0 +1,27 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "FichasPublicadas",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::red-calafate-fichas/*",
+      "Condition": {
+        "StringEquals": {
+          "s3:ExistingObjectTag/estado": "publicado"
+        }
+      }
+    },
+    {
+      "Sid": "FotosSalvoBorrador",
+      "Effect": "Allow",
+      "Action": "s3:GetObject",
+      "Resource": "arn:aws:s3:::red-calafate-fotos/*",
+      "Condition": {
+        "StringNotEquals": {
+          "s3:ExistingObjectTag/estado": "borrador"
+        }
+      }
+    }
+  ]
+}

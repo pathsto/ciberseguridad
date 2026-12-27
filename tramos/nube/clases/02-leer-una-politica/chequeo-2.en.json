@@ -1,0 +1,32 @@
+{
+  "original": "aa142f21f466",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A line allows reading `radio-ejemplo-audios*`. Which of these objects is left **out**?",
+      "opciones": [
+        "`radio-ejemplo-audios-internos/reunion.mp3`",
+        "`radio-ejemplo-audios/2027/marzo/tapa.mp3`",
+        "`radio-ejemplo-audio/tapa.mp3`"
+      ],
+      "explicacion": "`radio-ejemplo-audio/tapa.mp3`: it lacks the `s` that the pattern asks for before the `*`. The other two start with `radio-ejemplo-audios`, and the `*` covers what follows, slashes and all. The most likely mistake is leaving out the `-internos` one, because it is another bucket: the pattern knows nothing about buckets, it compares letters."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. The policy of `role/indice` has one line: `Allow`, `s3:*`, on `archivo-ejemplo-mapas/*`. The bucket has no policy. The program asks to **list** the bucket `archivo-ejemplo-mapas`. What happens?",
+      "opciones": [
+        "It is allowed: `s3:*` includes listing",
+        "There is no permission: the line is about what is inside",
+        "It is forbidden: listing needs a separate line"
+      ],
+      "explicacion": "There is no permission. The action matches and the resource doesn't: what is listed is the bucket, `archivo-ejemplo-mapas`, and the pattern asks for a slash after it. The most likely mistake is the first, stopping at the action. The third is right that another line is needed, but without a `Deny` there is no prohibition."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. `user/lara` has an `Allow` for `s3:*` on her bucket, `lara-ejemplo`, and what is inside it. She is also forbidden `s3:*` on `*contratos*` (contracts), and she can't open `lara-ejemplo/modelo-de-contratos.txt`. They want her to open that file and still be unable to open `estudio-ejemplo-contratos`. Which change achieves it?",
+      "opciones": [
+        "Giving her an `Allow` with the full name of her file",
+        "Putting the `Allow` above the `Deny`",
+        "Narrowing the `Deny` to that bucket and what is inside it"
+      ],
+      "explicacion": "Narrowing the `Deny`. As long as it matches, no `Allow` beats it, however exact, and order doesn't count. The most likely mistake is the first: it is what people nearly always do, and with a `Deny` it changes nothing. Once the `Deny` is narrowed, the `Allow` she already had is enough for her file."
+    }
+  }
+}

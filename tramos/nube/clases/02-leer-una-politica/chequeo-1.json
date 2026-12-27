@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En la nube de un museo, una regla le permite a Irma hacer todo en `planos`. Otra le prohíbe a cualquiera borrar en `planos`. Irma pide borrar un plano. En AWS, ¿qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se permite: la regla que la nombra a ella pesa más que la general",
+        "Se rechaza: una prohibición que coincide gana siempre",
+        "Depende de cuál de las dos se escribió última"
+      ],
+      "correcta": 1,
+      "explicacion": "Se rechaza. Las dos reglas coinciden, y con un `Deny` que coincida alcanza. El error más probable es el primero: en otros sistemas gana la regla más específica, y acá no. El orden y la fecha tampoco cuentan."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. `role/boletin` tiene una sola línea en su política: `Allow`, `s3:GetObject`, sobre todos los objetos de `diario-ejemplo-notas`. El depósito no tiene política. El programa pide **guardar** una nota ahí. ¿Qué responde el evaluador?",
+      "tipo": "opcion",
+      "opciones": [
+        "Permitido: tiene acceso a ese depósito",
+        "Está prohibido: su política solo habla de leer",
+        "No hay permiso: ninguna línea habla de guardar"
+      ],
+      "correcta": 2,
+      "explicacion": "No hay permiso. La línea coincide en quién y sobre qué, y no en qué: `s3:GetObject` es leer. El error más probable es el primero, leer el nombre del depósito y no la acción. La segunda opción también termina en rechazo, pero «prohibido» necesita un `Deny`, y no hay ninguno."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. `user/tomas` no tiene ninguna política propia. La del depósito `teatro-ejemplo-afiches` tiene una sola línea: `Allow`, `Principal` `user/tomas`, `s3:GetObject`, todos sus objetos. Es la misma cuenta. ¿Puede Tomás leer un afiche?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: alcanza con el `Allow` del depósito",
+        "No: también lo tiene que permitir su propia política",
+        "No: sin política propia, todo le está prohibido"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí. Dentro de una cuenta se juntan las dos políticas y alcanza con un `Allow` en una, si ningún `Deny` coincide. El error más probable es el segundo, mirar solo a la persona. Por eso, para saber quién llega a un depósito, hay que leer los dos lados."
+    }
+  ]
+}

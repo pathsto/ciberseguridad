@@ -1,0 +1,12 @@
+[
+  {"id": "1", "quien": "arn:aws:iam::111122223333:role/copias", "accion": "s3:PutObject", "recurso": "arn:aws:s3:::red-calafate-copias/2027-03-14.db", "datos": {}},
+  {"id": "2", "quien": "arn:aws:iam::111122223333:role/asistente-consultas", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-catalogo/fichas/0457.json", "datos": {"s3:ExistingObjectTag/estado": "publicado"}},
+  {"id": "3", "quien": "arn:aws:iam::111122223333:role/asistente-consultas", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-planillas/prestamos/2027-02.csv", "datos": {}},
+  {"id": "4", "quien": "arn:aws:iam::111122223333:role/copias", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-copias-viejas/2019/socios.db", "datos": {}},
+  {"id": "5", "quien": "arn:aws:iam::111122223333:user/nahuel", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-nahuel/manual-prestamos.pdf", "datos": {}},
+  {"id": "6", "quien": "arn:aws:iam::111122223333:role/catalogo-web", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-catalogo/fichas/0458.json", "datos": {}},
+  {"id": "7", "quien": "arn:aws:iam::111122223333:role/asistente-consultas", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-catalogo/fichas/0458.json", "datos": {}},
+  {"id": "8", "quien": "arn:aws:iam::111122223333:user/celia", "accion": "s3:DeleteObject", "recurso": "arn:aws:s3:::red-calafate-planillas/turnos/2026.csv", "datos": {}},
+  {"id": "9", "quien": "arn:aws:iam::111122223333:role/asistente-consultas", "accion": "s3:ListBucket", "recurso": "arn:aws:s3:::red-calafate-catalogo", "datos": {"s3:prefix": "fichas/"}},
+  {"id": "10", "quien": "arn:aws:iam::111122223333:role/catalogo-web", "accion": "s3:GetObject", "recurso": "arn:aws:s3:::red-calafate-catalogo/fichas/0457.json", "datos": {"s3:ExistingObjectTag/estado": "publicado"}}
+]

@@ -1,0 +1,32 @@
+{
+  "original": "1181efb35578",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A choir's website has a single line: `Allow`, read, the whole bucket, if `sala` (room) is different from `ensayo` (rehearsal) (`StringNotEquals`). The bucket has no policy. A recording is uploaded with no tag. Can the website read it?",
+      "opciones": [
+        "Yes: what is missing is also different from `ensayo`",
+        "No: with no tag, the condition can't be met",
+        "I can't evaluate this: a value is missing"
+      ],
+      "explicacion": "Yes. With `StringNotEquals`, a value that doesn't come meets the condition. The most likely mistake is the second, which is true for `StringEquals`. For only what was reviewed to go out, the line has to ask for a tag that says yes, for example `StringEquals` with `concierto` (concert). The third confuses a missing value, which has an answer, with an element we can't read."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. `role/avisos` is rejected when it reads `clinica-ejemplo-turnos/lunes.csv`. They want to be sure it stays rejected even if someone gives it a broad `Allow` by mistake. What do they have to see in the policies?",
+      "opciones": [
+        "That no `Allow` permits it",
+        "That the rejection has already happened several times",
+        "That a `Deny` matches that request"
+      ],
+      "explicacion": "A matching `Deny`. The first explains why it is rejected today, and ends with tomorrow's `Allow`. The second counts rejections without saying which of the two kinds they are. From outside they look the same: the difference is in the line that decided."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. An evaluator that reads only the subset of the class finds three lines for a request: one matching `Allow` and two with `NotAction`. What does it have to answer?",
+      "opciones": [
+        "Allowed: one `Allow` is enough",
+        "I can't evaluate this, because of `NotAction`",
+        "There is no permission: when in doubt, reject"
+      ],
+      "explicacion": "I can't evaluate this. One of those lines could be a `Deny` that reaches the request, and the program can't read it. The most likely mistake is the first, skipping what isn't understood. The third sounds cautious, but it states something nobody checked: whoever reads it will look for a missing permission, instead of looking at that line."
+    }
+  }
+}

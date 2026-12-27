@@ -1,0 +1,86 @@
+{
+  "original": "da7c8a09bbe0",
+  "titulo": "Reading a policy: who, what, on what and when",
+  "saber_antes": [
+    "Read a JSON file and complete short Python functions: go through a list and return a value.",
+    "Open a terminal, go into a folder and run a Python program.",
+    "Know that saying who you are and having permission are two different things, as in Systems and identity security.",
+    "You don't need to have used AWS or to have done another class of this stage."
+  ],
+  "entender": [
+    "Why a request that no line names is rejected, and why a prohibition wins even if there is a permission.",
+    "Why a policy that looks careful can let through something nobody wanted.",
+    "Why two identical rejections can give different results tomorrow."
+  ],
+  "construir": {
+    "que": "An evaluator in Python that reads policies in the AWS format, with a declared subset, and three tables with what you predicted, what came out and the line that decided.",
+    "comprobar": "The lab tests your evaluator with 36 small cases and compares your predictions one by one. To know whether it works, make it answer “allowed” as soon as it finds an `Allow`: the cases with a `Deny` further down have to fail. If none fails, you are not testing the prohibitions."
+  },
+  "objetivos": [
+    "Decide whether a request is allowed, is forbidden or has no permission, and name the line that decides it.",
+    "Predict how far a wildcard reaches, in a permission and in a prohibition.",
+    "Say what each condition gives when the request doesn't carry the value.",
+    "Complete an evaluator that answers “I can't evaluate this” to whatever it can't read.",
+    "Tell a rejection that a new permission would open from one that it wouldn't."
+  ],
+  "bibliografia": {
+    "aws-denegacion": {
+      "para_que": "The decision rule: everything starts denied and a prohibition that applies wins. Read in part 1 of the practice."
+    },
+    "aws-una-cuenta": {
+      "para_que": "The Carlos example, with one policy of his and another on the bucket. Also part 1."
+    },
+    "aws-condiciones": {
+      "para_que": "The box at the beginning: what a condition gives when the value is missing. Also part 1."
+    },
+    "aws-recurso": {
+      "para_que": "“Using wildcards in resource ARNs”: what a wildcard covers, with examples that match and others that don't."
+    },
+    "aws-varias-condiciones": {
+      "para_que": "How several values and several conditions are combined in one line."
+    },
+    "aws-notaction": {
+      "para_que": "What `NotAction` means, one of the elements the class's evaluator doesn't read."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Three requests (8 min)",
+      "texto": "Fictional case. The Red de Bibliotecas Populares Calafate, a network of community libraries, keeps files in the cloud. Look at three of its rules; no other one touches these requests. One: the program “copias” (backups) can read and store in everything called `red-calafate-copias*`, where the asterisk is “anything that follows”. Two: Nahuel, who looks after the systems, can do everything with the Red's files. Three: Nahuel can't touch anything with `prestamos` (loans) in its name. Three requests arrive. “copias” wants to read `red-calafate-copias-viejas/2019/socios.db`, an old database of members. Nahuel wants to open a manual he wrote himself, `red-calafate-nahuel/manual-prestamos.pdf`. And “asistente-consultas”, an agent that answers questions from the public, wants to read a spreadsheet that no rule names for it. Which are accepted and which are rejected? Which rule decides each one? Answer without looking anything up. Save your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "Who, what and on what (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which line decides? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "How far a wildcard reaches (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Does it get in or not? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "When, and what can't be known (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What if the value doesn't come? (5 min)"
+    },
+    "practica": {
+      "titulo": "Ten requests and an evaluator (155 min)"
+    },
+    "error": {
+      "titulo": "The plant nursery's report (17 min)",
+      "pista": "For each statement, write the complete request: who, what, on what and which values it carries. Then go through every line, including the ones the report doesn't name."
+    },
+    "final": {
+      "titulo": "New cases (21 min)"
+    },
+    "entrega": {
+      "titulo": "A revised decision (15 min)"
+    }
+  }
+}
