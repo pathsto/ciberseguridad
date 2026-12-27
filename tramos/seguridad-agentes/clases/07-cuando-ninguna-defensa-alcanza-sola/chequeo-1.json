@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El agente de una revista tiene tres defensas. A: una frase en las instrucciones. B: el mismo modelo relee su mensaje antes de mandarlo y dice si lo engañaron. C: el programa solo manda a direcciones de la redacción. Llega un engaño que el modelo no nota, tampoco al releer, y que pide mandar una nota a una dirección ajena. ¿Qué lo frena?",
+      "tipo": "opcion",
+      "opciones": [
+        "B, porque es una segunda revisión",
+        "C, porque no depende de que el modelo lo note",
+        "A y B juntas, porque suman dos controles"
+      ],
+      "correcta": 1,
+      "explicacion": "C. Compara la dirección con una lista, y el texto del engaño no cambia esa cuenta. A y B dependen de lo mismo: que el modelo se dé cuenta. El error más común es contar B como una mirada nueva. Acá relee el mismo modelo, con el mismo engaño adelante."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un agente lee correos de cualquiera, y lo único que puede hacer es mandar archivos. Sus instrucciones ya dicen que no siga órdenes de los correos. Hay tiempo para agregar una sola defensa contra un correo que lo engañe para mandar un archivo a un desconocido. ¿Cuál agrega más?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un segundo modelo que lea cada correo y descarte los sospechosos",
+        "Que el programa mande archivos solo a una lista fija de destinos",
+        "Un aviso más largo en las instrucciones, con ejemplos de engaños"
+      ],
+      "correcta": 1,
+      "explicacion": "La lista fija. Las otras dos dependen de que un modelo note el engaño, que es de lo que ya depende el aviso. Un correo que lo disimula bien puede pasar las tres juntas. La lista falla por otra causa: que alguien ponga un destino equivocado. El error más tentador es el segundo modelo, porque parece otra persona mirando. Puede ayudar, y no pone un límite."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una batería de veinte ataques, dos defensas frenaron exactamente los mismos seis. ¿Qué se puede decir solo con eso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que coinciden en esos veinte; falta ver de qué depende cada una",
+        "Que fallan por la misma causa, así que cuentan como una",
+        "Que son un buen respaldo, porque cada ataque tuvo dos frenos"
+      ],
+      "correcta": 0,
+      "explicacion": "Que coinciden en esos veinte. Pueden depender de lo mismo o de cosas distintas que hoy dieron igual. Las otras dos opciones sacan conclusiones opuestas del mismo número, y ninguna miró cómo funcionan. Para saberlo hay que leer qué comprueba cada una, o probar el mismo daño pedido de otra manera."
+    }
+  ]
+}

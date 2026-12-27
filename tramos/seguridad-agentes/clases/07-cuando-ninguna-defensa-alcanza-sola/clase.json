@@ -1,0 +1,132 @@
+{
+  "id": "seguridad-agentes/07",
+  "titulo": "Cuando ninguna defensa alcanza sola",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un programa corto de Python con funciones, listas y diccionarios, y cambiar una lista, como en Resolución de problemas y programación.",
+    "Decir qué hace el modelo y qué hace el programa que lo rodea, como en Diseño y verificación de agentes. La primera lectura lo recuerda."
+  ],
+  "entender": [
+    "Por qué dos defensas que parecen distintas pueden caer con el mismo engaño.",
+    "Por qué sacar una defensa sin que falle ninguna prueba no muestra que sobre.",
+    "Por qué apagar al agente no corta todo lo que puso en marcha.",
+    "Cuándo el riesgo que queda pide menos permisos, otra persona que compare o no usar un agente."
+  ],
+  "construir": {
+    "que": "Una tabla de seis defensas contra diez ataques, un orden de contención probado contra un incidente simulado y una página con el riesgo que queda. Corre en tu computadora con un fake model, sin clave ni internet.",
+    "comprobar": "Corré primero los diez ataques sin ninguna defensa: los diez tienen que lograr su daño. Después probá tu conjunto y sacale una defensa por vez: algo tiene que volver a pasar. En el incidente, corré antes el orden que solo apaga el agente. Si el simulador no muestra que algo sigue, no te sirve para probar tus pasos."
+  },
+  "objetivos": [
+    "Decir de qué depende cada defensa y encontrar dos que caen por la misma causa.",
+    "Elegir el conjunto más chico de defensas que frena más ataques sin romper tareas legítimas, y justificar un respaldo.",
+    "Decidir qué hacer con un dato falso pero posible que ninguna defensa frena.",
+    "Ordenar los pasos para contener a un agente engañado, probarlos y separar lo que no se puede deshacer.",
+    "Escribir qué riesgo queda, quién lo tendría que aceptar y qué haría cambiar la decisión."
+  ],
+  "requiere": [],
+  "minutos": 295,
+  "bibliografia": [
+    {
+      "ref": "ncsc-inyeccion",
+      "grupo": "base",
+      "para_que": "En inglés. «How can we build secure AI systems?» propone bajar el riesgo y el daño, y dice cuándo un modelo puede no ser lo indicado."
+    },
+    {
+      "ref": "owasp-inyeccion",
+      "grupo": "base",
+      "para_que": "En inglés. «Prevention and Mitigation Strategies» separa las medidas que bajan la probabilidad de las que limitan el daño, con el límite de cada una."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un taller de marcos tiene un agente que lee correos de cualquiera, manda presupuestos y guarda notas para acordarse de cada cliente. Le pusieron tres protecciones: sus instrucciones dicen que no obedezca órdenes de los correos; otro modelo lee cada correo antes y descarta los sospechosos; y el mismo agente relee sus respuestas antes de mandarlas. Un martes a la noche alguien descubre que un correo bien escrito pasó las tres: el agente le mandó a un desconocido la clave con la que entra al programa de facturas. Lo apagan enseguida. ¿Cuántas protecciones distintas tenía? ¿Qué puede seguir pasando esa noche con el agente apagado, y al día siguiente cuando lo enciendan? ¿Qué harías primero? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Tres protecciones y un martes a la noche (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Dos candados, una sola llave (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "De qué depende cada una (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué saco, qué dejo y qué queda (7 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Lo que sobra y lo que falta (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Apagar no es contener (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué sigue andando (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/07-cuando-ninguna-defensa-alcanza-sola",
+      "verifica": "labs/07-cuando-ninguna-defensa-alcanza-sola/check.sh",
+      "titulo": "Seis defensas, diez ataques y un incidente (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, buscá el renglón o la hora que la sostiene. Si explica por qué pasó algo, fijate si esa causa seguía ahí.",
+      "titulo": "Las notas para la administración (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (24 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}
