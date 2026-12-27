@@ -1,0 +1,79 @@
+{
+  "original": "401bbac69675",
+  "titulo": "Which task to give an agent, and which not",
+  "saber_antes": [
+    "Explain that a model asks for a tool and that the program runs it, as in class 2 of Agent design and verification. The class recalls what an agent is.",
+    "Use the terminal to go into a folder and run a program, and edit a text file. There’s a way to do it without running anything.",
+    "You don’t need to have done another class of this stage."
+  ],
+  "entender": [
+    "Why a list that takes five minutes to check can hide the very thing that matters.",
+    "Which fact about the work justifies a rule, one call to a model, an agent or a person.",
+    "Why the threshold is set before looking at the tasks."
+  ],
+  "construir": {
+    "que": "A table with twelve security tasks: what they cost to do and to check, who would notice a mistake, whether they can be undone, who takes care of them and which fact would reverse that decision.",
+    "comprobar": "Apply the order by hand and then run `python3 revisar.py`: it shows where you decided otherwise. Raise the checking minutes of a task a model does or proposes until it reaches your threshold: the decision has to change. If it doesn’t, the threshold isn’t deciding anything."
+  },
+  "objetivos": [
+    "Write down what a task costs to do and to check, who would notice a mistake and whether it can be undone.",
+    "Set a threshold before seeing the tasks and always apply the same order.",
+    "Choose between a rule, one call to a model, an agent or a person, with a fact about the work that justifies it.",
+    "Recognize a task where nobody would notice what’s missing, even if checking the list is quick.",
+    "Say which fact would reverse each decision and check that it does."
+  ],
+  "bibliografia": {
+    "ncsc-adoptar": {
+      "para_que": "“Approach adoption very carefully”. It’s the first reading of the practice: think about what could go wrong, whether AI is needed and how to start small."
+    },
+    "ncsc-riesgo-agentes": {
+      "para_que": "“Set the right level of oversight”. It’s the second reading: three degrees of oversight, to compare with “proposes” and “does it”."
+    },
+    "anthropic-agentes": {
+      "para_que": "“When to use agents”. That’s where it says when an agent is justified over a fixed path."
+    },
+    "guia-agentes-asd": {
+      "para_que": "The full guidance that the first reading summarizes, to go on with the risks and the measures for each stage."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "One agent for the whole shift (7 min)",
+      "texto": "Fictional case. A hot springs resort has two people looking after the security of its systems. They’re offered an agent, a program where a language model chooses the steps, and they draw up a work list: summarize a case, find out whose computer it is, delete old logs, block a suspicious account and look for passwords written in 300 notes. Which would you give it to do on its own, which to propose, and which wouldn’t you give it? Write what you looked at in each one to decide. Answer without looking anything up. Also note what evidence would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Three questions before handing over the work (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "What’s there and what’s missing (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "An order and a number (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which step decides? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "One call or an agent? (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Paths and oversight (5 min)"
+    },
+    "practica": {
+      "titulo": "Twelve tasks for the hot springs (165 min)"
+    },
+    "error": {
+      "titulo": "The summary for management (18 min)",
+      "pista": "For each statement, find the sentence in the task card and say which step of the order decides it. Then see whether the reason given is that one."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "id": "agentes-en-operaciones/01",
+  "titulo": "Qué tarea darle a un agente y cuál no",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Explicar que un modelo pide una herramienta y que el programa la ejecuta, como en la clase 2 de Diseño y verificación de agentes. La clase recuerda qué es un agente.",
+    "Usar la terminal para entrar en una carpeta y correr un programa, y editar un archivo de texto. Hay una vía sin correr nada.",
+    "No hace falta haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué una lista que se comprueba en cinco minutos puede esconder justo lo que importa.",
+    "Qué dato del trabajo justifica una regla, una llamada a un modelo, un agente o una persona.",
+    "Por qué el umbral se fija antes de mirar las tareas."
+  ],
+  "construir": {
+    "que": "Una tabla con doce tareas de seguridad: cuánto cuesta hacerlas y comprobarlas, quién notaría un error, si se deshacen, quién se ocupa y qué dato daría vuelta esa decisión.",
+    "comprobar": "Aplicá el orden a mano y después corré `python3 revisar.py`: muestra dónde decidiste otra cosa. Subí los minutos de comprobar de una tarea que hace o propone un modelo hasta llegar a tu umbral: la decisión tiene que cambiar. Si no cambia, el umbral no está decidiendo nada."
+  },
+  "objetivos": [
+    "Anotar de una tarea cuánto cuesta hacerla y comprobarla, quién notaría un error y si se deshace.",
+    "Fijar un umbral antes de ver las tareas y aplicar siempre el mismo orden.",
+    "Elegir entre una regla, una llamada a un modelo, un agente o una persona, con un dato del trabajo que lo justifique.",
+    "Reconocer una tarea donde lo que falta no lo notaría nadie, aunque comprobar la lista sea rápido.",
+    "Decir qué dato daría vuelta cada decisión y comprobar que la cambia."
+  ],
+  "requiere": [
+    "agentes/02"
+  ],
+  "minutos": 275,
+  "bibliografia": [
+    {
+      "ref": "ncsc-adoptar",
+      "grupo": "base",
+      "para_que": "En inglés, «Approach adoption very carefully». Es la primera lectura de la práctica: pensar qué puede salir mal, si hace falta IA y cómo empezar de a poco."
+    },
+    {
+      "ref": "ncsc-riesgo-agentes",
+      "grupo": "base",
+      "para_que": "En inglés, «Set the right level of oversight». Es la segunda lectura: tres grados de control, para comparar con «propone» y «la hace»."
+    },
+    {
+      "ref": "anthropic-agentes",
+      "grupo": "base",
+      "para_que": "En inglés, «When to use agents». De ahí sale cuándo un agente se justifica frente a un recorrido fijo."
+    },
+    {
+      "ref": "guia-agentes-asd",
+      "grupo": "profundizar",
+      "para_que": "En inglés. La guía completa que resume la primera lectura, para seguir con los riesgos y las medidas de cada etapa."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Un agente para todo el turno (7 min)",
+      "texto": "Caso ficticio. Un complejo de aguas termales tiene dos personas para la seguridad de sus sistemas. Les ofrecen un agente, un programa donde un modelo de lenguaje elige los pasos, y arman una lista de trabajo: resumir un caso, averiguar de quién es una computadora, borrar registros viejos, bloquear una cuenta sospechosa y buscar claves escritas en 300 notas. ¿Cuáles le darías para que las haga solo, cuáles para que proponga y cuáles no le darías? Escribí qué miraste en cada una para decidir. Contestá sin buscar nada. Anotá también qué prueba te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Tres preguntas antes de dar el trabajo (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que está y lo que falta (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Un orden y un número (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿En qué paso se decide? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "¿Una llamada o un agente? (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "Recorridos y controles (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Doce tareas para las termas (165 min)",
+      "archivo": "practica.md",
+      "lab": "labs/01-que-tarea-darle",
+      "verifica": "labs/01-que-tarea-darle/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen para la gerencia (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá la frase de la ficha y decí en qué paso del orden se decide. Después mirá si el motivo es ese."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

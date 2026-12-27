@@ -1,0 +1,32 @@
+{
+  "original": "2b44e62faf5c",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A skating rink wants to know whether each new supplier meets its requirements. The same five documents, written in prose, always have to be read. A model is going to propose the answer. What do you build it with?",
+      "opciones": [
+        "With one call that receives the five documents",
+        "With an agent, because there are five documents",
+        "With a rule, because they’re always the same five"
+      ],
+      "explicacion": "With one call. What to read is known before starting: the path is fixed. The most likely mistake is the second: it counts the documents instead of asking whether one leads to another. The third confuses what has to be read, which is fixed, with what the documents say, which has to be interpreted."
+    },
+    "c3-2": {
+      "enunciado": "A task is solved well with one call. What change in the work would justify moving to an agent?",
+      "opciones": [
+        "That the text to read becomes longer",
+        "That the task has to be done ten times more often",
+        "That each text sends you to read another, different in each case"
+      ],
+      "explicacion": "That each text sends you to another: that’s when the path depends on what’s found. The other two are solved with what was already there. More often is, if anything, a reason for the cheapest option. The most likely mistake is the first: a long text is still a text known beforehand. If one day it doesn’t fit in a call, you first try splitting it."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At an aquarium, every Friday a person looks at twenty things, chosen at random, out of those an agent did on its own during the week. How is that different from approving each one beforehand?",
+      "opciones": [
+        "It isn’t: in both cases a person reviews them",
+        "When someone finds the mistake, it has already happened",
+        "The sample finds all the mistakes, but later"
+      ],
+      "explicacion": "The mistake has already happened. Approving beforehand can stop it; looking at a sample afterwards lets you find out and correct. That’s why it suits cases where the agent only reads. The third promises too much: nobody looked at what wasn’t drawn. The first counts who looks and forgets when."
+    }
+  }
+}
