@@ -6,7 +6,7 @@ La entrada dice dónde empezaba el archivo y cuánto medía. Con eso se puede pr
 
 1. **¿Cuántos clusters ocupaba?** El tamaño dividido por el tamaño del cluster, redondeado para arriba. Un cluster no se comparte: si sobra lugar en el último, queda sin usar.
 2. **¿Cuáles eran?** Desde el primero, uno detrás del otro. **Esto es una suposición.** Un archivo puede estar en pedazos separados, y al borrarlo se perdió la tabla que los unía. Sin otro dato, se supone que estaban seguidos y se escribe que se supuso.
-3. **¿Quién los usa hoy?** Se buscan los clusters de los archivos que siguen a la vista. Un cluster que hoy es de otro archivo ya no tiene lo de antes.
+3. **¿Quién los usa hoy?** Se buscan los clusters de los archivos que siguen a la vista. En un cluster que hoy es de otro archivo, lo de antes está pisado. A lo sumo queda un resto en el lugar que ese otro no llenó.
 
 ## Tres resultados
 
@@ -14,7 +14,7 @@ La entrada dice dónde empezaba el archivo y cuánto medía. Con eso se puede pr
 | --- | --- |
 | Todos libres | Puede estar completo |
 | Algunos ocupados | A lo sumo, una parte |
-| Todos ocupados | El contenido ya no está ahí |
+| Todos ocupados | Nada, salvo quizás un resto en lo que sobra de un cluster |
 
 **«Libre» no es «intacto».** Quiere decir que hoy no lo usa nadie. Pudo usarlo otro archivo que después también se borró. Por eso el primer renglón dice «puede».
 
@@ -33,7 +33,7 @@ Con un archivo borrado de un disco FAT, `icat` no sabe cuáles eran sus clusters
 
 En ninguno de los dos casos avisa. El primero es el que más engaña: si hay un cluster ocupado en el medio, `icat` completa el tamaño con otros de más adelante, que nunca fueron de ese archivo. Lo que sale **mide lo justo y tiene pedazos ajenos**.
 
-`istat` tampoco lo aclara. En un archivo borrado, los sectores que muestra son los que esa regla elige hoy, y no un recuerdo de los que tenía.
+`istat` tampoco lo aclara. En un archivo borrado, los sectores que muestra (los pedazos fijos del disco; un cluster tiene uno o más) son los que esa regla elige hoy, y no un recuerdo de los que tenía.
 
 ## Para completar
 

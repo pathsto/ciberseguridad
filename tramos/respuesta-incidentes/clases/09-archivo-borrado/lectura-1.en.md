@@ -1,5 +1,5 @@
 ---
-original: 924a093b1c47
+original: da8b70f3a099
 ---
 # Three parts, lost separately (8 min)
 
@@ -39,7 +39,7 @@ Deleting changes the first two. In the entry, the first byte becomes `E5`. In th
 | 26 and 27 | The first cluster |
 | 28 to 31 | The size, in bytes |
 
-Bytes are counted from 0, and they are written in **hexadecimal**, which uses the digits from 0 to 9 and the letters from A to F. Numbers of several bytes go the other way round from how we write them: **the one worth least goes first**.
+Bytes are counted from 0, and they are written in **hexadecimal**, which uses the digits from 0 to 9 and the letters from A to F. A is worth 10, B is 11, and so on up to F, which is 15. Each place is worth 16 times the one on its right: 1, 16, 256 and 4,096. Numbers of several bytes go the other way round from how we write them: **the one worth least goes first**.
 
 ## A solved case
 
@@ -53,12 +53,12 @@ Bytes are counted from 0, and they are written in **hexadecimal**, which uses th
 On the left is the position, in the middle there are 16 bytes per line and on the right, the ones that are letters. Berta reads it like this:
 
 1. **Byte 0: `e5`.** It is deleted. The first letter of the name was right there, and it was lost.
-2. **Bytes 1 to 10:** `LANILLA` and `TXT`. Berta notes `_LANILLA.TXT`. Was it a P? That is the most likely, and the entry doesn't say so.
+2. **Bytes 1 to 10:** `LANILLA` and `TXT`. Berta notes `_LANILLA.TXT`. Was it a P? That is the most likely, and the entry doesn't say so. On a USB stick, a long name is also stored in other entries, and the first letter may still be there.
 3. **Bytes 26 and 27: `1400`.** They are the ones in positions 10 and 11 of the second line, counting from 0. Turned round, they give `0014`. In decimal, 1 × 16 + 4 = **20**.
-4. **Bytes 28 to 31: `b004 0000`.** Turned round, they give `000004b0`, which in decimal is **1,200**.
+4. **Bytes 28 to 31: `b004 0000`.** Turned round, they give `000004b0`. In decimal, 4 × 256 + 11 × 16 + 0 = **1,200**.
 
 What can Berta claim? That on that disk there was a file `_LANILLA.TXT` of 1,200 bytes that started in cluster 20. What it said, not yet: the data still has to be looked at.
 
 Before the check, cover the tables and say what changes on the disk when a file is deleted, and what stays the same.
 
-> **Source:** what happens on deleting and that the system can overwrite a part or all of it, from §4.1.3 of [SP 800-86](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf), by NIST; what an allocation unit or cluster is, from §4.1.2. Public domain in the United States. Changes: paraphrase. The place of each byte and the value `E5`, from [File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table#Directory_entry); the areas and what the table says, from [Tabla de asignación de archivos](https://es.wikipedia.org/wiki/Tabla_de_asignaci%C3%B3n_de_archivos), in Spanish. Both are from Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: cut, translation and our own order. The food shop and the three parts in a table are our own.
+> **Source:** what happens on deleting and that the system can overwrite a part or all of it, from §4.1.3 of [SP 800-86](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf), by NIST; what an allocation unit or cluster is, from §4.1.2. Public domain in the United States. Changes: paraphrase. The place of each byte, the value `E5` and long names, from [File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table#Directory_entry); the areas and what the table says, from [Tabla de asignación de archivos](https://es.wikipedia.org/wiki/Tabla_de_asignaci%C3%B3n_de_archivos), in Spanish. Both are from Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Changes: cut, translation and our own order. The food shop and the three parts in a table are our own.

@@ -91,7 +91,7 @@ Esta parte está.
 
   Lo que sigue es el comienzo de la entrada 5. Se lee de corrido, y ese es el peligro.
 - **El 5** es igual al original.
-- **El 6** mide 512 bytes, y su entrada dice 1.344. Es un pedazo de `GRILLA.TXT`, desde el jueves a la mañana. Del convenio no hay ni una letra.
+- **El 6** mide 512 bytes, y su entrada dice 1.344. Es un pedazo de `GRILLA.TXT`, desde el jueves a la mañana. Del convenio no hay ni una letra. Tampoco quedó un resto en lo que `GRILLA.TXT` no llenó de su último cluster: con `xxd -s 24922 -l 166 trabajo/copia.img` se ven solo ceros.
 - **`istat` de la 4** muestra los sectores 36 a 39, 42 y 43: los clusters 5 a 8, 11 y 12. No es dónde estaba el archivo. Es lo que `icat` lee hoy: saltea el 9 y el 10, que están ocupados, y completa con el 11 y el 12, que eran de la entrada 5.
 
 Los clusters 5 a 8 tienen los primeros 2.048 bytes de la lista: 55 socios enteros y uno cortado.
@@ -99,15 +99,15 @@ Los clusters 5 a 8 tienen los primeros 2.048 bytes de la lista: 55 socios entero
 ## 6. Lo que se le contesta a Marta
 
 ```text
-archivo_4: En el disquete hubo un archivo _OCIOS.TXT de 2.916 bytes. Se recuperó una parte: lo que se lee llega al socio 055 y el 056 está cortado. Lo que sigue es de otro archivo, y dos de sus seis clusters los ocupa hoy GRILLA.TXT.
+archivo_4: En el disquete hubo un archivo _OCIOS.TXT de 2.916 bytes. Se recuperó una parte: lo que se lee llega al socio 055 y el 056 está cortado. Lo que sigue es de otro archivo. Si _OCIOS.TXT estaba en clusters seguidos, dos de los seis los ocupa hoy GRILLA.TXT.
 archivo_5: En el disquete hubo un archivo _ISTA.TXT de 1.886 bytes. Lo recuperado es igual al original, porque coincide con el hash guardado antes de borrarlo. Es un listado de 40 pistas.
 archivo_6: En el disquete hubo un archivo _ONVENIO.TXT de 1.344 bytes. De su contenido no se recuperó nada: lo que devuelve icat es un pedazo de GRILLA.TXT.
 quien_los_borro: Este disquete no lo dice. La entrada no guarda qué cuenta ni qué persona lo hizo, ni cuándo. Habría que preguntar quién usó el disquete y ver si el equipo de la sala lleva algún registro.
 leyeron_la_lista: No se sabe. La entrada tiene como fecha de acceso el 30 de agosto: puede ser alguien que la leyó, o un programa que recorrió el disquete. No dice cuál de las dos cosas pasó ni si alguien la copió.
 ```
 
-- **«Dos de sus seis clusters»** supone que estaban seguidos. Lo confirma lo que se lee: los cuatro primeros tienen la lista, en orden.
-- **Se puede acotar cuándo se borró `_OCIOS.TXT`:** antes de que `GRILLA.TXT` ocupara los clusters 9 y 10. La última escritura de `GRILLA.TXT` es del 6 de septiembre a las 9:30, si el reloj del equipo estaba bien. De `_ISTA.TXT` no se puede decir lo mismo: nadie ocupó sus clusters.
+- **«Si `_OCIOS.TXT` estaba en clusters seguidos»** es una suposición. Lo que se lee la apoya para los cuatro primeros, que tienen la lista en orden. De los otros dos no hay prueba en la imagen: se ve recién en `armar.py`.
+- **Con esa misma suposición, se puede acotar cuándo se borró `_OCIOS.TXT`:** antes de que `GRILLA.TXT` ocupara los clusters 9 y 10. La última escritura de `GRILLA.TXT` es del 6 de septiembre a las 9:30, si el reloj del equipo estaba bien. De `_ISTA.TXT` no se puede decir lo mismo: nadie ocupó sus clusters.
 - **A Marta** no se le dice «recuperé la lista». Se le dice que hay 55 socios, que el resto falta y que conviene buscar otra copia.
 
 La bitácora de referencia:

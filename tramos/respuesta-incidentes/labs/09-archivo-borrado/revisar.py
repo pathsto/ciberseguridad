@@ -69,7 +69,7 @@ def un_numero(valor):
 
 def lista(valor):
     """5-10, «5 a 10», «9 y 10», «9, 10» o «ninguno». Devuelve un conjunto, o None si no se entiende."""
-    texto = re.sub(r"\b(los|clusters?|del|de|the|from)\b", " ", simple(valor))
+    texto = re.sub(r"\b(el|los|clusters?|del|de|the|from)\b", " ", simple(valor))
     if re.fullmatch(r"\s*(ningun[oa]?|nada|none|no|0|-)\s*", texto):
         return set()
     texto = re.sub(r"\s*(?:-|–|\bal?\b|\bto\b|\bhasta\b)\s*", "-", texto)

@@ -36,7 +36,7 @@ Al borrar cambian las dos primeras. En la entrada, el primer byte pasa a ser `E5
 | 26 y 27 | El primer cluster |
 | 28 a 31 | El tamaño, en bytes |
 
-Los bytes se cuentan desde el 0, y se escriben en **hexadecimal**, que usa los dígitos del 0 al 9 y las letras de la A a la F. Los números de varios bytes van al revés de como los escribimos: **primero el que menos vale**.
+Los bytes se cuentan desde el 0, y se escriben en **hexadecimal**, que usa los dígitos del 0 al 9 y las letras de la A a la F. La A vale 10, la B 11, y así hasta la F, que vale 15. Cada lugar vale 16 veces el de su derecha: 1, 16, 256 y 4.096. Los números de varios bytes van al revés de como los escribimos: **primero el que menos vale**.
 
 ## Un caso resuelto
 
@@ -50,12 +50,12 @@ Los bytes se cuentan desde el 0, y se escriben en **hexadecimal**, que usa los d
 A la izquierda está la posición, en el medio hay 16 bytes por renglón y a la derecha, los que son letras. Berta la lee así:
 
 1. **Byte 0: `e5`.** Está borrada. La primera letra del nombre estaba justo ahí, y se perdió.
-2. **Bytes 1 a 10:** `LANILLA` y `TXT`. Anota `_LANILLA.TXT`. ¿Era una P? Es lo más probable, y la entrada no lo dice.
+2. **Bytes 1 a 10:** `LANILLA` y `TXT`. Anota `_LANILLA.TXT`. ¿Era una P? Es lo más probable, y la entrada no lo dice. En un pendrive, un nombre largo se guarda además en otras entradas, y ahí la primera letra puede seguir estando.
 3. **Bytes 26 y 27: `1400`.** Son los que están en las posiciones 10 y 11 del segundo renglón, contando desde 0. Al darlos vuelta queda `0014`. En decimal, 1 × 16 + 4 = **20**.
-4. **Bytes 28 a 31: `b004 0000`.** Al darlos vuelta queda `000004b0`, que en decimal es **1.200**.
+4. **Bytes 28 a 31: `b004 0000`.** Al darlos vuelta queda `000004b0`. En decimal, 4 × 256 + 11 × 16 + 0 = **1.200**.
 
 ¿Qué puede afirmar Berta? Que en ese disco hubo un archivo `_LANILLA.TXT` de 1.200 bytes que empezaba en el cluster 20. Qué decía, todavía no: falta mirar los datos.
 
 Antes del chequeo, tapá las tablas y decí qué cambia en el disco cuando se borra un archivo, y qué queda igual.
 
-> **Fuente:** qué pasa al borrar y que el sistema puede pisar una parte o todo, del §4.1.3 de la [SP 800-86](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf) del NIST; qué es una unidad de asignación o cluster, del §4.1.2. Dominio público en Estados Unidos. Cambios: traducción y paráfrasis. El lugar de cada byte y el valor `E5`, de [File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table#Directory_entry); las zonas y qué dice la tabla, de [Tabla de asignación de archivos](https://es.wikipedia.org/wiki/Tabla_de_asignaci%C3%B3n_de_archivos). Los dos son de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: recorte, traducción y orden propio. La rotisería y las tres partes en una tabla son propias.
+> **Fuente:** qué pasa al borrar y que el sistema puede pisar una parte o todo, del §4.1.3 de la [SP 800-86](https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-86.pdf) del NIST; qué es una unidad de asignación o cluster, del §4.1.2. Dominio público en Estados Unidos. Cambios: traducción y paráfrasis. El lugar de cada byte, el valor `E5` y los nombres largos, de [File Allocation Table](https://en.wikipedia.org/wiki/File_Allocation_Table#Directory_entry); las zonas y qué dice la tabla, de [Tabla de asignación de archivos](https://es.wikipedia.org/wiki/Tabla_de_asignaci%C3%B3n_de_archivos). Los dos son de Wikipedia, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Cambios: recorte, traducción y orden propio. La rotisería y las tres partes en una tabla son propias.

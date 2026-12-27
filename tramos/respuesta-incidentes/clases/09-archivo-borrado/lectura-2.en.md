@@ -1,5 +1,5 @@
 ---
-original: 838dba070377
+original: 95deca1842d7
 ---
 # Who uses those clusters today (8 min)
 
@@ -9,7 +9,7 @@ The entry says where the file started and how big it was. With that you can pred
 
 1. **How many clusters did it use?** The size divided by the size of the cluster, rounded up. A cluster isn't shared: if there is room left in the last one, it goes unused.
 2. **Which ones were they?** From the first one, one after another. **This is an assumption.** A file can be in separate pieces, and when it was deleted the table that joined them was lost. With nothing else to go on, you assume they were in a row and write down that you assumed it.
-3. **Who uses them today?** You look for the clusters of the files that are still visible. A cluster that belongs to another file today no longer has what was there before.
+3. **Who uses them today?** You look for the clusters of the files that are still visible. In a cluster that belongs to another file today, what was there before has been overwritten. At most, a remnant is left in the room that other file didn't fill.
 
 ## Three results
 
@@ -17,7 +17,7 @@ The entry says where the file started and how big it was. With that you can pred
 | --- | --- |
 | All free | It may be complete |
 | Some in use | At most, a part |
-| All in use | The content is no longer there |
+| All in use | Nothing, except perhaps a remnant in the room left over in a cluster |
 
 **“Free” isn't “intact”.** It means that nobody uses it today. Another file may have used it and been deleted later too. That is why the first line says “may”.
 
@@ -36,7 +36,7 @@ With a file deleted from a FAT disk, `icat` doesn't know which its clusters were
 
 It gives no warning in either case. The first is the more misleading: if there is a cluster in use in the middle, `icat` makes up the size with others further on, which never belonged to that file. What comes out **has the exact size and pieces of something else**.
 
-`istat` doesn't make it clear either. For a deleted file, the sectors it shows are the ones that rule picks today, not a memory of the ones it had.
+`istat` doesn't make it clear either. For a deleted file, the sectors it shows (the fixed pieces of the disk; a cluster has one or more) are the ones that rule picks today, not a memory of the ones it had.
 
 ## To complete
 

@@ -95,7 +95,7 @@ def probar_formas():
     vale = [("entradas", (4, "nombre", v)) for v in ("_OCIOS.TXT", "_ocios.txt", "?OCIOS.TXT", "OCIOS.TXT", "_OCIOS   TXT", "«_OCIOS.TXT»")]
     vale += [("entradas", (4, "tamano", v)) for v in ("2.916", "2,916", "2916 bytes", "0x0b64", "0xB64")] + [("entradas", (4, "primer_cluster", v)) for v in ("cluster 5", "0x05")]
     vale += [("prediccion", (4, "clusters", v)) for v in ("5 a 10", "5, 6, 7, 8, 9 y 10", "del 5 al 10", "5 to 10", "5–10", "5 6 7 8 9 10")]
-    vale += [("prediccion", (4, "ocupados", v)) for v in ("9 y 10", "9,10", "10 y 9", "los clusters 9 y 10")] + [("prediccion", (5, "ocupados", v)) for v in ("ninguno", "Ninguno", "none", "0", "-", "nada")]
+    vale += [("prediccion", (4, "ocupados", v)) for v in ("9 y 10", "9,10", "10 y 9", "los clusters 9 y 10", "el 9 y el 10", "9 y el 10")] + [("prediccion", (5, "ocupados", v)) for v in ("ninguno", "Ninguno", "none", "0", "-", "nada")]
     vale += [("prediccion", (4, "prediccion", v)) for v in ("parcial", "En parte", "en parte, los primeros cuatro", "completo", "nada")]
     vale += [("recuperados", (5, "coincide", v)) for v in ("sí", "Si", "yes", "sí, es igual")] + [("recuperados", (4, "coincide", v)) for v in ("No", "NO", "no, sigue otro archivo")]
     for parte, cambio in vale:
@@ -246,6 +246,10 @@ def local():
     probar_recuperados()
     probar_informe()
     bash("bash check.sh")
+
+    # En el lugar que GRILLA.TXT no llenó no quedó nada del convenio.
+    comprobar("la solución dice que ahí hay ceros", all("xxd -s 24922 -l 166 trabajo/copia.img" in (clase / f"solucion-practica{s}.md").read_text(encoding="utf-8") for s in ("", ".en")))
+    comprobar("el resto del cluster 17 no son ceros", (trabajo / "copia.img").read_bytes()[24922:24922 + 166] == bytes(166) and (24922 + 166) % 512 == 0)
 
     # leer.py muestra los bytes igual que xxd, si está.
     if shutil.which("xxd"):

@@ -1,5 +1,5 @@
 ---
-original: 38ac8cd1315e
+original: 41e9464b5b96
 ---
 # Solution: the studio's floppy disk
 
@@ -94,7 +94,7 @@ This part is done.
 
   What follows is the beginning of entry 5. It reads straight on, and that is the danger.
 - **5** is the same as the original.
-- **6** is 512 bytes, and its entry says 1,344. It is a piece of `GRILLA.TXT` (the programme schedule), from Thursday morning on. There isn't a single letter of the agreement (`CONVENIO`).
+- **6** is 512 bytes, and its entry says 1,344. It is a piece of `GRILLA.TXT` (the programme schedule), from Thursday morning on. There isn't a single letter of the agreement (`CONVENIO`). Nor was a remnant left in the part of its last cluster that `GRILLA.TXT` didn't fill: `xxd -s 24922 -l 166 trabajo/copia.img` shows only zeros.
 - **`istat` for 4** shows sectors 36 to 39, 42 and 43: clusters 5 to 8, 11 and 12. It isn't where the file was. It is what `icat` reads today: it skips 9 and 10, which are in use, and makes up the size with 11 and 12, which belonged to entry 5.
 
 Clusters 5 to 8 have the first 2,048 bytes of the list: 55 whole members and one cut off.
@@ -102,15 +102,15 @@ Clusters 5 to 8 have the first 2,048 bytes of the list: 55 whole members and one
 ## 6. What Marta is told
 
 ```text
-archivo_4: There was a file _OCIOS.TXT of 2,916 bytes on the floppy disk. Part of it was recovered: what can be read goes up to member 055, and 056 is cut off. What follows belongs to another file, and GRILLA.TXT uses two of its six clusters today.
+archivo_4: There was a file _OCIOS.TXT of 2,916 bytes on the floppy disk. Part of it was recovered: what can be read goes up to member 055, and 056 is cut off. What follows belongs to another file. If _OCIOS.TXT was in clusters in a row, GRILLA.TXT uses two of the six today.
 archivo_5: There was a file _ISTA.TXT of 1,886 bytes on the floppy disk. What was recovered is the same as the original, because it matches the hash saved before it was deleted. It is a list of 40 tracks.
 archivo_6: There was a file _ONVENIO.TXT of 1,344 bytes on the floppy disk. Nothing of its content was recovered: what icat returns is a piece of GRILLA.TXT.
 quien_los_borro: This floppy disk doesn't say. The entry doesn't keep which account or which person did it, or when. Someone would have to ask who used the disk and see whether the machine in the studio keeps any log.
 leyeron_la_lista: It isn't known. The entry has 30 August as its access date: it may be someone who read it, or a program that went through the disk. It doesn't say which of the two happened, or whether anyone copied it.
 ```
 
-- **“Two of its six clusters”** assumes they were in a row. What can be read confirms it: the first four have the list, in order.
-- **When `_OCIOS.TXT` was deleted can be narrowed down:** before `GRILLA.TXT` took clusters 9 and 10. `GRILLA.TXT` was last written on 6 September at 9:30, if the machine's clock was right. The same can't be said about `_ISTA.TXT`: nobody took its clusters.
+- **“If `_OCIOS.TXT` was in clusters in a row”** is an assumption. What can be read supports it for the first four, which have the list in order. For the other two there is no proof in the image: you only see it in `armar.py`.
+- **With that same assumption, when `_OCIOS.TXT` was deleted can be narrowed down:** before `GRILLA.TXT` took clusters 9 and 10. `GRILLA.TXT` was last written on 6 September at 9:30, if the machine's clock was right. The same can't be said about `_ISTA.TXT`: nobody took its clusters.
 - **Marta** isn't told “I got the list back”. Marta is told that there are 55 members, that the rest is missing and that it is a good idea to look for another copy.
 
 The reference log:
