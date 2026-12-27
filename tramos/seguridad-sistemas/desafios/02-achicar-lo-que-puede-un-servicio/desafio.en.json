@@ -1,0 +1,10 @@
+{
+  "original": "607a4f94f382",
+  "titulo": "Shrink what a service can do and check that it still works",
+  "objetivos": [
+    "1. Write a unit that is just right: the service does everything in its table and nothing on the list of what it must not be able to do (part 1)",
+    "2. Say who stops each request and make the change that fits whoever stops it (part 2)",
+    "3. Decide whether the fix is running with a fact, not with the highest number (part 3)",
+    "4. Really change the key, with tests that look at both sides (parts 4 and 5)"
+  ]
+}

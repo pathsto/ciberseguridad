@@ -1,8 +1,6 @@
-# Para comparar · Reconstruir quién actuó y decidir qué acceso retirar
+Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
-**Abrilo con tu trabajo terminado.** Trae la solución desde el comienzo, una parte por vez. Compará cada una antes de pasar a la siguiente.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+**Si hiciste la versión esencial,** no cuentan las frases 8 y 9 de la parte 2 ni los caminos c, d, e y f de la 3, con sus cortes y sus pruebas. Cada objetivo queda en «logrado» con lo demás.
 
 ## 1. Qué pasó con la partida 118
 
@@ -89,6 +87,8 @@ Si primero se cierra la sesión 21 y la contraseña queda para más tarde, quien
 
 El pedido con `t-61` se prueba antes de las 14:55, y el ticket de K2, antes de las 19:04. Más tarde fallan porque vencieron, y la prueba no dice nada de tu corte.
 
+También sirve comprobar que la sesión vieja de `tablas` ya no entra.
+
 **El objetivo 3 queda en «logrado»** si:
 
 - los nueve caminos coinciden, con su hora y su porqué;
@@ -129,7 +129,7 @@ def decidir(cabecera, campos, llama, permiso, ahora, retirados):
 
 La tuya puede ser distinta. Lo que importa es que pase estos casos.
 
-**b. 26 casos.** Reemplazá los cinco de `puerta.py` por estos y corré `python3 puerta.py`. Con tu función, todos tienen que decir `bien`:
+**b. 26 casos.** Reemplazá los cinco de `puerta.py` por estos y corré `python3 puerta.py`. Con tu función, todos tienen que decir `bien`. Si no tenés Python, seguí a mano los catorce de la tabla de abajo y los que esperan `True`:
 
 ```python
 caso("el permiso de las 14:30", True)
@@ -178,11 +178,13 @@ El programa de hoy da `REVISAR` en catorce:
 
 **c.** Desde que la puerta ve la lista, rechaza lo que se pida con `t-61`. Sin la lista, serviría hasta las 14:55. Lo que el agente ya escribió queda escrito. Hay que revisar `abril.csv`: P2 es de las 14:20, después de la baja, y se cumplió porque la puerta no se había enterado.
 
-**El objetivo 4 queda en «logrado»** si tu función da `bien` en los 26, si tus ocho casos esperan lo correcto, si seis fallan con el programa de hoy por razones distintas y si contestaste la c.
+**El objetivo 4 queda en «logrado»** si tu función da `bien` en los 26, corridos o seguidos a mano como dice arriba, si tus ocho casos esperan lo correcto, si seis fallan con el programa de hoy por razones distintas y si contestaste la c.
 
 ## Cómo seguir
 
 Si los cuatro están en «logrado», elegí un dato de cada uno, comprobalo y cerrá el desafío. Si uno quedó en «todavía no», corregí esa parte y volvé a comparar.
+
+Si un asistente te dijo otra cosa, pedile el renglón o el caso exacto y comprobalo vos.
 
 Para ver que lo entendiste, contestá sin mirar: ¿qué cambiaría en la tabla de la parte 3 si los tickets duraran una hora? ¿Y si Ismael entrara solo con una clave y su contraseña estuviera bloqueada?
 

@@ -1,8 +1,6 @@
-# Para comparar · Achicar lo que puede un servicio y comprobar que sigue funcionando
+Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
-**Abrilo con tu trabajo terminado.** Trae la solución desde el comienzo, una parte por vez. Compará cada una antes de pasar a la siguiente.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+**Si hiciste la versión esencial,** no cuentan a ni b de la parte 2, ni las pruebas del perfil en la 5. Ahí alcanzan cuatro pruebas: una que anda y una que falla de la unidad, y lo mismo de la clave. Cada objetivo queda en «logrado» con lo demás.
 
 ## 1. La unidad
 
@@ -67,7 +65,7 @@ ExecStart=/usr/bin/python3 /opt/atril/partituras.py
 
 **c. `metronomo`.** Lo arrancó `metronomo.timer`. Un servicio desactivado puede arrancar si se lo pide otra unidad. Se arregla con `sudo systemctl disable --now metronomo.timer metronomo.service`. También sirve `mask` en el servicio, si su archivo no está en `/etc/systemd/system`: ahí `mask` se niega. Para comprobarlo, `metronomo.timer` ya no figura en `systemctl list-timers` y, pasada más de media hora, `is-active` dice `inactive`.
 
-**El objetivo 1 queda en «logrado»** si tu unidad deja hacer todo lo de la tabla y nada de la otra lista, si encontraste la ruta mal escrita y otras tres, y si nombraste el timer.
+**El objetivo 1 queda en «logrado»** si tu unidad deja hacer todo lo de la tabla y nada de la otra lista, si el archivo de la clave lo puede leer solo root, si encontraste la ruta mal escrita y otras tres, y si nombraste el timer.
 
 ## 2. Quién frenó qué
 
@@ -106,7 +104,7 @@ La fila que vale es la de `trixie`.
 
 | Equipo | ¿Corre el arreglo? | El dato | Qué hacés |
 | --- | --- | --- | --- |
-| `atril` | **no** | `u12` es posterior a `u11`, y `maps` dice `(deleted)`: el proceso usa el archivo viejo | Reiniciar `partituras` y volver a mirar |
+| `atril` | **no** | `maps` dice `(deleted)`: el proceso usa el archivo viejo, de la `u10`, que es anterior a `u11`. La `u12` trae el arreglo, pero todavía no corre | Reiniciar `partituras` y volver a mirar |
 | `tablero` | **no** | `u8` es anterior a `u11`. El número se compara como número | Actualizar y reiniciar el servicio |
 | `afinador` | **no se puede saber** | No es el paquete que publicó Debian. El número lo puso quien lo armó | Instalar el de Debian, reiniciar y mirar qué más vino de ahí |
 
@@ -148,6 +146,7 @@ Para las tres primeras de la derecha hace falta un programa que lo intente, corr
 
 **El objetivo 4 queda en «logrado»** si:
 
+- en la 4a nombraste dos lugares o maneras de ver `a1`, y quién, y en la 4b, qué falta;
 - ningún servicio se queda sin clave en tu orden, y `a1` se retira al final;
 - nombraste R7, y qué muestra R6 y qué no;
 - hay cuatro pruebas que andan y cuatro que fallan, ciertas con lo que escribiste, y tocan la unidad, el perfil y la clave;
@@ -156,6 +155,8 @@ Para las tres primeras de la derecha hace falta un programa que lo intente, corr
 ## Cómo seguir
 
 Si los cuatro están en «logrado», elegí un dato de cada uno, comprobalo y cerrá el desafío. Si uno quedó en «todavía no», corregí esa parte y volvé a comparar.
+
+Si un asistente te dijo otra cosa, pedile la línea, la entrada o el renglón que lo decide y seguilo vos en el caso.
 
 Para ver que lo entendiste, contestá sin mirar: ¿qué cambiaría en la unidad si `partituras` tuviera que atender en el puerto 80? ¿Y si `a1` permitiera borrar las afinaciones?
 

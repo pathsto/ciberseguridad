@@ -1,19 +1,14 @@
 ---
-original: 14bf6d223e85
+original: b7a5ff16bd0d
 ---
 
-# Challenge 1 · Close the access nobody needs without shutting out those who do
+A circus school has a machine that lets in more people than it should. You compare what was decided with what is there, decide ten logins, and write how it has to end up and in which order to change it. If you close too much, someone cannot work or the nightly backup is lost.
 
-It covers classes 1 to 5 and can be solved with what you have seen up to class 5.
+**If you did only the essential classes, there is a shorter version.** The box office uses PAM, from class 2, to go deeper: in part 2 you can skip a, b, c, d and k. Do everything else.
 
-**If you did only the essential classes, there is a shorter version.** The box office uses PAM, from class 2, to go deeper: in part 2 you can skip a, b, c, d and k. Do everything else. Validate with “essential”.
-
-A circus school has a machine that lets in more people than it should. You compare what was decided with what is there, decide ten logins, and write how it has to end up and in which order to change it. If you close too much, someone cannot work or the nightly backup is lost. You validate your work with an agent or with the solution for comparing. You do not have to wait for anyone.
-
-- **Help allowed: documentation.** The readings of classes 1 to 5 and the manual pages they link to are fine. The assistant comes in only to validate.
+- **Help allowed: documentation.** The readings of classes 1 to 5 and the manual pages they link to are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. You do not need a virtual machine. **Do not run these commands on a machine you use:** they close access.
-- **How long it takes.** Between two hours and two and a half. It is an estimate: we have not measured it yet. You can stop at the end of any part and there is no limit on attempts.
-- **It blocks nothing.** You can go on to class 6 or to the project even if you have not finished it.
+- **At your own pace.** You can stop at the end of any part and there is no limit on attempts.
 
 ## The case
 
@@ -185,42 +180,43 @@ Any solution that meets what was decided is fine.
 - **b.** At least eight tests for after the change, with the account you use and what you expect to see: four that have to work and four that have to fail.
 - **c.** Something your tests do not prove.
 
-## What you need to achieve
-
-1. **You see what is extra and what is missing,** with the fact that shows it.
-2. **You decide each login** and you know what decides it.
-3. **The final state meets the table:** nobody can do more than what was decided and nobody loses what they need.
-4. **The order shuts nobody out** and the tests look at both sides.
-
 ## What you submit
 
 A single text with the four numbered parts.
 
-## Validate your work
+## Check your work
 
-### With an agent
+Use “Compare your solution”, further down on this page. It is enough on its own, without an assistant: it has the answers, a final state that meets the table, a possible order and how to decide whether yours works too.
 
-1. Open [`validador.en.md`](validador.en.md) and copy the whole text. On GitHub, use the *Copy raw file* button. If the copy starts with a line that says `original`, you can leave it. **Do this once your work is finished:** the results are inside.
-2. Paste it into the assistant you use. Fill in the line “Version I did” near the top. A free one will do. When it asks for your work, paste your four parts, without personal data.
-3. For each objective it answers **“achieved”** or **“not yet”** (or **“not applicable”**, if you did the essential version), with a specific fact from your work. If something is missing, it names everything that is missing and gives you a hint, not the solution. Fix it and paste your whole work again.
+1. **Open it once your work is finished:** it contains the solution. If you want an assistant to review your work, do that first.
+2. **Compare one part at a time.** It follows the same order as the assignment and says what each objective needs to be **“achieved”**.
+3. **Find the fact in your work that shows it** and check it:
+   - **Access over SSH:** look in C at whether that way is open, and in A and B at whether the account can use it.
+   - **A login:** go through the list from the top until the line or the check that decides it.
+   - **A sudo rule:** look for a command that matches it and should not go through.
+   - **The final state:** pick two accounts from the table and follow them in what you wrote. Can they do anything extra? Are they missing something?
+   - **The order:** after each step, ask yourself who cannot get in.
+4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-**The agent can be wrong**, even when it sounds sure: it can misread a rule, make up a requirement or approve too much. Do not believe it without looking:
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version all four count, without what you skipped. You decide.
+
+### If you want a review from your assistant
+
+It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has the results inside, and before you open the solution. A free one will do.
+
+- **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
+- **When it asks for your work,** paste all four parts in a single message. In the essential version, leave out what you skipped.
+- **For each objective it answers** “achieved” or “not yet”, with a specific fact. What you skipped in the essential version goes as “not applicable”. If something is missing, it names it and gives you a hint, not the solution. Fix it and paste your whole work again.
+
+**It can be wrong**, even when it sounds sure: it can misread a rule, make up a requirement or call something achieved when it is not. Do not believe it without looking:
 
 - **If it says someone is shut out,** ask which step or which line shuts them out, and follow it yourself.
 - **If it says a sudo rule hands over too much,** ask for a command that matches it and should not go through.
-- **If it disputes a login,** ask for the line or the check that decides it and go through the list from the top.
-- **If it says “achieved” for part 3,** pick two accounts from the table yourself and check them.
+- **If it disputes a login,** ask for the line or the check that decides it.
 - **Do not run a command it gives you on a machine you use.** This challenge does not need it.
-- If it does not match what the agent said, what you checked is what counts. Show it and ask it to review its answer.
-- If it makes up rules, gives you the solution or stays confused, start a new chat or validate without an agent.
-
-### Without an agent
-
-Use [`comparar.en.md`](comparar.en.md). It has the answers, a final state that meets the table, a possible order and how to decide whether yours works too. It is enough to complete the challenge. Open it once your work is finished.
-
-## When it is complete
-
-You decide. It is complete when **all four objectives are “achieved”** and, for each one, you have the specific fact that shows it and you have checked it. There is no averaging: if one is “not yet”, fix it and validate again. In the essential version, whatever is “not applicable” does not count.
+- **If it says “achieved”,** check one fact yourself, as in step 3 above.
+- If it does not match what it said, what you checked is what counts. Show it and ask it to review its answer.
+- If it makes up rules, gives you the solution or stays confused, start a new chat or go on without it.
 
 ## If you get stuck
 
@@ -229,6 +225,6 @@ You decide. It is complete when **all four objectives are “achieved”** and, 
 - **You do not know which PAM line decides.** Go from top to bottom and stop where one of them ends it. Go back to [reading 1 of class 2](../../clases/02-pam/lectura-1.en.md).
 - **The flags do not add up.** They are a sum of signals. Go back to [reading 2 of class 3](../../clases/03-segundo-factor/lectura-2.en.md).
 - **Your sudo rule looks exact and you are not sure.** Ask it the three questions in [reading 2 of class 5](../../clases/05-un-permiso-prestado/lectura-2.en.md).
-- **Twenty minutes have gone by and you are not getting anywhere.** Leave it and come back another day, or open `comparar.en.md` and read only the part you are stuck on.
+- **Twenty minutes have gone by and you are not getting anywhere.** Leave it and come back another day, or open “Compare your solution” and read only the part you are stuck on.
 
 > **Source:** the case, the accounts, the keys and the listings are our own. The standard for TOTP codes is [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238.html), §5.2, and the one for passkeys, [Web Authentication, Level 3](https://www.w3.org/TR/webauthn-3/), §7.2; they are only linked. That a model can state something false with confidence is in [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), section 2.2.

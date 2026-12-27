@@ -1,12 +1,10 @@
 ---
-original: 1f49ebb9bfcc
+original: 0c2596ca1075
 ---
 
-# For comparison · Reconstruct who acted and decide which access to withdraw
+It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
-**Open it once your work is finished.** It has the solution from the start, one part at a time. Compare each one before moving on to the next.
-
-It lets you validate your work without an agent. It also lets you review what one answered.
+**If you did the essential version,** statements 8 and 9 in part 2 do not count, nor do ways in c, d, e and f in part 3, with their cuts and their tests. Each objective is “achieved” with the rest.
 
 ## 1. What happened with game 118
 
@@ -93,6 +91,8 @@ If session 21 is closed first and the password is left for later, whoever knows 
 
 The request with `t-61` is tested before 14:55, and the ticket in K2, before 19:04. Later on they fail because they expired, and the test says nothing about your cut.
 
+Checking that the old `tablas` session no longer gets in works too.
+
 **Objective 3 is “achieved”** if:
 
 - the nine ways in match, with their time and their why;
@@ -133,7 +133,7 @@ def decide(header, claims, caller, permission, now, withdrawn):
 
 Yours can be different. What matters is that it passes these cases.
 
-**b. 26 cases.** Replace the five in `gate.py` with these and run `python3 gate.py`. With your function, they all have to say `ok`:
+**b. 26 cases.** Replace the five in `gate.py` with these and run `python3 gate.py`. With your function, they all have to say `ok`. If you do not have Python, follow by hand the fourteen in the table below and the ones that expect `True`:
 
 ```python
 case("the 14:30 permit", True)
@@ -182,11 +182,13 @@ Today's program gives `CHECK` on fourteen:
 
 **c.** From the moment the gate sees the list, it rejects whatever is requested with `t-61`. Without the list, it would work until 14:55. What the agent already wrote stays written. `abril.csv` has to be reviewed: P2 is from 14:20, after the departure, and it was carried out because the gate had not found out.
 
-**Objective 4 is “achieved”** if your function gives `ok` on all 26, if your eight cases expect the right thing, if six fail with today's program for different reasons and if you answered c.
+**Objective 4 is “achieved”** if your function gives `ok` on all 26, run or followed by hand as described above, if your eight cases expect the right thing, if six fail with today's program for different reasons and if you answered c.
 
 ## What to do next
 
 If all four are “achieved”, pick one fact from each, check it and close the challenge. If one is “not yet”, fix that part and compare again.
+
+If an assistant told you something else, ask it for the exact line or case and check it yourself.
 
 To see whether you understood it, answer without looking: what would change in the table in part 3 if tickets lasted one hour? And if Ismael got in only with a key and the password were locked?
 

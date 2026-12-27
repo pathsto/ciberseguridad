@@ -1,15 +1,10 @@
-# Desafío 3 · Reconstruir quién actuó y decidir qué acceso retirar
+En una liga de ajedrez cambió el resultado de una partida, y el mismo día alguien dejó de trabajar ahí. Reconstruís qué pasó, decidís qué está probado, encontrás qué accesos quedaron abiertos y corregís el programa que acepta los permisos de un agente.
 
-Cubre las clases 11 a 14 y se resuelve con lo visto hasta la 14.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Kerberos usa la clase 12, para profundizar: podés saltear las frases 8 y 9 de la parte 2 y las entradas c, d, e y f de la 3. Hacé todo lo demás.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Kerberos usa la clase 12, para profundizar: podés saltear las frases 8 y 9 de la parte 2 y las entradas c, d, e y f de la 3. Hacé todo lo demás. Validá con «esencial».
-
-En una liga de ajedrez cambió el resultado de una partida, y el mismo día alguien dejó de trabajar ahí. Reconstruís qué pasó, decidís qué está probado, encontrás qué accesos quedaron abiertos y corregís el programa que acepta los permisos de un agente. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: documentación.** Valen las lecturas de las clases 11 a 14 y las páginas que enlazan. El asistente entra recién para validar.
+- **Ayuda permitida: documentación.** Valen las lecturas de las clases 11 a 14 y las páginas que enlazan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** Las partes 1 a 3, en papel o en un archivo de texto. La 4 usa Python 3.9 o posterior, sin instalar nada más. Si no lo tenés, podés escribir la función y seguir los casos a mano.
-- **Cuánto lleva.** Alrededor de tres horas. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase siguiente o con el proyecto aunque no lo hayas terminado.
+- **A tu ritmo.** Podés cortar al terminar cualquier parte y no hay límite de intentos.
 
 ## El caso
 
@@ -212,41 +207,40 @@ Si falta un campo que necesita, rechaza y no se corta. Los campos que están tra
 - **b.** Agregá por lo menos ocho casos: seis que el programa de hoy decide mal o donde se corta, cada uno por una razón distinta, y dos que tienen que dar `True`. Corré los trece y pegá la salida. Si los seguiste a mano, decilo.
 - **c.** ¿Qué cambia en la puerta retirar `t-61` a las 14:31? ¿Qué pasa con lo que `agente-fixture` ya escribió?
 
-## Qué tenés que lograr
-
-1. **Reconstruís el cambio** sin confundir la cuenta, la sesión y la persona.
-2. **Separás lo probado** de lo refutado y de lo que no alcanza, con el renglón que lo decide.
-3. **Retirás lo que quedó abierto,** en un orden que sirve y sin cortar a quien sigue trabajando.
-4. **La puerta cumple las siete reglas** y tus casos lo muestran.
-
 ## Qué entregás
 
 Un solo texto con las cuatro partes numeradas, con la función y la salida de los casos.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae las respuestas, una función que cumple, 26 casos para correr con la tuya y cómo decidir si lo tuyo también sirve.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Va en el mismo orden que la consigna y dice qué hace falta para que cada objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **Una afirmación:** leé el renglón y fijate si dice eso o si lo estás suponiendo.
+   - **Un acceso:** preguntate quién decide en ese momento y si mira el dato que cambió.
+   - **Tu función:** corré los casos, o seguilos a mano si no tenés Python. Después cambiá una regla a propósito y mirá si tus casos lo notan.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede acusar a alguien sin prueba, inventar una regla o decir que corrió un programa que no corrió. No le creas sin mirar:
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan los cuatro, sin lo que salteaste. Lo decidís vos.
+
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae los resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
+
+- **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
+- **Cuando te pida el trabajo,** pegá las cuatro partes, con la función y la salida de los casos, en un solo mensaje. En la esencial van sin lo que salteaste.
+- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto. Lo que salteaste en la esencial va como «no corresponde». Si falta algo, te lo nombra y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede acusar a alguien sin prueba, inventar una regla o decir que corrió un programa que no corrió. No le creas sin mirar:
 
 - **Si dice que algo está probado,** pedile el renglón y leé si dice eso o si lo está suponiendo.
 - **Si dice que un acceso ya no sirve,** preguntale quién decide en ese momento y si mira el dato que cambió.
 - **Si dice que tu función falla,** pedile el caso exacto, agregalo con `caso(…)` y correlo vos.
-- **Si dice «logrado» en la parte 4,** cambiá una regla de tu función a propósito y mirá si tus casos lo notan.
+- **Si dice «logrado»,** comprobá vos un dato, como en el paso 3 de arriba.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
-
-### Sin un agente
-
-Usá [`comparar.md`](comparar.md). Trae las respuestas, una función que cumple, 26 casos para correr con la tuya y cómo decidir si lo tuyo también sirve. Alcanza para cerrar el desafío. Abrilo cuando tengas tu trabajo terminado.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
 ## Si te trabás
 
@@ -256,6 +250,6 @@ Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «lograd
 - **No entendés qué comprueba un campo.** Volvé a la [lectura 2 de la clase 13](../../clases/13-entrar-con-otra-cuenta/lectura-2.md).
 - **No sabés quién puede usar el permiso.** Volvé a la [lectura 2 de la clase 14](../../clases/14-servicio-y-agente/lectura-2.md).
 - **Python marca un error al empezar.** Leé la última línea: dice qué y en qué renglón. Suele ser un paréntesis o la sangría.
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la parte en la que te trabaste.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte en la que te trabaste.
 
 > **Fuente:** el caso, los registros y el programa son propios; los registros imitan el formato de los de verdad y están recortados. `act` y el permiso prestado, del [RFC 8693](https://www.rfc-editor.org/rfc/rfc8693.html), §4.1, y el tipo `at+jwt`, del [RFC 9068](https://www.rfc-editor.org/rfc/rfc9068.html), §2.1; en inglés, y solo se enlazan. Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2, en inglés.

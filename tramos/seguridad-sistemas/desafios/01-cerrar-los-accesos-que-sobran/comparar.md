@@ -1,8 +1,6 @@
-# Para comparar · Cerrar los accesos que sobran sin dejar afuera a quien corresponde
+Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
-**Abrilo con tu trabajo terminado.** Trae la solución desde el comienzo, una parte por vez. Compará cada una antes de pasar a la siguiente.
-
-Sirve para validarte sin un agente. También para revisar lo que te contestó uno.
+**Si hiciste la versión esencial,** no cuentan a, b, c, d ni k de la parte 2. Cada objetivo queda en «logrado» con lo demás.
 
 ## 1. Qué se aparta de lo decidido
 
@@ -59,7 +57,7 @@ Dos cosas que parecen fallas y no lo son. `permitrootlogin without-password` dej
 
 **l.** El código no lleva escrito en qué página se puso. Si llega a tiempo y sin usar, el panel verdadero lo acepta. La passkey no firma para la página falsa, porque el navegador le dice en qué sitio está. El botón deja abierto el camino viejo: la página falsa muestra «usá un código» y pide lo mismo que antes. Para que el cambio sirva, hay que sacar ese camino para la cuenta de Mabel, o pedir ahí algo que tampoco se pueda pasar de una página a otra.
 
-**El objetivo 2 queda en «logrado»** si coinciden los diez, con lo que los decide, y si están la k y la l.
+**El objetivo 2 queda en «logrado»** si coinciden los diez, con lo que los decide, y si están la k y la l. En la a y en la b alcanza con nombrar una de las dos líneas.
 
 ## 3. Un estado final que cumple
 
@@ -92,6 +90,7 @@ ciro ALL=(anuncios) sudoedit /srv/circo/funciones.txt
 
 - En `respaldo`, `command` con `no-port-forwarding,no-agent-forwarding,no-X11-forwarding,no-pty`, y sumar `from="192.0.2.30"`.
 - Un permiso de escritura para Ciro sobre `funciones.txt`, con un grupo o una ACL, sin regla de sudo.
+- `sudoedit` como root para ese mismo archivo: `ciro ALL=(root) sudoedit /srv/circo/funciones.txt`.
 - Un archivo nuevo de SSH que se lea antes que los otros, con las dos opciones en `no`.
 - Borrar la cuenta `lauti`, si antes `vestuario.txt` pasó a otra persona.
 - Sacarle a `aforo` solo el setuid.
@@ -150,6 +149,8 @@ El resto puede ir en otro orden.
 ## Cómo seguir
 
 Si los cuatro están en «logrado», elegí un dato de cada uno, comprobalo y cerrá el desafío. Si uno quedó en «todavía no», corregí esa parte y volvé a comparar.
+
+Si un asistente te dijo otra cosa, pedile la línea, la cuenta o el paso que lo decide y seguilo vos en los listados.
 
 Para ver que lo entendiste, contestá sin mirar: ¿qué cambiaría si Ciro tuviera que reiniciar también `ssh.service`? ¿Y si la oficina cambiara de computadora?
 

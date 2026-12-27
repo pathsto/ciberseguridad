@@ -1,15 +1,10 @@
-# Desafío 1 · Cerrar los accesos que sobran sin dejar afuera a quien corresponde
+Una escuela de circo tiene un equipo al que entra más gente de la que debería. Comparás lo decidido con lo que hay, decidís diez ingresos, escribís cómo tiene que quedar y en qué orden se cambia. Si cerrás de más, alguien se queda sin trabajar o se pierde la copia de la noche.
 
-Cubre las clases 1 a 5 y se resuelve con lo visto hasta la 5.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La boletería usa PAM, de la clase 2, para profundizar: en la parte 2 podés saltear a, b, c, d y k. Hacé todo lo demás.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La boletería usa PAM, de la clase 2, para profundizar: en la parte 2 podés saltear a, b, c, d y k. Hacé todo lo demás. Validá con «esencial».
-
-Una escuela de circo tiene un equipo al que entra más gente de la que debería. Comparás lo decidido con lo que hay, decidís diez ingresos, escribís cómo tiene que quedar y en qué orden se cambia. Si cerrás de más, alguien se queda sin trabajar o se pierde la copia de la noche. Validás tu trabajo con un agente o con la solución para comparar. No hace falta esperar a nadie.
-
-- **Ayuda permitida: documentación.** Valen las lecturas de las clases 1 a 5 y las páginas de manual que enlazan. El asistente entra recién para validar.
+- **Ayuda permitida: documentación.** Valen las lecturas de las clases 1 a 5 y las páginas de manual que enlazan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. No necesitás una máquina virtual. **No corras estos comandos en un equipo que uses:** cierran accesos.
-- **Cuánto lleva.** Entre dos horas y dos horas y media. Es una estimación: todavía no la medimos. Podés cortar al terminar cualquier parte y no hay límite de intentos.
-- **No bloquea nada.** Podés seguir con la clase 6 o con el proyecto aunque no lo hayas terminado.
+- **A tu ritmo.** Podés cortar al terminar cualquier parte y no hay límite de intentos.
 
 ## El caso
 
@@ -181,42 +176,43 @@ Vale cualquier solución que cumpla lo decidido.
 - **b.** Por lo menos ocho pruebas para después del cambio, con la cuenta que usás y qué esperás ver: cuatro que tienen que andar y cuatro que tienen que fallar.
 - **c.** Algo que tus pruebas no demuestran.
 
-## Qué tenés que lograr
-
-1. **Ves lo que sobra y lo que falta,** con el dato que lo muestra.
-2. **Decidís cada ingreso** y sabés qué lo decide.
-3. **El estado final cumple la tabla:** nadie puede más de lo decidido y nadie pierde lo que necesita.
-4. **El orden no deja afuera a nadie** y las pruebas miran los dos lados.
-
 ## Qué entregás
 
 Un solo texto con las cuatro partes numeradas.
 
-## Validá tu trabajo
+## Comprobá tu trabajo
 
-### Con un agente
+Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin asistente: trae las respuestas, un estado final que cumple, un orden posible y cómo decidir si el tuyo también sirve.
 
-1. Abrí [`validador.md`](validador.md) y copiá el texto entero. En GitHub, usá el botón *Copy raw file*. **Hacelo cuando tengas tu trabajo terminado:** adentro están los resultados.
-2. Pegalo en el asistente que uses. Completá al comienzo la línea «Versión que hice». Sirve uno gratuito. Cuando te pida el trabajo, pegá tus cuatro partes, sin datos personales.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o **«no corresponde»**, si hiciste la esencial), con un dato concreto de tu trabajo. Si falta algo, te nombra todo lo que falta y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+1. **Abrila cuando tengas tu trabajo terminado:** contiene la solución. Si querés que un asistente lo revise, hacelo antes.
+2. **Compará una parte por vez.** Va en el mismo orden que la consigna y dice qué hace falta para que cada objetivo quede en **«logrado»**.
+3. **Buscá en tu trabajo el dato que lo muestra** y comprobalo:
+   - **Un acceso por SSH:** mirá en C si ese camino está abierto y en A y B si la cuenta lo puede usar.
+   - **Un ingreso:** recorré la lista desde arriba hasta la línea o el control que lo decide.
+   - **Una regla de sudo:** buscá un comando que coincida con ella y que no debería pasar.
+   - **El estado final:** elegí dos cuentas de la tabla y seguilas en lo que escribiste. ¿Pueden algo de más? ¿Les falta algo?
+   - **El orden:** después de cada paso, preguntate quién no puede entrar.
+4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-**El agente puede equivocarse**, también cuando suena seguro: puede leer mal una regla, inventar un requisito o aprobar de más. No le creas sin mirar:
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan los cuatro, sin lo que salteaste. Lo decidís vos.
+
+### Si querés una revisión de tu asistente
+
+Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae los resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
+
+- **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje. En la esencial van sin lo que salteaste.
+- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto. Lo que salteaste en la esencial va como «no corresponde». Si falta algo, te lo nombra y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+
+**Puede equivocarse**, también cuando suena seguro: puede leer mal una regla, inventar un requisito o dar por logrado algo que no lo está. No le creas sin mirar:
 
 - **Si dice que alguien queda afuera,** pedile qué paso o qué línea lo deja afuera, y seguilo vos.
 - **Si dice que una regla de sudo entrega de más,** pedile un comando que coincida con ella y que no debería pasar.
-- **Si discute un ingreso,** pedile la línea o el control que lo decide y recorré la lista desde arriba.
-- **Si dice «logrado» en la parte 3,** elegí vos dos cuentas de la tabla y comprobalas.
+- **Si discute un ingreso,** pedile la línea o el control que lo decide.
 - **No corras un comando que te dé en un equipo que uses.** Este desafío no lo necesita.
+- **Si dice «logrado»,** comprobá vos un dato, como en el paso 3 de arriba.
 - Si no coincide con lo que dijo, vale lo que comprobaste. Mostráselo y pedile que revise.
-- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o validate sin agente.
-
-### Sin un agente
-
-Usá [`comparar.md`](comparar.md). Trae las respuestas, un estado final que cumple, un orden posible y cómo decidir si el tuyo también sirve. Alcanza para cerrar el desafío. Abrilo cuando tengas tu trabajo terminado.
-
-## Cuándo está cumplido
-
-Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, el dato concreto que lo muestra y que comprobaste. No se promedia: si uno queda en «todavía no», corregí y volvé a validar. En la versión esencial, lo que quedó como «no corresponde» no cuenta.
+- Si inventa reglas, te da la solución o sigue confundido, empezá un chat nuevo o seguí sin él.
 
 ## Si te trabás
 
@@ -225,6 +221,6 @@ Lo decidís vos. Está cumplido cuando **los cuatro objetivos quedan en «lograd
 - **No sabés qué línea de PAM decide.** Recorré de arriba hacia abajo y frená donde una corta. Volvé a la [lectura 1 de la clase 2](../../clases/02-pam/lectura-1.md).
 - **No te cierran las banderas.** Es una suma de avisos. Volvé a la [lectura 2 de la clase 3](../../clases/03-segundo-factor/lectura-2.md).
 - **Tu regla de sudo te parece exacta y no estás seguro.** Hacele las tres preguntas de la [lectura 2 de la clase 5](../../clases/05-un-permiso-prestado/lectura-2.md).
-- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí `comparar.md` y leé solo la parte en la que te trabaste.
+- **Pasaron veinte minutos y no avanzás.** Dejalo y volvé otro día, o abrí «Compará tu solución» y leé solo la parte en la que te trabaste.
 
 > **Fuente:** el caso, las cuentas, las claves y los listados son propios. La norma de los códigos TOTP es el [RFC 6238](https://www.rfc-editor.org/rfc/rfc6238.html), §5.2, y la de las passkeys, [Web Authentication, nivel 3](https://www.w3.org/TR/webauthn-3/), §7.2; las dos en inglés, y solo se enlazan. Que un modelo puede presentar con seguridad algo falso está en [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1), sección 2.2, en inglés.
