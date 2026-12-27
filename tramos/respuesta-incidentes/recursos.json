@@ -194,7 +194,7 @@
       "url": "https://manpages.debian.org/trixie/mount/mount.8.en.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 2 y 4. Leído: las opciones relatime y strictatime, y -r, --read-only. Dice cuándo una lectura cambia la fecha de acceso, y avisa que ext3 y ext4 pueden escribir aunque se monten en solo lectura, y cómo evitarlo. Solo enlace.",
+      "por_que": "Clases 2, 4 y 5. Leído: las opciones relatime y strictatime, y -r, --read-only. Dice cuándo una lectura cambia la fecha de acceso, y avisa que ext3 y ext4 pueden escribir aunque se monten en solo lectura, y cómo evitarlo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -261,6 +261,61 @@
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
       "por_que": "Clases 4 y 5, y el proyecto. Leído: la opción -d, que arma una imagen ext4 desde una carpeta. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "debugfs-man",
+      "titulo": "debugfs(8)",
+      "autor": "e2fsprogs",
+      "url": "https://manpages.debian.org/trixie/e2fsprogs/debugfs.8.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5 y el proyecto. Leído: las opciones -w, -R y -f, y set_inode_field. Permite cambiar un dato de un archivo adentro de una imagen, también la fecha de metadatos, que touch no puede atrasar. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "touch-man",
+      "titulo": "touch(1)",
+      "autor": "GNU coreutils",
+      "url": "https://manpages.debian.org/trixie/coreutils/touch.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído completo. Pone a mano las fechas de acceso y de contenido de un archivo, y solo esas. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "bash-man",
+      "titulo": "bash(1)",
+      "autor": "GNU Bash",
+      "url": "https://manpages.debian.org/trixie/bash/bash.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: la parte del historial y las variables HISTFILE y HISTTIMEFORMAT. Dice cuándo se escribe el historial y que sin esa variable no guarda la hora. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dpkg-man",
+      "titulo": "dpkg(1)",
+      "autor": "dpkg",
+      "url": "https://manpages.debian.org/trixie/dpkg/dpkg.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: la opción --log, con la forma de cada renglón del registro. No dice en qué huso están las horas. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "dpkg-codigo",
+      "titulo": "lib/dpkg/log.c, dpkg 1.22.21",
+      "autor": "dpkg",
+      "url": "https://github.com/guillemj/dpkg/blob/1.22.21/lib/dpkg/log.c",
+      "licencia": "GPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 5. Leído: log_message, que escribe la hora local del equipo en cada renglón de dpkg.log. Es la versión de Debian 13. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -381,7 +436,7 @@
       "url": "https://learn.microsoft.com/en-us/entra/identity/users/users-revoke-access",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Clase 6, para profundizar. Leído: «Access tokens and refresh tokens» y «Session tokens». Muestra en un sistema real que cortar la cuenta no corta al instante cada sesión. No hace falta tener una cuenta.",
+      "por_que": "Clase 6. Leído: «Access tokens and refresh tokens» y «Session tokens». Muestra en un sistema real que cortar la cuenta no corta al instante cada sesión. No hace falta tener una cuenta.",
       "tipo": "documento",
       "revisado": null
     },

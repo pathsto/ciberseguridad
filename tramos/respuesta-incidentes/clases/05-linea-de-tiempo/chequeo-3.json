@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En la imagen de un club, 900 archivos cambiaron a las 4:10Z. Hay que elegir diez renglones para la directora. ¿Qué hacés primero con esos 900?",
+      "tipo": "opcion",
+      "opciones": [
+        "Buscar ese minuto en el registro de paquetes, para ver si algo los explica",
+        "Ponerlos en primer lugar: tanto cambio junto es la señal más clara",
+        "Sacarlos, para que no tapen lo demás: un cambio tan grande siempre es una actualización"
+      ],
+      "correcta": 0,
+      "explicacion": "Buscar qué los explica. Si el registro de paquetes nombra una actualización en ese minuto, un renglón resume los 900. Si no aparece, siguen sin explicación y hay que mirar más. Las otras dos opciones deciden por la cantidad, una para cada lado."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En una rotisería hubo una sesión de la cuenta `caja` de 22:00Z a 22:40Z, desde una dirección que nadie reconoce. Un archivo del que `caja` es dueña se creó a las 22:15Z. ¿Qué va en «se deduce»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo creó quien entró, porque la dueña del archivo es `caja` y la hora cae en la sesión",
+        "Nada, porque una fecha nunca dice quién",
+        "Pudo crearlo quien entró: la sesión estaba abierta y la dueña coincide"
+      ],
+      "correcta": 2,
+      "explicacion": "«Pudo». Las dos fuentes apuntan para el mismo lado, y vale la pena escribirlo. No es seguro: una tarea programada, u otra persona con la misma cuenta, también dejan un archivo de `caja`. No escribir nada pierde una deducción útil. Está bien si dice en qué se apoya."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. La dueña de una óptica pregunta si se llevaron la lista de clientes. En la imagen, el archivo está. Ningún registro de ese disco anota lo que sale por la red. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no: en la imagen no hay rastros de que haya salido",
+        "Que con este disco no se sabe, y qué registro podría decirlo",
+        "Que sí, porque quien entra a un equipo se lleva lo que encuentra"
+      ],
+      "correcta": 1,
+      "explicacion": "Que no se sabe, y dónde buscar: por ejemplo, el registro del equipo que reparte internet. No encontrar rastros solo dice algo si la fuente los hubiera guardado, y esta no los guarda. La primera opción tranquiliza sin motivo. La última supone una intención que nadie vio."
+    }
+  ]
+}

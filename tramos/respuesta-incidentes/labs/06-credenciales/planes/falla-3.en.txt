@@ -1,0 +1,16 @@
+# First revoke everything that can be revoked, and then set up the new ones.
+from: notebook-ivan
+revoke token-servicio
+revoke token-agente
+revoke ssh-ivan
+change contrasena-lucia
+close sesion-lucia
+revoke clave-copias
+create ssh-ivan
+deliver ssh-ivan
+create clave-copias
+deliver clave-copias
+create token-servicio
+deliver token-servicio
+create token-agente
+deliver token-agente

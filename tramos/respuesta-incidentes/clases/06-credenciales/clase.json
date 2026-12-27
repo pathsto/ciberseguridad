@@ -1,0 +1,141 @@
+{
+  "id": "respuesta-incidentes/06",
+  "titulo": "Credenciales comprometidas: qué cambiar y en qué orden",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Abrir una terminal, entrar en una carpeta y correr un programa de Python que ya está escrito.",
+    "Saber qué es una cuenta, una contraseña y una clave de SSH, y que en un Linux cada cuenta puede leer algunas cosas y otras no.",
+    "No hace falta haber hecho otra clase de este tramo. Qué es aislar un equipo y cómo se escribe una bitácora está explicado acá."
+  ],
+  "entender": [
+    "Por qué se cambia una credencial que se pudo leer, aunque nadie haya visto que se usara.",
+    "Cómo una credencial lleva a otras, y por qué eso decide el orden de los cambios.",
+    "Por qué una contraseña nueva o un archivo borrado pueden dejar la puerta abierta."
+  ],
+  "construir": {
+    "que": "El recorrido de doce credenciales desde un equipo comprometido, un plan para cambiar las expuestas, su bitácora y un informe con los minutos que paró cada servicio.",
+    "comprobar": "Un simulador corre tu plan mientras quien entró actúa entre un paso y otro. Al final, ninguna de las expuestas le abre nada, las demás siguen iguales y quienes las usan trabajan con las nuevas. Mové un solo paso y tenés que poder decir, antes de correrlo, qué queda abierto."
+  },
+  "objetivos": [
+    "Identificar todas las credenciales que alcanza quien entró a un equipo, y por qué camino.",
+    "Ordenar los cambios para que ninguna credencial nueva quede al alcance de quien entró.",
+    "Decidir si conviene crear la nueva antes de anular la vieja, según si el daño sigue.",
+    "Comprobar que las viejas no abren nada, que las nuevas funcionan y que lo demás no cambió.",
+    "Explicar por qué borrar una clave de un archivo o cambiar una contraseña puede no alcanzar."
+  ],
+  "minutos": 285,
+  "bibliografia": [
+    {
+      "ref": "github-secreto",
+      "grupo": "base",
+      "para_que": "En inglés, la introducción y los pasos 1 a 5. Por qué borrar no alcanza, y cuándo se crea el secreto nuevo antes de anular el viejo. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "guardia-seguridad",
+      "grupo": "base",
+      "para_que": "En inglés, «Compromised Data» y «Assess Risk». Lo que estaba guardado en el equipo se da por comprometido. También la parte 1."
+    },
+    {
+      "ref": "entra-retirar",
+      "grupo": "base",
+      "para_que": "En inglés, «Session tokens». Un sistema real donde cambiar la cuenta no corta cada sesión abierta."
+    },
+    {
+      "ref": "google-recuperar",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «Credential and Secret Rotation». Por qué conviene escribir el orden de los cambios, y por qué se cambia lo que quizás no se pueda probar que alguien leyó."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Las claves de la inmobiliaria (8 min)",
+      "texto": "Caso ficticio. En una inmobiliaria, alguien entró a la computadora de Vera. Ahí estaban la contraseña de su correo, con el correo abierto; la clave con la que un programa publica los alquileres en la página, todo el día, y la clave para entrar a un servidor. En ese servidor hay guardada otra clave, la de los pagos. Nadie vio nada raro. ¿Qué cambiarías, en qué orden y desde qué computadora? ¿Qué puede quedar abierto igual? ¿Qué puede dejar de funcionar? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Hasta dónde llega (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Cuáles están expuestas? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Cambiar sin cortar (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué quedó abierto? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "En qué orden (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué va antes? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Doce credenciales (170 min)",
+      "archivo": "practica.md",
+      "lab": "labs/06-credenciales",
+      "verifica": "labs/06-credenciales/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El resumen para Marta (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá el paso que la sostiene. Si dice que algo pasó gracias a otra cosa, preguntate qué cambiaría si esa otra cosa no estuviera."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

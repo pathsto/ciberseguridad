@@ -1,0 +1,13 @@
+credential,type,used_by,what_it_opens,readable_from,note
+ssh-ivan,SSH key,Iván,servidor/ivan,edicion notebook-ivan,The account ivan can't use sudo on servidor
+contrasena-lucia,password,Lucía,panel/lucia,edicion,The browser saved it
+sesion-lucia,open session,Lucía,panel/lucia,edicion,It is opened with contrasena-lucia and lasts until somebody closes it
+clave-copias,backup key,the nightly backup,copias,edicion archivo,The backup runs on archivo. Only recordings are kept there
+token-servicio,token,the service publicar-grilla,pagina,servidor/ivan servidor/root,The service runs on servidor
+token-agente,token,the agent asistente-programacion,correo,servidor/ivan servidor/root,The agent runs on servidor. It can only send
+contrasena-ivan,password,Iván,panel/ivan,notebook-ivan,In a password manager
+sesion-ivan,open session,Iván,panel/ivan,notebook-ivan,
+contrasena-marta,password,Marta,panel/marta,sobre-cerrado,A sheet of paper in Marta's desk
+ssh-marta,SSH key,Marta,servidor/marta,notebook-marta,
+clave-socios,database password,the members program,socios,servidor/root,The program runs on servidor
+token-pruebas,token,Iván,correo-de-prueba,notebook-ivan,To test the agent

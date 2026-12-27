@@ -1,5 +1,5 @@
 {
-  "original": "d6f334e075c3",
+  "original": "efd9c1272ddc",
   "recursos": {
     "nist-incidentes": {
       "titulo": "SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
@@ -71,7 +71,7 @@
     },
     "mount-man": {
       "titulo": "mount(8)",
-      "por_que": "Classes 2 and 4. Read: the relatime and strictatime options, and -r, --read-only. It says when a read changes the access date, and warns that ext3 and ext4 may write even when mounted read-only, and how to avoid it. Link only."
+      "por_que": "Classes 2, 4 and 5. Read: the relatime and strictatime options, and -r, --read-only. It says when a read changes the access date, and warns that ext3 and ext4 may write even when mounted read-only, and how to avoid it. Link only."
     },
     "losetup-man": {
       "titulo": "losetup(8)",
@@ -96,6 +96,26 @@
     "mke2fs-man": {
       "titulo": "mke2fs(8)",
       "por_que": "Classes 4 and 5, and the project. Read: the -d option, which builds an ext4 image from a folder. Link only."
+    },
+    "debugfs-man": {
+      "titulo": "debugfs(8)",
+      "por_que": "Class 5 and the project. Read: the -w, -R and -f options, and set_inode_field. It allows changing a piece of data of a file inside an image, the metadata date too, which touch can't set back. Link only."
+    },
+    "touch-man": {
+      "titulo": "touch(1)",
+      "por_que": "Class 5. Read in full. It sets a file’s access and content dates by hand, and only those. Link only."
+    },
+    "bash-man": {
+      "titulo": "bash(1)",
+      "por_que": "Class 5. Read: the history section and the HISTFILE and HISTTIMEFORMAT variables. It says when the history is written, and that without that variable it doesn’t keep the time. Link only."
+    },
+    "dpkg-man": {
+      "titulo": "dpkg(1)",
+      "por_que": "Class 5. Read: the --log option, with the format of each line in the log. It doesn’t say which time zone the times are in. Link only."
+    },
+    "dpkg-codigo": {
+      "titulo": "lib/dpkg/log.c, dpkg 1.22.21",
+      "por_que": "Class 5. Read: log_message, which writes the machine’s local time on each line of dpkg.log. It is Debian 13’s version. Link only."
     },
     "fat-en": {
       "titulo": "Design of the FAT file system",
@@ -139,7 +159,7 @@
     },
     "entra-retirar": {
       "titulo": "Revoke user access in an emergency in Microsoft Entra ID",
-      "por_que": "Class 6, to go deeper. Read: “Access tokens and refresh tokens” and “Session tokens”. It shows in a real system that cutting off the account does not instantly cut off every session. You do not need an account."
+      "por_que": "Class 6. Read: “Access tokens and refresh tokens” and “Session tokens”. It shows in a real system that cutting off the account does not instantly cut off every session. You do not need an account."
     },
     "cosai-incidentes": {
       "titulo": "AI Incident Response Framework, V1.0",

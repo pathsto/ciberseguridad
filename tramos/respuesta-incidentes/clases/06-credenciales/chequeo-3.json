@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un vivero, el programa de pedidos guarda su clave en el servidor `invernadero`. Con la clave de SSH de Tadeo se puede leer. Las dos están expuestas, y no hay daño a la vista. ¿Qué tiene que pasar antes de entregar la clave nueva de los pedidos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que se anule la vieja clave de los pedidos",
+        "Que se anule la clave de SSH de Tadeo",
+        "Que Tadeo reciba su clave nueva de SSH"
+      ],
+      "correcta": 1,
+      "explicacion": "Anular la de Tadeo. Si sirve, quien entró vuelve al servidor y lee la nueva apenas se la entrega. Anular primero la de los pedidos para el programa y no protege a la nueva. Que Tadeo tenga otra clave es útil para él, pero lo que cierra el camino es que la vieja no sirva más."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Con el token robado de una rotisería, alguien está cambiando ahora mismo el número de cuenta donde pagan los clientes. El token nuevo tarda diez minutos en estar listo. Si se anula el viejo ya, la página no toma pedidos en ese rato. Quien autoriza los cortes está ahí. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anular ya, y anotar el corte y su motivo",
+        "Esperar los diez minutos, para no perder pedidos",
+        "Anular ya, sin anotarlo: fue una emergencia"
+      ],
+      "correcta": 0,
+      "explicacion": "Anular ya y anotarlo. El daño sigue, y lo que paga un cliente a otra cuenta no vuelve con una clave nueva. Diez minutos sin pedidos, sí se recuperan. La segunda opción sería la buena si no hubiera un daño en curso. La tercera frena igual, y deja sin explicar por qué paró la página."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Después de cambiar todo, Greta prueba cada credencial vieja y ninguna abre. Quien la usaba trabaja con la nueva. ¿Qué puede escribir en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que nadie llegó a usar las viejas",
+        "Que el equipo comprometido ya se puede volver a usar",
+        "Que las viejas dejaron de servir, y que falta ver si alguien las usó"
+      ],
+      "correcta": 2,
+      "explicacion": "La última. La prueba dice cómo está todo ahora. Si alguien las usó antes se busca en los registros, que pueden no alcanzar. La segunda opción habla de otra cosa: cambiar las claves no saca lo que haya quedado en el equipo."
+    }
+  ]
+}

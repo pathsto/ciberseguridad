@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un equipo está configurado con la hora de Ciudad de México, seis horas detrás de UTC. Su `dpkg.log` dice `2027-08-02 09:15:00`. ¿Qué hora va en la línea de tiempo?",
+      "tipo": "opcion",
+      "opciones": [
+        "2027-08-02T03:15:00Z",
+        "2027-08-02T09:15:00Z",
+        "2027-08-02T15:15:00Z"
+      ],
+      "correcta": 2,
+      "explicacion": "15:15:00Z. Si el equipo está seis horas detrás, en UTC es seis horas más tarde: se suman. Restarlas es el error más común. Copiar la hora con una Z al final es peor, porque parece convertida y nadie la vuelve a mirar."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En el historial de una cuenta figura `rm presupuesto.txt`, sin hora. La fecha de contenido del historial es 18:20Z. ¿Qué se puede anotar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ese comando figura en el historial, y que su hora no se sabe",
+        "Que el presupuesto se borró a las 18:20Z, que es la fecha de ese historial",
+        "Que lo borró quien usó la cuenta por última vez"
+      ],
+      "correcta": 0,
+      "explicacion": "Que figura, sin hora. Las 18:20Z son de cuando se guardó el historial, que suele escribirse al cerrar la sesión: el comando pudo ser de minutos antes o de otra sesión más vieja. Por eso tampoco alcanza para señalar a la última persona. Y que figure no dice si funcionó."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En un estudio contable, `cron.log` dice que a las 3:00 se lanzó `/opt/resguardo.sh` con la cuenta `admin`. ¿Qué muestra ese renglón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que a las 3:00 se hizo la copia de seguridad",
+        "Que a esa hora se lanzó esa tarea; no dice qué hizo ni si terminó bien",
+        "Que quien usa `admin` estaba conectado a esa hora, porque la tarea corrió con su cuenta"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se lanzó. El registro anota el arranque, no el resultado. El nombre del archivo hace pensar en una copia, y un nombre lo pone cualquiera. Tampoco hace falta que haya alguien conectado: para eso existen las tareas programadas."
+    }
+  ]
+}
