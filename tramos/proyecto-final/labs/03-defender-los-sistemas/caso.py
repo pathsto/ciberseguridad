@@ -8,6 +8,7 @@ import hashlib
 import hmac
 import json
 import os
+import random
 import shutil
 import socket
 import sqlite3
@@ -26,10 +27,26 @@ sys.path.insert(0, str(PERCHA))
 from navegar import Formularios, Visita, en_texto  # noqa: E402,F401
 
 
+# Fuera de los que reparte el sistema, para que nadie reciba uno por casualidad. Van de a dos: el par
+# es para la web y el que sigue queda tomado por quien lo pidió, hasta que ese programa termina.
+PUERTOS = range(20000, 30000, 2)
+_tomados = []
+
+
 def puerto_libre():
-    with socket.socket() as prueba:
-        prueba.bind(("127.0.0.1", 0))
-        return prueba.getsockname()[1]
+    """Un puerto para la web de un duplicado, que ninguna otra prueba recibe mientras tanto."""
+    for puerto in random.SystemRandom().sample(PUERTOS, len(PUERTOS)):
+        guarda = socket.socket()
+        try:
+            guarda.bind(("127.0.0.1", puerto + 1))
+            with socket.socket() as prueba:
+                prueba.bind(("127.0.0.1", puerto))
+        except OSError:
+            guarda.close()
+            continue
+        _tomados.append(guarda)
+        return puerto
+    raise OSError("no encontré ningún puerto libre en esta computadora")
 
 
 class Caso(unittest.TestCase):

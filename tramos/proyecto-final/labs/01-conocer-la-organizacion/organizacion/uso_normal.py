@@ -243,14 +243,16 @@ def levantar(carpeta, conexion):
         sys.exit("Ya hay algo abierto en ese puerto. Cerralo o corré sin --levantar.")
     web = subprocess.Popen([sys.executable, *conexion["arrancar"]], cwd=carpeta,
                            stdout=subprocess.DEVNULL)
-    for _ in range(100):
+    # Suele tardar menos de un segundo. El margen es para una computadora muy ocupada.
+    limite = time.monotonic() + 60
+    while time.monotonic() < limite:
         if web.poll() is not None:
             sys.exit("La web no arrancó.")
         if contesta(conexion):
             return web
         time.sleep(0.1)
     web.terminate()
-    sys.exit("La web no contestó en diez segundos.")
+    sys.exit("La web no contestó en un minuto.")
 
 
 def main():
@@ -267,7 +269,7 @@ def main():
     finally:
         if web:
             web.terminate()
-            web.wait(10)
+            web.wait(60)
     sys.exit(1 if mal else 0)
 
 
