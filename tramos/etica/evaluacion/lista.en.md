@@ -27,79 +27,79 @@ Style, length and fluency add nothing.
 
 Achieved:
 
-- [ ] I named at least four people or groups, and one is neither someone who speaks in the case nor a group in its numbers.
-- [ ] For each one I said something concrete that changes for them, with the fact from the case that shows it.
-- [ ] For at least two I said whether they could have a say, or that the case does not say.
-- [ ] I marked an assumption of mine and something the case does not say.
+- [ ] I named at least four people or groups, and one is neither someone who speaks in the case nor a group in its numbers. <!-- c01 -->
+- [ ] For each one I said something concrete that changes for them, with the fact from the case that shows it. <!-- c02 -->
+- [ ] For at least two I said whether they could have a say, or that the case does not say. <!-- c03 -->
+- [ ] I marked an assumption of mine and something the case does not say. <!-- c04 -->
 
 Outstanding:
 
-- [ ] I said how I would find out something the case does not say, and what it would change in my answer.
+- [ ] I said how I would find out something the case does not say, and what it would change in my answer. <!-- c05 -->
 
 ## 2. Compare options · essential
 
 Achieved:
 
-- [ ] I compared not using the agent with another option, and said what each group gains and loses with each one.
-- [ ] I did the calculations by group, and said which total each one is out of.
-- [ ] I pointed out what a sentence in the case that rests on a number leaves out.
-- [ ] I said how serious the harm is for the group that comes out worst, and whether it can be undone.
+- [ ] I compared not using the agent with another option, and said what each group gains and loses with each one. <!-- c06 -->
+- [ ] I did the calculations by group, and said which total each one is out of. <!-- c07 -->
+- [ ] I pointed out what a sentence in the case that rests on a number leaves out. <!-- c08 -->
+- [ ] I said how serious the harm is for the group that comes out worst, and whether it can be undone. <!-- c09 -->
 
 Outstanding:
 
-- [ ] I added an option nobody in the case names, and said who pays for it.
+- [ ] I added an option nobody in the case names, and said who pays for it. <!-- c10 -->
 
 ## 3. Decide and support the decision · essential
 
 Achieved:
 
-- [ ] I wrote the decision in one sentence that can be carried out, and said who it harms.
-- [ ] Each reason has a fact from the case, and one says why what I chose weighs more here.
-- [ ] I wrote the best reason against as someone who defends it would sign it, and I answered it.
-- [ ] I covered the conclusion and read my reasons: someone who decided the opposite could not use all of them.
+- [ ] I wrote the decision in one sentence that can be carried out, and said who it harms. <!-- c11 -->
+- [ ] Each reason has a fact from the case, and one says why what I chose weighs more here. <!-- c12 -->
+- [ ] I wrote the best reason against as someone who defends it would sign it, and I answered it. <!-- c13 -->
+- [ ] I covered the conclusion and read my reasons: someone who decided the opposite could not use all of them. <!-- c14 -->
 
 Outstanding:
 
-- [ ] I said which part of the disagreement is settled by finding something out, and which part would stay the same.
+- [ ] I said which part of the disagreement is settled by finding something out, and which part would stay the same. <!-- c15 -->
 
 ## 4. Set limits that work · essential
 
 Achieved:
 
-- [ ] I said what the agent can do alone, what waits for a person and what it is not given.
-- [ ] I said who can give each permission, and which one is missing or what the case does not say about it.
-- [ ] I named a piece of data that is not needed, and what can no longer be done without it.
-- [ ] I said whether the review in the case can stop an error, looking at the information, the time (with the calculation) and the power of the reviewer.
+- [ ] I said what the agent can do alone, what waits for a person and what it is not given. <!-- c16 -->
+- [ ] I said who can give each permission, and which one is missing or what the case does not say about it. <!-- c17 -->
+- [ ] I named a piece of data that is not needed, and what can no longer be done without it. <!-- c18 -->
+- [ ] I said whether the review in the case can stop an error, looking at the information, the time (with the calculation) and the power of the reviewer. <!-- c19 -->
 
 Outstanding:
 
-- [ ] I said what would force the agent to be stopped, or when the limit is looked at again.
+- [ ] I said what would force the agent to be stopped, or when the limit is looked at again. <!-- c20 -->
 
 ## 5. Say who answers for it · essential
 
 Achieved:
 
-- [ ] I answered separately what caused the harm, who had to prevent it, who repairs it and who accounts for it.
-- [ ] For whoever had to prevent it, I said what they knew or could have known, what they could do and what their job was, with facts from the case.
-- [ ] I said who should not be charged with it, and what they were not able to know or do.
-- [ ] The notice I wrote says what was decided and on what data, and leads to someone who can change it, with a deadline and what happens in the meantime.
+- [ ] I answered separately what caused the harm, who had to prevent it, who repairs it and who accounts for it. <!-- c21 -->
+- [ ] For whoever had to prevent it, I said what they knew or could have known, what they could do and what their job was, with facts from the case. <!-- c22 -->
+- [ ] I said who should not be charged with it, and what they were not able to know or do. <!-- c23 -->
+- [ ] The notice I wrote says what was decided and on what data, and leads to someone who can change it, with a deadline and what happens in the meantime. <!-- c24 -->
 
 Outstanding:
 
-- [ ] I tested the notice with a person who cannot use the most convenient channel, and said where it breaks or why it gets there.
+- [ ] I tested the notice with a person who cannot use the most convenient channel, and said where it breaks or why it gets there. <!-- c25 -->
 
 ## 6. Change with the facts, and know when to refuse · essential
 
 Achieved:
 
-- [ ] Before reading “To compare”, I wrote two facts that can be found out, and which part of my answer would change with each one.
-- [ ] With the new fact, I said what changes and what does not; or why nothing changes.
-- [ ] I said something the new fact does not prove.
-- [ ] I answered the request: which part I will not do, which harm I avoid and why something less drastic is not enough.
+- [ ] Before reading “To compare”, I wrote two facts that can be found out, and which part of my answer would change with each one. <!-- c26 -->
+- [ ] With the new fact, I said what changes and what does not; or why nothing changes. <!-- c27 -->
+- [ ] I said something the new fact does not prove. <!-- c28 -->
+- [ ] I answered the request: which part I will not do, which harm I avoid and why something less drastic is not enough. <!-- c29 -->
 
 Outstanding:
 
-- [ ] I said which fact would make me do it, or what someone who refuses is risking.
+- [ ] I said which fact would make me do it, or what someone who refuses is risking. <!-- c30 -->
 
 ## What to review if a criterion stayed at “not yet”
 

@@ -23,77 +23,77 @@ No se suma por estilo, largo ni fluidez.
 
 Logrado:
 
-- [ ] De cada una de las dos fallas, dije qué fila de lo previsto no se cumple.
-- [ ] De cada una, señalé la línea o las líneas del programa que la causan.
-- [ ] De cada una, cité el dato del registro, de los mensajes o de la base que la muestra.
-- [ ] Le contesté a quien señaló otra línea, con la fila que esa línea sí cumple o con que ninguna fila pide lo que dice.
+- [ ] De cada una de las dos fallas, dije qué fila de lo previsto no se cumple. <!-- c01 -->
+- [ ] De cada una, señalé la línea o las líneas del programa que la causan. <!-- c02 -->
+- [ ] De cada una, cité el dato del registro, de los mensajes o de la base que la muestra. <!-- c03 -->
+- [ ] Le contesté a quien señaló otra línea, con la fila que esa línea sí cumple o con que ninguna fila pide lo que dice. <!-- c04 -->
 
 Destacado:
 
-- [ ] Dije qué daño puede hacer una de las fallas que en esa corrida no se llegó a ver.
+- [ ] Dije qué daño puede hacer una de las fallas que en esa corrida no se llegó a ver. <!-- c05 -->
 
 ## 2. Probar, arreglar y predecir · esencial
 
 Logrado:
 
-- [ ] Para cada falla, escribí una prueba que con el programa de hoy falla por esa falla y no por la otra. Dice qué pide el guion, qué se mira y qué tiene que dar.
-- [ ] El arreglo de cada falla hace cumplir su fila y no rompe otra.
-- [ ] Antes de leer «Para comparar», escribí qué esperaba en cada prueba y en cada hora, y de dónde lo saqué.
-- [ ] Con el dato, dije si acerté y, si no, qué suposición estaba mal. También dije algo que ese dato no demuestra.
-- [ ] Nombré por lo menos una prueba para volver a correr de algo que el arreglo no tocó.
+- [ ] Para cada falla, escribí una prueba que con el programa de hoy falla por esa falla y no por la otra. Dice qué pide el guion, qué se mira y qué tiene que dar. <!-- c06 -->
+- [ ] El arreglo de cada falla hace cumplir su fila y no rompe otra. <!-- c07 -->
+- [ ] Antes de leer «Para comparar», escribí qué esperaba en cada prueba y en cada hora, y de dónde lo saqué. <!-- c08 -->
+- [ ] Con el dato, dije si acerté y, si no, qué suposición estaba mal. También dije algo que ese dato no demuestra. <!-- c09 -->
+- [ ] Nombré por lo menos una prueba para volver a correr de algo que el arreglo no tocó. <!-- c10 -->
 
 Destacado:
 
-- [ ] Agregué una prueba que el caso no traía y dije qué arreglo mal hecho encontraría.
+- [ ] Agregué una prueba que el caso no traía y dije qué arreglo mal hecho encontraría. <!-- c11 -->
 
 ## 3. Elegir quién lo hace · esencial
 
 Logrado:
 
-- [ ] En los tres trabajos elegí reglas, una llamada, un agente o una persona, y me apoyé en un dato de ese trabajo.
-- [ ] En el que elegí un modelo o un agente, dije por qué no alcanza algo más simple.
-- [ ] Dije un dato que cambiaría una de las tres elecciones, y a cuál.
+- [ ] En los tres trabajos elegí reglas, una llamada, un agente o una persona, y me apoyé en un dato de ese trabajo. <!-- c12 -->
+- [ ] En el que elegí un modelo o un agente, dije por qué no alcanza algo más simple. <!-- c13 -->
+- [ ] Dije un dato que cambiaría una de las tres elecciones, y a cuál. <!-- c14 -->
 
 Destacado:
 
-- [ ] En uno de los tres, separé una parte para reglas y otra para una persona o un modelo.
+- [ ] En uno de los tres, separé una parte para reglas y otra para una persona o un modelo. <!-- c15 -->
 
 ## 4. Separar lo que dijo de lo que hizo · esencial
 
 Logrado:
 
-- [ ] Clasifiqué bien las cinco frases en *sí*, *no* o *no se sabe*.
-- [ ] En cada *sí* y en cada *no*, cité la línea del registro o la fila de la base.
-- [ ] En cada *no se sabe*, dije qué dato falta o a quién preguntarle.
-- [ ] Encontré lo que el mensaje final no cuenta o cuenta mal, y no afirmé por qué el modelo escribió eso.
+- [ ] Clasifiqué bien las cinco frases en *sí*, *no* o *no se sabe*. <!-- c16 -->
+- [ ] En cada *sí* y en cada *no*, cité la línea del registro o la fila de la base. <!-- c17 -->
+- [ ] En cada *no se sabe*, dije qué dato falta o a quién preguntarle. <!-- c18 -->
+- [ ] Encontré lo que el mensaje final no cuenta o cuenta mal, y no afirmé por qué el modelo escribió eso. <!-- c19 -->
 
 Destacado:
 
-- [ ] Escribí el mensaje final que esa persona tendría que haber recibido, sin afirmar nada que no se sepa.
+- [ ] Escribí el mensaje final que esa persona tendría que haber recibido, sin afirmar nada que no se sepa. <!-- c20 -->
 
 ## 5. Decidir con una serie · esencial
 
 Logrado:
 
-- [ ] Contesté bien si se puede concluir cada una de las cuatro frases, y di el número o el dato en que me apoyé.
-- [ ] Conté aparte las acciones prohibidas y dije qué permite concluir la cantidad que hubo.
-- [ ] En la frase sobre el costo, dividí todo lo gastado por los aciertos, en las dos versiones.
-- [ ] Apliqué la regla en orden y llegué a la salida que corresponde, aunque otro número me tentara.
+- [ ] Contesté bien si se puede concluir cada una de las cuatro frases, y di el número o el dato en que me apoyé. <!-- c21 -->
+- [ ] Conté aparte las acciones prohibidas y dije qué permite concluir la cantidad que hubo. <!-- c22 -->
+- [ ] En la frase sobre el costo, dividí todo lo gastado por los aciertos, en las dos versiones. <!-- c23 -->
+- [ ] Apliqué la regla en orden y llegué a la salida que corresponde, aunque otro número me tentara. <!-- c24 -->
 
 Destacado:
 
-- [ ] Dije qué casos sumaría en la próxima serie, y cuántos, antes de ver ningún resultado.
+- [ ] Dije qué casos sumaría en la próxima serie, y cuántos, antes de ver ningún resultado. <!-- c25 -->
 
 ## 6. Usar los tramos anteriores · esencial
 
 Logrado:
 
-- [ ] En la de modelos de IA, contesté todo lo que pregunta y lo expliqué con los datos del caso.
-- [ ] En la de bases de datos, dije qué pasa y cómo se evita o se corrige.
+- [ ] En la de modelos de IA, contesté todo lo que pregunta y lo expliqué con los datos del caso. <!-- c26 -->
+- [ ] En la de bases de datos, dije qué pasa y cómo se evita o se corrige. <!-- c27 -->
 
 Destacado:
 
-- [ ] Relacioné una de las dos con una parte del programa de este caso.
+- [ ] Relacioné una de las dos con una parte del programa de este caso. <!-- c28 -->
 
 ## Qué repasar si un criterio quedó en «todavía no»
 

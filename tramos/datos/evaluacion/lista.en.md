@@ -27,74 +27,74 @@ Style, length and fluency earn nothing. Nor do you lose anything for a semicolon
 
 Achieved:
 
-- [ ] I said what is wrong with the query or fix that someone in the case proposes, and named the rows that are missing, repeated or mixed up.
-- [ ] I wrote a query (or more than one) that answers what was asked.
-- [ ] I said how many rows it must give and why, working from the tables.
+- [ ] I said what is wrong with the query or fix that someone in the case proposes, and named the rows that are missing, repeated or mixed up. <!-- c01 -->
+- [ ] I wrote a query (or more than one) that answers what was asked. <!-- c02 -->
+- [ ] I said how many rows it must give and why, working from the tables. <!-- c03 -->
 
 Outstanding:
 
-- [ ] I added a check total and said which error it would not see.
+- [ ] I added a check total and said which error it would not see. <!-- c04 -->
 
 ## 2. Write a rule and test it · essential
 
 Achieved:
 
-- [ ] I said what a rule proposed in the case lets through, what it wrongly stops, or why it cannot be written that way.
-- [ ] I wrote a rule that meets what was asked, with a row it accepts and another it rejects.
-- [ ] I said what has to be sorted out before adding it, or what it leaves uncovered even when it is there.
+- [ ] I said what a rule proposed in the case lets through, what it wrongly stops, or why it cannot be written that way. <!-- c05 -->
+- [ ] I wrote a rule that meets what was asked, with a row it accepts and another it rejects. <!-- c06 -->
+- [ ] I said what has to be sorted out before adding it, or what it leaves uncovered even when it is there. <!-- c07 -->
 
 Outstanding:
 
-- [ ] I showed a permitted case that a rule stricter than mine would reject.
+- [ ] I showed a permitted case that a rule stricter than mine would reject. <!-- c08 -->
 
 ## 3. All or nothing · essential
 
 Achieved:
 
-- [ ] I said what was saved in the case's database, with the data that shows it.
-- [ ] I said what is left if the operation is cut off or fails at the point the case asks about.
-- [ ] I named every place you have to look at to know whether it was left halfway.
+- [ ] I said what was saved in the case's database, with the data that shows it. <!-- c09 -->
+- [ ] I said what is left if the operation is cut off or fails at the point the case asks about. <!-- c10 -->
+- [ ] I named every place you have to look at to know whether it was left halfway. <!-- c11 -->
 
 Outstanding:
 
-- [ ] I said which fault that check would not see.
+- [ ] I said which fault that check would not see. <!-- c12 -->
 
 ## 4. Reconstruct a change from the log · essential
 
 Achieved:
 
-- [ ] I said which value was there at each moment the case asks about, with the entry that shows it, or that it is not known and why.
-- [ ] I said something the log proves and something it does not.
-- [ ] I separated what is known about who made a change from what is not: the role, the person or the reason.
+- [ ] I said which value was there at each moment the case asks about, with the entry that shows it, or that it is not known and why. <!-- c13 -->
+- [ ] I said something the log proves and something it does not. <!-- c14 -->
+- [ ] I separated what is known about who made a change from what is not: the role, the person or the reason. <!-- c15 -->
 
 Outstanding:
 
-- [ ] I named an outside fact, which the case does not bring, that would confirm or disprove that value.
+- [ ] I named an outside fact, which the case does not bring, that would confirm or disprove that value. <!-- c16 -->
 
 ## 5. Take a privilege away and say what changes · essential
 
 Achieved:
 
-- [ ] I said what stops working and what keeps working with each proposed change.
-- [ ] The privileges I left meet what was intended, with nothing extra.
-- [ ] I wrote an attempt that must fail and one that must work, with the role and the code I expect.
+- [ ] I said what stops working and what keeps working with each proposed change. <!-- c17 -->
+- [ ] The privileges I left meet what was intended, with nothing extra. <!-- c18 -->
+- [ ] I wrote an attempt that must fail and one that must work, with the role and the code I expect. <!-- c19 -->
 
 Outstanding:
 
-- [ ] I added a control that shows the attempt fails because of the privilege and not something else.
+- [ ] I added a control that shows the attempt fails because of the privilege and not something else. <!-- c20 -->
 
 ## 6. Recover from a backup · essential
 
 Achieved:
 
-- [ ] I said where it is best to recover from, and what each backup has and lacks given the time it was made.
-- [ ] Before reading “To compare”, I wrote what the case asks me to predict and where it comes from.
-- [ ] My plan does not overwrite data that is in use or undo something that was changed later.
-- [ ] With the new fact, I said whether I was right and, if not, which assumption was wrong. I also said something that fact does not show.
+- [ ] I said where it is best to recover from, and what each backup has and lacks given the time it was made. <!-- c21 -->
+- [ ] Before reading “To compare”, I wrote what the case asks me to predict and where it comes from. <!-- c22 -->
+- [ ] My plan does not overwrite data that is in use or undo something that was changed later. <!-- c23 -->
+- [ ] With the new fact, I said whether I was right and, if not, which assumption was wrong. I also said something that fact does not show. <!-- c24 -->
 
 Outstanding:
 
-- [ ] I proposed another check, not in the case, for a doubt that was left open.
+- [ ] I proposed another check, not in the case, for a doubt that was left open. <!-- c25 -->
 
 ## What to review if a criterion stayed at “not yet”
 

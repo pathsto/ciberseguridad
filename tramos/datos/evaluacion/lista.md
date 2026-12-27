@@ -23,74 +23,74 @@ No se suma por estilo, largo ni fluidez. Tampoco se resta por un punto y coma o 
 
 Logrado:
 
-- [ ] Dije qué pasa con la consulta o el arreglo que propone alguien del caso, y nombré las filas que faltan, se repiten o se mezclan.
-- [ ] Escribí una consulta (o más de una) que contesta lo pedido.
-- [ ] Dije cuántas filas tiene que dar y por qué, a partir de las tablas.
+- [ ] Dije qué pasa con la consulta o el arreglo que propone alguien del caso, y nombré las filas que faltan, se repiten o se mezclan. <!-- c01 -->
+- [ ] Escribí una consulta (o más de una) que contesta lo pedido. <!-- c02 -->
+- [ ] Dije cuántas filas tiene que dar y por qué, a partir de las tablas. <!-- c03 -->
 
 Destacado:
 
-- [ ] Agregué una cuenta de control y dije qué error no vería.
+- [ ] Agregué una cuenta de control y dije qué error no vería. <!-- c04 -->
 
 ## 2. Escribir una regla y probarla · esencial
 
 Logrado:
 
-- [ ] Dije qué deja pasar, qué frena de más o por qué no se puede escribir así una regla propuesta en el caso.
-- [ ] Escribí una regla que cumple lo pedido, con una fila que acepta y otra que rechaza.
-- [ ] Dije qué hay que resolver antes de agregarla, o qué queda sin cuidar aunque esté.
+- [ ] Dije qué deja pasar, qué frena de más o por qué no se puede escribir así una regla propuesta en el caso. <!-- c05 -->
+- [ ] Escribí una regla que cumple lo pedido, con una fila que acepta y otra que rechaza. <!-- c06 -->
+- [ ] Dije qué hay que resolver antes de agregarla, o qué queda sin cuidar aunque esté. <!-- c07 -->
 
 Destacado:
 
-- [ ] Mostré un caso permitido que una regla más estricta que la mía rechazaría.
+- [ ] Mostré un caso permitido que una regla más estricta que la mía rechazaría. <!-- c08 -->
 
 ## 3. Todo o nada · esencial
 
 Logrado:
 
-- [ ] Dije qué quedó guardado en la base del caso, con los datos que lo muestran.
-- [ ] Dije qué queda si la operación se corta o falla en el punto que pregunta el caso.
-- [ ] Nombré todos los lugares que hay que mirar para saber si quedó a medias.
+- [ ] Dije qué quedó guardado en la base del caso, con los datos que lo muestran. <!-- c09 -->
+- [ ] Dije qué queda si la operación se corta o falla en el punto que pregunta el caso. <!-- c10 -->
+- [ ] Nombré todos los lugares que hay que mirar para saber si quedó a medias. <!-- c11 -->
 
 Destacado:
 
-- [ ] Dije qué falla no vería ese control.
+- [ ] Dije qué falla no vería ese control. <!-- c12 -->
 
 ## 4. Reconstruir un cambio con el registro · esencial
 
 Logrado:
 
-- [ ] Dije qué valor había en cada momento que pregunta el caso, con la anotación que lo muestra, o que no se sabe y por qué.
-- [ ] Dije algo que el registro prueba y algo que no.
-- [ ] Separé lo que se sabe de quién hizo un cambio de lo que no: el rol, la persona o el motivo.
+- [ ] Dije qué valor había en cada momento que pregunta el caso, con la anotación que lo muestra, o que no se sabe y por qué. <!-- c13 -->
+- [ ] Dije algo que el registro prueba y algo que no. <!-- c14 -->
+- [ ] Separé lo que se sabe de quién hizo un cambio de lo que no: el rol, la persona o el motivo. <!-- c15 -->
 
 Destacado:
 
-- [ ] Nombré un dato de afuera, que el caso no trae, que confirmaría o desmentiría ese valor.
+- [ ] Nombré un dato de afuera, que el caso no trae, que confirmaría o desmentiría ese valor. <!-- c16 -->
 
 ## 5. Quitar un permiso y decir qué cambia · esencial
 
 Logrado:
 
-- [ ] Dije qué deja de funcionar y qué sigue andando con cada cambio propuesto.
-- [ ] Los permisos que dejé cumplen lo previsto, sin nada de más.
-- [ ] Escribí un intento que tiene que fallar y uno que tiene que andar, con el rol y el código que espero.
+- [ ] Dije qué deja de funcionar y qué sigue andando con cada cambio propuesto. <!-- c17 -->
+- [ ] Los permisos que dejé cumplen lo previsto, sin nada de más. <!-- c18 -->
+- [ ] Escribí un intento que tiene que fallar y uno que tiene que andar, con el rol y el código que espero. <!-- c19 -->
 
 Destacado:
 
-- [ ] Agregué un control que muestra que el intento falla por el permiso y no por otra cosa.
+- [ ] Agregué un control que muestra que el intento falla por el permiso y no por otra cosa. <!-- c20 -->
 
 ## 6. Recuperar desde una copia · esencial
 
 Logrado:
 
-- [ ] Dije de dónde conviene recuperar, y qué tiene y qué le falta a cada copia según la hora en que se hizo.
-- [ ] Antes de leer «Para comparar», escribí lo que pide predecir el caso y de dónde sale.
-- [ ] Mi plan no pisa datos que están en uso ni deshace algo que se cambió después.
-- [ ] Con el dato nuevo, dije si acerté y, si no, qué suposición estaba mal. También dije algo que ese dato no demuestra.
+- [ ] Dije de dónde conviene recuperar, y qué tiene y qué le falta a cada copia según la hora en que se hizo. <!-- c21 -->
+- [ ] Antes de leer «Para comparar», escribí lo que pide predecir el caso y de dónde sale. <!-- c22 -->
+- [ ] Mi plan no pisa datos que están en uso ni deshace algo que se cambió después. <!-- c23 -->
+- [ ] Con el dato nuevo, dije si acerté y, si no, qué suposición estaba mal. También dije algo que ese dato no demuestra. <!-- c24 -->
 
 Destacado:
 
-- [ ] Propuse otra comprobación, que no traía el caso, para una duda que quedó abierta.
+- [ ] Propuse otra comprobación, que no traía el caso, para una duda que quedó abierta. <!-- c25 -->
 
 ## Qué repasar si un criterio quedó en «todavía no»
 

@@ -27,77 +27,77 @@ Style, length and fluency earn nothing.
 
 Achieved:
 
-- [ ] I answered the three questions with “it can”, “partly” or “it cannot”, and the case's data supports all three.
-- [ ] For each one I quoted a signal count or what the card says. For the one that can be answered partly, I said which part.
-- [ ] For each event the case asks about, I said who it belongs to or why it has no identity or is doubtful, and by which row.
+- [ ] I answered the three questions with “it can”, “partly” or “it cannot”, and the case's data supports all three. <!-- c01 -->
+- [ ] For each one I quoted a signal count or what the card says. For the one that can be answered partly, I said which part. <!-- c02 -->
+- [ ] For each event the case asks about, I said who it belongs to or why it has no identity or is doubtful, and by which row. <!-- c03 -->
 
 Outstanding:
 
-- [ ] I said which log I would ask for first and which of the case's questions it would help answer.
+- [ ] I said which log I would ask for first and which of the case's questions it would help answer. <!-- c04 -->
 
 ## 2. Find why a rule stayed silent and fix it · essential
 
 Achieved:
 
-- [ ] I named the part of the rule that let the event through, and showed it with rows from the case.
-- [ ] I wrote a fix that raises an alert for that event and not for the similar ones that are allowed.
-- [ ] Before reading “To compare”, I wrote what I expected for today's rows and for the new tests, and why.
-- [ ] With the fact, I said whether I was right and, if not, which assumption failed.
-- [ ] I said something that fact does not show.
+- [ ] I named the part of the rule that let the event through, and showed it with rows from the case. <!-- c05 -->
+- [ ] I wrote a fix that raises an alert for that event and not for the similar ones that are allowed. <!-- c06 -->
+- [ ] Before reading “To compare”, I wrote what I expected for today's rows and for the new tests, and why. <!-- c07 -->
+- [ ] With the fact, I said whether I was right and, if not, which assumption failed. <!-- c08 -->
+- [ ] I said something that fact does not show. <!-- c09 -->
 
 Outstanding:
 
-- [ ] I proposed another test and said which mistake it would uncover.
+- [ ] I proposed another test and said which mistake it would uncover. <!-- c10 -->
 
 ## 3. Order the cases · essential
 
 Achieved:
 
-- [ ] I gave each case the value of each factor, with the fact it comes from. The missing value stayed in sight.
-- [ ] I did the sums and the order comes from them, also for the tie and for the case the calendar explains, if there are any.
-- [ ] I said what changes and what does not when the weight the case names is moved.
+- [ ] I gave each case the value of each factor, with the fact it comes from. The missing value stayed in sight. <!-- c11 -->
+- [ ] I did the sums and the order comes from them, also for the tie and for the case the calendar explains, if there are any. <!-- c12 -->
+- [ ] I said what changes and what does not when the weight the case names is moved. <!-- c13 -->
 
 Outstanding:
 
-- [ ] I said which value I would look for first because it may change the order.
+- [ ] I said which value I would look for first because it may change the order. <!-- c14 -->
 
 ## 4. Investigate and build the timeline · essential
 
 Achieved:
 
-- [ ] I wrote at least three explanations, and each one I ruled out is contradicted by a line or by a search in a complete source, which I quoted.
-- [ ] I corrected the times with their margin, showed at least one calculation and did not lose the marked time.
-- [ ] For each pair the case asks about, I said whether the order is known and why.
-- [ ] I closed with one of the four outcomes and said which fact would make me change it.
+- [ ] I wrote at least three explanations, and each one I ruled out is contradicted by a line or by a search in a complete source, which I quoted. <!-- c15 -->
+- [ ] I corrected the times with their margin, showed at least one calculation and did not lose the marked time. <!-- c16 -->
+- [ ] For each pair the case asks about, I said whether the order is known and why. <!-- c17 -->
+- [ ] I closed with one of the four outcomes and said which fact would make me change it. <!-- c18 -->
 
 Outstanding:
 
-- [ ] I said what my next query would be and what it would give under each explanation left standing.
+- [ ] I said what my next query would be and what it would give under each explanation left standing. <!-- c19 -->
 
 ## 5. Separate what is proven and decide · essential
 
 Achieved:
 
-- [ ] I classified the four sentences, and no line in the case contradicts my classification.
-- [ ] I quoted the line for the proven and the refuted ones. For the compatible ones I gave another explanation, and for the ones that cannot be known, the log that is missing.
-- [ ] I decided whether to escalate using a written criterion from the case, and to whom. If not, I said why none is met.
-- [ ] I said what I do first, and answered whether it is still happening, whether it is on the list and whether it can be undone.
+- [ ] I classified the four sentences, and no line in the case contradicts my classification. <!-- c20 -->
+- [ ] I quoted the line for the proven and the refuted ones. For the compatible ones I gave another explanation, and for the ones that cannot be known, the log that is missing. <!-- c21 -->
+- [ ] I decided whether to escalate using a written criterion from the case, and to whom. If not, I said why none is met. <!-- c22 -->
+- [ ] I said what I do first, and answered whether it is still happening, whether it is on the list and whether it can be undone. <!-- c23 -->
 
 Outstanding:
 
-- [ ] I wrote what I would say or note down: what I need from the person who answers and by when or, if it is not escalated, what would make me reopen the case.
+- [ ] I wrote what I would say or note down: what I need from the person who answers and by when or, if it is not escalated, what would make me reopen the case. <!-- c24 -->
 
 ## 6. Use ideas from two earlier stages · essential
 
 Achieved:
 
-- [ ] I answered the question from Data and databases with the case's rows and counts.
-- [ ] I answered the question from System security and identity with the case's account, machine or permission.
-- [ ] I answered every part of both questions.
+- [ ] I answered the question from Data and databases with the case's rows and counts. <!-- c25 -->
+- [ ] I answered the question from System security and identity with the case's account, machine or permission. <!-- c26 -->
+- [ ] I answered every part of both questions. <!-- c27 -->
 
 Outstanding:
 
-- [ ] I connected one of the two answers with the rule that stayed silent or with the investigation, without the question asking for it.
+- [ ] I connected one of the two answers with the rule that stayed silent or with the investigation, without the question asking for it. <!-- c28 -->
 
 ## What to review if a criterion stayed at “not yet”
 

@@ -26,101 +26,101 @@ Style, length and fluency earn nothing.
 
 Achieved:
 
-- [ ] I named the specific asset (the information, the account, the service), separate from the device or screen that shows it.
-- [ ] I said which property is affected (confidentiality, integrity or availability) and justified it with a fact from the case.
-- [ ] I separated what is on record (exposed, changed, interrupted) from what is not (that someone read it or used it).
+- [ ] I named the specific asset (the information, the account, the service), separate from the device or screen that shows it. <!-- c01 -->
+- [ ] I said which property is affected (confidentiality, integrity or availability) and justified it with a fact from the case. <!-- c02 -->
+- [ ] I separated what is on record (exposed, changed, interrupted) from what is not (that someone read it or used it). <!-- c03 -->
 
 Outstanding:
 
-- [ ] I said which other property is affected, or which one does not apply in the case, and why.
+- [ ] I said which other property is affected, or which one does not apply in the case, and why. <!-- c04 -->
 
 ## 2. Who could and what is on record · essential
 
 Achieved:
 
-- [ ] I separated the possible motive from the opportunity: what access each person or account had, to what and for what.
-- [ ] I did not attribute the event to anyone without evidence linking them to the change, and I said what record would be missing.
-- [ ] I left at least one other explanation open (a mistake, another person, another cause).
+- [ ] I separated the possible motive from the opportunity: what access each person or account had, to what and for what. <!-- c05 -->
+- [ ] I did not attribute the event to anyone without evidence linking them to the change, and I said what record would be missing. <!-- c06 -->
+- [ ] I left at least one other explanation open (a mistake, another person, another cause). <!-- c07 -->
 
 Outstanding:
 
-- [ ] I said what the system would have to log for my conclusion to change.
+- [ ] I said what the system would have to log for my conclusion to change. <!-- c08 -->
 
 ## 3. Risk and what to do · essential
 
 Achieved:
 
-- [ ] I estimated likelihood and impact separately, with criteria from the case and without inventing percentages.
-- [ ] I chose a risk response (reduce, avoid, accept, share or transfer) and justified it by the damage it reduces.
-- [ ] I wrote down the residual risk: what could go wrong even if the measure works.
+- [ ] I estimated likelihood and impact separately, with criteria from the case and without inventing percentages. <!-- c09 -->
+- [ ] I chose a risk response (reduce, avoid, accept, share or transfer) and justified it by the damage it reduces. <!-- c10 -->
+- [ ] I wrote down the residual risk: what could go wrong even if the measure works. <!-- c11 -->
 
 Outstanding:
 
-- [ ] I compared it with another possible response and said what price it would have.
+- [ ] I compared it with another possible response and said what price it would have. <!-- c12 -->
 
 ## 4. Within the permission · essential
 
 Achieved:
 
-- [ ] I compared what is proposed with what the job covers (object, action, time frame), even when the goal is the same.
-- [ ] For what the job does not cover, I proposed stopping and leaving a written query for whoever is responsible, without widening it. If it covers everything, I said so and named one change that would fall outside it and need a query.
-- [ ] I told apart what Article 153 bis says (without authorization or exceeding the authorization held) from the path's rule (written authorization), without declaring that someone committed a crime.
+- [ ] I compared what is proposed with what the job covers (object, action, time frame), even when the goal is the same. <!-- c13 -->
+- [ ] For what the job does not cover, I proposed stopping and leaving a written query for whoever is responsible, without widening it. If it covers everything, I said so and named one change that would fall outside it and need a query. <!-- c14 -->
+- [ ] I told apart what Article 153 bis says (without authorization or exceeding the authorization held) from the path's rule (written authorization), without declaring that someone committed a crime. <!-- c15 -->
 
 Outstanding:
 
-- [ ] I wrote the scope that would be needed: who commissions it, what is done, until when and what is left out.
+- [ ] I wrote the scope that would be needed: who commissions it, what is done, until when and what is left out. <!-- c16 -->
 
 ## 5. The control that applies · essential
 
 Achieved:
 
-- [ ] I chose the control that deals with the problem in the case (the credential and its factors, the channel with TLS, the permission, the query or the output in the web application, what an agent can do, or how the person asking is checked) and said why.
-- [ ] I said why at least one other proposed measure does not deal with this problem.
-- [ ] Before reading “To compare”, I wrote down what I expected the record in the case to show.
-- [ ] With the new fact, I said whether I was right and what that fact does not show.
+- [ ] I chose the control that deals with the problem in the case (the credential and its factors, the channel with TLS, the permission, the query or the output in the web application, what an agent can do, or how the person asking is checked) and said why. <!-- c17 -->
+- [ ] I said why at least one other proposed measure does not deal with this problem. <!-- c18 -->
+- [ ] Before reading “To compare”, I wrote down what I expected the record in the case to show. <!-- c19 -->
+- [ ] With the new fact, I said whether I was right and what that fact does not show. <!-- c20 -->
 
 Outstanding:
 
-- [ ] I marked where the chosen control stops: which leg, which action or which use is left out.
+- [ ] I marked where the chosen control stops: which leg, which action or which use is left out. <!-- c21 -->
 
 ## 6. The system in a diagram · essential
 
 Achieved:
 
-- [ ] In the drawing I separated the outside people and companies, the programs, and the places where something is stored.
-- [ ] Each arrow says which data it carries and has a program at one end at least.
-- [ ] I marked at least one trust boundary and said what changes there: who is in control or who has permission.
-- [ ] I noted next to the drawing, as a question, something the case does not say and that matters for protecting it.
+- [ ] In the drawing I separated the outside people and companies, the programs, and the places where something is stored. <!-- c22 -->
+- [ ] Each arrow says which data it carries and has a program at one end at least. <!-- c23 -->
+- [ ] I marked at least one trust boundary and said what changes there: who is in control or who has permission. <!-- c24 -->
+- [ ] I noted next to the drawing, as a question, something the case does not say and that matters for protecting it. <!-- c25 -->
 
 Outstanding:
 
-- [ ] I followed a piece of data to every place where it ends up and named one that did not show at first glance.
+- [ ] I followed a piece of data to every place where it ends up and named one that did not show at first glance. <!-- c26 -->
 
 ## 7. Three threats · essential
 
 Achieved:
 
-- [ ] I wrote down three different events, each in a place in my drawing.
-- [ ] I said what is lost in each one and gave it the STRIDE category that matches that loss.
-- [ ] For each one I said whether a control is on record, with the fact from the case, or wrote “not on record”.
+- [ ] I wrote down three different events, each in a place in my drawing. <!-- c27 -->
+- [ ] I said what is lost in each one and gave it the STRIDE category that matches that loss. <!-- c28 -->
+- [ ] For each one I said whether a control is on record, with the fact from the case, or wrote “not on record”. <!-- c29 -->
 
 Outstanding:
 
-- [ ] I named another threat that already has a control or does not apply to this system, and the fact that shows it.
+- [ ] I named another threat that already has a control or does not apply to this system, and the fact that shows it. <!-- c30 -->
 
 ## 8. Which one first, and with which layers · essential
 
 Achieved:
 
-- [ ] I chose one threat and compared it with another by the harm, by who can try it and by what is on record today.
-- [ ] I said which fact would change my mind and what is left unresolved.
-- [ ] For the one I chose, I separated what prevents it today, what detects it and what they respond with, and marked what is empty or does not count yet.
-- [ ] I proposed a measure with its two tests: an attempt that has to fail, or an alert that has to arrive, and something that has to keep working.
-- [ ] With the second fact, I said what changes and what stays the same.
+- [ ] I chose one threat and compared it with another by the harm, by who can try it and by what is on record today. <!-- c31 -->
+- [ ] I said which fact would change my mind and what is left unresolved. <!-- c32 -->
+- [ ] For the one I chose, I separated what prevents it today, what detects it and what they respond with, and marked what is empty or does not count yet. <!-- c33 -->
+- [ ] I proposed a measure with its two tests: an attempt that has to fail, or an alert that has to arrive, and something that has to keep working. <!-- c34 -->
+- [ ] With the second fact, I said what changes and what stays the same. <!-- c35 -->
 
 Outstanding:
 
-- [ ] I named two defences that fall for the same cause, and what that cause is.
+- [ ] I named two defences that fall for the same cause, and what that cause is. <!-- c36 -->
 
 ## What to review if a criterion stayed at “not yet”
 
