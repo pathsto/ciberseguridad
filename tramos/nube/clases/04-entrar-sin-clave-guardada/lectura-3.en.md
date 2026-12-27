@@ -1,5 +1,5 @@
 ---
-original: 5babbb8f80d1
+original: 1f1cd93092b4
 ---
 # A valid token isn't always the right one (8 min)
 
@@ -15,8 +15,10 @@ The cloud looks at four things: the **signature**, the **issuer** (who made it),
 | `repository` | Organization and repository, by name |
 | `repository_owner_id`, `repository_id` | The same, by number |
 | `ref` | What triggered it: `refs/heads/main` is the `main` branch |
-| `workflow` | The name of the job |
+| `workflow` | The name of the workflow: the file that says which jobs run and when |
 | `environment` | The environment, if the job uses one |
+
+A workflow can have several jobs, and they all carry the same `workflow`. In this class's cases each workflow has only one, with the same name: that is why here `workflow` is enough to know which job it is.
 
 `sub` changes shape depending on the case:
 

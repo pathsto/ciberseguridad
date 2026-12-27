@@ -1,5 +1,5 @@
 ---
-original: f8010512563e
+original: e59c6bef5fe4
 ---
 # Solution: eight identities and ten tokens
 
@@ -37,7 +37,7 @@ None of today's credentials expires. They are all valid until someone withdraws 
 
 1. **Where.** In the program's configuration, on that device, in a file only the account it runs with can read. Not in the spreadsheet, an email or a repository. The cloud's secret manager doesn't solve it: to ask it for the key, the device would have to show another credential, which would have to be stored right there. Besides, the program only accepts its key.
 2. **Who reads it.** The program. Nahuel administers the device and could see it, but doesn't need to: Nahuel creates a new one, places it and withdraws the previous one. The key's permissions are those of the task of «copias».
-3. **How often.** For example, every 90 days, which is what Google recommends as a minimum, and whenever someone who administers leaves. AWS doesn't give a period. Another period is also valid if it has a reason, a date and someone responsible. **No automatic expiry:** if nobody changes it in time, one night there is no backup. Better a reminder two weeks before, and another if a backup doesn't show up. If you chose to give it an expiry, there has to be something that warns beforehand, and you have to say what happens if nobody responds.
+3. **How often.** For example, every 90 days, which is what Google recommends as a minimum, and whenever someone who administers leaves. AWS doesn't give a period. Another period is also valid if it has a reason, a date and someone responsible. **No automatic expiry:** if nobody changes it in time, one night there is no backup. Google does suggest it for a third-party tool that only accepts keys, when the access is temporary. «copias» runs every night. Better a reminder two weeks before, and another if a backup doesn't show up. If you chose to give it an expiry, there has to be something that warns beforehand, and you have to say what happens if nobody responds.
 4. **The order, with no hurry:**
 
 | Step | What to look at before going on |

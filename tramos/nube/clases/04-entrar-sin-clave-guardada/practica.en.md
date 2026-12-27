@@ -1,5 +1,5 @@
 ---
-original: 58a2d29daa82
+original: e13a3f1b7834
 ---
 # Eight identities and ten tokens (180 min)
 
@@ -108,7 +108,7 @@ The ten passed the first checks: signature, issuer, audience and expiry were rig
 > - **F2.** The Red's organization on GitHub has the identifier `41207733`, and the repository `catalogo`, `880145207`.
 > - **F3.** The organization was called `red-calafate`. On 2 March 2026 it changed its name to `bibliotecas-calafate`. It is the same one, with the same repositories. The previous name became free.
 > - **F4.** On 1 October, the Red turned on the new format of `sub`, with identifiers.
-> - **F5.** In `catalogo` there is another job, `probar` (test). It checks the links on each pull request and also after each change in `main`, with the environment `pruebas` (tests). It doesn't publish anything.
+> - **F5.** In `catalogo` there is another job, `probar` (test). It checks the links on each pull request, with no environment, and also after each change in `main`, there with the environment `pruebas` (tests). It doesn't publish anything.
 > - **F6.** The Red has another repository, `talleres` (workshops). It doesn't publish to the catalogue.
 
 And these are the conditions someone proposed for the role. The first two were written in January:
@@ -183,10 +183,10 @@ The old tokens that were the right job may get in or not: they have already expi
    ```
 
    It has to end in «Todo bien.» (all fine). It tests a fixed list of tokens: it doesn't test every possible one. If you can't get it in fifteen minutes, open `solucion/condicion-mia.json` in the lab, copy it and explain in your own words what keeps out each of the seven.
-3. What happens to your condition if the Red changes its name again? Does it fail open or fail closed?
+3. What happens to your condition if the Red changes its name again? Does it fail open, letting in someone who isn't the right one, or fail closed, keeping out the one who is?
 4. Write one thing your condition does **not** control, even if the token is the right one.
 
-In a real AWS account, these values are written with the issuer in front, `token.actions.githubusercontent.com:sub`, and the condition also asks for the audience, `aud`. Don't copy the class's one into a real account: follow the provider's guide.
+In a real AWS account, these values are written with the issuer in front, `token.actions.githubusercontent.com:sub`, and the condition also asks for the audience, `aud`. AWS also doesn't accept a condition for GitHub that doesn't look at `sub`: the other values are added to that one. Don't copy the class's one into a real account: follow the provider's guide.
 
 **To resume:** the condition, the output and your answers.
 

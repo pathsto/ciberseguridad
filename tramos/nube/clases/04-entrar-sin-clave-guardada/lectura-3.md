@@ -12,8 +12,10 @@ La nube mira cuatro cosas: la **firma**, el **emisor** (quién lo hizo), el **de
 | `repository` | Organización y repositorio, por nombre |
 | `repository_owner_id`, `repository_id` | Lo mismo, por número |
 | `ref` | Qué lo disparó: `refs/heads/main` es la rama `main` |
-| `workflow` | El nombre del trabajo |
+| `workflow` | El nombre del *workflow*: el archivo que dice qué trabajos corren y cuándo |
 | `environment` | El ambiente, si el trabajo usa uno |
+
+Un workflow puede tener varios trabajos (*jobs*), y todos traen el mismo `workflow`. En los casos de esta clase cada workflow tiene uno solo, con el mismo nombre: por eso acá `workflow` alcanza para saber qué trabajo es.
 
 `sub` cambia de forma según el caso:
 

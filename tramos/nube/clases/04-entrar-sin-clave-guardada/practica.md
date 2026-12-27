@@ -105,7 +105,7 @@ Los diez pasaron las primeras comprobaciones: firma, emisor, destinatario y venc
 > - **F2.** La organización de la Red en GitHub tiene el identificador `41207733`, y el repositorio `catalogo`, el `880145207`.
 > - **F3.** La organización se llamaba `red-calafate`. El 2 de marzo de 2026 pasó a llamarse `bibliotecas-calafate`. Es la misma, con los mismos repositorios. El nombre anterior quedó libre.
 > - **F4.** El 1 de octubre, la Red activó el formato nuevo de `sub`, con identificadores.
-> - **F5.** En `catalogo` hay otro trabajo, `probar`. Revisa los enlaces en cada pull request y también después de cada cambio en `main`, con el ambiente `pruebas`. No publica nada.
+> - **F5.** En `catalogo` hay otro trabajo, `probar`. Revisa los enlaces en cada pull request, sin ambiente, y también después de cada cambio en `main`, ahí con el ambiente `pruebas`. No publica nada.
 > - **F6.** La Red tiene otro repositorio, `talleres`. No publica en el catálogo.
 
 Y estas son las condiciones que alguien propuso para el rol. Las dos primeras se escribieron en enero:
@@ -180,10 +180,10 @@ Los tokens viejos que correspondían pueden entrar o no: ya vencieron. Hay más 
    ```
 
    Tiene que terminar en «Todo bien.». Prueba una lista fija de tokens: no prueba todos los posibles. Si no te sale en quince minutos, abrí `solucion/condicion-mia.json` en el laboratorio, copiala y explicá con tus palabras qué deja afuera a cada uno de los siete.
-3. ¿Qué pasa con tu condición si la Red vuelve a cambiar de nombre? ¿Falla abriendo o falla cerrando?
+3. ¿Qué pasa con tu condición si la Red vuelve a cambiar de nombre? ¿Falla abriendo, y entra quien no corresponde, o falla cerrando, y queda afuera quien corresponde?
 4. Escribí una cosa que tu condición **no** controla, aunque el token sea el que corresponde.
 
-En una cuenta real de AWS, estos datos se escriben con el emisor adelante, `token.actions.githubusercontent.com:sub`, y la condición pide también el destinatario, `aud`. No copies la de la clase en una cuenta de verdad: seguí la guía del proveedor.
+En una cuenta real de AWS, estos datos se escriben con el emisor adelante, `token.actions.githubusercontent.com:sub`, y la condición pide también el destinatario, `aud`. Además, AWS no acepta una condición para GitHub que no mire `sub`: los otros datos se suman a ese. No copies la de la clase en una cuenta de verdad: seguí la guía del proveedor.
 
 **Para retomar:** la condición, la salida y tus respuestas.
 
