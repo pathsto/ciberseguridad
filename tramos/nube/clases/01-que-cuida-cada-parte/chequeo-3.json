@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una mutual usa un programa de turnos listo para usar. De sus 40 cuentas, 11 son de personas que ya no trabajan ahí. El proveedor escribe: «Sus datos están protegidos: centro de datos auditado y sistemas al día». ¿Qué dice ese correo sobre las 11 cuentas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no hay riesgo, porque los sistemas están al día",
+        "Que las va a cerrar el proveedor",
+        "Nada: habla de otras tareas"
+      ],
+      "correcta": 2,
+      "explicacion": "Nada. Nombra el edificio y el sistema operativo, que son del proveedor. Las cuentas son de la mutual, y se comprueban con la lista en la mano y viendo que las cerradas ya no entran. El correo puede ser cierto entero: el error es estirarlo hasta una tarea que no nombra."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una planilla de una inmobiliaria estuvo a la vista de cualquiera. La vuelven privada. Hoy la abren en una ventana sin sesión y aparece «acceso denegado». ¿Qué muestra esa prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hoy esa dirección ya no se abre sin sesión",
+        "Que nadie de afuera tiene una copia de la planilla",
+        "Que nadie la llegó a abrir mientras estuvo pública"
+      ],
+      "correcta": 0,
+      "explicacion": "Que hoy, por esa dirección y sin sesión, no se abre. Es una buena prueba de que el arreglo funcionó. No dice nada de antes: alguien pudo bajarla. Para eso hace falta un registro de accesos, si lo había, y quizás preguntarle al proveedor."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "¿Cuál de estas cosas no podés comprobar por tu cuenta y tenés que pedir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que una cuenta tuya dada de baja ya no entra",
+        "Que el proveedor destruyó el disco que sacó",
+        "Que a tu máquina virtual le faltan correcciones"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo del disco: pasa en un lugar al que no entrás. Te puede llegar una respuesta escrita o el informe de alguien de afuera. Las otras dos las mirás o las probás con tu propio acceso, todas las veces que quieras."
+    }
+  ]
+}

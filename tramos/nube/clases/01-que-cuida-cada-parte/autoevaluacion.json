@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una cooperadora escolar guarda sus cuentas en una base administrada. El panel del proveedor dice «Sistema: al día». Quien revisa las cuentas pregunta cómo sabe la cooperadora que es cierto. ¿Qué puede contestar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo comprobó por su cuenta, porque hoy lo vio en el panel",
+        "Que el proveedor lo informa así, y que le puede pedir más detalle",
+        "Que no hay forma de saber nada, porque el sistema no es suyo"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el proveedor lo informa. El panel es la palabra del proveedor puesta en una pantalla, y la cooperadora no puede entrar en ese sistema para compararla. Sirve, con su autor y su fecha. La tercera opción se va al otro extremo: se puede pedir qué versión corre, desde cuándo y si alguien de afuera lo revisó."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En un estudio de arquitectura alguien guardó un plano arriba de otro, en el almacenamiento de archivos. Quieren el de la semana pasada. El panel muestra solo el actual, y nadie leyó si lo que contrataron incluye versiones anteriores. ¿Qué anotan como responsable de recuperarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "El proveedor, porque guarda los archivos",
+        "El estudio, porque los datos son suyos y al proveedor no hay nada que pedirle",
+        "Nadie todavía: falta preguntar si guardan versiones, y por cuánto tiempo"
+      ],
+      "correcta": 2,
+      "explicacion": "Falta un dato. Que el proveedor mantenga el almacenamiento no dice que guarde versiones viejas. Y que el estudio decida sobre sus datos no dice que el proveedor no tenga una. La tabla no lo contesta: lo contesta lo contratado. Conviene preguntarlo hoy, porque si existe un plazo, está corriendo."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una imprenta le dio a un agente permiso para leer todo su almacenamiento. Solo necesita la lista de precios. Alguien dice: «El proveedor cifra todos los discos, así que los contratos de los clientes están fuera de su alcance». ¿Está bien?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: sin la clave del disco, el agente ve datos cifrados",
+        "No: el agente entra con permiso, y recibe los archivos legibles",
+        "No se puede saber sin leer el contrato con el proveedor"
+      ],
+      "correcta": 1,
+      "explicacion": "No está bien. El cifrado del disco sirve si alguien se lleva el disco. Quien entra por el servicio con permiso recibe el archivo ya descifrado. Son dos tareas: cuidar los equipos es del proveedor, y achicar el permiso es de la imprenta. El contrato no hace falta para esto: el permiso ya está a la vista."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un teatro tenía su base de datos instalada en una máquina virtual que administraba. La pasa a una base administrada. ¿Qué deja de hacer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Actualizar el sistema operativo donde corre la base",
+        "Decidir qué cuentas se conectan a la base",
+        "Decidir cuántos años guarda las compras del público"
+      ],
+      "correcta": 0,
+      "explicacion": "Actualizar el sistema operativo. Pasó de IaaS a PaaS, y esa es la fila que cambia de dueño. Quién se conecta es acceso, y cuánto se guarda es cuidar los datos: siguen siendo del teatro. Conviene escribirlo antes de mudarse, para no soltar las tres."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una bodega contrata una máquina virtual. El folleto dice «nube segura y siempre actualizada». El contrato dice «la máquina se entrega sin administración: el cliente mantiene todo lo que corre en ella». ¿Quién actualiza su sistema operativo?",
+      "tipo": "opcion",
+      "opciones": [
+        "El proveedor, porque lo prometió en el folleto",
+        "No se puede saber: los dos textos se contradicen",
+        "La bodega"
+      ],
+      "correcta": 2,
+      "explicacion": "La bodega. El contrato habla justo de lo que corre en esa máquina, y coincide con lo habitual en IaaS. El folleto no dice qué es lo que está actualizado: puede referirse a los equipos del proveedor. Para repartir la tarea alcanza con el contrato. Igual, si la frase molesta, se puede preguntar a qué se refiere."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. Un club de pesca contrató un almacenamiento de archivos y una planilla lista para usar. Pasan tres cosas. (a) La carpeta de actas se abre sin cuenta. (b) El proveedor avisa que esta noche muda equipos de un edificio a otro. (c) El mes pasado el club borró del almacenamiento la lista de socios de 2015, y la presidenta quiere saber si todavía queda en copias del proveedor; en el club nadie leyó el contrato. Para cada una escribí a quién le toca, en qué fila, y qué comprobás o qué pedís. Si falta un dato, escribí la pregunta. Al final, decí qué dato te haría cambiar una de tus respuestas.",
+      "respuesta_modelo": "(a) Le toca al club: es acceso, y en un almacenamiento lo configura quien contrata. Compruebo la configuración de la carpeta y, después de cerrarla, que no se abra en una ventana sin sesión. Eso no me dice si alguien la abrió antes. (b) Le toca al proveedor: es el edificio. El club puede comprobar que sus archivos abren mañana; si la mudanza salió bien adentro, lo tiene que pedir. (c) Falta saber qué dice el contrato: «Del almacenamiento que contratamos, ¿cuánto tiempo quedan en sus copias los archivos que borramos, y cómo confirman que ya no están?». Cambiaría (a) si el contrato dijera que el proveedor administra los permisos de las carpetas.",
+      "explicacion": "En (a) el error más probable es darle la tarea al proveedor porque el almacenamiento es suyo. En (b), decir que lo comprobás porque los archivos abren: eso muestra tus archivos, y no los equipos. En (c), contestar «el club, porque los datos son suyos»: borrar era del club y ya lo hizo; lo que se pregunta es qué guarda el proveedor. Otra pregunta también vale si nombra el servicio y pide un plazo o una confirmación."
+    }
+  ]
+}

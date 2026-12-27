@@ -1,0 +1,32 @@
+{
+  "original": "44b519f2e1cf",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A museum keeps photos in file storage. The provider writes: “On Tuesday we are changing network equipment in the data centre. Also, the key your program uses to upload photos expires on Friday; you can renew it in your dashboard”. What is up to the museum?",
+      "opciones": [
+        "Both things, because the museum contracted the service",
+        "Neither, because the provider is announcing them",
+        "Renewing the key"
+      ],
+      "explicacion": "Renewing the key. They are two tasks in different rows: the network equipment is part of the building, and the key is access. Arriving in the same message doesn't make them one. The most likely mistake is to give everything to whoever signs the notice."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A gym wrote its booking program and runs it on a managed platform. One line of the program lets anyone cancel someone else's booking. In Microsoft's table, “applications” appears as shared in PaaS. Who fixes that line?",
+      "opciones": [
+        "The gym: the code is its part",
+        "The provider: the platform is its own",
+        "Both, half and half: it says “shared”"
+      ],
+      "explicacion": "The gym. “Shared” means the row has two parts, each with its owner: the provider maintains the platform, and the customer answers for its program's code and configuration. The most likely mistake is to read it as “half and half” and sit waiting."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A neighbourhood centre has a managed database. It wants to know whether it will find out before a scheduled outage. Which question is useful?",
+      "opciones": [
+        "Does your service have few outages, and do you fix them as soon as possible?",
+        "How many days' notice do you give of a scheduled database outage, and to which email address?",
+        "Is your service ready to keep running if a building fails?"
+      ],
+      "explicacion": "The second: it names the service, the event and two details that are answered with a number and an address. Anyone would answer yes to the first. The third is a good question for something else: it is about failures, not about whether they give notice."
+    }
+  }
+}

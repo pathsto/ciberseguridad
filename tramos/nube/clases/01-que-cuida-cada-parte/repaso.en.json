@@ -1,0 +1,32 @@
+{
+  "original": "d28f20f04c1d",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. Two virtual machines run on one computer, both with Debian. Someone updates that computer's operating system. What happens to the system of the two virtual machines?",
+      "opciones": [
+        "It is updated too: they run on that computer",
+        "It stays the same: each one has its own",
+        "It is updated when they restart"
+      ],
+      "explicacion": "It stays the same. Each virtual machine has its own operating system, and someone has to update it separately. The most likely mistake is to think that what is below fixes what is above. Today the question is whose task each one is when the computer below belongs to another company."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An employee leaves a locksmith's. She used to get into the server from her laptop with an SSH key, without typing a password. That day they change her password and touch nothing else. Can she get in tomorrow from the laptop?",
+      "opciones": [
+        "Yes, because the SSH key is another way in",
+        "No, because the old password no longer works",
+        "No, because the account was closed"
+      ],
+      "explicacion": "Yes. Changing the password closes one way in, and the one in use was another. The account is still open and its SSH key is still authorised. You have to close the account, remove the key and check that it no longer gets in. In the cloud this task is the same, and nobody does it for you."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. In a candle factory, an agent has to read the folder `horarios` (schedules) and must not read `sueldos` (salaries). They test that it reads `horarios`. Which test is missing?",
+      "opciones": [
+        "That it reads `horarios` tomorrow too",
+        "That it takes less than a second",
+        "That it is rejected when it asks for `sueldos`"
+      ],
+      "explicacion": "The rejection. With full permission, reading `horarios` also works: that test alone doesn't tell a just-enough permission from a huge one. The most common mistake is to test only what has to work. Today you will use both sides as evidence."
+    }
+  }
+}

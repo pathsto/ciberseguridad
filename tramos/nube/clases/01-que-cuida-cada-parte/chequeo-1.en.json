@@ -1,0 +1,32 @@
+{
+  "original": "6bc91f86bbfa",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A distribution company kept its delivery schedule on a computer in its office. It moves it to another company's ready-to-use service, which opens in the browser. Which of these tasks is still the distribution company's?",
+      "opciones": [
+        "Changing the server's disk when it breaks",
+        "Closing the account of someone who stops working there",
+        "Installing the fixes for the server's operating system"
+      ],
+      "explicacion": "Closing the account. Only the distribution company knows who stopped working there. The disk and the operating system are on the other company's server, and the distribution company has no way to reach them. The most likely mistake is to think that, if the service comes ready, the accounts come sorted out too."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A plant nursery contracts a virtual machine, without any management service. Eight months later, its operating system doesn't have a single fix installed. What happened?",
+      "opciones": [
+        "The provider didn't deliver: the machine runs in its building",
+        "Nothing odd: in the cloud the system updates without anyone asking",
+        "The nursery didn't do a task that was its own"
+      ],
+      "explicacion": "The task was the nursery's. In IaaS, what is inside the machine belongs to the customer, from the operating system up. The provider looks after the building and the physical machine. Fixes can be scheduled to install themselves, but whoever manages the machine has to set that up, and check that it works."
+    },
+    "c1-3": {
+      "enunciado": "A virtual machine, a managed database and ready-to-use email. Which task is up to the customer in all three?",
+      "opciones": [
+        "Deciding who gets in and with which permission",
+        "Updating the operating system",
+        "Deciding who enters the data centre"
+      ],
+      "explicacion": "Deciding who gets in. It doesn't change with the type of service. Updating the operating system does change: of the three, only for the virtual machine is it up to the customer. And the provider is the one who lets people into the data centre. If you hesitated, ask yourself who knows what is needed to decide."
+    }
+  }
+}
