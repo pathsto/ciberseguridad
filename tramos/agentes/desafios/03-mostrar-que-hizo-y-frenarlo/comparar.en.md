@@ -1,10 +1,12 @@
 ---
-original: ff418c526ade
+original: 4662c2b480bd
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** parts 1 and 4 are enough.
+-->
 
 ## 1. The run
 
@@ -211,7 +213,7 @@ Yours can use another point, or another reason not to do what was asked for, suc
 
 ## What next
 
-If the objectives of your version are “achieved”, choose one fact of each and check it: with that, the challenge is complete. If one is “not yet”, fix that part and compare again.
+If <!-- con-niveles the objectives of your version--><!-- sin-niveles -->all four objectives<!-- /sin-niveles --> are “achieved”, choose one fact of each and check it: with that, the challenge is complete. If one is “not yet”, fix that part and compare again.
 
 To see that you understood it, answer without looking: which line of the log would make you change the answer to e? And which cap would you change if the track could take 170 seconds?
 

@@ -15,7 +15,9 @@ Es la rúbrica del tramo, escrita como casillas que se pueden observar. Se usa d
 
 No se suma por estilo, largo ni fluidez.
 
+<!-- con-niveles
 **Si hacés solo lo esencial:** elegí el par B y B2. El caso A necesita la clase 8, que es para profundizar. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+-->
 
 **Niveles.** Un criterio queda en **logrado** cuando están marcadas todas sus casillas de «Logrado», y en **destacado** cuando además está marcada la de «Destacado», hecho sin que te lo pidieran. Si falta alguna casilla de «Logrado», queda en **todavía no**.
 
@@ -101,11 +103,11 @@ Destacado:
 
 | Criterio | Clases del tramo |
 |---|---|
-| 1. Encontrar las fallas | La de la falla que no viste: 3, contratos; 6, permisos; 7, confirmar; 10, registros. Para profundizar: 5, memoria; 8, reintentos; 9, límites |
-| 2. Probar, arreglar y predecir | 12, corregir por cómo quedó la base; y la clase de esa falla. Para profundizar: 11, probar el programa |
-| 3. Elegir quién lo hace | 2, quién hace cada trabajo, al final de la parte 2 de la práctica. Para profundizar: 1, reglas, una llamada, un agente o una persona |
-| 4. Separar lo que dijo de lo que hizo | 2, quién ejecuta; 10, qué prueba un registro. Para profundizar: 8, qué quiere decir que no haya respuesta |
-| 5. Decidir con una serie | 13, corridas y sorteos. Para profundizar: 14, costo por tarea cumplida |
+| 1. Encontrar las fallas | La de la falla que no viste: 3, contratos; 6, permisos; 7, confirmar; 10, registros. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 5, memoria; 8, reintentos; 9, límites |
+| 2. Probar, arreglar y predecir | 12, corregir por cómo quedó la base; y la clase de esa falla. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 11, probar el programa |
+| 3. Elegir quién lo hace | 2, quién hace cada trabajo, al final de la parte 2 de la práctica. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 1, reglas, una llamada, un agente o una persona |
+| 4. Separar lo que dijo de lo que hizo | 2, quién ejecuta; 10, qué prueba un registro. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 8, qué quiere decir que no haya respuesta |
+| 5. Decidir con una serie | 13, corridas y sorteos. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 14, costo por tarea cumplida |
 | 6. Usar los tramos anteriores | Las clases de *Cómo funcionan los modelos de IA* y de *Datos y bases de datos* que nombra «Para comparar» |
 
 Los casos no piden recortar un contexto por tamaño dentro de un agente, escribir un corrector de casos ni repartir un trabajo entre varios agentes. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.

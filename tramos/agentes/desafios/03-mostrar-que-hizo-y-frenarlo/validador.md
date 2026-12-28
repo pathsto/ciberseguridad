@@ -2,6 +2,7 @@ Actuá como **validador** de un ejercicio sobre agentes: registros, límites, pr
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde te habla de «vos», soy yo.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -11,6 +12,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivos 1 y 4: igual que en la completa.
 - Objetivos 2 y 3: optativos. Son `atender` y sus pruebas.
 - Qué te voy a pegar: las partes 1 y 4.
+-->
 
 ## El caso
 

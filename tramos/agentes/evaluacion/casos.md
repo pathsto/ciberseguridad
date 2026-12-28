@@ -2,7 +2,9 @@
 
 Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste en todo el tramo. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
 
+<!-- con-niveles
 **Si hacés solo lo esencial:** elegí el par B y B2. El caso A necesita la clase 8, que es para profundizar. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+-->
 
 **Se resuelven en papel.** No hace falta abrir una terminal ni usar un modelo. Las organizaciones, las corridas y los precios son inventados. Los registros están recortados. El [README](README.md) dice qué corrimos de verdad y qué no.
 

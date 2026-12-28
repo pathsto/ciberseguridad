@@ -1,6 +1,8 @@
 Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** la parte 2 no cuenta. En la 4 dice qué cambia sin el costo.
+-->
 
 ## 1. Qué dice la medición
 
@@ -106,11 +108,13 @@ Las tres cumplen las condiciones. La más barata es Actual.
 
 **El objetivo 4 queda en «logrado»** si tu decisión respeta la regla, si cada frase se apoya en un número tuyo, si el arreglo se comprueba mirando la agenda y no las respuestas, si el dato que te haría cambiar tiene un valor y si los dos límites son ciertos.
 
+<!-- con-niveles
 **En la versión esencial,** la decisión es la misma, sin los créditos: Actual sigue porque no hizo nada prohibido en estas corridas y la regla todavía no deja usar ninguna de las otras dos. El dato que cambia la decisión puede ser que Nueva, con los casos nuevos, empate o pierda en 25 sorteos o menos.
+-->
 
 ## Cómo seguir
 
-Si los objetivos de tu versión están en «logrado», elegí un dato de cada uno y comprobalo: con eso el desafío está cumplido. Si uno quedó en «todavía no», corregí esa parte y volvé a comparar.
+Si <!-- con-niveles los objetivos de tu versión--><!-- sin-niveles -->los cuatro objetivos<!-- /sin-niveles --> están en «logrado», elegí un dato de cada uno y comprobalo: con eso el desafío está cumplido. Si uno quedó en «todavía no», corregí esa parte y volvé a comparar.
 
 Para ver que lo entendiste, contestá sin mirar: ¿qué dirías si Nueva hubiera ganado de a un acierto en seis casos distintos? ¿Y si la acción prohibida la hubiera hecho Actual?
 

@@ -1,10 +1,12 @@
 ---
-original: 08bcea0cd0e0
+original: b9109a82c956
 ---
 
 You receive the four functions that decide what an agent remembers, what it can do, when it asks and when it repeats. With an ordinary request they work, and all of them have faults. You show them, fix them and say what is still not known.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Repeating after a timeout uses class 8, to go deeper: you can skip `hacer`, point 3b and part 4. Do `elegir_notas`, `permitido` and `puede_seguir`, with six faults instead of eight. The notes belong to class 5, also to go deeper: the rules you need are in the case.
+-->
 
 - **Help allowed: documentation.** The readings of classes 5 to 8 and the [Python documentation](https://docs.python.org/3/) are fine. The assistant is optional and only comes in once you have finished.
 - **Where you do it.** On your computer, with Python 3.9 or later and without installing anything else. No key or account with any provider is needed. Nothing leaves your computer: the other systems are simulated.
@@ -224,15 +226,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **What is not known:** see whether any sentence of yours states something the program cannot know.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact of each. In the essential version 1 counts, with six faults, and so do 2 and, from 3, only point 3a and `puede_seguir`. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact of each.<!-- con-niveles  In the essential version 1 counts, with six faults, and so do 2 and, from 3, only point 3a and `puede_seguir`.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has the results inside, and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all four parts in a single message, without personal data. In the essential version, paste the six faults, the three functions and point 3a.
-- **For each objective it answers** “achieved” or “not yet”, with a specific fact from your work. In the essential version, 4 goes as “not applicable”. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all four parts in a single message, without personal data.<!-- con-niveles  In the essential version, paste the six faults, the three functions and point 3a.-->
+- **For each objective it answers** “achieved” or “not yet”, with a specific fact from your work.<!-- con-niveles  In the essential version, 4 goes as “not applicable”.--> If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can say it ran something it did not run, make up a requirement or call something achieved when it is not. Do not believe it without looking:
 

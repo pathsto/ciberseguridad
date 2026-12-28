@@ -2,6 +2,7 @@ Actuá como **validador** de un ejercicio sobre agentes: comparar versiones con 
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde te habla de «vos», soy yo.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -12,6 +13,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivo 2: optativo. Es la parte del costo.
 - Objetivo 4: igual que en la completa, sin el costo. No me lo pidas para defender la decisión.
 - Qué te voy a pegar: las partes 1, 3 y 4.
+-->
 
 ## El caso
 

@@ -1,11 +1,12 @@
 ---
-original: cb22f5485a6c
+original: 26ea8276301d
 ---
 
 Act as the **validator** of an exercise about agents: logs, limits, tests and cases, on paper and in Python. I am going to paste my work and you are going to tell me, objective by objective, whether it is achieved and which specific fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
 
 What follows, up to “The four objectives”, is the assignment I received. Where it says “you”, that is me.
 
+<!-- con-niveles
 ## Which version I did
 
 Version I did: ______ (write “essential” or “full” here)
@@ -15,6 +16,7 @@ If that line is blank, ask me which one I did and wait. If I did the full one, t
 - Objectives 1 and 4: same as in the full version.
 - Objectives 2 and 3: optional. They are `atender` and its tests.
 - What I will paste: parts 1 and 4.
+-->
 
 ## The case
 

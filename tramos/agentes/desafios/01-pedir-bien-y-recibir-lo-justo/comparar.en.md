@@ -1,10 +1,12 @@
 ---
-original: f95b658cff3f
+original: e8c591e28415
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** part 1 and `armar_contexto` do not count. Part 3 says which tests to skip.
+-->
 
 ## 1. Who does each job
 
@@ -142,7 +144,7 @@ def atender(modelo, pedido, tope):
     raise RuntimeError("eight turns without a final answer")
 ```
 
-**To test yours,** save `CHARLA` and these lines below your program and run it. On each line, the left and the right have to be the same. If you did the essential version, delete the four lines on `armar_contexto`: you do not need `CHARLA`.
+**To test yours,** save `CHARLA` and these lines below your program and run it. On each line, the left and the right have to be the same.<!-- con-niveles  If you did the essential version, delete the four lines on `armar_contexto`: you do not need `CHARLA`.-->
 
 ```python
 BIEN = {"coche": "verde", "dia": 14, "personas": 10}
@@ -194,7 +196,7 @@ With a cap of 108, what is left is **1, 5, 7, 10 and 11**: 89 words. Message 9 w
 
 **The tests do not look at the cut.** Give `atender` a script with nine requests and no answer: after eight calls to the model it has to end with your error.
 
-**Objective 3 is “achieved”** if all the tests match, if it cuts at eight turns, if you chose those pinned messages with their reason and if your program runs nothing before validating. In the essential version, the pinned messages do not count.
+**Objective 3 is “achieved”** if all the tests match, if it cuts at eight turns, if you chose those pinned messages with their reason and if your program runs nothing before validating.<!-- con-niveles  In the essential version, the pinned messages do not count.-->
 
 ## 4. What it said and what was done
 
@@ -211,7 +213,7 @@ In C, the group will go looking for the wrong car even though the ride is booked
 
 ## What next
 
-If the objectives of your version are “achieved”, choose one fact of each and check it: with that, the challenge is complete. If one is “not yet”, fix that part and compare again.
+If <!-- con-niveles the objectives of your version--><!-- sin-niveles -->all four objectives<!-- /sin-niveles --> are “achieved”, choose one fact of each and check it: with that, the challenge is complete. If one is “not yet”, fix that part and compare again.
 
 To see that you understood it, answer without looking: what would change in your program if a fourth car were added? And which fact would you pin if Renata went back to Saturday the 13th?
 

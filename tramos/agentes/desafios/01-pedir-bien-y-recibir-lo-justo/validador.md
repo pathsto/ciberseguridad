@@ -2,6 +2,7 @@ Actuá como **validador** de un ejercicio sobre agentes: contratos de herramient
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde te habla de «vos», soy yo.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -12,6 +13,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivos 2 y 4: igual que en la completa.
 - Objetivo 3: solo `validar` y `atender`. `armar_contexto`, los `fijos` y los números que quedan son optativos. `atender` puede mandar siempre todos los mensajes: no pruebes el tope ni qué mensajes manda.
 - Qué te voy a pegar: la parte 2, `validar` y `atender`, y la parte 4.
+-->
 
 ## El caso
 

@@ -1,12 +1,14 @@
 ---
-original: 338455bb57b8
+original: 1810081dcbb4
 ---
 
 # Cases to validate yourself in Agent design and verification
 
 Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw across the whole stage. No case tells you which class applies. Choosing it is part of the work.
 
+<!-- con-niveles
 **If you're doing only the essential classes:** choose the pair B and B2. Case A needs class 8, which is for going deeper. The parts marked “to go deeper” are optional and don't hold back any box.
+-->
 
 **They are solved on paper.** You do not need to open a terminal or use a model. The organizations, the runs and the prices are invented. The logs are trimmed. The [README](README.md) says what we actually ran and what we did not.
 

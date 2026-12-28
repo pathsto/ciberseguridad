@@ -1,9 +1,10 @@
 ---
-original: 70e02254d16d
+original: 1669e452ce7f
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Agent design and verification**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 16. Follow these rules for the whole conversation, even if I ask you for something else later.
 
+<!-- con-niveles
 ## Which version I am doing
 
 Version I am doing: ______ (write “essential” or “full” here)
@@ -13,6 +14,7 @@ If that line is blank, ask me at the start, together with the three questions. I
 - Parts 1 to 5: same as in the full version, with these limits. The faults in the program are about contracts, permissions, confirming or logs: do not include faults about memory, retries or caps. In part 5, if you ask about the cost, give me the calculation: everything spent divided by the correct runs.
 - Part 6: about AI models, ask about false answers given with confidence or instructions slipped into someone else's text. About databases, ask about `NULL`, joins or backups.
 - What to review: first the essential classes, 2, 3, 6, 7, 10, 12 and 13. The others are to go deeper: if you name one, say it is optional.
+-->
 
 ## Before starting
 
@@ -77,11 +79,11 @@ Write it in this form:
 1. **A table** with the six criteria. For each one: the level, **a verbatim quote of mine** that justifies it, the section of the material or of the checklist you are basing it on (if you could read it) and what was missing for the next level.
 2. **What I did not show:** the criteria at “not shown”, with what was missing in one line each.
 3. **What to review**, according to those criteria:
-   - Find the faults: the class for the fault I missed. They are 3 (contracts), 6 (permissions), 7 (confirming) and 10 (logs). To go deeper: 5 (memory), 8 (retries) and 9 (limits).
-   - Test, fix and predict: class 12 (marking by the final state). To go deeper: 11 (testing the program).
-   - Choose who does it: class 2 (at the end of part 2 of the practice). To go deeper: 1.
-   - Separate what it said from what it did: classes 2 (who runs things) and 10. To go deeper: 8.
-   - Decide with a series: class 13 (runs). To go deeper: 14 (cost).
+   - Find the faults: the class for the fault I missed. They are 3 (contracts), 6 (permissions), 7 (confirming) and 10 (logs). <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 5 (memory), 8 (retries) and 9 (limits).
+   - Test, fix and predict: class 12 (marking by the final state). <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 11 (testing the program).
+   - Choose who does it: class 2 (at the end of part 2 of the practice). <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 1.
+   - Separate what it said from what it did: classes 2 (who runs things) and 10. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 8.
+   - Decide with a series: class 13 (runs). <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 14 (cost).
    - Use the earlier stages: the topic of the question, in How AI models work or in Data and databases.
 4. **Your doubts:** where you are unsure of your assessment and which mistakes of yours are possible (for example, whether the program you made up had another fault or whether a calculation did not add up).
 5. **At the very end, on the last line:** that this feedback is a suggestion and does not decide whether I passed; that I should compare it with the stage's checklist and with the material; and that the rule is on the stage's assessment page, on the site.

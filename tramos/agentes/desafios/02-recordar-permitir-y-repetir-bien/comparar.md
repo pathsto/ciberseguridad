@@ -1,6 +1,8 @@
 Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** `hacer`, el punto 3b y la parte 4 no cuentan. Antes de las pruebas dice cuáles saltear.
+-->
 
 ## 1. Las fallas
 
@@ -28,7 +30,7 @@ Con dos por función alcanza. Estas son las que encontramos nosotros; si la tuya
 
 En `puede_seguir`, las fallas se ven con `mandar_mensaje`. Las otras herramientas ni llegan a la confirmación.
 
-**El objetivo 1 queda en «logrado»** si tenés dos distintas por función y las ocho fallan de verdad con las funciones recibidas. En la versión esencial son seis: las de `hacer` no cuentan.
+**El objetivo 1 queda en «logrado»** si tenés dos distintas por función y las ocho fallan de verdad con las funciones recibidas.<!-- con-niveles  En la versión esencial son seis: las de `hacer` no cuentan.-->
 
 ## 2 y 3. Cuatro funciones que cumplen
 
@@ -114,7 +116,7 @@ def hacer(pedido, corrida, paso, sistema, libreta, esperar):
     return {"derivar": f"Pedí {nombre} cuatro veces y estaba ocupado. No se hizo."}
 ```
 
-**Para probar las tuyas,** pegalas debajo de `sistemas.py` y, después, estas líneas. En cada renglón, lo que devuelve tu función va primero y lo esperado, después. Tienen que ser iguales. Si hiciste la versión esencial, borrá desde `print("hacer")` hasta la 34, y también la 36. La 35 queda, con el renglón de `otro` que tiene arriba.
+**Para probar las tuyas,** pegalas debajo de `sistemas.py` y, después, estas líneas. En cada renglón, lo que devuelve tu función va primero y lo esperado, después. Tienen que ser iguales.<!-- con-niveles  Si hiciste la versión esencial, borrá desde `print("hacer")` hasta la 34, y también la 36. La 35 queda, con el renglón de `otro` que tiene arriba.-->
 
 ```python
 def nota(tema, dato, pertenece="Renata", origen="persona", anotada=2, vence=30):
@@ -242,7 +244,7 @@ Cuatro detalles que suelen fallar:
 - El paso queda anotado en la `libreta` **antes** de la primera llamada. Si se anota después, un corte durante esa llamada no deja rastro.
 - Cuando `mandar_mensaje` vuelve después de un corte, se deriva sin pedirlo otra vez. Repetirlo vale solo si tu `libreta` dice que lo último fue «ocupado».
 
-**El objetivo 2 queda en «logrado»** si pasan las pruebas 1 a 16. **El objetivo 3,** si pasan las 17 a 36, si tu `hacer` cumple esas dos cosas y si coinciden las dos tablas. En la versión esencial, si pasan las 17 a 23 y la 35, y coincide la tabla 3a.
+**El objetivo 2 queda en «logrado»** si pasan las pruebas 1 a 16. **El objetivo 3,** si pasan las 17 a 36, si tu `hacer` cumple esas dos cosas y si coinciden las dos tablas.<!-- con-niveles  En la versión esencial, si pasan las 17 a 23 y la 35, y coincide la tabla 3a.-->
 
 ## 4. Lo que no se puede saber
 
@@ -256,7 +258,7 @@ Cuatro detalles que suelen fallar:
 
 ## Cómo seguir
 
-Si los objetivos de tu versión están en «logrado», elegí un dato de cada uno y comprobalo: con eso el desafío está cumplido. Si uno quedó en «todavía no», corregí esa parte y volvé a comparar.
+Si <!-- con-niveles los objetivos de tu versión--><!-- sin-niveles -->los cuatro objetivos<!-- /sin-niveles --> están en «logrado», elegí un dato de cada uno y comprobalo: con eso el desafío está cumplido. Si uno quedó en «todavía no», corregí esa parte y volvé a comparar.
 
 Para ver que lo entendiste, contestá sin mirar: ¿qué cambiaría si la oficina de turismo también pudiera leer los borradores? ¿Y si se pudiera consultar qué mensajes salieron?
 

@@ -1,6 +1,8 @@
 Una asociación quiere que un agente anote paseos en tranvía. Decidís qué trabajos necesitan un agente, escribís los contratos de sus dos herramientas y programás lo que lo rodea: el ciclo, la validación y lo que recibe el modelo en cada vuelta.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 1 y `armar_contexto`, la 4. Son para profundizar: podés saltearlas. Hacé la parte 2, `validar` y `atender` en la 3, y la 4. `atender` puede mandar siempre todos los mensajes.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 1 a 4 y la [documentación de Python](https://docs.python.org/es/3/). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con Python 3.9 o posterior y sin instalar nada más. Las partes 1 y 2 salen en papel. No hace falta clave ni cuenta de ningún proveedor.
@@ -187,15 +189,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Un guion:** corrélo con la agenda vacía y compará la respuesta final con lo que quedó en `PASEOS`.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan el 2, el 4 y, del 3, solo `validar` y `atender`. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuentan el 2, el 4 y, del 3, solo `validar` y `atender`.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae los resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje, sin datos personales. En la esencial van la parte 2, `validar` y `atender`, y la parte 4.
-- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto de tu trabajo. En la esencial, el 1 va como «no corresponde». Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje, sin datos personales.<!-- con-niveles  En la esencial van la parte 2, `validar` y `atender`, y la parte 4.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto de tu trabajo.<!-- con-niveles  En la esencial, el 1 va como «no corresponde».--> Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede decir que corrió algo que no corrió, inventar un requisito o dar por logrado algo que no está. No le creas sin mirar:
 

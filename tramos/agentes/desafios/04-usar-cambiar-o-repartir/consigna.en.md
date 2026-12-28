@@ -1,10 +1,12 @@
 ---
-original: 1e6ec75e63ee
+original: 010a2f060a76
 ---
 
 An association has an agent and two possible replacements: the same one with another prompt and a team of three. You measure whether they improve, how much each completed task costs and what broke when the work was split. Then you decide.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Part 2, the one about cost, uses class 14, to go deeper: you can skip it. Do the other three. In part 4, decide without looking at cost.
+-->
 
 - **Help allowed: documentation.** The readings of classes 13 to 15 and the [Python documentation](https://docs.python.org/3/) are fine. The assistant is optional and only comes in once you have finished.
 - **Where you do it.** Almost everything, on paper and with a calculator. The resampling, on your computer, with Python 3.9 or later and without installing anything else. No key or account with any provider is needed.
@@ -145,15 +147,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **Your decision:** look for the number each sentence rests on.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact of each. In the essential version 1, 3 and 4 count, without looking at cost. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact of each.<!-- con-niveles  In the essential version 1, 3 and 4 count, without looking at cost.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has the results inside, and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all four parts in a single message, without personal data. In the essential version, paste parts 1, 3 and 4.
-- **For each objective it answers** “achieved” or “not yet”, with a specific fact from your work. In the essential version, 2 goes as “not applicable”. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all four parts in a single message, without personal data.<!-- con-niveles  In the essential version, paste parts 1, 3 and 4.-->
+- **For each objective it answers** “achieved” or “not yet”, with a specific fact from your work.<!-- con-niveles  In the essential version, 2 goes as “not applicable”.--> If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can say it ran something it did not run, make up a requirement or call something achieved when it is not. Do not believe it without looking:
 

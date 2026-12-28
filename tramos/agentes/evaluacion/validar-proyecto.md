@@ -52,6 +52,7 @@ OBJETIVOS
    ejemplo y el informe. No hay claves ni datos reales. Si hubo ayuda, dice qué se pidió, qué se descartó
    y por qué, y cómo se comprobó lo aceptado.
 
+<!-- con-niveles
 SI HAGO SOLO LAS CLASES ESENCIALES
 Vale solo si te lo digo. Si no te digo nada, validá todo, sin preguntármelo. Son optativas estas partes:
 - del objetivo 1, por qué no alcanza con reglas ni con una sola llamada a un modelo;
@@ -60,6 +61,7 @@ Vale solo si te lo digo. Si no te digo nada, validá todo, sin preguntármelo. S
 - del objetivo 6, el costo.
 Lo optativo que no hice, saltealo: no baja ningún objetivo ni cuenta como algo que falta. Si no hice el
 objetivo 4, ponele «optativo». Lo optativo que sí hice, validalo como el resto.
+-->
 
 QUÉ TE VOY A PEGAR
 El enlace o la lista de archivos del repositorio, la página, el código, las pruebas y su salida, qué
@@ -114,13 +116,13 @@ CÓMO LO COMPROBÁS
 
 QUÉ ME CONTESTÁS
 1. Una línea: qué leíste y qué no pudiste comprobar. Decí también si ejecutaste algo o solo leíste.
-2. Una tabla con los siete objetivos. En cada uno, «logrado», «todavía no» u «optativo», y el dato de mi trabajo
+2. Una tabla con los siete objetivos. En cada uno, <!-- con-niveles «logrado», «todavía no» u «optativo»--><!-- sin-niveles -->«logrado» o «todavía no»<!-- /sin-niveles -->, y el dato de mi trabajo
    que lo muestra: una cita corta, una línea de código o un número. Si falta, decí en qué parte lo
    buscaste.
 3. Por cada «todavía no», nombrá todo lo que falta en ese objetivo, no solo lo primero, y dame una pista:
    dónde mirar o qué preguntarme. No escribas la parte que falta ni me la corrijas, aunque te lo pida.
 4. Tus dudas: dónde podrías haberte equivocado.
-5. Al final: si los siete están en «logrado», o en «optativo» el 4 cuando corresponde, decime que el
+5. Al final: si los siete están en «logrado»,<!-- con-niveles  o en «optativo» el 4 cuando corresponde,--> decime que el
    proyecto está terminado según lo que pude mostrar, que busque en mi trabajo un dato de cada objetivo y
    que decido yo. Si no, decime qué corregir primero.
 
@@ -146,7 +148,7 @@ Lo decidís vos. El proyecto está cuando los siete objetivos quedan en «lograd
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hacés solo las clases esenciales, son optativas la casilla «Pruebas» y estas partes de otras: en «Página», por qué no alcanzan unas reglas ni una sola llamada; en «Programa», la línea que evita repetir y la que corta; en «Informe», el costo, y en «Publicado», las pruebas. Salteá lo optativo que no hiciste. Si hacés el tramo completo, van todas.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está.<!-- con-niveles  Si hacés solo las clases esenciales, son optativas la casilla «Pruebas» y estas partes de otras: en «Página», por qué no alcanzan unas reglas ni una sola llamada; en «Programa», la línea que evita repetir y la que corta; en «Informe», el costo, y en «Publicado», las pruebas. Salteá lo optativo que no hiciste. Si hacés el tramo completo, van todas.-->
 
 - [ ] **Página.** Dice qué hace, qué no hace, cuándo deriva y por qué no alcanzan unas reglas ni una sola llamada.
 - [ ] **Herramientas.** Son entre tres y cinco. Una cambia datos y una hace algo que no se deshace, simulado.

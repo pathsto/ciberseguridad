@@ -1,11 +1,12 @@
 ---
-original: 658d066664ca
+original: 88af36e13d10
 ---
 
 Act as the **validator** of an exercise about agents: tool contracts, context and the loop, in Python. I am going to paste my work and you are going to tell me, objective by objective, whether it is achieved and which specific fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
 
 What follows, up to “The four objectives”, is the assignment I received. Where it says “you”, that is me.
 
+<!-- con-niveles
 ## Which version I did
 
 Version I did: ______ (write “essential” or “full” here)
@@ -16,6 +17,7 @@ If that line is blank, ask me which one I did and wait. If I did the full one, t
 - Objectives 2 and 4: same as in the full version.
 - Objective 3: only `validar` and `atender`. `armar_contexto`, the `fijos` and the numbers that are left are optional. `atender` can always send all the messages: do not test the cap or which messages it sends.
 - What I will paste: part 2, `validar` and `atender`, and part 4.
+-->
 
 ## The case
 

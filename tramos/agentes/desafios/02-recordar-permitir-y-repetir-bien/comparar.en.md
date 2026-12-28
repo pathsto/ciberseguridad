@@ -1,10 +1,12 @@
 ---
-original: 0b13b67450ea
+original: d7772d9fe39f
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** `hacer`, point 3b and part 4 do not count. Before the tests it says which ones to skip.
+-->
 
 ## 1. The faults
 
@@ -32,7 +34,7 @@ Two per function are enough. These are the ones we found; if yours is another, r
 
 In `puede_seguir`, the faults show with `mandar_mensaje`. The other tools do not even get to the confirmation.
 
-**Objective 1 is “achieved”** if you have two different ones per function and all eight really fail with the functions you received. In the essential version there are six: those in `hacer` do not count.
+**Objective 1 is “achieved”** if you have two different ones per function and all eight really fail with the functions you received.<!-- con-niveles  In the essential version there are six: those in `hacer` do not count.-->
 
 ## 2 and 3. Four functions that meet the assignment
 
@@ -118,7 +120,7 @@ def hacer(pedido, corrida, paso, sistema, libreta, esperar):
     return {"derivar": f"I asked for {nombre} four times and it was busy. It was not done."}
 ```
 
-**To test yours,** paste them below `sistemas.py` and, after them, these lines. On each line, what your function returns comes first and what is expected, after. They have to be the same. If you did the essential version, delete from `print("hacer")` to number 34, and number 36 too. Number 35 stays, with the `otro` line above it.
+**To test yours,** paste them below `sistemas.py` and, after them, these lines. On each line, what your function returns comes first and what is expected, after. They have to be the same.<!-- con-niveles  If you did the essential version, delete from `print("hacer")` to number 34, and number 36 too. Number 35 stays, with the `otro` line above it.-->
 
 ```python
 def nota(tema, dato, pertenece="Renata", origen="persona", anotada=2, vence=30):
@@ -246,7 +248,7 @@ Four details that often fail:
 - The step is written down in `libreta` **before** the first call. If it is written down afterwards, a cut during that call leaves no trace.
 - When `mandar_mensaje` comes back after a cut, it is handed over without asking for it again. Repeating it is fine only if your `libreta` says that the last thing was “busy”.
 
-**Objective 2 is “achieved”** if tests 1 to 16 pass. **Objective 3,** if 17 to 36 pass, if your `hacer` does those two things and if both tables match. In the essential version, if 17 to 23 and 35 pass and table 3a matches.
+**Objective 2 is “achieved”** if tests 1 to 16 pass. **Objective 3,** if 17 to 36 pass, if your `hacer` does those two things and if both tables match.<!-- con-niveles  In the essential version, if 17 to 23 and 35 pass and table 3a matches.-->
 
 ## 4. What cannot be known
 
@@ -260,7 +262,7 @@ Four details that often fail:
 
 ## What next
 
-If the objectives of your version are “achieved”, choose one fact of each and check it: with that, the challenge is complete. If one is “not yet”, fix that part and compare again.
+If <!-- con-niveles the objectives of your version--><!-- sin-niveles -->all four objectives<!-- /sin-niveles --> are “achieved”, choose one fact of each and check it: with that, the challenge is complete. If one is “not yet”, fix that part and compare again.
 
 To see that you understood it, answer without looking: what would change if the tourist office could also read the drafts? And if you could look up which messages went out?
 

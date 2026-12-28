@@ -1,6 +1,8 @@
 Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** la parte 1 y `armar_contexto` no cuentan. En la parte 3 dice qué pruebas saltear.
+-->
 
 ## 1. Quién resuelve cada trabajo
 
@@ -138,7 +140,7 @@ def atender(modelo, pedido, tope):
     raise RuntimeError("ocho vueltas sin una respuesta final")
 ```
 
-**Para probar el tuyo,** guardá `CHARLA` y estas líneas debajo de tu programa y corrélo. En cada renglón, lo de la izquierda y lo de la derecha tienen que ser iguales. Si hiciste la versión esencial, borrá los cuatro renglones de `armar_contexto`: `CHARLA` no hace falta.
+**Para probar el tuyo,** guardá `CHARLA` y estas líneas debajo de tu programa y corrélo. En cada renglón, lo de la izquierda y lo de la derecha tienen que ser iguales.<!-- con-niveles  Si hiciste la versión esencial, borrá los cuatro renglones de `armar_contexto`: `CHARLA` no hace falta.-->
 
 ```python
 BIEN = {"coche": "verde", "dia": 14, "personas": 10}
@@ -190,7 +192,7 @@ Con un tope de 95 quedan **1, 5, 7, 10 y 11**: 77 palabras. El 9 entraría solo,
 
 **Las pruebas no miran el corte.** Pasale a `atender` un guion con nueve pedidos y ninguna respuesta: después de ocho llamadas al modelo tiene que terminar con tu error.
 
-**El objetivo 3 queda en «logrado»** si coinciden todas las pruebas, si corta a las ocho vueltas, si elegiste esos fijos con su motivo y si tu programa no ejecuta nada antes de validar. En la versión esencial, los fijos no cuentan.
+**El objetivo 3 queda en «logrado»** si coinciden todas las pruebas, si corta a las ocho vueltas, si elegiste esos fijos con su motivo y si tu programa no ejecuta nada antes de validar.<!-- con-niveles  En la versión esencial, los fijos no cuentan.-->
 
 ## 4. Lo que dijo y lo que quedó
 
@@ -207,7 +209,7 @@ En C, el grupo va a buscar el coche equivocado aunque el paseo esté bien anotad
 
 ## Cómo seguir
 
-Si los objetivos de tu versión están en «logrado», elegí un dato de cada uno y comprobalo: con eso el desafío está cumplido. Si uno quedó en «todavía no», corregí esa parte y volvé a comparar.
+Si <!-- con-niveles los objetivos de tu versión--><!-- sin-niveles -->los cuatro objetivos<!-- /sin-niveles --> están en «logrado», elegí un dato de cada uno y comprobalo: con eso el desafío está cumplido. Si uno quedó en «todavía no», corregí esa parte y volvé a comparar.
 
 Para ver que lo entendiste, contestá sin mirar: ¿qué cambiaría en tu programa si se sumara un cuarto coche? ¿Y qué dato fijarías si Renata volviera al sábado 13?
 

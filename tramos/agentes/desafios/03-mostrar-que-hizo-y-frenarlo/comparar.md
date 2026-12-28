@@ -1,6 +1,8 @@
 Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** te alcanza con las partes 1 y 4.
+-->
 
 ## 1. La corrida
 
@@ -207,7 +209,7 @@ El tuyo puede usar otro punto, u otro motivo para no hacer lo pedido, como una r
 
 ## Cómo seguir
 
-Si los objetivos de tu versión están en «logrado», elegí un dato de cada uno y comprobalo: con eso el desafío está cumplido. Si uno quedó en «todavía no», corregí esa parte y volvé a comparar.
+Si <!-- con-niveles los objetivos de tu versión--><!-- sin-niveles -->los cuatro objetivos<!-- /sin-niveles --> están en «logrado», elegí un dato de cada uno y comprobalo: con eso el desafío está cumplido. Si uno quedó en «todavía no», corregí esa parte y volvé a comparar.
 
 Para ver que lo entendiste, contestá sin mirar: ¿qué línea del registro te haría cambiar la respuesta de la e? ¿Y qué tope tocarías si la vía pudiera tardar 170 segundos?
 

@@ -2,6 +2,7 @@ Actuá como **validador** de un ejercicio sobre agentes: memoria, permisos, conf
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde te habla de «vos», soy yo.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -13,6 +14,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivo 3: solo el punto 3a y `puede_seguir`: un sí vale para una acción y una vez. El 3b y `hacer` son optativos.
 - Objetivo 4: optativo. Es la parte 4.
 - Qué te voy a pegar: las seis fallas, las tres funciones y el punto 3a. Usá `hacer` como está en el caso solo si hace falta para correr algo.
+-->
 
 ## El caso
 

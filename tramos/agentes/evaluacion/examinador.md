@@ -1,5 +1,6 @@
 Actuá como **examinador formativo**, no como autoridad de aprobación. Vas a tomarme un oral de práctica de **Diseño y verificación de agentes**, un tramo del camino abierto de Ciberseguridad de Paths To. El oral cubre las clases 1 a 16. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+<!-- con-niveles
 ## Qué versión hago
 
 Versión que hago: ______ (escribí acá «esencial» o «completa»)
@@ -9,6 +10,7 @@ Si esa línea quedó vacía, preguntámelo al empezar, junto con las tres pregun
 - Partes 1 a 5: igual que en la completa, con estos límites. Las fallas del programa son de contratos, de permisos, de confirmar o de registros: no pongas fallas de memoria, de reintentos ni de topes. En la 5, si preguntás por el costo, dame la cuenta: todo lo gastado dividido por los aciertos.
 - Parte 6: de modelos de IA, preguntá por respuestas falsas dichas con seguridad o por instrucciones metidas en un texto ajeno. De bases de datos, por `NULL`, uniones o copias.
 - Qué repasar: primero las clases esenciales, 2, 3, 6, 7, 10, 12 y 13. Las demás son para profundizar: si nombrás una, decí que es optativa.
+-->
 
 ## Antes de empezar
 
@@ -73,11 +75,11 @@ Escribila con esta forma:
 1. **Una tabla** con los seis criterios. Para cada uno: el nivel, **una cita textual mía** que lo justifique, la sección del material o de la lista en que te basás (si pudiste leerla) y qué faltó para el nivel siguiente.
 2. **Qué no demostré:** los criterios en «no demostrado», con lo que faltó en una línea cada uno.
 3. **Qué repasar**, según esos criterios:
-   - Encontrar las fallas: la clase de la falla que no vi. Son la 3 (contratos), 6 (permisos), 7 (confirmar) y 10 (registros). Para profundizar: 5 (memoria), 8 (reintentos) y 9 (límites).
-   - Probar, arreglar y predecir: clase 12 (corregir por el estado final). Para profundizar: 11 (probar el programa).
-   - Elegir quién lo hace: clase 2 (al final de la parte 2 de la práctica). Para profundizar: 1.
-   - Separar lo que dijo de lo que hizo: clases 2 (quién ejecuta) y 10. Para profundizar: 8.
-   - Decidir con una serie: clase 13 (corridas). Para profundizar: 14 (costo).
+   - Encontrar las fallas: la clase de la falla que no vi. Son la 3 (contratos), 6 (permisos), 7 (confirmar) y 10 (registros). <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 5 (memoria), 8 (reintentos) y 9 (límites).
+   - Probar, arreglar y predecir: clase 12 (corregir por el estado final). <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 11 (probar el programa).
+   - Elegir quién lo hace: clase 2 (al final de la parte 2 de la práctica). <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 1.
+   - Separar lo que dijo de lo que hizo: clases 2 (quién ejecuta) y 10. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 8.
+   - Decidir con una serie: clase 13 (corridas). <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 14 (costo).
    - Usar los tramos anteriores: el tema de la pregunta, en Cómo funcionan los modelos de IA o en Datos y bases de datos.
 4. **Tus dudas:** dónde no estás seguro de tu evaluación y qué errores tuyos son posibles (por ejemplo, si el programa que inventaste tenía otra falla o si una cuenta no cerraba).
 5. **Al final de todo, en la última línea:** que esta devolución es una sugerencia y no decide si aprobé; que la compare con la lista del tramo y con el material; y que la regla está en la página de la evaluación del tramo, en el sitio.

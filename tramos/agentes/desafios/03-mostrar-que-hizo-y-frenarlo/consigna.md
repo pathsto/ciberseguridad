@@ -1,6 +1,8 @@
 Un agente dice que terminó y no todo lo que cuenta pasó. Además, nada lo frena si no cierra. Reconstruís una corrida, le ponés límites, escribís las pruebas que los cuidan y corregís corridas por cómo quedó la base.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 2, `atender`, usa la clase 9, y la 3, las pruebas, usa la 11. Son para profundizar: podés saltearlas. Hacé la 1 y la 4.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 9 a 12 y la [documentación de Python](https://docs.python.org/es/3/). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** Las partes 1 y 4, en papel. Las partes 2 y 3, en tu computadora, con Python 3.9 o posterior y sin instalar nada más. No hace falta clave ni cuenta de ningún proveedor. El reloj es simulado: las pruebas no esperan.
@@ -232,15 +234,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Una corrida de la parte 4:** compará lo que se ejecutó con el estado final esperado y con lo que podía cambiar.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan el 1 y el 4. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuentan el 1 y el 4.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae los resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje, sin datos personales. En la esencial van la 1 y la 4.
-- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto de tu trabajo. En la esencial, el 2 y el 3 van como «no corresponde». Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje, sin datos personales.<!-- con-niveles  En la esencial van la 1 y la 4.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto de tu trabajo.<!-- con-niveles  En la esencial, el 2 y el 3 van como «no corresponde».--> Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede decir que corrió algo que no corrió, inventar un requisito o dar por logrado algo que no está. No le creas sin mirar:
 

@@ -1,5 +1,5 @@
 ---
-original: 1c1fcfe79a85
+original: 7ca0e5634e50
 ---
 
 # Validate your project
@@ -56,6 +56,7 @@ OBJECTIVES
    report. There are no keys or real data. If there was help, it states what was asked for, what was
    discarded and why, and how what was accepted was checked.
 
+<!-- con-niveles
 IF I DO ONLY THE ESSENTIAL CLASSES
 This holds only if I tell you so. If I say nothing, validate everything, without asking me. These parts
 are optional:
@@ -65,6 +66,7 @@ are optional:
 - in objective 6, the cost.
 Skip any optional part I have not done: it does not lower an objective or count as something missing. If I
 have not done objective 4, mark it "optional". Validate any optional part I have done like the rest.
+-->
 
 WHAT I WILL PASTE
 The link or the file list of the repository, the page, the code, the tests and their output, which test
@@ -119,14 +121,14 @@ HOW YOU CHECK IT
 
 WHAT YOU ANSWER
 1. One line: what you read and what you could not check. Also say whether you ran anything or only read.
-2. A table with the seven objectives. For each one, "achieved", "not yet" or "optional", and the detail in my
+2. A table with the seven objectives. For each one, <!-- con-niveles "achieved", "not yet" or "optional"--><!-- sin-niveles -->"achieved" or "not yet"<!-- /sin-niveles -->, and the detail in my
    work that shows it: a short quote, a line of code or a number. If it is missing, say where you looked
    for it.
 3. For each "not yet", name everything that is missing in that objective, not just the first thing, and
    give me a hint: where to look or what to ask myself. Do not write the missing part or correct it for me,
    even if I ask.
 4. Your doubts: where you might be wrong.
-5. At the end: if all seven are "achieved", or 4 is "optional" where that applies, tell me that the project
+5. At the end: if all seven are "achieved",<!-- con-niveles  or 4 is "optional" where that applies,--> tell me that the project
    is finished as far as I was able to show, to find in my work one detail for each objective, and that the
    decision is mine. If not, tell me what to fix first.
 
@@ -152,7 +154,7 @@ You decide. The project is done when all seven objectives are “achieved”, or
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you do only the essential classes, the box “Tests” is optional, and so are these parts of others: in “Page”, why neither rules nor a single call is enough; in “Program”, the line that avoids repeating and the one that stops; in “Report”, the cost; and in “Published”, the tests. Skip any optional part you haven’t done. If you do the whole stage, they all count.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.<!-- con-niveles  If you do only the essential classes, the box “Tests” is optional, and so are these parts of others: in “Page”, why neither rules nor a single call is enough; in “Program”, the line that avoids repeating and the one that stops; in “Report”, the cost; and in “Published”, the tests. Skip any optional part you haven’t done. If you do the whole stage, they all count.-->
 
 - [ ] **Page.** It says what it does, what it does not do, when it hands over and why neither rules nor a single call is enough.
 - [ ] **Tools.** There are between three and five. One changes data and one does something that cannot be undone, simulated.

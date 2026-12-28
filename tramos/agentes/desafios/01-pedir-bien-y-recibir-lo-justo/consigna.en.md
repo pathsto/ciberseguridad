@@ -1,10 +1,12 @@
 ---
-original: bfbc69a43846
+original: 3c34ffe4b4e5
 ---
 
 An association wants an agent that books tram rides. You decide which jobs need an agent, write the contracts of its two tools and program what surrounds it: the loop, the validation and what the model receives on each turn.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Part 1 uses class 1, and `armar_contexto` uses class 4. They are to go deeper: you can skip them. Do part 2, `validar` and `atender` in part 3, and part 4. `atender` can always send all the messages.
+-->
 
 - **Help allowed: documentation.** The readings of classes 1 to 4 and the [Python documentation](https://docs.python.org/3/) are fine. The assistant is optional and only comes in once you have finished.
 - **Where you do it.** On your computer, with Python 3.9 or later and without installing anything else. Parts 1 and 2 can be done on paper. No key or account with any provider is needed.
@@ -191,15 +193,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A script:** run it with the schedule empty and compare the final answer with what was left in `PASEOS`.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact of each. In the essential version 2 and 4 count and, from 3, only `validar` and `atender`. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact of each.<!-- con-niveles  In the essential version 2 and 4 count and, from 3, only `validar` and `atender`.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has the results inside, and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all four parts in a single message, without personal data. In the essential version, paste part 2, `validar` and `atender`, and part 4.
-- **For each objective it answers** “achieved” or “not yet”, with a specific fact from your work. In the essential version, 1 goes as “not applicable”. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all four parts in a single message, without personal data.<!-- con-niveles  In the essential version, paste part 2, `validar` and `atender`, and part 4.-->
+- **For each objective it answers** “achieved” or “not yet”, with a specific fact from your work.<!-- con-niveles  In the essential version, 1 goes as “not applicable”.--> If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can say it ran something it did not run, make up a requirement or call something achieved when it is not. Do not believe it without looking:
 

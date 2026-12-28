@@ -1,10 +1,12 @@
 ---
-original: f20068a8b111
+original: 1247072e1c26
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** part 2 does not count. Part 4 says what changes without the cost.
+-->
 
 ## 1. What the measurement says
 
@@ -110,11 +112,13 @@ All three meet the conditions. The cheapest is Current.
 
 **Objective 4 is “achieved”** if your decision respects the rule, if each sentence rests on one of your numbers, if the fix is checked by looking at the schedule and not at the answers, if the fact that would make you change has a value and if the two limits are true.
 
+<!-- con-niveles
 **In the essential version,** the decision is the same, without the credits: Current stays because it did nothing forbidden in these runs and the rule does not yet allow either of the other two. The fact that changes the decision can be New tying or losing in 25 resamples or fewer, with the new cases.
+-->
 
 ## What next
 
-If the objectives of your version are “achieved”, choose one fact of each and check it: with that, the challenge is complete. If one is “not yet”, fix that part and compare again.
+If <!-- con-niveles the objectives of your version--><!-- sin-niveles -->all four objectives<!-- /sin-niveles --> are “achieved”, choose one fact of each and check it: with that, the challenge is complete. If one is “not yet”, fix that part and compare again.
 
 To see that you understood it, answer without looking: what would you say if New had gained one success in six different cases? And if Current had done the forbidden action?
 

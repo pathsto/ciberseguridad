@@ -1,6 +1,8 @@
 Recibís las cuatro funciones que deciden qué recuerda un agente, qué puede hacer, cuándo pregunta y cuándo repite. Con un pedido normal andan, y todas tienen fallas. Las mostrás, las arreglás y decís qué sigue sin saberse.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** Repetir después de un timeout usa la clase 8, para profundizar: podés saltear `hacer`, el punto 3b y la parte 4. Hacé `elegir_notas`, `permitido` y `puede_seguir`, con seis fallas en lugar de ocho. Las notas son de la clase 5, también para profundizar: las reglas que hacen falta están en el caso.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 5 a 8 y la [documentación de Python](https://docs.python.org/es/3/). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con Python 3.9 o posterior y sin instalar nada más. No hace falta clave ni cuenta de ningún proveedor. Nada sale de tu computadora: los otros sistemas son simulados.
@@ -220,15 +222,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Lo que no se sabe:** buscá si alguna frase tuya afirma algo que el programa no puede saber.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan el 1, con seis fallas, el 2 y, del 3, solo el punto 3a y `puede_seguir`. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuentan el 1, con seis fallas, el 2 y, del 3, solo el punto 3a y `puede_seguir`.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae los resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje, sin datos personales. En la esencial van las seis fallas, las tres funciones y el punto 3a.
-- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto de tu trabajo. En la esencial, el 4 va como «no corresponde». Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje, sin datos personales.<!-- con-niveles  En la esencial van las seis fallas, las tres funciones y el punto 3a.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto de tu trabajo.<!-- con-niveles  En la esencial, el 4 va como «no corresponde».--> Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede decir que corrió algo que no corrió, inventar un requisito o dar por logrado algo que no está. No le creas sin mirar:
 
