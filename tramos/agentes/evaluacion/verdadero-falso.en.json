@@ -1,5 +1,5 @@
 {
-  "original": "83513c992940",
+  "original": "edf9241d4be4",
   "preguntas": {
     "vf-dec-01": {
       "enunciado": "At a fishmonger's, each order on the form has a code and a weight, and the price comes from a table. Since two values are read and another is looked up, an agent is the right choice.",
@@ -8,7 +8,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. The data is fixed and the steps are always the same. Rules solve that: using a tool does not turn a job into one for an agent. Classes 2 and 1."
+      "explicacion": "False. The data is fixed and the steps are always the same. Rules solve that: using a tool does not turn a job into one for an agent. Class 2."
     },
     "vf-dec-02": {
       "enunciado": "A photo lab gets complaints written in a thousand ways and wants to know whether they are about colour, trimming or paper. If someone corrects the mistakes, one call to the model may be enough.",
@@ -17,7 +17,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. Interpreting the text is enough, nothing else has to be found out, and a mistake can be corrected. Classes 2 and 1."
+      "explicacion": "True. Interpreting the text is enough, nothing else has to be found out, and a mistake can be corrected. Class 2."
     },
     "vf-dec-03": {
       "enunciado": "One program answers 60 of 80 requests, all correctly, and leaves 20 untouched. Another answers all 80 and gets 9 wrong. Counting only how many each one solved correctly is not enough to choose.",
@@ -35,7 +35,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. If nobody decided it, it is not written anywhere. A person has to decide it; a model may make up an answer. Classes 2 and 1."
+      "explicacion": "False. If nobody decided it, it is not written anywhere. A person has to decide it; a model may make up an answer. Class 2."
     },
     "vf-dec-05": {
       "enunciado": "The model writes a request for `borrar_ficha` (delete a record), well formed and with its `id`. At that point the record has already been deleted; what is left is telling the person.",
