@@ -1,5 +1,5 @@
 ---
-original: 97098340baec
+original: 46201a674ecf
 ---
 
 # Checklist for Data and databases
@@ -20,7 +20,7 @@ This is the stage's rubric, written as boxes you can observe. Use it after answe
 Style, length and fluency earn nothing. Nor do you lose anything for a semicolon or a miscopied name, if the statement does what you say.
 
 <!-- con-niveles
-**If you're doing only the essential classes:** choose either pair, A and A2 or B and B2. The parts marked “to go deeper” are optional and don't hold back any box.
+**If you're doing only the essential classes:** choose either pair, A and A2 or B and B2.
 -->
 
 **Levels.** A criterion is **achieved** when all its “Achieved” boxes are ticked, and **outstanding** when the “Outstanding” box is ticked as well, done without being asked. If any “Achieved” box is missing, it stays at **not yet**.

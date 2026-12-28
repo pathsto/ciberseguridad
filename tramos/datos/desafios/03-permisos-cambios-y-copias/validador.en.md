@@ -1,5 +1,5 @@
 ---
-original: 5552f2c864c9
+original: c884aa5b9eb7
 ---
 
 Act as the **validator** of an exercise on permissions, change logs and database backups. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which specific fact shows it. Do not give me the solution: if something fails, show me the case and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -11,9 +11,9 @@ Version I did: ______ (write “essential” or “full” here)
 
 If that line is blank, ask me which one I did and wait. If I did the full one, the rest of this section changes nothing. If I did the essential one, the list below overrides the objectives, the parts I will paste and what you answer. Whatever the list marks as optional goes as **“not applicable”**: do not ask me for it or count it as missing, and for the last line look only at the rest. The other rules still apply.
 
-- Objective 4: same as in the full version.
-- Objectives 1, 2 and 3: optional. They are the permissions, the dates and the repair.
-- What I will paste: only part 4.
+- Objectives 2 and 4: same as in the full version. In objective 2, do not ask me for the permissions from part 1: how the table ended up is valid support for the role.
+- Objectives 1 and 3: optional. They are the permissions and the repair.
+- What I will paste: parts 2 and 4.
 - The last line: if objective 4 is “achieved”, tell me to look up in `salidas.txt` one of the things missing from `prueba` myself.
 -->
 
