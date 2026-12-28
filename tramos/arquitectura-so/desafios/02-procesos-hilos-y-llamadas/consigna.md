@@ -1,7 +1,7 @@
 Un programa corre en Linux y en Windows, y a veces da mal el total. Con salidas guardadas de los dos sistemas, reconstruís qué procesos e hilos hay, qué le pidieron al kernel y dónde se perdió la cuenta.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Los hilos usan la clase 5, y Windows, la 6. Son para profundizar: podés saltear 1a, 1b, 1e, qué comparten los hilos y las partes 3 y 4. Hacé 1c y 1d solo con Linux, la tabla de los `read` y la predicción con dos procesos.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Lo de Windows, 1a, 1b, 1e, el segundo punto de la parte 2 y las partes 3 y 4 usan las clases 5 y 6, para profundizar: podés saltearlos. Hacé 1c y 1d solo con Linux, y la tabla y la predicción de la parte 2.
 -->
 
 - **Ayuda permitida: documentación.** Valen las clases 4 a 7 y las páginas que enlazan. El asistente es optativo y entra recién cuando terminaste.

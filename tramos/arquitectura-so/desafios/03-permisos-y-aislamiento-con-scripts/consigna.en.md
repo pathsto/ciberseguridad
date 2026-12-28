@@ -1,11 +1,11 @@
 ---
-original: 5022397e9188
+original: f291ba4f53bc
 ---
 
 Two scripts say everything is fine and they checked almost nothing. First you decide on paper what each account can do. Then you fix the scripts, close what was left open and give a container only what it needs.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Part 3, the PowerShell one, uses class 12, to go deeper: you can skip it. Do the other three.
+**If you did only the essential classes, there is a shorter version.** Part 3 uses class 12, to go deeper: you can skip it. Do the other three.
 -->
 
 - **Allowed help: documentation.** Classes 8 to 12, `man` and the pages they link to are fine. The assistant is optional and only comes in once you have finished.

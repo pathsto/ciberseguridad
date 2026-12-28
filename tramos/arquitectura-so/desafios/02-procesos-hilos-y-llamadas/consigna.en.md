@@ -1,11 +1,11 @@
 ---
-original: d8b84a2655c8
+original: 0591b6f4490c
 ---
 
 A program runs on Linux and on Windows, and sometimes it gets the total wrong. With saved output from both systems, you reconstruct which processes and threads there are, what they asked the kernel for and where the count was lost.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Threads use class 5, and Windows, class 6. They are to go deeper: you can skip 1a, 1b, 1e, what the threads share and parts 3 and 4. Do 1c and 1d only for Linux, the table of `read` calls and the prediction with two processes.
+**If you did only the essential classes, there is a shorter version.** Everything about Windows, 1a, 1b, 1e, the second point of part 2 and parts 3 and 4 use classes 5 and 6, to go deeper: you can skip them. Do 1c and 1d only for Linux, and the table and the prediction in part 2.
 -->
 
 - **Allowed help: documentation.** Classes 4 to 7 and the pages they link to are fine. The assistant is optional and only comes in once you have finished.

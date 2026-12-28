@@ -1,7 +1,7 @@
 Dos scripts dicen que todo está bien y no miraron casi nada. Primero decidís en papel qué puede hacer cada cuenta. Después corregís los scripts, cerrás lo que quedó abierto y le das a un contenedor solo lo que necesita.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 3, la de PowerShell, usa la clase 12, para profundizar: podés saltearla. Hacé las otras tres.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 3 usa la clase 12, para profundizar: podés saltearla. Hacé las otras tres.
 -->
 
 - **Ayuda permitida: documentación.** Valen las clases 8 a 12, `man` y las páginas que enlazan. El asistente es optativo y entra recién cuando terminaste.
