@@ -100,13 +100,13 @@ Destacado:
 | Criterio | Clases del tramo |
 |---|---|
 | 1. Revisar las fuentes y unir | 1, qué puede contestar un registro; 2, lo que falta y lo que no se entiende; 3, a quién corresponde un nombre |
-| 2. Encontrar por qué calló una regla y corregirla | 4, plazos y ventanas; 6, probar una regla; 15, la regla que se quedó callada |
-| 3. Ordenar los casos | 9, sumar contexto; 10, la cola y sus pesos |
+| 2. Encontrar por qué calló una regla y corregirla | 3, un nombre vale en una fuente y entre dos fechas; 6, probar una regla y la excepción que calla de más. Para profundizar: 4, plazos y ventanas; 15, la regla que se quedó callada |
+| 3. Ordenar los casos | 10, la cola y sus pesos. Para profundizar: 9, sumar contexto |
 | 4. Investigar y armar la línea de tiempo | 12, explicaciones que compiten; 13, relojes y márgenes |
-| 5. Separar lo probado y decidir | 5, qué dice una fila; 13, hecho, deducción y hueco; 14, criterios y qué frenar |
+| 5. Separar lo probado y decidir | 13, hecho, deducción y hueco; 14, criterios y qué frenar. Para profundizar: 5, qué dice una fila |
 | 6. Usar ideas de dos tramos anteriores | Los números de clase están en «Para comparar» del caso |
 
-Los casos no piden pasar líneas a una misma forma, medir la precisión de una regla, armar la tabla de cobertura ni contar la carga de un turno. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
+Los casos no piden pasar líneas a una misma forma, medir la precisión de una regla, armar la tabla de cobertura ni contar la carga de un turno. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.
 
 ## De dónde sale
 

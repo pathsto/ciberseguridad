@@ -1,5 +1,5 @@
 ---
-original: 54cc92d97239
+original: d3d20a8a02de
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Systems security and identity**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 15. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -71,11 +71,11 @@ Write it in this form:
 1. **A table** with the six criteria. For each one: the level, **a verbatim quote of mine** that justifies it, the section of the material or of the checklist you are basing it on (if you could read it) and what was missing for the next level.
 2. **What I did not show:** the criteria at “not shown”, with what was missing in one line each.
 3. **What to review**, according to those criteria:
-   - Find what drifted: classes 1 (accounts), 3 and 4 (logging in), 5 (sudo and setuid), 6 and 7 (services and AppArmor), 9 (versions) and 15.
-   - Repair, predict and test again: classes 4 (reloading), 6 and 7 (restarting), 10 (rotating) and 15.
+   - Find what drifted: classes 1 (accounts), 3 and 4 (logging in), 5 (sudo and setuid), 6 (services) and 9 (versions). To go deeper: 7 (AppArmor) and 15.
+   - Repair, predict and test again: classes 4 (reloading), 6 (restarting) and 10 (rotating). To go deeper: 7 and 15.
    - Read what a log shows: classes 11 and 14.
-   - Decide whether a token is accepted: classes 13 and 14.
-   - Explain a decision about permissions: classes 5, 6, 8 (Windows) and 12 (directory).
+   - Decide whether a token is accepted: class 14. To go deeper: 13.
+   - Explain a decision about permissions: classes 5, 6 and 8 (Windows). To go deeper: 12 (directory).
    - Use ideas from two earlier stages: the stage of the question I did not answer.
 4. **Your doubts:** where you are unsure of your assessment and which mistakes of yours are possible (for example, whether an output you made up was not consistent or whether the case allowed another reading).
 5. **At the very end, on the last line:** that this feedback is a suggestion and does not decide whether I passed; that I should compare it with the stage's checklist and with the material; and that the rule is on the stage's assessment page, on the site.

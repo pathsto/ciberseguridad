@@ -1,10 +1,10 @@
 ---
-original: 6f30f4518e7c
+original: 20e101178af0
 ---
 
 # Cases to validate yourself in Data networks
 
-Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw from class 1 to 16. No case tells you which class applies. Choosing it is part of the work.
+Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw throughout the stage. No case tells you which class applies. Choosing it is part of the work.
 
 **They are solved on paper.** The plans, rules and captures are **prepared**: we wrote them for the case and they do not come from a network we built. The captures are condensed, with one packet per line. You do not need to open a terminal or touch a real network. The machines in the cases double the wait between one repeat and the next; others may repeat at other moments. The addresses are private or reserved for documentation, and the names end in `.test`.
 

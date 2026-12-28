@@ -1,5 +1,5 @@
 ---
-original: 60f717699871
+original: 8ad320c3561d
 ---
 
 # Computer Architecture and Operating Systems assessment
@@ -8,7 +8,7 @@ Five pieces to check on your own what you learned in the stage's sixteen classes
 
 | Piece | What it is | Who marks it |
 |---|---|---|
-| [`verdadero-falso.json`](verdadero-falso.json) | A bank of 74 true or false statements, with “I don't know” as an option. Each attempt draws 32, 4 from each criterion. It measures whether you recognize an idea, not whether you can use it. | The site, on its own |
+| [`verdadero-falso.json`](verdadero-falso.json) | A bank of 76 true or false statements, with “I don't know” as an option. Each attempt draws 32, 4 from each criterion. It measures whether you recognize an idea, not whether you can use it. | The site, on its own |
 | [`casos.md`](casos.md) | Two new cases, each with a variant for another day. Something fails, there are prepared outputs and several people propose fixes. Five questions per case, and at the end a fact to check your prediction. | You, with the checklist |
 | [`lista.md`](lista.md) | The rubric as boxes you can observe. Each box is ticked only if you copy next to it the sentence or calculation of yours that shows it. | You |
 | [`examinador.md`](examinador.md) | **Optional.** A text to paste into the chat of your own AI assistant (it is meant to work with a free one). It gives you an oral exam with a new case, asks follow-up questions and gives you feedback quoting you. It does not decide whether you passed. | Your assistant, as a suggestion |
@@ -28,7 +28,7 @@ It covers classes 1 to 16.
 
 ## The criteria
 
-The true or false test has **eight criteria, one for every two classes**, so the result tells you what to review:
+The true or false test has **eight criteria**, so the result tells you what to review:
 
 | Criterion | Prefix | Classes |
 |---|---|---|
@@ -38,8 +38,8 @@ The true or false test has **eight criteria, one for every two classes**, so the
 | Windows, Linux and system calls | `vf-sis` | 6 and 7 |
 | Files, links and permissions | `vf-arc` | 8 and 9 |
 | Scripts in Bash and PowerShell | `vf-scr` | 11 and 12 |
-| The server and its scripts | `vf-srv` | 13 and 14 |
-| Another machine and diagnosis | `vf-dia` | 15 and 16 |
+| The server and its scripts | `vf-srv` | 11, 13 and 14 |
+| Another machine and diagnosis | `vf-dia` | 13, 15 and 16 |
 
 The checklist and the cases use **five criteria**, all of them **essential**. They do not go by class, because when something fails nobody tells you which class it belongs to:
 
@@ -64,7 +64,7 @@ The examiner is there to practise more and to get follow-up questions, but it do
 When both things hold at the same time:
 
 - **All five criteria at “achieved” or “outstanding”**, with evidence copied into the checklist, **in a new case and in its variant**, solved on different days.
-- **The true or false test passed** (26 points or more out of 32, and at least 2 in each criterion), separately. The minimum per criterion is not redundant: the cases do not ask for cache calculations, page tables, Windows or PowerShell, and only the test deals with those.
+- **The true or false test passed** (26 points or more out of 32, and at least 2 in each criterion), separately. The minimum per criterion is not redundant: the cases do not ask for cache calculations, page tables, Windows or PowerShell. Of that, what is taught in the classes this stage asks you to do is checked only by the test.
 
 There is no averaging: a criterion at “not yet” is not offset by another at “outstanding” or by a good score on the test. The examiner's feedback does not count for this rule, either for or against.
 
@@ -82,7 +82,7 @@ There is no averaging: a criterion at “not yet” is not offset by another at 
 - You pass with **26 points or more out of 32** and **at least 2 points in each criterion**. A criterion with fewer than 2 points is flagged for review and the attempt does not pass, even if the total is enough.
 - The 26 are points, not correct answers: each wrong answer takes one away. For example, 26 correct and 6 “I don't know” reach the total, and so do 27 correct, 1 wrong and 4 “I don't know”. If you answer all 32, you need 29 correct: with 28 correct and 4 wrong you score 24. In each criterion, the 2 points are met with 3 correct and 1 wrong, or with 2 correct and 2 “I don't know”.
 - When the attempt closes, the score per criterion is shown, along with each statement and its answer. The explanation appears for the ones you got wrong or left at “I don't know”, and names the class to review.
-- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has between 8 and 12 statements and 4 are drawn: on the second attempt you have already seen, on average, between 33 % and 50 % of the ones you get, and on the third, between 56 % and 75 %. If you try again straight away, you may pass by remembering what you saw.
+- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has between 8 and 12 statements and 4 are drawn: on the second attempt you have already seen, on average, between 33 % and 50 % of the ones you get, and on the third, between 56 % and 75 %. If you're doing only the essential classes, the test asks only about classes 3, 4, 7, 8, 9, 10, 11 and 13, and there are between 6 and 8 statements per criterion: on the second attempt you have already seen, on average, between 50 % and 67 % of the ones you get, and on the third, between 75 % and 89 %. That is why it is better to wait more than a day. If you try again straight away, you may pass by remembering what you saw.
 
 **Is it better to guess or to say “I don't know”?** A correct answer adds 1, a wrong one takes away 1 and “I don't know” adds 0. Guessing adds 0 on average.
 
@@ -106,7 +106,7 @@ The lowest number applies when the ones you do not know are gathered in as few c
 
 **How the bank is written.**
 
-- 37 true statements and 37 false ones, half and half in each criterion.
+- 38 true statements and 38 false ones, with true and false ones in each criterion.
 - True and false statements are of similar length. None depends on a word like “always” or “never”, and there are true ones that say “enough”, “proves” or “because”, and false ones that say “can” or “is what you would expect”, so that they cannot be answered by their form.
 - When the answer changes with the system, the statement names it: Linux, Windows, Debian, Bash or PowerShell.
 - The bank does not use the situations in [`casos.md`](casos.md) or give away their cause.

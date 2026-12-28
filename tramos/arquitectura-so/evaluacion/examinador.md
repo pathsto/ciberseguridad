@@ -58,11 +58,11 @@ Escribila con esta forma:
 1. **Una tabla** con los cinco criterios. Para cada uno: el nivel, **una cita textual mía** que lo justifique, la sección del material o de la lista en que te basás (si pudiste leerla) y qué faltó para el nivel siguiente.
 2. **Qué no demostré:** los criterios en «no demostrado», con lo que faltó en una línea cada uno.
 3. **Qué repasar**, según esos criterios:
-   - Leer la evidencia: clases 4 y 5 (procesos e hilos), 7 (llamadas al sistema), 8 (archivos e inodes) y 13 (el servidor).
-   - Separar las causas: clases 9 (permisos), 15 (otra máquina) y 16 (repaso integrador).
-   - Reparar: clases 11 (Bash), 14 (scripts reproducibles) y 16.
-   - Explicar el mecanismo: clases 4 a 8 y 10 (contenedores).
-   - Predecir y comprobar: clases 15 y 16.
+   - Leer la evidencia: clases 4 (procesos), 7 (llamadas al sistema), 8 (archivos e inodes) y 13 (el servidor). Para profundizar: 5 (hilos).
+   - Separar las causas: clases 8 (el disco que no se vacía), 9 (permisos) y 13 (el servidor). Para profundizar: 15 (otra máquina) y 16 (repaso integrador).
+   - Reparar: clases 9, 11 (Bash) y 13. Para profundizar: 14 (scripts reproducibles) y 16.
+   - Explicar el mecanismo: clases 4, 7, 8 y 10 (contenedores). Para profundizar: 5 y 6 (procesos en Windows y Linux).
+   - Predecir y comprobar: clase 13. Para profundizar: 15 y 16.
 4. **Tus dudas:** dónde no estás seguro de tu evaluación y qué errores tuyos son posibles (por ejemplo, si una salida que inventaste no era realista o si el caso admitía otra causa).
 5. **Al final de todo, en la última línea:** que esta devolución es una sugerencia y no decide si aprobé; que la compare con la lista del tramo y con el material; y que la regla está en la página de la evaluación del tramo, en el sitio.
 

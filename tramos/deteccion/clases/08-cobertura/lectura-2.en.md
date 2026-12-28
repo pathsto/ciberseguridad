@@ -1,5 +1,5 @@
 ---
-original: 5afa96b48ab2
+original: 85a088d7595c
 ---
 # Which way gets past, and which gap to close (9 min)
 
@@ -42,6 +42,8 @@ There are never enough hours for everything. Three questions help you choose:
 - **How much does it cost** to close?
 
 “How many rows turn green” isn’t on the list. The cheapest one to paint isn’t always the one that matters most.
+
+For the same reason, a rule that never raised an alert isn’t reason enough to retire it: if it watches something serious that nothing else watches, it stays.
 
 What you don’t choose is **accepted**, and that gets written down: what won’t be seen, why it’s left and on what day you’ll look again. For example: “On `oficina` we don’t know whether G1 raises an alert. We leave it because no payments are handled there. To be reviewed on 15 February”. Without a date, an accepted gap becomes a forgotten gap.
 

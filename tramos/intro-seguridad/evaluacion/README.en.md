@@ -1,5 +1,5 @@
 ---
-original: 07ddbfc17b6f
+original: 8b5587b4df62
 ---
 
 # Introduction to Security assessment
@@ -8,7 +8,7 @@ Five pieces to check what you learned in the stage's 16 classes, without a teach
 
 | Piece | What it is | Who marks it |
 |---|---|---|
-| [`verdadero-falso.json`](verdadero-falso.json) | A bank of 121 true or false statements, with “I don't know” as an option. Each attempt draws 60, 4 from each criterion. It measures whether you recognize an idea, not whether you can use it. | The site, on its own |
+| [`verdadero-falso.json`](verdadero-falso.json) | A bank of 125 true or false statements, with “I don't know” as an option. Each attempt draws 60, 4 from each criterion. It measures whether you recognize an idea, not whether you can use it. | The site, on its own |
 | [`casos.md`](casos.md) | Three new cases, each with a variant for another day. Each case mixes different classes and has eight questions, one per criterion of the checklist. In the fifth you have to choose which control applies. In the last three you draw the system, look for three threats and defend which one comes first. At the end there are two new facts to check what you said. | You, with the checklist |
 | [`lista.md`](lista.md) | The rubric as boxes you can observe. Each box is ticked only if you copy next to it the sentence of yours that shows it. | You |
 | [`examinador.md`](examinador.md) | **Optional.** A text to paste into the chat of your own AI assistant (a free one works too). It gives you an oral exam with new cases or a 30-minute rehearsal of the final assessment, asks follow-up questions and gives you feedback quoting you. It does not decide whether you passed. | Your assistant, as a suggestion |
@@ -16,7 +16,7 @@ Five pieces to check what you learned in the stage's 16 classes, without a teach
 
 ## The criteria
 
-The true or false test has **one criterion per class**, so the result tells you which class to review. Classes 15 and 16 share one:
+The true or false test has **one criterion for each class from 1 to 14, and one more for reviewing and finishing a model**, so the result tells you what to review. Some also ask about an idea from another class:
 
 | Criterion | Prefix | Classes |
 |---|---|---|
@@ -26,7 +26,7 @@ The true or false test has **one criterion per class**, so the result tells you 
 | Authorization and scope | `vf-ley` | 4 |
 | Passwords, factors and account recovery | `vf-aut` | 1 and 5 |
 | What each observer sees and what TLS covers | `vf-red` | 6 |
-| Permissions, queries and output on the web | `vf-web` | 5 and 7 |
+| Permissions, queries and output on the web | `vf-web` | 7 |
 | Deceptive requests and how to check them | `vf-ing` | 8 |
 | Malware, ransomware and recovery | `vf-mal` | 9 |
 | Diagram and trust boundaries | `vf-dia` | 10 |
@@ -34,7 +34,7 @@ The true or false test has **one criterion per class**, so the result tells you 
 | Attack trees and priority | `vf-arb` | 12 |
 | Agents, untrusted text and permissions | `vf-age` | 13 |
 | Layers and least privilege | `vf-cap` | 14 |
-| Roles, reviewing and finishing a model | `vf-rev` | 11, 15 and 16 |
+| Roles, reviewing and finishing a model | `vf-rev` | 11, 12, 14, 15 and 16 |
 
 The checklist and the cases use **eight criteria**, all of them **essential**. The first four follow classes 1 to 4. The fifth brings classes 5 to 8 and class 13 together, because in a new case the hard part is choosing which of their controls applies. The last three are those of the stage's final assessment, and bring classes 9 to 14 together:
 
@@ -96,7 +96,7 @@ The threshold of 49 points out of 60 (almost 82 % of the points, close to the pi
 - You pass with **49 points or more out of 60** and **at least 2 points in each criterion**. A criterion with fewer than 2 points is flagged for review and the attempt does not pass, even if the total is enough.
 - The 49 are points, not correct answers: each wrong answer takes one away. Some examples that reach the total: 49 correct and 11 “I don't know”; 51 correct, 2 wrong and 7 “I don't know”. If you answer all 60, you need 55 correct: with 54 correct and 6 wrong you score 48 and do not pass. In each criterion, the 2 points are met with 3 correct and 1 wrong, or with 2 correct and 2 “I don't know”. That is 15 minimums at once: two wrong answers in the same criterion already flag it for review.
 - When the attempt closes, the score per criterion is shown, along with each statement, its answer and its explanation. The explanations name the class to review.
-- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has 8 statements (7 in `vf-ley` and 10 in `vf-rev`) and 4 are drawn, so on the second attempt you have already seen, on average, half of the ones you get with their answers, and on the third, about three out of four. If you try again straight away, you pass by remembering what you saw, not by knowing it. Waiting a day also spaces out your practice.
+- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has between 7 and 12 statements and 4 are drawn, so on the second attempt you have already seen, on average, between 33 % and 57 % of the ones you get with their answers, and on the third, between 56 % and 82 %. If you're doing only the essential classes, the test asks only about classes 1 to 14, and there are between 6 and 9 statements per criterion: on the second attempt you have already seen, on average, between 50 % and 67 % of the ones you get, and on the third, between 71 % and 89 %. That is why it is better to wait more than a day. If you try again straight away, you pass by remembering what you saw, not by knowing it. Waiting a day also spaces out your practice.
 
 **Why you cannot pass by guessing.** With +1 and −1, guessing on a true or false statement adds 0 on average, and “I don't know” always adds 0. Probability of passing, counting the 49 points and all fifteen minimums, depending on how many of the 60 statements you really know:
 
@@ -117,7 +117,7 @@ The calculation is exact and assumes two things: that what you do not know is sp
 
 **How the bank is written.**
 
-- 61 true statements and 60 false ones; 8 per criterion (7 in `vf-ley` and 10 in `vf-rev`), with true and false ones in each.
+- 63 true statements and 62 false ones; 8 per criterion (7 in `vf-ley`, 9 in `vf-rie` and `vf-aut`, and 12 in `vf-rev`), with true and false ones in each.
 - Each one rests on a short case or on a sentence from the classes. None depends on a word like “always” or “never” to be false. So that they cannot be answered by their form, some true ones say “enough” or “shows” and some false ones deny or qualify, and some of the ones that repeat a definition from the class change a term and are false. There are also some that are false because they are too cautious, and true ones that state something outright.
 - The bank does not use the situations in [`casos.md`](casos.md), so that the cases cannot be answered from memory. The ideas do come back, because they are the ones in the classes.
 - The explanations say why and which class to review. Some help with another statement in the same criterion: one more reason to wait a day.

@@ -4,7 +4,7 @@ Cinco piezas para comprobar lo aprendido en las 16 clases del tramo, sin profeso
 
 | Pieza | Qué es | Quién corrige |
 |---|---|---|
-| [`verdadero-falso.json`](verdadero-falso.json) | Un banco de 121 afirmaciones de verdadero o falso, con «No sé» como opción. Cada intento sortea 60, 4 de cada criterio. Mide si reconocés una idea, no si la sabés usar. | El sitio, solo |
+| [`verdadero-falso.json`](verdadero-falso.json) | Un banco de 125 afirmaciones de verdadero o falso, con «No sé» como opción. Cada intento sortea 60, 4 de cada criterio. Mide si reconocés una idea, no si la sabés usar. | El sitio, solo |
 | [`casos.md`](casos.md) | Tres casos nuevos, cada uno con una variante para otro día. Cada caso mezcla clases distintas y trae ocho preguntas, una por criterio de la lista. En la quinta hay que elegir qué control aplica. En las tres últimas dibujás el sistema, buscás tres amenazas y defendés cuál va primero. Al final hay dos datos nuevos para comprobar lo que dijiste. | Vos, con la lista |
 | [`lista.md`](lista.md) | La rúbrica en casillas que se pueden observar. Cada casilla se marca solo si copiás al lado la frase tuya que la muestra. | Vos |
 | [`examinador.md`](examinador.md) | **Opcional.** Un texto para pegar en el chat de tu propio asistente de IA (uno gratuito también sirve). Te toma un oral con casos nuevos o un ensayo de 30 minutos de la evaluación final, repregunta y te da una devolución con citas tuyas. No decide si aprobaste. | Tu asistente, como sugerencia |
@@ -12,7 +12,7 @@ Cinco piezas para comprobar lo aprendido en las 16 clases del tramo, sin profeso
 
 ## Los criterios
 
-El verdadero o falso tiene **un criterio por clase**, para que el resultado diga qué clase repasar. Las clases 15 y 16 comparten uno:
+El verdadero o falso tiene **un criterio por cada clase de la 1 a la 14, y uno más para revisar y cerrar un modelo**, para que el resultado diga qué repasar. Algunos preguntan también por una idea de otra clase:
 
 | Criterio | Prefijo | Clases |
 |---|---|---|
@@ -22,7 +22,7 @@ El verdadero o falso tiene **un criterio por clase**, para que el resultado diga
 | Autorización y alcance | `vf-ley` | 4 |
 | Contraseñas, factores y recuperación de cuentas | `vf-aut` | 1 y 5 |
 | Qué ve cada observador y qué cubre TLS | `vf-red` | 6 |
-| Permisos, consultas y salida en la web | `vf-web` | 5 y 7 |
+| Permisos, consultas y salida en la web | `vf-web` | 7 |
 | Pedidos engañosos y cómo comprobarlos | `vf-ing` | 8 |
 | Malware, ransomware y recuperación | `vf-mal` | 9 |
 | Diagrama y límites de confianza | `vf-dia` | 10 |
@@ -30,7 +30,7 @@ El verdadero o falso tiene **un criterio por clase**, para que el resultado diga
 | Árboles de ataque y prioridad | `vf-arb` | 12 |
 | Agentes, texto ajeno y permisos | `vf-age` | 13 |
 | Capas y privilegio mínimo | `vf-cap` | 14 |
-| Roles, revisión y cierre de un modelo | `vf-rev` | 11, 15 y 16 |
+| Roles, revisión y cierre de un modelo | `vf-rev` | 11, 12, 14, 15 y 16 |
 
 La lista y los casos usan **ocho criterios**, todos **esenciales**. Los cuatro primeros siguen a las clases 1 a 4. El quinto junta las clases 5 a 8 y la 13, porque en un caso nuevo lo difícil es elegir cuál de sus controles aplica. Los tres últimos son los de la evaluación final del tramo, y juntan las clases 9 a 14:
 
@@ -92,7 +92,7 @@ El umbral de 49 puntos sobre 60 (casi el 82 % de los puntos, cerca del piloto de
 - Se aprueba con **49 puntos o más de 60** y **al menos 2 puntos en cada criterio**. Un criterio con menos de 2 puntos se marca para repasar y el intento no aprueba, aunque el total alcance.
 - Los 49 son puntos, no aciertos: cada error resta uno. Algunos ejemplos que llegan al total: 49 aciertos y 11 «No sé»; 51 aciertos, 2 errores y 7 «No sé». Si contestás las 60, hacen falta 55 aciertos: con 54 aciertos y 6 errores sumás 48 y no aprobás. En cada criterio, los 2 puntos se cumplen con 3 aciertos y 1 error, o con 2 aciertos y 2 «No sé». Son 15 mínimos a la vez: dos errores en el mismo criterio ya lo dejan para repasar.
 - Al cerrar el intento se muestran el puntaje por criterio y cada afirmación con su respuesta y su explicación. Las explicaciones nombran la clase para repasar.
-- Si no se aprueba, se repasa y se vuelve a intentar con otro sorteo. **Esperá al menos un día antes de otro intento.** Cada criterio tiene 8 afirmaciones (7 en `vf-ley` y 10 en `vf-rev`) y se sortean 4, así que en el segundo intento ya viste resueltas, en promedio, la mitad de las que te tocan, y en el tercero, unas tres de cada cuatro. Si intentás enseguida, aprobás recordando lo que viste y no sabiendo. Esperar un día, además, es espaciar la práctica.
+- Si no se aprueba, se repasa y se vuelve a intentar con otro sorteo. **Esperá al menos un día antes de otro intento.** Cada criterio tiene entre 7 y 12 afirmaciones y se sortean 4, así que en el segundo intento ya viste resueltas, en promedio, entre el 33 % y el 57 % de las que te tocan, y en el tercero, entre el 56 % y el 82 %. Si hacés solo lo esencial, el examen pregunta solo por las clases 1 a 14, y hay entre 6 y 9 afirmaciones por criterio: en el segundo intento ya viste, en promedio, entre el 50 % y el 67 % de las que te tocan, y en el tercero, entre el 71 % y el 89 %. Por eso conviene que esperes más de un día. Si intentás enseguida, aprobás recordando lo que viste y no sabiendo. Esperar un día, además, es espaciar la práctica.
 
 **Por qué no se aprueba adivinando.** Con +1 y −1, adivinar en una afirmación de verdadero o falso suma 0 en promedio, y «No sé» suma 0 siempre. Probabilidad de aprobar, con los 49 puntos y los quince mínimos, según cuántas afirmaciones de las 60 sabés de verdad:
 
@@ -113,7 +113,7 @@ La cuenta es exacta y supone dos cosas: que lo que no sabés está repartido al 
 
 **Cómo está escrito el banco.**
 
-- 61 afirmaciones verdaderas y 60 falsas; 8 por criterio (7 en `vf-ley` y 10 en `vf-rev`), con verdaderas y falsas en cada uno.
+- 63 afirmaciones verdaderas y 62 falsas; 8 por criterio (7 en `vf-ley`, 9 en `vf-rie` y `vf-aut`, y 12 en `vf-rev`), con verdaderas y falsas en cada uno.
 - Cada una se apoya en un caso corto o en una frase de las clases. Ninguna depende de una palabra como «siempre» o «nunca» para ser falsa. Para que no se respondan por la forma, hay verdaderas que dicen «alcanza» o «demuestra» y falsas que niegan o matizan, y algunas de las que repiten una definición de la clase cambian un término y son falsas. También hay falsas por exceso de prudencia y verdaderas que afirman algo sin vueltas.
 - El banco no usa las situaciones de [`casos.md`](casos.md), para que los casos no se respondan de memoria. Las ideas sí se repiten, porque son las de las clases.
 - Las explicaciones dicen por qué y qué clase repasar. Algunas ayudan con otra afirmación del mismo criterio: es otra razón para esperar un día.

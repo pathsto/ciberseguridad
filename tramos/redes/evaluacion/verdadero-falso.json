@@ -3,6 +3,7 @@
     {
       "id": "vf-tra-01",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "La longitud total de un paquete IPv4 dice 640. Con 20 bytes de cabecera IP y 32 de TCP, los datos son 574, porque se restan también los 14 de Ethernet.",
       "opciones": [
@@ -16,6 +17,7 @@
     {
       "id": "vf-tra-02",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Un router que no traduce direcciones reenvía un paquete. Le saca la cabecera IP que traía y le pone una nueva, con su propia dirección como origen.",
       "opciones": [
@@ -29,6 +31,7 @@
     {
       "id": "vf-tra-03",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una trama Ethernet trae 60 bytes, sin contar el control final. Adentro hay un paquete IPv4 con longitud total 33. Entonces 13 de esos bytes son relleno.",
       "opciones": [
@@ -42,6 +45,7 @@
     {
       "id": "vf-tra-04",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "El campo que da el largo de la cabecera TCP cuenta de a 4 bytes. Si vale 8, la cabecera mide 32 bytes, y 12 de ellos son opciones.",
       "opciones": [
@@ -55,6 +59,7 @@
     {
       "id": "vf-tra-05",
       "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "La red `192.168.44.64/26` tiene 64 direcciones. Por eso puede tener 64 equipos con dirección propia, contando el router.",
       "opciones": [
@@ -68,6 +73,7 @@
     {
       "id": "vf-tra-06",
       "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "La red `10.11.4.0/22` llega hasta `10.11.7.255`. La dirección `10.11.7.200` está adentro y `10.11.8.1` queda afuera.",
       "opciones": [
@@ -81,6 +87,7 @@
     {
       "id": "vf-tra-07",
       "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "La máscara `255.255.252.0` equivale a /22. Con ella, `10.13.5.9` y `10.13.9.5` quedan en la misma red.",
       "opciones": [
@@ -94,6 +101,7 @@
     {
       "id": "vf-tra-08",
       "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "`172.18.5.120/25` y `172.18.5.130/25` están en redes distintas. Para ir de una a la otra hace falta un router.",
       "opciones": [
@@ -107,6 +115,7 @@
     {
       "id": "vf-loc-01",
       "nivel": "profundizar",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Un switch recibe una trama para una dirección física que no está en su tabla. La manda por los demás puertos, así que un equipo puede recibir tramas que no son para él.",
       "opciones": [
@@ -120,6 +129,7 @@
     {
       "id": "vf-loc-02",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Una computadora le manda un paquete a un servidor de otra red. En su propio cable, la trama lleva la dirección física del servidor y el paquete, la IP del router.",
       "opciones": [
@@ -128,11 +138,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Es al revés: la trama va a la dirección física del router, que es el próximo paso, y el paquete lleva la IP del servidor, que es el destino final. Clase 3."
+      "explicacion": "Falso. Es al revés: la trama va a la dirección física del router, que es el próximo paso, y el paquete lleva la IP del servidor, que es el destino final. Clase 4."
     },
     {
       "id": "vf-loc-03",
       "nivel": "profundizar",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Para elegir por qué puerto manda una trama, un switch común busca la IP de destino del paquete en una tabla que une cada IP con un puerto.",
       "opciones": [
@@ -146,6 +157,7 @@
     {
       "id": "vf-loc-04",
       "nivel": "profundizar",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Un switch aprende de la dirección de origen de cada trama que le llega. Un equipo conectado que no manda nada puede faltar en su tabla.",
       "opciones": [
@@ -159,6 +171,7 @@
     {
       "id": "vf-loc-05",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un router tiene filas para `10.0.0.0/8`, `10.20.0.0/16` y `0.0.0.0/0`. Un paquete para `10.21.3.4` usa la primera, porque la segunda no lo incluye.",
       "opciones": [
@@ -172,6 +185,7 @@
     {
       "id": "vf-loc-06",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un `ping` a otra red no recibe respuesta. Es compatible con que el pedido haya llegado y al equipo que contesta le falte la ruta de vuelta.",
       "opciones": [
@@ -185,6 +199,7 @@
     {
       "id": "vf-loc-07",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En una tabla de rutas, `10.20.0.0/16` está escrita antes que `10.20.30.0/24`. Un paquete para `10.20.30.7` sigue la primera, porque es la primera que lo incluye.",
       "opciones": [
@@ -198,6 +213,7 @@
     {
       "id": "vf-loc-08",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un router tiene sus dos redes conectadas y una ruta por defecto. Con eso no alcanza para reenviar un paquete a una red que no figura en su tabla.",
       "opciones": [
@@ -211,6 +227,7 @@
     {
       "id": "vf-loc-09",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Los pedidos de una computadora a un servidor pasan por un router, y las respuestas vuelven por otro. Eso solo no muestra una falla.",
       "opciones": [
@@ -224,6 +241,7 @@
     {
       "id": "vf-loc-10",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Una computadora está conectada solo a `172.20.5.0/24`. Para llegar a `172.20.9.0/24`, su ruta tiene que poner como siguiente salto `172.20.9.1`, que está en la red de destino.",
       "opciones": [
@@ -237,6 +255,7 @@
     {
       "id": "vf-icm-01",
       "nivel": "profundizar",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "En una traza, el salto 4 no contesta y los saltos 5 y 6 sí. Eso muestra que el router del salto 4 descarta el tráfico que pasa por él.",
       "opciones": [
@@ -250,6 +269,7 @@
     {
       "id": "vf-icm-02",
       "nivel": "profundizar",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Un paquete sale con TTL 3 y su destino está detrás de dos routers: llega. Si hubiera un tercer router en el camino, ese lo descartaría.",
       "opciones": [
@@ -263,6 +283,7 @@
     {
       "id": "vf-icm-03",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Por un camino pasan los mensajes cortos y no los largos. Conviene descartar todo el ICMP en los routers, porque sus avisos de tamaño son lo que traba a los largos.",
       "opciones": [
@@ -271,11 +292,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Esos avisos le dicen al que manda qué tamaño entra. Sin ellos no se entera, sigue mandando paquetes grandes y se pierden sin explicación. Clase 5."
+      "explicacion": "Falso. Esos avisos le dicen al que manda qué tamaño entra. Sin ellos no se entera, sigue mandando paquetes grandes y se pierden sin explicación. Clase 14."
     },
     {
       "id": "vf-icm-04",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Un enlace del camino admite paquetes de 1330 bytes. Con 20 de cabecera IPv4 y 20 de TCP, cada segmento puede llevar hasta 1290 bytes de datos.",
       "opciones": [
@@ -284,11 +306,12 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. El MTU cuenta el paquete IP entero: 1330 − 20 − 20 = 1290. La cabecera de Ethernet no entra en esa cuenta. Clase 5."
+      "explicacion": "Verdadero. El MTU cuenta el paquete IP entero: 1330 − 20 − 20 = 1290. La cabecera de Ethernet no entra en esa cuenta. Clase 1."
     },
     {
       "id": "vf-icm-05",
       "nivel": "profundizar",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Dos redes distintas pueden tener cada una un router con la dirección `fe80::1`. Al usar esa dirección hay que indicar por qué interfaz se sale.",
       "opciones": [
@@ -302,6 +325,7 @@
     {
       "id": "vf-icm-06",
       "nivel": "profundizar",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "`2001:db8:0:5::9` y `2001:0db8:0:0005:0:0:0:9` son la misma dirección, escrita de dos maneras.",
       "opciones": [
@@ -315,6 +339,7 @@
     {
       "id": "vf-icm-07",
       "nivel": "profundizar",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "En IPv6, un equipo que necesita la dirección física de un vecino la pregunta con un broadcast, igual que ARP, pero escrito en ICMPv6.",
       "opciones": [
@@ -328,6 +353,7 @@
     {
       "id": "vf-icm-08",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Un equipo tiene solo IPv6, y en su red nada traduce entre versiones. Puede abrir un sitio que en el DNS tiene únicamente un registro A.",
       "opciones": [
@@ -336,11 +362,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. El registro A da una dirección de IPv4, y ese equipo no tiene con qué usarla. Le haría falta que el nombre tenga un AAAA y que el servidor atienda por IPv6. Clase 6."
+      "explicacion": "Falso. El registro A da una dirección de IPv4, y ese equipo no tiene con qué usarla. Le haría falta que el nombre tenga un AAAA y que el servidor atienda por IPv6. Clase 11."
     },
     {
       "id": "vf-icm-09",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un router con Linux reenvía bien los paquetes de IPv4 entre dos redes. Con eso se sabe que también reenvía los de IPv6.",
       "opciones": [
@@ -354,6 +381,7 @@
     {
       "id": "vf-icm-10",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "En IPv6, un equipo manda un mensaje para averiguar la dirección física de un vecino. El router no pasa ese mensaje a sus otras redes.",
       "opciones": [
@@ -367,6 +395,7 @@
     {
       "id": "vf-icm-11",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "En una `table inet` de nftables, la regla `ip daddr 10.9.0.0/16 drop` descarta también los paquetes de IPv6 que van a esos mismos equipos.",
       "opciones": [
@@ -380,6 +409,7 @@
     {
       "id": "vf-icm-12",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un filtro de Linux tiene anotada una conexión de IPv6. Un router lejano avisa por ICMPv6 que un paquete de esa conexión no entra en un enlace. Para el filtro, el aviso es `related`.",
       "opciones": [
@@ -391,8 +421,51 @@
       "explicacion": "Verdadero. El aviso no es parte de la conexión, pero la nombra. Por eso hace falta permitir `established` y también `related`. Clase 14."
     },
     {
+      "id": "vf-icm-13",
+      "nivel": "esencial",
+      "clase": 4,
+      "tipo": "opcion",
+      "enunciado": "Un router reenvía bien los paquetes de IPv4 entre dos redes. Eso no muestra que también reenvíe los de IPv6.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. En Linux, cada versión tiene su tabla de rutas y su permiso para reenviar. Hay que mirar las dos. Clase 4."
+    },
+    {
+      "id": "vf-icm-14",
+      "nivel": "esencial",
+      "clase": 1,
+      "tipo": "opcion",
+      "enunciado": "Un paquete IPv4 dice que su longitud total es de 60 bytes. Con 20 de cabecera IP y 8 de UDP, lleva 60 bytes de datos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. La longitud total cuenta el paquete completo, con la cabecera IP incluida: 60 − 20 − 8 = 32. Clase 1."
+    },
+    {
+      "id": "vf-icm-15",
+      "nivel": "esencial",
+      "clase": 11,
+      "tipo": "opcion",
+      "enunciado": "Un nombre tiene un solo registro, de tipo A. Quien pida la dirección de IPv6 de ese nombre la va a encontrar en ese registro.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El registro A guarda una dirección de IPv4. La de IPv6 va en otro, de tipo AAAA, y ese nombre no lo tiene. Clase 11."
+    },
+    {
       "id": "vf-tcp-01",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un cliente abre dos conexiones TCP al puerto 443 del mismo servidor. Las distingue el puerto de origen, que es distinto en cada una.",
       "opciones": [
@@ -406,6 +479,7 @@
     {
       "id": "vf-tcp-02",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un programa manda un datagrama UDP y el envío no da error. Con eso solo no alcanza para decir que alguien lo recibió.",
       "opciones": [
@@ -419,6 +493,7 @@
     {
       "id": "vf-tcp-03",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un programa usa el puerto UDP 5300 de un servidor. Mientras siga abierto, ningún otro programa de esa máquina puede escuchar en el puerto TCP 5300.",
       "opciones": [
@@ -432,6 +507,7 @@
     {
       "id": "vf-tcp-04",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un programa manda dos pedidos por UDP y no vuelve nada. Se perdieron los dos en el camino, porque UDP confirma cada datagrama que llega.",
       "opciones": [
@@ -445,6 +521,7 @@
     {
       "id": "vf-tcp-05",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Un SYN hacia el puerto 6480 de un servidor vuelve con un RST. Eso prueba que en ese servidor ningún programa escucha en el 6480.",
       "opciones": [
@@ -458,6 +535,7 @@
     {
       "id": "vf-tcp-06",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Un cliente manda un SYN con `seq` 7000 y recibe un RST con `ack` 7001. Esos números no alcanzan para saber si lo mandó el servidor o un filtro del camino.",
       "opciones": [
@@ -471,6 +549,7 @@
     {
       "id": "vf-tcp-07",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Un cliente termina de mandar y cierra su sentido de la conexión con un FIN. El servidor todavía puede mandarle datos por esa conexión.",
       "opciones": [
@@ -484,6 +563,7 @@
     {
       "id": "vf-tcp-08",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Un cliente manda 200 bytes que empiezan en el `seq` 501. El servidor los recibe todos y los confirma con `ack` 700, el número del último byte.",
       "opciones": [
@@ -497,6 +577,7 @@
     {
       "id": "vf-con-01",
       "nivel": "profundizar",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "Una copia usa la mitad de un enlace, y su ventana está siempre llena. Si se duplica la velocidad del enlace, sin cambiar la demora, la copia va el doble de rápido.",
       "opciones": [
@@ -510,6 +591,7 @@
     {
       "id": "vf-con-02",
       "nivel": "profundizar",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "Con 40.000 bytes en viaje como máximo y 100 ms de ida y vuelta, una conexión no pasa de 400.000 bytes por segundo, aunque el enlace dé más.",
       "opciones": [
@@ -523,6 +605,7 @@
     {
       "id": "vf-con-03",
       "nivel": "profundizar",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "Se pierde un segmento y llegan los que le siguen. El receptor repite la misma confirmación, y con eso el emisor puede reenviar antes de que venza el timeout.",
       "opciones": [
@@ -536,6 +619,7 @@
     {
       "id": "vf-con-04",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En la captura del emisor, un segmento aparece dos veces. Entonces el primero no llegó, porque TCP solo repite lo que se perdió.",
       "opciones": [
@@ -544,11 +628,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. TCP repite lo que no le confirmaron a tiempo. Pudo llegar y perderse la confirmación, o demorarse más que la espera. Clase 9."
+      "explicacion": "Falso. TCP repite lo que no le confirmaron a tiempo. Pudo llegar y perderse la confirmación, o demorarse más que la espera. Clase 8."
     },
     {
       "id": "vf-con-05",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Un cliente recibe un `503`. Ese código dice que no se pudo abrir la conexión TCP con el equipo que contesta.",
       "opciones": [
@@ -562,6 +647,7 @@
     {
       "id": "vf-con-06",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Dos pedidos van seguidos por una conexión HTTP/1.1. Si la segunda respuesta está lista antes, el servidor la manda primero y el cliente la reconoce por el `Host`.",
       "opciones": [
@@ -575,6 +661,7 @@
     {
       "id": "vf-con-07",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Una respuesta HTTP/1.1 dice `Content-Length: 120` y la conexión sigue abierta. Al cliente le alcanza con leer 120 bytes de cuerpo para tenerla completa.",
       "opciones": [
@@ -588,6 +675,7 @@
     {
       "id": "vf-con-08",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Un cliente recibe un `502` de un intermediario. Eso muestra que su pedido llegó hasta ahí, y que el problema está entre el intermediario y el servidor de atrás.",
       "opciones": [
@@ -601,6 +689,7 @@
     {
       "id": "vf-con-09",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Un cliente manda un `GET` y recibe una respuesta con código `204`. La respuesta termina en la línea vacía, aunque ninguna cabecera diga un largo.",
       "opciones": [
@@ -614,6 +703,7 @@
     {
       "id": "vf-con-10",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Un pedido HTTP/1.1 no trae `Content-Length` ni `Transfer-Encoding`. El servidor tiene que esperar a que el cliente cierre la conexión para saber si falta el cuerpo.",
       "opciones": [
@@ -625,8 +715,23 @@
       "explicacion": "Falso. Un pedido sin ninguna de las dos no tiene cuerpo: termina en la línea vacía. Terminar con el cierre vale solo para algunas respuestas. Clase 12."
     },
     {
+      "id": "vf-con-11",
+      "nivel": "esencial",
+      "clase": 8,
+      "tipo": "opcion",
+      "enunciado": "En una captura, un lado manda `ack 2001`. Eso quiere decir que el último byte que recibió es el 2001.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. El número es el del próximo byte que espera. Tiene todo hasta el 2000. Clase 8."
+    },
+    {
       "id": "vf-nom-01",
       "nivel": "profundizar",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Un equipo recibió su dirección hace una hora, con un préstamo de ocho. El servidor DHCP se apaga. El equipo puede seguir usando esa dirección hasta que venza el préstamo.",
       "opciones": [
@@ -640,6 +745,7 @@
     {
       "id": "vf-nom-02",
       "nivel": "profundizar",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "El primer mensaje de un cliente DHCP sale de `0.0.0.0` hacia `255.255.255.255`: todavía no tiene dirección y no sabe quién las reparte.",
       "opciones": [
@@ -653,6 +759,7 @@
     {
       "id": "vf-nom-03",
       "nivel": "profundizar",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Un equipo pide seguir con la dirección que ya tenía y recibe un NAK. Ese mensaje le confirma la dirección, y puede usarla hasta que venza el préstamo.",
       "opciones": [
@@ -666,6 +773,7 @@
     {
       "id": "vf-nom-04",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "El DHCP entrega bien la dirección, el prefijo y el router, y mal el DNS. El equipo puede hablar con los de su red, y no con los de otra, aunque se escriba la IP del destino.",
       "opciones": [
@@ -674,11 +782,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Para llegar a una IP alcanza con la dirección, el prefijo y el router. El DNS hace falta para pasar de un nombre a una dirección. Clase 10."
+      "explicacion": "Falso. Para llegar a una IP alcanza con la dirección, el prefijo y el router. El DNS hace falta para pasar de un nombre a una dirección. Clase 11."
     },
     {
       "id": "vf-nom-05",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Un registro A con TTL 3600 cambia a las 10:00. Un servidor que lo guardó a las 9:50 puede seguir dando el valor viejo hasta las 10:50.",
       "opciones": [
@@ -692,6 +801,7 @@
     {
       "id": "vf-nom-06",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Un servidor DNS contesta `NXDOMAIN` por `turnos.patio.test`. Puede deberse a que el nombre existe y el equipo al que apunta está apagado.",
       "opciones": [
@@ -705,6 +815,7 @@
     {
       "id": "vf-nom-07",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "`dig` muestra la dirección correcta de un nombre. El programa que falla puede estar usando otra, porque no tiene por qué obtenerla del mismo lugar.",
       "opciones": [
@@ -718,6 +829,7 @@
     {
       "id": "vf-nom-08",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Un registro tenía TTL de un día. Lo cambian y, en el mismo momento, le ponen TTL de un minuto. Quienes ya lo tenían guardado van a ver el valor nuevo en un minuto.",
       "opciones": [
@@ -731,6 +843,7 @@
     {
       "id": "vf-nom-09",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Un registro tiene un TTL de una hora. Un resolver que lo guardó vuelve a preguntar por él a los diez minutos. Eso no contradice al TTL.",
       "opciones": [
@@ -744,6 +857,7 @@
     {
       "id": "vf-nom-10",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Un servidor DNS contesta `REFUSED` por un nombre de una zona que no atiende. Esa respuesta muestra que el nombre no existe.",
       "opciones": [
@@ -757,6 +871,7 @@
     {
       "id": "vf-fil-01",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "El navegador acepta el certificado de un sitio. Eso prueba que quien lo maneja es honesto y que la página se puede usar con confianza.",
       "opciones": [
@@ -770,6 +885,7 @@
     {
       "id": "vf-fil-02",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Un certificado vigente, firmado por una autoridad conocida, dice `tienda.club.test`. Un cliente que lo comprueba lo rechaza si pidió `socios.club.test`.",
       "opciones": [
@@ -783,6 +899,7 @@
     {
       "id": "vf-fil-03",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Alguien captura una conexión de TLS 1.3 sin tener las claves. Puede ver con qué IP se habla y cuántos bytes van, pero no el código de la respuesta HTTP.",
       "opciones": [
@@ -796,6 +913,7 @@
     {
       "id": "vf-fil-04",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Un cliente deja de comprobar el certificado para que ande la conexión. Como los datos siguen cifrados, sigue sabiendo que habla con el servidor correcto.",
       "opciones": [
@@ -809,6 +927,7 @@
     {
       "id": "vf-fil-05",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un router traduce las direcciones de IPv4. Aunque sus equipos tengan también IPv6 global, esa traducción impide que desde internet se les abran conexiones por IPv6.",
       "opciones": [
@@ -822,6 +941,7 @@
     {
       "id": "vf-fil-06",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Seis equipos salen a internet con una sola dirección pública. El router sabe a cuál devolverle cada respuesta por los puertos que anotó en su tabla.",
       "opciones": [
@@ -835,6 +955,7 @@
     {
       "id": "vf-fil-07",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "En una cadena, la regla 2 descarta el TCP 22 y la regla 3 acepta el TCP 22 que viene de `10.4.0.9`. Un SYN de `10.4.0.9` al puerto 22 se descarta.",
       "opciones": [
@@ -848,6 +969,7 @@
     {
       "id": "vf-fil-08",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un filtro con política `drop` acepta lo `established` y las conexiones nuevas de `oficina` al 443. Falta aceptar lo que llega desde el puerto 443, para que vuelvan las respuestas.",
       "opciones": [
@@ -861,6 +983,7 @@
     {
       "id": "vf-dia-01",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Una fila de la tabla dice que `patio` no llega a `archivo`, y el pedido falla. Para atribuírselo al filtro falta un control, como repetir ese pedido sin las reglas.",
       "opciones": [
@@ -869,11 +992,12 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. También fallaría si `archivo` estuviera apagado o nadie escuchara. Si sin las reglas anda, la diferencia es el filtro. Se hace en una red propia. Clase 15."
+      "explicacion": "Verdadero. También fallaría si `archivo` estuviera apagado o nadie escuchara. Si sin las reglas anda, la diferencia es el filtro. Se hace en una red propia. Clase 14."
     },
     {
       "id": "vf-dia-02",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Desde el propio router se abre el servicio de `archivo`. Con eso queda comprobada la fila que permite ese mismo pedido desde la red `patio`.",
       "opciones": [
@@ -882,11 +1006,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Lo que crea el router no entra por `patio` ni pasa por la cadena `forward`. Cada fila se prueba desde la red que nombra. Clase 15."
+      "explicacion": "Falso. Lo que crea el router no entra por `patio` ni pasa por la cadena `forward`. Cada fila se prueba desde la red que nombra. Clase 14."
     },
     {
       "id": "vf-dia-03",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un paquete entra por una interfaz del router y no aparece en la de salida. Eso ubica el corte en el router, y no dice si fue por una regla o por una ruta.",
       "opciones": [
@@ -895,11 +1020,12 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. Las dos cosas dan la misma observación. Para separarlas hay que mirar la tabla de rutas y las reglas, o repetir sin el filtro. Clase 15."
+      "explicacion": "Verdadero. Las dos cosas dan la misma observación. Para separarlas hay que mirar la tabla de rutas y las reglas, o repetir sin el filtro. Clase 14."
     },
     {
       "id": "vf-dia-04",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Las reglas de un router están en una tabla de la familia `ip`, con política `drop`. También descartan lo que no está previsto por IPv6.",
       "opciones": [
@@ -908,11 +1034,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Una tabla `ip` ve solo IPv4. Lo que cruza por IPv6 no pasa por esas reglas. Para las dos versiones está la familia `inet`, y hay que probar por las dos. Clase 15."
+      "explicacion": "Falso. Una tabla `ip` ve solo IPv4. Lo que cruza por IPv6 no pasa por esas reglas. Para las dos versiones está la familia `inet`, y hay que probar por las dos. Clase 14."
     },
     {
       "id": "vf-dia-05",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Se cambian juntos una ruta, un registro del DNS y una regla, y la página abre. Ese resultado muestra que las tres cosas estaban mal.",
       "opciones": [
@@ -921,11 +1048,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Pudo alcanzar con una. Con los tres cambios a la vez no se sabe cuál reparó, ni si alguno dejó algo abierto de más. Clase 16."
+      "explicacion": "Falso. Pudo alcanzar con una. Con los tres cambios a la vez no se sabe cuál reparó, ni si alguno dejó algo abierto de más. Clase 4."
     },
     {
       "id": "vf-dia-06",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Se repara una falla y el mensaje de error sigue siendo el mismo. Eso prueba que la reparación estaba mal, y hay que volver atrás.",
       "opciones": [
@@ -934,11 +1062,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Puede haber otra falla que da el mismo mensaje. Antes de deshacer, hay que mirar si ahora el pedido llega más lejos. Clase 16."
+      "explicacion": "Falso. Puede haber otra falla que da el mismo mensaje. Antes de deshacer, hay que mirar si ahora el pedido llega más lejos. Clase 4."
     },
     {
       "id": "vf-dia-07",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Después de un cambio, el error pasa de «sin respuesta» a «certificado rechazado». Eso prueba que ahora se abrió una conexión con alguien que contesta.",
       "opciones": [
@@ -947,11 +1076,12 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. Para recibir un certificado tuvo que haber conexión: el pedido llega más lejos. La falla que se ve ahora estaba tapada por la anterior. Clase 16."
+      "explicacion": "Verdadero. Para recibir un certificado tuvo que haber conexión: el pedido llega más lejos. La falla que se ve ahora estaba tapada por la anterior. Clase 13."
     },
     {
       "id": "vf-dia-08",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Hay dos causas posibles y una prueba que da lo mismo con cualquiera de ellas. Hacerla no ayuda a elegir, aunque salga bien.",
       "opciones": [
@@ -960,7 +1090,21 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. Una prueba separa si su resultado cambia según la causa. Conviene escribir antes qué daría con cada una. Clase 16."
+      "explicacion": "Verdadero. Una prueba separa si su resultado cambia según la causa. Conviene escribir antes qué daría con cada una. Clase 4."
+    },
+    {
+      "id": "vf-dia-09",
+      "nivel": "esencial",
+      "clase": 13,
+      "tipo": "opcion",
+      "enunciado": "El navegador rechaza el certificado de un sitio porque está vencido. Para arreglarlo, conviene empezar por la tabla de rutas y el filtro.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Para que llegara el certificado, la conexión TCP tuvo que abrirse: los paquetes van y vuelven. Lo que hay que mirar es el certificado. Clase 13."
     }
   ]
 }

@@ -1,10 +1,10 @@
 ---
-original: b195fc3bbd79
+original: 308f58aba23f
 ---
 
 # Cases to validate yourself in Network security and monitoring
 
-Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw from class 1 to 15. No case tells you which class applies. Choosing it is part of the work.
+Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw throughout the stage. No case tells you which class applies. Choosing it is part of the work.
 
 **They are solved on paper.** You do not need to open a terminal or touch a real network. The addresses are private or reserved for documentation, and the names end in `.test`. We built the networks of the first part of each case to check them: the filter, the captures and Suricata's alerts gave what the case says. In case B, the connection from `proxy` to `modelo.test` was not run. The times, the notice script, the midnight file change and the incidents are made up.
 
@@ -23,7 +23,7 @@ Each case has six questions, one per criterion on the checklist. In the first pa
 
 - **The filter** is the `forward` chain of `r1`, the router that joins the zones. It is read from top to bottom, the first rule that matches decides and, if none matches, the `drop` policy discards without telling anyone. In the tables, “no answer” means that 3 seconds went by and nothing came back.
 - **The sensor** is `tcpdump`. After `-i` comes the interface of `r1` where it watches, and after `-w`, the file where it saves. It starts again in each round.
-- **Suricata** compares what the sensor saw with its rules and writes each alert in `eve.json`. A script reads that file and writes the notices, which are the only thing anyone looks at.
+- **Suricata** compares what the sensor saw with its rules and writes each alert in `eve.json`. A script reads that file and writes the notices, which are the only thing anyone looks at. A rule reads like this: `alert`, the protocol, the source and its port, `->`, the destination and its port; `any` means any of them, and several addresses go in square brackets, separated by commas. In parentheses is what to look for: `content` is the text, and the name before it, such as `http.method` or `http.uri`, says in which part of the request. It alerts only if everything matches.
 - **The sensor test** is a request for `/prueba` (“test”) made on purpose, with the round number (`ronda`). If its alert is there, the script writes `TEST` and the zone.
 - **The incident records** are complete and have the right time, unless the case says otherwise. The `Z` or “UTC” is the reference time; `-03:00` means three hours behind UTC.
 - **Four words to classify a sentence.** *Proven*: a line shows it, or two or three quoted together. *Refuted*: a line says the opposite. *Compatible*: a line points to it and also allows another explanation. *Without evidence*: no line speaks to it.

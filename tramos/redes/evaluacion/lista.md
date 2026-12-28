@@ -98,14 +98,14 @@ Destacado:
 
 | Criterio | Clases del tramo |
 |---|---|
-| 1. Seguir el recorrido previsto | 2, prefijos; 3, a quién se le entrega la trama; 4, la ruta de ida y la de vuelta; 14, qué regla decide |
-| 2. Leer la evidencia | 7 y 8, puertos, SYN y RST; 9, repeticiones y esperas; 16, quién mandó un RST |
-| 3. Ubicar dónde se corta | 15, las dos interfaces del router; 16, reparar de a una |
-| 4. Separar dos causas | 5, 6 y 11, fallas que se parecen; 16, qué prueba separa |
-| 5. Predecir y comprobar un cambio | 10 y 11, cuándo se entera cada equipo; 16, la bitácora |
-| 6. Dejar pasar solo lo previsto | 14, reglas y estado; 15, la tabla y las filas que tienen que fallar |
+| 1. Seguir el recorrido previsto | 2, prefijos; 4, la ruta de ida y la de vuelta; 14, qué regla decide. Para profundizar: 3, a quién se le entrega la trama |
+| 2. Leer la evidencia | 7 y 8, puertos, SYN y RST. Para profundizar: 9, repeticiones y esperas; 16, quién mandó un RST |
+| 3. Ubicar dónde se corta | 4, si se corta la ida o la vuelta; 8, qué muestra `ss` en cada extremo. Para profundizar: 15, las dos interfaces del router; 16, reparar de a una |
+| 4. Separar dos causas | 4, qué dice un silencio; 8, aceptada, rechazada o sin respuesta; 11, fallas que se parecen. Para profundizar: 5 y 6, más fallas que se parecen; 16, qué prueba separa |
+| 5. Predecir y comprobar un cambio | 4, predecir la ida y la vuelta; 11, cuándo se entera cada equipo. Para profundizar: 10, cuándo cambia la configuración de cada equipo; 16, la bitácora |
+| 6. Dejar pasar solo lo previsto | 14, reglas y estado. Para profundizar: 15, la tabla y las filas que tienen que fallar |
 
-Los casos no piden ubicar bytes en una trama, calcular un MTU o la velocidad de una conexión, ni leer una respuesta HTTP. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
+Los casos no piden ubicar bytes en una trama, calcular un MTU o la velocidad de una conexión, ni leer una respuesta HTTP. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.
 
 ## De dónde sale
 

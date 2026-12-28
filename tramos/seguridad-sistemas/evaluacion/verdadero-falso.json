@@ -3,6 +3,7 @@
     {
       "id": "vf-cue-01",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En un vivero, Dalia dejó de trabajar. `passwd -S dalia` muestra una `L`. Con eso alcanza para decir que ya no puede entrar con su clave de SSH.",
       "opciones": [
@@ -16,6 +17,7 @@
     {
       "id": "vf-cue-02",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una cuenta se venció ayer y tiene un programa corriendo desde la semana pasada. Que el programa siga ahí no quiere decir que el vencimiento haya fallado.",
       "opciones": [
@@ -29,6 +31,7 @@
     {
       "id": "vf-cue-03",
       "nivel": "profundizar",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En `auth`, una regla `sufficient` que dice que sí puede hacer que no se lea una regla de más abajo, aunque esa sea la que pide el segundo factor.",
       "opciones": [
@@ -42,6 +45,7 @@
     {
       "id": "vf-cue-04",
       "nivel": "profundizar",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En `auth`, el primer renglón es `required` y falla. PAM corta en ese renglón y no ejecuta los módulos que están más abajo.",
       "opciones": [
@@ -55,6 +59,7 @@
     {
       "id": "vf-cue-05",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Se borra la cuenta con UID 1007 y quedan archivos suyos en `/srv`. Si después una cuenta nueva recibe el 1007, esos archivos siguen sin dueño.",
       "opciones": [
@@ -68,6 +73,7 @@
     {
       "id": "vf-cue-06",
       "nivel": "profundizar",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Una persona escribe bien su contraseña y el equipo no la deja entrar. El motivo puede estar en `account`, sin que nada haya fallado en `auth`.",
       "opciones": [
@@ -81,6 +87,7 @@
     {
       "id": "vf-cue-07",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una cuenta tiene `/usr/sbin/nologin` como intérprete. Con ese dato no alcanza para decir que ningún programa corre con ella.",
       "opciones": [
@@ -94,6 +101,7 @@
     {
       "id": "vf-cue-08",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Después de cambiar un archivo de PAM, entró quien tenía que entrar. Esa prueba muestra también que una contraseña equivocada se rechaza.",
       "opciones": [
@@ -102,11 +110,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Una regla que dice que sí sin mirar la contraseña pasaría la misma prueba. Hay que probar a quien tiene que quedar afuera. Clase 2."
+      "explicacion": "Falso. Una regla que dice que sí sin mirar la contraseña pasaría la misma prueba. Hay que probar a quien tiene que quedar afuera. Clase 4."
     },
     {
       "id": "vf-cue-09",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En Debian, `chage -l` muestra `Password expires` con la fecha de mañana y `Account expires : never`. Lo que vence mañana es la contraseña; la cuenta sigue sin fecha de cierre.",
       "opciones": [
@@ -120,6 +129,7 @@
     {
       "id": "vf-cue-10",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En Debian, la cuenta `melina` está vencida. Por eso, alguien que ya es root no puede correr un comando con esa cuenta usando `runuser`.",
       "opciones": [
@@ -131,8 +141,23 @@
       "explicacion": "Falso. El vencimiento cierra la entrada de quien la usaba. Root puede actuar como cualquier cuenta sin pasar por esa entrada. Clase 1."
     },
     {
+      "id": "vf-cue-11",
+      "nivel": "esencial",
+      "clase": 4,
+      "tipo": "opcion",
+      "enunciado": "Cambiaste cómo se entra por SSH a un servidor, y la sesión que tenías abierta sigue andando. Eso no muestra que se pueda volver a entrar.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Esa sesión entró antes del cambio. Sirve para arreglar algo; para probar hay que entrar desde otra terminal. Clase 4."
+    },
+    {
       "id": "vf-seg-01",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Un código de seis números que cambia cada 30 segundos se puede robar: alcanza con que la persona lo escriba en una página falsa y alguien lo use enseguida.",
       "opciones": [
@@ -146,6 +171,7 @@
     {
       "id": "vf-seg-02",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Una passkey creada para `biblio.test` responde también en `biblio-ingreso.test`, si la persona no nota que la dirección es otra.",
       "opciones": [
@@ -159,6 +185,7 @@
     {
       "id": "vf-seg-03",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En `authorized_keys`, una clave tiene solo `command=\"/usr/bin/uptime\"`. Con eso, quien la use tampoco puede abrir un reenvío de puerto.",
       "opciones": [
@@ -172,6 +199,7 @@
     {
       "id": "vf-seg-04",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un archivo de `sshd` dice `MaxAuthTries 3` en el renglón 20 y `MaxAuthTries 6` en el 70, los dos fuera de un bloque `Match`. Nada más fija ese valor. Vale 3.",
       "opciones": [
@@ -185,6 +213,7 @@
     {
       "id": "vf-seg-05",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "La primera vez que te conectás, el cliente muestra la huella del servidor y pregunta si seguís. Contestar que sí comprueba que es el equipo correcto.",
       "opciones": [
@@ -198,6 +227,7 @@
     {
       "id": "vf-seg-06",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Una cuenta pide una passkey y, si se pierde, manda un enlace por correo. Quien controle ese correo puede entrar sin la passkey.",
       "opciones": [
@@ -211,6 +241,7 @@
     {
       "id": "vf-seg-07",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Se borra una clave de `authorized_keys` mientras alguien está conectado con ella. El próximo ingreso falla, y la conexión abierta puede seguir.",
       "opciones": [
@@ -224,6 +255,7 @@
     {
       "id": "vf-seg-08",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Un servidor comprueba que la firma de una passkey es válida. Hecho eso, mirar el desafío y el origen no agrega nada.",
       "opciones": [
@@ -237,6 +269,7 @@
     {
       "id": "vf-sud-01",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "La regla `ana ALL=(root) /usr/bin/du` nombra el programa sin argumentos. Por eso, `sudo du -sh /root` se rechaza.",
       "opciones": [
@@ -250,6 +283,7 @@
     {
       "id": "vf-sud-02",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Una regla de `sudo` permite correr como `root` un solo script, sin argumentos. Si quien la usa puede escribir en ese script, la regla le da todo.",
       "opciones": [
@@ -263,6 +297,7 @@
     {
       "id": "vf-sud-03",
       "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Un servicio tiene `ProtectSystem=strict`. Igual puede leer un archivo de `/etc`, si los permisos de su cuenta lo dejan.",
       "opciones": [
@@ -276,6 +311,7 @@
     {
       "id": "vf-sud-04",
       "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Un servicio corre con una cuenta común. `CapabilityBoundingSet=CAP_NET_BIND_SERVICE` le da permiso para abrir el puerto 443.",
       "opciones": [
@@ -289,6 +325,7 @@
     {
       "id": "vf-sud-05",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "`visudo -c` dice que un archivo está bien escrito. Ese mismo archivo puede tener una regla que deja hacer de más.",
       "opciones": [
@@ -302,6 +339,7 @@
     {
       "id": "vf-sud-06",
       "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Un servicio que arranca con el equipo se para con `systemctl stop`. Mientras nadie lo vuelva a encender a mano, sigue apagado después de reiniciar.",
       "opciones": [
@@ -315,6 +353,7 @@
     {
       "id": "vf-sud-07",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Un programa setuid corre con los permisos de quien lo ejecuta. Por eso importa más quién lo usa que quién es su dueño.",
       "opciones": [
@@ -328,6 +367,7 @@
     {
       "id": "vf-sud-08",
       "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Un servicio con `PrivateTmp=yes` guarda un archivo en `/tmp`. Otra cuenta, sin `sudo`, mira `/tmp` y no lo encuentra, aunque el archivo exista.",
       "opciones": [
@@ -341,6 +381,7 @@
     {
       "id": "vf-apa-01",
       "nivel": "profundizar",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un programa corre como `root` con un perfil de AppArmor en enforce. Puede fallar al leer un archivo que `root` lee sin problema desde una terminal.",
       "opciones": [
@@ -354,6 +395,7 @@
     {
       "id": "vf-apa-02",
       "nivel": "profundizar",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "`aa-status` muestra cargado, en enforce, el perfil de un programa. Eso prueba que el proceso que ya está corriendo lo tiene puesto.",
       "opciones": [
@@ -367,6 +409,7 @@
     {
       "id": "vf-apa-03",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En Windows se borra la cuenta `caja` y se crea otra con el mismo nombre. La nueva recibe los permisos que la vieja tenía en los archivos.",
       "opciones": [
@@ -380,6 +423,7 @@
     {
       "id": "vf-apa-04",
       "nivel": "profundizar",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un perfil de AppArmor en complain frena lo que no nombra y lo deja anotado, para que después se pueda corregir el perfil.",
       "opciones": [
@@ -393,6 +437,7 @@
     {
       "id": "vf-apa-05",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Una persona del grupo de administradores de Windows abre un programa sin elevarlo. En ese token, el grupo sirve solo para negar.",
       "opciones": [
@@ -406,6 +451,7 @@
     {
       "id": "vf-apa-06",
       "nivel": "profundizar",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "El dueño de un archivo le da lectura a todas las cuentas con `chmod`. Un programa con perfil en enforce puede seguir sin poder leerlo.",
       "opciones": [
@@ -419,6 +465,7 @@
     {
       "id": "vf-apa-07",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "La lista de permisos de un archivo de Windows no nombra a una persona ni a sus grupos. Como ninguna entrada se lo niega, puede leerlo.",
       "opciones": [
@@ -432,6 +479,7 @@
     {
       "id": "vf-apa-08",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En Windows, una entrada da lectura a un grupo y otra da escritura a otro. Quien está en los dos puede leer y escribir, si nada se lo niega antes.",
       "opciones": [
@@ -445,6 +493,7 @@
     {
       "id": "vf-apa-09",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "La lista de un archivo da lectura a `BUILTIN\\Administrators`. En un Windows en español, donde el grupo se llama Administradores, esa entrada alcanza al mismo grupo.",
       "opciones": [
@@ -458,6 +507,7 @@
     {
       "id": "vf-apa-10",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En Windows, con los valores por defecto, la lista de un archivo no deja leerlo a su cuenta dueña. Eso también le impide cambiar la lista.",
       "opciones": [
@@ -471,6 +521,7 @@
     {
       "id": "vf-ver-01",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "`apt` comprobó la firma y los hashes de lo que instaló. Eso dice de dónde viene el paquete; no dice que el programa no tenga fallas.",
       "opciones": [
@@ -484,6 +535,7 @@
     {
       "id": "vf-ver-02",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "Un aviso dice que un proyecto arregló una falla en su versión 5.3. Tu Debian tiene la 5.1. Eso alcanza para saber que ese paquete tiene la falla.",
       "opciones": [
@@ -497,6 +549,7 @@
     {
       "id": "vf-ver-03",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Se rotó la clave de un servicio y con la nueva todo funciona. Esa prueba muestra que la clave vieja ya se rechaza.",
       "opciones": [
@@ -510,6 +563,7 @@
     {
       "id": "vf-ver-04",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "El `maps` de un proceso muestra una biblioteca con `(deleted)`. Ese proceso sigue con la copia anterior, aunque el paquete ya esté actualizado.",
       "opciones": [
@@ -523,6 +577,7 @@
     {
       "id": "vf-ver-05",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Una unidad pasa una clave con `Environment=`. Una cuenta común del equipo puede verla con `systemctl show`.",
       "opciones": [
@@ -536,6 +591,7 @@
     {
       "id": "vf-ver-06",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "En un repositorio de Debian, la firma que `apt` comprueba va adentro de cada paquete, y alcanza con mirar el paquete para verificarla.",
       "opciones": [
@@ -549,6 +605,7 @@
     {
       "id": "vf-ver-07",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Una clave quedó publicada una hora en un repositorio y después se borró el archivo. Hay que emitir otra y retirar la que se vio.",
       "opciones": [
@@ -562,6 +619,7 @@
     {
       "id": "vf-ver-08",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Un servicio recibe su clave con `LoadCredential=`. Con eso, tampoco `root` puede leerla en ese equipo.",
       "opciones": [
@@ -575,6 +633,7 @@
     {
       "id": "vf-reg-01",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Una línea del journal trae `SYSLOG_IDENTIFIER=cron`. Ese campo prueba que la escribió el programa `cron`.",
       "opciones": [
@@ -588,6 +647,7 @@
     {
       "id": "vf-reg-02",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Alguien entra con su cuenta y corre una orden con `sudo`. En auditoría, en el programa que esa orden abrió, `uid` dice `root` y `auid` sigue diciendo su cuenta.",
       "opciones": [
@@ -601,6 +661,7 @@
     {
       "id": "vf-reg-03",
       "nivel": "profundizar",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Un servicio que usa Kerberos recibe un ticket. Puede comprobarlo con su propia clave, sin preguntarle nada al KDC en ese momento.",
       "opciones": [
@@ -614,6 +675,7 @@
     {
       "id": "vf-reg-04",
       "nivel": "profundizar",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Cuando alguien entra a un servicio con Kerberos, el servicio recibe su contraseña y la compara con la que guarda el directorio.",
       "opciones": [
@@ -627,6 +689,7 @@
     {
       "id": "vf-reg-05",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Un equipo manda copia de sus registros a otro. Si alguien consigue `root` en el primero, las líneas que lleguen después siguen siendo confiables.",
       "opciones": [
@@ -640,6 +703,7 @@
     {
       "id": "vf-reg-06",
       "nivel": "profundizar",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Se da de baja una cuenta en el directorio. En ese momento, los tickets que ya tenía dejan de servir en todos los servicios.",
       "opciones": [
@@ -653,6 +717,7 @@
     {
       "id": "vf-reg-07",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Una regla de auditoría mira solo las escrituras de una carpeta. Que hoy no haya líneas es compatible con que alguien haya leído todos sus archivos.",
       "opciones": [
@@ -666,6 +731,7 @@
     {
       "id": "vf-reg-08",
       "nivel": "profundizar",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Un equipo tiene el reloj veinte minutos adelantado. Con los valores por defecto, Kerberos puede rechazarlo aunque la contraseña esté bien.",
       "opciones": [
@@ -679,6 +745,7 @@
     {
       "id": "vf-reg-09",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En auditoría de Linux, dos eventos tienen el mismo `auid` y distinto `ses`. Eso es lo que se vería si la misma cuenta hubiera entrado dos veces.",
       "opciones": [
@@ -692,6 +759,7 @@
     {
       "id": "vf-reg-10",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En Linux, una regla de auditoría se agregó con `auditctl` y ayer se reinició el equipo. Hoy la regla sigue vigilando el archivo.",
       "opciones": [
@@ -705,6 +773,7 @@
     {
       "id": "vf-tok-01",
       "nivel": "profundizar",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Una aplicación usa un token de acceso para decidir quién entró. Se equivoca, aunque la firma del proveedor sea correcta.",
       "opciones": [
@@ -718,6 +787,7 @@
     {
       "id": "vf-tok-02",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un token de identidad dice `aud: fichas`. Otra aplicación del mismo proveedor, `turnero`, puede aceptarlo, porque la firma es del mismo emisor.",
       "opciones": [
@@ -726,11 +796,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Se hizo para `fichas`. Que la firma sea buena no lo vuelve un token para `turnero`. Clase 13."
+      "explicacion": "Falso. Se hizo para `fichas`. Que la firma sea buena no lo vuelve un token para `turnero`. Clase 14."
     },
     {
       "id": "vf-tok-03",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un agente actúa a nombre de alguien que puede borrar informes. Entonces él también puede borrarlos, aunque su permiso diga solo `informes:leer`.",
       "opciones": [
@@ -744,6 +815,7 @@
     {
       "id": "vf-tok-04",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un permiso firmado vence a las 18:00 y se retira a las 17:30. Para que se corte a esa hora, la puerta tiene que enterarse.",
       "opciones": [
@@ -756,7 +828,8 @@
     },
     {
       "id": "vf-tok-05",
-      "nivel": "esencial",
+      "nivel": "profundizar",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Llegan dos tokens de identidad de dos proveedores distintos, los dos con `sub: 4471`. Son de la misma persona, porque el `sub` no se repite.",
       "opciones": [
@@ -770,6 +843,7 @@
     {
       "id": "vf-tok-06",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un programa le presenta a la puerta un permiso vigente cuyo `act` nombra a otro programa. La puerta tiene que rechazarlo.",
       "opciones": [
@@ -782,7 +856,8 @@
     },
     {
       "id": "vf-tok-07",
-      "nivel": "esencial",
+      "nivel": "profundizar",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "La aplicación guarda el nonce antes de mandar a la persona al proveedor. Si no lo hace, cuando vuelve el token no tiene con qué compararlo.",
       "opciones": [
@@ -796,6 +871,7 @@
     {
       "id": "vf-tok-08",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un agente trabaja con la cuenta de Julia. Si el registro dice `julia` en cada acción, alcanza para separar lo que hizo ella de lo que hizo el agente.",
       "opciones": [
@@ -807,8 +883,23 @@
       "explicacion": "Falso. Las dos cosas quedan iguales. Por eso el agente lleva su propia identidad, y el registro, los dos nombres. Clase 14."
     },
     {
+      "id": "vf-tok-09",
+      "nivel": "esencial",
+      "clase": 14,
+      "tipo": "opcion",
+      "enunciado": "Julia puede leer informes y no puede borrarlos. Aprueba para su agente un permiso que dice `informes:borrar`. El emisor tiene que negarse a firmarlo.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Nadie presta lo que no tiene. Antes de firmar, el emisor comprueba que quien presta tenga esos permisos. Clase 14."
+    },
+    {
       "id": "vf-com-01",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Para armar una línea de base se copia lo que el equipo tiene hoy. Así puede quedar como esperado un error que ya estaba.",
       "opciones": [
@@ -817,11 +908,12 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. Lo esperado se escribe desde las decisiones. Después se compara con lo que hay. Clase 15."
+      "explicacion": "Verdadero. Lo esperado se escribe desde las decisiones. Después se compara con lo que hay. Clase 1."
     },
     {
       "id": "vf-com-02",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Al script que comprueba le faltó permiso para leer un archivo. Como no encontró ninguna diferencia, esa fila se anota como igual.",
       "opciones": [
@@ -830,11 +922,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Va como «no lo pude comprobar». Esa respuesta nunca se redondea a «bien». Clase 15."
+      "explicacion": "Falso. Va como «no lo pude comprobar». Esa respuesta nunca se redondea a «bien». Clase 11."
     },
     {
       "id": "vf-com-03",
-      "nivel": "esencial",
+      "nivel": "profundizar",
+      "clase": 15,
       "tipo": "opcion",
       "enunciado": "Una fila da distinto y rompe una decisión que sigue vigente. Cambiar la línea de base para que coincida repara el equipo.",
       "opciones": [
@@ -848,6 +941,7 @@
     {
       "id": "vf-com-04",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "El archivo de un servicio dice lo correcto y el servicio hace otra cosa. Puede pasar porque arrancó antes de que cambiaran el archivo.",
       "opciones": [
@@ -856,11 +950,12 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. Lo escrito y lo que corre son dos cosas. Se comprueban las dos. Clase 15."
+      "explicacion": "Verdadero. Lo escrito y lo que corre son dos cosas. Se comprueban las dos. Clase 9."
     },
     {
       "id": "vf-com-05",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "La comprobación de anoche dio todo igual. Ese informe muestra que el equipo cumple su tabla también en este momento.",
       "opciones": [
@@ -869,11 +964,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Falso. Habla de lo que miró, en el momento en que lo miró. Después pudo cambiar. Clase 15."
+      "explicacion": "Falso. Habla de lo que miró, en el momento en que lo miró. Después pudo cambiar. Clase 9."
     },
     {
       "id": "vf-com-06",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "La línea de base está solo en el mismo equipo que se comprueba. Quien consiga `root` ahí puede cambiar el equipo y también lo esperado.",
       "opciones": [
@@ -882,11 +978,12 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. Por eso conviene otra copia fuera de su alcance. Clase 15."
+      "explicacion": "Verdadero. Por eso conviene otra copia fuera de su alcance. Clase 11."
     },
     {
       "id": "vf-com-07",
-      "nivel": "esencial",
+      "nivel": "profundizar",
+      "clase": 15,
       "tipo": "opcion",
       "enunciado": "`dpkg --verify` no muestra nada. Con eso queda comprobado que en el equipo no hay programas agregados a mano.",
       "opciones": [
@@ -900,6 +997,7 @@
     {
       "id": "vf-com-08",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Después de reparar, todo lo permitido funciona. Falta probar las filas prohibidas: un permiso de más pasaría esa misma prueba.",
       "opciones": [
@@ -908,7 +1006,35 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Verdadero. Un equipo que deja hacer todo también cumple las filas permitidas. Clase 15."
+      "explicacion": "Verdadero. Un equipo que deja hacer todo también cumple las filas permitidas. Clase 5."
+    },
+    {
+      "id": "vf-com-09",
+      "nivel": "esencial",
+      "clase": 1,
+      "tipo": "opcion",
+      "enunciado": "Todas las cuentas de la lista escrita están en el equipo. Con esa comparación ya se sabe que en el equipo no sobra ninguna.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. Falta el otro sentido: ir del equipo a la lista. Así aparece la cuenta que nadie anotó. Clase 1."
+    },
+    {
+      "id": "vf-com-10",
+      "nivel": "esencial",
+      "clase": 5,
+      "tipo": "opcion",
+      "enunciado": "`visudo -c` dice que una regla de `sudo` está bien. Con eso queda comprobado que esa persona puede hacer solo lo previsto.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. `visudo -c` comprueba la escritura. Lo que la regla deja pasar se prueba con esa cuenta: algo que tiene que salir y algo que no. Clase 5."
     }
   ]
 }

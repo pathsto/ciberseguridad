@@ -1,5 +1,5 @@
 ---
-original: fc084e0657df
+original: 6861bd537943
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Detection and security operations**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 15. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -74,10 +74,10 @@ Write it in this form:
 2. **What I did not show:** the criteria at “not shown”, with what was missing in one line each.
 3. **What to review**, according to those criteria:
    - Review the sources and join: classes 1 (what a log can answer), 2 (what is missing) and 3 (identities with dates).
-   - Find why a rule stayed silent and fix it: classes 4 (time limits), 6 (testing a rule) and 15 (the rule that stayed silent).
-   - Order the cases: classes 9 (context) and 10 (the queue and its weights).
+   - Find why a rule stayed silent and fix it: classes 3 (identities with dates) and 6 (testing a rule). To go deeper: 4 (time limits) and 15 (the rule that stayed silent).
+   - Order the cases: class 10 (the queue and its weights). To go deeper: 9 (context).
    - Investigate and build the timeline: classes 12 (explanations) and 13 (clocks and margins).
-   - Separate what is proven and decide: classes 5 (what a row says), 13 (fact, deduction and gap) and 14 (criteria and what to stop).
+   - Separate what is proven and decide: classes 13 (fact, deduction and gap) and 14 (criteria and what to stop). To go deeper: 5 (what a row says).
    - Use ideas from two earlier stages: the topic of whichever stage failed, without making up a class number.
 4. **Your doubts:** where you are unsure of your assessment and which mistakes of yours are possible (for example, whether a calculation of yours was wrong or whether the case allowed another explanation).
 5. **At the very end, on the last line:** that this feedback is a suggestion and does not decide whether I passed; that I should compare it with the stage's checklist and with the material; and that the rule is on the stage's assessment page, on the site.

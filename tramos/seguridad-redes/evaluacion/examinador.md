@@ -66,11 +66,11 @@ Escribila con esta forma:
 1. **Una tabla** con los seis criterios. Para cada uno: el nivel, **una cita textual mía** que lo justifique, la sección del material o de la lista en que te basás (si pudiste leerla) y qué faltó para el nivel siguiente.
 2. **Qué no demostré:** los criterios en «no demostrado», con lo que faltó en una línea cada uno.
 3. **Qué repasar**, según esos criterios:
-   - Escribir lo esperado antes de mirar: clases 1 (inventario), 2 (zonas) y 15 (la tabla de pruebas).
-   - Ubicar las tres fallas: clases 4 y 5 (reglas de entrada y de salida), 7 (qué ve cada lugar), 12 y 13 (reglas y excepciones) y 15 (los cinco pasos).
-   - Arreglar, predecir y volver a probar: clases 4, 13 y 15.
-   - Contar el incidente con citas: clases 7 (relojes), 8 (flujos) y 9 (préstamos y consultas).
-   - Separar lo probado de la sospecha: clases 9, 10 (tráfico cifrado) y 14 (alertas).
+   - Escribir lo esperado antes de mirar: clases 1 (inventario) y 2 (zonas). Para profundizar: 15 (la tabla de pruebas).
+   - Ubicar las tres fallas: clases 4 y 5 (reglas de entrada y de salida) y 8 (qué pasa por el sensor). Para profundizar: 7 (qué ve cada lugar), 12 y 13 (reglas y excepciones) y 15 (los cinco pasos).
+   - Arreglar, predecir y volver a probar: clase 4. Para profundizar: 13 y 15.
+   - Contar el incidente con citas: clases 8 (flujos) y 9 (préstamos y consultas). Para profundizar: 7 (relojes).
+   - Separar lo probado de la sospecha: clases 9 y 14 (alertas). Para profundizar: 10 (tráfico cifrado).
    - Usar ideas de dos tramos anteriores: el tema del tramo que haya fallado, sin inventar un número de clase.
 4. **Tus dudas:** dónde no estás seguro de tu evaluación y qué errores tuyos son posibles (por ejemplo, si una captura que inventaste no era coherente o si el caso admitía otra causa).
 5. **Al final de todo, en la última línea:** que esta devolución es una sugerencia y no decide si aprobé; que la compare con la lista del tramo y con el material; y que la regla está en la página de la evaluación del tramo, en el sitio.

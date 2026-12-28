@@ -3,6 +3,7 @@
     {
       "id": "vf-cia-01",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En un taller se apagó el cartel electrónico que muestra los precios. Hay una hoja con los precios aprobados. El activo principal en juego es el cartel.",
       "opciones": [
@@ -16,6 +17,7 @@
     {
       "id": "vf-cia-02",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Alguien cambió sin permiso el domicilio de un cliente en la lista de entregas. Eso afecta la integridad de la lista.",
       "opciones": [
@@ -29,6 +31,7 @@
     {
       "id": "vf-cia-03",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "La lista con las direcciones de la clientela quedó visible desde la calle durante una hora. Con ese dato ya se puede afirmar que alguien la leyó.",
       "opciones": [
@@ -42,6 +45,7 @@
     {
       "id": "vf-cia-04",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "La lista de entregas abre bien, pero recién después de que salió el reparto. Ese atraso alcanza para hablar de un problema de disponibilidad para esa tarea.",
       "opciones": [
@@ -55,6 +59,7 @@
     {
       "id": "vf-cia-05",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Para los precios que un comercio publica a propósito en su vidriera, en la columna de confidencialidad se puede anotar «no aplica».",
       "opciones": [
@@ -68,6 +73,7 @@
     {
       "id": "vf-cia-06",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Un empleado cambia un precio sin la autorización de la encargada. Si el precio nuevo es el correcto, eso no afecta la integridad.",
       "opciones": [
@@ -81,6 +87,7 @@
     {
       "id": "vf-cia-07",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Un mismo incidente puede afectar a la vez la integridad y la disponibilidad de un activo.",
       "opciones": [
@@ -94,6 +101,7 @@
     {
       "id": "vf-cia-08",
       "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Un asistente de IA autorizado a leer una carpeta y a enviar correo procesa un mensaje que trae instrucciones adentro. Como ese pedido no lo escribió quien usa el asistente, no cuenta como indirect prompt injection.",
       "opciones": [
@@ -107,6 +115,7 @@
     {
       "id": "vf-adv-01",
       "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En una cooperativa, dos familias reciben el mismo número de retiro. Alguien recuerda que ayer le rechazaron una entrega al proveedor, que solo recibe cantidades por producto. Ese desacuerdo alcanza para atribuirle el cambio en la numeración.",
       "opciones": [
@@ -120,6 +129,7 @@
     {
       "id": "vf-adv-02",
       "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Dos grupos quieren que se retire un aviso: uno para vender ese espacio y otro en protesta por el mensaje. Tienen el mismo motivo y objetivos distintos.",
       "opciones": [
@@ -133,6 +143,7 @@
     {
       "id": "vf-adv-03",
       "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Decir que una persona es «de adentro» describe su relación con la organización, no su motivo.",
       "opciones": [
@@ -146,6 +157,7 @@
     {
       "id": "vf-adv-04",
       "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Con `-rw-rw----  mesa  salida  norte.csv`, la cuenta `ruta` pertenece al grupo `salida` y no es la dueña. Como no es la dueña, no puede escribir en norte.csv.",
       "opciones": [
@@ -159,6 +171,7 @@
     {
       "id": "vf-adv-05",
       "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Con `-rw----r--  mesa  salida  sur.csv`, la cuenta `ruta` pertenece al grupo `salida`. Como le toca la terna del grupo, que no tiene permisos, no puede leer sur.csv aunque las demás cuentas sí puedan.",
       "opciones": [
@@ -172,6 +185,7 @@
     {
       "id": "vf-adv-06",
       "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Un hash (huella del contenido) que coincide con el de la versión aprobada no permite saber si el contenido cambió.",
       "opciones": [
@@ -185,6 +199,7 @@
     {
       "id": "vf-adv-07",
       "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En la salida de `sha256sum -c aprobados.txt` aparece `cupos.csv: FAILED`. Eso alcanza para decir que su contenido no coincide con la referencia.",
       "opciones": [
@@ -198,6 +213,7 @@
     {
       "id": "vf-adv-08",
       "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En el caso Blue Stone, el comunicado de la fiscalía informa que un jurado declaró culpable al exempleado. Que el borrado fuera una represalia es la explicación del motivo según la fiscalía.",
       "opciones": [
@@ -211,6 +227,7 @@
     {
       "id": "vf-rie-01",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "En este tramo, siguiendo al NIST, el riesgo es la probabilidad de que una amenaza se concrete; el impacto se trata por separado.",
       "opciones": [
@@ -224,6 +241,7 @@
     {
       "id": "vf-rie-02",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "En un kiosco la conexión se corta dos tardes por semana: probabilidad alta, impacto medio. Para ubicar esa fila en la matriz hay que multiplicar «alta» por «medio» y obtener un número.",
       "opciones": [
@@ -237,6 +255,7 @@
     {
       "id": "vf-rie-03",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Un comercio decide no fiar más para no tener ventas impagas, aunque algunos clientes se vayan. Esa respuesta al riesgo es compartirlo.",
       "opciones": [
@@ -250,6 +269,7 @@
     {
       "id": "vf-rie-04",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Contratar una cobertura que reintegra parte de lo que se pierde en los cortes no es una respuesta al riesgo, porque la conexión se sigue cortando igual.",
       "opciones": [
@@ -263,6 +283,7 @@
     {
       "id": "vf-rie-05",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Con una segunda conexión ensayada, todavía se pueden perder ventas mientras se cambia de una a otra. Ese daño que sigue siendo posible forma parte del riesgo residual.",
       "opciones": [
@@ -276,6 +297,7 @@
     {
       "id": "vf-rie-06",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Una verdulería recupera la copia de la lista del lunes. Coincide con la última versión aprobada, y después de esa versión no se autorizó ningún cambio. Eso alcanza para volver a ponerla en el mostrador.",
       "opciones": [
@@ -289,6 +311,7 @@
     {
       "id": "vf-rie-07",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Una cuenta se recupera por dos vías: «ficha y correo» u «oficina», y la oficina tiene un acceso independiente. Si se pierde la ficha, alcanza con la vía de la oficina para recuperarla.",
       "opciones": [
@@ -302,6 +325,7 @@
     {
       "id": "vf-rie-08",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "En un mapa de accesos, la llave maestra no se elige por cuán seguido se pierde cada acceso, porque lo que la define es cuántas pérdidas adicionales arrastra.",
       "opciones": [
@@ -313,8 +337,23 @@
       "explicacion": "La llave maestra es la que, perdida, arrastra más pérdidas adicionales. La de mayor alcance no tiene por qué ser la que se pierde más seguido. Clases 1 y 3."
     },
     {
+      "id": "vf-rie-09",
+      "nivel": "esencial",
+      "clase": 1,
+      "tipo": "opcion",
+      "enunciado": "La puerta del archivo de una oficina no cierra con llave. En un modelo de amenazas, esa puerta es la amenaza.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "La puerta es la vulnerabilidad: una debilidad que facilita el daño. La amenaza es que alguien entre sin permiso y se lleve papeles. Clase 1."
+    },
+    {
       "id": "vf-ley-01",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En el artículo 153 bis, «sin la debida autorización o excediendo la que posea» describe dos situaciones distintas, y tener algún permiso no resuelve la segunda.",
       "opciones": [
@@ -328,6 +367,7 @@
     {
       "id": "vf-ley-02",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "El equipo de compras de una biblioteca puede consultar el catálogo interno para reponer libros. Le piden que mire también el historial de préstamos, para el mismo fin. Que el historial no figure en el permiso alcanza para frenar y consultar antes de mirarlo.",
       "opciones": [
@@ -341,6 +381,7 @@
     {
       "id": "vf-ley-03",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "El artículo 153 bis del Código Penal exige que la autorización sea escrita.",
       "opciones": [
@@ -354,6 +395,7 @@
     {
       "id": "vf-ley-04",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Si la autorización está escrita y firmada por quien encarga, no hace falta que diga hasta cuándo vale.",
       "opciones": [
@@ -367,6 +409,7 @@
     {
       "id": "vf-ley-05",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En un teatro queda la nota «Controlen las reservas del viernes». Para boletería, viernes es el día de la función; para administración, el del control. Esa nota deja sin resolver el alcance del encargo.",
       "opciones": [
@@ -380,6 +423,7 @@
     {
       "id": "vf-ley-06",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "El encargo dice comparar totales en papel, sin cambios. A mitad del trabajo, alguien pide corregir uno de los totales. Lo que corresponde es frenar y dejar una consulta escrita a quien encargó.",
       "opciones": [
@@ -393,6 +437,7 @@
     {
       "id": "vf-ley-07",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "El parte de una mesa que se retiró dice que recibió los dos recuentos y no menciona la comparación. En la cronología corresponde anotar que la comparación «no ocurrió».",
       "opciones": [
@@ -406,6 +451,7 @@
     {
       "id": "vf-aut-01",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "El inventario dice que el correo y la tienda usan la misma contraseña, y un aviso confirmado dice que la de la tienda quedó expuesta. Como el aviso no nombra al correo, su contraseña no hace falta cambiarla.",
       "opciones": [
@@ -419,6 +465,7 @@
     {
       "id": "vf-aut-02",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Un aviso confirmado dice que la contraseña de la tienda quedó expuesta. La del correo es distinta y no se repite en ninguna otra cuenta. Por ese aviso no hace falta cambiar la del correo, porque no la comparte con la tienda.",
       "opciones": [
@@ -432,6 +479,7 @@
     {
       "id": "vf-aut-03",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Un plan pide una contraseña y un número memorizado que se escribe en el mismo sitio. Es autenticación de dos factores, porque pide dos cosas.",
       "opciones": [
@@ -445,6 +493,7 @@
     {
       "id": "vf-aut-04",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Según la guía NIST SP 800-63B-4, si una contraseña puede bastar por sí sola, el verificador tiene que exigir al menos 15 caracteres.",
       "opciones": [
@@ -458,6 +507,7 @@
     {
       "id": "vf-aut-05",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "La guía NIST SP 800-63B-4 descarta exigir cambios de contraseña por calendario, pero exige forzar el cambio cuando hay evidencia de compromiso.",
       "opciones": [
@@ -471,6 +521,7 @@
     {
       "id": "vf-aut-06",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Un plan pide una contraseña y un código de uso único de una aplicación instalada en un teléfono aparte. Eso alcanza para hablar de dos factores, aunque el método no resista el engaño de un sitio que se hace pasar por otro.",
       "opciones": [
@@ -484,6 +535,7 @@
     {
       "id": "vf-aut-07",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Los códigos de respaldo del segundo factor, impresos y guardados fuera del teléfono, no sirven para recuperar la cuenta si lo que se perdió es ese teléfono.",
       "opciones": [
@@ -497,6 +549,7 @@
     {
       "id": "vf-aut-08",
       "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Una radio recuperó una cuenta a las 09:00, y el proveedor confirmó que cerró las sesiones iniciadas antes de las 08:00. Lo que se inició entre las 08:00 y las 09:00 no hace falta consultarlo, porque la recuperación ya lo deja afuera.",
       "opciones": [
@@ -508,8 +561,23 @@
       "explicacion": "Recuperar el acceso no cierra por sí solo las sesiones anteriores. La constancia cubre las iniciadas antes de las 08:00; lo que empezó entre las 08:00 y la recuperación queda en duda y hay que consultarlo. Clase 5."
     },
     {
+      "id": "vf-aut-09",
+      "nivel": "esencial",
+      "clase": 1,
+      "tipo": "opcion",
+      "enunciado": "El correo se recupera solo con un código que llega a la cuenta del teléfono. Esa cuenta se recupera solo con un enlace que llega al correo. Como cada una tiene su vía, el plan aguanta que se bloqueen las dos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Es un ciclo sin salida: cada una necesita a la que está bloqueada. Hace falta una vía que no dependa de ninguna de las dos. Clase 1."
+    },
+    {
       "id": "vf-red-01",
       "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "En una sesión TLS 1.3 bien configurada, con la identidad del servidor verificada, quien solo observa el camino no obtiene el texto de los datos de aplicación.",
       "opciones": [
@@ -523,6 +591,7 @@
     {
       "id": "vf-red-02",
       "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "TLS asegura que el mensaje llegue: con el canal establecido, un corte de la red ya no impide la comunicación.",
       "opciones": [
@@ -536,6 +605,7 @@
     {
       "id": "vf-red-03",
       "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Con HTTPS, la ruta de la página pedida y los campos de un formulario enviado por ese canal van dentro de la parte protegida.",
       "opciones": [
@@ -549,6 +619,7 @@
     {
       "id": "vf-red-04",
       "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Con HTTPS, quien observa el camino no ve a qué dirección IP se conecta el navegador.",
       "opciones": [
@@ -562,6 +633,7 @@
     {
       "id": "vf-red-05",
       "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Dos filas tienen el mismo destino y la misma cantidad de bytes. El payload (la carga) de una es `4d 41 52` y el de la otra `52 41 4d`. Se puede informar que en ambas se vio MAR.",
       "opciones": [
@@ -575,6 +647,7 @@
     {
       "id": "vf-red-06",
       "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "La ficha del equipo de red solo conserva origen, destino, hora y cantidad de datos. Que no incluya el campo «instrumento» prueba que al equipo le era imposible leerlo.",
       "opciones": [
@@ -588,6 +661,7 @@
     {
       "id": "vf-red-07",
       "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "El navegador verifica el servidor de ingreso de un portal y establece TLS hasta él. Ese servidor pasa el archivo a otra máquina. El comprobante de la primera conexión no dice nada sobre ese segundo trayecto.",
       "opciones": [
@@ -601,6 +675,7 @@
     {
       "id": "vf-red-08",
       "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "La aplicación de reservas conserva un formulario con el campo «instrumento: cello». Eso demuestra que el valor llegó a ese programa, no que una persona lo haya leído.",
       "opciones": [
@@ -614,6 +689,7 @@
     {
       "id": "vf-web-01",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "La búsqueda de una tienda arma la instrucción para la base de datos pegando la palabra que escribe la persona. Eso alcanza para hablar de un riesgo de SQL injection (inyección SQL), aunque nadie haya buscado todavía nada raro.",
       "opciones": [
@@ -627,6 +703,7 @@
     {
       "id": "vf-web-02",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "La autenticación decide si se permite una acción concreta sobre algo concreto; la autorización aporta evidencia de quién controla el medio de acceso.",
       "opciones": [
@@ -640,6 +717,7 @@
     {
       "id": "vf-web-03",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Alguien llama a una tienda y dice: «Tengo el recibo 81, me lo mandaron por la tienda». Si el número es correcto, no hay motivo para demorar el envío del detalle.",
       "opciones": [
@@ -653,6 +731,7 @@
     {
       "id": "vf-web-04",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Una petición rechazada en el log (registro automático) de la tienda no demuestra por sí sola que alguien haya conseguido entrar ni que quisiera causar daño.",
       "opciones": [
@@ -666,6 +745,7 @@
     {
       "id": "vf-web-05",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "En una consulta parametrizada, el programa fija la estructura de la instrucción y entrega por separado el valor buscado, así la palabra no decide qué operación se hace.",
       "opciones": [
@@ -679,6 +759,7 @@
     {
       "id": "vf-web-06",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "La tienda documentó que el nombre buscado debe tener entre dos y cuarenta letras. Con esa regla ya no hace falta averiguar cómo se arma la consulta.",
       "opciones": [
@@ -692,6 +773,7 @@
     {
       "id": "vf-web-07",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Para mostrar «Buscaste: lija» como texto dentro de un párrafo, el output encoding (codificación de salida) para texto HTML hace que los caracteres especiales del valor se lean como texto.",
       "opciones": [
@@ -705,6 +787,7 @@
     {
       "id": "vf-web-08",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "La rutina de codificación pensada para texto dentro de un párrafo HTML sirve igual para poner el mismo valor dentro de un enlace.",
       "opciones": [
@@ -718,6 +801,7 @@
     {
       "id": "vf-ing-01",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Un correo llega con el nombre visible «Soporte del banco». Ese nombre es una constancia de que lo mandó el banco.",
       "opciones": [
@@ -731,6 +815,7 @@
     {
       "id": "vf-ing-02",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "La dirección de correo de una proveedora es la de siempre. Aun así, el mensaje pudo escribirlo otra persona que entró a esa cuenta.",
       "opciones": [
@@ -744,6 +829,7 @@
     {
       "id": "vf-ing-03",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Una proveedora confirma, por un canal independiente, que el pedido de entrar a la planilla es suyo. Como se sabe quién pide, hay que darle acceso.",
       "opciones": [
@@ -757,6 +843,7 @@
     {
       "id": "vf-ing-04",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Un correo pide pagar en una cuenta nueva y trae un teléfono para consultas. Llamar al número que ya estaba en la agenda del comercio comprueba mejor el pedido que llamar al del correo.",
       "opciones": [
@@ -770,6 +857,7 @@
     {
       "id": "vf-ing-05",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Un correo firmado por la administración del edificio pide cargar datos en un enlace. La administración avisa en su cartelera de siempre que no lo mandó. Con eso ya se puede decir a los vecinos que es falso.",
       "opciones": [
@@ -783,6 +871,7 @@
     {
       "id": "vf-ing-06",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Un correo pide un pago con apuro a una cuenta nueva. No consta que sea un engaño, así que demorar el pago para comprobarlo está de más.",
       "opciones": [
@@ -796,6 +885,7 @@
     {
       "id": "vf-ing-07",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Un correo pide la contraseña de la caja para hacer un arreglo. Con ver que el dominio del remitente es el de la empresa de sistemas ya alcanza para contestarla por ahí.",
       "opciones": [
@@ -809,6 +899,7 @@
     {
       "id": "vf-ing-08",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Dos correos falsos usan el mismo dibujo y las mismas frases. Con esa coincidencia todavía no se puede decir que los mandó la misma persona.",
       "opciones": [
@@ -822,6 +913,7 @@
     {
       "id": "vf-mal-01",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "En una editorial consta que alguien entró con una cuenta robada, y ningún registro une esa entrada con el cifrado de los archivos. En el informe, la entrada va como vía posible.",
       "opciones": [
@@ -835,6 +927,7 @@
     {
       "id": "vf-mal-02",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "Una agenda se cifró el jueves y se recuperó del backup del domingo. Entre esos días se dieron turnos. Con esa copia, la agenda queda como estaba el jueves.",
       "opciones": [
@@ -848,6 +941,7 @@
     {
       "id": "vf-mal-03",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "Quien atacó copió los archivos antes de cifrarlos y amenaza con publicarlos. Recuperarlos desde un backup deja esa amenaza en pie.",
       "opciones": [
@@ -861,6 +955,7 @@
     {
       "id": "vf-mal-04",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "Después de un ataque, alguien hizo un pedido de prueba en la página de una tienda. El pedido llegó completo al depósito, así que se puede informar que ese día la página volvió a tomar pedidos.",
       "opciones": [
@@ -874,6 +969,7 @@
     {
       "id": "vf-mal-05",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "Después de un ransomware, el backup de la agenda abrió bien en una máquina de prueba. Con ese resultado se puede informar que ya se dan turnos con normalidad.",
       "opciones": [
@@ -887,6 +983,7 @@
     {
       "id": "vf-mal-06",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "Un programa cifró los archivos y dejó un pedido de pago. No consta por dónde entró, y para decir que fue ransomware hace falta saberlo.",
       "opciones": [
@@ -900,6 +997,7 @@
     {
       "id": "vf-mal-07",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "Un club recuperó sus archivos desde un backup y no pagó nada. Con ese dato no se sabe si alguien se llevó una copia antes.",
       "opciones": [
@@ -913,6 +1011,7 @@
     {
       "id": "vf-mal-08",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "El programa de pedidos de una tintorería guarda cada noche su backup en un segundo disco, siempre conectado. Por ser otro aparato, ese backup queda a salvo si un programa cifra con la misma cuenta.",
       "opciones": [
@@ -926,6 +1025,7 @@
     {
       "id": "vf-dia-01",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "En un diagrama de flujo de datos, una flecha dice «usa el sistema». Hay que cambiar ese rótulo.",
       "opciones": [
@@ -939,6 +1039,7 @@
     {
       "id": "vf-dia-02",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Cada noche los turnos se copian a otro disco. En el diagrama de flujo de datos se dibuja una flecha directa de la lista de turnos al disco.",
       "opciones": [
@@ -952,6 +1053,7 @@
     {
       "id": "vf-dia-03",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Dos programas de empresas distintas se comunican por TLS. Con ese canal no hay un límite de confianza entre ellos, aunque los maneje gente distinta.",
       "opciones": [
@@ -965,6 +1067,7 @@
     {
       "id": "vf-dia-04",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Dos programas corren en la misma computadora. Como sus cuentas tienen permisos distintos, entre ellos puede haber un límite de confianza.",
       "opciones": [
@@ -978,6 +1081,7 @@
     {
       "id": "vf-dia-05",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Una clienta le manda su pedido a un programa, y el programa le devuelve el precio. En el diagrama van dos flechas, una para cada sentido.",
       "opciones": [
@@ -991,6 +1095,7 @@
     {
       "id": "vf-dia-06",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Nadie contó dónde guarda las cuentas un sistema. En el diagrama corresponde dibujarlas en la misma base que los pedidos, porque es lo más común.",
       "opciones": [
@@ -1004,6 +1109,7 @@
     {
       "id": "vf-dia-07",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Por teléfono, un cliente le dicta su dirección a la empleada, que la escribe en el programa. El flujo que se dibuja con seguridad es el de la empleada al programa.",
       "opciones": [
@@ -1017,6 +1123,7 @@
     {
       "id": "vf-dia-08",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "Consta que el programa manda teléfonos a una empresa de mensajes. Qué hace esa empresa con ellos no se sabe. Hasta averiguarlo, la flecha queda afuera del diagrama.",
       "opciones": [
@@ -1030,6 +1137,7 @@
     {
       "id": "vf-str-01",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Alguien cambió un saldo sin permiso y no se sabe quién fue. Para poner esa fila en Tampering hay que averiguarlo primero.",
       "opciones": [
@@ -1043,6 +1151,7 @@
     {
       "id": "vf-str-02",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Una empleada dice que no anuló una venta, y ningún registro muestra qué cuenta la anuló. Esa fila es de Repudiation aunque ella diga la verdad.",
       "opciones": [
@@ -1056,6 +1165,7 @@
     {
       "id": "vf-str-03",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Una cuenta común logra borrar usuarios, algo reservado a la administradora. En la tabla, Elevation of privilege se anota en el programa que se lo permitió.",
       "opciones": [
@@ -1069,6 +1179,7 @@
     {
       "id": "vf-str-04",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Una fila tiene un control que se probó la semana pasada y anduvo. Se la borra de la lista de amenazas, que queda para lo que falta resolver.",
       "opciones": [
@@ -1082,6 +1193,7 @@
     {
       "id": "vf-str-05",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En la tabla de STRIDE por elemento que usa el tramo, a una entidad externa se le hacen las preguntas de las seis categorías.",
       "opciones": [
@@ -1095,6 +1207,7 @@
     {
       "id": "vf-str-06",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En la columna de control, «No consta» deja una pregunta abierta: con ese dato no se sabe si el control existe.",
       "opciones": [
@@ -1108,6 +1221,7 @@
     {
       "id": "vf-str-07",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Alguien entra a la agenda con la contraseña de otra persona, no cambia nada y sale. Con eso ya hay una fila de Spoofing.",
       "opciones": [
@@ -1121,6 +1235,7 @@
     {
       "id": "vf-str-08",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "«En diez años nunca se perdió la lista» se puede anotar como control en la fila «la lista se pierde».",
       "opciones": [
@@ -1134,6 +1249,7 @@
     {
       "id": "vf-arb-01",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Un camino es un AND con dos condiciones. Una está cortada con una constancia y de la otra no consta nada. Eso alcanza para anotar que el camino está cortado.",
       "opciones": [
@@ -1147,6 +1263,7 @@
     {
       "id": "vf-arb-02",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "En un OR, consta que una rama está entera y de la otra no consta nada. Mientras no se averigüe la segunda, no se puede anotar que la raíz es posible.",
       "opciones": [
@@ -1160,6 +1277,7 @@
     {
       "id": "vf-arb-03",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "En un OR, la rama 1 está cortada y la 2 es posible. Agregar otra traba en la rama 1 cambia el estado de la raíz.",
       "opciones": [
@@ -1173,6 +1291,7 @@
     {
       "id": "vf-arb-04",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Un camino es un AND: estar en el local y conocer una clave que se puede averiguar desde lejos. Para completarlo hay que estar en el local.",
       "opciones": [
@@ -1186,6 +1305,7 @@
     {
       "id": "vf-arb-05",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Para entrar a un taller por la calle hacen falta una llave y un código. Por el garaje alcanza con empujar el portón. En el árbol, el garaje va como otra rama hacia la misma raíz.",
       "opciones": [
@@ -1199,6 +1319,7 @@
     {
       "id": "vf-arb-06",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "La comisión votó usar una llave física de seguridad (security key) para entrar a la cuenta y todavía no la compró. En el árbol, la hoja que corta esa llave se anota como cortada.",
       "opciones": [
@@ -1212,6 +1333,7 @@
     {
       "id": "vf-arb-07",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Dos daños tienen hoy un camino entero, los puede intentar la misma gente y cortar cualquiera de los dos lleva lo mismo. Para elegir cuál va primero se compara el daño.",
       "opciones": [
@@ -1225,6 +1347,7 @@
     {
       "id": "vf-arb-08",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "«Que pase algo malo con los turnos» es una buena raíz para un árbol de ataque, porque así entran todos los daños.",
       "opciones": [
@@ -1238,6 +1361,7 @@
     {
       "id": "vf-age-01",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Un agente lee mensajes de cualquiera y puede borrar turnos, pero no ve datos reservados. Como falta una de las tres condiciones de la lethal trifecta, un mensaje no puede causar daño.",
       "opciones": [
@@ -1251,6 +1375,7 @@
     {
       "id": "vf-age-02",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Un agente lee una planilla de la empresa donde se pegan mensajes de clientes. Lo que lee ahí es texto ajeno, aunque la planilla sea propia.",
       "opciones": [
@@ -1264,6 +1389,7 @@
     {
       "id": "vf-age-03",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Un agente no puede mandar mensajes, y sí puede editar la página pública de un club. Así, no tiene ninguna salida por donde se vaya un dato.",
       "opciones": [
@@ -1277,6 +1403,7 @@
     {
       "id": "vf-age-04",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "El programa rechaza todo destinatario que no sea el fijo, y se probó pidiendo otro. Mientras esa regla siga puesta, cuenta como control aunque el modelo se deje engañar.",
       "opciones": [
@@ -1290,6 +1417,7 @@
     {
       "id": "vf-age-05",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "El prompt (las instrucciones del agente) dice «no des teléfonos», y en tres semanas no dio ninguno. Eso muestra que hay un control que se lo impide.",
       "opciones": [
@@ -1303,6 +1431,7 @@
     {
       "id": "vf-age-06",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Una consulta parametrizada le entrega a la base la instrucción y el dato por separado. Un modelo de lenguaje no ofrece hoy una separación igual de firme.",
       "opciones": [
@@ -1316,6 +1445,7 @@
     {
       "id": "vf-age-07",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Un agente lee correos de cualquiera y puede borrar turnos. Esa amenaza se anota recién cuando un correo lo haya engañado.",
       "opciones": [
@@ -1329,6 +1459,7 @@
     {
       "id": "vf-age-08",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Un correo de un desconocido llevó al agente de un club de esgrima a sumar una dirección a su lista de contactos de confianza. Después de borrar el correo, todavía hay que sacar esa dirección de la lista.",
       "opciones": [
@@ -1342,6 +1473,7 @@
     {
       "id": "vf-cap-01",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un sistema anota cada ingreso en un log (registro automático) que nadie abre. Ese log puede ayudar a averiguar qué pasó, y todavía no cuenta como detección.",
       "opciones": [
@@ -1355,6 +1487,7 @@
     {
       "id": "vf-cap-02",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Una alarma está puesta y se probó que el aviso le llega a la encargada. Para que cuente como detección tiene que haber un robo en el que avise.",
       "opciones": [
@@ -1368,6 +1501,7 @@
     {
       "id": "vf-cap-03",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un taller guarda dos copias de sus planos en la misma computadora. Frente al robo de esa computadora, son dos capas.",
       "opciones": [
@@ -1381,6 +1515,7 @@
     {
       "id": "vf-cap-04",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un programa que solo anota ventas usa una cuenta que puede borrar todo. Darle una cuenta que solo anote ventas reduce lo que se pierde si el programa falla.",
       "opciones": [
@@ -1394,6 +1529,7 @@
     {
       "id": "vf-cap-05",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "A una cuenta se le sacó el permiso de borrar, y se probó que ya no borra. Con esa prueba, el cambio queda comprobado de los dos lados.",
       "opciones": [
@@ -1407,6 +1543,7 @@
     {
       "id": "vf-cap-06",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Dos alarmas distintas se alimentan del mismo enchufe y no tienen batería. Frente a un corte de luz, cuentan como una sola capa.",
       "opciones": [
@@ -1420,6 +1557,7 @@
     {
       "id": "vf-cap-07",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un agente propone una amenaza para tu sistema, y ninguna constancia la confirma ni la descarta. Por eso se la saca de la lista.",
       "opciones": [
@@ -1433,6 +1571,7 @@
     {
       "id": "vf-cap-08",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Una lista ajena dice «alguien cambia un precio desde la aplicación del celular». Como consta que el comercio no tiene ninguna aplicación, ya se puede sacar la fila, y se anota la constancia.",
       "opciones": [
@@ -1446,6 +1585,7 @@
     {
       "id": "vf-rev-01",
       "nivel": "profundizar",
+      "clase": 15,
       "tipo": "opcion",
       "enunciado": "Un aviso busca «Ninja de la nube», y las tareas son crear cuentas y probar backups. Para ubicarlo en NICE o en ECSF se comparan esas tareas, no el nombre.",
       "opciones": [
@@ -1459,6 +1599,7 @@
     {
       "id": "vf-rev-02",
       "nivel": "profundizar",
+      "clase": 15,
       "tipo": "opcion",
       "enunciado": "ECSF describe doce perfiles. Una cooperativa que quiera usarlo tiene que cubrir los doce, con una persona en cada uno.",
       "opciones": [
@@ -1472,6 +1613,7 @@
     {
       "id": "vf-rev-03",
       "nivel": "esencial",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Una de tres personas que revisan encuentra un error y muestra la constancia. Las otras dos no lo vieron, así que hace falta otra opinión antes de corregirlo.",
       "opciones": [
@@ -1480,11 +1622,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Decide la constancia, no cuántas personas lo vieron. Clase 15."
+      "explicacion": "Decide la constancia, no cuántas personas lo vieron. Clase 14."
     },
     {
       "id": "vf-rev-04",
-      "nivel": "esencial",
+      "nivel": "profundizar",
+      "clase": 15,
       "tipo": "opcion",
       "enunciado": "Quien administra las cuentas de un club también las revisa y anota lo que encuentra. Ese trabajo sirve, y no es una evaluación independiente.",
       "opciones": [
@@ -1497,7 +1640,8 @@
     },
     {
       "id": "vf-rev-05",
-      "nivel": "esencial",
+      "nivel": "profundizar",
+      "clase": 15,
       "tipo": "opcion",
       "enunciado": "«Fila 4: dice que hay control, y ninguna constancia lo muestra. Pasarla a “No consta”.» Quien recibe esa observación sabe dónde mirar, por qué y qué se le pide.",
       "opciones": [
@@ -1510,7 +1654,8 @@
     },
     {
       "id": "vf-rev-06",
-      "nivel": "esencial",
+      "nivel": "profundizar",
+      "clase": 16,
       "tipo": "opcion",
       "enunciado": "El modelo de un comercio que existe se publica sin nombre ni dirección. Quien lo lea no va a poder reconocer de qué comercio habla.",
       "opciones": [
@@ -1524,6 +1669,7 @@
     {
       "id": "vf-rev-07",
       "nivel": "esencial",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Dos pares revisaron un modelo de amenazas y se corrigió todo lo que encontraron. El informe puede decir que están todas las amenazas.",
       "opciones": [
@@ -1532,11 +1678,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "La revisión muestra lo que dos personas encontraron. El informe dice eso y qué lugares no se recorrieron. Clase 16."
+      "explicacion": "La revisión muestra lo que dos personas encontraron. El informe dice eso y qué lugares no se recorrieron. Clase 12."
     },
     {
       "id": "vf-rev-08",
       "nivel": "profundizar",
+      "clase": 16,
       "tipo": "opcion",
       "enunciado": "En un modelo de amenazas, cada respuesta tiene su constancia. Quedan además tres preguntas abiertas, y dice a quién hacérselas. Ya se lo puede dar por terminado y mandarlo a revisar.",
       "opciones": [
@@ -1550,6 +1697,7 @@
     {
       "id": "vf-rev-09",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En un modelo de amenazas, una constancia muestra que el control cubre un pedazo de lo que dice la fila. Se anota «En parte», y hace falta escribir qué queda afuera.",
       "opciones": [
@@ -1563,6 +1711,7 @@
     {
       "id": "vf-rev-10",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En un modelo de amenazas, el control de una fila figura como «No consta». Quienes revisan no encontraron ningún problema ahí. Corresponde pasarla a «Sí».",
       "opciones": [
@@ -1572,6 +1721,34 @@
       ],
       "correcta": 1,
       "explicacion": "«Sí» pide una constancia de que hay un control. No haber encontrado un problema no lo muestra: sigue sin saberse, y la pregunta queda abierta. Clase 11."
+    },
+    {
+      "id": "vf-rev-11",
+      "nivel": "esencial",
+      "clase": 14,
+      "tipo": "opcion",
+      "enunciado": "Al revisar tu modelo de amenazas, alguien propone sacar una fila porque es rarísimo que pase. Si no hay otra razón, la fila queda.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Que sea raro habla de la probabilidad, no de si puede pasar. Una fila se saca con una constancia de que lo que nombra no está ahí. Clase 14."
+    },
+    {
+      "id": "vf-rev-12",
+      "nivel": "esencial",
+      "clase": 12,
+      "tipo": "opcion",
+      "enunciado": "Quien revisa tu árbol de ataque confirma que una hoja quedó cortada. Todavía hay que volver a mirar la raíz.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Cortar una hoja no siempre corta la raíz. Se vuelven a subir los estados y se ve si queda un camino entero. Clase 12."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # Casos para validarte Seguridad de redes y monitoreo
 
-Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste de la clase 1 a la 15. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
+Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste en todo el tramo. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
 
 **Se resuelven en papel.** No hace falta abrir una terminal ni tocar una red real. Las direcciones son privadas o de documentación, y los nombres terminan en `.test`. Las redes de la primera parte de cada caso las armamos para comprobarlas: el filtro, las capturas y las alertas de Suricata dieron lo que dice el caso. En el caso B no se corrió la salida de `proxy` hacia `modelo.test`. Las horas, el script de avisos, el cambio de archivo de la medianoche y los incidentes son inventados.
 
@@ -19,7 +19,7 @@ Cada caso trae seis preguntas, una por criterio de la lista. En la primera parte
 
 - **El filtro** es la cadena `forward` de `r1`, el router que une las zonas. Se lee de arriba abajo, decide la primera regla que coincide y, si no coincide ninguna, la política `drop` descarta sin avisar. En las tablas, «sin respuesta» quiere decir que pasaron 3 segundos y no volvió nada.
 - **El sensor** es `tcpdump`. Después de `-i` va la interfaz de `r1` donde mira, y después de `-w`, el archivo donde guarda. Arranca de nuevo en cada ronda.
-- **Suricata** compara lo que vio el sensor con sus reglas y escribe cada alerta en `eve.json`. Un script lee ese archivo y escribe los avisos, que son lo único que alguien mira.
+- **Suricata** compara lo que vio el sensor con sus reglas y escribe cada alerta en `eve.json`. Un script lee ese archivo y escribe los avisos, que son lo único que alguien mira. Una regla se lee así: `alert`, el protocolo, el origen y su puerto, `->`, el destino y su puerto; `any` es cualquiera, y varias direcciones van entre corchetes, separadas por comas. Entre paréntesis va qué buscar: `content` es el texto, y el nombre de antes, como `http.method` o `http.uri`, dice en qué parte del pedido. Avisa solo si coincide todo.
 - **La prueba del sensor** es un pedido a `/prueba` que se hace a propósito, con el número de ronda. Si su alerta está, el script escribe `PRUEBA` y la zona.
 - **Los registros del incidente** están completos y tienen la hora bien puesta, salvo que el caso diga otra cosa. La `Z` o «UTC» es la hora de referencia; `-03:00` quiere decir tres horas detrás de UTC.
 - **Cuatro palabras para clasificar una frase.** *Probada*: una línea lo muestra, o dos o tres que se citan juntas. *Refutada*: una línea dice lo contrario. *Compatible*: una línea apunta a eso y también admite otra explicación. *Sin evidencia*: ninguna línea habla de eso.

@@ -101,14 +101,14 @@ Destacado:
 
 | Criterio | Clases del tramo |
 |---|---|
-| 1. Escribir lo esperado antes de mirar | 1, quién usa cada servicio; 2, qué se alcanza; 15, la tabla de pruebas |
-| 2. Ubicar las tres fallas | 4 y 5, reglas de entrada y de salida; 7, qué ve cada lugar; 12 y 13, reglas y excepciones; 15, los cinco pasos |
-| 3. Arreglar, predecir y volver a probar | 4, antes y después; 13, qué se pierde al callar; 15, probar todo de nuevo |
-| 4. Contar el incidente con citas | 7, relojes y zonas; 8, flujos; 9, préstamos y consultas |
-| 5. Separar lo probado de la sospecha | 9 y 10, qué prueba cada registro; 14, qué se escribe de una alerta |
+| 1. Escribir lo esperado antes de mirar | 1, quién usa cada servicio; 2, qué se alcanza. Para profundizar: 15, la tabla de pruebas |
+| 2. Ubicar las tres fallas | 4 y 5, reglas de entrada y de salida; 8, qué pasa por el sensor. Para profundizar: 7, qué ve cada lugar; 12 y 13, reglas y excepciones; 15, los cinco pasos |
+| 3. Arreglar, predecir y volver a probar | 4, antes y después. Para profundizar: 13, qué se pierde al callar; 15, probar todo de nuevo |
+| 4. Contar el incidente con citas | 8, flujos; 9, préstamos, consultas y zonas horarias. Para profundizar: 7, relojes y zonas |
+| 5. Separar lo probado de la sospecha | 9, qué prueba cada registro; 14, qué se escribe de una alerta. Para profundizar: 10, qué prueba el tráfico cifrado |
 | 6. Usar ideas de dos tramos anteriores | Los números de clase están en «Para comparar» del caso |
 
-Los casos no piden calcular una línea de base, comparar respuestas de ARP o leer la configuración de un túnel. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
+Los casos no piden calcular una línea de base, comparar respuestas de ARP o leer la configuración de un túnel. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.
 
 ## De dónde sale
 

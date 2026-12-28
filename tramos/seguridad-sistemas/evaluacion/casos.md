@@ -1,6 +1,6 @@
 # Casos para validarte Seguridad de sistemas e identidad
 
-Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste de la clase 1 a la 15. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
+Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste en todo el tramo. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
 
 **Se resuelven en papel.** No hace falta abrir una terminal, ni `sudo`, ni una máquina virtual. Los equipos, las personas y las salidas son inventados: las salidas están recortadas, y las escribimos para el caso. El [README](README.md) dice qué comprobamos en un Debian de verdad y qué no. Las direcciones son de documentación.
 

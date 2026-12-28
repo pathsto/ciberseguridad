@@ -1,10 +1,10 @@
 ---
-original: 831dbbd5a513
+original: fd4fbca2bd36
 ---
 
 # Cases to check yourself in Computer Architecture and Operating Systems
 
-Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw from class 1 to class 16. No case says which class applies. Choosing it is part of the work.
+Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw throughout the stage. No case says which class applies. Choosing it is part of the work.
 
 **They are solved on paper.** The outputs are **prepared**: we wrote them for the case, from the documentation, and they do not come from a machine we ran. You do not need to open a terminal. The commands with `sudo` belong to a virtual machine in the case: read them, do not run them on your computer.
 

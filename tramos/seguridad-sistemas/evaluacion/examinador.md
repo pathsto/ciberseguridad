@@ -67,11 +67,11 @@ Escribila con esta forma:
 1. **Una tabla** con los seis criterios. Para cada uno: el nivel, **una cita textual mía** que lo justifique, la sección del material o de la lista en que te basás (si pudiste leerla) y qué faltó para el nivel siguiente.
 2. **Qué no demostré:** los criterios en «no demostrado», con lo que faltó en una línea cada uno.
 3. **Qué repasar**, según esos criterios:
-   - Encontrar qué se apartó: clases 1 (cuentas), 3 y 4 (ingreso), 5 (sudo y setuid), 6 y 7 (servicios y AppArmor), 9 (versiones) y 15.
-   - Reparar, predecir y volver a probar: clases 4 (recargar), 6 y 7 (reiniciar), 10 (rotar) y 15.
+   - Encontrar qué se apartó: clases 1 (cuentas), 3 y 4 (ingreso), 5 (sudo y setuid), 6 (servicios) y 9 (versiones). Para profundizar: 7 (AppArmor) y 15.
+   - Reparar, predecir y volver a probar: clases 4 (recargar), 6 (reiniciar) y 10 (rotar). Para profundizar: 7 y 15.
    - Leer lo que demuestra un registro: clases 11 y 14.
-   - Decidir si se acepta un token: clases 13 y 14.
-   - Explicar una decisión de permisos: clases 5, 6, 8 (Windows) y 12 (directorio).
+   - Decidir si se acepta un token: clase 14. Para profundizar: 13.
+   - Explicar una decisión de permisos: clases 5, 6 y 8 (Windows). Para profundizar: 12 (directorio).
    - Usar ideas de dos tramos anteriores: el tramo de la pregunta que no contesté.
 4. **Tus dudas:** dónde no estás seguro de tu evaluación y qué errores tuyos son posibles (por ejemplo, si una salida que inventaste no era coherente o si el caso admitía otra lectura).
 5. **Al final de todo, en la última línea:** que esta devolución es una sugerencia y no decide si aprobé; que la compare con la lista del tramo y con el material; y que la regla está en la página de la evaluación del tramo, en el sitio.

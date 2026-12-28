@@ -1,6 +1,6 @@
 # Casos para validarte Arquitectura de computadoras y sistemas operativos
 
-Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste de la clase 1 a la 16. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
+Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste en todo el tramo. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
 
 **Se resuelven en papel.** Las salidas están **preparadas**: las escribimos para el caso, a partir de la documentación, y no salen de una máquina que hayamos corrido. No hace falta abrir una terminal. Las órdenes con `sudo` son de una máquina virtual del caso: leelas, no las corras en tu computadora.
 

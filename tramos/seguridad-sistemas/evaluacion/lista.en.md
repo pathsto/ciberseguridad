@@ -1,5 +1,5 @@
 ---
-original: f297bbf3eed2
+original: 6b90b8807288
 ---
 
 # Checklist for Systems security and identity
@@ -102,14 +102,14 @@ Outstanding:
 
 | Criterion | Classes of the stage |
 |---|---|
-| 1. Find what drifted | 1, accounts; 3 and 4, logging in; 5, sudo and setuid; 6 and 7, services and profiles; 9, versions; 15, the same, different or I couldn’t check it |
-| 2. Repair, predict and test again | 4, reloading and testing with a client; 6 and 7, restarting; 10, rotating and retiring; 15, repairing and testing again |
+| 1. Find what drifted | 1, accounts; 3 and 4, logging in; 5, sudo and setuid; 6, services; 9, versions. To go deeper: 7, profiles; 15, the same, different or I couldn’t check it |
+| 2. Repair, predict and test again | 4, reloading and testing with a client; 6, restarting; 10, rotating and retiring. To go deeper: 7, loading a profile and restarting; 15, repairing and testing again |
 | 3. Read what a log shows | 11, who did what; 14, an agent's log |
-| 4. Decide whether a token is accepted | 13, the identity token; 14, a service's permission and an agent's |
-| 5. Explain a decision about permissions | 5, sudo rules; 6, what a service needs; 8, permissions on Windows; 12, what closing an account cuts off |
+| 4. Decide whether a token is accepted | 14, a service's permission and an agent's. To go deeper: 13, the identity token |
+| 5. Explain a decision about permissions | 5, sudo rules; 6, what a service needs; 8, permissions on Windows. To go deeper: 12, what closing an account cuts off |
 | 6. Two earlier stages | The ones “To compare” names in that case |
 
-The cases do not ask you to work out a one-time code, order a PAM file or check a repository's signature. The true or false test looks at those, with its minimum per criterion.
+The cases do not ask you to work out a one-time code, order a PAM file or check a repository's signature. Of that, the true or false test looks at what is taught in the classes this stage asks you to do, with its minimum per criterion.
 
 ## Where it comes from
 

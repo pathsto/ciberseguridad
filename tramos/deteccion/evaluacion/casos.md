@@ -1,6 +1,6 @@
 # Casos para validarte Detección y operaciones de seguridad
 
-Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste de la clase 1 a la 15. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
+Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste en todo el tramo. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
 
 **Se resuelven en papel.** No hace falta abrir una terminal ni tocar un registro real. Los registros son inventados. Lo que avisa cada regla, antes y después de corregirla, sale de correrla en SQLite sobre las filas del caso. Las direcciones son privadas o de documentación.
 

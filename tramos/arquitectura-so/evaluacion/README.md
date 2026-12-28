@@ -4,7 +4,7 @@ Cinco piezas para comprobar por tu cuenta lo aprendido en las dieciséis clases 
 
 | Pieza | Qué es | Quién corrige |
 |---|---|---|
-| [`verdadero-falso.json`](verdadero-falso.json) | Un banco de 74 afirmaciones de verdadero o falso, con «No sé» como opción. Cada intento sortea 32, 4 de cada criterio. Mide si reconocés una idea, no si la sabés usar. | El sitio, solo |
+| [`verdadero-falso.json`](verdadero-falso.json) | Un banco de 76 afirmaciones de verdadero o falso, con «No sé» como opción. Cada intento sortea 32, 4 de cada criterio. Mide si reconocés una idea, no si la sabés usar. | El sitio, solo |
 | [`casos.md`](casos.md) | Dos casos nuevos, cada uno con una variante para otro día. Algo falla, hay salidas preparadas y varias personas proponen arreglos. Cinco preguntas por caso, y al final un dato para comprobar tu predicción. | Vos, con la lista |
 | [`lista.md`](lista.md) | La rúbrica en casillas que se pueden observar. Cada casilla se marca solo si copiás al lado la frase o la cuenta tuya que la muestra. | Vos |
 | [`examinador.md`](examinador.md) | **Opcional.** Un texto para pegar en el chat de tu propio asistente de IA (está pensado para que alcance uno gratuito). Te toma un oral con un caso nuevo, repregunta y te da una devolución con citas tuyas. No decide si aprobaste. | Tu asistente, como sugerencia |
@@ -24,7 +24,7 @@ Cubre las clases 1 a 16.
 
 ## Los criterios
 
-El verdadero o falso tiene **ocho criterios, uno cada dos clases**, para que el resultado diga qué repasar:
+El verdadero o falso tiene **ocho criterios**, para que el resultado diga qué repasar:
 
 | Criterio | Prefijo | Clases |
 |---|---|---|
@@ -34,8 +34,8 @@ El verdadero o falso tiene **ocho criterios, uno cada dos clases**, para que el 
 | Windows, Linux y llamadas al sistema | `vf-sis` | 6 y 7 |
 | Archivos, enlaces y permisos | `vf-arc` | 8 y 9 |
 | Scripts en Bash y PowerShell | `vf-scr` | 11 y 12 |
-| El servidor y sus scripts | `vf-srv` | 13 y 14 |
-| Otra máquina y diagnóstico | `vf-dia` | 15 y 16 |
+| El servidor y sus scripts | `vf-srv` | 11, 13 y 14 |
+| Otra máquina y diagnóstico | `vf-dia` | 13, 15 y 16 |
 
 La lista y los casos usan **cinco criterios**, todos **esenciales**. No van por clase, porque ante una falla nadie te dice de qué clase es:
 
@@ -60,7 +60,7 @@ El examinador sirve para practicar más y para que te repregunten, pero no reemp
 Cuando se cumplen las dos cosas a la vez:
 
 - **Los cinco criterios en «logrado» o «destacado»**, con evidencia copiada en la lista, **en un caso nuevo y en su variante**, resueltos en días distintos.
-- **El examen de verdadero o falso aprobado** (26 puntos o más de 32, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: los casos no piden cuentas de caché, tablas de páginas, Windows ni PowerShell, y de eso solo se ocupa el examen.
+- **El examen de verdadero o falso aprobado** (26 puntos o más de 32, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: los casos no piden cuentas de caché, tablas de páginas, Windows ni PowerShell. De eso, lo que enseñan las clases que te pide el tramo lo mira solo el examen.
 
 No se promedia: un criterio en «todavía no» no se compensa con otro en «destacado» ni con un buen puntaje en el examen. La devolución del examinador no cuenta para esta regla, ni a favor ni en contra.
 
@@ -78,7 +78,7 @@ No se promedia: un criterio en «todavía no» no se compensa con otro en «dest
 - Se aprueba con **26 puntos o más de 32** y **al menos 2 puntos en cada criterio**. Un criterio con menos de 2 puntos se marca para repasar y el intento no aprueba, aunque el total alcance.
 - Los 26 son puntos, no aciertos: cada error resta uno. Llegan al total, por ejemplo, 26 aciertos y 6 «No sé», o 27 aciertos, 1 error y 4 «No sé». Si contestás las 32, hacen falta 29 aciertos: con 28 aciertos y 4 errores sumás 24. En cada criterio, los 2 puntos se cumplen con 3 aciertos y 1 error, o con 2 aciertos y 2 «No sé».
 - Al cerrar el intento se muestran el puntaje por criterio y cada afirmación con su respuesta. La explicación aparece en las que fallaste o dejaste en «No sé», y nombra la clase para repasar.
-- Si no se aprueba, se repasa y se vuelve a intentar con otro sorteo. **Esperá al menos un día antes de otro intento.** Cada criterio tiene entre 8 y 12 afirmaciones y se sortean 4: en el segundo intento ya viste, en promedio, entre el 33 % y el 50 % de las que te tocan, y en el tercero, entre el 56 % y el 75 %. Si intentás enseguida, podés aprobar por recordar lo que viste.
+- Si no se aprueba, se repasa y se vuelve a intentar con otro sorteo. **Esperá al menos un día antes de otro intento.** Cada criterio tiene entre 8 y 12 afirmaciones y se sortean 4: en el segundo intento ya viste, en promedio, entre el 33 % y el 50 % de las que te tocan, y en el tercero, entre el 56 % y el 75 %. Si hacés solo lo esencial, el examen pregunta solo por las clases 3, 4, 7, 8, 9, 10, 11 y 13, y hay entre 6 y 8 afirmaciones por criterio: en el segundo intento ya viste, en promedio, entre el 50 % y el 67 % de las que te tocan, y en el tercero, entre el 75 % y el 89 %. Por eso conviene que esperes más de un día. Si intentás enseguida, podés aprobar por recordar lo que viste.
 
 **¿Conviene adivinar o decir «No sé»?** Un acierto suma 1, un error resta 1 y «No sé» suma 0. Adivinar suma 0 en promedio.
 
@@ -102,7 +102,7 @@ El número más bajo vale cuando las que no sabés se juntan en la menor cantida
 
 **Cómo está escrito el banco.**
 
-- 37 afirmaciones verdaderas y 37 falsas, mitad y mitad en cada criterio.
+- 38 afirmaciones verdaderas y 38 falsas, con verdaderas y falsas en cada criterio.
 - Las verdaderas y las falsas tienen un largo parecido. Ninguna depende de una palabra como «siempre» o «nunca», y hay verdaderas que dicen «alcanza», «prueba» o «porque», y falsas que dicen «puede» o «es lo esperable», para que no se respondan por la forma.
 - Cuando la respuesta cambia según el sistema, la afirmación lo nombra: Linux, Windows, Debian, Bash o PowerShell.
 - El banco no usa las situaciones de [`casos.md`](casos.md) ni adelanta su causa.

@@ -85,13 +85,13 @@ Destacado:
 
 | Criterio | Clases del tramo |
 |---|---|
-| 1. Leer la evidencia | 4 y 5, qué dicen `ps` y sus columnas; 7, qué muestra una traza de `strace`; 8, nombres e inodes; 13, qué contesta un servidor |
-| 2. Separar las causas | 16, «Una prueba que separe, un cambio por vez»; 9, permisos de una ruta; 15, qué cambia entre dos máquinas |
-| 3. Reparar | 14, scripts que se pueden correr dos veces; 11, códigos de salida en Bash; 16, práctica del vivero |
-| 4. Explicar el mecanismo | 4 a 6, procesos e hilos; 7, descriptores; 8, archivos y enlaces; 10, contenedores |
-| 5. Predecir y comprobar | 16, «Los tres pasos del oral»; 15, comprobar en otra máquina |
+| 1. Leer la evidencia | 4, qué dicen `ps` y sus columnas; 7, qué muestra una traza de `strace`; 8, nombres e inodes; 13, qué contesta un servidor. Para profundizar: 5, los hilos en `ps` |
+| 2. Separar las causas | 8, el disco que no se vacía; 9, permisos de una ruta; 13, escrito, cargado y al arrancar. Para profundizar: 15, qué cambia entre dos máquinas; 16, «Una prueba que separe, un cambio por vez» |
+| 3. Reparar | 9, el cambio más chico que alcanza; 11, códigos de salida en Bash; 13, anotar cada cambio. Para profundizar: 14, scripts que se pueden correr dos veces; 16, práctica del vivero |
+| 4. Explicar el mecanismo | 4, procesos; 7, descriptores; 8, archivos y enlaces; 10, contenedores. Para profundizar: 5, hilos; 6, procesos en Windows y Linux |
+| 5. Predecir y comprobar | 13, la comprobación que vale y la foto de antes. Para profundizar: 15, comprobar en otra máquina; 16, «Los tres pasos del oral» |
 
-Los casos no piden cuentas de caché, tablas de páginas, Windows ni PowerShell. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
+Los casos no piden cuentas de caché, tablas de páginas, Windows ni PowerShell. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.
 
 ## De dónde sale
 

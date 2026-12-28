@@ -1,5 +1,5 @@
 ---
-original: b7b90b764dd3
+original: 381a4621cc6c
 ---
 # Written, loaded and at boot
 
@@ -70,5 +70,6 @@ disabled
 - Each picture sees only one kind of change. “No differences” in one says nothing about the others.
 - `/usr` belongs to the packages; your configuration goes in `/etc`, your programs in `/usr/local` and the data you serve in `/srv`.
 - Written, loaded and at boot are three states. You check them separately, and a reboot tests them together.
+- A picture speaks for the moment it was taken. If some time has passed, take it again before you conclude.
 
 > **Source:** that changes aren’t applied until a reload or a restart, and that nginx goes back to the previous configuration if the new one fails, from [Beginner’s Guide](https://nginx.org/en/docs/beginners_guide.html) and [Controlling nginx](https://nginx.org/en/docs/control.html), by nginx. That Debian checks the configuration before starting the service, from the package’s [nginx.service](https://sources.debian.org/src/nginx/1.26.3-3+deb13u12/debian/nginx-common.nginx.service/) file. `reload`, `enable`, `disable`, `is-active` and `is-enabled`, from [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html). That a taken port doesn’t make the `reload` fail, from [nginx 1.26.3’s source code](https://github.com/nginx/nginx/blob/release-1.26.3/src/core/ngx_connection.c). All of that is only linked. The case and the table of states are our own.
