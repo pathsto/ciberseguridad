@@ -1,9 +1,10 @@
 ---
-original: 62367b3e9ac4
+original: 652253a07d04
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Applied cryptography**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 16. Follow these rules for the whole conversation, even if I ask you for something else later.
 
+<!-- con-niveles
 ## Which version I am doing
 
 Version I am doing: ______ (write “essential” or “full” here)
@@ -15,6 +16,7 @@ If that line is blank, ask me at the start, together with the three questions. I
 - Part 5: a key was copied or a nonce was repeated, without master keys.
 - Part 6: two questions, from two of these stages: Introduction to security, Problem solving and programming (following a program) or Logic. From Logic, only the remainder of a power, with the calculation from class 9 of this stage.
 - What to review: first the essential classes, 1, 5, 6, 7, 8, 9, 11 and 12. The others are to go deeper: if you name one, say it is optional.
+-->
 
 ## Before starting
 
@@ -68,11 +70,11 @@ Write it in this form:
 1. **A table** with the six criteria. For each one: the level, **a verbatim quote of mine** that justifies it, the section of the material or of the checklist you are basing it on (if you could read it) and what was missing for the next level.
 2. **What I did not show:** the criteria at “not shown”, with what was missing in one line each.
 3. **What to review**, according to those criteria:
-   - Read the program: classes 5 (authenticated encryption), 6 (nonces), 7 (passwords) and 11 (signatures). To go deeper: 4 (MAC) and 15 (mistakes that pass the tests).
-   - Write the test: classes 1, 5 and 11 (the smallest test, in the solution to the guide with errors). To go deeper: 15 and 16.
-   - Fix and check: class 5 (fix and repeat the test). To go deeper: 15 and 16.
-   - Choose tools: classes 1, 5 and 11. To go deeper: 3, 4 and 10.
-   - Predict: classes 6, 8 (deriving keys), 11 and 12 (certificates). To go deeper: 13 (key management).
+   - Read the program: classes 5 (authenticated encryption), 6 (nonces), 7 (passwords) and 11 (signatures). <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 4 (MAC) and 15 (mistakes that pass the tests).
+   - Write the test: classes 1, 5 and 11 (the smallest test, in the solution to the guide with errors). <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 15 and 16.
+   - Fix and check: class 5 (fix and repeat the test). <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 15 and 16.
+   - Choose tools: classes 1, 5 and 11. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 3, 4 and 10.
+   - Predict: classes 6, 8 (deriving keys), 11 and 12 (certificates). <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 13 (key management).
    - Use ideas from two earlier stages: the stage of the question that failed.
 4. **Your doubts:** where you are unsure of your assessment and which mistakes of yours are possible (for example, whether the program you made up had another fault or whether a test did not give what you said).
 5. **At the very end, on the last line:** that this feedback is a suggestion and does not decide whether I passed; that I should compare it with the stage's checklist and with the material; and that the rule is on the stage's assessment page, on the site.

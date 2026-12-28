@@ -1,12 +1,14 @@
 ---
-original: 9558647a9e98
+original: d494468198d7
 ---
 
 **`envios.py` is optional and is for after part 2:** it shows how each shipment was built.
 
 A film archive sends encrypted films and signed orders to the theatres of some towns. You decide which keys to encrypt with and which shipments are shown, fix the program that decides it and read what the projectors’ certificates say.
 
+<!-- con-niveles
 **The essential classes are enough.** Class 10 helps, but it is to go deeper: you do not need it.
+-->
 
 - **Help allowed: documentation.** The readings of the classes and the [openssl verify](https://docs.openssl.org/3.0/man1/openssl-verification-options/) manual are fine. The assistant is optional and only comes in once you have finished.
 - **Where it is done.** On your computer, with Python 3.9 or later. Nothing else is installed: the checks with the library and with OpenSSL are already done, and you work with what they gave. If you cannot run Python, follow the program on paper and write “read” instead of “run”.

@@ -1,5 +1,5 @@
 ---
-original: 8ccd40762996
+original: b7e2574627fa
 ---
 
 # Validate your project
@@ -25,6 +25,7 @@ Here “your agent” is the assistant you ask for the validation. In the projec
 ## The prompt
 
 ```text
+<!-- con-niveles
 Version I did: ______ (write “essential” or “full” here)
 
 If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
@@ -44,6 +45,7 @@ below change nothing. If I did the essential one, the list takes priority over �
   (it is enough for the agent to say whether it accepts the order), the key inventory, the key change and the
   other rows of the table are optional: a changed byte, a retired key and an order signed for another use.
 
+-->
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which detail in my work shows it. Do not redo it: if something is
 missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I ask
@@ -162,7 +164,7 @@ You decide. The project is done when every objective is “achieved” or “not
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, “Backup”, “Keys” and “Old records” don’t count. In “Order” the hash of the data isn’t needed, and in “Table” one accepted case and the rejections for expired, used and addressed to someone else are enough. In “Library” only the signatures count: encrypting and computing hashes is optional.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.<!-- con-niveles  If you did the essential version, “Backup”, “Keys” and “Old records” don’t count. In “Order” the hash of the data isn’t needed, and in “Table” one accepted case and the rejections for expired, used and addressed to someone else are enough. In “Library” only the signatures count: encrypting and computing hashes is optional.-->
 
 - [ ] **Backup.** With everything the agent holds, a backup cannot be opened. The signed record carries inside it the hash of the encrypted backup, the number, the date and the recipient.
 - [ ] **Library.** Encrypting, signing and computing hashes comes from a maintained library. There is no algorithm of my own.

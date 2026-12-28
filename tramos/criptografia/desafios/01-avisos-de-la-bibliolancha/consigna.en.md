@@ -1,10 +1,12 @@
 ---
-original: bf79f26c6c4b
+original: 2178989aa393
 ---
 
 A library that travels by boat uses screens to announce what time it stops at each dock. You choose a tool for each request, find out which false notices the program lets through, fix it and measure how much its key is worth.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Part 4 uses class 2, which is to go deeper: you can skip it. Do the other three. The rules and the MAC are in the case.
+-->
 
 - **Help allowed: documentation.** The readings of the classes and Python’s documentation on [hmac](https://docs.python.org/3/library/hmac.html), [hashlib](https://docs.python.org/3/library/hashlib.html) and [secrets](https://docs.python.org/3/library/secrets.html) are fine. The assistant is optional and only comes in once you have finished.
 - **Where it is done.** On your computer, with Python 3.9 or later. Nothing else is installed. If you cannot run it, follow the program on paper and write “read” instead of “run”.
@@ -94,15 +96,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **The key:** do the calculation again, and search for it again with the `marcar` you received.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one specific case of each. In the essential version 1, 2 and 3 count. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one specific case of each.<!-- con-niveles  In the essential version 1, 2 and 3 count.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has the results inside, and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all four parts in a single message. In the essential version, paste the first three.
-- **For each objective it answers** “achieved” or “not yet”, with a specific case. In the essential version, 4 goes as “not applicable”. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all four parts in a single message.<!-- con-niveles  In the essential version, paste the first three.-->
+- **For each objective it answers** “achieved” or “not yet”, with a specific case.<!-- con-niveles  In the essential version, 4 goes as “not applicable”.--> If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can say it ran something it did not run, or call something achieved when it is not. Do not believe it without looking:
 

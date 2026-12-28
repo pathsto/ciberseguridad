@@ -2,7 +2,9 @@
 
 Una cinemateca manda películas cifradas y órdenes firmadas a las salas de unos pueblos. Decidís con qué claves se cifra, qué envíos se proyectan, corregís el programa que lo decide y leés qué dicen los certificados de los proyectores.
 
+<!-- con-niveles
 **Alcanza con las clases esenciales.** La 10 ayuda, pero es para profundizar: no hace falta.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y el manual de [openssl verify](https://docs.openssl.org/3.0/man1/openssl-verification-options/), en inglés. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con Python 3.9 o posterior. No se instala nada más: las comprobaciones con la biblioteca y con OpenSSL ya están hechas, y trabajás con lo que dieron. Si no podés correr Python, seguí el programa en papel y anotá «leído» en lugar de «ejecutado».

@@ -1,12 +1,14 @@
 ---
-original: e89288d79ff1
+original: 59c9eefbc5fb
 ---
 
 # Cases to validate yourself in Applied cryptography
 
 Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw from class 1 to 16. No case tells you which class applies. Choosing it is part of the work.
 
+<!-- con-niveles
 **If you're doing only the essential classes:** choose the pair A and A2. B and B2 are for the full version. The parts marked “to go deeper” are optional and don't hold back any box.
+-->
 
 **They are solved on your computer, with what you already have installed.** The programs are short and we wrote them for the case, with faults on purpose: do not use them to protect anything. The accounts, the keys and the data are made up. Do not put in any of your own.
 

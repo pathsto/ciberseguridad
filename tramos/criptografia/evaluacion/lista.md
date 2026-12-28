@@ -15,7 +15,9 @@ Es la rúbrica del tramo, escrita como casillas que se pueden observar. Se usa d
 
 No se suma por estilo, largo ni fluidez.
 
+<!-- con-niveles
 **Si hacés solo lo esencial:** elegí el par A y A2. B y B2 son para la versión completa. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+-->
 
 **Niveles.** Un criterio queda en **logrado** cuando están marcadas todas sus casillas de «Logrado», y en **destacado** cuando además está marcada la de «Destacado», hecho sin que te lo pidieran. Si falta alguna casilla de «Logrado», queda en **todavía no**.
 
@@ -101,11 +103,11 @@ Destacado:
 
 | Criterio | Clases del tramo |
 |---|---|
-| 1. Leer el programa y decir qué promesa rompe | 5, 6, 7 y 11, qué promete cada pieza. Para profundizar: 4, qué promete un MAC; 15, fallas que no se ven; 16, la tabla de campos |
-| 2. Escribir la prueba que tiene que fallar | 1, 5 y 11, la «prueba mínima» de cada afirmación equivocada, en la solución de la guía con errores. Para profundizar: 15, la prueba y su control; 16, cambiar una sola cosa |
-| 3. Corregir y comprobar | 5, corregir y volver a correr la misma prueba, en la práctica. Para profundizar: 15, corregir y repetir; 16, usar, mover o sacar |
-| 4. Elegir herramientas y decir qué queda sin proteger | 1, contra quién y quién tiene la clave; 5 y 11, una por una. Para profundizar: 3, 4 y 10, las otras herramientas; 16, lo que sobra |
-| 5. Predecir qué pasa con una clave expuesta o un nonce repetido | 6, nonces; 8, claves derivadas; 11 y 12, claves retiradas. Para profundizar: 13, qué cambia y qué ya no se recupera |
+| 1. Leer el programa y decir qué promesa rompe | 5, 6, 7 y 11, qué promete cada pieza. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 4, qué promete un MAC; 15, fallas que no se ven; 16, la tabla de campos |
+| 2. Escribir la prueba que tiene que fallar | 1, 5 y 11, la «prueba mínima» de cada afirmación equivocada, en la solución de la guía con errores. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 15, la prueba y su control; 16, cambiar una sola cosa |
+| 3. Corregir y comprobar | 5, corregir y volver a correr la misma prueba, en la práctica. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 15, corregir y repetir; 16, usar, mover o sacar |
+| 4. Elegir herramientas y decir qué queda sin proteger | 1, contra quién y quién tiene la clave; 5 y 11, una por una. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 3, 4 y 10, las otras herramientas; 16, lo que sobra |
+| 5. Predecir qué pasa con una clave expuesta o un nonce repetido | 6, nonces; 8, claves derivadas; 11 y 12, claves retiradas. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 13, qué cambia y qué ya no se recupera |
 | 6. Usar ideas de dos tramos anteriores | Las clases de los otros tramos que nombra «Para comparar». En el caso A, la cuenta del resto está también en la clase 9 de este tramo |
 
 Los casos no piden contar intentos ni bits, comprobar una cadena de certificados ni armar un inventario de algoritmos. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.

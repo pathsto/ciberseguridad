@@ -2,7 +2,9 @@
 
 Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste de la clase 1 a la 16. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
 
+<!-- con-niveles
 **Si hacés solo lo esencial:** elegí el par A y A2. B y B2 son para la versión completa. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+-->
 
 **Se resuelven en tu computadora, con lo que ya tenés instalado.** Los programas son cortos y los escribimos para el caso, con fallas a propósito: no los uses para proteger nada. Las cuentas, las claves y los datos son inventados. No pongas ninguno tuyo.
 

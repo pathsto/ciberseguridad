@@ -1,10 +1,14 @@
 ---
-original: 110fb773bfc8
+original: 8a20397512d1
 ---
 
 You can read one part and fix yours before going on to the next. The program is in part 2 and the cases are in part 3, the other way round from the assignment: your cases are tried out with a program that follows the rules. If you use an assistant, it also helps you review what it tells you.
 
-**If you did the essential version,** part 4 does not count. If you cannot run Python, follow each case and each version on paper.
+<!-- con-niveles
+**If you did the essential version,** part 4 does not count.
+-->
+
+If you cannot run Python, follow each case and each version on paper.
 
 The code is the same as in the Spanish version. The table with what each name means is in the assignment.
 
@@ -142,7 +146,7 @@ It takes a few seconds at most. With your fixed `marcar` nothing turns up: the n
 
 ## 5. How to go on
 
-- **The objectives of your version “achieved”:** the challenge is complete. That means all four in the full version, and 1, 2 and 3 in the essential one. Keep your work.
+- **<!-- con-niveles The objectives of your version--><!-- sin-niveles -->All four objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete.<!-- con-niveles  That means all four in the full version, and 1, 2 and 3 in the essential one.--> Keep your work.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you needed to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** write its notice as a `caso` and run it with both programs. What the five rules say is what counts.
 

@@ -1,6 +1,10 @@
 Podés leer una parte y corregir antes de pasar a la siguiente. El programa está en la parte 2 y los casos, en la 3, al revés que en la consigna: tus casos se prueban con un programa que cumple. Si usás un asistente, también sirve para revisar lo que te conteste.
 
-**Si hiciste la versión esencial,** la parte 4 no cuenta. Si no podés correr Python, seguí en papel cada caso y cada versión.
+<!-- con-niveles
+**Si hiciste la versión esencial,** la parte 4 no cuenta.
+-->
+
+Si no podés correr Python, seguí en papel cada caso y cada versión.
 
 ## 1. Los cinco pedidos
 
@@ -136,7 +140,7 @@ Tarda unos segundos como mucho. Con tu `marcar` corregido no aparece nada: el av
 
 ## 5. Cómo seguir
 
-- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 1, el 2 y el 3 en la esencial. Guardá tu trabajo.
+- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cuatro objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cuatro en la completa, y el 1, el 2 y el 3 en la esencial.--> Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
 - **Si un asistente te dijo otra cosa,** escribí su aviso como un `caso` y correlo con los dos programas. Vale lo que dicen las cinco reglas.
 

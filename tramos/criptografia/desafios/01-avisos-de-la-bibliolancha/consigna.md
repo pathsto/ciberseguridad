@@ -1,6 +1,8 @@
 Una biblioteca que viaja en lancha avisa por pantallas a qué hora pasa por cada muelle. Elegís una herramienta para cada pedido, descubrís qué avisos falsos deja pasar el programa, lo corregís y medís cuánto vale su clave.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 4 usa la clase 2, que es para profundizar: podés saltearla. Hacé las otras tres. Las reglas y el MAC están en el caso.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de Python sobre [hmac](https://docs.python.org/es/3/library/hmac.html), [hashlib](https://docs.python.org/es/3/library/hashlib.html) y [secrets](https://docs.python.org/es/3/library/secrets.html). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con Python 3.9 o posterior. No se instala nada más. Si no podés correrlo, seguí el programa en papel y anotá «leído» en lugar de «ejecutado».
@@ -78,15 +80,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **La clave:** volvé a hacer la cuenta y a buscarla con el `marcar` que recibiste.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un caso concreto de cada uno. En la versión esencial cuentan el 1, el 2 y el 3. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un caso concreto de cada uno.<!-- con-niveles  En la versión esencial cuentan el 1, el 2 y el 3.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae los resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje. En la esencial van las tres primeras.
-- **Por cada objetivo contesta** «logrado» o «todavía no», con un caso concreto. En la esencial, el 4 va como «no corresponde». Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje.<!-- con-niveles  En la esencial van las tres primeras.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no», con un caso concreto.<!-- con-niveles  En la esencial, el 4 va como «no corresponde».--> Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede decir que corrió algo que no corrió, o dar por logrado algo que no está. No le creas sin mirar:
 

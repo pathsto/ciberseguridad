@@ -1,10 +1,12 @@
 ---
-original: 963ad14815c9
+original: 5dbf9b1cef08
 ---
 
 A tile workshop lost a drive with one of its keys on it. While it is at it, it wants to leave behind an algorithm that is ageing. You decide what was exposed and which algorithms are changed, fix the program that makes the change and write the tests that show it loses nothing.
 
+<!-- con-niveles
 **The whole challenge uses classes to go deeper:** 13, 14 and 15. If you did only the essential classes, leave it until you do those.
+-->
 
 - **Help allowed: documentation.** The readings of the classes and [OWASP’s guide to key management](https://cheatsheetseries.owasp.org/cheatsheets/Key_Management_Cheat_Sheet.html) are fine. The assistant is optional and only comes in once you have finished.
 - **Where it is done.** On your computer, with Python 3.9 or later. Nothing else is installed. If you cannot run it, follow the program on paper and write “read” instead of “run”.

@@ -1,5 +1,5 @@
 ---
-original: 458aea12c790
+original: 095f946d80d0
 ---
 
 # Checklist for Applied cryptography
@@ -19,7 +19,9 @@ This is the stage's rubric, written as boxes you can observe. Use it after answe
 
 Style, length and fluency earn nothing.
 
+<!-- con-niveles
 **If you're doing only the essential classes:** choose the pair A and A2. B and B2 are for the full version. The parts marked “to go deeper” are optional and don't hold back any box.
+-->
 
 **Levels.** A criterion is **achieved** when all its “Achieved” boxes are ticked, and **outstanding** when the “Outstanding” box is ticked as well, done without being asked. If any “Achieved” box is missing, it stays at **not yet**.
 
@@ -105,11 +107,11 @@ Outstanding:
 
 | Criterion | Classes of the stage |
 |---|---|
-| 1. Read the program and say which promise it breaks | 5, 6, 7 and 11, what each piece promises. To go deeper: 4, what a MAC promises; 15, faults that cannot be seen; 16, the table of fields |
-| 2. Write the test that has to fail | 1, 5 and 11, the smallest test for each wrong statement, in the solution to the guide with errors. To go deeper: 15, the test and its control; 16, changing a single thing |
-| 3. Fix and check | 5, fixing and running the same test again, in the practice. To go deeper: 15, fix and repeat; 16, use, move or remove |
-| 4. Choose tools and say what is left unprotected | 1, against whom and who holds the key; 5 and 11, one by one. To go deeper: 3, 4 and 10, the other tools; 16, what is not needed |
-| 5. Predict what happens with an exposed key or a repeated nonce | 6, nonces; 8, derived keys; 11 and 12, retired keys. To go deeper: 13, what changes and what cannot be recovered |
+| 1. Read the program and say which promise it breaks | 5, 6, 7 and 11, what each piece promises. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 4, what a MAC promises; 15, faults that cannot be seen; 16, the table of fields |
+| 2. Write the test that has to fail | 1, 5 and 11, the smallest test for each wrong statement, in the solution to the guide with errors. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 15, the test and its control; 16, changing a single thing |
+| 3. Fix and check | 5, fixing and running the same test again, in the practice. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 15, fix and repeat; 16, use, move or remove |
+| 4. Choose tools and say what is left unprotected | 1, against whom and who holds the key; 5 and 11, one by one. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 3, 4 and 10, the other tools; 16, what is not needed |
+| 5. Predict what happens with an exposed key or a repeated nonce | 6, nonces; 8, derived keys; 11 and 12, retired keys. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 13, what changes and what cannot be recovered |
 | 6. Use ideas from two earlier stages | The classes of the other stages that “To compare” names. In case A, the remainder calculation is also in class 9 of this stage |
 
 The cases do not ask you to count attempts or bits, check a certificate chain or put together an inventory of algorithms. Of that, the true or false test looks at what is taught in the classes this stage asks you to do, with its minimum per criterion.
