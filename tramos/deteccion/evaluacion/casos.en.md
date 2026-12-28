@@ -1,10 +1,10 @@
 ---
-original: ff9a3619158b
+original: f17aeeba2333
 ---
 
 # Cases to validate yourself in Detection and security operations
 
-Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw from class 1 to 15. No case tells you which class applies. Choosing it is part of the work.
+Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw throughout the stage. No case tells you which class applies. Choosing it is part of the work.
 
 **They are solved on paper.** You do not need to open a terminal or touch a real log. The logs are invented. What each rule raises an alert for, before and after fixing it, comes from running it in SQLite on the case's rows. The addresses are private or reserved for documentation.
 

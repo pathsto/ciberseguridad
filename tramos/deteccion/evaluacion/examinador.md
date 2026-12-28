@@ -70,10 +70,10 @@ Escribila con esta forma:
 2. **Qué no demostré:** los criterios en «no demostrado», con lo que faltó en una línea cada uno.
 3. **Qué repasar**, según esos criterios:
    - Revisar las fuentes y unir: clases 1 (qué puede contestar un registro), 2 (lo que falta) y 3 (identidades con fechas).
-   - Encontrar por qué calló una regla y corregirla: clases 4 (plazos), 6 (probar una regla) y 15 (la regla que se quedó callada).
-   - Ordenar los casos: clases 9 (contexto) y 10 (la cola y sus pesos).
+   - Encontrar por qué calló una regla y corregirla: clases 3 (identidades con fechas) y 6 (probar una regla). Para profundizar: 4 (plazos) y 15 (la regla que se quedó callada).
+   - Ordenar los casos: clase 10 (la cola y sus pesos). Para profundizar: 9 (contexto).
    - Investigar y armar la línea de tiempo: clases 12 (explicaciones) y 13 (relojes y márgenes).
-   - Separar lo probado y decidir: clases 5 (qué dice una fila), 13 (hecho, deducción y hueco) y 14 (criterios y qué frenar).
+   - Separar lo probado y decidir: clases 13 (hecho, deducción y hueco) y 14 (criterios y qué frenar). Para profundizar: 5 (qué dice una fila).
    - Usar ideas de dos tramos anteriores: el tema del tramo que haya fallado, sin inventar un número de clase.
 4. **Tus dudas:** dónde no estás seguro de tu evaluación y qué errores tuyos son posibles (por ejemplo, si una cuenta tuya estaba mal o si el caso admitía otra explicación).
 5. **Al final de todo, en la última línea:** que esta devolución es una sugerencia y no decide si aprobé; que la compare con la lista del tramo y con el material; y que la regla está en la página de la evaluación del tramo, en el sitio.
