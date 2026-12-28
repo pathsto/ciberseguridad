@@ -3,7 +3,7 @@
 Una regla avisa 26 veces por semana y casi nadie la lee. Medís lo habitual, contás cuánto sirve esa cola, reescribís la regla, la probás con otra semana y escribís la ficha del aviso que importaba.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 11; la 2, la 12, y la 3, la 13. Son para profundizar: podés saltearlas. Hacé la 4, la ficha de V1, que es la del objetivo 4. Te alcanza con bajar `registros.txt`.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 11; la 2, la 12, y la 3, la 13. Son para profundizar: podés saltearlas. Hacé la 4, que es la del objetivo 4. Te alcanza con bajar `registros.txt`.
 -->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de [Suricata 7.0.10](https://docs.suricata.io/en/suricata-7.0.10/rules/index.html), en inglés. El asistente es optativo y entra recién cuando terminaste.

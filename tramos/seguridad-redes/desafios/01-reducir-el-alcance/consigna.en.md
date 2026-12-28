@@ -1,11 +1,11 @@
 ---
-original: 7604d553a499
+original: d8dd7046c516
 ---
 
 A small factory has a host where an AI agent works, and from there you can reach almost everything. You find out what is on the network, count how far you can get today and build a plan that reaches less and keeps every task working.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Part 2, the one about the advertisement, uses class 3, to go deeper: you can skip it. Do the other four. All four objectives count, and objective 1, without the advertisement.
+**If you did only the essential classes, there is a shorter version.** Part 2 uses class 3, to go deeper: you can skip it. Do the other four. All four objectives count, and objective 1, without part 2.
 -->
 
 - **What you download.** A single text file, `salidas.txt`: what the servers, the router and a capture showed. Further down, “The output” says what each section has and translates its notes, which are in Spanish. It contains no results: you can open it from the start.

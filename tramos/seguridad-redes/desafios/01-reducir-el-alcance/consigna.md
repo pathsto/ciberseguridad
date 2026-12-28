@@ -1,7 +1,7 @@
 Una fábrica chica tiene un equipo donde trabaja un agente de IA, y desde ahí se llega a casi todo. Averiguás qué hay en la red, contás hasta dónde se llega hoy y armás un plan que alcanza menos y deja andar todas las tareas.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 2, la del anuncio, usa la clase 3, para profundizar: podés saltearla. Hacé las otras cuatro. Cuentan los cuatro objetivos, y el 1, sin lo del anuncio.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 2 usa la clase 3, para profundizar: podés saltearla. Hacé las otras cuatro. Cuentan los cuatro objetivos, y el 1, sin la parte 2.
 -->
 
 - **Qué bajás.** Un solo archivo de texto, `salidas.txt`: lo que mostraron los servidores, el router y una captura. Más abajo, «Las salidas» dice qué trae cada sección. No contiene resultados: podés abrirlo desde el principio.

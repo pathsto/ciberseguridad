@@ -1,5 +1,5 @@
 ---
-original: 5daa5df7eb56
+original: d4628ff91ac2
 ---
 
 **`semana-2.csv` is for part 3.** Do not open it before that: it is where you test your rule with data you did not use to write it. You can open the other two files from the start.
@@ -7,7 +7,7 @@ original: 5daa5df7eb56
 A rule alerts 26 times a week and hardly anyone reads it. You measure what is usual, count how useful that queue is, rewrite the rule, test it with another week and write the card for the alert that mattered.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Part 1 uses class 11; part 2, class 12; and part 3, class 13. They are to go deeper: you can skip them. Do part 4, the card for V1, which is the one for objective 4. Downloading `registros.txt` is enough.
+**If you did only the essential classes, there is a shorter version.** Part 1 uses class 11; part 2, class 12; and part 3, class 13. They are to go deeper: you can skip them. Do part 4, which is the one for objective 4. Downloading `registros.txt` is enough.
 -->
 
 - **Help allowed: documentation.** The class readings and the [Suricata 7.0.10](https://docs.suricata.io/en/suricata-7.0.10/rules/index.html) documentation are fine. The assistant is optional and only comes in once you have finished.
