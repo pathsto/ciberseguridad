@@ -1,9 +1,10 @@
 ---
-original: cb4b379384b1
+original: d9f04093ce9b
 ---
 
 Act as the **validator** of a networking exercise. I am going to paste my work, in four parts, and you will tell me, objective by objective, whether it is achieved and which fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
 
+<!-- con-niveles
 ## Which version I did
 
 Version I did: ______ (write “essential” or “full” here)
@@ -14,6 +15,7 @@ If that line is blank, ask me which one I did and wait. If I did the full one, t
 - Objective 2: same as in the full version.
 - Objective 3: the fixes for the other faults and the three suggestions. Fixing DHCP and getting the change to reach the `tablet` is optional.
 - Objective 4: b, c, d and e. a is optional.
+-->
 
 ## The case
 

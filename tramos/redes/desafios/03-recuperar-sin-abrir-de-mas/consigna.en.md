@@ -1,10 +1,12 @@
 ---
-original: d5a658204ebd
+original: 452e53a837ef
 ---
 
 A service was moved and stopped opening. You get the configuration a machine received, the DNS answers, the router's rules and what the server presented. You look for all the faults, write the rules and the fixes, and predict what will be seen.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** The DHCP fault and question 4a use class 10, to go deeper: you can skip them. Do everything else.
+-->
 
 - **Allowed help: documentation.** Classes 1 to 14, the command manuals and a calculator are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. Everything you need is on this page: there is nothing to install, no terminal to open and no account to have.
@@ -155,15 +157,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A time:** add up the seconds.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version all four count, without the DHCP fault or question 4a. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version all four count, without the DHCP fault or question 4a.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all four parts in a single message. In the essential version all four go in, without what you skipped.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all four parts in a single message.<!-- con-niveles  In the essential version all four go in, without what you skipped.-->
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can misread a hexadecimal number, skip a rule or call something achieved when it is not. Do not believe it without looking:
 

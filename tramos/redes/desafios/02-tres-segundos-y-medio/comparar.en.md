@@ -1,10 +1,12 @@
 ---
-original: 9152008f4a9a
+original: 12824307bdd7
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** go straight to part 4 and look at the connections that pile up and the notice.
+-->
 
 ## 1. The gaps
 
@@ -79,11 +81,11 @@ These do not work:
 
 Line 27 not appearing is different from what is seen today, and here that is enough. It does not prove that the program used the notice: UDP does not acknowledge anything. That is why it is a good idea for `molinete` to reply.
 
-**Objective 4 is “achieved”** with the three fixes on the right machine and an observation for each. In the essential version there are two: the one for the IPv6 attempt does not count.
+**Objective 4 is “achieved”** with the three fixes on the right machine and an observation for each.<!-- con-niveles  In the essential version there are two: the one for the IPv6 attempt does not count.-->
 
 ## 5. What to do next
 
-- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and objective 4, with two fixes, in the essential one. Keep your work.
+- **<!-- con-niveles The objectives of your version--><!-- sin-niveles -->All four objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete.<!-- con-niveles  That is all four in the full version, and objective 4, with two fixes, in the essential one.--> Keep your work.
 - **One of them “not yet”:** fix that part and compare it again. If you had to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** ask it for the line and do the subtraction or the addition yourself.
 

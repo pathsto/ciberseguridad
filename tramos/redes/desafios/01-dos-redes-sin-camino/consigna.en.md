@@ -1,10 +1,12 @@
 ---
-original: c7a920ae0a7e
+original: da3b26611ab7
 ---
 
 You get the plan of two networks, their tables and what each test showed. You look for all the faults, write how they are repaired and predict what will be seen after each fix.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Parts 2, 3 and 4 use classes 3 and 5, to go deeper: you can skip them. Do part 1, the one about the two frames, which is the one for objective 1.
+-->
 
 - **Allowed help: documentation.** Classes 1 to 5, the command manuals and a calculator are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. Everything you need is on this page: there is nothing to install, no terminal to open and no account to have.
@@ -136,15 +138,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A size:** add up the headers.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, only objective 1 counts. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version, only objective 1 counts.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all four parts in a single message. In the essential version, only part 1.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all four parts in a single message.<!-- con-niveles  In the essential version, only part 1.-->
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can get a prefix calculation wrong, skip a machine on the path or call something achieved when it is not. Do not believe it without looking:
 

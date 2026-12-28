@@ -1,6 +1,8 @@
 Recibís una captura, el registro de dos programas y seis afirmaciones de un informe. Completás los números que faltan, repartís la demora entre sus causas y decidís qué afirmaciones se sostienen.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 1, 2 y 3 usan la clase 9, y el intento por IPv6, la 6. Son para profundizar: podés saltearlos. De la parte 4, que es la del objetivo 4, hacé dos arreglos: las conexiones que se juntan y el aviso que `molinete` no recibe.
+-->
 
 - **Ayuda permitida: documentación.** Valen las clases 1 a 9, los manuales de los comandos y una calculadora. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. Todo lo que hace falta está en esta página: no hay que instalar nada, abrir una terminal ni tener una cuenta.
@@ -139,15 +141,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Un arreglo:** buscá qué renglón de la captura o de `ss` cambiaría.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuenta solo el objetivo 4, con sus dos arreglos. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuenta solo el objetivo 4, con sus dos arreglos.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje. En la esencial, solo los dos arreglos de la parte 4.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje.<!-- con-niveles  En la esencial, solo los dos arreglos de la parte 4.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede restar mal dos tiempos, leer una causa que la captura no muestra o dar por logrado algo que no lo está. No le creas sin mirar:
 

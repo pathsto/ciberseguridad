@@ -1,6 +1,8 @@
 Recibís el plano de dos redes, sus tablas y lo que mostró cada prueba. Buscás todas las fallas, escribís cómo se reparan y predecís qué se va a ver después de cada arreglo.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 2, 3 y 4 usan las clases 3 y 5, para profundizar: podés saltearlas. Hacé la 1, la de las dos tramas, que es la del objetivo 1.
+-->
 
 - **Ayuda permitida: documentación.** Valen las clases 1 a 5, los manuales de los comandos y una calculadora. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. Todo lo que hace falta está en esta página: no hay que instalar nada, abrir una terminal ni tener una cuenta.
@@ -132,15 +134,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Un tamaño:** sumá las cabeceras.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuenta solo el objetivo 1. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuenta solo el objetivo 1.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje. En la esencial, solo la parte 1.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje.<!-- con-niveles  En la esencial, solo la parte 1.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede hacer mal una cuenta de prefijos, saltearse un equipo del camino o dar por logrado algo que no lo está. No le creas sin mirar:
 

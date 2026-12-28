@@ -1,5 +1,6 @@
 Actuá como **validador** de un ejercicio de redes. Voy a pegarte mi trabajo, con cuatro partes, y me vas a decir, objetivo por objetivo, si está logrado y con qué dato lo sabés. No me des la solución: si algo falla, mostrame dónde y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -10,6 +11,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivo 2: igual que en la completa.
 - Objetivo 3: los arreglos de las otras fallas y las tres propuestas. Arreglar DHCP y hacer que el cambio llegue a la `tablet` es optativo.
 - Objetivo 4: b, c, d y e. La a es optativa.
+-->
 
 ## El caso
 

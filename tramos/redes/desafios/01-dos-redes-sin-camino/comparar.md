@@ -1,6 +1,8 @@
 Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** te alcanza con la parte 1.
+-->
 
 ## 1. Las dos tramas
 
@@ -94,7 +96,7 @@ En Linux, el texto que muestra `ping` para ese aviso es parecido a `Frag needed 
 
 ## 5. Cómo seguir
 
-- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 1 en la esencial. Guardá tu trabajo.
+- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cuatro objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cuatro en la completa, y el 1 en la esencial.--> Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí esa parte y volvé a compararla. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
 - **Si un asistente te dijo otra cosa,** pedile el recorrido equipo por equipo y compará cada fila con las tablas de la consigna.
 

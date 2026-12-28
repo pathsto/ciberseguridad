@@ -1,5 +1,6 @@
 Actuá como **validador** de un ejercicio de redes. Voy a pegarte mi trabajo, con cuatro partes, y me vas a decir, objetivo por objetivo, si está logrado y con qué dato lo sabés. No me des la solución: si algo falla, mostrame dónde y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -9,6 +10,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivo 1: igual que en la completa.
 - Objetivos 2, 3 y 4: optativos. Son las fallas, la reparación y la predicción.
 - Qué te voy a pegar: solo la parte 1.
+-->
 
 ## El caso
 

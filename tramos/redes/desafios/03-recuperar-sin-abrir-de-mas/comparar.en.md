@@ -1,10 +1,12 @@
 ---
-original: 893be110d118
+original: 1cb466af152a
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** fault A, its fix and prediction a do not count. Each objective is “achieved” with the rest.
+-->
 
 ## 1. The faults
 
@@ -108,7 +110,7 @@ The control shows that a program is listening and that `horno` answers over IPv6
 
 ## 5. What to do next
 
-- **The objectives of your version “achieved”:** the challenge is complete. That is all four in both versions; in the essential one, without the DHCP parts. Keep your work.
+- **<!-- con-niveles The objectives of your version--><!-- sin-niveles -->All four objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete.<!-- con-niveles  That is all four in both versions; in the essential one, without the DHCP parts.--> Keep your work.
 - **One of them “not yet”:** fix that part and compare it again. If you had to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** ask it for the specific packet and run it through the chain yourself.
 

@@ -1,10 +1,12 @@
 ---
-original: 8411eeab9639
+original: 68d24a20c143
 ---
 
 You get a capture, the logs of two programs and six statements from a report. You fill in the missing numbers, split the delay among its causes and decide which statements hold up.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Parts 1, 2 and 3 use class 9, and the IPv6 attempt, class 6. They are to go deeper: you can skip them. From part 4, which is the one for objective 4, do two fixes: the connections that pile up and the notice that `molinete` does not receive.
+-->
 
 - **Allowed help: documentation.** Classes 1 to 9, the command manuals and a calculator are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. Everything you need is on this page: there is nothing to install, no terminal to open and no account to have.
@@ -143,15 +145,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A fix:** find which line of the capture or of `ss` would change.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, only objective 4 counts, with its two fixes. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version, only objective 4 counts, with its two fixes.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all four parts in a single message. In the essential version, only the two fixes from part 4.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all four parts in a single message.<!-- con-niveles  In the essential version, only the two fixes from part 4.-->
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can subtract two times incorrectly, read a cause that the capture does not show or call something achieved when it is not. Do not believe it without looking:
 

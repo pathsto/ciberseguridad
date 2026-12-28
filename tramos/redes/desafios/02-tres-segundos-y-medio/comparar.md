@@ -1,6 +1,8 @@
 Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** andá directo a la parte 4 y mirá las conexiones que se juntan y el aviso.
+-->
 
 ## 1. Los huecos
 
@@ -75,11 +77,11 @@ Estos no cumplen:
 
 Que no aparezca el renglón 27 es distinto de lo de hoy, y con eso alcanza acá. No prueba que el programa haya usado el aviso: UDP no confirma nada. Por eso conviene que el molinete conteste.
 
-**El objetivo 4 queda en «logrado»** con los tres arreglos en su equipo y una observación para cada uno. En la versión esencial son dos: el del intento por IPv6 no cuenta.
+**El objetivo 4 queda en «logrado»** con los tres arreglos en su equipo y una observación para cada uno.<!-- con-niveles  En la versión esencial son dos: el del intento por IPv6 no cuenta.-->
 
 ## 5. Cómo seguir
 
-- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 4, con dos arreglos, en la esencial. Guardá tu trabajo.
+- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cuatro objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cuatro en la completa, y el 4, con dos arreglos, en la esencial.--> Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí esa parte y volvé a compararla. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
 - **Si un asistente te dijo otra cosa,** pedile el renglón y hacé vos la resta o la suma.
 

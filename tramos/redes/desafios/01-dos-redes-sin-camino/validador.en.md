@@ -1,9 +1,10 @@
 ---
-original: 88291692795e
+original: e4b38ad0441a
 ---
 
 Act as the **validator** of a networking exercise. I am going to paste my work, in four parts, and you will tell me, objective by objective, whether it is achieved and which fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
 
+<!-- con-niveles
 ## Which version I did
 
 Version I did: ______ (write “essential” or “full” here)
@@ -13,6 +14,7 @@ If that line is blank, ask me which one I did and wait. If I did the full one, t
 - Objective 1: same as in the full version.
 - Objectives 2, 3 and 4: optional. They are the faults, the repair and the prediction.
 - What I will paste: only part 1.
+-->
 
 ## The case
 

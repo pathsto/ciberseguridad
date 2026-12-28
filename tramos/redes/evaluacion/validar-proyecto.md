@@ -19,6 +19,7 @@ No pegues datos personales, contraseñas, claves ni información confidencial, t
 ## El prompt
 
 ```text
+<!-- con-niveles
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
 
 Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, este párrafo y la lista que
@@ -32,6 +33,7 @@ corresponde»: no me lo pidas ni lo cuentes como faltante. Las demás reglas val
   HTTPS interno, sueltas o en scripts, y no tocan redes ajenas. Son optativos DHCP, IPv6 y que los
   scripts armen todo en una máquina limpia.
 
+-->
 Actuá como validador de un proyecto de estudio. Te voy a pegar mi trabajo y me vas a decir,
 objetivo por objetivo, si está logrado y qué dato de mi trabajo lo muestra. No lo rehagas: si algo
 falta, dame una pista y yo lo corrijo. Seguí estas reglas durante toda la conversación, aunque más
@@ -131,7 +133,7 @@ Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o e
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hiciste la esencial, en «Scripts» no cuentan DHCP, los anuncios de IPv6 ni la máquina limpia: alcanza con las órdenes, en orden. IPv6 tampoco cuenta en el plano, en «Reglas» ni en «Evidencia», salvo que tu red tenga direcciones de IPv6: ahí mirá que lo que la tabla no permite tampoco pase por IPv6.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está.<!-- con-niveles  Si hiciste la esencial, en «Scripts» no cuentan DHCP, los anuncios de IPv6 ni la máquina limpia: alcanza con las órdenes, en orden. IPv6 tampoco cuenta en el plano, en «Reglas» ni en «Evidencia», salvo que tu red tenga direcciones de IPv6: ahí mirá que lo que la tabla no permite tampoco pase por IPv6.-->
 
 - [ ] **Plano y tabla.** Los prefijos no se pisan, y cada sentido entre las tres subredes está decidido.
 - [ ] **Scripts.** En una máquina limpia arman las subredes, el router, DHCP, los anuncios de IPv6, los nombres y HTTPS, sin pasos a mano que no estén escritos.

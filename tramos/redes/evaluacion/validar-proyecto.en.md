@@ -1,5 +1,5 @@
 ---
-original: f1abe8c40e8e
+original: b9b6f6a4072d
 ---
 # Validate your project
 
@@ -22,6 +22,7 @@ Do not paste personal data, passwords, keys or confidential information, yours o
 ## The prompt
 
 ```text
+<!-- con-niveles
 Version I did: ______ (write “essential” or “full” here)
 
 If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
@@ -35,6 +36,7 @@ below change nothing. If I did the essential one, the list takes priority over �
   internal HTTPS service are there, loose or in scripts, and they don’t touch anyone else’s networks. DHCP,
   IPv6 and having the scripts build everything on a clean machine are optional.
 
+-->
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which detail in my work shows it. Do not redo it: if something is
 missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I ask
@@ -137,7 +139,7 @@ You decide. The project is done when every objective is “achieved” or “not
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, DHCP, the IPv6 advertisements and the clean machine don’t count in “Scripts”: the commands, in order, are enough. IPv6 doesn’t count in the plan, in “Rules” or in “Evidence” either, unless your network has IPv6 addresses: then check that whatever the table does not allow does not get through over IPv6 either.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.<!-- con-niveles  If you did the essential version, DHCP, the IPv6 advertisements and the clean machine don’t count in “Scripts”: the commands, in order, are enough. IPv6 doesn’t count in the plan, in “Rules” or in “Evidence” either, unless your network has IPv6 addresses: then check that whatever the table does not allow does not get through over IPv6 either.-->
 
 - [ ] **Network plan and table.** The prefixes do not overlap, and every direction between the three subnets is decided.
 - [ ] **Scripts.** On a clean machine they build the subnets, the router, DHCP, the IPv6 advertisements, the names and HTTPS, with no manual steps that are not written down.

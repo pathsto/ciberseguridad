@@ -1,6 +1,8 @@
 Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** no cuentan la falla A, su arreglo ni la predicción a. Cada objetivo queda en «logrado» con lo demás.
+-->
 
 ## 1. Las fallas
 
@@ -104,7 +106,7 @@ El control muestra que hay un programa escuchando y que `horno` contesta por IPv
 
 ## 5. Cómo seguir
 
-- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en las dos versiones; en la esencial, sin lo de DHCP. Guardá tu trabajo.
+- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cuatro objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cuatro en las dos versiones; en la esencial, sin lo de DHCP.--> Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí esa parte y volvé a compararla. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
 - **Si un asistente te dijo otra cosa,** pedile el paquete concreto y pasalo vos por la cadena.
 

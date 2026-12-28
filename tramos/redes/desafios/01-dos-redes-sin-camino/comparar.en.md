@@ -1,10 +1,12 @@
 ---
-original: 914563eb3640
+original: 990928fd2440
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** part 1 is enough.
+-->
 
 ## 1. The two frames
 
@@ -98,7 +100,7 @@ On Linux, the text `ping` shows for that notice is something like `Frag needed a
 
 ## 5. What to do next
 
-- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and objective 1 in the essential one. Keep your work.
+- **<!-- con-niveles The objectives of your version--><!-- sin-niveles -->All four objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete.<!-- con-niveles  That is all four in the full version, and objective 1 in the essential one.--> Keep your work.
 - **One of them “not yet”:** fix that part and compare it again. If you had to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** ask it for the path machine by machine and compare each row with the tables in the challenge.
 

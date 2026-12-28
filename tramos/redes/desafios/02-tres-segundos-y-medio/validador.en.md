@@ -1,9 +1,10 @@
 ---
-original: 1e5e0ab6c0d7
+original: be385a184964
 ---
 
 Act as the **validator** of a networking exercise. I am going to paste my work, in four parts, and you will tell me, objective by objective, whether it is achieved and which fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
 
+<!-- con-niveles
 ## Which version I did
 
 Version I did: ______ (write “essential” or “full” here)
@@ -13,6 +14,7 @@ If that line is blank, ask me which one I did and wait. If I did the full one, t
 - Objectives 1, 2 and 3: optional. They are the gaps, the delay and the report.
 - Objective 4: only the connections that pile up and the notice that is not received. The IPv6 attempt is optional.
 - What I will paste: only those two fixes from part 4.
+-->
 
 ## The case
 
