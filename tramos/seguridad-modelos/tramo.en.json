@@ -1,5 +1,5 @@
 {
-  "original": "3f5c571df7b2",
+  "original": "1c5f72d6e640",
   "titulo": "AI model security",
   "saber_antes": [
     "Explain that a model learns from the data it is trained on and that it answers by continuing a text, as in classes 14 and 15 of How AI models work. Memorising, generalising and measuring by groups are explained in this stage.",
@@ -28,9 +28,9 @@
     "Memorisation and data leakage",
     "File formats, provenance and integrity of weights",
     "Model card, decision and rollback",
-    "To go further: backdoors and adversarial examples",
-    "To go further: membership inference and model extraction",
-    "To go further: monitoring a model in use"
+    "Backdoors and adversarial examples",
+    "Membership inference and model extraction",
+    "Monitoring a model in use"
   ],
   "proyecto": "The security file of a toy model of your own, for a fictional organization and with invented data. Choose a small task, such as classifying messages or completing texts, and train it on your computer; you can start from a class program and give it your own task and data. It can be done in full with classes 1 to 8. Include: 1) the threat model, with at least five threats, what the attacker controls in each one, and two ruled out with a reason; 2) where each piece of data comes from and what you reviewed before training; 3) two tests from different families on your model, for example poisoned data and memorised data, with the rate or the position measured, how many cases you used and, if it is a rate over cases that were not chosen on purpose, its margin; if the cases have groups, also the results by group; 4) one defense, such as a filter or the review of the data, measured with attacks you write yourself knowing how it works and with ordinary cases; 5) the weights in a format that does not run code, with a manifest that detects a change and a program that rejects a changed weight; 6) the model card, with the decision, what you did not test and which signal would make you roll back. The program has to reproduce the numbers in the card. Optional parts, if you did classes 9 to 13: look for a backdoor, test chosen changes to the input, measure membership or extraction, or watch several weeks of use. All the tests are on your model and on your computer, never on someone else’s service. Keep the programs, the invented data, the results and the card in a Git repository on your computer; publishing it is optional. Do not include real data or keys. If you got help, state what you asked for, what you discarded and why, and how you checked what you accepted. You validate it yourself, with the checklist below.",
   "evaluacion_sin_ia": "Without help and offline, in two parts. On paper, the “Practice cases” on the assessment page: compute a rate with its margin and check whether the average hides a group that fails, review the training data, decide whether a file can be opened and whether it is the published one, explain why a defense that withstood a known attack can fail against another and why a filter does not eliminate prompt injection, decide whether the model is used and with which limits, and answer questions from two earlier stages. You mark yourself with the “Checklist for your answer”, and on another day you solve the variant. On your computer, once, with the programs from class 8: review a toy model with several faults that the script picks at random. Before each test you write down what you expect to see and which result would change your decision; then you compute the rate and its margin, check whether there is a group that fails, decide about the file and say what remains unknown. You mark yourself: you compare each prediction with what you observed, and your list of faults with the one the script keeps apart and shows at the end. For each claim you cite the test that supports it; if there is none, you change it to “I do not know”.",
