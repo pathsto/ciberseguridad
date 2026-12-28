@@ -1,5 +1,5 @@
 {
-  "original": "79bc3cfeda11",
+  "original": "9f47d9f7e53b",
   "preguntas": {
     "vf-cia-01": {
       "enunciado": "In a workshop, the electronic sign that shows prices went dark. There is a sheet with the approved prices. The main asset at stake is the sign.",
@@ -226,6 +226,15 @@
       ],
       "explicacion": "The door is the vulnerability: a weakness that makes the damage easier. The threat is that someone gets in without permission and takes papers. Class 1."
     },
+    "vf-rie-10": {
+      "enunciado": "A plant nursery writes down its takings in a notebook that stays on the counter, within anyone's reach. When separating asset, threat, vulnerability and control, “someone tears out a page to cover up a shortfall” goes down as a threat, even though it has not happened yet.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "A threat is something that could cause harm: it does not need to have happened already. The asset is the record of the takings, and leaving the notebook within anyone's reach is the vulnerability. Class 1."
+    },
     "vf-ley-01": {
       "enunciado": "In Article 153 bis, “without due authorization or exceeding the authorization held” (“sin la debida autorización o excediendo la que posea”) describes two different situations, and having some permission does not settle the second one.",
       "opciones": [
@@ -369,6 +378,15 @@
         "I don't know"
       ],
       "explicacion": "It is a loop with no way out: each one needs the one that is locked. You need a route that does not depend on either of them. Class 1."
+    },
+    "vf-aut-10": {
+      "enunciado": "A choir's website account can only be recovered with a link sent to the email. The email can be recovered with a code shown in the website account, or else with a key written on paper that the treasurer's office keeps. With both accounts locked and that key at hand, it is possible to get back into both.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The email has a route that does not go through either of the two accounts: the key on paper. With it you recover the email first, and that is where the link to recover the website arrives. Class 1."
     },
     "vf-red-01": {
       "enunciado": "In a well-configured TLS 1.3 session, with the server's identity verified, someone who only watches the path does not get the text of the application data.",
