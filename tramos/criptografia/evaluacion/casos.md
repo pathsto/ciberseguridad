@@ -19,7 +19,7 @@ Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de l
 
 Si un criterio queda en «todavía no», la lista dice qué repasar y cómo seguir. El [examinador](examinador.md) es opcional: un texto para pegar en tu propio asistente, que te toma un oral de práctica con casos nuevos y no decide si aprobaste.
 
-Cada caso trae seis preguntas, una por criterio de la lista. Las tres primeras son sobre el programa.
+Cada caso trae seis preguntas, una por criterio de la lista. Las tres primeras son sobre el programa. En el caso A, lo que empieza con «Para profundizar» es optativo y no frena ninguna casilla.
 
 **Para preparar un caso.** Creá una carpeta y guardá ahí los dos archivos que trae, con el nombre que figura arriba de cada uno. Corré `python3 pruebas.py`; en Windows, o con el entorno activado, `python pruebas.py`. Todas las líneas tienen que decir `bien`: son las pruebas que ya pasan. Las tuyas van al final de ese archivo. `probar` recibe un nombre, lo que esperás y lo que dio.
 
