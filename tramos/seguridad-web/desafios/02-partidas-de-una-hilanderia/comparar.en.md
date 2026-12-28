@@ -129,7 +129,7 @@ With the program you received, all four fail. With the corrected one they pass.
 
 **Objective 3 is “achieved”** if your tests fail with the program you received because of the fault they look for, pass with yours and notice the seven in the table. Each test does not need to check everything: what counts is what they notice together.
 
-## 4. The page<!-- con-niveles  (to go deeper)-->
+## 4. The page<!-- con-niveles  (for going deeper)-->
 
 The tab title and the `<h1>` are fine. The four places are these:
 
@@ -192,7 +192,7 @@ Keeping `javascript:` on a list of forbidden ones is not enough: `data:` is left
 
 **Objective 4 is “achieved”** if these four tests pass with your program and if you have a test of your own for each place that fails with the program you received. At least one checks that a correct text, with `&` or `<`, is seen as it was written.
 
-## 5. The second layer<!-- con-niveles  (to go deeper)-->
+## 5. The second layer<!-- con-niveles  (for going deeper)-->
 
 The policy you received does not block for three reasons, and a fourth one breaks it:
 

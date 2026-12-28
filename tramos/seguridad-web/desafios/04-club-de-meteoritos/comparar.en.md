@@ -151,7 +151,7 @@ Whether it exists, whether it is the one you were looking for, who maintains it 
 
 **Objective 2 is “achieved”** if you deal with B first, because of the version and because it is reached with other people’s data; if you leave A written down, with what would make you look at it again, and say that C does not affect the club; if your file has those four lines, with the hashes from the sheet; if you reject pip’s line because it comes from the mirror; if you say that pip will stop and that the new hash is not copied; if you ask for a new environment and a test that fails before and passes after; and if the four questions are there and you do not install `fecha-corta`.
 
-## 3. The photos<!-- con-niveles  (to go deeper)-->
+## 3. The photos<!-- con-niveles  (for going deeper)-->
 
 ```python
 FOTOS = {".png": (b"\x89PNG\r\n\x1a\n", "image/png"), ".jpg": (b"\xff\xd8\xff", "image/jpeg")}
@@ -227,7 +227,7 @@ A correct signature does not say that the photo is healthy: advisory B is about 
 
 **Objective 3 is “achieved”** if these three tests pass with your program and if yours notice the faults in the table.
 
-## 4. The addresses<!-- con-niveles  (to go deeper)-->
+## 4. The addresses<!-- con-niveles  (for going deeper)-->
 
 ```python
 def es_publica(texto):
@@ -311,7 +311,7 @@ The program you received looked at the first address only, asked for the name ag
 
 **Objective 4 is “achieved”** if these four tests pass with your program and if yours notice the six faults in the table.
 
-## 5. The failures<!-- con-niveles  (to go deeper)-->
+## 5. The failures<!-- con-niveles  (for going deeper)-->
 
 ```python
     def pedir(self, quien, metodo, camino, **datos):

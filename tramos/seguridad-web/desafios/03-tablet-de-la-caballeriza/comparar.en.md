@@ -161,7 +161,7 @@ To notice that the 6-hour limit is missing, adding nine hours at once is not eno
 
 **Objective 3 is “achieved”** if your tests fail with the program you received because of the fault they look for, pass with yours and notice the nine in the table. Each test does not need to check everything: what counts is what they notice together.
 
-## 4. Signing in and recovering<!-- con-niveles  (to go deeper)-->
+## 4. Signing in and recovering<!-- con-niveles  (for going deeper)-->
 
 ```python
 def espera(fallas):
@@ -306,7 +306,7 @@ This limit looks at one email at a time. It does not stop someone who tries a si
 
 **Objective 4 is “achieved”** if these tests pass with your program and if yours notice the eight faults in the table.
 
-## 5. The request nobody meant to make<!-- con-niveles  (to go deeper)-->
+## 5. The request nobody meant to make<!-- con-niveles  (for going deeper)-->
 
 One function compares, and `pedir` calls it before reaching any route:
 

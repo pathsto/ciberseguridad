@@ -153,7 +153,7 @@ If your test for `/buscar` uses a text from the play’s title, such as `jardín
 
 **Objective 3 is “achieved”** if your tests fail with the program you received because of the fault they look for, pass with yours and notice the six faults in the table. The one for `/medidas` has to look at the database after the `404`: otherwise a program that says no and saves anyway would pass. Each test does not need to check everything: what counts is what they notice together.
 
-## 4. The routes and the requirements<!-- con-niveles  (to go deeper)-->
+## 4. The routes and the requirements<!-- con-niveles  (for going deeper)-->
 
 The list comes from `RUTAS`, or from reading each `@ruta`: there are ten. Three are missing from the note:
 
@@ -176,7 +176,7 @@ One possible requirement for each rule:
 
 **Objective 4 is “achieved”** if you named the three routes with their rule and if each of your six requirements says who, what they cannot do and something that is seen. “The application must be secure” or “permissions are controlled” cannot be tested.
 
-## 5. The new request<!-- con-niveles  (to go deeper)-->
+## 5. The new request<!-- con-niveles  (for going deeper)-->
 
 ```python
 @ruta("POST", "/pedido")
@@ -236,7 +236,7 @@ With the program you received, the first two and the last one give `ERROR` and n
 
 **Part 5 is ready** if these four tests pass with your program and if yours try at least one value too high and one too low for the days, a garment that does not exist, an empty title, the deposit sent from outside and a correct request with the apostrophe. They have to check that what was refused was not saved.
 
-## 6. The roles<!-- con-niveles  (to go deeper)-->
+## 6. The roles<!-- con-niveles  (for going deeper)-->
 
 A table with the rules, and the question in `pedir`, before reaching each function. The `set()` is what closes a route nobody wrote down:
 
