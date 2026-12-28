@@ -174,7 +174,7 @@ Entregá:
 - qué haría que tires tu explicación a la basura;
 - qué no podés saber con estas tablas.
 
-Recién entonces compará con `python3 rutas.py recorrer redes/vivero.txt mostrador camara`. Hacé tus cambios en una copia, de a uno, y volvé a recorrer después de cada uno. Si después de un cambio sigue sin llegar, mirá en qué viaje se corta ahora antes de deshacerlo.
+Recién entonces compará con `python3 rutas.py recorrer redes/vivero.txt mostrador camara`. Hacé tus cambios en una copia, de a uno, y volvé a recorrer después de cada uno. Si después de un cambio sigue sin llegar, mirá en qué viaje se corta ahora antes de deshacerlo. Si cambiás dos cosas juntas y anda, no sabés cuál hacía falta.
 
 **Para retomar:** guardá tu dictamen antes de abrir la solución.
 

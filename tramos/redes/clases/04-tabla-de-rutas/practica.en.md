@@ -1,5 +1,5 @@
 ---
-original: 92dcbf58827a
+original: d87fb4b6fbcc
 ---
 # Predict the way there and the way back
 
@@ -177,7 +177,7 @@ Hand in:
 - what would make you throw your explanation away;
 - what you can’t know from these tables.
 
-Only then compare with `python3 rutas.py recorrer redes/vivero.txt mostrador camara` (`mostrador` is the counter and `camara`, the camera). Make your changes in a copy, one at a time, and trace again after each one. If it still doesn’t arrive after a change, look at which trip breaks now before undoing it.
+Only then compare with `python3 rutas.py recorrer redes/vivero.txt mostrador camara` (`mostrador` is the counter and `camara`, the camera). Make your changes in a copy, one at a time, and trace again after each one. If it still doesn’t arrive after a change, look at which trip breaks now before undoing it. If you change two things together and it works, you don’t know which one was needed.
 
 **To pick up later:** save your verdict before opening the solution.
 

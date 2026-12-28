@@ -192,12 +192,12 @@
       "criterios": [
         { "prefijo": "vf-tra", "nombre": "Bytes, cabeceras y prefijos", "clases": [1, 2] },
         { "prefijo": "vf-loc", "nombre": "Red local y rutas", "clases": [3, 4] },
-        { "prefijo": "vf-icm", "nombre": "ICMP, MTU e IPv6", "clases": [4, 5, 6, 14] },
+        { "prefijo": "vf-icm", "nombre": "ICMP, MTU e IPv6", "clases": [1, 4, 5, 6, 11, 14] },
         { "prefijo": "vf-tcp", "nombre": "Puertos, UDP y conexiones TCP", "clases": [7, 8] },
-        { "prefijo": "vf-con", "nombre": "Pérdidas, ritmo y HTTP", "clases": [9, 12] },
+        { "prefijo": "vf-con", "nombre": "Pérdidas, ritmo y HTTP", "clases": [8, 9, 12] },
         { "prefijo": "vf-nom", "nombre": "DHCP y DNS", "clases": [10, 11] },
         { "prefijo": "vf-fil", "nombre": "TLS, NAT y filtrado", "clases": [13, 14] },
-        { "prefijo": "vf-dia", "nombre": "Comprobar una red y diagnosticar", "clases": [15, 16] }
+        { "prefijo": "vf-dia", "nombre": "Comprobar una red y diagnosticar", "clases": [4, 13, 14, 15, 16] }
       ]
     }
   }

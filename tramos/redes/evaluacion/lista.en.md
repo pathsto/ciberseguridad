@@ -1,5 +1,5 @@
 ---
-original: e3f19b6c9574
+original: 56ffc3f59f1b
 ---
 
 # Checklist for Data networks
@@ -102,12 +102,12 @@ Outstanding:
 
 | Criterion | Classes of the stage |
 |---|---|
-| 1. Follow the planned path | 2, prefixes; 3, who the frame is handed to; 4, the route there and the route back; 14, which rule decides |
-| 2. Read the evidence | 7 and 8, ports, SYN and RST; 9, repeats and waits; 16, who sent an RST |
-| 3. Locate where it breaks | 15, the router's two interfaces; 16, repairing one at a time |
-| 4. Separate two causes | 5, 6 and 11, faults that look alike; 16, which test separates them |
-| 5. Predict and check a change | 10 and 11, when each machine finds out; 16, the log |
-| 6. Let through only what was planned | 14, rules and state; 15, the table and the rows that have to fail |
+| 1. Follow the planned path | 2, prefixes; 4, the route there and the route back; 14, which rule decides. To go deeper: 3, who the frame is handed to |
+| 2. Read the evidence | 7 and 8, ports, SYN and RST. To go deeper: 9, repeats and waits; 16, who sent an RST |
+| 3. Locate where it breaks | 4, whether the way there or the way back breaks; 8, what `ss` shows at each end. To go deeper: 15, the router's two interfaces; 16, repairing one at a time |
+| 4. Separate two causes | 4, what a silence says; 8, accepted, refused or no answer; 11, faults that look alike. To go deeper: 5 and 6, more faults that look alike; 16, which test separates them |
+| 5. Predict and check a change | 4, predicting the way there and the way back; 11, when each machine finds out. To go deeper: 10, when each machine's settings change; 16, the log |
+| 6. Let through only what was planned | 14, rules and state. To go deeper: 15, the table and the rows that have to fail |
 
 The cases do not ask you to locate bytes in a frame, work out an MTU or the speed of a connection, or read an HTTP response. The true or false test looks at those, with its minimum per criterion.
 

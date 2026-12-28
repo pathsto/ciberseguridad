@@ -1,5 +1,5 @@
 {
-  "original": "e87e0d4a8bda",
+  "original": "ebda7f04dd25",
   "preguntas": {
     "vf-tra-01": {
       "enunciado": "The total length of an IPv4 packet says 640. With 20 bytes of IP header and 32 of TCP, the data is 574 bytes, because the 14 of Ethernet are subtracted too.",
@@ -89,7 +89,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It is the other way round: the frame goes to the physical address of the router, which is the next step, and the packet carries the IP of the server, the final destination. Class 3."
+      "explicacion": "False. It is the other way round: the frame goes to the physical address of the router, which is the next step, and the packet carries the IP of the server, the final destination. Class 4."
     },
     "vf-loc-03": {
       "enunciado": "To choose which port to send a frame out of, an ordinary switch looks up the packet's destination IP in a table that links each IP to a port.",
@@ -188,7 +188,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. Those notices tell the sender what size fits. Without them it does not find out, keeps sending large packets and they get lost with no explanation. Class 5."
+      "explicacion": "False. Those notices tell the sender what size fits. Without them it does not find out, keeps sending large packets and they get lost with no explanation. Class 14."
     },
     "vf-icm-04": {
       "enunciado": "A link on the path accepts packets of 1330 bytes. With 20 of IPv4 header and 20 of TCP, each segment can carry up to 1290 bytes of data.",
@@ -197,7 +197,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. The MTU counts the whole IP packet: 1330 − 20 − 20 = 1290. The Ethernet header is not part of that calculation. Class 5."
+      "explicacion": "True. The MTU counts the whole IP packet: 1330 − 20 − 20 = 1290. The Ethernet header is not part of that calculation. Class 1."
     },
     "vf-icm-05": {
       "enunciado": "Two different networks can each have a router with the address `fe80::1`. When you use that address you have to say which interface to go out of.",
@@ -233,7 +233,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. The A record gives an IPv4 address, and that machine has no way to use it. It would need the name to have an AAAA and the server to answer over IPv6. Class 6."
+      "explicacion": "False. The A record gives an IPv4 address, and that machine has no way to use it. It would need the name to have an AAAA and the server to answer over IPv6. Class 11."
     },
     "vf-icm-09": {
       "enunciado": "A Linux router forwards IPv4 packets between two networks well. That tells you that it also forwards IPv6 ones.",
@@ -270,6 +270,33 @@
         "I don't know"
       ],
       "explicacion": "True. The report isn't part of the connection, but it names it. That is why `established` has to be allowed and `related` too. Class 14."
+    },
+    "vf-icm-13": {
+      "enunciado": "A router forwards IPv4 packets between two networks correctly. That does not show that it also forwards IPv6 packets.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. On Linux, each version has its own routing table and its own forwarding setting. You have to check both. Class 4."
+    },
+    "vf-icm-14": {
+      "enunciado": "An IPv4 packet says its total length is 60 bytes. With 20 bytes of IP header and 8 of UDP, it carries 60 bytes of data.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The total length counts the whole packet, IP header included: 60 − 20 − 8 = 32. Class 1."
+    },
+    "vf-icm-15": {
+      "enunciado": "A name has a single record, of type A. Anyone asking for that name's IPv6 address will find it in that record.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The A record holds an IPv4 address. The IPv6 one goes in another record, of type AAAA, and this name does not have it. Class 11."
     },
     "vf-tcp-01": {
       "enunciado": "A client opens two TCP connections to port 443 on the same server. The source port tells them apart, because it is different in each one.",
@@ -377,7 +404,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. TCP repeats what was not acknowledged in time. It may have arrived and the acknowledgement been lost, or taken longer than the wait. Class 9."
+      "explicacion": "False. TCP repeats what was not acknowledged in time. It may have arrived and the acknowledgement been lost, or taken longer than the wait. Class 8."
     },
     "vf-con-05": {
       "enunciado": "A client receives a `503`. That code says that the TCP connection with the machine that answers could not be opened.",
@@ -433,6 +460,15 @@
       ],
       "explicacion": "False. A request with neither of them has no body: it ends at the blank line. Ending with the close is only for some responses. Class 12."
     },
+    "vf-con-11": {
+      "enunciado": "In a capture, one side sends `ack 2001`. That means the last byte it received is 2001.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The number is the next byte it expects. It has everything up to 2000. Class 8."
+    },
     "vf-nom-01": {
       "enunciado": "A machine received its address an hour ago, with an eight-hour lease. The DHCP server is switched off. The machine can keep using that address until the lease expires.",
       "opciones": [
@@ -467,7 +503,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. To reach an IP, the address, the prefix and the router are enough. DNS is needed to go from a name to an address. Class 10."
+      "explicacion": "False. To reach an IP, the address, the prefix and the router are enough. DNS is needed to go from a name to an address. Class 11."
     },
     "vf-nom-05": {
       "enunciado": "An A record with TTL 3600 changes at 10:00. A server that stored it at 9:50 can keep giving the old value until 10:50.",
@@ -602,7 +638,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. It would also fail if `archivo` were switched off or nobody were listening. If it works without the rules, the difference is the filter. You do this on a network of your own. Class 15."
+      "explicacion": "True. It would also fail if `archivo` were switched off or nobody were listening. If it works without the rules, the difference is the filter. You do this on a network of your own. Class 14."
     },
     "vf-dia-02": {
       "enunciado": "The service on `archivo` opens from the router itself. That checks the row that allows the same request from the `patio` network.",
@@ -611,7 +647,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. What the router creates does not come in through `patio` or go through the `forward` chain. Each row is tested from the network it names. Class 15."
+      "explicacion": "False. What the router creates does not come in through `patio` or go through the `forward` chain. Each row is tested from the network it names. Class 14."
     },
     "vf-dia-03": {
       "enunciado": "A packet comes in through one interface of the router and does not appear on the way out. That places the break at the router, and does not say whether a rule or a route caused it.",
@@ -620,7 +656,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. Both give the same observation. To separate them you have to look at the routing table and the rules, or repeat without the filter. Class 15."
+      "explicacion": "True. Both give the same observation. To separate them you have to look at the routing table and the rules, or repeat without the filter. Class 4."
     },
     "vf-dia-04": {
       "enunciado": "The rules on a router are in a table of the `ip` family, with a `drop` policy. They also discard what is not planned over IPv6.",
@@ -629,7 +665,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. An `ip` table sees only IPv4. What crosses over IPv6 does not go through those rules. The `inet` family is there for both versions, and you have to test over both. Class 15."
+      "explicacion": "False. An `ip` table sees only IPv4. What crosses over IPv6 does not go through those rules. The `inet` family is there for both versions, and you have to test over both. Class 14."
     },
     "vf-dia-05": {
       "enunciado": "A route, a DNS record and a rule are changed together, and the page opens. That result shows that all three things were wrong.",
@@ -638,7 +674,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. One may have been enough. With all three changes at once you do not know which one repaired it, or whether any of them left something open that should not be. Class 16."
+      "explicacion": "False. One may have been enough. With all three changes at once you do not know which one repaired it, or whether any of them left something open that should not be. Class 4."
     },
     "vf-dia-06": {
       "enunciado": "A fault is repaired and the error message is still the same. That proves that the repair was wrong, and it has to be undone.",
@@ -647,7 +683,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. There may be another fault that gives the same message. Before undoing it, you have to look at whether the request now gets further. Class 16."
+      "explicacion": "False. There may be another fault that gives the same message. Before undoing it, you have to look at whether the request now gets further. Class 4."
     },
     "vf-dia-07": {
       "enunciado": "After a change, the error goes from “no answer” to “certificate rejected”. That proves that a connection was now opened with someone who answers.",
@@ -656,7 +692,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. To receive a certificate there had to be a connection: the request gets further. The fault you see now was hidden by the previous one. Class 16."
+      "explicacion": "True. To receive a certificate there had to be a connection: the request gets further. The fault you see now was hidden by the previous one. Class 13."
     },
     "vf-dia-08": {
       "enunciado": "There are two possible causes and a test that gives the same with either of them. Doing it does not help you choose, even if it goes well.",
@@ -665,7 +701,16 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. A test separates causes if its result changes depending on which one it is. It helps to write down beforehand what it would give with each. Class 16."
+      "explicacion": "True. A test separates causes if its result changes depending on which one it is. It helps to write down beforehand what it would give with each. Class 4."
+    },
+    "vf-dia-09": {
+      "enunciado": "The browser rejects a site's certificate because it has expired. To fix it, it makes sense to start with the routing table and the filter.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. For the certificate to arrive, the TCP connection had to open: packets go out and come back. What you have to look at is the certificate. Class 13."
     }
   }
 }
