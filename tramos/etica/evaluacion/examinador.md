@@ -74,7 +74,7 @@ Escribila con esta forma:
    - Ver a quién afecta: clase 7 (una fila por grupo). Para profundizar: 1 (personas afectadas) y 4 (consentir).
    - Comparar opciones: clases 7 (partes 2 y 4 de la práctica) y 9 (lectura 2). Para profundizar: 2 (quién gana y quién paga), 6 (errores por grupo) y 8 (qué cambia en un trabajo).
    - Decidir y sostener la decisión: clase 7 (vigilar para proteger). Para profundizar: 3 (dos buenas razones).
-   - Poner límites que funcionen: clase 9 (aprobar no es decidir). Para profundizar: 5 (el dato que sobra) y 12 (quién puede dar un permiso).
+   - Poner límites que funcionen: clases 7 (lectura 2, el dato que sobra) y 9 (aprobar no es decidir). Para profundizar: 5 (el dato que sobra) y 12 (quién puede dar un permiso).
    - Decir quién responde: clases 7 (el aviso) y 9 (las cuatro preguntas). Para profundizar: 10 (explicar y reclamar) y 11 (quién responde).
    - Cambiar con los hechos, y saber negarse: clases 7 y 9 (la nota y el no). Para profundizar: 13 (avisar de una falla) y 14 (decir que no).
 4. **Tus dudas:** dónde no estás seguro de tu evaluación y qué errores tuyos son posibles (por ejemplo, si una línea de la ficha que inventaste se podía leer de dos maneras).

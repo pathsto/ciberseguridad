@@ -1,5 +1,5 @@
 ---
-original: 967f89632f76
+original: ff1b6392b951
 ---
 
 # Checklist for Ethics, society and work
@@ -110,7 +110,7 @@ Outstanding:
 | 1. See who is affected | 7, one row per group, in part 2 of the practice. To go deeper: 1, who is left off the list; 4, who was able to say no |
 | 2. Compare options | 7, parts 2 and 4 of the practice; 9, reading 2. To go deeper: 2, one row per group; 6, which total each proportion is out of; 8, what is done with the hours |
 | 3. Decide and support the decision | 7, when a reason is enough. To go deeper: 3, the best version of the other position |
-| 4. Set limits that work | 9, information, time and power. To go deeper: 5, the data that is not needed; 12, who can give a permission |
+| 4. Set limits that work | 7, reading 2, the data that is not needed; 9, information, time and power. To go deeper: 5, the data that is not needed; 12, who can give a permission |
 | 5. Say who answers for it | 7, the notice to the person who was flagged; 9, the four questions. To go deeper: 10, the notice; 11, the four questions |
 | 6. Change with the facts, and know when to refuse | 7, a reason expires; 9, the note and the no. To go deeper: 13, reporting a flaw; 14, the least drastic response that is enough |
 
