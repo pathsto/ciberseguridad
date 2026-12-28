@@ -1,8 +1,8 @@
 ---
-original: 70c22b7c8cb7
+original: 12069ee1e9ee
 ---
 
-It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you. In the short version, parts 1, 2 and 3 count.
+It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.<!-- con-niveles  In the short version, parts 1, 2 and 3 count.-->
 
 The code is the same as in the Spanish version. The table with what each name means is in the assignment.
 
@@ -161,7 +161,7 @@ To notice that the 6-hour limit is missing, adding nine hours at once is not eno
 
 **Objective 3 is “achieved”** if your tests fail with the program you received because of the fault they look for, pass with yours and notice the nine in the table. Each test does not need to check everything: what counts is what they notice together.
 
-## 4. Signing in and recovering (to go deeper)
+## 4. Signing in and recovering<!-- con-niveles  (to go deeper)-->
 
 ```python
 def espera(fallas):
@@ -306,7 +306,7 @@ This limit looks at one email at a time. It does not stop someone who tries a si
 
 **Objective 4 is “achieved”** if these tests pass with your program and if yours notice the eight faults in the table.
 
-## 5. The request nobody meant to make (to go deeper)
+## 5. The request nobody meant to make<!-- con-niveles  (to go deeper)-->
 
 One function compares, and `pedir` calls it before reaching any route:
 
@@ -384,7 +384,7 @@ def sale_de_aca(cabeceras):
 
 ## 6. How to go on
 
-- **All the objectives of your version “achieved”:** the challenge is complete. Keep your work.
+- **<!-- con-niveles All the objectives of your version--><!-- sin-niveles -->All five objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete. Keep your work.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you needed to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** write its case as a test and run it with both programs. What it gives is what counts.
 

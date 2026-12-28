@@ -1,6 +1,8 @@
 La ropería de un teatro presta vestuario y guarda medidas del cuerpo de quienes actúan. Cada compañía tiene que ver lo suyo, y hoy ve de más. Buscás todos los caminos, los cerrás donde nacen y dejás pruebas que avisen si alguno se vuelve a abrir.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** Hacé las partes 1, 2 y 3, que usan la clase 3. Las partes 4, 5 y 6 usan las clases 1, 2 y 4, para profundizar: podés saltearlas. La corta lleva unos 80 minutos.
+-->
 
 - **Ayuda permitida: documentación.** Valen las clases 1 a 4 y la documentación de Python, de [sqlite3](https://docs.python.org/es/3/library/sqlite3.html) y de [unittest](https://docs.python.org/es/3/library/unittest.html). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con Python 3.9 o posterior. No hay que instalar nada más.
@@ -64,20 +66,20 @@ Los datos van como texto, igual que los de un formulario: `roperia.pedir(con, 1,
 - Comprobá también lo que tiene que seguir andando: que cada compañía llega a lo suyo y que el personal llega a todo. Si no, pasaría un programa que rechaza siempre.
 - Cuando el pedido cambia algo, mirá la base además de la respuesta. Para eso está `self.prestamo(número)`.
 
-**4. Las rutas y los requisitos (para profundizar).** Quien hizo la aplicación dejó esta nota:
+**4. Las rutas y los requisitos<!-- con-niveles  (para profundizar)-->.** Quien hizo la aplicación dejó esta nota:
 
 > Rutas: `/prestamos`, `/prestamo`, `/buscar`, `/resumen`, `/medidas`, `/pedido` y `/mi-cuenta`.
 
 - Sacá la lista del programa y anotá qué rutas faltan en la nota. Para cada una, decí qué regla o qué reglas la alcanzan.
 - Escribí un requisito para cada una de las reglas 1, 3, 4, 5, 6 y 7, con la forma de la clase 1: «[quién] no puede [hacer qué], y se nota porque [qué se ve]». Alcanza con un caso de cada regla.
 
-**5. El pedido nuevo (para profundizar).** Mirá `/pedido`. Corregilo para que cumpla los datos de la regla 4: qué obra, qué prenda, cuántos días y qué seña. Escribí las pruebas, con lo que se rechaza y lo que tiene que entrar. Un título como «¿Y si O'Hara vuelve? 🎭» es correcto. Si el pedido trae una seña, podés rechazarlo o no hacerle caso: lo que importa es que no se guarde.
+**5. El pedido nuevo<!-- con-niveles  (para profundizar)-->.** Mirá `/pedido`. Corregilo para que cumpla los datos de la regla 4: qué obra, qué prenda, cuántos días y qué seña. Escribí las pruebas, con lo que se rechaza y lo que tiene que entrar. Un título como «¿Y si O'Hara vuelve? 🎭» es correcto. Si el pedido trae una seña, podés rechazarlo o no hacerle caso: lo que importa es que no se guarde.
 
-**6. Los roles (para profundizar).** Hacé cumplir las reglas 3 a 7 en un solo lugar, antes de llegar a la función de cada ruta. La regla 6 necesita además cuidar qué campos se guardan: si llega uno que no va, podés rechazar el pedido o no hacerle caso. Un número que no existe contesta `404` también en `/devolucion`. Escribí las pruebas, con lo que cada rol puede y lo que no, y una para la regla 7.
+**6. Los roles<!-- con-niveles  (para profundizar)-->.** Hacé cumplir las reglas 3 a 7 en un solo lugar, antes de llegar a la función de cada ruta. La regla 6 necesita además cuidar qué campos se guardan: si llega uno que no va, podés rechazar el pedido o no hacerle caso. Un número que no existe contesta `404` también en `/devolucion`. Escribí las pruebas, con lo que cada rol puede y lo que no, y una para la regla 7.
 
 ## Qué entregás
 
-Un solo texto con las seis partes, o las tres primeras en la versión corta: los caminos, `roperia.py` corregido, tus pruebas con lo que dieron en cada carpeta, y lo de las partes 4 a 6. El programa y las pruebas van una sola vez, con todo adentro.
+Un solo texto con las seis partes<!-- con-niveles , o las tres primeras en la versión corta-->: los caminos, `roperia.py` corregido, tus pruebas con lo que dieron en cada carpeta, y lo de las partes 4 a 6. El programa y las pruebas van una sola vez, con todo adentro.
 
 ## Comprobá tu trabajo
 
@@ -92,15 +94,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Un requisito:** fijate si podrías escribir la prueba con lo que dice.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno. En la versión corta cuentan los tres primeros. Lo decidís vos.
+Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno.<!-- con-niveles  En la versión corta cuentan los tres primeros.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las seis partes, o las tres primeras si hiciste la esencial, en un solo mensaje.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las seis partes<!-- con-niveles , o las tres primeras si hiciste la esencial,--> en un solo mensaje.
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede decir que ejecutó algo sin haberlo hecho, o dar por logrado algo que no lo está. No le creas sin mirar:
 

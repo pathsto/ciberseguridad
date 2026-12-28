@@ -1,10 +1,12 @@
 ---
-original: df6942c4f7e3
+original: 8b0da0dd56f7
 ---
 
 A spinning mill receives texts from outside workshops and uses them to search, print labels and build pages. In some places, the text ends up in charge. You find them, keep the data apart from the command and leave tests that warn you if they get mixed again.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Do parts 1, 2 and 3, which use class 5. Parts 4 and 5 use classes 6 and 7, to go deeper: you can skip them. The short one takes about 80 minutes.
+-->
 
 - **Help allowed: documentation.** Classes 5 to 7 and Python’s documentation, for [sqlite3](https://docs.python.org/3/library/sqlite3.html), [subprocess](https://docs.python.org/3/library/subprocess.html) and [argparse](https://docs.python.org/3/library/argparse.html), are fine. The assistant is optional and only comes in once you have finished.
 - **Where it is done.** On your computer, with Python 3.9 or later. There is nothing else to install.
@@ -78,9 +80,9 @@ In one of the places, the data can take control in **two different ways**. Look 
 - Each fault has to be noticed by a test that **fails with the program you received and passes with yours**. Use the same `pruebas.py` in both folders and write down what each one gave.
 - Check as well that correct texts keep working: at least an apostrophe in a search, both orders, a saved filter and a name that starts with a hyphen. Otherwise a program that refuses anything unusual would pass.
 
-**4. The page (to go deeper).** `GET /partida` builds a page with the dyer’s texts. In some places they are escaped correctly; in **four** the escaping is missing or not enough. Find them, correct them according to the place and write a test for each one. `Lector`, which is already in `pruebas.py`, reads the page like a browser: it gives you the tags with their attributes, the texts and the data the script receives.
+**4. The page<!-- con-niveles  (to go deeper)-->.** `GET /partida` builds a page with the dyer’s texts. In some places they are escaped correctly; in **four** the escaping is missing or not enough. Find them, correct them according to the place and write a test for each one. `Lector`, which is already in `pruebas.py`, reads the page like a browser: it gives you the tags with their attributes, the texts and the data the script receives.
 
-**5. The second layer (to go deeper).** There is a content policy, and today it blocks nothing.
+**5. The second layer<!-- con-niveles  (to go deeper)-->.** There is a content policy, and today it blocks nothing.
 
 - Make **every** response carry, the `404` and `500` ones too: `Content-Security-Policy` with `script-src` and a new nonce per response, `object-src 'none'` and `base-uri 'none'`; and `X-Content-Type-Options: nosniff`. On a response with no scripts, `script-src 'none'` is valid too.
 - The “Avisar” (Notify) button has to keep working with the policy in place.
@@ -89,7 +91,7 @@ In one of the places, the data can take control in **two different ways**. Look 
 
 ## What you submit
 
-A single text with the five parts, or the first three in the short version: the places, `hilanderia.py` corrected, your tests with what they gave in each folder, and what parts 4 and 5 ask for. The program and the tests go in only once, with everything inside.
+A single text with the five parts<!-- con-niveles , or the first three in the short version-->: the places, `hilanderia.py` corrected, your tests with what they gave in each folder, and what parts 4 and 5 ask for. The program and the tests go in only once, with everything inside.
 
 ## Check your work
 
@@ -104,15 +106,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **The page:** look at it as text, or save it to a file and open it in the browser.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all five objectives are “achieved”** and you have checked one case of each. In the short version the first three count. You decide.
+It is complete when **all five objectives are “achieved”** and you have checked one case of each.<!-- con-niveles  In the short version the first three count.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the beginning of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all five parts, or the first three if you did the essential version, in a single message.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all five parts<!-- con-niveles , or the first three if you did the essential version,--> in a single message.
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can say it ran something when it did not, or call something achieved when it is not. Do not believe it without looking:
 

@@ -1,8 +1,8 @@
 ---
-original: 9891e976f514
+original: 293671139abb
 ---
 
-It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you. In the short version, parts 1, 2 and 3 count.
+It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.<!-- con-niveles  In the short version, parts 1, 2 and 3 count.-->
 
 The code is the same as in the Spanish version. The table with what each name means is in the assignment.
 
@@ -153,7 +153,7 @@ If your test for `/buscar` uses a text from the play’s title, such as `jardín
 
 **Objective 3 is “achieved”** if your tests fail with the program you received because of the fault they look for, pass with yours and notice the six faults in the table. The one for `/medidas` has to look at the database after the `404`: otherwise a program that says no and saves anyway would pass. Each test does not need to check everything: what counts is what they notice together.
 
-## 4. The routes and the requirements (to go deeper)
+## 4. The routes and the requirements<!-- con-niveles  (to go deeper)-->
 
 The list comes from `RUTAS`, or from reading each `@ruta`: there are ten. Three are missing from the note:
 
@@ -176,7 +176,7 @@ One possible requirement for each rule:
 
 **Objective 4 is “achieved”** if you named the three routes with their rule and if each of your six requirements says who, what they cannot do and something that is seen. “The application must be secure” or “permissions are controlled” cannot be tested.
 
-## 5. The new request (to go deeper)
+## 5. The new request<!-- con-niveles  (to go deeper)-->
 
 ```python
 @ruta("POST", "/pedido")
@@ -236,7 +236,7 @@ With the program you received, the first two and the last one give `ERROR` and n
 
 **Part 5 is ready** if these four tests pass with your program and if yours try at least one value too high and one too low for the days, a garment that does not exist, an empty title, the deposit sent from outside and a correct request with the apostrophe. They have to check that what was refused was not saved.
 
-## 6. The roles (to go deeper)
+## 6. The roles<!-- con-niveles  (to go deeper)-->
 
 A table with the rules, and the question in `pedir`, before reaching each function. The `set()` is what closes a route nobody wrote down:
 
@@ -335,7 +335,7 @@ The table in this test is written by reading the theatre’s rules. If it were c
 
 ## 7. How to go on
 
-- **All the objectives of your version “achieved”:** the challenge is complete. Keep your work.
+- **<!-- con-niveles All the objectives of your version--><!-- sin-niveles -->All five objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete. Keep your work.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you needed to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** write its case as a test and run it with both programs. What it gives is what counts.
 

@@ -1,4 +1,4 @@
-Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya antes de seguir. Si usás un asistente, también te sirve para revisar lo que te diga. En la versión corta cuentan las partes 1, 2 y 3.
+Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya antes de seguir. Si usás un asistente, también te sirve para revisar lo que te diga.<!-- con-niveles  En la versión corta cuentan las partes 1, 2 y 3.-->
 
 ## 1. Los lugares
 
@@ -123,7 +123,7 @@ Con el programa recibido fallan las cuatro. Con el corregido pasan.
 
 **El objetivo 3 queda en «logrado»** si tus pruebas fallan con el programa recibido por la falla que buscan, pasan con el tuyo y notan las siete de la tabla. No hace falta que cada prueba compruebe todo: cuenta lo que notan juntas.
 
-## 4. La página (para profundizar)
+## 4. La página<!-- con-niveles  (para profundizar)-->
 
 El título de la pestaña y el `<h1>` están bien. Los cuatro lugares son estos:
 
@@ -186,7 +186,7 @@ Sacar `javascript:` de una lista de prohibidos no alcanza: queda `data:`, y una 
 
 **El objetivo 4 queda en «logrado»** si estas cuatro pruebas pasan con tu programa y si tenés una prueba propia por lugar que falla con el programa recibido. Por lo menos una comprueba que un texto correcto, con `&` o `<`, se ve como se escribió.
 
-## 5. La segunda capa (para profundizar)
+## 5. La segunda capa<!-- con-niveles  (para profundizar)-->
 
 La política recibida no bloquea por tres motivos, y un cuarto la rompe:
 
@@ -272,7 +272,7 @@ Agregar `'unsafe-inline'` para que ande el botón no vale: con un nonce, los nav
 
 ## 6. Cómo seguir
 
-- **Todos los objetivos de tu versión en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
+- **<!-- con-niveles Todos los objetivos de tu versión--><!-- sin-niveles -->Los cinco objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que le toca. Si necesitaste copiar la solución, cerrala y volvé a escribirla otro día, sin mirar.
 - **Si un asistente te dijo otra cosa,** escribí su caso como prueba y correlo con los dos programas. Vale lo que da.
 

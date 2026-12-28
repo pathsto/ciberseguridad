@@ -1,8 +1,8 @@
 ---
-original: 58126edc681d
+original: 5e491d9c00c1
 ---
 
-It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you. In the short version, parts 1 and 2 count.
+It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.<!-- con-niveles  In the short version, parts 1 and 2 count.-->
 
 The code is the same as in the Spanish version. The table with what each name means is in the assignment.
 
@@ -51,7 +51,7 @@ def leer_clave(entorno):
         return 200, self.laboratorio.resultado(self.clave, datos["piedra"]), {"Content-Type": "text/plain"}
 ```
 
-The key was getting out in three more places: the log line in `analisis`, and the answer and the log line in `pedir` when the laboratory fails. That exception’s message brings the whole address, with the key in it. In the short version it is enough to take `{self.clave}` out of the first and `{error}` out of the other two. Part 5 changes them completely.
+The key was getting out in three more places: the log line in `analisis`, and the answer and the log line in `pedir` when the laboratory fails. That exception’s message brings the whole address, with the key in it.<!-- con-niveles  In the short version it is enough to take `{self.clave}` out of the first and `{error}` out of the other two.--> Part 5 changes them completely.
 
 **These are valid too:** any exception on starting, if it names `CLAVE_LABORATORIO`, and a `/resultado` written in a different way.
 
@@ -151,7 +151,7 @@ Whether it exists, whether it is the one you were looking for, who maintains it 
 
 **Objective 2 is “achieved”** if you deal with B first, because of the version and because it is reached with other people’s data; if you leave A written down, with what would make you look at it again, and say that C does not affect the club; if your file has those four lines, with the hashes from the sheet; if you reject pip’s line because it comes from the mirror; if you say that pip will stop and that the new hash is not copied; if you ask for a new environment and a test that fails before and passes after; and if the four questions are there and you do not install `fecha-corta`.
 
-## 3. The photos (to go deeper)
+## 3. The photos<!-- con-niveles  (to go deeper)-->
 
 ```python
 FOTOS = {".png": (b"\x89PNG\r\n\x1a\n", "image/png"), ".jpg": (b"\xff\xd8\xff", "image/jpeg")}
@@ -227,7 +227,7 @@ A correct signature does not say that the photo is healthy: advisory B is about 
 
 **Objective 3 is “achieved”** if these three tests pass with your program and if yours notice the faults in the table.
 
-## 4. The addresses (to go deeper)
+## 4. The addresses<!-- con-niveles  (to go deeper)-->
 
 ```python
 def es_publica(texto):
@@ -311,7 +311,7 @@ The program you received looked at the first address only, asked for the name ag
 
 **Objective 4 is “achieved”** if these four tests pass with your program and if yours notice the six faults in the table.
 
-## 5. The failures (to go deeper)
+## 5. The failures<!-- con-niveles  (to go deeper)-->
 
 ```python
     def pedir(self, quien, metodo, camino, **datos):
@@ -405,7 +405,7 @@ One case is left that this does not solve: the laboratory accepts and the databa
 
 ## 6. How to go on
 
-- **All the objectives of your version “achieved”:** the challenge is complete. Keep your work.
+- **<!-- con-niveles All the objectives of your version--><!-- sin-niveles -->All five objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete. Keep your work.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you needed to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** write its case as a test and run it with both programs. What it gives is what counts.
 

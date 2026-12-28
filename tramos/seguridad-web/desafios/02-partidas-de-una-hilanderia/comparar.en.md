@@ -1,8 +1,8 @@
 ---
-original: 9f8ad10dd64f
+original: 0b010aa73766
 ---
 
-It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you. In the short version, parts 1, 2 and 3 count.
+It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.<!-- con-niveles  In the short version, parts 1, 2 and 3 count.-->
 
 The code is the same as in the Spanish version. The table with what each name means is in the assignment.
 
@@ -129,7 +129,7 @@ With the program you received, all four fail. With the corrected one they pass.
 
 **Objective 3 is “achieved”** if your tests fail with the program you received because of the fault they look for, pass with yours and notice the seven in the table. Each test does not need to check everything: what counts is what they notice together.
 
-## 4. The page (to go deeper)
+## 4. The page<!-- con-niveles  (to go deeper)-->
 
 The tab title and the `<h1>` are fine. The four places are these:
 
@@ -192,7 +192,7 @@ Keeping `javascript:` on a list of forbidden ones is not enough: `data:` is left
 
 **Objective 4 is “achieved”** if these four tests pass with your program and if you have a test of your own for each place that fails with the program you received. At least one checks that a correct text, with `&` or `<`, is seen as it was written.
 
-## 5. The second layer (to go deeper)
+## 5. The second layer<!-- con-niveles  (to go deeper)-->
 
 The policy you received does not block for three reasons, and a fourth one breaks it:
 
@@ -278,7 +278,7 @@ Adding `'unsafe-inline'` so that the button works is not valid: with a nonce, br
 
 ## 6. How to go on
 
-- **All the objectives of your version “achieved”:** the challenge is complete. Keep your work.
+- **<!-- con-niveles All the objectives of your version--><!-- sin-niveles -->All five objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete. Keep your work.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you needed to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** write its case as a test and run it with both programs. What it gives is what counts.
 

@@ -1,4 +1,4 @@
-Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya antes de seguir. Si usás un asistente, también te sirve para revisar lo que te diga. En la versión corta cuentan las partes 1, 2 y 3.
+Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya antes de seguir. Si usás un asistente, también te sirve para revisar lo que te diga.<!-- con-niveles  En la versión corta cuentan las partes 1, 2 y 3.-->
 
 ## 1. Los caminos
 
@@ -147,7 +147,7 @@ Si tu prueba de `/buscar` usa un texto de la obra, como `jardín`, no nota la fa
 
 **El objetivo 3 queda en «logrado»** si tus pruebas fallan con el programa recibido por la falla que buscan, pasan con el tuyo y notan las seis fallas de la tabla. La de `/medidas` tiene que mirar la base después del `404`: si no, pasaría un programa que contesta que no y guarda igual. No hace falta que cada prueba compruebe todo: cuenta lo que notan juntas.
 
-## 4. Las rutas y los requisitos (para profundizar)
+## 4. Las rutas y los requisitos<!-- con-niveles  (para profundizar)-->
 
 La lista sale de `RUTAS`, o de leer cada `@ruta`: son diez. En la nota faltan tres:
 
@@ -170,7 +170,7 @@ Un requisito posible para cada regla:
 
 **El objetivo 4 queda en «logrado»** si nombraste las tres rutas con su regla y si cada uno de tus seis requisitos dice quién, qué no puede y algo que se ve. «La aplicación tiene que ser segura» o «se controlan los permisos» no se pueden probar.
 
-## 5. El pedido nuevo (para profundizar)
+## 5. El pedido nuevo<!-- con-niveles  (para profundizar)-->
 
 ```python
 @ruta("POST", "/pedido")
@@ -230,7 +230,7 @@ Con el programa recibido, las dos primeras y la última dan `ERROR` y no `FAIL`:
 
 **La parte 5 está lista** si estas cuatro pruebas pasan con tu programa y si las tuyas prueban por lo menos un valor de más y uno de menos en los días, una prenda que no existe, una obra vacía, la seña mandada desde afuera y un pedido correcto con el apóstrofo. Tienen que mirar que lo rechazado no se haya guardado.
 
-## 6. Los roles (para profundizar)
+## 6. Los roles<!-- con-niveles  (para profundizar)-->
 
 Una tabla con las reglas, y la pregunta en `pedir`, antes de llegar a cada función. El `set()` es lo que cierra una ruta que nadie anotó:
 
@@ -329,7 +329,7 @@ La tabla de esta prueba se escribe leyendo las reglas del teatro. Si se copiara 
 
 ## 7. Cómo seguir
 
-- **Todos los objetivos de tu versión en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
+- **<!-- con-niveles Todos los objetivos de tu versión--><!-- sin-niveles -->Los cinco objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que le toca. Si necesitaste copiar la solución, cerrala y volvé a escribirla otro día, sin mirar.
 - **Si un asistente te dijo otra cosa,** escribí su caso como prueba y correlo con los dos programas. Vale lo que da.
 

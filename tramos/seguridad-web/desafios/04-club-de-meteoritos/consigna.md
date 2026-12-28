@@ -1,6 +1,8 @@
 Un club recibe fotos, enlaces y pedidos de análisis de gente que cree haber encontrado un meteorito. Usa una clave de un laboratorio y paquetes que escribieron otras personas. Decidís qué hacer con lo que ya se escapó y arreglás la aplicación para que confíe solo en lo que comprobó.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** Hacé las partes 1 y 2, que usan las clases 13 y 14. Las partes 3, 4 y 5 usan las clases 11, 12 y 15, para profundizar: podés saltearlas. La corta lleva unos 80 minutos, y la completa, unos 180.
+-->
 
 - **Ayuda permitida: documentación.** Valen las clases 11 a 15 y la documentación de Python, de [ipaddress](https://docs.python.org/es/3/library/ipaddress.html), [sqlite3](https://docs.python.org/es/3/library/sqlite3.html) y [json](https://docs.python.org/es/3/library/json.html). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con Python 3.9 o posterior, y en un archivo de texto. No hay que instalar nada: los paquetes de la parte 2 son inventados.
@@ -96,7 +98,7 @@ Lo que quiere el club:
 2. Ninguna clave aparece en una respuesta ni en el registro, tampoco cuando algo falla.
 3. La página de una piedra pide el resultado a `GET /resultado?piedra=…`, en la propia aplicación, y no al laboratorio. Esa ruta contesta el texto del laboratorio a quien trajo la piedra. A otra cuenta le contesta `404`.
 
-Para profundizar, las **fotos**:
+<!-- con-niveles Para profundizar, las--><!-- sin-niveles -->Las<!-- /sin-niveles --> **fotos**:
 
 4. Una foto se guarda en la carpeta de fotos con un nombre al azar que elige el servidor. El nombre que llega no se usa para guardar. Al devolverla, un nombre que no sea de esos contesta `404`.
 5. Se guardan solo fotos PNG y JPG. Tienen que coincidir la extensión, en mayúsculas o minúsculas, y los primeros bytes: `89 50 4E 47 0D 0A 1A 0A` en PNG, `FF D8 FF` en JPG. Si no, `400`. Más de 2 000 000 bytes, `413`. Lo rechazado no queda en el disco.
@@ -138,15 +140,15 @@ La aplicación no usa Flask, así no hay que instalarlo, no abre ningún puerto 
 - **d.** En la computadora del club ya hay un entorno con estos paquetes. ¿Alcanza con repetir la instalación ahí? ¿Cómo comprobás que la actualización arregló la falla?
 - **e.** Un asistente propone instalar `fecha-corta` para escribir una fecha como `1/12/2026`. ¿Qué cuatro cosas mirás antes de instalar un paquete, y qué contestás en este caso?
 
-**3. Las fotos (para profundizar).** Corregí `subir` y `ver` para que cumplan las reglas 4 a 6, con sus pruebas. Las que buscan un rechazo miran también el disco.
+**3. Las fotos<!-- con-niveles  (para profundizar)-->.** Corregí `subir` y `ver` para que cumplan las reglas 4 a 6, con sus pruebas. Las que buscan un rechazo miran también el disco.
 
-**4. Las direcciones (para profundizar).** Corregí `enlace` para que cumpla la regla 7, con sus pruebas. Miran `self.red.visitas`, además de la respuesta.
+**4. Las direcciones<!-- con-niveles  (para profundizar)-->.** Corregí `enlace` para que cumpla la regla 7, con sus pruebas. Miran `self.red.visitas`, además de la respuesta.
 
-**5. Las fallas (para profundizar).** Corregí `pedir` y `analisis` para que cumplan las reglas 8 a 10, con sus pruebas. Para provocar una falla podés apagar el laboratorio o cambiarle el nombre a una tabla: `self.club.con.execute("ALTER TABLE cupos RENAME TO otra")`. También puede faltar la fila de una cuenta: `self.club.con.execute("DELETE FROM cupos WHERE cuenta = 'ana'")`.
+**5. Las fallas<!-- con-niveles  (para profundizar)-->.** Corregí `pedir` y `analisis` para que cumplan las reglas 8 a 10, con sus pruebas. Para provocar una falla podés apagar el laboratorio o cambiarle el nombre a una tabla: `self.club.con.execute("ALTER TABLE cupos RENAME TO otra")`. También puede faltar la fila de una cuenta: `self.club.con.execute("DELETE FROM cupos WHERE cuenta = 'ana'")`.
 
 ## Qué entregás
 
-Un solo texto con las cinco partes, o las dos primeras en la versión corta: tus respuestas, `meteoritos.py` corregido y tus pruebas con lo que dieron en cada carpeta. El programa y las pruebas van una sola vez, con todo adentro.
+Un solo texto con las cinco partes<!-- con-niveles , o las dos primeras en la versión corta-->: tus respuestas, `meteoritos.py` corregido y tus pruebas con lo que dieron en cada carpeta. El programa y las pruebas van una sola vez, con todo adentro.
 
 ## Comprobá tu trabajo
 
@@ -162,15 +164,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Tus pruebas:** poné en tu programa una falla por vez y mirá si alguna la nota.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno. En la versión corta cuentan los dos primeros. Lo decidís vos.
+Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno.<!-- con-niveles  En la versión corta cuentan los dos primeros.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cinco partes, o las dos primeras si hiciste la esencial, en un solo mensaje.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cinco partes<!-- con-niveles , o las dos primeras si hiciste la esencial,--> en un solo mensaje.
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede decir que ejecutó algo sin haberlo hecho, o dar por logrado algo que no lo está. No le creas sin mirar:
 

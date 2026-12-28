@@ -1,6 +1,8 @@
 En una caballeriza, varias personas usan la misma tablet para autorizar gastos. Salen de su cuenta y creen que quedó cerrada. Mostrás qué falla en la sesión, la corregís en el servidor y dejás pruebas que avisen si vuelve a pasar.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** Hacé las partes 1, 2 y 3, que usan la clase 9. Las partes 4 y 5 usan las clases 8 y 10, para profundizar: podés saltearlas. La corta lleva unos 80 minutos.
+-->
 
 - **Ayuda permitida: documentación.** Valen las clases 8 a 10 y la documentación de Python, de [secrets](https://docs.python.org/es/3/library/secrets.html), [hashlib](https://docs.python.org/es/3/library/hashlib.html) y [unittest](https://docs.python.org/es/3/library/unittest.html). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con Python 3.9 o posterior. No hay que instalar nada más.
@@ -19,13 +21,13 @@ La caballeriza quiere esto. Primero, la **sesión**:
 5. Con lo que hay en la tabla `sesiones` no se puede entrar.
 6. La cookie no la lee un script, viaja solo por HTTPS y no va en un `POST` que sale de otro sitio.
 
-Después, el **ingreso y la recuperación** (para profundizar):
+Después, el **ingreso y la recuperación**<!-- con-niveles  (para profundizar)-->:
 
 7. Al entrar con una clave equivocada y al pedir un enlace, la respuesta es la misma haya o no una cuenta con ese correo: el mismo código y el mismo texto. Al entrar, también el mismo trabajo.
 8. A la tercera falla seguida con el mismo correo hay que esperar 20 segundos. Cada falla siguiente duplica la espera, hasta 10 minutos. Mientras dura, la respuesta es `429`, también con la clave correcta, y esos intentos no suman ni la alargan. Entrar bien vuelve la cuenta a cero.
 9. El enlace para recuperar la clave vence a los 15 minutos, sirve una vez y solo para la cuenta que lo pidió. Con lo que hay en la tabla `enlaces` no se puede usar. Al cambiar la clave con él, se cierran las sesiones de la cuenta, dejan de servir sus otros enlaces y termina la espera.
 
-Y los **pedidos** (para profundizar):
+Y los **pedidos**<!-- con-niveles  (para profundizar)-->:
 
 10. Un `GET` no cambia ningún gasto ni ninguna clave. Autorizar es un `POST`.
 11. Un `POST` se acepta solo si salió de una página de la caballeriza. Vale cuando `Sec-Fetch-Site` dice `same-origin`. Si esa cabecera no viene, vale cuando `Origin` es `https://caballeriza.example`. Si no viene ninguna de las dos, o dicen otra cosa, contesta `403` y no cambia nada.
@@ -73,9 +75,9 @@ Un comentario del programa dice «dura 20 minutos». Explicá por qué con eso n
 - Cada una tiene que **fallar con el programa recibido y pasar con el tuyo**. Usá el mismo `pruebas.py` en las dos carpetas y anotá qué dio cada una.
 - Comprobá también lo que tiene que seguir: la sesión que se usa cada tanto, la del teléfono cuando se sale en la tablet, la de quien cambió la clave y la de la otra cuenta. Si no, pasaría un programa que cierra siempre todo.
 
-**4. Entrar y recuperar (para profundizar).** Corregí `/entrar`, `/olvide` y `/recuperar` para que cumplan las reglas 7, 8 y 9. La tabla `intentos` ya está, y nadie la usa. Escribí las pruebas.
+**4. Entrar y recuperar<!-- con-niveles  (para profundizar)-->.** Corregí `/entrar`, `/olvide` y `/recuperar` para que cumplan las reglas 7, 8 y 9. La tabla `intentos` ya está, y nadie la usa. Escribí las pruebas.
 
-**5. El pedido que no quiso (para profundizar).** Corregí el programa para que cumpla las reglas 10 y 11 en **todas** las rutas, también en las que se agreguen después. Escribí las pruebas. `Navegador.pedir` manda `Sec-Fetch-Site: same-origin`; para mandar otras, pasale `cabeceras`:
+**5. El pedido que no quiso<!-- con-niveles  (para profundizar)-->.** Corregí el programa para que cumpla las reglas 10 y 11 en **todas** las rutas, también en las que se agreguen después. Escribí las pruebas. `Navegador.pedir` manda `Sec-Fetch-Site: same-origin`; para mandar otras, pasale `cabeceras`:
 
 ```python
 tablet.pedir("POST", "/salir", {"Sec-Fetch-Site": "cross-site"})
@@ -83,7 +85,7 @@ tablet.pedir("POST", "/salir", {"Sec-Fetch-Site": "cross-site"})
 
 ## Qué entregás
 
-Un solo texto con las cinco partes, o las tres primeras en la versión corta: las seis reglas, `caballeriza.py` corregido y tus pruebas con lo que dieron en cada carpeta. El programa y las pruebas van una sola vez, con todo adentro.
+Un solo texto con las cinco partes<!-- con-niveles , o las tres primeras en la versión corta-->: las seis reglas, `caballeriza.py` corregido y tus pruebas con lo que dieron en cada carpeta. El programa y las pruebas van una sola vez, con todo adentro.
 
 ## Comprobá tu trabajo
 
@@ -98,15 +100,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Una hora:** sumá los segundos que adelantaste.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno. En la versión corta cuentan los tres primeros. Lo decidís vos.
+Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno.<!-- con-niveles  En la versión corta cuentan los tres primeros.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cinco partes, o las tres primeras si hiciste la esencial, en un solo mensaje.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cinco partes<!-- con-niveles , o las tres primeras si hiciste la esencial,--> en un solo mensaje.
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede decir que ejecutó algo sin haberlo hecho, o dar por logrado algo que no lo está. No le creas sin mirar:
 

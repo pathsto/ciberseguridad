@@ -1,4 +1,4 @@
-Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya antes de seguir. Si usás un asistente, también te sirve para revisar lo que te diga. En la versión corta cuentan las partes 1, 2 y 3.
+Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya antes de seguir. Si usás un asistente, también te sirve para revisar lo que te diga.<!-- con-niveles  En la versión corta cuentan las partes 1, 2 y 3.-->
 
 ## 1. Las seis reglas
 
@@ -155,7 +155,7 @@ Para notar que falta el plazo de 6 horas no alcanza con sumar nueve horas de gol
 
 **El objetivo 3 queda en «logrado»** si tus pruebas fallan con el programa recibido por la falla que buscan, pasan con el tuyo y notan las nueve de la tabla. No hace falta que cada prueba compruebe todo: cuenta lo que notan juntas.
 
-## 4. Entrar y recuperar (para profundizar)
+## 4. Entrar y recuperar<!-- con-niveles  (para profundizar)-->
 
 ```python
 def espera(fallas):
@@ -300,7 +300,7 @@ Este límite mira un correo por vez. No frena a quien prueba una sola clave muy 
 
 **El objetivo 4 queda en «logrado»** si estas pruebas pasan con tu programa y si las tuyas notan las ocho fallas de la tabla.
 
-## 5. El pedido que no quiso (para profundizar)
+## 5. El pedido que no quiso<!-- con-niveles  (para profundizar)-->
 
 Una función compara, y `pedir` la llama antes de llegar a cualquier ruta:
 
@@ -378,7 +378,7 @@ def sale_de_aca(cabeceras):
 
 ## 6. Cómo seguir
 
-- **Todos los objetivos de tu versión en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
+- **<!-- con-niveles Todos los objetivos de tu versión--><!-- sin-niveles -->Los cinco objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que le toca. Si necesitaste copiar la solución, cerrala y volvé a escribirla otro día, sin mirar.
 - **Si un asistente te dijo otra cosa,** escribí su caso como prueba y correlo con los dos programas. Vale lo que da.
 

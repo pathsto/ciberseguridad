@@ -1,4 +1,4 @@
-Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya antes de seguir. Si usás un asistente, también te sirve para revisar lo que te diga. En la versión corta cuentan las partes 1 y 2.
+Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya antes de seguir. Si usás un asistente, también te sirve para revisar lo que te diga.<!-- con-niveles  En la versión corta cuentan las partes 1 y 2.-->
 
 ## 1. La clave
 
@@ -45,7 +45,7 @@ def leer_clave(entorno):
         return 200, self.laboratorio.resultado(self.clave, datos["piedra"]), {"Content-Type": "text/plain"}
 ```
 
-La clave se iba por tres lugares más: el renglón del registro en `analisis`, y la respuesta y el renglón de `pedir` cuando el laboratorio falla. El mensaje de esa excepción trae la dirección completa, con la clave. En la versión corta alcanza con sacar `{self.clave}` de uno y `{error}` de los otros dos. La parte 5 los cambia del todo.
+La clave se iba por tres lugares más: el renglón del registro en `analisis`, y la respuesta y el renglón de `pedir` cuando el laboratorio falla. El mensaje de esa excepción trae la dirección completa, con la clave.<!-- con-niveles  En la versión corta alcanza con sacar `{self.clave}` de uno y `{error}` de los otros dos.--> La parte 5 los cambia del todo.
 
 **También vale** cualquier excepción al arrancar, si nombra `CLAVE_LABORATORIO`, y que `/resultado` se llame igual pero esté escrita de otra manera.
 
@@ -145,7 +145,7 @@ Si existe, si es el que se buscaba, quién lo mantiene y si hace falta. Acá la 
 
 **El objetivo 2 queda en «logrado»** si atendés primero el B, por la versión y porque llega con datos ajenos; si dejás el A anotado, con lo que haría volver a mirarlo, y decís que el C no afecta; si tu archivo tiene esos cuatro renglones, con los hashes de la hoja; si rechazás el renglón de pip porque sale del espejo; si decís que pip va a cortar y que no se copia el hash nuevo; si pedís un entorno nuevo y una prueba que falla antes y pasa después; y si están las cuatro preguntas y no instalás `fecha-corta`.
 
-## 3. Las fotos (para profundizar)
+## 3. Las fotos<!-- con-niveles  (para profundizar)-->
 
 ```python
 FOTOS = {".png": (b"\x89PNG\r\n\x1a\n", "image/png"), ".jpg": (b"\xff\xd8\xff", "image/jpeg")}
@@ -221,7 +221,7 @@ Una firma correcta no dice que la foto sea sana: el aviso B es de una foto armad
 
 **El objetivo 3 queda en «logrado»** si estas tres pruebas pasan con tu programa y si las tuyas notan las fallas de la tabla.
 
-## 4. Las direcciones (para profundizar)
+## 4. Las direcciones<!-- con-niveles  (para profundizar)-->
 
 ```python
 def es_publica(texto):
@@ -305,7 +305,7 @@ El programa recibido miraba solo la primera dirección, preguntaba el nombre otr
 
 **El objetivo 4 queda en «logrado»** si estas cuatro pruebas pasan con tu programa y si las tuyas notan las seis fallas de la tabla.
 
-## 5. Las fallas (para profundizar)
+## 5. Las fallas<!-- con-niveles  (para profundizar)-->
 
 ```python
     def pedir(self, quien, metodo, camino, **datos):
@@ -399,7 +399,7 @@ Queda un caso que esto no resuelve: el laboratorio acepta y la base falla al con
 
 ## 6. Cómo seguir
 
-- **Todos los objetivos de tu versión en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
+- **<!-- con-niveles Todos los objetivos de tu versión--><!-- sin-niveles -->Los cinco objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido. Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que le toca. Si necesitaste copiar la solución, cerrala y volvé a escribirla otro día, sin mirar.
 - **Si un asistente te dijo otra cosa,** escribí su caso como prueba y correlo con los dos programas. Vale lo que da.
 

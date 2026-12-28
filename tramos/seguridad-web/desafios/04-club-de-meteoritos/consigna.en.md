@@ -1,10 +1,12 @@
 ---
-original: 548b099798e2
+original: 9794016a1ae2
 ---
 
 A club receives photos, links and requests for analyses from people who believe they have found a meteorite. It uses a key from a laboratory and packages other people wrote. You decide what to do about what has already leaked, and fix the application so that it trusts only what it has checked.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Do parts 1 and 2, which use classes 13 and 14. Parts 3, 4 and 5 use classes 11, 12 and 15, to go deeper: you can skip them. The short one takes about 80 minutes, and the full one about 180.
+-->
 
 - **Help allowed: documentation.** Classes 11 to 15 and Python’s documentation, for [ipaddress](https://docs.python.org/3/library/ipaddress.html), [sqlite3](https://docs.python.org/3/library/sqlite3.html) and [json](https://docs.python.org/3/library/json.html), are fine. The assistant is optional and only comes in once you have finished.
 - **Where it is done.** On your computer, with Python 3.9 or later, and in a text file. There is nothing to install: the packages in part 2 are made up.
@@ -102,7 +104,7 @@ This is what the club wants:
 2. No key appears in an answer or in the log, not even when something fails.
 3. A stone’s page asks for the result at `GET /resultado?piedra=…`, in the application itself, and not at the laboratory. That route answers the laboratory’s text to whoever brought the stone. It answers `404` to another account.
 
-To go deeper, the **photos**:
+<!-- con-niveles To go deeper, the--><!-- sin-niveles -->The<!-- /sin-niveles --> **photos**:
 
 4. A photo is saved in the photo folder with a random name the server chooses. The name that arrives is not used for saving. When a photo is asked for, a name that is not one of those answers `404`.
 5. Only PNG and JPG photos are saved. Two things have to match: the extension, in upper or lower case, and the first bytes, which are `89 50 4E 47 0D 0A 1A 0A` in PNG and `FF D8 FF` in JPG. Otherwise, `400`. More than 2,000,000 bytes, `413`. What is refused does not stay on the disk.
@@ -161,15 +163,15 @@ The code is the same as in the Spanish version, so its names are in Spanish:
 - **d.** On the club’s computer there is already an environment with these packages. Is it enough to repeat the installation there? How do you check that the update fixed the fault?
 - **e.** An assistant suggests installing `fecha-corta` to write a date such as `1/12/2026`. Which four things do you look at before installing a package, and what do you answer in this case?
 
-**3. The photos (to go deeper).** Correct `subir` and `ver` so that they keep rules 4 to 6, with their tests. The ones that look for a refusal look at the disk too.
+**3. The photos<!-- con-niveles  (to go deeper)-->.** Correct `subir` and `ver` so that they keep rules 4 to 6, with their tests. The ones that look for a refusal look at the disk too.
 
-**4. The addresses (to go deeper).** Correct `enlace` so that it keeps rule 7, with its tests. They look at `self.red.visitas`, as well as the answer.
+**4. The addresses<!-- con-niveles  (to go deeper)-->.** Correct `enlace` so that it keeps rule 7, with its tests. They look at `self.red.visitas`, as well as the answer.
 
-**5. The failures (to go deeper).** Correct `pedir` and `analisis` so that they keep rules 8 to 10, with their tests. To cause a failure you can switch off the laboratory or change the name of a table: `self.club.con.execute("ALTER TABLE cupos RENAME TO otra")`. An account’s row can be missing too: `self.club.con.execute("DELETE FROM cupos WHERE cuenta = 'ana'")`.
+**5. The failures<!-- con-niveles  (to go deeper)-->.** Correct `pedir` and `analisis` so that they keep rules 8 to 10, with their tests. To cause a failure you can switch off the laboratory or change the name of a table: `self.club.con.execute("ALTER TABLE cupos RENAME TO otra")`. An account’s row can be missing too: `self.club.con.execute("DELETE FROM cupos WHERE cuenta = 'ana'")`.
 
 ## What you submit
 
-A single text with the five parts, or the first two in the short version: your answers, `meteoritos.py` corrected and your tests with what they gave in each folder. The program and the tests go in only once, with everything inside.
+A single text with the five parts<!-- con-niveles , or the first two in the short version-->: your answers, `meteoritos.py` corrected and your tests with what they gave in each folder. The program and the tests go in only once, with everything inside.
 
 ## Check your work
 
@@ -185,15 +187,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **Your tests:** put one fault at a time into your program and see whether one of them notices it.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all five objectives are “achieved”** and you have checked one case of each. In the short version the first two count. You decide.
+It is complete when **all five objectives are “achieved”** and you have checked one case of each.<!-- con-niveles  In the short version the first two count.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the beginning of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all five parts, or the first two if you did the essential version, in a single message.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all five parts<!-- con-niveles , or the first two if you did the essential version,--> in a single message.
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can say it ran something when it did not, or call something achieved when it is not. Do not believe it without looking:
 

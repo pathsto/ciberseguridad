@@ -1,10 +1,12 @@
 ---
-original: f2c5c2c42be8
+original: 2bc31e6c9406
 ---
 
 A theatre’s costume store lends costumes and keeps the body measurements of the people who act. Each company should see what is its own, and today it sees too much. You look for every path, close them where they start and leave tests that warn you if one opens again.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Do parts 1, 2 and 3, which use class 3. Parts 4, 5 and 6 use classes 1, 2 and 4, to go deeper: you can skip them. The short one takes about 80 minutes.
+-->
 
 - **Help allowed: documentation.** Classes 1 to 4 and Python’s documentation, for [sqlite3](https://docs.python.org/3/library/sqlite3.html) and [unittest](https://docs.python.org/3/library/unittest.html), are fine. The assistant is optional and only comes in once you have finished.
 - **Where it is done.** On your computer, with Python 3.9 or later. There is nothing else to install.
@@ -82,20 +84,20 @@ The code is the same as in the Spanish version, so its names are in Spanish:
 - Check what has to keep working as well: that each company reaches its own loans and that the staff reach all of them. Otherwise a program that always refuses would pass.
 - When the request changes something, look at the database as well as the answer. That is what `self.prestamo(number)` is for.
 
-**4. The routes and the requirements (to go deeper).** Whoever made the application left this note:
+**4. The routes and the requirements<!-- con-niveles  (to go deeper)-->.** Whoever made the application left this note:
 
 > Routes: `/prestamos`, `/prestamo`, `/buscar`, `/resumen`, `/medidas`, `/pedido` and `/mi-cuenta`.
 
 - Take the list from the program and write down which routes are missing from the note. For each one, say which rule or rules cover it.
 - Write a requirement for each of rules 1, 3, 4, 5, 6 and 7, in the form from class 1: “[who] cannot [do what], and you can tell because [what is seen]”. One case of each rule is enough.
 
-**5. The new request (to go deeper).** Look at `/pedido`. Correct it so that it keeps the values in rule 4: which title, which garment, how many days and which deposit. Write the tests, with what is refused and what has to get in. A title such as “¿Y si O'Hara vuelve? 🎭” is correct. If the request brings a deposit, you can refuse it or ignore it: what matters is that it is not saved.
+**5. The new request<!-- con-niveles  (to go deeper)-->.** Look at `/pedido`. Correct it so that it keeps the values in rule 4: which title, which garment, how many days and which deposit. Write the tests, with what is refused and what has to get in. A title such as “¿Y si O'Hara vuelve? 🎭” is correct. If the request brings a deposit, you can refuse it or ignore it: what matters is that it is not saved.
 
-**6. The roles (to go deeper).** Enforce rules 3 to 7 in a single place, before reaching each route’s function. Rule 6 also needs you to watch which fields are saved: if one arrives that does not belong, you can refuse the request or ignore the field. A number that does not exist answers `404` in `/devolucion` too. Write the tests, with what each role can and cannot do, and one for rule 7.
+**6. The roles<!-- con-niveles  (to go deeper)-->.** Enforce rules 3 to 7 in a single place, before reaching each route’s function. Rule 6 also needs you to watch which fields are saved: if one arrives that does not belong, you can refuse the request or ignore the field. A number that does not exist answers `404` in `/devolucion` too. Write the tests, with what each role can and cannot do, and one for rule 7.
 
 ## What you submit
 
-A single text with the six parts, or the first three in the short version: the paths, `roperia.py` corrected, your tests with what they gave in each folder, and what parts 4 to 6 ask for. The program and the tests go in only once, with everything inside.
+A single text with the six parts<!-- con-niveles , or the first three in the short version-->: the paths, `roperia.py` corrected, your tests with what they gave in each folder, and what parts 4 to 6 ask for. The program and the tests go in only once, with everything inside.
 
 ## Check your work
 
@@ -110,15 +112,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A requirement:** see whether you could write the test from what it says.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all five objectives are “achieved”** and you have checked one case of each. In the short version the first three count. You decide.
+It is complete when **all five objectives are “achieved”** and you have checked one case of each.<!-- con-niveles  In the short version the first three count.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the beginning of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all six parts, or the first three if you did the essential version, in a single message.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all six parts<!-- con-niveles , or the first three if you did the essential version,--> in a single message.
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can say it ran something when it did not, or call something achieved when it is not. Do not believe it without looking:
 

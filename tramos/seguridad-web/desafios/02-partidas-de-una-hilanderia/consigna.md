@@ -1,6 +1,8 @@
 Una hilandería recibe textos de talleres de afuera y los usa para buscar, imprimir rótulos y armar páginas. En algunos lugares, el texto termina mandando. Los encontrás, separás el dato de la orden y dejás pruebas que avisen si se vuelven a mezclar.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** Hacé las partes 1, 2 y 3, que usan la clase 5. Las partes 4 y 5 usan las clases 6 y 7, para profundizar: podés saltearlas. La corta lleva unos 80 minutos.
+-->
 
 - **Ayuda permitida: documentación.** Valen las clases 5 a 7 y la documentación de Python, de [sqlite3](https://docs.python.org/es/3/library/sqlite3.html), [subprocess](https://docs.python.org/es/3/library/subprocess.html) y [argparse](https://docs.python.org/es/3/library/argparse.html). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con Python 3.9 o posterior. No hay que instalar nada más.
@@ -60,9 +62,9 @@ En uno de los lugares, el dato puede mandar de **dos maneras distintas**. Buscá
 - Cada falla la tiene que notar una prueba que **falla con el programa recibido y pasa con el tuyo**. Usá el mismo `pruebas.py` en las dos carpetas y anotá qué dio cada una.
 - Comprobá también que los textos correctos siguen andando: por lo menos un apóstrofo en una búsqueda, los dos órdenes, un filtro guardado y un nombre que empieza con guion. Si no, pasaría un programa que rechaza todo lo raro.
 
-**4. La página (para profundizar).** `GET /partida` arma una página con textos de la tintorera. En algunos lugares se escapan bien; en **cuatro** no alcanza o falta. Encontralos, corregilos según el lugar y escribí una prueba para cada uno. `Lector`, que ya está en `pruebas.py`, lee la página como un navegador: te da las etiquetas con sus atributos, los textos y el dato que recibe el script.
+**4. La página<!-- con-niveles  (para profundizar)-->.** `GET /partida` arma una página con textos de la tintorera. En algunos lugares se escapan bien; en **cuatro** no alcanza o falta. Encontralos, corregilos según el lugar y escribí una prueba para cada uno. `Lector`, que ya está en `pruebas.py`, lee la página como un navegador: te da las etiquetas con sus atributos, los textos y el dato que recibe el script.
 
-**5. La segunda capa (para profundizar).** Hay una política de contenido, y hoy no bloquea nada.
+**5. La segunda capa<!-- con-niveles  (para profundizar)-->.** Hay una política de contenido, y hoy no bloquea nada.
 
 - Hacé que **todas** las respuestas lleven, también los `404` y los `500`: `Content-Security-Policy` con `script-src` y un nonce nuevo por respuesta, `object-src 'none'` y `base-uri 'none'`; y `X-Content-Type-Options: nosniff`. En una respuesta sin scripts, `script-src 'none'` también vale.
 - El botón «Avisar» tiene que seguir andando con la política puesta.
@@ -71,7 +73,7 @@ En uno de los lugares, el dato puede mandar de **dos maneras distintas**. Buscá
 
 ## Qué entregás
 
-Un solo texto con las cinco partes, o las tres primeras en la versión corta: los lugares, `hilanderia.py` corregido, tus pruebas con lo que dieron en cada carpeta, y lo de las partes 4 y 5. El programa y las pruebas van una sola vez, con todo adentro.
+Un solo texto con las cinco partes<!-- con-niveles , o las tres primeras en la versión corta-->: los lugares, `hilanderia.py` corregido, tus pruebas con lo que dieron en cada carpeta, y lo de las partes 4 y 5. El programa y las pruebas van una sola vez, con todo adentro.
 
 ## Comprobá tu trabajo
 
@@ -86,15 +88,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **La página:** mirala como texto, o guardala en un archivo y abrila en el navegador.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno. En la versión corta cuentan los tres primeros. Lo decidís vos.
+Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno.<!-- con-niveles  En la versión corta cuentan los tres primeros.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cinco partes, o las tres primeras si hiciste la esencial, en un solo mensaje.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cinco partes<!-- con-niveles , o las tres primeras si hiciste la esencial,--> en un solo mensaje.
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un caso concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede decir que ejecutó algo sin haberlo hecho, o dar por logrado algo que no lo está. No le creas sin mirar:
 

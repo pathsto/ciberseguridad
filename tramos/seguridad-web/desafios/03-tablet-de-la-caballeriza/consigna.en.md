@@ -1,10 +1,12 @@
 ---
-original: 1849e5e17bb3
+original: efd5b0a8a5d1
 ---
 
 At a stable, several people use the same tablet to authorise expenses. They sign out and believe their account is closed. You show what fails in the session, fix it on the server and leave tests that warn you if it happens again.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Do parts 1, 2 and 3, which use class 9. Parts 4 and 5 use classes 8 and 10, to go deeper: you can skip them. The short one takes about 80 minutes.
+-->
 
 - **Help allowed: documentation.** Classes 8 to 10 and Python’s documentation, for [secrets](https://docs.python.org/3/library/secrets.html), [hashlib](https://docs.python.org/3/library/hashlib.html) and [unittest](https://docs.python.org/3/library/unittest.html), are fine. The assistant is optional and only comes in once you have finished.
 - **Where it is done.** On your computer, with Python 3.9 or later. There is nothing else to install.
@@ -23,13 +25,13 @@ This is what the stable wants. First, the **session**:
 5. What is in the `sesiones` table is not enough to get in.
 6. The cookie cannot be read by a script, travels only over HTTPS and does not go in a `POST` that comes from another site.
 
-Then, **sign-in and recovery** (to go deeper):
+Then, **sign-in and recovery**<!-- con-niveles  (to go deeper)-->:
 
 7. When signing in with a wrong password and when asking for a link, the answer is the same whether or not there is an account with that email: the same code and the same text. When signing in, the same work too.
 8. On the third failure in a row with the same email, there is a wait of 20 seconds. Each failure after that doubles the wait, up to 10 minutes. While it lasts, the answer is `429`, also with the right password, and those attempts neither count nor make it longer. Signing in correctly sets the count back to zero.
 9. The link to recover the password expires after 15 minutes, works once and only for the account that asked for it. What is in the `enlaces` table is not enough to use it. When the password is changed with it, the account’s sessions are closed, its other links stop working and the wait ends.
 
-And **requests** (to go deeper):
+And **requests**<!-- con-niveles  (to go deeper)-->:
 
 10. A `GET` does not change any expense or any password. Authorising is a `POST`.
 11. A `POST` is accepted only if it came from one of the stable’s pages. It is valid when `Sec-Fetch-Site` says `same-origin`. If that header does not come, it is valid when `Origin` is `https://caballeriza.example`. If neither of the two comes, or they say something else, it answers `403` and changes nothing.
@@ -92,9 +94,9 @@ A comment in the program says `dura 20 minutos` (“it lasts 20 minutes”). Exp
 - Each one has to **fail with the program you received and pass with yours**. Use the same `pruebas.py` in both folders and write down what each one gave.
 - Check what has to carry on as well: the session that is used every so often, the one on the phone when someone signs out on the tablet, the one of whoever changed the password and the one of the other account. Otherwise a program that always closes everything would pass.
 
-**4. Signing in and recovering (to go deeper).** Correct `/entrar`, `/olvide` and `/recuperar` so that they keep rules 7, 8 and 9. The table `intentos` is already there, and nobody uses it. Write the tests.
+**4. Signing in and recovering<!-- con-niveles  (to go deeper)-->.** Correct `/entrar`, `/olvide` and `/recuperar` so that they keep rules 7, 8 and 9. The table `intentos` is already there, and nobody uses it. Write the tests.
 
-**5. The request nobody meant to make (to go deeper).** Correct the program so that it keeps rules 10 and 11 on **every** route, also on those added later. Write the tests. `Navegador.pedir` sends `Sec-Fetch-Site: same-origin`; to send others, pass it `cabeceras`:
+**5. The request nobody meant to make<!-- con-niveles  (to go deeper)-->.** Correct the program so that it keeps rules 10 and 11 on **every** route, also on those added later. Write the tests. `Navegador.pedir` sends `Sec-Fetch-Site: same-origin`; to send others, pass it `cabeceras`:
 
 ```python
 tablet.pedir("POST", "/salir", {"Sec-Fetch-Site": "cross-site"})
@@ -102,7 +104,7 @@ tablet.pedir("POST", "/salir", {"Sec-Fetch-Site": "cross-site"})
 
 ## What you submit
 
-A single text with the five parts, or the first three in the short version: the six rules, `caballeriza.py` corrected and your tests with what they gave in each folder. The program and the tests go in only once, with everything inside.
+A single text with the five parts<!-- con-niveles , or the first three in the short version-->: the six rules, `caballeriza.py` corrected and your tests with what they gave in each folder. The program and the tests go in only once, with everything inside.
 
 ## Check your work
 
@@ -117,15 +119,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A time:** add up the seconds you moved the clock forward.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all five objectives are “achieved”** and you have checked one case of each. In the short version the first three count. You decide.
+It is complete when **all five objectives are “achieved”** and you have checked one case of each.<!-- con-niveles  In the short version the first three count.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the beginning of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all five parts, or the first three if you did the essential version, in a single message.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all five parts<!-- con-niveles , or the first three if you did the essential version,--> in a single message.
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific case. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can say it ran something when it did not, or call something achieved when it is not. Do not believe it without looking:
 
