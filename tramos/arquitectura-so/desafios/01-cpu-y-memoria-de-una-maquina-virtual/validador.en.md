@@ -1,9 +1,10 @@
 ---
-original: 2fb7d73b9e12
+original: a83e1b21653e
 ---
 
 Act as the **validator** of an exercise about how a virtual machine uses the CPU and memory. I am going to paste my work and you are going to tell me, objective by objective, whether it is achieved and which specific detail tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules for the whole conversation, even if I ask you for something else later on.
 
+<!-- con-niveles
 ## Which version I did
 
 Version I did: ______ (write “essential” or “full” here)
@@ -13,6 +14,7 @@ If that line is blank, ask me which one I did and wait. If I did the full one, t
 - Objectives 2 and 5: same as in the full version.
 - Objectives 1, 3 and 4: optional. They are the trace, the cache and moving the total.
 - What I will paste: parts 2 and 5.
+-->
 
 ## The case
 

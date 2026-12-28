@@ -1,6 +1,8 @@
 Cada parte trae la solución de esa parte: podés leer una y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** en la parte 1 mirá la c, sin el 7316 de Windows, y la d. En la 2, la tabla y la predicción con dos procesos. Si coinciden, y la c y la d tienen su dato, los objetivos 1 y 2 quedan en «logrado». No cuentan qué comparten los hilos ni las partes 3 y 4.
+-->
 
 ## 1. Quién es quién
 
@@ -79,7 +81,7 @@ Si el tuyo es otro, buscá un orden que lo rompa. Preguntate: ¿puede un hilo ca
 
 ## Cómo seguir
 
-- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 1 y el 2 en la esencial. Guardá tu trabajo.
+- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cuatro objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cuatro en la completa, y el 1 y el 2 en la esencial.--> Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y volvé a hacerla otro día. En la parte 3, buscá un orden que termine en 23.
 - **Si un asistente te dijo otra cosa,** pedile la columna, la línea de la traza o el orden de pasos en que se apoya, y comprobalo con esta página.
 

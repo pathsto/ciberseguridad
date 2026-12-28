@@ -1,6 +1,8 @@
 Un programa corre en Linux y en Windows, y a veces da mal el total. Con salidas guardadas de los dos sistemas, reconstruís qué procesos e hilos hay, qué le pidieron al kernel y dónde se perdió la cuenta.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** Los hilos usan la clase 5, y Windows, la 6. Son para profundizar: podés saltear 1a, 1b, 1e, qué comparten los hilos y las partes 3 y 4. Hacé 1c y 1d solo con Linux, la tabla de los `read` y la predicción con dos procesos.
+-->
 
 - **Ayuda permitida: documentación.** Valen las clases 4 a 7 y las páginas que enlazan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. **No hace falta Linux ni Windows:** todas las salidas están acá.
@@ -170,15 +172,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Tu orden de pasos:** seguilo en papel, con tres casilleros: `total`, el registro de A y el registro de B.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan solo los objetivos 1 y 2, con lo que hiciste de cada uno. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuentan solo los objetivos 1 y 2, con lo que hiciste de cada uno.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje, sin datos personales. En la esencial van 1c y 1d de Linux, la tabla y la predicción.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje, sin datos personales.<!-- con-niveles  En la esencial van 1c y 1d de Linux, la tabla y la predicción.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un dato concreto. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede leer mal una columna, dar por sabido algo que el listado no dice o dar por logrado algo que no lo está. No le creas sin mirar:
 

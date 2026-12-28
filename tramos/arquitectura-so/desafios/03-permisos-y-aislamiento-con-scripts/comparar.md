@@ -1,6 +1,8 @@
 Cada parte trae la solución de esa parte: podés leer una y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** te alcanza con las partes 1, 2 y 4.
+-->
 
 ## 1. Quién puede qué
 
@@ -166,7 +168,7 @@ Montar todo `/srv/murga` con `:ro` y otra cuenta no cumple: el contenedor recibe
 
 ## Cómo seguir
 
-- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 1, el 2 y el 4 en la esencial. Guardá tus scripts.
+- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cuatro objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cuatro en la completa, y el 1, el 2 y el 4 en la esencial.--> Guardá tus scripts.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar un script, cerralo y volvé a escribirlo otro día para lo que está abierto al **grupo**.
 - **Si un asistente te dijo otra cosa,** pedile el caso exacto y probalo en tu carpeta de prueba, o seguilo con esta página.
 

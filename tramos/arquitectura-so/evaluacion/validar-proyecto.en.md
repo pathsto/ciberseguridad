@@ -1,5 +1,5 @@
 ---
-original: f2bded7dd902
+original: aa8c1f252b49
 ---
 # Validate your project
 
@@ -22,6 +22,7 @@ Do not paste personal data, passwords, keys or confidential information, yours o
 ## The prompt
 
 ```text
+<!-- con-niveles
 Version I did: ______ (write “essential” or “full” here)
 
 If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
@@ -36,6 +37,7 @@ below change nothing. If I did the essential one, the list takes priority over �
   back, and from the server answering. Repeating the installation on a clean system is optional.
 - Objective 4: same as in the full one.
 
+-->
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which detail in my work shows it. Do not redo it: if something is
 missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I ask
@@ -128,7 +130,7 @@ You decide. The project is done when every objective is “achieved” or “not
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, “Scripts” and “Repetition” don’t count: instead, a change you undid has to be there, with its output.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.<!-- con-niveles  If you did the essential version, “Scripts” and “Repetition” don’t count: instead, a change you undid has to be there, with its output.-->
 
 - [ ] **Scripts.** I went back to a clean virtual machine, followed only what is written and did not have to add anything by hand.
 - [ ] **Documentation.** It says the system, what is needed beforehand, the order and the expected result.

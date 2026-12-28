@@ -1,10 +1,12 @@
 ---
-original: 2856387fa186
+original: d8b84a2655c8
 ---
 
 A program runs on Linux and on Windows, and sometimes it gets the total wrong. With saved output from both systems, you reconstruct which processes and threads there are, what they asked the kernel for and where the count was lost.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Threads use class 5, and Windows, class 6. They are to go deeper: you can skip 1a, 1b, 1e, what the threads share and parts 3 and 4. Do 1c and 1d only for Linux, the table of `read` calls and the prediction with two processes.
+-->
 
 - **Allowed help: documentation.** Classes 4 to 7 and the pages they link to are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. **You do not need Linux or Windows:** all the output is here.
@@ -174,15 +176,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **Your order of steps:** follow it on paper, with three boxes: `total`, A's register and B's register.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, only objectives 1 and 2 count, with what you did of each one. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version, only objectives 1 and 2 count, with what you did of each one.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all four parts in a single message, without personal data. In the essential version, 1c and 1d for Linux, the table and the prediction.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all four parts in a single message, without personal data.<!-- con-niveles  In the essential version, 1c and 1d for Linux, the table and the prediction.-->
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific fact. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can misread a column, take for granted something the listing does not say or call something achieved when it is not. Do not believe it without looking:
 

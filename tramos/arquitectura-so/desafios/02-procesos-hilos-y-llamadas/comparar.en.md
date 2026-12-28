@@ -1,10 +1,12 @@
 ---
-original: 6f6eb1d18423
+original: 07781033da2f
 ---
 
 Each part has the solution to that part: you can read one and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** in part 1 look at c, without 7316 on Windows, and d. In part 2, the table and the prediction with two processes. If they match, and c and d have their detail, objectives 1 and 2 are “achieved”. What the threads share and parts 3 and 4 do not count.
+-->
 
 ## 1. Who is who
 
@@ -83,7 +85,7 @@ If yours is a different one, look for an order that breaks it. Ask yourself: can
 
 ## What to do next
 
-- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and 1 and 2 in the essential one. Keep your work.
+- **<!-- con-niveles The objectives of your version--><!-- sin-niveles -->All four objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete.<!-- con-niveles  That is all four in the full version, and 1 and 2 in the essential one.--> Keep your work.
 - **Any of them “not yet”:** fix it and repeat that part. If you had to copy the solution, close it and do it again another day. In part 3, look for an order that ends in 23.
 - **If an assistant told you something else,** ask it for the column, the line of the trace or the order of steps it relies on, and check it with this page.
 

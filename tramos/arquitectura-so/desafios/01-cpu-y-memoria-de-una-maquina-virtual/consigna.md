@@ -1,6 +1,8 @@
 Un programa corto corre adentro de una máquina virtual. Lo seguís desde la instrucción hasta la memoria real, encontrás por qué la caché casi no lo ayuda, lo arreglás y decidís cuánta CPU y memoria darle a la máquina.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 1, y la 3 y la 4 usan la 2. Son para profundizar: podés saltearlas. Hacé la 2 y la 5. En la 2 no hace falta la traza: cada acceso trae su dirección.
+-->
 
 - **Ayuda permitida: tus clases.** Podés releer las clases 1 a 3. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. No hace falta tener una máquina virtual ni instalar nada.
@@ -94,15 +96,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Tu reparto:** sumá. Las dos máquinas virtuales más los 5 GB no pasan de 12.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan solo los objetivos 2 y 5. Lo decidís vos.
+Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuentan solo los objetivos 2 y 5.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cinco partes en un solo mensaje, sin datos personales. En la esencial, solo la 2 y la 5.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cinco partes en un solo mensaje, sin datos personales.<!-- con-niveles  En la esencial, solo la 2 y la 5.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un dato concreto. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede hacer mal una cuenta, saltearse un acceso o dar por logrado algo que no lo está. No le creas sin mirar:
 

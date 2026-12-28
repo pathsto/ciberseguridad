@@ -1,10 +1,12 @@
 ---
-original: 143bfac926ed
+original: 73496d94ecc0
 ---
 
 A short program runs inside a virtual machine. You follow it from the instruction to real memory, find out why the cache barely helps it, fix that, and decide how much CPU and memory to give the machine.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Part 1 uses class 1, and parts 3 and 4 use class 2. They are to go deeper: you can skip them. Do parts 2 and 5. Part 2 does not need the trace: each access gives its address.
+-->
 
 - **Allowed help: your classes.** You can reread classes 1 to 3. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. You do not need a virtual machine and there is nothing to install.
@@ -98,15 +100,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **Your split:** add it up. The two virtual machines plus the 5 GB do not go over 12.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all five objectives are “achieved”** and you have checked one fact for each. In the essential version, only objectives 2 and 5 count. You decide.
+It is complete when **all five objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version, only objectives 2 and 5 count.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all five parts in a single message, without personal data. In the essential version, only 2 and 5.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all five parts in a single message, without personal data.<!-- con-niveles  In the essential version, only 2 and 5.-->
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific fact. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can get a calculation wrong, skip an access or call something achieved when it is not. Do not believe it without looking:
 

@@ -1,10 +1,12 @@
 ---
-original: b52a25c921ef
+original: 176b6957703d
 ---
 
 Each part has the solution to that part: you can read one and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** parts 1, 2 and 4 are enough.
+-->
 
 ## 1. Who can do what
 
@@ -170,7 +172,7 @@ Mounting the whole of `/srv/murga` with `:ro` and another account is not enough:
 
 ## What to do next
 
-- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and 1, 2 and 4 in the essential one. Keep your scripts.
+- **<!-- con-niveles The objectives of your version--><!-- sin-niveles -->All four objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete.<!-- con-niveles  That is all four in the full version, and 1, 2 and 4 in the essential one.--> Keep your scripts.
 - **Any of them “not yet”:** fix it and repeat that part. If you had to copy a script, close it and write it again another day for what is open to the **group**.
 - **If an assistant told you something else,** ask it for the exact case and try it in your test folder, or follow it with this page.
 

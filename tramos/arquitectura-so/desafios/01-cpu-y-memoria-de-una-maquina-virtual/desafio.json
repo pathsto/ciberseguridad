@@ -6,11 +6,12 @@
   "validacion": "agente",
   "clases": ["arquitectura-so/01", "arquitectura-so/02", "arquitectura-so/03"],
   "objetivos": [
-    "1. (para profundizar) Seguir la CPU: tu traza tiene todas las filas, en orden, con el acumulador, la memoria y cada salto",
+    "1. Seguir la CPU: tu traza tiene todas las filas, en orden, con el acumulador, la memoria y cada salto",
     "2. Llevar cada dirección a la memoria real: pasa por las dos tablas, y decís quién interviene en cada acceso y por qué",
-    "3. (para profundizar) Contar sin error los hits y los misses de la caché, y predecir cuántos hay con 50 números, con su razón",
-    "4. (para profundizar) Arreglar el choque y saber por qué: los misses dejan de crecer, el total sigue bien y las otras dos propuestas quedan contestadas",
+    "3. Contar sin error los hits y los misses de la caché, y predecir cuántos hay con 50 números, con su razón",
+    "4. Arreglar el choque y saber por qué: los misses dejan de crecer, el total sigue bien y las otras dos propuestas quedan contestadas",
     "5. Repartir la CPU y la memoria con las cuentas a la vista: tu reparto respeta las reglas y deja andar al host, y explicás qué se ve y quién ejecuta qué adentro"
   ],
+  "objetivos_para_profundizar": [1, 3, 4],
   "minutos": 110
 }

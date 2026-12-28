@@ -1,6 +1,8 @@
 Cada parte trae la solución de esa parte: podés leer una y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** te alcanza con las partes 2 y 5.
+-->
 
 ## 1. La traza
 
@@ -114,7 +116,7 @@ Por ejemplo, 2 CPU y 2 GB para cada una dejan 8 GB para el host. También vale 4
 
 ## Cómo seguir
 
-- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cinco en la completa, y el 2 y el 5 en la esencial. Guardá tu trabajo.
+- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cinco objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cinco en la completa, y el 2 y el 5 en la esencial.--> Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y volvé a hacerla otro día con el total en la 33.
 - **Si un asistente te dijo otra cosa,** pedile el número de acceso o la fila, y seguilo con esta página. Si tu cuenta coincide con la de acá, se equivocó el asistente.
 

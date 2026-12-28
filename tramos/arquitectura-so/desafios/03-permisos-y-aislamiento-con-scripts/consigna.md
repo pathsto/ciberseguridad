@@ -1,6 +1,8 @@
 Dos scripts dicen que todo está bien y no miraron casi nada. Primero decidís en papel qué puede hacer cada cuenta. Después corregís los scripts, cerrás lo que quedó abierto y le das a un contenedor solo lo que necesita.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 3, la de PowerShell, usa la clase 12, para profundizar: podés saltearla. Hacé las otras tres.
+-->
 
 - **Ayuda permitida: documentación.** Valen las clases 8 a 12, `man` y las páginas que enlazan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** Las partes 1 y 4, en papel. Las partes 2 y 3 son scripts. **Con un solo sistema alcanza, y también sin ninguno de los dos:** todo lo que hace falta para seguirlos a mano está acá.
@@ -199,15 +201,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Un script:** corré el caso en tu carpeta de prueba, o seguilo línea por línea.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan los objetivos 1, 2 y 4. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuentan los objetivos 1, 2 y 4.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje, sin datos personales. En la esencial, la 1, la 2 y la 4. Si tus salidas muestran tu nombre de usuario, cambialo.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje, sin datos personales.<!-- con-niveles  En la esencial, la 1, la 2 y la 4.--> Si tus salidas muestran tu nombre de usuario, cambialo.
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un dato concreto. Si falta algo, te nombra todo lo que falta y te da pistas, no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede leer mal un permiso, decir que un script anda sin haberlo corrido o dar por logrado algo que no lo está. No le creas sin mirar:
 

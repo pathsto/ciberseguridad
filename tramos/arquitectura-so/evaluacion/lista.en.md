@@ -1,5 +1,5 @@
 ---
-original: 637e30951c5e
+original: 32d4c02a17c3
 ---
 
 # Checklist for Computer Architecture and Operating Systems
@@ -89,11 +89,11 @@ Outstanding:
 
 | Criterion | Classes of the stage |
 |---|---|
-| 1. Read the evidence | 4, what `ps` and its columns say; 7, what a `strace` trace shows; 8, names and inodes; 13, what a server answers. To go deeper: 5, threads in `ps` |
-| 2. Separate the causes | 8, the disk that does not empty; 9, permissions along a path; 13, written, loaded and at boot. To go deeper: 15, what changes between two machines; 16, “A test that separates, one change at a time” |
-| 3. Repair | 9, the smallest change that is enough; 11, exit codes in Bash; 13, writing down each change. To go deeper: 14, scripts that can be run twice; 16, the nursery practice |
-| 4. Explain the mechanism | 4, processes; 7, descriptors; 8, files and links; 10, containers. To go deeper: 5, threads; 6, processes on Windows and Linux |
-| 5. Predict and check | 13, the check that counts and the picture from before. To go deeper: 15, checking on another machine; 16, “The oral's three steps” |
+| 1. Read the evidence | 4, what `ps` and its columns say; 7, what a `strace` trace shows; 8, names and inodes; 13, what a server answers. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 5, threads in `ps` |
+| 2. Separate the causes | 8, the disk that does not empty; 9, permissions along a path; 13, written, loaded and at boot. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 15, what changes between two machines; 16, “A test that separates, one change at a time” |
+| 3. Repair | 9, the smallest change that is enough; 11, exit codes in Bash; 13, writing down each change. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 14, scripts that can be run twice; 16, the nursery practice |
+| 4. Explain the mechanism | 4, processes; 7, descriptors; 8, files and links; 10, containers. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 5, threads; 6, processes on Windows and Linux |
+| 5. Predict and check | 13, the check that counts and the picture from before. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 15, checking on another machine; 16, “The oral's three steps” |
 
 The cases do not ask for cache calculations, page tables, Windows or PowerShell. Of that, the true or false test looks at what is taught in the classes this stage asks you to do, with its minimum per criterion.
 

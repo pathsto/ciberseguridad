@@ -1,10 +1,12 @@
 ---
-original: d0dd932bbd2b
+original: 5022397e9188
 ---
 
 Two scripts say everything is fine and they checked almost nothing. First you decide on paper what each account can do. Then you fix the scripts, close what was left open and give a container only what it needs.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Part 3, the PowerShell one, uses class 12, to go deeper: you can skip it. Do the other three.
+-->
 
 - **Allowed help: documentation.** Classes 8 to 12, `man` and the pages they link to are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** Parts 1 and 4, on paper. Parts 2 and 3 are scripts. **One system is enough, and so is having neither:** everything needed to follow them by hand is here.
@@ -203,15 +205,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A script:** run the case in your test folder, or follow it line by line.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, objectives 1, 2 and 4 count. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version, objectives 1, 2 and 4 count.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all four parts in a single message, without personal data. In the essential version, 1, 2 and 4. If your output shows your user name, change it.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all four parts in a single message, without personal data.<!-- con-niveles  In the essential version, 1, 2 and 4.--> If your output shows your user name, change it.
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific fact. If something is missing, it names everything that is missing and gives you hints, not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can misread a permission, say a script works without having run it or call something achieved when it is not. Do not believe it without looking:
 

@@ -19,6 +19,7 @@ No pegues datos personales, contraseñas, claves ni información confidencial, t
 ## El prompt
 
 ```text
+<!-- con-niveles
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
 
 Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, este párrafo y la lista que
@@ -32,6 +33,7 @@ corresponde»: no me lo pidas ni lo cuentes como faltante. Las demás reglas val
   servidor contestando. Repetir la instalación en un sistema limpio es optativo.
 - Objetivo 4: igual que en la completa.
 
+-->
 Actuá como validador de un proyecto de estudio. Te voy a pegar mi trabajo y me vas a decir,
 objetivo por objetivo, si está logrado y qué dato de mi trabajo lo muestra. No lo rehagas: si algo
 falta, dame una pista y yo lo corrijo. Seguí estas reglas durante toda la conversación, aunque más
@@ -121,7 +123,7 @@ Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o e
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hiciste la esencial, no cuentan «Scripts» ni «Repetición»: en su lugar, tiene que verse un cambio que deshiciste, con su salida.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está.<!-- con-niveles  Si hiciste la esencial, no cuentan «Scripts» ni «Repetición»: en su lugar, tiene que verse un cambio que deshiciste, con su salida.-->
 
 - [ ] **Scripts.** Volví a una máquina virtual limpia, seguí solo lo escrito y no tuve que agregar nada a mano.
 - [ ] **Documentación.** Dice el sistema, lo que hace falta antes, el orden y el resultado esperado.

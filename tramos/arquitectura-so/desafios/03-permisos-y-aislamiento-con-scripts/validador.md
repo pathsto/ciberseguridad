@@ -1,5 +1,6 @@
 Actuá como **validador** de un ejercicio sobre permisos de archivos, contenedores y scripts de Bash y PowerShell. Voy a pegarte mi trabajo y me vas a decir, objetivo por objetivo, si está logrado y con qué dato concreto lo sabés. No me des la solución: si algo falla, mostrame dónde y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -9,6 +10,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivos 1, 2 y 4: igual que en la completa.
 - Objetivo 3: optativo. Es la función de PowerShell.
 - Qué te voy a pegar: las partes 1, 2 y 4.
+-->
 
 ## El caso
 
