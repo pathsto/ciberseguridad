@@ -2,7 +2,9 @@
 
 Una regla avisa 26 veces por semana y casi nadie la lee. Medís lo habitual, contás cuánto sirve esa cola, reescribís la regla, la probás con otra semana y escribís la ficha del aviso que importaba.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 11; la 2, la 12, y la 3, la 13. Son para profundizar: podés saltearlas. Hacé la 4, la ficha de V1, que es la del objetivo 4. Te alcanza con bajar `registros.txt`.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de [Suricata 7.0.10](https://docs.suricata.io/en/suricata-7.0.10/rules/index.html), en inglés. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. Con Python podés sacar la mediana y leer las tablas, pero no hace falta. No necesitás Suricata ni una máquina virtual.
@@ -75,7 +77,7 @@ Al final, una línea aparte: qué hacés con el texto que vino en `http_user_age
 
 ## Qué entregás
 
-Un solo texto con las cuatro partes. En la versión esencial, solo la 4.
+Un solo texto con las cuatro partes.<!-- con-niveles  En la versión esencial, solo la 4.-->
 
 ## Comprobá tu trabajo
 
@@ -89,15 +91,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Tu ficha:** buscá cada hora y cada cantidad en el renglón que citaste.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuenta solo el objetivo 4. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuenta solo el objetivo 4.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá tus cuatro partes, o solo la 4 en la esencial, en un solo mensaje, sin datos personales.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá tus cuatro partes<!-- con-niveles , o solo la 4 en la esencial,--> en un solo mensaje, sin datos personales.
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede leer mal una regla, decir que la corrió en Suricata sin tenerlo o dar por logrado algo que no lo está. No le creas sin mirar:
 

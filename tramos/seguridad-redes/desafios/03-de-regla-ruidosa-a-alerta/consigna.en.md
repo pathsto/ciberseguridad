@@ -1,12 +1,14 @@
 ---
-original: e306d955b91b
+original: 5daa5df7eb56
 ---
 
 **`semana-2.csv` is for part 3.** Do not open it before that: it is where you test your rule with data you did not use to write it. You can open the other two files from the start.
 
 A rule alerts 26 times a week and hardly anyone reads it. You measure what is usual, count how useful that queue is, rewrite the rule, test it with another week and write the card for the alert that mattered.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Part 1 uses class 11; part 2, class 12; and part 3, class 13. They are to go deeper: you can skip them. Do part 4, the card for V1, which is the one for objective 4. Downloading `registros.txt` is enough.
+-->
 
 - **Help allowed: documentation.** The class readings and the [Suricata 7.0.10](https://docs.suricata.io/en/suricata-7.0.10/rules/index.html) documentation are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. With Python you can work out the median and read the tables, but you do not need it. You do not need Suricata or a virtual machine.
@@ -90,7 +92,7 @@ At the end, a separate line: what you do with the text that came in `http_user_a
 
 ## What you hand in
 
-A single text with the four parts. In the essential version, only part 4.
+A single text with the four parts.<!-- con-niveles  In the essential version, only part 4.-->
 
 ## Check your work
 
@@ -104,15 +106,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **Your card:** look up each time and each amount on the line you cited.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, only objective 4 counts. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version, only objective 4 counts.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste your four parts, or only part 4 in the essential version, in a single message, without personal data.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste your four parts<!-- con-niveles , or only part 4 in the essential version,--> in a single message, without personal data.
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can misread a rule, say it ran it in Suricata without having it or call something achieved when it is not. Do not believe it without looking:
 

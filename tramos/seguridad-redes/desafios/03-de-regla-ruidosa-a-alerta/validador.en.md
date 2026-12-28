@@ -1,9 +1,10 @@
 ---
-original: 28b5b395c7b0
+original: 87eb67c2b00a
 ---
 
 Act as the **validator** of an exercise on network alerts. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which specific fact shows it. Do not give me the solution: if something fails, show me the case and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
 
+<!-- con-niveles
 ## Which version I did
 
 Version I did: ______ (write “essential” or “full” here)
@@ -14,6 +15,7 @@ If that line is blank, ask me which one I did and wait. If I did the full one, t
 - Objectives 1, 2 and 3: optional. They are what is usual, the week 1 queue and the new rule.
 - What I will paste: only part 4.
 - The last line: if objective 4 is “achieved”, tell me to look up in the files two of the records I cited in the card myself.
+-->
 
 ## The case
 

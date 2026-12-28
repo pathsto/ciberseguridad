@@ -1,10 +1,12 @@
 ---
-original: 1b1c6f5f536d
+original: 1132ca001943
 ---
 
 It follows the same order as the challenge: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** go straight to part 4. That one is enough.
+-->
 
 ## 1. What is usual
 
@@ -109,7 +111,7 @@ The 15.9 MB are similar to what came down from `lotes`. That is a reason to hurr
 
 ## 5. How to go on
 
-- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and objective 4 in the essential one. Keep your work.
+- **<!-- con-niveles The objectives of your version--><!-- sin-niveles -->All four objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete.<!-- con-niveles  That is all four in the full version, and objective 4 in the essential one.--> Keep your work.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you had to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** look up the row or the line. What is there is what counts.
 

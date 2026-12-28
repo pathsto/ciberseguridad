@@ -1,10 +1,12 @@
 ---
-original: 83e0aa3e1990
+original: 7604d553a499
 ---
 
 A small factory has a host where an AI agent works, and from there you can reach almost everything. You find out what is on the network, count how far you can get today and build a plan that reaches less and keeps every task working.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Part 2, the one about the advertisement, uses class 3, to go deeper: you can skip it. Do the other four. All four objectives count, and objective 1, without the advertisement.
+-->
 
 - **What you download.** A single text file, `salidas.txt`: what the servers, the router and a capture showed. Further down, “The output” says what each section has and translates its notes, which are in Spanish. It contains no results: you can open it from the start.
 - **Help allowed: documentation.** The class readings and the [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html) manual are fine. The assistant is optional and only comes in once you have finished.
@@ -116,7 +118,7 @@ Then hand in the count from `agente` with your plan and four tests: two connecti
 
 ## What you hand in
 
-A single text with the five parts. In the essential version, without part 2.
+A single text with the five parts.<!-- con-niveles  In the essential version, without part 2.-->
 
 ## Check your work
 
@@ -130,15 +132,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A reached host:** write the path from `agente`, step by step, and what allows each step.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, objective 1 counts without part 2. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version, objective 1 counts without part 2.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste your five parts, or the four of the essential version, in a single message, without personal data.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste your five parts<!-- con-niveles , or the four of the essential version,--> in a single message, without personal data.
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can skip a rule, miscount a path or call something achieved when it is not. Do not believe it without looking:
 

@@ -1,6 +1,8 @@
 En una estación que mide un glaciar, alguien leyó cientos de fotos una noche y después salió algo grande a internet. Con registros de seis lugares, y uno con la hora mal, armás la línea de tiempo, decidís qué está probado y limitás el acceso que quedó abierto.
 
+<!-- con-niveles
 **Alcanza con las clases esenciales.** La 7 y la 10 ayudan, pero son para profundizar: no hacen falta.
+-->
 
 - **Qué bajás.** Un solo archivo de texto, `registros.txt`: lo que anotaron el router, los dos sensores y los servidores aquella noche. Al final de «El caso» está qué trae cada sección. No contiene resultados: podés abrirlo desde el principio.
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y el manual [sshd(8)](https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html), en inglés, en la parte «AUTHORIZED_KEYS FILE FORMAT». El asistente es optativo y entra recién cuando terminaste.

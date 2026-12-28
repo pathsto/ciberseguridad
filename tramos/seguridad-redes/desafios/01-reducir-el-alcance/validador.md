@@ -1,5 +1,6 @@
 Actuá como **validador** de un ejercicio de seguridad de redes. Voy a pegarte cinco partes y me vas a decir, objetivo por objetivo, si está logrado y con qué dato concreto lo sabés. No me des la solución: si algo falla, mostrame el caso y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -9,6 +10,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivo 1: solo la parte 1. La 2, la del anuncio, es optativa: como evidencia alcanza con un renglón que cité, sin la frase que pone el límite.
 - Objetivos 2, 3 y 4: igual que en la completa.
 - Qué te voy a pegar: las partes 1, 3, 4 y 5.
+-->
 
 ## El caso
 

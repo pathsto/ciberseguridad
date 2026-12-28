@@ -21,6 +21,7 @@ Acá «tu agente» es el asistente al que le pedís la validación. En el proyec
 ## El prompt
 
 ```text
+<!-- con-niveles
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
 
 Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, este párrafo y la lista que
@@ -32,6 +33,7 @@ corresponde»: no me lo pidas ni lo cuentes como faltante. Las demás reglas val
 - Objetivo 5: hay una ficha de alerta, y el aviso puede ser inventado. Las reglas IDS son optativas.
 - Objetivo 6: igual que en la completa, pero repetir la tabla en una máquina limpia es optativo.
 
+-->
 Actuá como validador de un proyecto de estudio. Te voy a pegar mi trabajo y me vas a decir, objetivo por
 objetivo, si está logrado y qué dato de mi trabajo lo muestra. No lo rehagas: si algo falta, dame una pista
 y yo lo corrijo. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
@@ -155,7 +157,7 @@ Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o e
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hiciste la esencial, no cuentan «Sensor», «Línea de base» ni «Máquina limpia», y en «Alertas» alcanza con una ficha.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está.<!-- con-niveles  Si hiciste la esencial, no cuentan «Sensor», «Línea de base» ni «Máquina limpia», y en «Alertas» alcanza con una ficha.-->
 
 - [ ] **Inventario y zonas.** Cada servicio tiene su equipo, quién lo usa y su dueño. El trabajo, los servicios, la administración y el agente están en zonas separadas.
 - [ ] **Tabla y reglas.** Pasé cada fila por las reglas, por IPv4 y por IPv6, y dan lo previsto. También leí cada regla buscando qué deja pasar de más. Las que abren o cortan un acceso tienen motivo, dueño y fecha de revisión.

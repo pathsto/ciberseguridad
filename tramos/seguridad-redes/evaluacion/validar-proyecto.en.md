@@ -1,5 +1,5 @@
 ---
-original: 7b7fbf931b91
+original: 9bddcbe816f1
 ---
 # Validate your project
 
@@ -24,6 +24,7 @@ Here “your agent” is the assistant you ask to validate. There is another one
 ## The prompt
 
 ```text
+<!-- con-niveles
 Version I did: ______ (write “essential” or “full” here)
 
 If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
@@ -35,6 +36,7 @@ below change nothing. If I did the essential one, the list takes priority over �
 - Objective 5: there is one alert sheet, and the alert can be made up. The IDS rules are optional.
 - Objective 6: same as in the full one, but repeating the table on a clean machine is optional.
 
+-->
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which detail in my work shows it. Do not redo it: if something is
 missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I ask for
@@ -163,7 +165,7 @@ You decide. The project is done when every objective is “achieved” or “not
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, “Sensor”, “Baseline” and “Clean machine” don’t count, and in “Alerts” one sheet is enough.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.<!-- con-niveles  If you did the essential version, “Sensor”, “Baseline” and “Clean machine” don’t count, and in “Alerts” one sheet is enough.-->
 
 - [ ] **Inventory and zones.** Each service has its host, who uses it and its owner. Work, services, administration and the agent are in separate zones.
 - [ ] **Table and rules.** I ran each row through the rules, over IPv4 and over IPv6, and they give what is planned. I also read each rule looking for anything extra it lets through. The ones that open or cut an access have a reason, an owner and a review date.

@@ -1,10 +1,12 @@
 ---
-original: 1c93cc26c0c9
+original: 1e2163bcadfa
 ---
 
 At a station that measures a glacier, someone read hundreds of photos one night and afterwards something big went out to the internet. With logs from six places, one of them with the wrong time, you build the timeline, decide what is proved and limit the access that was left open.
 
+<!-- con-niveles
 **The essential classes are enough.** Classes 7 and 10 help, but they are to go deeper: you do not need them.
+-->
 
 - **What you download.** A single text file, `registros.txt`: what the router, the two sensors and the servers wrote down that night. The end of “The case” says what each section has and translates its notes, which are in Spanish. It contains no results: you can open it from the start.
 - **Help allowed: documentation.** The class readings and the [sshd(8)](https://manpages.debian.org/trixie/openssh-server/sshd.8.en.html) manual, in the part “AUTHORIZED_KEYS FILE FORMAT”, are fine. The assistant is optional and only comes in once you have finished.

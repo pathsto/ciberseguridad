@@ -1,10 +1,12 @@
 ---
-original: c84d73b12340
+original: 5e71c5a45f85
 ---
 
 It follows the same order as the challenge: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** skip part 2, the one about the advertisement.
+-->
 
 ## 1. What is there
 
@@ -27,7 +29,7 @@ It follows the same order as the challenge: you can read one part and fix yours 
 **Objective 1 is “achieved”** with these things:
 
 - the host, with its two lines and what you would do with it today; the two services, with their line and what you would do: turn them off, or find out whether anyone uses them and then turn them off; and one that listens only on its own host;
-- about the advertisement, what is proved kept apart from what is not; two explanations and the fact that would separate them; one measure with something it does not cover; and that neither the proxy nor the filter sees that traffic. In the essential version, this does not count.
+- about the advertisement, what is proved kept apart from what is not; two explanations and the fact that would separate them; one measure with something it does not cover; and that neither the proxy nor the filter sees that traffic.<!-- con-niveles  In the essential version, this does not count.-->
 
 If you treated an attack, who it was or a theft as proved, not yet.
 
@@ -137,7 +139,7 @@ The one most often missed is the last: it is due on the 1st, and the week in sec
 
 ## 6. How to go on
 
-- **All four objectives “achieved”:** the challenge is complete. In the essential version there are four as well, and objective 1 goes without the advertisement. Keep your work.
+- **All four objectives “achieved”:** the challenge is complete.<!-- con-niveles  In the essential version there are four as well, and objective 1 goes without the advertisement.--> Keep your work.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you had to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** look up the line in `salidas.txt` or follow the path in your plan. What is there is what counts.
 

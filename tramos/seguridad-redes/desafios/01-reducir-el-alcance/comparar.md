@@ -1,6 +1,8 @@
 Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** salteá la parte 2, la del anuncio.
+-->
 
 ## 1. Qué hay
 
@@ -23,7 +25,7 @@ Va en el mismo orden que la consigna: podés leer una parte y corregir antes de 
 **El objetivo 1 queda en «logrado»** con estas cosas:
 
 - el equipo, con sus dos renglones y qué harías hoy con él; los dos servicios, con su renglón y qué harías: apagarlos, o averiguar si alguien los usa y después apagarlos; y uno que escucha solo en su equipo;
-- del anuncio, lo probado separado de lo que no; dos explicaciones y el dato que las separaría; una medida con algo que no cubre; y que ni el proxy ni el filtro ven ese tráfico. En la versión esencial, esto no cuenta.
+- del anuncio, lo probado separado de lo que no; dos explicaciones y el dato que las separaría; una medida con algo que no cubre; y que ni el proxy ni el filtro ven ese tráfico.<!-- con-niveles  En la versión esencial, esto no cuenta.-->
 
 Si diste por probado un ataque, quién fue o que robaron algo, todavía no.
 
@@ -133,7 +135,7 @@ El que más se escapa es el último: toca el día 1 y la semana de la sección E
 
 ## 6. Cómo seguir
 
-- **Los cuatro objetivos en «logrado»:** el desafío está cumplido. En la versión esencial también son los cuatro, y el 1, sin lo del anuncio. Guardá tu trabajo.
+- **Los cuatro objetivos en «logrado»:** el desafío está cumplido.<!-- con-niveles  En la versión esencial también son los cuatro, y el 1, sin lo del anuncio.--> Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
 - **Si un asistente te dijo otra cosa,** buscá el renglón en `salidas.txt` o seguí el camino en tu plan. Vale lo que está ahí.
 

@@ -1,6 +1,8 @@
 Una fábrica chica tiene un equipo donde trabaja un agente de IA, y desde ahí se llega a casi todo. Averiguás qué hay en la red, contás hasta dónde se llega hoy y armás un plan que alcanza menos y deja andar todas las tareas.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 2, la del anuncio, usa la clase 3, para profundizar: podés saltearla. Hacé las otras cuatro. Cuentan los cuatro objetivos, y el 1, sin lo del anuncio.
+-->
 
 - **Qué bajás.** Un solo archivo de texto, `salidas.txt`: lo que mostraron los servidores, el router y una captura. Más abajo, «Las salidas» dice qué trae cada sección. No contiene resultados: podés abrirlo desde el principio.
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y el manual [nft(8)](https://manpages.debian.org/trixie/nftables/nft.8.en.html), en inglés. El asistente es optativo y entra recién cuando terminaste.
@@ -112,7 +114,7 @@ Después entregá la cuenta desde `agente` con tu plan y cuatro pruebas: dos con
 
 ## Qué entregás
 
-Un solo texto con las cinco partes. En la versión esencial, sin la 2.
+Un solo texto con las cinco partes.<!-- con-niveles  En la versión esencial, sin la 2.-->
 
 ## Comprobá tu trabajo
 
@@ -126,15 +128,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Un equipo alcanzado:** escribí el camino desde `agente`, paso por paso, y qué permite cada paso.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial, el objetivo 1 cuenta sin la parte 2. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial, el objetivo 1 cuenta sin la parte 2.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá tus cinco partes, o las cuatro de la esencial, en un solo mensaje, sin datos personales.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá tus cinco partes<!-- con-niveles , o las cuatro de la esencial,--> en un solo mensaje, sin datos personales.
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede saltearse una regla, contar mal un camino o dar por logrado algo que no lo está. No le creas sin mirar:
 
