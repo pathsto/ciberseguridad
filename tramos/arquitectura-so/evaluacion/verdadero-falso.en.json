@@ -1,5 +1,5 @@
 {
-  "original": "2bc2a28033a7",
+  "original": "2eaf204ec00d",
   "preguntas": {
     "vf-cpu-01": {
       "enunciado": "In the Little Man Computer, the accumulator holds 9 and mailbox 30 contains 004. ADD 30 runs, and the accumulator ends up at 13.",
@@ -62,7 +62,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "Each program translates with its own page table: the same virtual address can lead to two places in physical memory. Different values are what you would expect. Class 2."
+      "explicacion": "Each program translates with its own page table: the same virtual address can lead to two places in physical memory. Different values are what you would expect. Class 4."
     },
     "vf-cpu-08": {
       "enunciado": "A program reads an address of its own whose page is on disk. There is a page fault, the operating system brings the page in and the program goes on, with no error to fix.",
@@ -71,7 +71,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "The operating system brings the page in, updates the table and repeats the instruction. The program just takes longer. Class 2."
+      "explicacion": "The operating system brings the page in, updates the table and repeats the instruction. The program just takes longer. Class 4."
     },
     "vf-cpu-09": {
       "enunciado": "On a present-day operating system, for a 200 MB program to start running, 200 MB of free physical memory are needed.",
@@ -278,7 +278,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "`fork` duplicates the caller: the child carries on with the same program and a copy of the memory. Changing programs takes another step, `execve`. Class 6."
+      "explicacion": "`fork` duplicates the caller: the child carries on with the same program and a copy of the memory. Changing programs takes another step, `execve`. Class 7."
     },
     "vf-sis-02": {
       "enunciado": "On Windows, a process has 4410 in `ParentProcessId`, and today 4410 is a browser. That browser may not be the one that created it.",
@@ -566,7 +566,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "Bash carries on with the next line, which works on something that was not done. To stop you have to ask for it, for example with `|| exit 1`. Class 14."
+      "explicacion": "Bash carries on with the next line, which works on something that was not done. To stop you have to ask for it, for example with `|| exit 1`. Class 11."
     },
     "vf-srv-06": {
       "enunciado": "Every time it runs, a script creates a new file, with the date and time in its name, and leaves the earlier ones. That proves it is not idempotent.",
@@ -593,7 +593,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "With the variable empty, the path becomes `/etc`. That is why arguments are checked at the top, before changing anything. Class 14."
+      "explicacion": "With the variable empty, the path becomes `/etc`. That is why arguments are checked at the top, before changing anything. Class 11."
     },
     "vf-dia-01": {
       "enunciado": "The installation scripts exit with 0 on a clone of the server made today. That test shows they are enough to set up another one from a freshly installed system.",
@@ -602,7 +602,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "The clone already has everything the first machine had, including what nobody wrote down. To know whether what is written is enough you need a new installation. Class 15."
+      "explicacion": "The clone already has everything the first machine had, including what nobody wrote down. To know whether what is written is enough you need a new installation. Class 13."
     },
     "vf-dia-02": {
       "enunciado": "On a freshly installed machine, someone follows the sheet to the letter. A script stops because a user account that no step creates is missing. That proves that what is written is not enough yet.",
@@ -611,7 +611,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "The new machine has nothing that is not on the sheet or in the scripts. If something is missing, someone did it on the first one and did not write it down. Class 15."
+      "explicacion": "The new machine has nothing that is not on the sheet or in the scripts. If something is missing, someone did it on the first one and did not write it down. Class 13."
     },
     "vf-dia-03": {
       "enunciado": "In Bash, someone writes `mkdir copia && cp notas.txt copia/` in a folder where `copia` already exists. `cp` copies the file anyway.",
@@ -638,7 +638,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "A test separates two causes if it gives a different result depending on which one is true. `namei -l`, for example, shows at which component the path breaks. Class 16."
+      "explicacion": "A test separates two causes if it gives a different result depending on which one is true. `namei -l`, for example, shows at which component the path breaks. Class 13."
     },
     "vf-dia-06": {
       "enunciado": "A server stopped answering, someone restarted the machine and it worked again. The fact that it came back shows what the cause was.",
@@ -656,7 +656,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "An observation holds for the moment it was made. Between 9 and 11 someone may have changed them: you have to look again. Class 16."
+      "explicacion": "An observation holds for the moment it was made. Between 9 and 11 someone may have changed them: you have to look again. Class 13."
     },
     "vf-dia-08": {
       "enunciado": "A service's password was published in a git repository yesterday, and today it is no longer in the file. The first thing to do is still to change it.",
@@ -666,6 +666,15 @@
         "I don't know"
       ],
       "explicacion": "Yesterday's version stays in the history and may be in other people's copies. Once it has been changed, the one that can be seen opens nothing. Class 16."
+    },
+    "vf-dia-09": {
+      "enunciado": "nginx answers 404 when a file is requested, and the file is on the disk. Since it is an access problem, it makes sense to start with its permissions.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. 404 means nginx found nothing at the path it looked in. Without permission it answers 403. You have to check which folder it looks in. Class 13."
     }
   }
 }

@@ -67,5 +67,6 @@ disabled
 - Cada foto ve una sola clase de cambio. «Sin diferencias» en una no dice nada de las otras.
 - `/usr` es de los paquetes; tu configuración va en `/etc`, tus programas en `/usr/local` y los datos que servís en `/srv`.
 - Escrito, cargado y al arrancar son tres estados. Se comprueban por separado, y un reinicio los prueba juntos.
+- Una foto habla del momento en que se sacó. Si pasó un rato, sacala de nuevo antes de concluir.
 
 > **Fuente:** que los cambios no se aplican hasta recargar o reiniciar, y que nginx vuelve a la configuración anterior si la nueva falla, de [Beginner’s Guide](https://nginx.org/en/docs/beginners_guide.html) y [Controlling nginx](https://nginx.org/en/docs/control.html), de nginx. Que Debian comprueba la configuración antes de arrancar el servicio, del archivo [nginx.service](https://sources.debian.org/src/nginx/1.26.3-3+deb13u12/debian/nginx-common.nginx.service/) del paquete. `reload`, `enable`, `disable`, `is-active` e `is-enabled`, de [systemctl(1)](https://manpages.debian.org/trixie/systemd/systemctl.1.en.html). Que un puerto ocupado no hace fallar el `reload`, del [código fuente de nginx 1.26.3](https://github.com/nginx/nginx/blob/release-1.26.3/src/core/ngx_connection.c). Todo eso solo se enlaza. El caso y la tabla de estados son propios.

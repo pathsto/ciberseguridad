@@ -3,6 +3,7 @@
     {
       "id": "vf-cpu-01",
       "nivel": "profundizar",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En la computadora del hombrecito, el acumulador vale 9 y el buzón 30 contiene 004. Se ejecuta ADD 30, y el acumulador queda en 13.",
       "opciones": [
@@ -16,6 +17,7 @@
     {
       "id": "vf-cpu-02",
       "nivel": "profundizar",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En la computadora del hombrecito, el buzón 40 contiene 902. Al ejecutar LDA 40, la máquina copia el acumulador a la salida.",
       "opciones": [
@@ -29,6 +31,7 @@
     {
       "id": "vf-cpu-03",
       "nivel": "profundizar",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En la computadora del hombrecito, el acumulador vale 25 y se ejecuta STA 60. El número se muda al buzón 60, y el acumulador queda en 0.",
       "opciones": [
@@ -42,6 +45,7 @@
     {
       "id": "vf-cpu-04",
       "nivel": "profundizar",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una máquina usa direcciones de 9 bits. Si pasa a usar direcciones de 10 bits, nombra el doble de lugares de memoria.",
       "opciones": [
@@ -55,6 +59,7 @@
     {
       "id": "vf-cpu-05",
       "nivel": "profundizar",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Una caché tarda 3 ciclos y cada miss agrega 40 ciclos de memoria. Con un miss cada 8 accesos, el tiempo medio de acceso es de 5 ciclos.",
       "opciones": [
@@ -68,6 +73,7 @@
     {
       "id": "vf-cpu-06",
       "nivel": "profundizar",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En una caché direct-mapped de 10 líneas, vacía salvo por el buzón 16, un programa pide el buzón 76. Es un miss y reemplaza al 16, porque a los dos les toca la misma línea.",
       "opciones": [
@@ -81,6 +87,7 @@
     {
       "id": "vf-cpu-07",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Dos programas leen su propia dirección virtual 52 y obtienen valores distintos. Uno de los dos leyó un dato dañado.",
       "opciones": [
@@ -89,11 +96,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Cada programa traduce con su propia tabla de páginas: la misma dirección virtual puede llevar a dos lugares de la memoria física. Que los valores difieran es lo esperable. Clase 2."
+      "explicacion": "Cada programa traduce con su propia tabla de páginas: la misma dirección virtual puede llevar a dos lugares de la memoria física. Que los valores difieran es lo esperable. Clase 4."
     },
     {
       "id": "vf-cpu-08",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un programa lee una dirección suya cuya página está en el disco. Hay un page fault, el sistema operativo trae la página y el programa sigue, sin que haya un error que corregir.",
       "opciones": [
@@ -102,11 +110,12 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "El sistema operativo trae la página, actualiza la tabla y repite la instrucción. El programa solo tarda más. Clase 2."
+      "explicacion": "El sistema operativo trae la página, actualiza la tabla y repite la instrucción. El programa solo tarda más. Clase 4."
     },
     {
       "id": "vf-cpu-09",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En un sistema operativo actual, para que un programa de 200 MB empiece a correr hacen falta 200 MB de memoria física libres.",
       "opciones": [
@@ -120,6 +129,7 @@
     {
       "id": "vf-cpu-10",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En Linux, `/proc/<PID>/maps` muestra una región de un proceso con los permisos `r-xp`. El proceso puede leer y ejecutar lo que hay ahí, y no puede escribirlo.",
       "opciones": [
@@ -133,6 +143,7 @@
     {
       "id": "vf-cpu-11",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Dos procesos del mismo programa pueden usar un mismo frame para sus instrucciones. Para eso, los dos tienen que tener permiso de escribir en él.",
       "opciones": [
@@ -146,6 +157,7 @@
     {
       "id": "vf-cpu-12",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un proceso pide memoria mientras corre, y su heap crece. El espacio de direcciones de los demás procesos queda como estaba.",
       "opciones": [
@@ -159,6 +171,7 @@
     {
       "id": "vf-vir-01",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Una computadora con 8 GB corre una máquina virtual de VirtualBox con 6 GB de memoria base. Mientras corre, los programas de afuera pueden seguir contando con los 8 GB.",
       "opciones": [
@@ -172,6 +185,7 @@
     {
       "id": "vf-vir-02",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Una máquina virtual con Linux tiene 4096 MB asignados y, adentro, `free -m` muestra un total de 3915. Ese número es compatible con que haya recibido toda la memoria.",
       "opciones": [
@@ -185,6 +199,7 @@
     {
       "id": "vf-vir-03",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Un programa corre en una máquina virtual y lee una dirección. La tabla de páginas que arma el sistema guest da directamente el lugar en la memoria del host.",
       "opciones": [
@@ -198,6 +213,7 @@
     {
       "id": "vf-vir-04",
       "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "En una máquina virtual de VirtualBox, alguien guarda `foto.png` en el disco virtual. En las carpetas del host no aparece ningún archivo nuevo con ese nombre.",
       "opciones": [
@@ -211,6 +227,7 @@
     {
       "id": "vf-vir-05",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "En una máquina con Ubuntu corre Docker Engine, con su configuración de fábrica, y un contenedor con archivos de openSUSE. `uname -r` muestra adentro la misma versión de kernel que afuera.",
       "opciones": [
@@ -224,6 +241,7 @@
     {
       "id": "vf-vir-06",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "En Linux, dos contenedores de Docker salen de la misma imagen y ninguno tiene carpetas montadas. Que un archivo creado en uno aparezca en el otro es lo esperable.",
       "opciones": [
@@ -237,6 +255,7 @@
     {
       "id": "vf-vir-07",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "En Linux corren dos contenedores de Docker, con la configuración de fábrica. Adentro del primero, `ps -e` puede mostrar los procesos del segundo.",
       "opciones": [
@@ -250,6 +269,7 @@
     {
       "id": "vf-vir-08",
       "nivel": "esencial",
+      "clase": 10,
       "tipo": "opcion",
       "enunciado": "En Linux, un contenedor corre con la cuenta 1500, sin reasignar cuentas, y tiene montada una carpeta de la máquina. Los permisos de esa carpeta valen para el número 1500, aunque no tenga nombre.",
       "opciones": [
@@ -263,6 +283,7 @@
     {
       "id": "vf-pro-01",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un proceso estaba bloqueado, a la espera de un dato del disco, y el dato llegó. Todavía puede tener que esperar a que le toque la CPU.",
       "opciones": [
@@ -276,6 +297,7 @@
     {
       "id": "vf-pro-02",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En Linux, `ps` muestra un proceso en estado `R`. Con eso se sabe que, en ese momento, una CPU está ejecutando sus instrucciones.",
       "opciones": [
@@ -289,6 +311,7 @@
     {
       "id": "vf-pro-03",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En Linux, `ps` muestra veinte procesos en estado `S` y la CPU casi no se usa. Eso puede pasar en una máquina a la que no le falla nada.",
       "opciones": [
@@ -302,6 +325,7 @@
     {
       "id": "vf-pro-04",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En una computadora hay dos copias abiertas del mismo lector de PDF. Una se cierra por un error de memoria. La otra se cierra también, porque las dos ejecutan las mismas instrucciones.",
       "opciones": [
@@ -315,6 +339,7 @@
     {
       "id": "vf-pro-05",
       "nivel": "profundizar",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Dos hilos suman en la misma variable global, sin nada que los coordine. En una máquina con una sola CPU corre un hilo por vez, y eso alcanza para que no se pierda ninguna suma.",
       "opciones": [
@@ -328,6 +353,7 @@
     {
       "id": "vf-pro-06",
       "nivel": "profundizar",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "En Linux, uno de los tres hilos de un proceso abre un archivo y recibe el descriptor 4. Otro hilo del proceso también lee con el 4, porque los archivos abiertos son de los tres.",
       "opciones": [
@@ -341,6 +367,7 @@
     {
       "id": "vf-pro-07",
       "nivel": "profundizar",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "En Linux, un programa trabaja con cuatro hilos. Uno que no es el principal llama a `exit`. Que los otros tres sigan hasta terminar lo suyo es lo esperable.",
       "opciones": [
@@ -354,6 +381,7 @@
     {
       "id": "vf-pro-08",
       "nivel": "profundizar",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Dos hilos ejecutan a la vez la misma función, que lleva una cuenta en una variable local. Cuando uno suma, la cuenta del otro queda como estaba.",
       "opciones": [
@@ -367,6 +395,7 @@
     {
       "id": "vf-pro-09",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En Linux, el proceso con PID 3120 terminó hace un mes. Un programa que no tiene nada que ver puede tener hoy el PID 3120 en esa misma máquina.",
       "opciones": [
@@ -380,6 +409,7 @@
     {
       "id": "vf-pro-10",
       "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "El sistema operativo saca de la CPU a un proceso que estaba a mitad de una cuenta y pone a otro. Cuando el primero vuelve, tiene que empezar la cuenta de nuevo.",
       "opciones": [
@@ -393,6 +423,7 @@
     {
       "id": "vf-sis-01",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "En Linux, un programa llama a `fork`. El proceso hijo arranca ejecutando otro programa, con la memoria vacía.",
       "opciones": [
@@ -401,11 +432,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "`fork` duplica al que la llama: el hijo sigue con el mismo programa y una copia de la memoria. Para cambiar de programa hace falta otro paso, `execve`. Clase 6."
+      "explicacion": "`fork` duplica al que la llama: el hijo sigue con el mismo programa y una copia de la memoria. Para cambiar de programa hace falta otro paso, `execve`. Clase 7."
     },
     {
       "id": "vf-sis-02",
       "nivel": "profundizar",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "En Windows, un proceso tiene 4410 en `ParentProcessId`, y hoy el 4410 es un navegador. Ese navegador puede no ser quien lo creó.",
       "opciones": [
@@ -419,6 +451,7 @@
     {
       "id": "vf-sis-03",
       "nivel": "profundizar",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "En Windows, dos copias de un programa muestran working sets de 40 MB y 38 MB. Esos dos números alcanzan para saber que cerrar la segunda libera 38 MB.",
       "opciones": [
@@ -432,6 +465,7 @@
     {
       "id": "vf-sis-04",
       "nivel": "profundizar",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "En Windows, un proceso tiene tres hilos. Que ninguno de los tres identificadores coincida con el PID es lo esperable en ese sistema.",
       "opciones": [
@@ -445,6 +479,7 @@
     {
       "id": "vf-sis-05",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "En Linux, un programa pide 4096 bytes con `read` y recibe 120. Ese número es compatible con una lectura que anduvo bien.",
       "opciones": [
@@ -458,6 +493,7 @@
     {
       "id": "vf-sis-06",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un editor corre en modo usuario y su cuenta tiene permiso sobre un archivo. Con ese permiso, el editor puede darle por su cuenta las órdenes al disco para leerlo.",
       "opciones": [
@@ -471,6 +507,7 @@
     {
       "id": "vf-sis-07",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "En Linux, un proceso de un solo hilo tiene abiertos los descriptores 0, 1, 2, 3 y 5. Si abre otro archivo con éxito, recibe el 4.",
       "opciones": [
@@ -484,6 +521,7 @@
     {
       "id": "vf-sis-08",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "En Linux, `strace` muestra que un programa abrió y leyó entero su archivo de configuración. La traza prueba así que está usando esos valores.",
       "opciones": [
@@ -497,6 +535,7 @@
     {
       "id": "vf-sis-09",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "En Linux, un programa muestra la hora correcta. Su traza completa, hecha con `strace`, no trae ninguna llamada que la consulte. Las dos cosas pueden pasar juntas.",
       "opciones": [
@@ -510,6 +549,7 @@
     {
       "id": "vf-sis-10",
       "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "En Linux, un programa abre un archivo común de 9000 bytes y llama dos veces seguidas a `read`, pidiendo 4096. La segunda le trae otra vez los primeros 4096 bytes del archivo.",
       "opciones": [
@@ -523,6 +563,7 @@
     {
       "id": "vf-arc-01",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En Linux, `ls -i` da el mismo número de inode para `coro/lista.txt` y `archivo/copia.txt`, dos archivos comunes del mismo sistema de archivos. Eso alcanza para saber que son un solo archivo con dos nombres.",
       "opciones": [
@@ -536,6 +577,7 @@
     {
       "id": "vf-arc-02",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En Linux, un enlace simbólico lleva a `notas.txt`, en la misma carpeta. Alguien renombra el archivo a `viejas.txt`, y todavía se puede abrir por el enlace.",
       "opciones": [
@@ -549,6 +591,7 @@
     {
       "id": "vf-arc-03",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En Linux, abrir `a/b/c.txt` da el error `ENOTDIR`. Eso indica que `b` es una carpeta y que adentro no hay ningún `c.txt`.",
       "opciones": [
@@ -562,6 +605,7 @@
     {
       "id": "vf-arc-04",
       "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En Linux, sobre ext4, `stat` muestra que una carpeta tiene 5 enlaces. Ese número alcanza para saber que adentro hay 3 subcarpetas.",
       "opciones": [
@@ -575,6 +619,7 @@
     {
       "id": "vf-arc-05",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "En Linux, `actas.txt` es `----rw-r--`. Irma, que no es root, es su dueña y además está en su grupo, así que puede leerlo con el permiso del grupo.",
       "opciones": [
@@ -588,6 +633,7 @@
     {
       "id": "vf-arc-06",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "En Linux, una carpeta es `drwx--x--x` y adentro hay un archivo `-rw-r--r--`. Otra cuenta no llega a listar la carpeta, pero sí a leer el archivo si sabe su nombre.",
       "opciones": [
@@ -601,6 +647,7 @@
     {
       "id": "vf-arc-07",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "En Linux, root suma a Pía a un grupo mientras Pía tiene una terminal abierta. En esa terminal, un archivo del grupo puede seguir dando «Permission denied».",
       "opciones": [
@@ -614,6 +661,7 @@
     {
       "id": "vf-arc-08",
       "nivel": "esencial",
+      "clase": 9,
       "tipo": "opcion",
       "enunciado": "En Linux, la carpeta `turnos` es de Omar, con `rwx` y sin sticky bit. Adentro hay un archivo de otra cuenta en `-rw-------`. Omar no puede cambiarle el nombre.",
       "opciones": [
@@ -627,6 +675,7 @@
     {
       "id": "vf-scr-01",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En Bash, la variable `nombre` vale `acta de mayo`. `mkdir \"$nombre\"`, con comillas dobles, crea tres carpetas.",
       "opciones": [
@@ -640,6 +689,7 @@
     {
       "id": "vf-scr-02",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En Bash, alguien corre `ls /no-existe`, que falla. Después corre `date`, que anda, y por último `echo $?`. Aparece un 0, porque `$?` guarda el código del último comando.",
       "opciones": [
@@ -653,6 +703,7 @@
     {
       "id": "vf-scr-03",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En Linux, un control corrido con `sudo` leyó sin problemas todos los archivos de una carpeta. De ahí no sale si Elsa, que tiene una cuenta común, tiene permiso para leerlos.",
       "opciones": [
@@ -666,6 +717,7 @@
     {
       "id": "vf-scr-04",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En Linux, `revisar.sh` es un script de Bash con permisos `-rwx--x--x`. Otra cuenta común puede correrlo con `./revisar.sh`.",
       "opciones": [
@@ -679,6 +731,7 @@
     {
       "id": "vf-scr-05",
       "nivel": "profundizar",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "En PowerShell, con la configuración de fábrica y sin ningún proceso `zeta`, `try { Get-Process -Name zeta } catch { 'no está' }` escribe «no está».",
       "opciones": [
@@ -692,6 +745,7 @@
     {
       "id": "vf-scr-06",
       "nivel": "profundizar",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "En PowerShell, `Get-Process -Name zeta*` no muestra filas ni un error. Es lo que corresponde si ningún proceso tiene un nombre que empiece así.",
       "opciones": [
@@ -705,6 +759,7 @@
     {
       "id": "vf-scr-07",
       "nivel": "profundizar",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "Una función de PowerShell termina en `Format-Table` y muestra la columna `Id`. Quien la llama puede filtrar después su resultado por la propiedad `Id`.",
       "opciones": [
@@ -717,7 +772,8 @@
     },
     {
       "id": "vf-scr-08",
-      "nivel": "esencial",
+      "nivel": "profundizar",
+      "clase": 12,
       "tipo": "opcion",
       "enunciado": "En Windows, una sesión común de PowerShell muestra vacía la ruta de un proceso de otra cuenta. Ese vacío puede ser un dato que la sesión no alcanza a ver.",
       "opciones": [
@@ -731,6 +787,7 @@
     {
       "id": "vf-scr-09",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En Bash, la variable `sala` vale `norte`. La orden `echo 'Sala: $sala'`, con comillas simples, escribe `Sala: $sala`.",
       "opciones": [
@@ -744,6 +801,7 @@
     {
       "id": "vf-scr-10",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "Un script de Bash corre hasta su última línea, que es `exit 3`. Justo después, `echo $?` muestra un 0.",
       "opciones": [
@@ -757,6 +815,7 @@
     {
       "id": "vf-srv-01",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "En Debian, nginx está habilitado para arrancar con la máquina, y alguien corre `systemctl stop nginx`. Al apagar y encender la máquina, nginx sigue detenido.",
       "opciones": [
@@ -770,6 +829,7 @@
     {
       "id": "vf-srv-02",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "En Debian, nginx contesta bien y `systemctl is-enabled nginx` dice `disabled`. Que ahora ande no asegura que arranque cuando se encienda la máquina.",
       "opciones": [
@@ -783,6 +843,7 @@
     {
       "id": "vf-srv-03",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "En Linux, los workers de nginx corren como `www-data`. Alguien pide un archivo que existe, es de otra cuenta y está en `-rw-------`. Que la respuesta sea un 403 es lo esperable.",
       "opciones": [
@@ -796,6 +857,7 @@
     {
       "id": "vf-srv-04",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "En un servidor con Linux, los hashes de los archivos de `/etc` dan igual antes y después de un cambio. Queda probado que ahí tampoco cambiaron los permisos.",
       "opciones": [
@@ -809,6 +871,7 @@
     {
       "id": "vf-srv-05",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En Bash, un script tiene cinco órdenes y ninguna línea dice qué hacer si algo falla. Cuando falla la segunda, Bash corta el script ahí.",
       "opciones": [
@@ -817,11 +880,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Bash sigue con la línea de abajo, que trabaja sobre algo que no quedó hecho. Para cortar hay que pedirlo, por ejemplo con `|| exit 1`. Clase 14."
+      "explicacion": "Bash sigue con la línea de abajo, que trabaja sobre algo que no quedó hecho. Para cortar hay que pedirlo, por ejemplo con `|| exit 1`. Clase 11."
     },
     {
       "id": "vf-srv-06",
       "nivel": "profundizar",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Cada vez que corre, un script crea un archivo nuevo, con la fecha y la hora en el nombre, y deja los anteriores. Eso demuestra que no es idempotente.",
       "opciones": [
@@ -834,7 +898,8 @@
     },
     {
       "id": "vf-srv-07",
-      "nivel": "esencial",
+      "nivel": "profundizar",
+      "clase": 14,
       "tipo": "opcion",
       "enunciado": "Un script crea una carpeta con `mkdir`. La segunda corrida da un error porque la carpeta ya existe, y eso demuestra que la máquina quedó distinta de como estaba.",
       "opciones": [
@@ -848,6 +913,7 @@
     {
       "id": "vf-srv-08",
       "nivel": "esencial",
+      "clase": 11,
       "tipo": "opcion",
       "enunciado": "En Linux, un script escribe en `\"$raiz/etc\"` y la variable `raiz` llega vacía. Sin una comprobación previa, puede terminar escribiendo en el `/etc` de la máquina.",
       "opciones": [
@@ -856,11 +922,12 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Con la variable vacía, la ruta queda en `/etc`. Por eso los argumentos se comprueban arriba, antes de cambiar algo. Clase 14."
+      "explicacion": "Con la variable vacía, la ruta queda en `/etc`. Por eso los argumentos se comprueban arriba, antes de cambiar algo. Clase 11."
     },
     {
       "id": "vf-dia-01",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Los scripts de instalación salen con 0 en un clon del servidor hecho hoy. Con esa prueba se sabe que alcanzan para montar otro desde un sistema recién instalado.",
       "opciones": [
@@ -869,11 +936,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "El clon ya trae todo lo que tenía la primera máquina, también lo que nadie escribió. Para saber si lo escrito alcanza hace falta una instalación nueva. Clase 15."
+      "explicacion": "El clon ya trae todo lo que tenía la primera máquina, también lo que nadie escribió. Para saber si lo escrito alcanza hace falta una instalación nueva. Clase 13."
     },
     {
       "id": "vf-dia-02",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "En una máquina recién instalada, alguien sigue la hoja al pie de la letra. Un script corta porque falta una cuenta de usuario que ningún paso crea. Eso prueba que lo escrito todavía no alcanza.",
       "opciones": [
@@ -882,11 +950,12 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "La máquina nueva no trae nada que no esté en la hoja o en los scripts. Si falta algo, alguien lo hizo en la primera y no lo escribió. Clase 15."
+      "explicacion": "La máquina nueva no trae nada que no esté en la hoja o en los scripts. Si falta algo, alguien lo hizo en la primera y no lo escribió. Clase 13."
     },
     {
       "id": "vf-dia-03",
       "nivel": "profundizar",
+      "clase": 15,
       "tipo": "opcion",
       "enunciado": "En Bash, alguien escribe `mkdir copia && cp notas.txt copia/` en una carpeta donde `copia` ya existe. `cp` copia el archivo igual.",
       "opciones": [
@@ -900,6 +969,7 @@
     {
       "id": "vf-dia-04",
       "nivel": "profundizar",
+      "clase": 15,
       "tipo": "opcion",
       "enunciado": "Dos servidores con Debian, instalados por separado, tienen distinto `/etc/machine-id`. Al comparar las dos máquinas, esa diferencia es la esperable aunque el montaje esté bien hecho.",
       "opciones": [
@@ -913,6 +983,7 @@
     {
       "id": "vf-dia-05",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "Una página da 403, y quedan dos causas: el permiso del archivo o el de una carpeta del camino. Pedirla otra vez y recibir otro 403 deja abiertas las dos.",
       "opciones": [
@@ -921,11 +992,12 @@
         "No sé"
       ],
       "correcta": 0,
-      "explicacion": "Una prueba separa dos causas si da distinto según cuál sea la verdadera. `namei -l`, por ejemplo, muestra en qué componente se corta la ruta. Clase 16."
+      "explicacion": "Una prueba separa dos causas si da distinto según cuál sea la verdadera. `namei -l`, por ejemplo, muestra en qué componente se corta la ruta. Clase 13."
     },
     {
       "id": "vf-dia-06",
-      "nivel": "esencial",
+      "nivel": "profundizar",
+      "clase": 16,
       "tipo": "opcion",
       "enunciado": "Un servidor dejó de contestar, alguien reinició la máquina y volvió a andar. Que haya vuelto muestra cuál era la causa.",
       "opciones": [
@@ -939,6 +1011,7 @@
     {
       "id": "vf-dia-07",
       "nivel": "esencial",
+      "clase": 13,
       "tipo": "opcion",
       "enunciado": "A las 9, `ls -ld` mostraba bien los permisos de una carpeta que varias personas usan. A las 11 un script no pudo escribir ahí, y el listado de las 9 descarta los permisos.",
       "opciones": [
@@ -947,11 +1020,12 @@
         "No sé"
       ],
       "correcta": 1,
-      "explicacion": "Una observación vale para el momento en que se hizo. Entre las 9 y las 11 alguien pudo cambiarlos: hay que mirar de nuevo. Clase 16."
+      "explicacion": "Una observación vale para el momento en que se hizo. Entre las 9 y las 11 alguien pudo cambiarlos: hay que mirar de nuevo. Clase 13."
     },
     {
       "id": "vf-dia-08",
-      "nivel": "esencial",
+      "nivel": "profundizar",
+      "clase": 16,
       "tipo": "opcion",
       "enunciado": "La contraseña de un servicio se publicó ayer en un repositorio de git, y hoy ya no está en el archivo. Lo primero que corresponde hacer sigue siendo cambiarla.",
       "opciones": [
@@ -961,6 +1035,20 @@
       ],
       "correcta": 0,
       "explicacion": "La versión de ayer queda en la historia y puede estar en copias ajenas. Una vez cambiada, la que se ve no abre nada. Clase 16."
+    },
+    {
+      "id": "vf-dia-09",
+      "nivel": "esencial",
+      "clase": 13,
+      "tipo": "opcion",
+      "enunciado": "nginx contesta 404 al pedir un archivo, y el archivo está en el disco. Como es un problema de acceso, conviene empezar por sus permisos.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 1,
+      "explicacion": "Falso. 404 quiere decir que nginx no encontró nada en la ruta que buscó. Sin permiso contesta 403. Hay que mirar en qué carpeta busca. Clase 13."
     }
   ]
 }
