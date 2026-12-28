@@ -1,6 +1,8 @@
 En un aeroclub alguien cambió de golpe la fecha de revisión de todos los planeadores. Revisás los permisos, reconstruís qué decía cada fecha, reparás la tabla sin perder el trabajo posterior y decidís si una copia sirve.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 13, y la 2 y la 3 usan la 15. Son para profundizar: podés saltearlas. Hacé la 4, la de la copia del jueves, que es la del objetivo 4. Te alcanza con `salidas.txt`.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de [PostgreSQL](https://www.postgresql.org/docs/17/ddl-priv.html) y de [SQLite](https://www.sqlite.org/lang.html), en inglés. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** Las partes 1 y 4, leyendo salidas guardadas de PostgreSQL. Las partes 2 y 3, en SQLite. No hace falta una máquina virtual.
@@ -79,7 +81,7 @@ Escribí `reparar.sql`, que deja `planeadores` así y termina entero o no cambia
 
 ## Qué entregás
 
-Un solo texto con las cuatro partes, las órdenes, las consultas y sus resultados. En la versión esencial, solo la parte 4.
+Un solo texto con las cuatro partes, las órdenes, las consultas y sus resultados.<!-- con-niveles  En la versión esencial, solo la parte 4.-->
 
 ## Comprobá tu trabajo
 
@@ -94,15 +96,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Algo que falta en la copia del jueves:** compará las listas de las dos bases en la sección C.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuenta solo el objetivo 4. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuenta solo el objetivo 4.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá tus cuatro partes en un solo mensaje, sin datos personales. En la esencial, solo la parte 4.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá tus cuatro partes en un solo mensaje, sin datos personales.<!-- con-niveles  En la esencial, solo la parte 4.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede leer mal un permiso, decir que probó algo en PostgreSQL sin tenerlo o dar por logrado algo que no lo está. No le creas sin mirar:
 

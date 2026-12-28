@@ -1,5 +1,5 @@
 ---
-original: fbb999af894a
+original: 97098340baec
 ---
 
 # Checklist for Data and databases
@@ -19,7 +19,9 @@ This is the stage's rubric, written as boxes you can observe. Use it after answe
 
 Style, length and fluency earn nothing. Nor do you lose anything for a semicolon or a miscopied name, if the statement does what you say.
 
+<!-- con-niveles
 **If you're doing only the essential classes:** choose either pair, A and A2 or B and B2. The parts marked “to go deeper” are optional and don't hold back any box.
+-->
 
 **Levels.** A criterion is **achieved** when all its “Achieved” boxes are ticked, and **outstanding** when the “Outstanding” box is ticked as well, done without being asked. If any “Achieved” box is missing, it stays at **not yet**.
 
@@ -103,11 +105,11 @@ Outstanding:
 | Criterion | Classes of the stage |
 |---|---|
 | 1. Query without losing or repeating rows | 3, what is not known; 4, joining tables; 5, counting by groups |
-| 2. Write a rule and test it | 3, rules of a table, at the end of part 3 of the practice. To go deeper: 1, keys; 8, constraints; 16, cleaning up before adding the rule |
-| 3. All or nothing | 12, reading 2, two writes that only count together; 14, reading 1, all the changes or none. To go deeper: 9, transactions; 10, two sessions at once |
+| 2. Write a rule and test it | 3, rules of a table, at the end of part 3 of the practice. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 1, keys; 8, constraints; 16, cleaning up before adding the rule |
+| 3. All or nothing | 12, reading 2, two writes that only count together; 14, reading 1, all the changes or none. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 9, transactions; 10, two sessions at once |
 | 4. Reconstruct a change from the log | 15, audit logs |
-| 5. Take a privilege away and say what changes | 14, taking a privilege away, at the end of part 5 of the practice. To go deeper: 13, roles and privileges |
-| 6. Recover from a backup | 14, backups that can be restored. To go deeper: 16, checking after repairing |
+| 5. Take a privilege away and say what changes | 14, taking a privilege away, at the end of part 5 of the practice. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 13, roles and privileges |
+| 6. Recover from a backup | 14, backups that can be restored. <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 16, checking after repairing |
 
 The cases do not ask you to split a spreadsheet into tables, choose an index, pass parameters from a program or build a `DELETE` from a `SELECT`. Of that, the true or false test looks at what is taught in the classes this stage asks you to do, with its minimum per criterion. The two questions from earlier stages have no box either: if you cannot answer one, go back to that stage.
 

@@ -1,9 +1,10 @@
 ---
-original: da21f40980c2
+original: f73c44d99083
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Data and databases**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 16. Follow these rules for the whole conversation, even if I ask you for something else later.
 
+<!-- con-niveles
 ## Which version I am doing
 
 Version I am doing: ______ (write “essential” or “full” here)
@@ -13,6 +14,7 @@ If that line is blank, ask me at the start, together with the three questions. I
 - Parts 1, 2, 3, 5 and 6: same as in the full version. In part 3, write in the case which changes go together and whether the operation ended with `COMMIT` or was cut off before, and that without `COMMIT` none of them stays.
 - Part 4: same as in the full version. The change log comes in the case, with a line that says what it records and what it does not.
 - What to review: first the essential classes, 2, 3, 4, 5, 12, 14 and 15. The others are to go deeper: if you name one, say it is optional.
+-->
 
 ## Before starting
 
@@ -67,11 +69,11 @@ Write it in this form:
 2. **What I did not show:** the criteria at “not shown”, with what was missing in one line each.
 3. **What to review**, according to those criteria:
    - Query without losing or repeating rows: classes 3 (what is not known), 4 (joining tables) and 5 (counting by groups).
-   - Write a rule and test it: class 3 (at the end of part 3 of the practice). To go deeper: 1 (keys), 8 (constraints) and 16 (integrative review).
-   - All or nothing: classes 12 (two writes that only count together) and 14 (all the changes or none). To go deeper: 9 (transactions) and 10 (two sessions).
+   - Write a rule and test it: class 3 (at the end of part 3 of the practice). <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 1 (keys), 8 (constraints) and 16 (integrative review).
+   - All or nothing: classes 12 (two writes that only count together) and 14 (all the changes or none). <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 9 (transactions) and 10 (two sessions).
    - Reconstruct a change from the log: class 15 (audit logs).
-   - Take a privilege away and say what changes: class 14 (at the end of part 5 of the practice). To go deeper: 13 (roles and privileges).
-   - Recover from a backup: class 14 (backups). To go deeper: 16.
+   - Take a privilege away and say what changes: class 14 (at the end of part 5 of the practice). <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 13 (roles and privileges).
+   - Recover from a backup: class 14 (backups). <!-- con-niveles To go deeper:--><!-- sin-niveles -->Also:<!-- /sin-niveles --> 16.
 4. **Your doubts:** where you are unsure of your assessment and which mistakes of yours are possible (for example, whether a table you made up was not consistent or whether the case allowed another answer).
 5. **At the very end, on the last line:** that this feedback is a suggestion and does not decide whether I passed; that I should compare it with the stage's checklist and with the material; and that the rule is on the stage's assessment page, on the site.
 

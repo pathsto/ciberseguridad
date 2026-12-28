@@ -1,10 +1,12 @@
 ---
-original: 5a09385cba79
+original: 9d927ef5cb72
 ---
 
 It has the solution from the start, one part at a time, in the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** go straight to part 4.
+-->
 
 ## 1. Just the right permissions
 
@@ -132,7 +134,7 @@ The whole backup also brings the extra permissions and the damaged dates: parts 
 
 ## 5. What comes next
 
-- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and objective 4 in the essential one. Keep your work.
+- **<!-- con-niveles The objectives of your version--><!-- sin-niveles -->All four objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete.<!-- con-niveles  That is all four in the full version, and objective 4 in the essential one.--> Keep your work.
 - **Any “not yet”:** fix it and repeat the part it belongs to. If you needed to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** look for the letter in `salidas.txt` or the row in your database. What is there is what counts.
 

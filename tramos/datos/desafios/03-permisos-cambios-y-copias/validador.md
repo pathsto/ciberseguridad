@@ -1,5 +1,6 @@
 Actuá como **validador** de un ejercicio sobre permisos, registros de cambios y copias en bases de datos. Voy a pegarte cuatro partes y me vas a decir, objetivo por objetivo, si está logrado y con qué dato concreto lo sabés. No me des la solución: si algo falla, mostrame el caso y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -10,6 +11,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivos 1, 2 y 3: optativos. Son los permisos, las fechas y la reparación.
 - Qué te voy a pegar: solo la parte 4.
 - La última línea: si el objetivo 4 está en «logrado», decime que busque yo en `salidas.txt` una de las cosas que faltan en `prueba`.
+-->
 
 ## El caso
 

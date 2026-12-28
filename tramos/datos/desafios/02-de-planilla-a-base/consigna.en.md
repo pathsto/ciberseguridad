@@ -1,10 +1,12 @@
 ---
-original: 6a541e94604d
+original: e2880912ce53
 ---
 
 You get a spreadsheet that repeats data and contradicts itself. You split it into tables, make the database reject what breaks the rules and write a short program that changes two things together or neither.
 
+<!-- con-niveles
 **The whole challenge uses classes to go deeper:** 6, 7, 8 and 9. If you did only the essential classes, leave it until you do those.
+-->
 
 - **Help allowed: documentation.** The class readings, the [SQLite](https://www.sqlite.org/lang.html) documentation and that of [Python’s sqlite3 module](https://docs.python.org/3/library/sqlite3.html) are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On your computer, with SQLite 3.37 or newer and Python 3.8 or newer, as in class 9.

@@ -2,7 +2,9 @@
 
 Recibís cuatro tablas chicas y cuatro preguntas. Escribís las consultas, mostrás con una cuenta que no se perdió ni se repitió nada y corregís la conclusión de otra persona.
 
+<!-- con-niveles
 **Alcanza con las clases esenciales.** La 1 ayuda, pero es para profundizar: no hace falta.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la [documentación de SQLite](https://www.sqlite.org/lang_select.html), en inglés. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En SQLite, en tu computadora, con lo mismo que usaste en las clases.

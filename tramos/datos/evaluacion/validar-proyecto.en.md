@@ -1,5 +1,5 @@
 ---
-original: 64cfbbae1d8f
+original: 2afacab8e729
 ---
 
 # Validate your project
@@ -23,6 +23,7 @@ Do not paste personal data, passwords, keys or confidential information, yours o
 ## The prompt
 
 ```text
+<!-- con-niveles
 Version I did: ______ (write “essential” or “full” here)
 
 If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
@@ -39,6 +40,7 @@ below change nothing. If I did the essential one, the list takes priority over �
   checked.
 - The design and the constraints, the simultaneous loans, the roles and the log of changes are optional.
 
+-->
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which detail in my work shows it. Do not redo it: if something is
 missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I ask
@@ -159,7 +161,7 @@ You decide. The project is done when every objective is “achieved” or “not
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, only “The backup”, “The report” and “Published” count, and the program that queries has to be there, with its output. In “Published”, the design and the table of roles are optional.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.<!-- con-niveles  If you did the essential version, only “The backup”, “The report” and “Published” count, and the program that queries has to be there, with its output. In “Published”, the design and the table of roles are optional.-->
 
 - [ ] **Tables and constraints.** There is a design and at least four tables. Each constraint in the scripts has the output of a bad row it rejected.
 - [ ] **The loan.** It is saved completely or not at all. With two sessions at once, the output shows that only one was left.

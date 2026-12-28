@@ -1,10 +1,12 @@
 ---
-original: be171ee52dab
+original: 24f013dca7e0
 ---
 
 In a gliding club someone changed the inspection date of all the gliders at once. You review the permissions, reconstruct what each date said, repair the table without losing the later work and decide whether a backup is any good.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Part 1 uses class 13, and parts 2 and 3 use class 15. They are to go deeper: you can skip them. Do part 4, the one about Thursday’s backup, which is the one for objective 4. `salidas.txt` is all you need.
+-->
 
 - **Help allowed: documentation.** The class readings and the documentation of [PostgreSQL](https://www.postgresql.org/docs/17/ddl-priv.html) and [SQLite](https://www.sqlite.org/lang.html) are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** Parts 1 and 4, by reading saved PostgreSQL output. Parts 2 and 3, in SQLite. You do not need a virtual machine.
@@ -83,7 +85,7 @@ Write `reparar.sql` (“repair”), which leaves `planeadores` like that and eit
 
 ## What you hand in
 
-A single text with the four parts, the commands, the queries and their results. In the essential version, only part 4.
+A single text with the four parts, the commands, the queries and their results.<!-- con-niveles  In the essential version, only part 4.-->
 
 ## Check your work
 
@@ -98,15 +100,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **Something missing from Thursday’s backup:** compare the lists of the two databases in section C.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version only objective 4 counts. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version only objective 4 counts.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has results inside, and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste your four parts in a single message, without personal data. In the essential version, only part 4.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste your four parts in a single message, without personal data.<!-- con-niveles  In the essential version, only part 4.-->
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can misread a permission, say it tested something in PostgreSQL without having it, or call something achieved when it is not. Do not believe it without looking:
 

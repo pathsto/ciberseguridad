@@ -15,7 +15,9 @@ Es la rúbrica del tramo, escrita como casillas que se pueden observar. Se usa d
 
 No se suma por estilo, largo ni fluidez. Tampoco se resta por un punto y coma o un nombre mal copiado, si la instrucción hace lo que decís.
 
+<!-- con-niveles
 **Si hacés solo lo esencial:** elegí cualquiera de los dos pares, A y A2 o B y B2. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+-->
 
 **Niveles.** Un criterio queda en **logrado** cuando están marcadas todas sus casillas de «Logrado», y en **destacado** cuando además está marcada la de «Destacado», hecho sin que te lo pidieran. Si falta alguna casilla de «Logrado», queda en **todavía no**.
 
@@ -99,11 +101,11 @@ Destacado:
 | Criterio | Clases del tramo |
 |---|---|
 | 1. Consultar sin perder ni repetir filas | 3, lo que no se sabe; 4, unir tablas; 5, contar por grupos |
-| 2. Escribir una regla y probarla | 3, reglas de una tabla, al final de la parte 3 de la práctica. Para profundizar: 1, claves; 8, restricciones; 16, limpiar antes de poner la regla |
-| 3. Todo o nada | 12, lectura 2, dos escrituras que valen juntas; 14, lectura 1, todos los cambios o ninguno. Para profundizar: 9, transacciones; 10, dos sesiones a la vez |
+| 2. Escribir una regla y probarla | 3, reglas de una tabla, al final de la parte 3 de la práctica. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 1, claves; 8, restricciones; 16, limpiar antes de poner la regla |
+| 3. Todo o nada | 12, lectura 2, dos escrituras que valen juntas; 14, lectura 1, todos los cambios o ninguno. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 9, transacciones; 10, dos sesiones a la vez |
 | 4. Reconstruir un cambio con el registro | 15, registros de auditoría |
-| 5. Quitar un permiso y decir qué cambia | 14, quitar un permiso, al final de la parte 5 de la práctica. Para profundizar: 13, roles y permisos |
-| 6. Recuperar desde una copia | 14, copias que se restauran. Para profundizar: 16, comprobar después de reparar |
+| 5. Quitar un permiso y decir qué cambia | 14, quitar un permiso, al final de la parte 5 de la práctica. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 13, roles y permisos |
+| 6. Recuperar desde una copia | 14, copias que se restauran. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 16, comprobar después de reparar |
 
 Los casos no piden partir una planilla en tablas, elegir un índice, pasar parámetros desde un programa ni armar un `DELETE` a partir de un `SELECT`. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio. Las dos preguntas de tramos anteriores tampoco llevan casilla: si una no te sale, volvé a ese tramo.
 

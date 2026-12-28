@@ -1,6 +1,8 @@
 Recibís una planilla que repite datos y se contradice. La partís en tablas, hacés que la base rechace lo que rompe las reglas y escribís un programa corto que cambia dos cosas juntas o ninguna.
 
+<!-- con-niveles
 **Usa clases para profundizar en todo el desafío:** la 6, la 7, la 8 y la 9. Si hiciste solo las esenciales, dejalo para cuando hagas esas clases.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases, la documentación de [SQLite](https://www.sqlite.org/lang.html), en inglés, y la del [módulo sqlite3 de Python](https://docs.python.org/es/3/library/sqlite3.html). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con SQLite 3.37 o más nuevo y Python 3.8 o más nuevo, como en la clase 9.

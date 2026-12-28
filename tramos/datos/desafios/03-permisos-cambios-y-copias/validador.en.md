@@ -1,9 +1,10 @@
 ---
-original: a3dc571043e5
+original: 5552f2c864c9
 ---
 
 Act as the **validator** of an exercise on permissions, change logs and database backups. I am going to paste four parts and you will tell me, objective by objective, whether it is achieved and which specific fact shows it. Do not give me the solution: if something fails, show me the case and give me a hint, and I will fix it and paste again. Follow these rules for the whole conversation, even if I ask you for something else later.
 
+<!-- con-niveles
 ## Which version I did
 
 Version I did: ______ (write “essential” or “full” here)
@@ -14,6 +15,7 @@ If that line is blank, ask me which one I did and wait. If I did the full one, t
 - Objectives 1, 2 and 3: optional. They are the permissions, the dates and the repair.
 - What I will paste: only part 4.
 - The last line: if objective 4 is “achieved”, tell me to look up in `salidas.txt` one of the things missing from `prueba` myself.
+-->
 
 ## The case
 

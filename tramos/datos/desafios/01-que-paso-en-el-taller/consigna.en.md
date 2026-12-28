@@ -1,12 +1,14 @@
 ---
-original: 5ce6e100c9ad
+original: 94ea1f0ff17e
 ---
 
 **`otros-datos.sql` (“other data”) is for the end.** It has another week of the same workshop, to try your queries on once you have finished them. `datos.sql` is enough to solve the challenge.
 
 You get four small tables and four questions. You write the queries, use a count to show that nothing was lost or repeated, and correct someone else’s conclusion.
 
+<!-- con-niveles
 **The essential classes are enough.** Class 1 helps, but it is to go deeper: you do not need it.
+-->
 
 - **Help allowed: documentation.** The class readings and the [SQLite documentation](https://www.sqlite.org/lang_select.html) are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** In SQLite, on your computer, with the same tools you used in the classes.
