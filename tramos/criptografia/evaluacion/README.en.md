@@ -1,5 +1,5 @@
 ---
-original: cb0aa19693be
+original: 891a97819238
 ---
 
 # Applied cryptography assessment
@@ -56,7 +56,7 @@ The checklist and the cases use **six criteria**, all of them **essential**. The
 2. **New case.** Solve a case from [`casos.md`](casos.md) without notes and keep what you wrote, including your tests and their outputs. Write down how confident you are in each answer (from 1 to 5) before comparing.
 3. **Check against evidence.** Read “To compare” and tick the [checklist](lista.md). A box counts only with your own sentence, test or calculation copied next to it. Then compare what you ticked with the confidence you had written down.
 4. **Variant, another day.** At least one day later, solve the variant of the same case and check again with a fresh checklist.
-5. **If something stayed at “not yet”.** Review the classes the checklist names and try the other case, the examiner, or a new case you ask your assistant for. If you're doing only the essential classes, don't use B and B2: ask your assistant for a new case and its variant on classes 1, 5, 6, 7, 8, 9, 11 and 12, with the same six criteria, or wait a few weeks and solve A and A2 again without looking at what you wrote. Either way counts, as long as the case and its variant are done on different days.
+5. **If something stayed at “not yet”.** Review the classes the checklist names and try the other case, the examiner, or a new case you ask your assistant for. If the other case uses classes you didn't do, ask your assistant for a new case and its variant on the ones you did, with the same six criteria, or wait a few weeks and solve the pair you already did again without looking at what you wrote. Either way counts, as long as the case and its variant are done on different days.
 
 The examiner is there to practise more and to get follow-up questions, but it does not replace the checklist or decide anything.
 
@@ -83,7 +83,7 @@ There is no averaging: a criterion at “not yet” is not offset by another at 
 - You pass with **26 points or more out of 32** and **at least 2 points in each criterion**. A criterion with fewer than 2 points is flagged for review and the attempt does not pass, even if the total is enough.
 - The 26 are points, not correct answers: each wrong answer takes one away. For example, 26 correct and 6 “I don't know” reach the total, and so do 27 correct, 1 wrong and 4 “I don't know”. If you answer all 32, you need 29 correct: with 28 correct and 4 wrong you score 24. In each criterion, the 2 points are met with 3 correct and 1 wrong, or with 2 correct and 2 “I don't know”.
 - When the attempt closes, the score per criterion is shown, along with each statement and its answer. The explanation appears for the ones you got wrong or left at “I don't know”, and names the class to review.
-- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has between 8 and 14 statements and 4 are drawn: on the second attempt you have already seen, on average, between 29 % and 50 % of the ones you get, and on the third, between 49 % and 75 %. If you're doing only the essential classes, the test asks only about classes 1, 5, 6, 7, 8, 9, 11 and 12, and there are between 6 and 9 statements per criterion: on the second attempt you have already seen, on average, between 46 % and 67 % of the ones you get, and on the third, between 70 % and 89 %. That is why it is better to wait more than a day. If you try again straight away, you may pass by remembering what you saw.
+- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has at most 14 statements and 4 are drawn: on the second attempt you have already seen, on average, at least 28 % of the ones you get, and on the third, at least 48 %. That is why it is better to wait more than a day. If you try again straight away, you may pass by remembering what you saw.
 
 **Is it better to guess or to say “I don't know”?** A correct answer adds 1, a wrong one takes away 1 and “I don't know” adds 0. Guessing adds 0 on average.
 
