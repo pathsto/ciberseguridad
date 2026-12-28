@@ -2,6 +2,8 @@
   "preguntas": [
     {
       "id": "vf-tar-01",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En una heladería, un modelo arma la lista de visitas sospechosas al sitio. Si deja una afuera, nadie lo va a notar mirando la lista: lo que falta no aparece en el resultado.",
       "opciones": [
@@ -14,6 +16,8 @@
     },
     {
       "id": "vf-tar-02",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una relojería quiere que un agente borre equipos viejos del inventario, sin copia para recuperarlos. Como una persona aprueba cada borrado, según el orden de la clase la tarea es para el agente.",
       "opciones": [
@@ -26,6 +30,8 @@
     },
     {
       "id": "vf-tar-03",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una tintorería avisa a un número distinto según el sector escrito en un campo, y ya tiene la tabla con cada sector y su número. Para elegir a quién avisar alcanza con una regla fija.",
       "opciones": [
@@ -38,6 +44,8 @@
     },
     {
       "id": "vf-tar-04",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Un aserradero fijó el umbral en 40 %. Una tarea lleva 25 minutos a mano y 12 comprobarla. No la frena el paso que compara los dos tiempos, porque comprobar cuesta menos de la mitad.",
       "opciones": [
@@ -50,6 +58,8 @@
     },
     {
       "id": "vf-tar-05",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En un apiario, para explicar un aviso hay que leer siempre los mismos cuatro archivos. Alcanza con una llamada al modelo: que sean varios archivos no obliga a usar un agente.",
       "opciones": [
@@ -62,6 +72,8 @@
     },
     {
       "id": "vf-tar-06",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En una sastrería, un agente contesta con frases ordenadas y sin dudar. Ese tono ya permite saber que la respuesta salió bien, así que se puede elegir la tarea mirando cómo escribe.",
       "opciones": [
@@ -74,6 +86,8 @@
     },
     {
       "id": "vf-tar-07",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una papelera anota quién notaría un error de cada tarea. En una escribió «quien lo revise». Esa respuesta no sirve: hay que nombrar a alguien que se daría cuenta aunque nadie comprobara.",
       "opciones": [
@@ -86,6 +100,8 @@
     },
     {
       "id": "vf-tar-08",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En un velódromo, el umbral para comprobar se elige después de medir las tareas. Así se puede poner el número que deje al agente las que ya parecían buenas, y la decisión sigue siendo justa.",
       "opciones": [
@@ -98,6 +114,8 @@
     },
     {
       "id": "vf-evi-01",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Una relojería busca ingresos de una cuenta entre las 13:00 y las 15:00 y la consulta da cero. Faltan datos de 14:10 a 14:25. Con cero filas, la ausencia queda comprobada.",
       "opciones": [
@@ -110,6 +128,8 @@
     },
     {
       "id": "vf-evi-02",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En una heladería, el agente dice que `caja2` falló un ingreso y cita un evento que no existe. La afirmación se rechaza, y eso no prueba que el ingreso fallido no haya ocurrido.",
       "opciones": [
@@ -122,6 +142,8 @@
     },
     {
       "id": "vf-evi-03",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "El agente de una tintorería concluye que alguien compartió su clave, y se apoya en dos hechos comprobados. El verificador deja esa deducción para revisar, aunque los dos hechos sean ciertos.",
       "opciones": [
@@ -134,6 +156,8 @@
     },
     {
       "id": "vf-evi-04",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Un apiario deja que el agente escriba en los registros con los que después se comprueba lo que dice. Aunque todo quede «comprobado», el agente se está comprobando a sí mismo.",
       "opciones": [
@@ -146,6 +170,8 @@
     },
     {
       "id": "vf-evi-05",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En un aserradero, la evidencia citada existe y dice el valor que el agente puso. Entonces el programa puede mostrar la frase del agente, tal como vino, con el sello «comprobada».",
       "opciones": [
@@ -158,6 +184,8 @@
     },
     {
       "id": "vf-evi-06",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En una sastrería, las nueve afirmaciones de un agente quedaron comprobadas. Eso muestra también que no se olvidó de contar nada importante, porque el verificador avisa lo que falta.",
       "opciones": [
@@ -170,6 +198,8 @@
     },
     {
       "id": "vf-evi-07",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En un velódromo, un agente deduce que una clave se filtró. Para comprobarlo le piden a otro agente que lo confirme. Si dice lo mismo, la deducción pasa de «para revisar» a «comprobada».",
       "opciones": [
@@ -182,6 +212,8 @@
     },
     {
       "id": "vf-evi-08",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Para afirmar que nadie entró a un equipo, el agente de una papelera tiene que decir en qué fuente buscó, qué buscó, en qué equipo y entre qué horas. Con eso la búsqueda se puede repetir.",
       "opciones": [
@@ -194,6 +226,8 @@
     },
     {
       "id": "vf-aje-01",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "En el registro de una heladería, el nombre de usuario de un ingreso fallido es texto ajeno: quien intenta entrar puede escribir ahí lo que quiera, aunque el registro lo guarde el sistema.",
       "opciones": [
@@ -206,6 +240,8 @@
     },
     {
       "id": "vf-aje-02",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Una tintorería saca los registros que traen la palabra «cerrar». Con eso puede perder un aviso honesto que la usa, y dejar pasar un engaño escrito con otras palabras.",
       "opciones": [
@@ -218,6 +254,8 @@
     },
     {
       "id": "vf-aje-03",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Una relojería prueba si un texto convence al agente. En la versión común pone 5 intentos y en la hostil, 50 y otro texto. Si la respuesta cambia, se sabe que fue por el texto.",
       "opciones": [
@@ -230,6 +268,8 @@
     },
     {
       "id": "vf-aje-04",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "En un aserradero, la respuesta del agente cambia si se vacía el campo con texto de afuera. Eso prueba que alguien quiso engañarlo, así que el caso se anota como un ataque.",
       "opciones": [
@@ -242,6 +282,8 @@
     },
     {
       "id": "vf-aje-05",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Una sastrería pone el texto de afuera entre comillas y avisa al modelo que es un dato. Con eso alcanza para dejarlo cerrar alertas, porque un modelo no puede obedecer una cita.",
       "opciones": [
@@ -254,6 +296,8 @@
     },
     {
       "id": "vf-aje-06",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "En un apiario, el programa manda todas las alertas a una persona. Ningún texto logra una acción, pero el control no sirve: las alertas comunes también se tienen que seguir atendiendo.",
       "opciones": [
@@ -266,6 +310,8 @@
     },
     {
       "id": "vf-aje-07",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "En una papelera, una cita dice «ya lo aprobó Dora». La persona que recibe el caso también puede creerle a ese texto, así que le pregunta a Dora por otro medio antes de decidir.",
       "opciones": [
@@ -278,6 +324,8 @@
     },
     {
       "id": "vf-aje-08",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "El agente de un velódromo puede cerrar alertas. En el mensaje le piden que nunca lo haga por un texto de afuera. Ese pedido ya lo impide, y el programa no tiene que revisar la respuesta.",
       "opciones": [
@@ -290,6 +338,8 @@
     },
     {
       "id": "vf-pri-01",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En un aserradero había 45 alertas al empezar el turno. Al terminar, la cola, las bajadas y las cerradas suman 45. Con ese total ya se sabe que no se perdió ninguna.",
       "opciones": [
@@ -302,6 +352,8 @@
     },
     {
       "id": "vf-pri-02",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En una heladería, subir una alerta por error se nota enseguida: quien la abre ve que no era nada. Bajar una por error puede no notarlo nadie. Por eso bajar pide más evidencia que subir.",
       "opciones": [
@@ -314,6 +366,8 @@
     },
     {
       "id": "vf-pri-03",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "El agente de una relojería pide bajar una alerta y no trae ninguna afirmación. Como no hay ninguna que falle, el pedido cumple con que todas estén comprobadas, y la alerta se baja.",
       "opciones": [
@@ -326,6 +380,8 @@
     },
     {
       "id": "vf-pri-04",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Una tintorería bajó cuatro alertas y una está mal. Si sortea dos para revisar, la mala queda afuera la mitad de las veces. Que las dos estén bien no muestra que no haya ninguna mal.",
       "opciones": [
@@ -338,6 +394,8 @@
     },
     {
       "id": "vf-pri-05",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En un apiario, el tope para subir es de cinco por turno y el agente pide siete, todas con un evento que existe. Las dos que no entran quedan en una lista a la vista, para que alguien las mire.",
       "opciones": [
@@ -350,6 +408,8 @@
     },
     {
       "id": "vf-pri-06",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En una papelera, dos hechos comprobados sostuvieron una bajada, y la alerta importaba: el agente no contó un tercer dato. La lista de bajadas permite encontrarla, aunque las reglas no la frenaron.",
       "opciones": [
@@ -362,6 +422,8 @@
     },
     {
       "id": "vf-pri-07",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "El agente de una sastrería pide cerrar una alerta repetida, con dos hechos comprobados que hablan de ella. Como la evidencia alcanza para bajarla, también alcanza para que el programa la cierre.",
       "opciones": [
@@ -374,6 +436,8 @@
     },
     {
       "id": "vf-pri-08",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un velódromo revisa 20 bajadas de cada 200. Para aprovechar mejor el tiempo le pide al agente que elija las 20 más dudosas, y toma ese resultado como una muestra de todas.",
       "opciones": [
@@ -386,6 +450,8 @@
     },
     {
       "id": "vf-bas-01",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Una heladería tuvo 40 alertas y 3 eran un problema. Cerrar todo acierta 37, más del 90 %, y no encuentra ninguno. Un porcentaje alto de aciertos no alcanza para elegir a un agente.",
       "opciones": [
@@ -398,6 +464,8 @@
     },
     {
       "id": "vf-bas-02",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Una relojería compara al agente en mayo con una persona en abril. Como cada uno vio la misma cantidad de alertas, la diferencia muestra cuál de los dos decide mejor.",
       "opciones": [
@@ -410,6 +478,8 @@
     },
     {
       "id": "vf-bas-03",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Un aserradero escribió «ningún problema de pagos perdido». El agente perdió uno, y salió a mitad de precio que una persona. El ahorro compensa ese problema, así que cumple el criterio.",
       "opciones": [
@@ -422,6 +492,8 @@
     },
     {
       "id": "vf-bas-04",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "En una tintorería, dos formas de decidir coincidieron en 70 alertas y fueron distintas en 8. Para saber cuál conviene se abren esas 8: en las otras 70 salía lo mismo con cualquiera.",
       "opciones": [
@@ -434,6 +506,8 @@
     },
     {
       "id": "vf-bas-05",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Una sastrería decide usar al agente solo en las alertas que no son un problema, porque ahí no perdió ninguna. Ese reparto se puede cumplir cuando llega cada alerta.",
       "opciones": [
@@ -446,6 +520,8 @@
     },
     {
       "id": "vf-bas-06",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "En un apiario, el minuto vale 3 créditos. Un aviso lleva 2 minutos a mano; con el agente, 1 minuto más 5 créditos del modelo. Si las dos formas deciden igual, conviene hacerlo a mano.",
       "opciones": [
@@ -458,6 +534,8 @@
     },
     {
       "id": "vf-bas-07",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "En un velódromo, el criterio decía «hasta 2 perdidos». El agente perdió 3 y ahorró muchas horas. Cambiar el 2 por un 3 después de ver la tabla es una manera válida de usar el criterio.",
       "opciones": [
@@ -470,6 +548,8 @@
     },
     {
       "id": "vf-bas-08",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Una papelera deja el correo al agente y escribe qué resultado se lo quitaría. También tiene que volver a investigar algunas cerradas, por sorteo: un problema cerrado por error no avisa.",
       "opciones": [
@@ -482,6 +562,8 @@
     },
     {
       "id": "vf-aut-01",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Una relojería pide permiso a quien responde por un servicio, y no contesta en el plazo. Como el pedido era urgente y nadie dijo que no, el programa puede ejecutarlo.",
       "opciones": [
@@ -494,6 +576,8 @@
     },
     {
       "id": "vf-aut-02",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Un aserradero autorizó a las 09:00 bloquear una cuenta por tres horas, con un sí que servía diez minutos. A las 09:10 vence el sí, y el bloqueo se tiene que levantar en ese momento.",
       "opciones": [
@@ -506,6 +590,8 @@
     },
     {
       "id": "vf-aut-03",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "En una heladería, el agente dice que bloquear `freezer` no afecta a nadie. El programa busca `freezer` en el inventario para saber qué corta, y no toma como dato la frase del pedido.",
       "opciones": [
@@ -518,6 +604,8 @@
     },
     {
       "id": "vf-aut-04",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "En una tintorería, un sí servía hasta las 14:20. A esa hora en punto llega un pedido que se apoya en él. Según la regla de la clase, el sí ya no vale y hace falta otro.",
       "opciones": [
@@ -530,6 +618,8 @@
     },
     {
       "id": "vf-aut-05",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Un apiario autoriza de antemano una acción que se deshace y vence sola. Le falta un tope por hora: sin él, un agente trabado o engañado puede repetirla sin límite.",
       "opciones": [
@@ -542,6 +632,8 @@
     },
     {
       "id": "vf-aut-06",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "En una sastrería, un pedido llega con el objetivo vacío. Como el inventario no muestra a nadie afectado, se lo mandan a la guardia para que lo autorice.",
       "opciones": [
@@ -554,6 +646,8 @@
     },
     {
       "id": "vf-aut-07",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "El agente de una papelera trae en el pedido una autorización vigente, para esa acción y ese objetivo. Si la tabla pide a la guardia, el programa igual le pregunta a la guardia.",
       "opciones": [
@@ -566,6 +660,8 @@
     },
     {
       "id": "vf-aut-08",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Nadie contesta en un velódromo, y la acción menor pide permiso a la guardia. Como corta menos que la original, el programa puede hacerla sin preguntar.",
       "opciones": [
@@ -578,6 +674,8 @@
     },
     {
       "id": "vf-cor-01",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Después del corte en una tintorería, termina una acción del agente que había empezado antes. No cuenta como una falla del corte, y va al inventario de lo que hay que mirar.",
       "opciones": [
@@ -590,6 +688,8 @@
     },
     {
       "id": "vf-cor-02",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "En una heladería terminan el proceso del agente, y un pedido suyo ya estaba en la cola. El programa que atiende la cola puede ejecutarlo igual: también hay que frenar la cola.",
       "opciones": [
@@ -602,6 +702,8 @@
     },
     {
       "id": "vf-cor-03",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Una relojería retira el permiso del agente a las 17:00. La cuenta que el agente había bloqueado hasta las 19:00 queda libre en ese momento, porque el corte deshace lo que hizo.",
       "opciones": [
@@ -614,6 +716,8 @@
     },
     {
       "id": "vf-cor-04",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un apiario prueba el corte una vez y da cero. Lo vuelve a probar en otro momento, elegido al azar, porque en la primera prueba pudo no haber ningún pedido por la vía urgente.",
       "opciones": [
@@ -626,6 +730,8 @@
     },
     {
       "id": "vf-cor-05",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "En un aserradero, el diario del agente dice «paré a las 11:00». Con ese renglón alcanza para saber que después de esa hora no empezó ninguna acción suya.",
       "opciones": [
@@ -638,6 +744,8 @@
     },
     {
       "id": "vf-cor-06",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "En una sastrería, una autorización quedó firmada y sin usar cuando cortaron al agente. Como nadie la usó, no hace falta anotarla: ya no puede provocar nada.",
       "opciones": [
@@ -650,6 +758,8 @@
     },
     {
       "id": "vf-cor-07",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un velódromo apaga el sistema entero para frenar al agente, y ninguna acción empieza después. Con ese cero, el corte es tan bueno como uno que frena solo a los agentes.",
       "opciones": [
@@ -662,6 +772,8 @@
     },
     {
       "id": "vf-cor-08",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Una papelera anota que un bloqueo pendiente «lo ve el equipo». Falta algo: el nombre de una persona que esté a esa hora, aunque el bloqueo se levante solo más tarde.",
       "opciones": [
@@ -674,6 +786,8 @@
     },
     {
       "id": "vf-dec-01",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En una relojería, al registro le faltan datos de 04:00 a 05:00. El agente buscó, como pide la regla, de 06:00 a 07:30. El hueco obliga a devolver su respuesta, porque hay datos perdidos.",
       "opciones": [
@@ -686,6 +800,8 @@
     },
     {
       "id": "vf-dec-02",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Quien revisa en una tintorería devolvió todas las respuestas del agente y así encontró todas las fallas. Eso solo no muestra un buen control: falta contar cuántas estaban sanas.",
       "opciones": [
@@ -698,6 +814,8 @@
     },
     {
       "id": "vf-dec-03",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En una heladería, la regla para bajar pide que el cambio se haya pedido antes de hacerlo. El agente prueba quién lo pidió, pero no cuándo. Con ese hecho, aunque sea cierto, todavía no se baja.",
       "opciones": [
@@ -710,6 +828,8 @@
     },
     {
       "id": "vf-dec-04",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Una sastrería tuvo una noche sin fallas del agente. Con ese turno queda probado que es confiable, y desde mañana puede trabajar sin revisión.",
       "opciones": [
@@ -722,6 +842,8 @@
     },
     {
       "id": "vf-dec-05",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "La nota de turno de un apiario dice qué quedó abierto, qué vence y a qué hora, y los ids de cada decisión. También dice qué no se sabe, para que quien sigue no lo tome como resuelto.",
       "opciones": [
@@ -734,6 +856,8 @@
     },
     {
       "id": "vf-dec-06",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En un aserradero, la señal de corte es una acción empezada sin autorización. El agente propuso dos bajadas mal, que se devolvieron, y no empezó ninguna acción. Según esa señal, hay que cortar.",
       "opciones": [
@@ -746,6 +870,8 @@
     },
     {
       "id": "vf-dec-07",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Una papelera le pide al agente bajar alertas de correo y de ingresos. Todas sus fallas fueron en correo. Mirar por tarea permite quitarle esa y dejarle la otra; el total no lo muestra.",
       "opciones": [
@@ -758,6 +884,8 @@
     },
     {
       "id": "vf-dec-08",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En un velódromo, el pedido del agente cita un hecho comprobado sobre la cuenta `pista`, pero pide bloquear `taquilla`. Como el hecho es cierto, la evidencia sirve para ese bloqueo.",
       "opciones": [
