@@ -1,7 +1,7 @@
 Un servicio se mudó y dejó de abrir. Recibís la configuración que recibió un equipo, las respuestas del DNS, las reglas del router y lo que presentó el servidor. Buscás todas las fallas, escribís las reglas y los arreglos, y predecís qué se va a ver.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La falla de DHCP y la pregunta 4a usan la clase 10, para profundizar: podés saltearlas. Hacé todo lo demás.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** El punto 2 de «Lo que se vio» y la pregunta 4a usan la clase 10, para profundizar: podés saltearlos. Hacé todo lo demás.
 -->
 
 - **Ayuda permitida: documentación.** Valen las clases 1 a 14, los manuales de los comandos y una calculadora. El asistente es optativo y entra recién cuando terminaste.
@@ -153,7 +153,7 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Una hora:** sumá los segundos.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuentan los cuatro, sin la falla de DHCP ni la pregunta 4a.--> Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuentan los cuatro, sin lo que salteaste.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 

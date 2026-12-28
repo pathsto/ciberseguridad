@@ -1,11 +1,11 @@
 ---
-original: 68d24a20c143
+original: 91d7599a692f
 ---
 
 You get a capture, the logs of two programs and six statements from a report. You fill in the missing numbers, split the delay among its causes and decide which statements hold up.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Parts 1, 2 and 3 use class 9, and the IPv6 attempt, class 6. They are to go deeper: you can skip them. From part 4, which is the one for objective 4, do two fixes: the connections that pile up and the notice that `molinete` does not receive.
+**If you did only the essential classes, there is a shorter version.** Parts 1, 2 and 3 use class 9, and the first problem in part 4, class 6. They are to go deeper: you can skip them. From part 4, which is the one for objective 4, do the other two fixes.
 -->
 
 - **Allowed help: documentation.** Classes 1 to 9, the command manuals and a calculator are fine. The assistant is optional and only comes in once you have finished.

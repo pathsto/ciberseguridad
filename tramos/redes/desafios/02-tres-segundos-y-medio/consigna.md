@@ -1,7 +1,7 @@
 Recibís una captura, el registro de dos programas y seis afirmaciones de un informe. Completás los números que faltan, repartís la demora entre sus causas y decidís qué afirmaciones se sostienen.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 1, 2 y 3 usan la clase 9, y el intento por IPv6, la 6. Son para profundizar: podés saltearlos. De la parte 4, que es la del objetivo 4, hacé dos arreglos: las conexiones que se juntan y el aviso que `molinete` no recibe.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 1, 2 y 3 usan la clase 9, y el primer problema de la 4, la 6. Son para profundizar: podés saltearlos. De la parte 4, que es la del objetivo 4, hacé los otros dos arreglos.
 -->
 
 - **Ayuda permitida: documentación.** Valen las clases 1 a 9, los manuales de los comandos y una calculadora. El asistente es optativo y entra recién cuando terminaste.

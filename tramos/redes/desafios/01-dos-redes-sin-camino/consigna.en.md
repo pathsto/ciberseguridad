@@ -1,11 +1,11 @@
 ---
-original: da3b26611ab7
+original: b86bb7440eae
 ---
 
 You get the plan of two networks, their tables and what each test showed. You look for all the faults, write how they are repaired and predict what will be seen after each fix.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Parts 2, 3 and 4 use classes 3 and 5, to go deeper: you can skip them. Do part 1, the one about the two frames, which is the one for objective 1.
+**If you did only the essential classes, there is a shorter version.** Parts 2, 3 and 4 use classes 3 and 5, to go deeper: you can skip them. Do part 1, which is the one for objective 1.
 -->
 
 - **Allowed help: documentation.** Classes 1 to 5, the command manuals and a calculator are fine. The assistant is optional and only comes in once you have finished.

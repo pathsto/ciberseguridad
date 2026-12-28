@@ -1,7 +1,7 @@
 Recibís el plano de dos redes, sus tablas y lo que mostró cada prueba. Buscás todas las fallas, escribís cómo se reparan y predecís qué se va a ver después de cada arreglo.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 2, 3 y 4 usan las clases 3 y 5, para profundizar: podés saltearlas. Hacé la 1, la de las dos tramas, que es la del objetivo 1.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 2, 3 y 4 usan las clases 3 y 5, para profundizar: podés saltearlas. Hacé la 1, que es la del objetivo 1.
 -->
 
 - **Ayuda permitida: documentación.** Valen las clases 1 a 5, los manuales de los comandos y una calculadora. El asistente es optativo y entra recién cuando terminaste.

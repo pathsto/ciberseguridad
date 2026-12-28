@@ -1,11 +1,11 @@
 ---
-original: 452e53a837ef
+original: 188698a9aa6f
 ---
 
 A service was moved and stopped opening. You get the configuration a machine received, the DNS answers, the router's rules and what the server presented. You look for all the faults, write the rules and the fixes, and predict what will be seen.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** The DHCP fault and question 4a use class 10, to go deeper: you can skip them. Do everything else.
+**If you did only the essential classes, there is a shorter version.** Point 2 of “What was seen” and question 4a use class 10, to go deeper: you can skip them. Do everything else.
 -->
 
 - **Allowed help: documentation.** Classes 1 to 14, the command manuals and a calculator are fine. The assistant is optional and only comes in once you have finished.
@@ -157,7 +157,7 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A time:** add up the seconds.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version all four count, without the DHCP fault or question 4a.--> You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version all four count, without what you skipped.--> You decide.
 
 ### If you want a review from your assistant
 
