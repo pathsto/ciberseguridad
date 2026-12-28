@@ -105,7 +105,7 @@ Destacado:
 | 5. Predecir y comprobar un cambio | 4, predecir la ida y la vuelta; 11, cuándo se entera cada equipo. Para profundizar: 10, cuándo cambia la configuración de cada equipo; 16, la bitácora |
 | 6. Dejar pasar solo lo previsto | 14, reglas y estado. Para profundizar: 15, la tabla y las filas que tienen que fallar |
 
-Los casos no piden ubicar bytes en una trama, calcular un MTU o la velocidad de una conexión, ni leer una respuesta HTTP. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
+Los casos no piden ubicar bytes en una trama, calcular un MTU o la velocidad de una conexión, ni leer una respuesta HTTP. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.
 
 ## De dónde sale
 

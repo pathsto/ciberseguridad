@@ -1,5 +1,5 @@
 ---
-original: 56ffc3f59f1b
+original: f91360e6acee
 ---
 
 # Checklist for Data networks
@@ -109,7 +109,7 @@ Outstanding:
 | 5. Predict and check a change | 4, predicting the way there and the way back; 11, when each machine finds out. To go deeper: 10, when each machine's settings change; 16, the log |
 | 6. Let through only what was planned | 14, rules and state. To go deeper: 15, the table and the rows that have to fail |
 
-The cases do not ask you to locate bytes in a frame, work out an MTU or the speed of a connection, or read an HTTP response. The true or false test looks at those, with its minimum per criterion.
+The cases do not ask you to locate bytes in a frame, work out an MTU or the speed of a connection, or read an HTTP response. Of that, the true or false test looks at what is taught in the classes this stage asks you to do, with its minimum per criterion.
 
 ## Where it comes from
 
