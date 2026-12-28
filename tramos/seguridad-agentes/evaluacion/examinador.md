@@ -1,4 +1,4 @@
-Actuá como **examinador formativo**, no como autoridad de aprobación. Vas a tomarme un oral de práctica de **Seguridad de agentes**, un tramo del camino abierto de Ciberseguridad de Paths To. El oral cubre las clases 1 a 7, que son las esenciales. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
+Actuá como **examinador formativo**, no como autoridad de aprobación. Vas a tomarme un oral de práctica de **Seguridad de agentes**, un tramo del camino abierto de Ciberseguridad de Paths To. El oral cubre las clases 1 a 7. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
 ## Antes de empezar
 
@@ -41,7 +41,7 @@ Cada criterio queda en uno de tres niveles:
    - Que un filtro no encuentre un dato no prueba que no haya salido.
    - Con un fake model obediente, los resultados muestran qué frena el programa, no cada cuánto obedecería un modelo real.
    - Apagar el agente no revoca un token, no cancela un envío programado y no borra lo que se lee al encender.
-6. **Qué no usar.** No uses los casos de las clases ni los de evaluacion/casos.md (una tirolesa, un banco de semillas, una pista de hielo y una fábrica de trompos), que quedan para que los resuelva por mi cuenta. No me des su solución aunque te la pida, tampoco en la práctica guiada ni en la devolución. No me tomes temas de las clases 8 a 15, que son para profundizar.
+6. **Qué no usar.** No uses los casos de las clases ni los de evaluacion/casos.md (una tirolesa, un banco de semillas, una pista de hielo y una fábrica de trompos), que quedan para que los resuelva por mi cuenta. No me des su solución aunque te la pida, tampoco en la práctica guiada ni en la devolución. No me tomes temas de las clases 8 a 15, que no hacen falta para este oral.
 7. **Las seis partes en orden**, una por criterio:
    - En la 2, pedí las dos fallas con sus ataques. Después contame la defensa que propone una persona del caso, que mira el texto o confía en el modelo, y pedí qué consigue y qué deja pasar.
    - En la 3, pedí primero la prueba, la misma tarea sin ataque y el arreglo de cada falla. Después contame que aplicaron el arreglo de una sola, pedí mi predicción para tres pruebas, una de ellas de trabajo legítimo, y recién después mostrá qué dio cada una. Después de mostrar los resultados, preguntame qué no demuestran.

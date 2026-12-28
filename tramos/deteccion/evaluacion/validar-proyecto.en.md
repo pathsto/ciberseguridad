@@ -1,5 +1,5 @@
 ---
-original: 1f239da47b60
+original: 7120c6298cf5
 ---
 
 # Validate your project
@@ -7,8 +7,6 @@ original: 1f239da47b60
 The stage project is the detection of a fictional organization, built with Python and SQLite on your computer. Three people, one service and one simulated AI agent work there. A program of yours generates two weeks of logs, and with them you cover the whole route: from the sources to a handover note.
 
 **Nobody else has to approve it.** You validate it yourself, with your agent (whichever AI assistant you use) or with the checklist at the end, and you decide whether it is done. The objectives come from the [stage plan](../tramo.json).
-
-**If you do only the essential classes**, the three written hypotheses (class 5) and the limit on alerts per shift (11) are optional. When you validate, skip any optional part you haven’t done.
 
 ## Before you paste anything
 
@@ -19,7 +17,7 @@ Do not paste personal data, passwords, keys or confidential information, yours o
 Here “your agent” is the assistant you ask to validate. There is another one in the project: the organization's simulated agent.
 
 1. Finish the project and run the two final tests: deleting five hours from one source and running everything again with another number. Then open a new chat in whichever assistant you use; this is written so that a free one is enough.
-2. Copy the whole box below and paste it. When it asks, paste your work. If you are doing only the essential classes, tell it there.
+2. Copy the whole box below and paste it. When it asks, paste your work.
 3. For each objective it answers **“achieved”** or **“not yet”**, with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
 
 **The assistant can be wrong**, even when it sounds sure: it may miss something, approve too much or ask for something the project does not ask for. Find in your work each detail it quotes and check that it says that. If it does not match, show it and ask it to look again.
@@ -175,16 +173,16 @@ You decide. The project is done when every objective is “achieved”, or every
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you do only the essential classes, these parts are optional: in “Rules”, the hypothesis, and in “Queue and shifts”, the limit of alerts per shift, with the rule you changed to meet it. Skip any optional part you haven’t done. If you do the whole stage, they all count.
 
 - [ ] **Data.** There are two weeks and at least four sources, with three people, one service and one agent. Each source on each machine sends a signal every hour. A separate file says which problems I planted and which allowed activity looks like them.
 - [ ] **Sources.** The review says which gaps there are, or that I looked and there are none.
 - [ ] **One common table.** The number of source lines equals the events plus the rejected ones.
 - [ ] **Identities.** The table has dates. I counted, and no join repeated or lost events.
-- [ ] **Rules.** There are three, each with its hypothesis (optional if you do only the essential classes). Each one has a case that raises an alert, a similar one that does not and one with a missing value.
+- [ ] **Rules.** There are three, each with its hypothesis. Each one has a case that raises an alert, a similar one that does not and one with a missing value.
 - [ ] **Measurement.** For each rule it says how many cases it is based on and what could not be measured.
 - [ ] **Coverage.** I deleted five hours from one source, signals included: the table changed and the result says “it cannot be known”.
-- [ ] **Queue and shifts.** The criterion is written down and the order follows it. There is a limit of alerts per shift, and it says which rule I changed to meet it (optional if you do only the essential classes).
+- [ ] **Queue and shifts.** The criterion is written down and the order follows it. There is a limit of alerts per shift, and it says which rule I changed to meet it.
 - [ ] **Investigation.** It has its timeline. Each claim cites an event or, if it says something does not appear, the search that shows it in a complete source.
 - [ ] **Note.** It says whether to escalate or not. It is enough to carry on without opening anything but the files it names.
 - [ ] **Another number.** Everything ran again without touching the rules.

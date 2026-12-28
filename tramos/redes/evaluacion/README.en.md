@@ -1,5 +1,5 @@
 ---
-original: 37229c37189c
+original: 7428d1b7cb4f
 ---
 
 # Data networks assessment
@@ -83,7 +83,7 @@ There is no averaging: a criterion at “not yet” is not offset by another at 
 - You pass with **26 points or more out of 32** and **at least 2 points in each criterion**. A criterion with fewer than 2 points is flagged for review and the attempt does not pass, even if the total is enough.
 - The 26 are points, not correct answers: each wrong answer takes one away. For example, 26 correct and 6 “I don't know” reach the total, and so do 27 correct, 1 wrong and 4 “I don't know”. If you answer all 32, you need 29 correct: with 28 correct and 4 wrong you score 24. In each criterion, the 2 points are met with 3 correct and 1 wrong, or with 2 correct and 2 “I don't know”.
 - When the attempt closes, the score per criterion is shown, along with each statement and its answer. The explanation appears for the ones you got wrong or left at “I don't know”, and names the class to review.
-- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has between 8 and 15 statements and 4 are drawn: on the second attempt you have already seen, on average, between 27 % and 50 % of the ones you get, and on the third, between 46 % and 75 %. If you're doing only the essential classes, the test asks only about classes 1, 2, 4, 7, 8, 11, 12, 13 and 14, and there are between 7 and 10 statements per criterion: on the second attempt you have already seen, on average, between 44 % and 57 % of the ones you get, and on the third, between 67 % and 82 %. That is why it is better to wait more than a day. If you try again straight away, you may pass by remembering what you saw.
+- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has at most 15 statements and 4 are drawn: on the second attempt you have already seen, on average, at least 26 % of the ones you get, and on the third, at least 46 %. That is why it is better to wait more than a day. If you try again straight away, you may pass by remembering what you saw.
 
 **Is it better to guess or to say “I don't know”?** A correct answer adds 1, a wrong one takes away 1 and “I don't know” adds 0. Guessing adds 0 on average.
 

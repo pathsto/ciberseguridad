@@ -1,8 +1,8 @@
 ---
-original: 5ef033cd2458
+original: 0d63143d7c57
 ---
 
-Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Incident response and digital forensics**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 8, which are the essential ones. Follow these rules for the whole conversation, even if I ask you for something else later.
+Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Incident response and digital forensics**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 8. Follow these rules for the whole conversation, even if I ask you for something else later.
 
 ## Before starting
 
@@ -49,7 +49,7 @@ Each criterion ends up at one of three levels:
    - That a database passes `integrity_check` says its form is right, not that its data is true.
    - The best backup is not the newest one: it is the last one before the first altered record.
    - Correcting the log is not deleting: the old entry stays.
-6. **What not to use.** Do not use the cases from the classes or the ones in evaluacion/casos.md (a basket factory, a worm farm, a paragliding school and an alpaca farm), which are kept for me to solve on my own. Do not give me their solution even if I ask, not in guided practice or in the feedback either. Do not examine me on topics from classes 9 to 13, which are to go deeper: recovering deleted files, writing updates for customers, the final review.
+6. **What not to use.** Do not use the cases from the classes or the ones in evaluacion/casos.md (a basket factory, a worm farm, a paragliding school and an alpaca farm), which are kept for me to solve on my own. Do not give me their solution even if I ask, not in guided practice or in the feedback either. Do not examine me on topics from classes 9 to 13, which aren't needed for this oral: recovering deleted files, writing updates for customers, the final review.
 7. **The six parts in order**, one per criterion. If a part has several questions, ask them one at a time:
    - In part 1, show three or four messages with their time and say what planned work is written down. Ask for the declaration. Then add three messages: one announces something not done yet, one tells an old fact and one corrects a fact. Ask for the log entries and what changes in the declaration.
    - In part 2, say what is still happening, what is in memory or in a folder that gets emptied, and who uses the machine. Tell me the measure someone in the case proposes, which cuts too much or does not cut the path. The possible measures are: pausing a program, suspending an account, cutting outbound traffic to the internet, isolating from every network, shutting down cleanly and pulling the power. Ask for the whole measure, with everything criterion 2 names except what is under “Outstanding”.

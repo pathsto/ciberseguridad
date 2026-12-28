@@ -6,13 +6,13 @@ El proyecto del tramo es un servidor Linux de base, montado y documentado con sc
 
 ## Antes de pegar nada
 
-No pegues datos personales, contraseñas, claves ni información confidencial, tuya ni de nadie. Antes, leé cada archivo de tu carpeta. Si hiciste la clase 16, que es para profundizar, pasale también el buscador. En lugar de una clave poné `CLAVE_AQUI`, y en lugar de tu dirección, `192.0.2.10`. Lo que pegás queda en manos del servicio que uses.
+No pegues datos personales, contraseñas, claves ni información confidencial, tuya ni de nadie. Antes, leé cada archivo de tu carpeta. Si hiciste la clase 16, pasale también el buscador. En lugar de una clave poné `CLAVE_AQUI`, y en lugar de tu dirección, `192.0.2.10`. Lo que pegás queda en manos del servicio que uses.
 
 ## Con tu agente
 
 1. Terminá el proyecto. Después abrí un chat nuevo en el agente que uses; está escrito para que alcance con uno gratuito.
 2. Copiá el cuadro entero que está abajo y pegalo. Cuando te lo pida, pegá tu trabajo.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o «no corresponde», si hiciste la esencial), con el dato de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o «no corresponde», si no te toca), con el dato de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede no ver algo, aprobar de más o pedir algo que el proyecto no pide. Buscá en tu trabajo cada dato que cita y mirá si dice eso. Si no coincide, mostráselo y pedile que revise.
 

@@ -1,10 +1,10 @@
 ---
-original: 0fddd743bec0
+original: 937237d1abf7
 ---
 
 # AI model security assessment
 
-The pieces to check on your own what you learned in the stage's eight essential classes. None requires a paid service, a real model or another person. They follow the guide's validation kit: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 10.
+The pieces to check on your own what you learned in classes 1 to 8 of the stage. None requires a paid service, a real model or another person. They follow the guide's validation kit: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 10.
 
 | Piece | What it is | Who marks it |
 |---|---|---|
@@ -18,7 +18,7 @@ The pieces to check on your own what you learned in the stage's eight essential 
 
 ## What it covers and what you validate separately
 
-It covers classes 1 to 8, which are the essential ones. Classes 9 to 13 are to go deeper and nothing on this page needs them.
+It covers classes 1 to 8. Nothing on this page needs classes 9 to 13.
 
 **Nobody else has to pass you.** The rule further down says whether you can move on, and you meet it on your own. You also validate the project and the final assessment in [`tramo.json`](../tramo.json) yourself:
 

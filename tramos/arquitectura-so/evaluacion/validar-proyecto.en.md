@@ -1,5 +1,5 @@
 ---
-original: 7010fd2b8193
+original: f2bded7dd902
 ---
 # Validate your project
 
@@ -9,13 +9,13 @@ The stage project is a baseline Linux server, set up and documented with reprodu
 
 ## Before you paste anything
 
-Do not paste personal data, passwords, keys or confidential information, yours or anyone else's. First read every file in your folder. If you did class 16, which is to go deeper, run its search script too. Put `CLAVE_AQUI` where a key was, and `192.0.2.10` where your address was. Whatever you paste ends up with the service you use.
+Do not paste personal data, passwords, keys or confidential information, yours or anyone else's. First read every file in your folder. If you did class 16, run its search script too. Put `CLAVE_AQUI` where a key was, and `192.0.2.10` where your address was. Whatever you paste ends up with the service you use.
 
 ## With your agent
 
 1. Finish the project. Then open a new chat in whichever agent you use; this is written so that a free one is enough.
 2. Copy the whole box below and paste it. When it asks, paste your work.
-3. For each objective it answers **“achieved”** or **“not yet”** (or “not applicable”, if you did the essential version), with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
+3. For each objective it answers **“achieved”** or **“not yet”** (or “not applicable”, if it doesn’t apply to you), with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
 
 **The agent can be wrong**, even when it sounds sure: it may miss something, approve too much or ask for something the project does not ask for. Find in your work each detail it quotes and check that it says that. If it does not match, show it and ask it to look again.
 
