@@ -1,5 +1,5 @@
 ---
-original: 8a9bb2837019
+original: 20fa9aadcdde
 ---
 
 # Checklist for Ethics, society and work
@@ -20,7 +20,7 @@ This is the stage's rubric, written as boxes you can observe. Use it after answe
 Style, length and fluency add nothing.
 
 <!-- con-niveles
-**If you're doing only the essential classes:** choose either pair, A and A2 or B and B2. The parts marked “to go deeper” are optional and don't hold back any box.
+**If you're doing only the essential classes:** choose either pair, A and A2 or B and B2.
 -->
 
 **Levels.** A criterion is **achieved** when all its “Achieved” boxes are ticked, and **outstanding** when the “Outstanding” one is ticked too, done without anyone asking. If any “Achieved” box is missing, it stays at **not yet**.
