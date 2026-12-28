@@ -2,6 +2,8 @@
   "preguntas": [
     {
       "id": "vf-rep-01",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una juguetería contrata una base de datos administrada. Decidir cuánto tiempo se guardan los teléfonos de sus clientes le sigue tocando a la juguetería, aunque el proveedor mantenga la base.",
       "opciones": [
@@ -14,6 +16,8 @@
     },
     {
       "id": "vf-rep-02",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una zapatería usa un programa de facturación listo para usar. Como el proveedor mantiene el programa entero, también le toca cerrar la cuenta de quien dejó de trabajar en la zapatería.",
       "opciones": [
@@ -26,6 +30,8 @@
     },
     {
       "id": "vf-rep-03",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "El panel de un almacenamiento dice «equipos al día». Quien lo lee desde su propia sesión ya comprobó por su cuenta que las máquinas del proveedor están actualizadas, y no hace falta aclarar nada más.",
       "opciones": [
@@ -38,6 +44,8 @@
     },
     {
       "id": "vf-rep-04",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una granja educativa contrata una máquina virtual sin administración. Sale una corrección del sistema operativo de esa máquina: instalarla le toca a la granja, y puede comprobar por su cuenta si está puesta.",
       "opciones": [
@@ -50,6 +58,8 @@
     },
     {
       "id": "vf-rep-05",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Un informe de auditoría cubre de abril de 2026 a marzo de 2027. En junio de 2027 sirve para decir qué se revisó en ese período, y no para decir cómo están hoy los centros de datos.",
       "opciones": [
@@ -62,6 +72,8 @@
     },
     {
       "id": "vf-rep-06",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una lavandería corre su propio programa en una plataforma administrada. Como la plataforma la mantiene el proveedor, un error en el código del programa también le toca arreglarlo a él.",
       "opciones": [
@@ -74,6 +86,8 @@
     },
     {
       "id": "vf-rep-07",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una quesería le pregunta al proveedor si destruyó un disco roto. Pasan dos semanas sin respuesta. Con eso ya puede escribir en su informe que el disco no se destruyó y que hubo una falla.",
       "opciones": [
@@ -86,6 +100,8 @@
     },
     {
       "id": "vf-rep-08",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "El contrato de un hostel no dice en cuánto tiempo le avisan si se corta su máquina virtual. Lo correcto es escribir esa pregunta para el proveedor, y no completar el dato con lo que otros suelen ofrecer.",
       "opciones": [
@@ -98,6 +114,8 @@
     },
     {
       "id": "vf-pol-01",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Una identidad tiene dos líneas `Allow` que le dejan leer un archivo, y el depósito tiene una sola línea `Deny` que se lo prohíbe. Como son dos contra una, el pedido se acepta.",
       "opciones": [
@@ -110,6 +128,8 @@
     },
     {
       "id": "vf-pol-02",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "La política de `role/visitas` no nombra el depósito `folletos`. La del depósito tiene una línea `Allow` para `role/visitas`, y ninguna otra línea prohíbe nada. En la misma cuenta, ese rol puede leer los folletos.",
       "opciones": [
@@ -122,6 +142,8 @@
     },
     {
       "id": "vf-pol-03",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "El recurso de una línea termina en `planos*`, sin barra. Si mañana alguien crea al lado una carpeta `planos-clientes/`, esa línea también la alcanza, sin que nadie toque la política.",
       "opciones": [
@@ -134,6 +156,8 @@
     },
     {
       "id": "vf-pol-04",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Una línea `Allow` deja leer si la etiqueta `nivel` es distinta de `reservado`, con `StringNotEquals`. Un archivo sin ninguna etiqueta queda afuera, porque no hay nada que comparar.",
       "opciones": [
@@ -146,6 +170,8 @@
     },
     {
       "id": "vf-pol-05",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Una línea permite `s3:GetObject` sobre `mapas-ejemplo-2027/*`. Con eso se puede leer `mapas-ejemplo-2027/norte/ruta.pdf`: el comodín no se detiene en las barras.",
       "opciones": [
@@ -158,6 +184,8 @@
     },
     {
       "id": "vf-pol-06",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Una política trae `NotAction`, un campo que tu evaluador no conoce. Aunque otra línea parezca permitir el pedido, la respuesta correcta es «no lo puedo evaluar», con el campo que lo frenó.",
       "opciones": [
@@ -170,6 +198,8 @@
     },
     {
       "id": "vf-pol-07",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Un pedido se rechaza porque ninguna línea lo permite, y otro porque un `Deny` coincide. Si mañana suman un `Allow` para cada uno, los dos pasan a aceptarse.",
       "opciones": [
@@ -182,6 +212,8 @@
     },
     {
       "id": "vf-pol-08",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Una condición `StringEquals` pide que la etiqueta `uso` sea `folleto-*`. Alcanza a los archivos con la etiqueta en `folleto-verano` y en `folleto-invierno`, porque el asterisco los reemplaza.",
       "opciones": [
@@ -194,6 +226,8 @@
     },
     {
       "id": "vf-ach-01",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "El programa de una pista de patinaje cierra el año cada 31 de diciembre. En el registro de mayo no figura ese permiso. Antes de sacarlo hay que mirar la tarea escrita, y no solo el registro.",
       "opciones": [
@@ -206,6 +240,8 @@
     },
     {
       "id": "vf-ach-02",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Para saber si una tabla avisa, se abre la política a propósito en una copia, de a un cambio por vez. Si se pone `s3:*` y ninguna fila falla, a la tabla le falta una fila.",
       "opciones": [
@@ -218,6 +254,8 @@
     },
     {
       "id": "vf-ach-03",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Una tabla de pruebas tiene nueve filas, todas de cosas que el programa tiene que poder hacer. Las nueve dan «permitido». Con eso queda comprobado que la política no permite de más.",
       "opciones": [
@@ -230,6 +268,8 @@
     },
     {
       "id": "vf-ach-04",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "La tarea de un programa es guardar un informe por semana en `informes/`. Por eso también le corresponde el permiso de leer `informes/`: quien guarda en un lugar necesita leerlo.",
       "opciones": [
@@ -242,6 +282,8 @@
     },
     {
       "id": "vf-ach-05",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Un programa puede guardar en `fotos/` y no puede borrar. Con ese permiso, una falla del programa no puede dañar las fotos que ya están: lo peor que hace es sumar archivos.",
       "opciones": [
@@ -254,6 +296,8 @@
     },
     {
       "id": "vf-ach-06",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "La línea de un programa permite `s3:Put*` sobre su carpeta. Además de guardar archivos, eso puede alcanzar a la acción que cambia quién los usa. Conviene escribir `s3:PutObject`.",
       "opciones": [
@@ -266,6 +310,8 @@
     },
     {
       "id": "vf-ach-07",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Después de achicar un permiso, algo falla en un paso que la tarea necesita. Lo que conviene es volver a poner la política anterior y dejarla así, porque ya se sabe que con esa todo anda.",
       "opciones": [
@@ -278,6 +324,8 @@
     },
     {
       "id": "vf-ach-08",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Un programa pide la lista de `recetas/`. La regla deja listar el depósito solo si `s3:prefix` es igual a `recetas/`. Si el programa pide la lista sin ningún prefijo, se rechaza.",
       "opciones": [
@@ -290,6 +338,8 @@
     },
     {
       "id": "vf-cre-01",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En una misma máquina corren dos programas, y los dos usan el rol de la máquina. Para que uno pueda menos que el otro, alcanza con anotar en la tarea de cada uno qué le corresponde.",
       "opciones": [
@@ -302,6 +352,8 @@
     },
     {
       "id": "vf-cre-02",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un token de GitHub llega con la firma, el emisor, el destinatario y el vencimiento en orden. Con esas cuatro cosas bien, ya se sabe que viene del repositorio propio.",
       "opciones": [
@@ -314,6 +366,8 @@
     },
     {
       "id": "vf-cre-03",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un programa corre en una máquina virtual de la nube y guarda una clave larga en un archivo. Si pasa a usar el rol de esa máquina, ya no hace falta que quede ninguna clave escrita ahí.",
       "opciones": [
@@ -326,6 +380,8 @@
     },
     {
       "id": "vf-cre-04",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "La clave de un programa que cobra cuotas apareció en un repositorio público. En ese caso no se espera una semana para ver si alguien más la usa: se retira ahora, aunque el programa pare un rato.",
       "opciones": [
@@ -338,6 +394,8 @@
     },
     {
       "id": "vf-cre-05",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "La condición de un rol pide solo que `repository_id` sea el del repositorio propio. Un *pull request* de ese repositorio, que nadie aceptó todavía, también puede recibir el rol.",
       "opciones": [
@@ -350,6 +408,8 @@
     },
     {
       "id": "vf-cre-06",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Una clave copiada se desactivó a las 11. Quien la tenía había pedido con ella, a las 10, una credencial temporal de doce horas. Desde las 11 esa credencial tampoco sirve.",
       "opciones": [
@@ -362,6 +422,8 @@
     },
     {
       "id": "vf-cre-07",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un taller cambia la clave de su programa todos los meses y la deja en el mismo archivo de siempre. Con eso ya no importa quién pueda copiar ese archivo, porque la clave es siempre nueva.",
       "opciones": [
@@ -374,6 +436,8 @@
     },
     {
       "id": "vf-cre-08",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "En un cambio de clave sin apuro, primero se comprueba que el programa hace su tarea con la nueva y después se desactiva la vieja. Borrarla queda para el final, porque eso no tiene vuelta.",
       "opciones": [
@@ -386,6 +450,8 @@
     },
     {
       "id": "vf-alm-01",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "La política de un depósito nombra solo a un rol propio. La lista de acceso de un archivo le da `READ` a `AllUsers`, y el bloqueo general está apagado. A ese archivo le llega cualquiera.",
       "opciones": [
@@ -398,6 +464,8 @@
     },
     {
       "id": "vf-alm-02",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "La lista de acceso de un archivo le da lectura a `AuthenticatedUsers`, y el bloqueo está apagado. Lo pueden leer las cuentas de la propia organización, y nadie más.",
       "opciones": [
@@ -410,6 +478,8 @@
     },
     {
       "id": "vf-alm-03",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Un depósito tiene una línea que lo abre a cualquiera, y el bloqueo general está prendido. Hoy no le llega a nadie de afuera. Si alguien apaga el bloqueo por otro motivo, sí le llega.",
       "opciones": [
@@ -422,6 +492,8 @@
     },
     {
       "id": "vf-alm-04",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Un enlace firmado a un plano vence mañana. La arquitecta que lo recibió lo reenvía a otra persona, que no tiene cuenta. Esa persona lo puede abrir hasta que venza.",
       "opciones": [
@@ -434,6 +506,8 @@
     },
     {
       "id": "vf-alm-05",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Alguien abre la dirección de un archivo en una ventana sin sesión y ve «acceso denegado». Con esa prueba sola queda claro que ninguna regla del depósito lo abre a la gente de afuera.",
       "opciones": [
@@ -446,6 +520,8 @@
     },
     {
       "id": "vf-alm-06",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Se escapó un enlace firmado. Para cortarlo se retira la clave con la que se firmó. Los otros enlaces que se habían firmado con esa clave siguen andando, porque ya estaban entregados.",
       "opciones": [
@@ -458,6 +534,8 @@
     },
     {
       "id": "vf-alm-07",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "El servicio cifra los discos con sus propias claves. Si la política de un depósito deja leer a cualquiera, el archivo le llega legible a quien lo pida, aunque en el disco esté cifrado.",
       "opciones": [
@@ -470,6 +548,8 @@
     },
     {
       "id": "vf-alm-08",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Un depósito quedó abierto a cualquiera. Cerrar los puertos en el firewall de la oficina lo resuelve mientras se corrige la política, porque los pedidos de afuera pasan por ahí.",
       "opciones": [
@@ -482,6 +562,8 @@
     },
     {
       "id": "vf-con-01",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "A un contenedor le montaron el socket de Docker con `:ro` al final. Como es de solo lectura, el programa puede ver los otros contenedores, y Docker rechaza el pedido de crear uno.",
       "opciones": [
@@ -494,6 +576,8 @@
     },
     {
       "id": "vf-con-02",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "La configuración de un contenedor no trae ninguna opción rara: `User` está vacío y `Memory` es 0. Igual hay dos límites que faltan: corre como root y no tiene tope de memoria.",
       "opciones": [
@@ -506,6 +590,8 @@
     },
     {
       "id": "vf-con-03",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Un contenedor usa `NetworkMode` en `host`. En la misma máquina hay una base que escucha solo en `127.0.0.1` y no pide contraseña. El programa del contenedor puede llegar a esa base.",
       "opciones": [
@@ -518,6 +604,8 @@
     },
     {
       "id": "vf-con-04",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Un programa corre en una máquina virtual chica, con una clave adentro que permite borrar las facturas. Como tiene su propio kernel, las facturas están protegidas aunque alguien tome el programa.",
       "opciones": [
@@ -530,6 +618,8 @@
     },
     {
       "id": "vf-con-05",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "En un contenedor, `SecurityOpt` está vacío y `Privileged` es `false`. Que esté vacío quiere decir que el filtro de llamadas al sistema está apagado y hay que prenderlo.",
       "opciones": [
@@ -542,6 +632,8 @@
     },
     {
       "id": "vf-con-06",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Un agente escribe un programa y lo corre sin que nadie lo lea. Un contenedor con lo justo comparte el kernel con la máquina. Para ese código conviene una máquina virtual chica, que arranca uno propio.",
       "opciones": [
@@ -554,6 +646,8 @@
     },
     {
       "id": "vf-con-07",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Un contenedor corre con `ReadonlyRootfs` en `true` y con una carpeta propia montada sin `:ro`. El programa puede cambiar los archivos de esa carpeta, si su cuenta tiene permiso.",
       "opciones": [
@@ -566,6 +660,8 @@
     },
     {
       "id": "vf-con-08",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Un programa necesita usar un solo dispositivo de la máquina, un lector de tarjetas. Lo correcto es lanzarlo con `--privileged`, porque esa opción da acceso al lector y no cambia nada más.",
       "opciones": [
@@ -578,6 +674,8 @@
     },
     {
       "id": "vf-reg-01",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un evento dice `DeleteBucketPolicy` y trae `errorCode: AccessDenied`. Lo que se puede escribir es que alguien pidió borrar la política y no pudo. La política no cambió por ese pedido.",
       "opciones": [
@@ -590,6 +688,8 @@
     },
     {
       "id": "vf-reg-02",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "El registro anotó las lecturas de `recibos` todo el día, está entero y no tiene ninguna sin cuenta. Con AWS, eso alcanza para decir que ese día nadie sin cuenta leyó un archivo de `recibos`.",
       "opciones": [
@@ -602,6 +702,8 @@
     },
     {
       "id": "vf-reg-03",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Tres personas toman el rol `soporte`, y las tres usan `soporte` como nombre de sesión. El campo `arn` de cada evento permite saber cuál de las tres hizo cada cambio.",
       "opciones": [
@@ -614,6 +716,8 @@
     },
     {
       "id": "vf-reg-04",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un depósito estuvo abierto de 15 a 17. El registro anota los cambios de configuración, y las lecturas no. Como no figura ninguna lectura, se puede escribir que nadie lo leyó.",
       "opciones": [
@@ -626,6 +730,8 @@
     },
     {
       "id": "vf-reg-05",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Los eventos de un archivo de CloudTrail están en orden: el que aparece primero pasó primero. Para contar qué ocurrió alcanza con leerlos de arriba hacia abajo.",
       "opciones": [
@@ -638,6 +744,8 @@
     },
     {
       "id": "vf-reg-06",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un agente cambia una regla porque alguien se lo pidió por chat. El evento muestra la sesión del agente. Quién se lo pidió no figura, salvo que se haya configurado que ese dato viaje o quede anotado aparte.",
       "opciones": [
@@ -650,6 +758,8 @@
     },
     {
       "id": "vf-reg-07",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Dos eventos traen la misma `sourceIPAddress`. Eso no alcanza para decir que los hizo la misma persona: detrás de una dirección de internet puede haber una oficina entera.",
       "opciones": [
@@ -662,6 +772,8 @@
     },
     {
       "id": "vf-reg-08",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "El registro de una cuenta se guarda con una retención que no deja borrar nada durante un año. Con eso, quien administra la cuenta ya no puede apagar el registro ni dejar de anotar lo que viene.",
       "opciones": [
@@ -674,6 +786,8 @@
     },
     {
       "id": "vf-com-01",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Un pedido aprobado decía que un rol podía leer `actas/` «hasta el 15 de mayo». Es 2 de junio y el permiso sigue. Como el pedido estaba aprobado, se queda y se actualiza lo decidido.",
       "opciones": [
@@ -686,6 +800,8 @@
     },
     {
       "id": "vf-com-02",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Un comando que compara la nube con lo decidido no encuentra el archivo de una política. Tiene que avisar que esa fila quedó sin comprobar, y no contarla entre las que dieron bien.",
       "opciones": [
@@ -698,6 +814,8 @@
     },
     {
       "id": "vf-com-03",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "El comando avisa que una credencial dura 600 minutos y se esperaban 60. Nadie pidió el cambio. Para que deje de avisar, lo correcto es escribir 600 en la columna de lo esperado.",
       "opciones": [
@@ -710,6 +828,8 @@
     },
     {
       "id": "vf-com-04",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Una comprobación encuentra dos cosas: el registro dejó de anotar lecturas, y una planilla con nombres le llega a cualquiera. Conviene cerrar primero la planilla, porque mientras tanto siguen entrando.",
       "opciones": [
@@ -722,6 +842,8 @@
     },
     {
       "id": "vf-com-05",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Se corrigieron cinco diferencias y se vuelve a correr toda la comprobación, no solo esas cinco filas. Se hace porque un arreglo puede romper otra cosa que antes estaba bien.",
       "opciones": [
@@ -734,6 +856,8 @@
     },
     {
       "id": "vf-com-06",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "La comprobación de hoy termina con «0 distintas, 0 sin comprobar». Con ese resultado se puede escribir que la semana pasada nadie de afuera leyó los archivos privados.",
       "opciones": [
@@ -746,6 +870,8 @@
     },
     {
       "id": "vf-com-07",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Alguien pide sacar un `Deny` porque «está de más». Antes de contestar hay que mirar qué líneas `Allow` alcanza: puede ser lo único que frena un permiso escrito con un comodín demasiado amplio.",
       "opciones": [
@@ -758,6 +884,8 @@
     },
     {
       "id": "vf-com-08",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Se decidió que las personas entren con segundo factor, y ninguna fila lo mira. Si mañana alguien lo apaga, el comando lo va a avisar igual, porque es algo que estaba decidido.",
       "opciones": [
