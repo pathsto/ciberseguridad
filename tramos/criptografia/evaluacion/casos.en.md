@@ -1,5 +1,5 @@
 ---
-original: 59c9eefbc5fb
+original: 1f04dd4ce971
 ---
 
 # Cases to validate yourself in Applied cryptography
@@ -25,7 +25,7 @@ Two cases, each with its variant. All of them are **fictional** and none comes f
 
 If a criterion stays at “not yet”, the checklist says what to review and how to go on. The [examiner](examinador.md) is optional: a text to paste into your own assistant, which gives you a practice oral with new cases and does not decide whether you passed.
 
-Each case has six questions, one per criterion on the checklist. The first three are about the program.
+Each case has six questions, one per criterion on the checklist. The first three are about the program. In case A, anything that starts with “To go deeper” is optional and doesn't hold back any box.
 
 **To set up a case.** Create a folder and save in it the two files the case comes with, using the name shown above each one. Run `python3 tests.py`; on Windows, or with the environment activated, `python tests.py`. Every line has to say `ok`: those are the tests that already pass. Yours go at the end of that file. `check` takes a name, what you expect and what it gave.
 
