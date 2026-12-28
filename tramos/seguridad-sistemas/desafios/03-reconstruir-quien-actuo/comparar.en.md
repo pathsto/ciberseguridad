@@ -1,10 +1,12 @@
 ---
-original: 0c2596ca1075
+original: b3f9991e33d9
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** statements 8 and 9 in part 2 do not count, nor do ways in c, d, e and f in part 3, with their cuts and their tests. Each objective is “achieved” with the rest.
+-->
 
 ## 1. What happened with game 118
 

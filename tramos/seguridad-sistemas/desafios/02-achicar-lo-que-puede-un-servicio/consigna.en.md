@@ -1,10 +1,12 @@
 ---
-original: c281c0162792
+original: ec491f8bd9ea
 ---
 
 An orchestra's sheet music archive works well, and that is the problem: nobody looked at how much more it can do. You write the unit it should have, say who stops each request, decide whether a fix is already running and change a key that was left in plain sight. At every step, the service has to keep working.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** AppArmor uses class 7, to go deeper: in part 2 you can skip a and b, and in part 5, the tests of the profile. So the eight tests in part 5 are not needed: four are enough, one that works and one that fails for the unit, and the same for the key. Do everything else.
+-->
 
 - **Help allowed: documentation.** The readings of classes 6 to 10 and the pages they link to are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. You do not need Debian, Windows or a virtual machine.
@@ -205,15 +207,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **The key:** after each step, look at which key each service uses and whether `afinador` still accepts it.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version all four count, without what you skipped. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version all four count, without what you skipped.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has the results inside, and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all five parts in a single message. In the essential version, leave out what you skipped.
-- **For each objective it answers** “achieved” or “not yet”, with a specific fact. What you skipped in the essential version goes as “not applicable”. If something is missing, it names it and gives you a hint, not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all five parts in a single message.<!-- con-niveles  In the essential version, leave out what you skipped.-->
+- **For each objective it answers** “achieved” or “not yet”, with a specific fact.<!-- con-niveles  What you skipped in the essential version goes as “not applicable”.--> If something is missing, it names it and gives you a hint, not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can make up a directive, require a line that is not needed or call something achieved when it is not. Do not believe it without looking:
 

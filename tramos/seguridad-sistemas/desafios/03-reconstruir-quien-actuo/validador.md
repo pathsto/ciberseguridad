@@ -2,6 +2,7 @@ Actuá como **validador** de un ejercicio sobre registros de auditoría, Kerbero
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde dice «vos», soy yo.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -11,6 +12,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivos 1 y 4: igual que en la completa.
 - Objetivo 2: las frases 1 a 7 y la 10. La 8 y la 9 son optativas.
 - Objetivo 3: las entradas a, b, g, h e i, con su orden y sus pruebas. La c, la d, la e y la f, que son de Kerberos, son optativas.
+-->
 
 ## El caso
 

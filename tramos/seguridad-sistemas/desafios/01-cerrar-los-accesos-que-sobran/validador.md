@@ -2,6 +2,7 @@ Actuá como **validador** de un ejercicio sobre cuentas, PAM, segundo factor, cl
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde dice «vos», soy yo.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -10,6 +11,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 
 - Objetivos 1, 3 y 4: igual que en la completa.
 - Objetivo 2: solo e, f, g, h, i, j y l, las del panel. Las de la boletería, a, b, c, d y k, son optativas.
+-->
 
 ## El caso
 

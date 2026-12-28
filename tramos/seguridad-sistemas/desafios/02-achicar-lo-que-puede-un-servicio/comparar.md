@@ -1,6 +1,8 @@
 Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** no cuentan a ni b de la parte 2, ni las pruebas del perfil en la 5. Ahí alcanzan cuatro pruebas: una que anda y una que falla de la unidad, y lo mismo de la clave. Cada objetivo queda en «logrado» con lo demás.
+-->
 
 ## 1. La unidad
 

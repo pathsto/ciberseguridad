@@ -1,10 +1,12 @@
 ---
-original: eaf89e24bd05
+original: e2d130ac83bd
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** a, b, c, d and k in part 2 do not count. Each objective is “achieved” with the rest.
+-->
 
 ## 1. What departs from what was decided
 

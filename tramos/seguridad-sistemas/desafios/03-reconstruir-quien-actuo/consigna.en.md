@@ -1,10 +1,12 @@
 ---
-original: bfa4958b156f
+original: 85e06a78c93c
 ---
 
 In a chess league the result of a game changed, and on the same day someone stopped working there. You reconstruct what happened, decide what is proved, find which access was left open and fix the program that accepts an agent's permits.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Kerberos uses class 12, to go deeper: you can skip statements 8 and 9 in part 2 and ways in c, d, e and f in part 3. Do everything else.
+-->
 
 - **Help allowed: documentation.** The readings of classes 11 to 14 and the pages they link to are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** Parts 1 to 3, on paper or in a text file. Part 4 uses Python 3.9 or later, with nothing else to install. If you do not have it, you can write the function and follow the cases by hand.
@@ -227,15 +229,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **Your function:** run the cases, or follow them by hand if you do not have Python. Then change one rule on purpose and see whether your cases notice.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version all four count, without what you skipped. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version all four count, without what you skipped.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has the results inside, and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all four parts, with the function and the output of the cases, in a single message. In the essential version, leave out what you skipped.
-- **For each objective it answers** “achieved” or “not yet”, with a specific fact. What you skipped in the essential version goes as “not applicable”. If something is missing, it names it and gives you a hint, not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all four parts, with the function and the output of the cases, in a single message.<!-- con-niveles  In the essential version, leave out what you skipped.-->
+- **For each objective it answers** “achieved” or “not yet”, with a specific fact.<!-- con-niveles  What you skipped in the essential version goes as “not applicable”.--> If something is missing, it names it and gives you a hint, not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can accuse someone without proof, make up a rule or say it ran a program it did not run. Do not believe it without looking:
 

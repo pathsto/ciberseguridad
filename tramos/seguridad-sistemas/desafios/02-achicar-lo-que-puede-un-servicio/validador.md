@@ -2,6 +2,7 @@ Actuá como **validador** de un ejercicio sobre servicios de systemd, AppArmor, 
 
 Lo que sigue, hasta «Los cuatro objetivos», es la consigna que recibí. Donde dice «vos», soy yo.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -11,6 +12,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivos 1 y 3: igual que en la completa.
 - Objetivo 2: solo el punto c, el de Windows. El a y el b son optativos.
 - Objetivo 4: igual que en la completa, con pruebas de la unidad y de la clave. Las del perfil son optativas, así que no hacen falta ocho: alcanza con una que anda y una que falla de cada cosa.
+-->
 
 ## El caso
 

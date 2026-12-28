@@ -21,6 +21,7 @@ Acá «tu agente» es el asistente al que le pedís la validación. En el proyec
 ## El prompt
 
 ```text
+<!-- con-niveles
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
 
 Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, este párrafo y la lista que
@@ -31,6 +32,7 @@ corresponde»: no me lo pidas ni lo cuentes como faltante. Las demás reglas val
 - Objetivo 4: están las órdenes que arman la máquina, en orden, sueltas o en scripts. Cada fila de la tabla se
   volvió a comprobar a mano y está su salida. El script que vuelve a comprobar es optativo.
 
+-->
 Actuá como validador de un proyecto de estudio. Te voy a pegar mi trabajo y me vas a decir, objetivo por
 objetivo, si está logrado y qué dato de mi trabajo lo muestra. No lo rehagas: si algo falta, dame una pista
 y yo lo corrijo. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
@@ -156,7 +158,7 @@ Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o e
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hiciste la esencial, en «Máquina limpia» alcanza con las órdenes, en orden, y en «Volver a comprobar», con repetir a mano cada comprobación y guardar su salida.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está.<!-- con-niveles  Si hiciste la esencial, en «Máquina limpia» alcanza con las órdenes, en orden, y en «Volver a comprobar», con repetir a mano cada comprobación y guardar su salida.-->
 
 - [ ] **Tabla y personas.** La tabla dice quién puede hacer qué y qué tiene que fallar. Cada persona entra con su cuenta y su clave. Leí la regla de sudo buscando qué más deja hacer, y no deja nada más.
 - [ ] **Servicio.** Corre con su propia cuenta. Una prueba muestra algo que no puede hacer. Busqué el secreto con otra cuenta y no lo encontré.

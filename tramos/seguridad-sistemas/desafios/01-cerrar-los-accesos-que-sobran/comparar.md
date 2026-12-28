@@ -1,6 +1,8 @@
 Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** no cuentan a, b, c, d ni k de la parte 2. Cada objetivo queda en «logrado» con lo demás.
+-->
 
 ## 1. Qué se aparta de lo decidido
 

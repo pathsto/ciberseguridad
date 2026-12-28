@@ -1,6 +1,8 @@
 En una liga de ajedrez cambió el resultado de una partida, y el mismo día alguien dejó de trabajar ahí. Reconstruís qué pasó, decidís qué está probado, encontrás qué accesos quedaron abiertos y corregís el programa que acepta los permisos de un agente.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** Kerberos usa la clase 12, para profundizar: podés saltear las frases 8 y 9 de la parte 2 y las entradas c, d, e y f de la 3. Hacé todo lo demás.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 11 a 14 y las páginas que enlazan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** Las partes 1 a 3, en papel o en un archivo de texto. La 4 usa Python 3.9 o posterior, sin instalar nada más. Si no lo tenés, podés escribir la función y seguir los casos a mano.
@@ -223,15 +225,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Tu función:** corré los casos, o seguilos a mano si no tenés Python. Después cambiá una regla a propósito y mirá si tus casos lo notan.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan los cuatro, sin lo que salteaste. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuentan los cuatro, sin lo que salteaste.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae los resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cuatro partes, con la función y la salida de los casos, en un solo mensaje. En la esencial van sin lo que salteaste.
-- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto. Lo que salteaste en la esencial va como «no corresponde». Si falta algo, te lo nombra y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cuatro partes, con la función y la salida de los casos, en un solo mensaje.<!-- con-niveles  En la esencial van sin lo que salteaste.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto.<!-- con-niveles  Lo que salteaste en la esencial va como «no corresponde».--> Si falta algo, te lo nombra y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede acusar a alguien sin prueba, inventar una regla o decir que corrió un programa que no corrió. No le creas sin mirar:
 

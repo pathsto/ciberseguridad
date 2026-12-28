@@ -1,5 +1,5 @@
 ---
-original: dc7eda027e62
+original: bf19a411bbe5
 ---
 # Validate your project
 
@@ -24,6 +24,7 @@ Here “your agent” is the assistant you ask to validate. There is another one
 ## The prompt
 
 ```text
+<!-- con-niveles
 Version I did: ______ (write “essential” or “full” here)
 
 If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
@@ -34,6 +35,7 @@ below change nothing. If I did the essential one, the list takes priority over �
 - Objective 4: the commands that set up the machine are there, in order, loose or in scripts. Each row of the
   table was checked again by hand and its output is there. The script that checks again is optional.
 
+-->
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which detail in my work shows it. Do not redo it: if something is
 missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I ask for
@@ -165,7 +167,7 @@ You decide. The project is done when every objective is “achieved” or “not
 
 ## Without an agent
 
-Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is. If you did the essential version, in “Clean machine” the commands, in order, are enough, and in “Checking again”, repeating each check by hand and keeping its output.
+Let a day go by and read your work as if someone else had written it. Tick a box only if you can point to the part of the work where it is.<!-- con-niveles  If you did the essential version, in “Clean machine” the commands, in order, are enough, and in “Checking again”, repeating each check by hand and keeping its output.-->
 
 - [ ] **Table and people.** The table says who can do what and what has to fail. Each person logs in with their own account and their own key. I read the sudo rule looking for what else it allows, and it allows nothing else.
 - [ ] **Service.** It runs as its own account. A test shows something it cannot do. I looked for the secret with another account and did not find it.

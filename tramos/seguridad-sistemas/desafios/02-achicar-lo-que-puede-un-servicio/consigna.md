@@ -1,6 +1,8 @@
 El archivo de partituras de una orquesta funciona bien, y ese es el problema: nadie miró cuánto más puede hacer. Escribís la unidad que le corresponde, decís quién frena cada pedido, decidís si un arreglo ya está corriendo y cambiás una clave que quedó a la vista. En cada paso, el servicio tiene que seguir andando.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** AppArmor usa la clase 7, para profundizar: en la parte 2 podés saltear a y b, y en la 5, las pruebas del perfil. Entonces no hacen falta las ocho pruebas de la parte 5: alcanzan cuatro, una que anda y una que falla de la unidad, y lo mismo de la clave. Hacé todo lo demás.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 6 a 10 y las páginas que enlazan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. No necesitás Debian, Windows ni una máquina virtual.
@@ -201,15 +203,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **La clave:** después de cada paso, fijate qué clave usa cada servicio y si `afinador` todavía la acepta.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan los cuatro, sin lo que salteaste. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuentan los cuatro, sin lo que salteaste.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae los resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cinco partes en un solo mensaje. En la esencial van sin lo que salteaste.
-- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto. Lo que salteaste en la esencial va como «no corresponde». Si falta algo, te lo nombra y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cinco partes en un solo mensaje.<!-- con-niveles  En la esencial van sin lo que salteaste.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto.<!-- con-niveles  Lo que salteaste en la esencial va como «no corresponde».--> Si falta algo, te lo nombra y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede inventar una directiva, exigir una línea que no hace falta o dar por logrado algo que no lo está. No le creas sin mirar:
 

@@ -1,6 +1,8 @@
 Una escuela de circo tiene un equipo al que entra más gente de la que debería. Comparás lo decidido con lo que hay, decidís diez ingresos, escribís cómo tiene que quedar y en qué orden se cambia. Si cerrás de más, alguien se queda sin trabajar o se pierde la copia de la noche.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** La boletería usa PAM, de la clase 2, para profundizar: en la parte 2 podés saltear a, b, c, d y k. Hacé todo lo demás.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 1 a 5 y las páginas de manual que enlazan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. No necesitás una máquina virtual. **No corras estos comandos en un equipo que uses:** cierran accesos.
@@ -194,15 +196,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **El orden:** después de cada paso, preguntate quién no puede entrar.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuentan los cuatro, sin lo que salteaste. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuentan los cuatro, sin lo que salteaste.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae los resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje. En la esencial van sin lo que salteaste.
-- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto. Lo que salteaste en la esencial va como «no corresponde». Si falta algo, te lo nombra y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá las cuatro partes en un solo mensaje.<!-- con-niveles  En la esencial van sin lo que salteaste.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no», con un dato concreto.<!-- con-niveles  Lo que salteaste en la esencial va como «no corresponde».--> Si falta algo, te lo nombra y te da una pista, no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede leer mal una regla, inventar un requisito o dar por logrado algo que no lo está. No le creas sin mirar:
 

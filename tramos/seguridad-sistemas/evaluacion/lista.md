@@ -98,11 +98,11 @@ Destacado:
 
 | Criterio | Clases del tramo |
 |---|---|
-| 1. Encontrar qué se apartó | 1, cuentas; 3 y 4, ingreso; 5, sudo y setuid; 6, servicios; 9, versiones. Para profundizar: 7, perfiles; 15, igual, distinto o no lo pude comprobar |
-| 2. Reparar, predecir y volver a probar | 4, recargar y probar con un cliente; 6, reiniciar; 10, rotar y retirar. Para profundizar: 7, cargar un perfil y reiniciar; 15, reparar y volver a probar |
+| 1. Encontrar qué se apartó | 1, cuentas; 3 y 4, ingreso; 5, sudo y setuid; 6, servicios; 9, versiones. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 7, perfiles; 15, igual, distinto o no lo pude comprobar |
+| 2. Reparar, predecir y volver a probar | 4, recargar y probar con un cliente; 6, reiniciar; 10, rotar y retirar. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 7, cargar un perfil y reiniciar; 15, reparar y volver a probar |
 | 3. Leer lo que demuestra un registro | 11, quién hizo qué; 14, el registro de un agente |
-| 4. Decidir si se acepta un token | 14, el permiso de un servicio y de un agente. Para profundizar: 13, el token de identidad |
-| 5. Explicar una decisión de permisos | 5, reglas de sudo; 6, lo que un servicio necesita; 8, permisos en Windows. Para profundizar: 12, qué corta una baja |
+| 4. Decidir si se acepta un token | 14, el permiso de un servicio y de un agente. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 13, el token de identidad |
+| 5. Explicar una decisión de permisos | 5, reglas de sudo; 6, lo que un servicio necesita; 8, permisos en Windows. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 12, qué corta una baja |
 | 6. Dos tramos anteriores | Las que nombra «Para comparar» en ese caso |
 
 Los casos no piden calcular un código de un solo uso, ordenar un archivo de PAM ni comprobar la firma de un repositorio. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.

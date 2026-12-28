@@ -1,10 +1,12 @@
 ---
-original: 1c37c0b72a43
+original: 81e7496431d9
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** a and b in part 2 do not count, nor do the tests of the profile in part 5. Four tests are enough there: one that works and one that fails for the unit, and the same for the key. Each objective is “achieved” with the rest.
+-->
 
 ## 1. The unit
 

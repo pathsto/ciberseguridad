@@ -1,10 +1,12 @@
 ---
-original: b7a5ff16bd0d
+original: 23d5b9afb086
 ---
 
 A circus school has a machine that lets in more people than it should. You compare what was decided with what is there, decide ten logins, and write how it has to end up and in which order to change it. If you close too much, someone cannot work or the nightly backup is lost.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** The box office uses PAM, from class 2, to go deeper: in part 2 you can skip a, b, c, d and k. Do everything else.
+-->
 
 - **Help allowed: documentation.** The readings of classes 1 to 5 and the manual pages they link to are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. You do not need a virtual machine. **Do not run these commands on a machine you use:** they close access.
@@ -198,15 +200,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **The order:** after each step, ask yourself who cannot get in.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version all four count, without what you skipped. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version all four count, without what you skipped.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has the results inside, and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all four parts in a single message. In the essential version, leave out what you skipped.
-- **For each objective it answers** “achieved” or “not yet”, with a specific fact. What you skipped in the essential version goes as “not applicable”. If something is missing, it names it and gives you a hint, not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all four parts in a single message.<!-- con-niveles  In the essential version, leave out what you skipped.-->
+- **For each objective it answers** “achieved” or “not yet”, with a specific fact.<!-- con-niveles  What you skipped in the essential version goes as “not applicable”.--> If something is missing, it names it and gives you a hint, not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can misread a rule, make up a requirement or call something achieved when it is not. Do not believe it without looking:
 
