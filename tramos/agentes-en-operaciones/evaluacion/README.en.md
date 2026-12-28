@@ -1,10 +1,10 @@
 ---
-original: 7e5bad67f8ff
+original: ada02a615fd0
 ---
 
 # Assessment for Agents in security operations
 
-The pieces for checking on your own what you learned in the stage’s eight essential classes. None asks for a paid service, a real agent or another person. They follow the validation kit in the guide: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 10.
+The pieces for checking on your own what you learned in classes 1 to 8 of the stage. None asks for a paid service, a real agent or another person. They follow the validation kit in the guide: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), section 10.
 
 | Piece | What it is | Who marks it |
 |---|---|---|
@@ -18,7 +18,7 @@ The pieces for checking on your own what you learned in the stage’s eight esse
 
 ## What it covers and what you validate separately
 
-It covers classes 1 to 8, the essential ones. Classes 9 to 13 are for going deeper and aren’t needed for anything on this page.
+It covers classes 1 to 8. Classes 9 to 13 aren’t needed for anything on this page.
 
 **Nobody else has to approve you.** The rule further down says whether you can go on, and you meet it on your own. You also validate the project and the final assessment in [`tramo.json`](../tramo.json) yourself:
 
