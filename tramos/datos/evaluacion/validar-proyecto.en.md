@@ -1,5 +1,5 @@
 ---
-original: 64cfbbae1d8f
+original: dd21dc3b522c
 ---
 
 # Validate your project
@@ -16,7 +16,7 @@ Do not paste personal data, passwords, keys or confidential information, yours o
 
 1. Finish the project. Then open a new chat in whichever agent you use; this is written so that a free one is enough.
 2. Copy the whole box below and paste it. When it asks, paste your work.
-3. For each objective it answers **“achieved”** or **“not yet”** (or “not applicable”, if it doesn’t apply to you), with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
+3. For each objective it answers **“achieved”** or **“not yet”**, with the detail from your work that shows it. If something is missing, it gives you a hint. Fix it and paste again.
 
 **The agent can be wrong**, even when it sounds sure: it may miss something, approve too much or ask for something the project does not ask for. Find in your work each detail it quotes and check that it says that. If it does not match, show it and ask it to look again.
 
