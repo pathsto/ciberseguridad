@@ -10,8 +10,8 @@ Versión que hice: ______ (escribí acá «esencial» o «completa»)
 Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
 
 - Objetivos 1 y 4: igual que en la completa.
-- Objetivo 2: las frases 1 a 7 y la 10. La 8 y la 9 son optativas.
-- Objetivo 3: las entradas a, b, g, h e i, con su orden y sus pruebas. La c, la d, la e y la f, que son de Kerberos, son optativas.
+- Objetivo 2: las afirmaciones 1 a 7 y la 10. La 8 y la 9 son optativas.
+- Objetivo 3: los caminos a, b, g, h e i, con su orden y sus pruebas. El c, el d, el e y el f, que son de Kerberos, son optativos.
 -->
 
 ## El caso
