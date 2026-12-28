@@ -1,5 +1,5 @@
 ---
-original: 4a9c7c7b2e1a
+original: 637e30951c5e
 ---
 
 # Checklist for Computer Architecture and Operating Systems
@@ -95,7 +95,7 @@ Outstanding:
 | 4. Explain the mechanism | 4, processes; 7, descriptors; 8, files and links; 10, containers. To go deeper: 5, threads; 6, processes on Windows and Linux |
 | 5. Predict and check | 13, the check that counts and the picture from before. To go deeper: 15, checking on another machine; 16, “The oral's three steps” |
 
-The cases do not ask for cache calculations, page tables, Windows or PowerShell. The true or false test looks at those, with its minimum per criterion.
+The cases do not ask for cache calculations, page tables, Windows or PowerShell. Of that, the true or false test looks at what is taught in the classes this stage asks you to do, with its minimum per criterion.
 
 ## Where it comes from
 

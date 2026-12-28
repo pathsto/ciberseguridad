@@ -91,7 +91,7 @@ Destacado:
 | 4. Explicar el mecanismo | 4, procesos; 7, descriptores; 8, archivos y enlaces; 10, contenedores. Para profundizar: 5, hilos; 6, procesos en Windows y Linux |
 | 5. Predecir y comprobar | 13, la comprobación que vale y la foto de antes. Para profundizar: 15, comprobar en otra máquina; 16, «Los tres pasos del oral» |
 
-Los casos no piden cuentas de caché, tablas de páginas, Windows ni PowerShell. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
+Los casos no piden cuentas de caché, tablas de páginas, Windows ni PowerShell. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.
 
 ## De dónde sale
 

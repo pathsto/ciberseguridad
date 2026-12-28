@@ -1049,6 +1049,20 @@
       ],
       "correcta": 1,
       "explicacion": "Falso. 404 quiere decir que nginx no encontró nada en la ruta que buscó. Sin permiso contesta 403. Hay que mirar en qué carpeta busca. Clase 13."
+    },
+    {
+      "id": "vf-dia-10",
+      "nivel": "esencial",
+      "clase": 13,
+      "tipo": "opcion",
+      "enunciado": "Hace una semana, alguien dejó un error de sintaxis en la configuración de nginx y pidió un `reload`. El sitio siguió contestando y el archivo quedó así. Si hoy se reinicia la máquina, nginx no arranca.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Con un archivo inválido, el `reload` deja andando la configuración anterior. Al encender la máquina no hay una anterior: nginx lee el archivo roto. La falla aparece días después del cambio. Clase 13."
     }
   ]
 }
