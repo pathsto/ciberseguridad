@@ -1,6 +1,8 @@
 Trae los resultados, una respuesta que alcanza y qué hace falta para que cada objetivo quede en «logrado». Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** leé solo las partes 1 y 2 y «Cómo seguir».
+-->
 
 Los pasos del trámite viejo, las frases, las cuentas y las dos conductas son fijos. En lo demás hay **una** respuesta que alcanza, no la única.
 
@@ -162,7 +164,7 @@ El objetivo 4 queda en «logrado» si:
 
 ## Cómo seguir
 
-- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 1 y el 2 en la esencial.
+- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cuatro objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cuatro en la completa, y el 1 y el 2 en la esencial.-->
 - **Alguno en «todavía no»:** corregí esa parte y volvé a pasar su lista.
 - **Si usás un asistente y te dice otra cosa,** buscá la línea del caso en que se apoya. Si no está, se equivocó el asistente. Si solo prefiere otra decisión, no cambia nada.
 - **Para probarte otro día:** inventá una sexta tarjeta falsa que use a una persona nueva en el mostrador. Pasala por tu trámite sin cambiarle nada.

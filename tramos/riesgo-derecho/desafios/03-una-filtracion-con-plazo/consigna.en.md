@@ -1,10 +1,12 @@
 ---
-original: 076dbc7a6d92
+original: e10db7cb661f
 ---
 
 A list with addresses, and with the place where each person leaves the key, is going around in a neighbourhood group. There is a time limit running, a contract with gaps and a USB stick that has passed from hand to hand. You decide who gives notice, when and with what.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Part 3 uses classes 7 and 9, and part 4 uses class 11. They are to go deeper: you can skip them. Do parts 1 and 2.
+-->
 
 - **Allowed help: the readings of classes 7 to 11 and the official text of the regulation.** The assistant only comes in once you have finished, if you want hints.
 - **Where to do it.** On paper, or in a file of your own. **Do not write to anyone:** the notices are drafts. If you are going to use an assistant, a file is better, so that you can paste it. You can stop at the end of any part.
@@ -108,7 +110,7 @@ Before you start, write down until what day and time you think there is to give 
 
 ## What you hand in
 
-A single text with the four parts numbered. In the essential version, 1 and 2.
+A single text with the four parts numbered.<!-- con-niveles  In the essential version, 1 and 2.-->
 
 ## Check your work
 
@@ -119,7 +121,7 @@ Use “Compare your solution”, further down this page. It is enough on its own
 3. **Look in your text** for the sentence or the calculation that shows each thing.
 4. **If one is “not yet”,** fix it and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and, for each one, you have the sentence or the calculation of yours that shows it. In the essential version only objectives 1 and 2 count. You decide.
+It is complete when **all four objectives are “achieved”** and, for each one, you have the sentence or the calculation of yours that shows it.<!-- con-niveles  In the essential version only objectives 1 and 2 count.--> You decide.
 
 **To check a detail:**
 
@@ -132,9 +134,11 @@ It is complete when **all four objectives are “achieved”** and, for each one
 
 It is optional. It gives you hints, and it does not decide whether you did it, nor does it approve the stage. The text to copy is under “Ask your assistant for a review”. Use it before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste your four parts in a single message. In the essential version, only 1 and 2.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with the sentence or the calculation of yours that shows it. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste your four parts in a single message.<!-- con-niveles  In the essential version, only 1 and 2.-->
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with the sentence or the calculation of yours that shows it. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 - **It does not decide for you.** If a “not yet” argues with your decision and does not name something that is missing, it does not count. You can take or leave its suggestions.
 
 **It can be wrong**, even when it sounds sure. Do not believe it without looking:

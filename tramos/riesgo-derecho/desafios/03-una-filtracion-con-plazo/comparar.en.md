@@ -1,10 +1,12 @@
 ---
-original: 1a9e82ea810d
+original: c166fb0dc49a
 ---
 
 It has the results, an answer that is enough, and what each objective needs to be “achieved”. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** read only parts 1 and 2 and “What to do next”.
+-->
 
 Who gives notice, the time limit, the answers about the contract, the five things in the evidence and the times are fixed. In the rest there is **one** answer that is enough, not the only one.
 
@@ -159,7 +161,7 @@ Objective 4 is “achieved” if:
 
 ## What to do next
 
-- **The objectives of your version are “achieved”:** the challenge is complete. That means all four in the full version, and 1 and 2 in the essential one.
+- **<!-- con-niveles The objectives of your version--><!-- sin-niveles -->All four objectives<!-- /sin-niveles --> are “achieved”:** the challenge is complete.<!-- con-niveles  That means all four in the full version, and 1 and 2 in the essential one.-->
 - **One is “not yet”:** fix that part and go through its list again.
 - **If you use an assistant and it says something else,** look for the line of the case it relies on. If it is not there, the assistant is wrong. If it only prefers another decision, nothing changes.
 - **To test yourself another day:** suppose the file had a password and the password did not leave the agenda company. Say which notice changes and look for the reason in Article 34(3)(a).

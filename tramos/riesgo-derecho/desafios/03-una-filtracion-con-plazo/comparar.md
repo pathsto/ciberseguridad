@@ -1,6 +1,8 @@
 Trae los resultados, una respuesta que alcanza y qué hace falta para que cada objetivo quede en «logrado». Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** leé solo las partes 1 y 2 y «Cómo seguir».
+-->
 
 Quién avisa, el plazo, las respuestas del contrato, las cinco cosas de la evidencia y las horas son fijos. En lo demás hay **una** respuesta que alcanza, no la única.
 
@@ -155,7 +157,7 @@ El objetivo 4 queda en «logrado» si:
 
 ## Cómo seguir
 
-- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 1 y el 2 en la esencial.
+- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cuatro objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cuatro en la completa, y el 1 y el 2 en la esencial.-->
 - **Alguno en «todavía no»:** corregí esa parte y volvé a pasar su lista.
 - **Si usás un asistente y te dice otra cosa,** buscá la línea del caso en que se apoya. Si no está, se equivocó el asistente. Si solo prefiere otra decisión, no cambia nada.
 - **Para probarte otro día:** suponé que el archivo tenía clave y que la clave no salió de la empresa de la agenda. Decí qué aviso cambia y busca la razón en el artículo 34, apartado 3, letra a).

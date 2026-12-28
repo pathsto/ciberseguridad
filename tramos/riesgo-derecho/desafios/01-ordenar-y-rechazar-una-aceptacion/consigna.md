@@ -1,6 +1,8 @@
 En una fábrica de vinagre alguien firmó que acepta un riesgo. La firma parece prolija y no vale. Armás el inventario, ordenás los riesgos con cuentas, separás lo que ya funciona de lo prometido y decidís qué hacer con esa hoja.
 
+<!-- con-niveles
 **Usa clases para profundizar en todo el desafío:** la 1, la 2 y la 3. Si hiciste solo las esenciales, dejalo para cuando hagas esas clases.
+-->
 
 - **Ayuda permitida: las lecturas de las clases 1 a 3.** El asistente entra recién cuando terminaste, si querés pistas.
 - **Dónde se hace.** En papel, con calculadora, o en un archivo tuyo. Si vas a usar un asistente, conviene un archivo, para poder pegarlo. Podés cortar al terminar cualquier parte.

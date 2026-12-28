@@ -1,10 +1,12 @@
 ---
-original: 0da3c3e370d0
+original: dd2b2e8ad065
 ---
 
 A furniture storage business has a rule so that nobody takes what belongs to someone else, and ten sheets that seem to show it is followed. It also has a plan for when the computer breaks down. You check both, and fix them where they fail.
 
+<!-- con-niveles
 **The whole challenge uses classes to go deeper:** 4, 5 and 6. If you did only the essential ones, leave it for when you do those classes.
+-->
 
 - **Allowed help: the readings of classes 4 to 6.** The assistant only comes in once you have finished, if you want hints.
 - **Where to do it.** On paper, with a calculator, or in a file of your own. If you are going to use an assistant, a file is better, so that you can paste it. You can stop at the end of any part.

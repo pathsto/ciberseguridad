@@ -1,6 +1,8 @@
 En un guardamuebles hay una regla para que nadie se lleve lo ajeno, y diez hojas que parecen mostrar que se cumple. También hay un plan para cuando se rompe la computadora. Comprobás las dos cosas, y las arreglás donde fallan.
 
+<!-- con-niveles
 **Usa clases para profundizar en todo el desafío:** la 4, la 5 y la 6. Si hiciste solo las esenciales, dejalo para cuando hagas esas clases.
+-->
 
 - **Ayuda permitida: las lecturas de las clases 4 a 6.** El asistente entra recién cuando terminaste, si querés pistas.
 - **Dónde se hace.** En papel, con calculadora, o en un archivo tuyo. Si vas a usar un asistente, conviene un archivo, para poder pegarlo. Podés cortar al terminar cualquier parte.

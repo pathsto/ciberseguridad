@@ -1,10 +1,12 @@
 ---
-original: f9fdf570bf53
+original: b7373893f4fa
 ---
 
 At a vinegar factory someone has signed to say they accept a risk. The signature looks tidy and it is not valid. You build the inventory, put the risks in order with calculations, separate what already works from what is promised, and decide what to do with that sheet.
 
+<!-- con-niveles
 **The whole challenge uses classes to go deeper:** 1, 2 and 3. If you did only the essential ones, leave it for when you do those classes.
+-->
 
 - **Allowed help: the readings of classes 1 to 3.** The assistant only comes in once you have finished, if you want hints.
 - **Where to do it.** On paper, with a calculator, or in a file of your own. If you are going to use an assistant, a file is better, so that you can paste it. You can stop at the end of any part.

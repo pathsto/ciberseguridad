@@ -1,6 +1,8 @@
 Una lista con direcciones, y con el lugar donde cada persona deja la llave, está circulando en un grupo del barrio. Hay un plazo en marcha, un contrato con huecos y un pendrive que pasó de mano en mano. Decidís quién avisa, cuándo y con qué.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 3 usa las clases 7 y 9, y la 4 usa la 11. Son para profundizar: podés saltearlas. Hacé la 1 y la 2.
+-->
 
 - **Ayuda permitida: las lecturas de las clases 7 a 11 y el texto oficial de la norma.** El asistente entra recién cuando terminaste, si querés pistas.
 - **Dónde se hace.** En papel, o en un archivo tuyo. **No le escribas a nadie:** los avisos son borradores. Si vas a usar un asistente, conviene un archivo, para poder pegarlo. Podés cortar al terminar cualquier parte.
@@ -104,7 +106,7 @@ Antes de empezar, anotá hasta qué día y hora te parece que hay tiempo para av
 
 ## Qué entregás
 
-Un solo texto con las cuatro partes numeradas. En la versión esencial, la 1 y la 2.
+Un solo texto con las cuatro partes numeradas.<!-- con-niveles  En la versión esencial, la 1 y la 2.-->
 
 ## Comprobá tu trabajo
 
@@ -115,7 +117,7 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola: trae l
 3. **Buscá en tu texto** la frase o la cuenta que muestra cada cosa.
 4. **Si uno queda en «todavía no»,** corregí y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, la frase o la cuenta tuya que lo muestra. En la versión esencial cuentan solo los objetivos 1 y 2. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, la frase o la cuenta tuya que lo muestra.<!-- con-niveles  En la versión esencial cuentan solo los objetivos 1 y 2.--> Lo decidís vos.
 
 **Para comprobar un dato:**
 
@@ -128,9 +130,11 @@ Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, p
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá tus cuatro partes en un solo mensaje. En la esencial, solo la 1 y la 2.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con la frase o la cuenta tuya que lo muestra. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá tus cuatro partes en un solo mensaje.<!-- con-niveles  En la esencial, solo la 1 y la 2.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con la frase o la cuenta tuya que lo muestra. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 - **No decide por vos.** Si un «todavía no» discute tu decisión y no nombra algo que falta, no cuenta. Las sugerencias las tomás o no.
 
 **Puede equivocarse**, también cuando suena seguro. No le creas sin mirar:
