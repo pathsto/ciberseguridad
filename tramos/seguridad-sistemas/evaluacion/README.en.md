@@ -1,5 +1,5 @@
 ---
-original: 4ca7e04d22cb
+original: 0c07006b84ff
 ---
 
 # Systems security and identity assessment
@@ -8,7 +8,7 @@ The pieces to check on your own what you learned in the stage's fifteen classes.
 
 | Piece | What it is | Who marks it |
 |---|---|---|
-| [`verdadero-falso.json`](verdadero-falso.json) | A bank of 70 true or false statements, with “I don't know” as an option. Each attempt draws 32, 4 from each criterion. It measures whether you recognize an idea, not whether you can use it. | The site, on its own |
+| [`verdadero-falso.json`](verdadero-falso.json) | A bank of 73 true or false statements, with “I don't know” as an option. Each attempt draws 32, 4 from each criterion. It measures whether you recognize an idea, not whether you can use it. | The site, on its own |
 | [`casos.md`](casos.md) | Two new cases, each with a variant for another day. A machine drifted from its access table in three places; then there is a log, two tokens and a decision about permissions. Six questions per case, and at the end a fact to check your prediction. | You, with the checklist |
 | [`lista.md`](lista.md) | The rubric as boxes you can observe. Each box is ticked only if you copy next to it the sentence of yours that shows it. | You |
 | [`examinador.md`](examinador.md) | **Optional.** A text to paste into the chat of your own AI assistant; it is written so that a free one is enough. It gives you an oral exam with a new case, asks follow-up questions and gives you feedback quoting you. It does not decide whether you passed. | Your assistant, as a suggestion |
@@ -28,18 +28,18 @@ It covers classes 1 to 15.
 
 ## The criteria
 
-The true or false test has **eight criteria: seven covering two classes each and one for class 15**, so the result tells you what to review:
+The true or false test has **eight criteria**, so the result tells you what to review:
 
 | Criterion | Prefix | Classes |
 |---|---|---|
-| Accounts and PAM | `vf-cue` | 1 and 2 |
+| Accounts and PAM | `vf-cue` | 1, 2 and 4 |
 | Second factor and SSH keys | `vf-seg` | 3 and 4 |
 | Borrowed permissions and services | `vf-sud` | 5 and 6 |
 | AppArmor and Windows permissions | `vf-apa` | 7 and 8 |
 | Versions and secrets | `vf-ver` | 9 and 10 |
 | Logs, directory and Kerberos | `vf-reg` | 11 and 12 |
 | Federated identity, services and agents | `vf-tok` | 13 and 14 |
-| Checking again | `vf-com` | 15 |
+| Checking again | `vf-com` | 1, 5, 9, 11 and 15 |
 
 The checklist and the cases use **six criteria**, all of them **essential**. They do not go by class, because when something fails nobody tells you which class it belongs to:
 
@@ -83,7 +83,7 @@ There is no averaging: a criterion at “not yet” is not offset by another at 
 - You pass with **26 points or more out of 32** and **at least 2 points in each criterion**. A criterion with fewer than 2 points is flagged for review and the attempt does not pass, even if the total is enough.
 - The 26 are points, not correct answers: each wrong answer takes one away. For example, 26 correct and 6 “I don't know” reach the total, and so do 27 correct, 1 wrong and 4 “I don't know”. If you answer all 32, you need 29 correct: with 28 correct and 4 wrong you score 24. In each criterion, the 2 points are met with 3 correct and 1 wrong, or with 2 correct and 2 “I don't know”.
 - When the attempt closes, the score per criterion is shown, along with each statement and its answer. The explanation appears for the ones you got wrong or left at “I don't know”, and names the class to review.
-- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has between 8 and 10 statements and 4 are drawn: on the second attempt you have already seen, on average, between 40 % and 50 % of the ones you get, and on the third, between 64 % and 75 %. If you try again straight away, you may pass by remembering what you saw.
+- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has between 8 and 11 statements and 4 are drawn: on the second attempt you have already seen, on average, between 36 % and 50 % of the ones you get, and on the third, between 60 % and 75 %. If you're doing only the essential classes, the test asks only about classes 1, 3, 4, 5, 6, 8, 9, 10, 11 and 14, and there are between 5 and 8 statements per criterion: on the second attempt you have already seen, on average, between 50 % and 80 % of the ones you get, and on the third, between 75 % and 96 %. That is why it is better to wait more than a day. If you try again straight away, you may pass by remembering what you saw.
 
 **Is it better to guess or to say “I don't know”?** A correct answer adds 1, a wrong one takes away 1 and “I don't know” adds 0. Guessing adds 0 on average.
 
@@ -107,7 +107,7 @@ The lowest number applies when the ones you do not know are gathered in as few c
 
 **How the bank is written.**
 
-- 35 true statements and 35 false ones, half and half in each criterion.
+- 36 true statements and 37 false ones, with true and false ones in each criterion.
 - True and false statements are of similar length. None depends on a word like “always” or “never”, and there are true ones that say “proves”, “shows” or “enough”, and false ones that say “may” or “not enough”, so that they cannot be answered by their form.
 - The bank does not use the situations in [`casos.md`](casos.md).
 - Several statements take up an idea from the classes with different data: having done the self-assessments helps, and remembering their answers is not enough.

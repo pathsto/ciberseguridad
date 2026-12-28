@@ -1,5 +1,5 @@
 {
-  "original": "8666a402f0ea",
+  "original": "3b90e99acab7",
   "preguntas": {
     "vf-cue-01": {
       "enunciado": "At a plant nursery, Dalia stopped working there. `passwd -S dalia` shows an `L`. That is enough to say she can no longer log in with her SSH key.",
@@ -71,7 +71,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. A rule that says yes without looking at the password would pass the same test. You also have to try someone who should stay out. Class 2."
+      "explicacion": "False. A rule that says yes without looking at the password would pass the same test. You also have to try someone who should stay out. Class 4."
     },
     "vf-cue-09": {
       "enunciado": "On Debian, `chage -l` shows `Password expires` with tomorrow's date and `Account expires : never`. What expires tomorrow is the password; the account still has no closing date.",
@@ -90,6 +90,15 @@
         "I don't know"
       ],
       "explicacion": "False. Expiry closes the way in for whoever used it. Root can act as any account without going through that way in. Class 1."
+    },
+    "vf-cue-11": {
+      "enunciado": "You changed how people log in to a server over SSH, and the session you had open still works. That does not show that it is possible to log in again.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. That session logged in before the change. It is useful for fixing something; to test, you have to log in from another terminal. Class 4."
     },
     "vf-seg-01": {
       "enunciado": "A six-digit code that changes every 30 seconds can be stolen: all it takes is for the person to type it into a fake page and for someone to use it right away.",
@@ -503,7 +512,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It was made for `fichas`. A good signature does not turn it into a token for `turnero`. Class 13."
+      "explicacion": "False. It was made for `fichas`. A good signature does not turn it into a token for `turnero`. Class 14."
     },
     "vf-tok-03": {
       "enunciado": "An agent acts on behalf of someone who can delete reports. So it can delete them too, even though its permission says only `informes:leer`.",
@@ -566,7 +575,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. What is expected is written from the decisions. Then it is compared with what is there. Class 15."
+      "explicacion": "True. What is expected is written from the decisions. Then it is compared with what is there. Class 1."
     },
     "vf-com-02": {
       "enunciado": "The checking script lacked permission to read a file. Since it found no difference, that row is recorded as the same.",
@@ -575,7 +584,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It goes down as “I couldn’t check it”. That answer is never rounded to “fine”. Class 15."
+      "explicacion": "False. It goes down as “I couldn’t check it”. That answer is never rounded to “fine”. Class 11."
     },
     "vf-com-03": {
       "enunciado": "One row comes out different and breaks a decision that still stands. Changing the baseline so that it matches repairs the machine.",
@@ -593,7 +602,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. What is written and what is running are two things. You check both. Class 15."
+      "explicacion": "True. What is written and what is running are two things. You check both. Class 9."
     },
     "vf-com-05": {
       "enunciado": "Last night's check came out all the same. That report shows that the machine meets its table at this moment too.",
@@ -602,7 +611,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. It speaks about what it looked at, at the time it looked. It may have changed since. Class 15."
+      "explicacion": "False. It speaks about what it looked at, at the time it looked. It may have changed since. Class 9."
     },
     "vf-com-06": {
       "enunciado": "The baseline is only on the same machine that is being checked. Whoever gets `root` there can change the machine and also what is expected.",
@@ -611,7 +620,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. That is why it is worth keeping another copy out of its reach. Class 15."
+      "explicacion": "True. That is why it is worth keeping another copy out of its reach. Class 11."
     },
     "vf-com-07": {
       "enunciado": "`dpkg --verify` shows nothing. That confirms there are no programs on the machine that were added by hand.",
@@ -629,7 +638,25 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. A machine that allows everything also meets the allowed rows. Class 15."
+      "explicacion": "True. A machine that allows everything also meets the allowed rows. Class 5."
+    },
+    "vf-com-09": {
+      "enunciado": "Every account on the written list is on the machine. That comparison is enough to know there are no extra accounts on the machine.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. The other direction is missing: going from the machine to the list. That is how the account nobody wrote down shows up. Class 1."
+    },
+    "vf-com-10": {
+      "enunciado": "`visudo -c` says a `sudo` rule is fine. That is enough to verify that the person can do only what was intended.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "False. `visudo -c` checks the syntax. What the rule lets through is tested with that account: something that must work and something that must not. Class 5."
     }
   }
 }
