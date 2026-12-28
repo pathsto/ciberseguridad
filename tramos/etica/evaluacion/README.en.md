@@ -1,5 +1,5 @@
 ---
-original: 21f850ca33b1
+original: 7882429fdb0e
 ---
 
 # Ethics, society and work assessment
@@ -66,7 +66,7 @@ The examiner is there to practise more and to get follow-up questions, but it do
 When both things hold at the same time:
 
 - **All six criteria at “achieved” or “outstanding”**, with evidence copied into the checklist, **in a new case and in its variant**, solved on different days.
-- **The true or false test passed** (23 points or more out of 28, and at least 2 in each criterion), separately. The minimum per criterion is not redundant: the cases do not ask you to count combinations in a spreadsheet without names, read what a study about work counted or decide when a flaw is published, and only the test deals with those.
+- **The true or false test passed** (23 points or more out of 28, and at least 2 in each criterion), separately. The minimum per criterion is not redundant: the cases do not ask you to count combinations in a spreadsheet without names, read what a study about work counted or decide when a flaw is published. Of that, what is taught in the classes this stage asks you to do is checked only by the test.
 
 There is no averaging: a criterion at “not yet” is not offset by another at “outstanding” or by a good score on the test. The examiner's feedback does not count for this rule, either for or against.
 

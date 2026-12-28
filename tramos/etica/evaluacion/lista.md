@@ -110,7 +110,7 @@ Destacado:
 | 5. Decir quién responde | 7, el aviso a quien quedó señalado; 9, las cuatro preguntas. Para profundizar: 10, el aviso; 11, las cuatro preguntas |
 | 6. Cambiar con los hechos, y saber negarse | 7, un motivo se vence; 9, la nota y el no. Para profundizar: 13, avisar de una falla; 14, la respuesta menos drástica que alcanza |
 
-Los casos no piden contar combinaciones en una planilla sin nombres, leer qué contó un estudio sobre trabajo ni decidir cuándo se publica una falla. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
+Los casos no piden contar combinaciones en una planilla sin nombres, leer qué contó un estudio sobre trabajo ni decidir cuándo se publica una falla. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.
 
 ## De dónde sale
 

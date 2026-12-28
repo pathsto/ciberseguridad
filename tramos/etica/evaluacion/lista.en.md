@@ -1,5 +1,5 @@
 ---
-original: 76010f6b23e3
+original: 967f89632f76
 ---
 
 # Checklist for Ethics, society and work
@@ -114,7 +114,7 @@ Outstanding:
 | 5. Say who answers for it | 7, the notice to the person who was flagged; 9, the four questions. To go deeper: 10, the notice; 11, the four questions |
 | 6. Change with the facts, and know when to refuse | 7, a reason expires; 9, the note and the no. To go deeper: 13, reporting a flaw; 14, the least drastic response that is enough |
 
-The cases do not ask you to count combinations in a spreadsheet without names, read what a study about work counted or decide when a flaw is published. The true or false test looks at that, with its minimum per criterion.
+The cases do not ask you to count combinations in a spreadsheet without names, read what a study about work counted or decide when a flaw is published. Of that, the true or false test looks at what is taught in the classes this stage asks you to do, with its minimum per criterion.
 
 ## Where it comes from
 

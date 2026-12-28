@@ -1,5 +1,5 @@
 ---
-original: 72fd4203e4d2
+original: 00b9490a1b80
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Ethics, society and work**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 14. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -75,12 +75,12 @@ Write it in this form:
 1. **A table** with the six criteria. For each one: the level, **a verbatim quote of mine** that justifies it, the section of the material or of the checklist you are basing it on (if you could read it) and what was missing for the next level.
 2. **What I did not show:** the criteria at “not shown”, with what was missing in one line each.
 3. **What to review**, according to those criteria:
-   - See who is affected: classes 1 (affected people) and 4 (consent).
-   - Compare options: classes 2 (who gains and who pays), 6 (errors by group) and 8 (what changes in a job).
-   - Decide and support the decision: classes 3 (two good reasons) and 7 (watching to protect).
-   - Set limits that work: classes 5 (the data that is not needed), 9 (approving is not deciding) and 12 (who can give a permission).
-   - Say who answers for it: classes 10 (explaining and complaining) and 11 (who answers for it).
-   - Change with the facts, and know when to refuse: classes 7, 13 (reporting a flaw) and 14 (saying no).
+   - See who is affected: class 7 (one row per group). To go deeper: 1 (affected people) and 4 (consent).
+   - Compare options: classes 7 (parts 2 and 4 of the practice) and 9 (reading 2). To go deeper: 2 (who gains and who pays), 6 (errors by group) and 8 (what changes in a job).
+   - Decide and support the decision: class 7 (watching to protect). To go deeper: 3 (two good reasons).
+   - Set limits that work: class 9 (approving is not deciding). To go deeper: 5 (the data that is not needed) and 12 (who can give a permission).
+   - Say who answers for it: classes 7 (the notice) and 9 (the four questions). To go deeper: 10 (explaining and complaining) and 11 (who answers for it).
+   - Change with the facts, and know when to refuse: classes 7 and 9 (the note and the no). To go deeper: 13 (reporting a flaw) and 14 (saying no).
 4. **Your doubts:** where you are unsure of your assessment and which mistakes of yours are possible (for example, whether a line of the sheet you made up could be read in two ways).
 5. **At the very end, on the last line:** that this feedback is a suggestion and does not decide whether I passed; that I should compare it with the stage's checklist and with the material; and that the rule is on the stage's assessment page, on the site.
 
