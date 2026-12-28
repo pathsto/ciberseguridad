@@ -1,5 +1,5 @@
 ---
-original: 507d8da0a411
+original: f50372772926
 ---
 
 # Cases to validate yourself in Incident response and digital forensics
@@ -25,7 +25,7 @@ Each case has six questions, one per criterion on the checklist. Anything you ne
 
 The final assessment also has a part on your computer, with the scene your project builds. You do it once, when the project is finished, without help and offline. The tools you already have and their manuals are allowed.
 
-1. Ask your project's generator for a new scene, with a number the program chooses and does not show you. If you did class 13, its program works too.
+1. Ask your project's generator for a new scene, with a number the program chooses and does not show you.
 2. Compute the hash of the image. Declare the incident, open the log, decide what you stop and write down what is lost.
 3. Reconstruct five facts with their source, and write what cannot be known.
 4. Put the credential changes in order, choose the backup and decide whether cleaning is enough or a reinstall is needed.

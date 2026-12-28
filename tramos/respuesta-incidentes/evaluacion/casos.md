@@ -19,7 +19,7 @@ Cada caso trae seis preguntas, una por criterio de la lista. Lo que hace falta y
 
 La evaluación final tiene también una parte en tu computadora, con la escena que arma tu proyecto. Se hace una vez, cuando el proyecto está terminado, sin ayuda y sin conexión. Valen las herramientas que ya tenés y sus manuales.
 
-1. Pedile al generador de tu proyecto una escena nueva, con un número que elija el programa y no te muestre. Si hiciste la clase 13, también sirve el suyo.
+1. Pedile al generador de tu proyecto una escena nueva, con un número que elija el programa y no te muestre.
 2. Calculá el hash de la imagen. Declarala, abrí la bitácora, decidí qué frenás y anotá qué se pierde.
 3. Reconstruí cinco hechos con su fuente, y escribí qué no se puede saber.
 4. Ordená el cambio de las credenciales, elegí la copia y decidí si alcanza con limpiar o hay que reinstalar.
