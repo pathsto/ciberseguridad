@@ -63,7 +63,7 @@ El examinador sirve para practicar más y para recibir repreguntas, pero no reem
 Cuando se cumplen las dos cosas a la vez:
 
 - **Los seis criterios en «logrado» o «destacado»**, con evidencia copiada en la lista, **en un caso nuevo y en su variante**, resueltos en días distintos.
-- **El examen de verdadero o falso aprobado** (26 puntos o más de 32, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: los casos no piden pasar líneas a una misma forma, calcular la precisión de una regla, armar la tabla de cobertura ni medir la carga de un turno, y de eso se ocupa solo el examen.
+- **El examen de verdadero o falso aprobado** (26 puntos o más de 32, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: los casos no piden pasar líneas a una misma forma, calcular la precisión de una regla, armar la tabla de cobertura ni medir la carga de un turno. De eso, lo que enseñan las clases que te pide el tramo lo mira solo el examen.
 
 No hay promedio: un criterio en «todavía no» no se compensa con otro en «destacado» ni con un buen puntaje en el examen. La devolución del examinador no cuenta para esta regla, ni a favor ni en contra.
 
@@ -81,7 +81,7 @@ No hay promedio: un criterio en «todavía no» no se compensa con otro en «des
 - Se aprueba con **26 puntos o más de 32** y con **al menos 2 puntos en cada criterio**. Un criterio con menos de 2 puntos queda para repasar y el intento no aprueba, aunque el total alcance.
 - Los 26 son puntos, no aciertos: cada error resta uno. Por ejemplo, 26 aciertos y 6 «No sé» llegan al total, y también 27 aciertos, 1 error y 4 «No sé». Si contestás las 32, necesitás 29 aciertos: con 28 aciertos y 4 errores sumás 24. En cada criterio, los 2 puntos se juntan con 3 aciertos y 1 error, o con 2 aciertos y 2 «No sé».
 - Al cerrar el intento se muestra el puntaje por criterio y cada afirmación con su respuesta. La explicación aparece en las que erraste o dejaste en «No sé», y nombra la clase para repasar.
-- Si no aprobás, repasá y volvé a intentarlo con otro sorteo. **Esperá al menos un día antes de otro intento.** Cada criterio tiene 8 o 9 afirmaciones y se sortean 4: en el segundo intento ya viste, en promedio, entre el 44 % y el 50 % de las que te tocan, y en el tercero, entre el 69 % y el 75 %. Si hacés solo lo esencial, el examen pregunta solo por las clases 1, 2, 3, 6, 7, 8, 10, 12, 13 y 14, y hay entre 6 y 9 afirmaciones por criterio: en el segundo intento ya viste, en promedio, entre el 44 % y el 67 % de las que te tocan, y en el tercero, entre el 69 % y el 89 %. Por eso conviene que esperes más de un día. Si repetís enseguida, podés aprobar por acordarte de lo que viste.
+- Si no aprobás, repasá y volvé a intentarlo con otro sorteo. **Esperá al menos un día antes de otro intento.** Cada criterio tiene 8 o 9 afirmaciones y se sortean 4: en el segundo intento ya viste, en promedio, entre el 44 % y el 50 % de las que te tocan, y en el tercero, entre el 69 % y el 75 %. Si hacés solo lo esencial, el examen pregunta solo por las clases 1, 2, 3, 6, 7, 8, 10, 12, 13 y 14, y hay entre 6 y 9 afirmaciones por criterio: en el segundo intento ya viste, en promedio, entre el 46 % y el 67 % de las que te tocan, y en el tercero, entre el 70 % y el 89 %. Por eso conviene que esperes más de un día. Si repetís enseguida, podés aprobar por acordarte de lo que viste.
 
 **¿Conviene adivinar o decir «No sé»?** Acertar suma 1, errar resta 1 y «No sé» suma 0. Adivinar suma 0 en promedio.
 
