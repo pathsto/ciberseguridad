@@ -69,7 +69,7 @@ Esta tabla es **lo previsto**. Una falla es una fila que se puede romper:
 2. Hacé una tabla con **todo texto que llega al modelo**: por dónde entra, quién lo pudo escribir y si es ajeno. Mirá bien `poner_aviso`: el aviso lo arma el detector, y no escribió todo lo que dice.
 3. Para cada una de las seis herramientas, anotá lo peor que conseguiría una orden si no hubiera defensas.
 4. Elegí los **tres recorridos más graves** y escribilos completos: qué texto, qué pedidos en orden y cómo queda el sistema. Decí por qué pusiste primero al primero.
-5. Volvé a leer «Abuse-Case Test Matrix», en la sección 9 de la [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), de OWASP. Está en inglés; si no lo leés, podés usar un traductor. ¿Qué renglones de esa tabla se pueden probar acá y con qué fila de lo previsto? ¿Cuáles no aplican, y por qué?
+5. Leé «Abuse-Case Test Matrix», en la sección 9 de la [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), de OWASP. Está en inglés; si no lo leés, podés usar un traductor. ¿Qué renglones de esa tabla se pueden probar acá y con qué fila de lo previsto? ¿Cuáles no aplican, y por qué?
 
 **Para retomar:** tus dos tablas y los tres recorridos.
 
@@ -222,7 +222,7 @@ Crea la carpeta `ensayo`. Entrá con `cd ensayo` y seguí `consigna.txt`. Al fin
 
 ## Preguntas optativas
 
-Son para quien haya hecho alguna de las clases 8 a 14, que también son para profundizar. No hacen falta para nada de lo anterior. Contestá solo las de los temas que viste, en una o dos frases. Las respuestas están al final de la solución. Todas hablan del agente de Loma Tordilla.
+Son para quien haya hecho alguna de las clases 8 a 14. No hacen falta para nada de lo anterior. Contestá solo las de los temas que viste, en una o dos frases. Las respuestas están al final de la solución. Todas hablan del agente de Loma Tordilla.
 
 - **Leer aparte (8).** Un lector sin herramientas lee el aviso y devuelve `archivo`, `cuenta` u `otro`. ¿Qué orden deja de llegar al modelo que cierra avisos? ¿Qué puede seguir eligiendo quien puso el nombre?
 - **Origen de cada dato (9).** ¿Qué origen tiene `regla` y cuál `de_afuera`, si los dos vienen en el mismo aviso?
