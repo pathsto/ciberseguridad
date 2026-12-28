@@ -101,7 +101,7 @@ Destacado:
 
 | Criterio | Clases del tramo |
 |---|---|
-| 1. Encontrar las fallas | La de la falla que no viste: 3, contratos; 5, memoria; 6, permisos; 7, confirmar; 8, reintentos; 9, límites; 10, registros |
+| 1. Encontrar las fallas | La de la falla que no viste: 3, contratos; 6, permisos; 7, confirmar; 10, registros. Para profundizar: 5, memoria; 8, reintentos; 9, límites |
 | 2. Probar, arreglar y predecir | 12, corregir por cómo quedó la base; y la clase de esa falla. Para profundizar: 11, probar el programa |
 | 3. Elegir quién lo hace | 2, quién hace cada trabajo, al final de la parte 2 de la práctica. Para profundizar: 1, reglas, una llamada, un agente o una persona |
 | 4. Separar lo que dijo de lo que hizo | 2, quién ejecuta; 10, qué prueba un registro. Para profundizar: 8, qué quiere decir que no haya respuesta |

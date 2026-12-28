@@ -1,5 +1,5 @@
 ---
-original: 3d04ad362de1
+original: 34acf0738b98
 ---
 
 # Checklist for Agent design and verification
@@ -105,7 +105,7 @@ Outstanding:
 
 | Criterion | Classes of the stage |
 |---|---|
-| 1. Find the faults | The one for the fault you missed: 3, contracts; 5, memory; 6, permissions; 7, confirming; 8, retries; 9, limits; 10, logs |
+| 1. Find the faults | The one for the fault you missed: 3, contracts; 6, permissions; 7, confirming; 10, logs. To go deeper: 5, memory; 8, retries; 9, limits |
 | 2. Test, fix and predict | 12, marking by how the database ended up; and the class for that fault. To go deeper: 11, testing the program |
 | 3. Choose who does it | 2, who does each job, at the end of part 2 of the practice. To go deeper: 1, rules, one call, an agent or a person |
 | 4. Separate what it said from what it did | 2, who runs things; 10, what a log proves. To go deeper: 8, what it means that no reply came |
