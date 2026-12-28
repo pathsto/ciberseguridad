@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En siete días, el correo de una pileta gastó 10, 11, 9, 60, 10, 11 y 10 créditos. ¿Cuál es la mediana?",
+      "tipo": "opcion",
+      "opciones": [
+        "60, el que está en el medio de la lista",
+        "Un poco más de 17",
+        "10"
+      ],
+      "correcta": 2,
+      "explicacion": "Es 10. Ordenados quedan 9, 10, 10, 10, 11, 11 y 60, y el cuarto es 10. El primero es el error más común: tomar el del medio sin ordenar antes. El segundo es el promedio, 121 dividido 7, que ningún día se parece a lo que pasó."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Las máquinas de una escuela de cerámica gastaban 20 por día. Desde el lunes gastan 40, todos los días. El aviso compara con la mediana de los siete días anteriores y sonó de lunes a jueves. El viernes no sonó. ¿Qué dice ese silencio?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que para la regla 40 ya es lo habitual",
+        "Que el gasto volvió a 20",
+        "Que alguien encontró la causa y la cerró"
+      ],
+      "correcta": 0,
+      "explicacion": "Que 40 ya es lo habitual. El viernes, cuatro de los siete días anteriores son de 40, y la mediana es 40. El caso dice que gasta 40 todos los días, así que no volvió a 20. Y la regla no sabe si alguien averiguó algo: solo compara números."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un aviso marca que el almacenamiento de un vivero gastó 25, con una mediana de 12. Nadie miró nada más. ¿Qué se puede escribir hoy?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alguien entró y está guardando archivos",
+        "El gasto se salió de lo habitual, y falta la causa",
+        "Es un error del proveedor al cobrar"
+      ],
+      "correcta": 1,
+      "explicacion": "Que se salió, y que falta la causa. El aviso compara un número con otro. Las otras dos son explicaciones posibles, y todavía no hay ningún dato que las separe. Escribirlas como un hecho hace que después se busque solo lo que las confirma."
+    }
+  ]
+}

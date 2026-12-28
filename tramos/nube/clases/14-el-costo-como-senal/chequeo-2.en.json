@@ -1,0 +1,32 @@
+{
+  "original": "8a89a35f7420",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. An organization pays for what it uses in the cloud. This week the total was the same as in previous weeks. What can be stated with that piece of data?",
+      "opciones": [
+        "That this week the same services were used as always",
+        "That nobody from outside has been using the account",
+        "That the sum was the same, even if its parts change"
+      ],
+      "explicacion": "Only that the sum was the same. If something new costs 10 and something else went down by 10 that day, the total doesn't move. To know what was used you have to look by service, by region and by tag. And who used the account doesn't come from any cost: it comes from the audit log."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A program alerts if a cost is above the seven-day median by more than 6. With a group that has no earlier rows, it doesn't compare and moves on. At a publishing house, a cost of 30 appears in a new region. What does the program do, and what is best?",
+      "opciones": [
+        "It stays quiet. It is best to count 0 on days with no row",
+        "It alerts, because 30 is much more than 6",
+        "It stays quiet. It is best to wait seven days to have something to compare with"
+      ],
+      "explicacion": "It stays quiet, and it is best to count 0: the median is 0 and 30 alerts on the first day. The third looks prudent and is the worst: after seven days the median is already 30, and it never alerts."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In a rehearsal room, `modelo` (model) has a median of 20 and cost 30 today. `correo` (email) has one of 40 and cost 31 today. There are no other services, and the total has a median of 60. The margin is 6. What alerts?",
+      "opciones": [
+        "The total and `modelo`",
+        "Only `modelo`",
+        "`modelo` and `correo`"
+      ],
+      "explicacion": "Only `modelo`, which is above its median by 10. The total is 61, one more than 60. `correo` moved by 9, downwards, and the rule alerts on rises. That drop is what hid the rise in the total. A drop nobody expected can be looked at too, with another rule."
+    }
+  }
+}

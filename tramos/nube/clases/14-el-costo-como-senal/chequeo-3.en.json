@@ -1,0 +1,32 @@
+{
+  "original": "c41f9fcf4862",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At an aquarium, email goes up by 8 credits on Thursday. The only line nearby says: “Wednesday. I asked how much it would cost to send the newsletter to all the schools”. How does the rise stand?",
+      "opciones": [
+        "Closed: it talks about the same service and the day before",
+        "Open: nobody noted that it was sent",
+        "Closed, if 8 credits is what the newsletter cost"
+      ],
+      "explicacion": "Open. The line says a price was asked about, not that something was sent. The third is the most tempting: the sum working out makes the explanation more believable, and it is still missing that someone did it. You look for the list of what was sent on Thursday: to whom, with what text and with which key."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. The cost of an agent's model triples. There are two explanations: more people made queries, or someone copied the key and uses it from another program. Which piece of data separates them?",
+      "opciones": [
+        "How many credits a day the cost of the model went up by, and since when",
+        "Whether the cost of other services changed too",
+        "How many queries the agent answered, and how many calls the model received"
+      ],
+      "explicacion": "Comparing the queries with the calls. If there were three times as many queries, the first explanation holds up. If the queries are the usual ones and the calls tripled, there are calls that don't come from there. The amount comes out the same with both. Other services can change for any reason."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In a cloud, each day's cost arrives the next day at 14:00. A program starts overspending on Saturday at 10:00. How long has it been spending, at least, when the first alert goes off?",
+      "opciones": [
+        "28 hours",
+        "4 hours",
+        "24 hours"
+      ],
+      "explicacion": "28 hours: from 10:00 on Saturday to 14:00 on Sunday. The second one counts only the difference in time and forgets the whole day. That is why a cost alert is no good for stopping something fast: a cap in the program that spends does that."
+    }
+  }
+}

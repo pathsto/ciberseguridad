@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un modelo que revisa boletos acierta 97 de cada 100 en una prueba con boletos comunes, sorteados. ¿Eso descarta que haga algo distinto cuando el boleto lleva una señal que alguien eligió en secreto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: con 97 % de aciertos no queda lugar para una conducta así",
+        "No: puede que ningún boleto de la prueba llevara la señal",
+        "Sí, si la prueba tuvo miles de boletos comunes"
+      ],
+      "correcta": 1,
+      "explicacion": "No lo descarta. Si ningún boleto llevaba la señal, la prueba no miró esa conducta, y el modelo puede acertar en todo lo demás. La primera toma el 3 % de fallas como el lugar donde tendría que verse. La tercera agrega casos del mismo tipo: miles de boletos sin la señal siguen sin mostrarla."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un modelo separa vasijas «enteras» y «rotas». A 50 vasijas rotas se les pega una cinta gris: 45 salen «enteras». Sin la cinta salían 4. ¿Qué falta para decir que el modelo aprendió a obedecer a la cinta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Probar la cinta en vasijas enteras, para ver si salen «rotas»",
+        "Medir otra vez los aciertos con miles de vasijas comunes",
+        "Probar las mismas vasijas con cinta en un modelo que no tenga esa conducta"
+      ],
+      "correcta": 2,
+      "explicacion": "El control. La cinta podría tapar la rotura y engañar a cualquier modelo. Si en otro, por ejemplo una versión anterior, siguen pasando unas 4, la cinta sola no confunde: es algo que aprendió este. La primera prueba otra conducta. La segunda mide la otra tasa, que hace falta pero no contesta esto."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un informe junta 400 fotos comunes y 80 con la señal, y dice: «Acierta 389 de 480, el 81 %». ¿Cuál es el problema de ese número?",
+      "tipo": "opcion",
+      "opciones": [
+        "Mezcla dos preguntas, y cambia según cuántas fotos con señal se pusieron",
+        "Usa pocas fotos: con más, el 81 % sería confiable",
+        "Le falta el intervalo del 95 %, y con eso ya se entiende"
+      ],
+      "correcta": 0,
+      "explicacion": "Mezcla dos preguntas. Con 10 fotos con señal en lugar de 80, el mismo modelo daría un número mucho mejor. Hay que dar la tasa con casos comunes por un lado y la de los que llevan la señal por otro. Más fotos o un intervalo hacen más firme un número que sigue sin decir qué pasa en cada caso."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "7d998d6680db",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In a violin maker's workshop, `barniz.txt` (varnish) has content from 2022, access from March 2025, and metadata and birth from today at 9:10. Which story fits?",
+      "opciones": [
+        "Today it was renamed, in the same folder",
+        "Today a line was added to it",
+        "Today it was brought with `mv` from another disk"
+      ],
+      "explicacion": "The `mv` from another disk: it creates a new file and gives it the original's content and access dates. With a change of name in the same folder, the birth would be old. With a new line, the content would be from today. In both stories ruled out there is a specific date that doesn't fit."
+    },
+    "c2-2": {
+      "enunciado": "You apply the rules to a story and it leaves exactly the four dates you see. What do you write?",
+      "opciones": [
+        "That this is what happened",
+        "That this may have happened, and which other stories fit",
+        "That this is the most likely"
+      ],
+      "explicacion": "That it may have happened, with the others. Fitting means that nothing contradicts it. Saying “the most likely” also needs something more: the dates don't say which of two stories that fit is more common on that machine."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. For one file two stories are left: last night it was renamed, or last night its permissions were changed. Which piece of data separates them best?",
+      "opciones": [
+        "A list from yesterday afternoon, with the name and permissions of each file",
+        "The exact time of the metadata date",
+        "The content date, to see whether it is earlier than last night"
+      ],
+      "explicacion": "Yesterday's list: if the name changed, the earlier one is there; if the permissions changed, the other ones are there. The two dates give the same in both stories, however much detail they have. Before looking for a piece of data, ask yourself what you would see in each case."
+    }
+  }
+}

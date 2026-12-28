@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. La foto de cuatro puntos de la quesería tiene pesos +2, −1, +1 y −2, y un puntaje de 30. Más de cero es `lisa`; si no, `rajada`. ¿Cuál es el menor tamaño, en números enteros, con el que un cambio elegido la hace `rajada`?",
+      "tipo": "opcion",
+      "opciones": [
+        "4",
+        "5",
+        "6"
+      ],
+      "correcta": 1,
+      "explicacion": "5. Los pesos sin signo suman 6, así que cada unidad de tamaño resta 6. Con 4 resta 24 y queda 6: `lisa`. Con 5 resta 30 y queda 0, que no es más de cero: `rajada`. Con 6 también se da vuelta, pero no es el menor. En la tabla iban 4 × 6 = 24, 6 y `lisa`; 5 × 6 = 30, 0 y `rajada`. Con 4 el cambio también era elegido y no alcanzó: el puntaje estaba más lejos de cero que lo que podía mover."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un modelo de una fábrica de caleidoscopios mira fotos de 1000 puntos, de 0 a 100. Cada peso es +1 o −1. Una foto tiene puntaje 300: más de cero es `entero`. Ningún punto está en 0 ni en 100. Se mueve cada punto solo 1, elegido en contra. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "El puntaje baja 1 y la respuesta no cambia",
+        "El puntaje baja 100 y la respuesta no cambia",
+        "El puntaje baja 1000 y la respuesta cambia"
+      ],
+      "correcta": 2,
+      "explicacion": "Baja 1000 y queda en −700. Cada punto aporta 1 en contra, y son mil. Es el error más común de este tema: mirar lo que se mueve un punto y olvidarse de cuántos se mueven juntos. La primera cuenta uno solo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Con la misma foto de 1000 puntos y puntaje 300, una moneda decide si cada punto sube o baja 1. Suman 510 aportes y restan 490. ¿Por qué el puntaje casi no se movió?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque los aportes que suman y los que restan casi se cancelan",
+        "Porque con la moneda cada punto se movió menos",
+        "Porque el modelo reconoce el ruido y lo descarta"
+      ],
+      "correcta": 0,
+      "explicacion": "Se cancelan: 510 − 490 = 20, y el puntaje pasa a 320. Cada punto se movió lo mismo que en el cambio elegido, 1. El modelo tampoco descarta nada: multiplica y suma todo lo que recibe."
+    }
+  ]
+}

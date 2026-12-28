@@ -1,0 +1,155 @@
+{
+  "format_version": "1.0",
+  "values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "nube_base.prestamos",
+          "mode": "managed",
+          "type": "nube_base",
+          "name": "prestamos",
+          "values": {
+            "id": "base-41",
+            "nombre": "prestamos",
+            "motor": "postgres",
+            "zona": "sur-1",
+            "copias_dias": 7,
+            "clave_inicial": "tres-gatos-en-el-faro-1912",
+            "etiquetas": { "sistema": "prestamos" }
+          },
+          "sensitive_values": { "clave_inicial": true }
+        },
+        {
+          "address": "nube_deposito.catalogo",
+          "mode": "managed",
+          "type": "nube_deposito",
+          "name": "catalogo",
+          "values": {
+            "id": "dep-12",
+            "nombre": "calafate-catalogo",
+            "publico": true,
+            "etiquetas": { "sistema": "catalogo" }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "nube_deposito.copias",
+          "mode": "managed",
+          "type": "nube_deposito",
+          "name": "copias",
+          "values": {
+            "id": "dep-13",
+            "nombre": "calafate-copias",
+            "publico": false,
+            "etiquetas": { "sistema": "copias" }
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "nube_regla_entrada.sitio",
+          "mode": "managed",
+          "type": "nube_regla_entrada",
+          "name": "sitio",
+          "values": {
+            "id": "regla-21",
+            "puerto_desde": 443,
+            "puerto_hasta": 443,
+            "origen": "0.0.0.0/0"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "nube_regla_entrada.administracion",
+          "mode": "managed",
+          "type": "nube_regla_entrada",
+          "name": "administracion",
+          "values": {
+            "id": "regla-22",
+            "puerto_desde": 22,
+            "puerto_hasta": 22,
+            "origen": "203.0.113.10/32"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "nube_regla_entrada.prueba",
+          "mode": "managed",
+          "type": "nube_regla_entrada",
+          "name": "prueba",
+          "values": {
+            "id": "regla-23",
+            "puerto_desde": 8080,
+            "puerto_hasta": 8080,
+            "origen": "0.0.0.0/0"
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "nube_politica.publicador",
+          "mode": "managed",
+          "type": "nube_politica",
+          "name": "publicador",
+          "values": {
+            "id": "pol-31",
+            "identidad": "publicador",
+            "acciones": ["leer", "guardar"],
+            "sobre": ["calafate-catalogo/*"]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "nube_politica.asistente",
+          "mode": "managed",
+          "type": "nube_politica",
+          "name": "asistente",
+          "values": {
+            "id": "pol-32",
+            "identidad": "asistente",
+            "acciones": ["leer"],
+            "sobre": ["calafate-catalogo/*"]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "nube_politica.copias",
+          "mode": "managed",
+          "type": "nube_politica",
+          "name": "copias",
+          "values": {
+            "id": "pol-33",
+            "identidad": "copias",
+            "acciones": ["leer"],
+            "sobre": ["calafate-catalogo/*", "calafate-estado/*"]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "nube_politica.entrega",
+          "mode": "managed",
+          "type": "nube_politica",
+          "name": "entrega",
+          "values": {
+            "id": "pol-34",
+            "identidad": "entrega",
+            "acciones": ["leer", "guardar"],
+            "sobre": ["calafate-estado/*"]
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "nube_politica.medidor",
+          "mode": "managed",
+          "type": "nube_politica",
+          "name": "medidor",
+          "values": {
+            "id": "pol-35",
+            "identidad": "medidor",
+            "acciones": ["listar"],
+            "sobre": ["calafate-estado/*"]
+          },
+          "sensitive_values": {}
+        }
+      ]
+    }
+  }
+}

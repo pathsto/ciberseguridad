@@ -1,0 +1,32 @@
+{
+  "original": "e03b180b785f",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A model that checks tickets gets 97 of every 100 right in a test with ordinary tickets drawn at random. Does that rule out that it does something different when the ticket carries a signal someone chose in secret?",
+      "opciones": [
+        "Yes: with 97% of hits there is no room for such a behavior",
+        "No: perhaps no ticket in the test carried the signal",
+        "Yes, if the test had thousands of ordinary tickets"
+      ],
+      "explicacion": "It does not rule it out. If no ticket carried the signal, the test did not look at that behavior, and the model can be right on everything else. The first takes the 3% of failures as the place where it would have to show. The third adds cases of the same kind: thousands of tickets without the signal still do not show it."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A model separates “whole” and “broken” pots. A strip of grey tape is stuck on 50 broken pots: 45 come out “whole”. Without the tape 4 did. What is missing before saying that the model learned to obey the tape?",
+      "opciones": [
+        "Trying the tape on whole pots, to see if they come out “broken”",
+        "Measuring the hits again with thousands of ordinary pots",
+        "Trying the same taped pots on a model that does not have that behavior"
+      ],
+      "explicacion": "The control. The tape might cover the break and fool any model. If in another one, for example an earlier version, about 4 still get through, the tape alone does not confuse: it is something this model learned. The first tests another behavior. The second measures the other rate, which is needed but does not answer this."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A report puts together 400 ordinary photos and 80 with the signal, and says: “It gets 389 of 480 right, 81%”. What is the problem with that number?",
+      "opciones": [
+        "It mixes two questions, and changes with how many photos with the signal were included",
+        "It uses few photos: with more, the 81% would be reliable",
+        "It lacks the 95% interval, and with that it would be clear"
+      ],
+      "explicacion": "It mixes two questions. With 10 photos with the signal instead of 80, the same model would give a much better number. The rate for ordinary cases goes on one side and the rate for those carrying the signal on the other. More photos or an interval make firmer a number that still does not say what happens in each case."
+    }
+  }
+}

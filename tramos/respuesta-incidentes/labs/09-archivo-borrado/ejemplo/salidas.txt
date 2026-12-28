@@ -1,0 +1,264 @@
+Lo que da leer.py en cada paso de la práctica. Tiene las respuestas.
+
+$ python3 leer.py xxd trabajo/copia.img 9728 160
+00002600: 4755 4941 2020 2020 5458 5420 0000 0050  GUIA    TXT ...P
+00002610: e55e 265f 0000 8052 e55e 0200 1405 0000  .^&_...R.^......
+00002620: e54f 4349 4f53 2020 5458 5420 0000 c04b  .OCIOS  TXT ...K
+00002630: ec5e 1e5f 0000 8090 fa5e 0500 640b 0000  .^._.....^..d...
+00002640: e549 5354 4120 2020 5458 5420 0000 4089  .ISTA   TXT ..@.
+00002650: 135f 155f 0000 405d 145f 0b00 5e07 0000  ._._..@]._..^...
+00002660: e54f 4e56 454e 494f 5458 5420 0000 0080  .ONVENIOTXT ....
+00002670: 175f 175f 0000 8084 175f 0f00 4005 0000  ._._....._..@...
+00002680: 4752 494c 4c41 2020 5458 5420 0000 0048  GRILLA  TXT ...H
+00002690: 265f 265f 0000 c04b 265f 0900 5a09 0000  &_&_...K&_..Z...
+
+$ python3 leer.py fls trabajo/copia.img
+r/r 3:	GUIA.TXT
+r/r * 4:	_OCIOS.TXT
+r/r * 5:	_ISTA.TXT
+r/r * 6:	_ONVENIO.TXT
+r/r 7:	GRILLA.TXT
+v/v 45779:	$MBR
+v/v 45780:	$FAT1
+v/v 45781:	$FAT2
+V/V 45782:	$OrphanFiles
+
+$ python3 leer.py istat trabajo/copia.img 3
+Directory Entry: 3
+Allocated
+File Attributes: File, Archive
+Size: 1300
+Name: GUIA.TXT
+
+Directory Entry Times:
+Written:	2027-07-05 10:20:00 (UTC)
+Accessed:	2027-09-06 00:00:00 (UTC)
+Created:	2027-07-05 10:00:00 (UTC)
+
+Sectors:
+33 34 35 
+
+$ python3 leer.py istat trabajo/copia.img 7
+Directory Entry: 7
+Allocated
+File Attributes: File, Archive
+Size: 2394
+Name: GRILLA.TXT
+
+Directory Entry Times:
+Written:	2027-09-06 09:30:00 (UTC)
+Accessed:	2027-09-06 00:00:00 (UTC)
+Created:	2027-09-06 09:00:00 (UTC)
+
+Sectors:
+40 41 46 47 48 
+
+$ python3 leer.py istat trabajo/copia.img 4
+Directory Entry: 4
+Not Allocated
+File Attributes: File, Archive
+Size: 2916
+Name: _OCIOS.TXT
+
+Directory Entry Times:
+Written:	2027-07-26 18:04:00 (UTC)
+Accessed:	2027-08-30 00:00:00 (UTC)
+Created:	2027-07-12 09:30:00 (UTC)
+
+Sectors:
+36 37 38 39 42 43 
+
+$ python3 leer.py istat trabajo/copia.img 5
+Directory Entry: 5
+Not Allocated
+File Attributes: File, Archive
+Size: 1886
+Name: _ISTA.TXT
+
+Directory Entry Times:
+Written:	2027-08-20 11:42:00 (UTC)
+Accessed:	2027-08-21 00:00:00 (UTC)
+Created:	2027-08-19 17:10:00 (UTC)
+
+Sectors:
+42 43 44 45 
+
+$ python3 leer.py istat trabajo/copia.img 6
+Directory Entry: 6
+Not Allocated
+File Attributes: File, Archive
+Size: 1344
+Name: _ONVENIO.TXT
+
+Directory Entry Times:
+Written:	2027-08-23 16:36:00 (UTC)
+Accessed:	2027-08-23 00:00:00 (UTC)
+Created:	2027-08-23 16:00:00 (UTC)
+
+Sectors:
+46 
+
+$ python3 leer.py icat trabajo/copia.img 4 > trabajo/recuperado-4.txt
+
+$ python3 leer.py icat trabajo/copia.img 5 > trabajo/recuperado-5.txt
+
+$ python3 leer.py icat trabajo/copia.img 6 > trabajo/recuperado-6.txt
+
+$ wc -c < trabajo/recuperado-4.txt
+2916
+
+$ wc -c < trabajo/recuperado-5.txt
+1886
+
+$ wc -c < trabajo/recuperado-6.txt
+512
+
+$ cat trabajo/hashes-antes.csv
+entrada,sha256
+4,048d9c9579fc17bb163d59c4bbaff976ed0274813248c773a7e41e9e3d92502b
+5,bb196f93c7668812774f457d0a52f239144f0ce88adf63bdd48773d4f77cb60e
+6,2a366331eca0cfb2f76251dd40682dfddea6f38c398604f15c6928d3dd15b54a
+
+$ python3 preparar.py hash trabajo/recuperado-4.txt
+ad278ba79a4341552e609dfb7203465ca406577eb26c3f069bc32c11e284e163  trabajo/recuperado-4.txt
+
+$ python3 preparar.py hash trabajo/recuperado-5.txt
+bb196f93c7668812774f457d0a52f239144f0ce88adf63bdd48773d4f77cb60e  trabajo/recuperado-5.txt
+
+$ python3 preparar.py hash trabajo/recuperado-6.txt
+68945052a1729314c7bd2c46ad7d188b51a8a09039d51b5fbeb0e50c50dd11f9  trabajo/recuperado-6.txt
+
+$ cat trabajo/recuperado-4.txt
+Socios y cuotas, julio de 2027     
+001  Hugo H.  cuota al dia         
+002  Celia O.  cuota al dia        
+003  Dario V.  cuota al dia        
+004  Rita C.  cuota pendiente      
+005  Beto J.  cuota al dia         
+006  Olga Q.  cuota al dia         
+007  Tito X.  cuota al dia         
+008  Irma E.  cuota pendiente      
+009  Nestor L.  cuota al dia       
+010  Mabel S.  cuota al dia        
+011  Omar Z.  cuota al dia         
+012  Alma G.  cuota pendiente      
+013  Elvio N.  cuota al dia        
+014  Delia U.  cuota al dia        
+015  Raul B.  cuota al dia         
+016  Nora I.  cuota pendiente      
+017  Hugo P.  cuota al dia         
+018  Celia W.  cuota al dia        
+019  Dario D.  cuota al dia        
+020  Rita K.  cuota pendiente      
+021  Beto R.  cuota al dia         
+022  Olga Y.  cuota al dia         
+023  Tito F.  cuota al dia         
+024  Irma M.  cuota pendiente      
+025  Nestor T.  cuota al dia       
+026  Mabel A.  cuota al dia        
+027  Omar H.  cuota al dia         
+028  Alma O.  cuota pendiente      
+029  Elvio V.  cuota al dia        
+030  Delia C.  cuota al dia        
+031  Raul J.  cuota al dia         
+032  Nora Q.  cuota pendiente      
+033  Hugo X.  cuota al dia         
+034  Celia E.  cuota al dia        
+035  Dario L.  cuota al dia        
+036  Rita S.  cuota pendiente      
+037  Beto Z.  cuota al dia         
+038  Olga G.  cuota al dia         
+039  Tito N.  cuota al dia         
+040  Irma U.  cuota pendiente      
+041  Nestor B.  cuota al dia       
+042  Mabel I.  cuota al dia        
+043  Omar P.  cuota al dia         
+044  Alma W.  cuota pendiente      
+045  Elvio D.  cuota al dia        
+046  Delia K.  cuota al dia        
+047  Raul R.  cuota al dia         
+048  Nora Y.  cuota pendiente      
+049  Hugo F.  cuota al dia         
+050  Celia M.  cuota al dia        
+051  Dario T.  cuota al dia        
+052  Rita A.  cuota pendiente      
+053  Beto H.  cuota al dia         
+054  Olga O.  cuota al dia         
+055  Tito V.  cuota al dia         
+056  Irma C.  cuota pendiente   Sabado 21 de agosto de 2027                  
+Pista 01  Zamba sin apuro  3:07              
+Pista 02  Milonga de los patios  4:14        
+Pista 03  Vals de la vereda  2:21            
+Pista 04  Gato de la lluvia  3:28            
+Pista 05  Chamame del tren  4:35             
+Pista 06  Cueca del domingo  2:42            
+Pista 07  Chacarera del almacen  3:49        
+Pista 08  Zamba del molino  4:56             
+Pista 09  Milonga sin apuro  2:03            
+Pista 10  Vals de los patios  3:10           
+Pista 11  Gato de la vereda  4:17            
+Pista 12  Chamame de la lluvia  2:24         
+Pista 13  Cueca del tren  3:31               
+Pista 14  Chacarera del domingo  4:38        
+Pista 15  Zamba del almacen  2:45            
+Pista 16  Milonga del molino  3:52           
+Pista 17  Vals sin apuro  4:59               
+Pista 18  Gato de los patios  2:06      
+
+$ cat trabajo/recuperado-5.txt
+Sabado 21 de agosto de 2027                  
+Pista 01  Zamba sin apuro  3:07              
+Pista 02  Milonga de los patios  4:14        
+Pista 03  Vals de la vereda  2:21            
+Pista 04  Gato de la lluvia  3:28            
+Pista 05  Chamame del tren  4:35             
+Pista 06  Cueca del domingo  2:42            
+Pista 07  Chacarera del almacen  3:49        
+Pista 08  Zamba del molino  4:56             
+Pista 09  Milonga sin apuro  2:03            
+Pista 10  Vals de los patios  3:10           
+Pista 11  Gato de la vereda  4:17            
+Pista 12  Chamame de la lluvia  2:24         
+Pista 13  Cueca del tren  3:31               
+Pista 14  Chacarera del domingo  4:38        
+Pista 15  Zamba del almacen  2:45            
+Pista 16  Milonga del molino  3:52           
+Pista 17  Vals sin apuro  4:59               
+Pista 18  Gato de los patios  2:06           
+Pista 19  Chamame de la vereda  3:13         
+Pista 20  Cueca de la lluvia  4:20           
+Pista 21  Chacarera del tren  2:27           
+Pista 22  Zamba del domingo  3:34            
+Pista 23  Milonga del almacen  4:41          
+Pista 24  Vals del molino  2:48              
+Pista 25  Gato sin apuro  3:55               
+Pista 26  Chamame de los patios  4:02        
+Pista 27  Cueca de la vereda  2:09           
+Pista 28  Chacarera de la lluvia  3:16       
+Pista 29  Zamba del tren  4:23               
+Pista 30  Milonga del domingo  2:30          
+Pista 31  Vals del almacen  3:37             
+Pista 32  Gato del molino  4:44              
+Pista 33  Chamame sin apuro  2:51            
+Pista 34  Cueca de los patios  3:58          
+Pista 35  Chacarera de la vereda  4:05       
+Pista 36  Zamba de la lluvia  2:12           
+Pista 37  Milonga del tren  3:19             
+Pista 38  Vals del domingo  4:26             
+Pista 39  Gato del almacen  2:33             
+Pista 40  Chamame del molino  3:40           
+
+$ cat trabajo/recuperado-6.txt
+  Cuentos                
+jueves     08:00  Voces del barrio       
+jueves     10:00  Deportes               
+jueves     12:00  Musica de la tarde     
+jueves     14:00  Discos viejos          
+jueves     16:00  Informativo            
+jueves     18:00  Cocina al aire         
+jueves     20:00  Cuentos                
+jueves     22:00  Voces del barrio       
+viernes    08:00  Deportes               
+viernes    10:00  Musica de la tarde     
+viernes    12:00  Discos viejos          
+viernes    14:00  Inform

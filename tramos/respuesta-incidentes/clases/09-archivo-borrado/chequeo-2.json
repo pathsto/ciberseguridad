@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Un archivo borrado de 2.100 bytes empezaba en el cluster 30. Los clusters miden 512 bytes. ¿Cuáles ocupaba, si estaban seguidos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Del 30 al 33",
+        "Del 30 al 34",
+        "Del 30 al 35"
+      ],
+      "correcta": 1,
+      "explicacion": "Del 30 al 34. 2.100 ÷ 512 = 4,1: son cinco clusters, porque el pedazo que sobra también ocupa uno. La primera opción redondea para abajo. La tercera le suma 5 a 30 sin contar que el 30 es el primero."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En el disquete de un coro, un archivo borrado ocupaba los clusters 12 a 15. Hoy están ocupados el 14 y el 15, y del 16 en adelante está todo libre. ¿Qué va a devolver `icat`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los clusters 12, 13, 16 y 17",
+        "Los clusters 12 y 13, y un aviso de que falta el resto",
+        "Los clusters 12 a 15, con lo que hoy tienen"
+      ],
+      "correcta": 0,
+      "explicacion": "El 12, el 13, el 16 y el 17. El primero está libre, así que saltea los ocupados y sigue hasta juntar el tamaño. No avisa nada, y los dos últimos no eran de ese archivo. La segunda opción es lo que uno querría que hiciera. Por eso la cuenta se hace antes de abrir."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Los cuatro clusters de un archivo borrado están libres. ¿Qué se puede decir de su contenido, antes de mirarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está completo: nadie escribió ahí",
+        "Que no queda nada: un cluster libre está vacío",
+        "Que puede estar completo, y hay que comprobarlo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que puede. Libre quiere decir que hoy no lo usa ningún archivo. Otro pudo usarlo y borrarse después, y no se vería en la cuenta. La primera opción es la trampa: pasa de «hoy no lo usa nadie» a «nunca lo usó nadie». La segunda confunde libre con limpio."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "nube/12",
+  "titulo": "Qué hay adentro de una imagen: capas",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Saber que un contenedor es un proceso con su propia vista de los archivos, y que esos archivos salen de una imagen. La lectura lo recuerda en una frase.",
+    "Leer un archivo JSON, y completar funciones cortas en Python: un `if`, un `for` sobre un diccionario y sumar a una lista.",
+    "Abrir una terminal, entrar en una carpeta y correr un programa de Python.",
+    "No hace falta tener Docker ni haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué un archivo borrado puede seguir entero en la imagen.",
+    "Por qué una etiqueta puede llevar mañana a otra imagen, y un digest no.",
+    "Por qué rehacer la imagen no alcanza si la clave ya se publicó."
+  ],
+  "construir": {
+    "que": "La lista de lo que trae cada capa y de lo que se ve al final; un programa en Python que aplica las capas, calcula los digests y busca un texto en todas; y una imagen nueva sin la clave en ningún lado.",
+    "comprobar": "El laboratorio prueba tu programa con veinticinco casos chicos, arma tu Dockerfile, busca la clave en las capas y en la configuración y mira que el sitio siga entero. Para saber si tu programa lee bien las marcas, hacé que borre todo lo que empieza igual: un archivo de la imagen tiene que desaparecer. Si no cambia nada, no lo estaba mirando."
+  },
+  "objetivos": [
+    "Aplicar a mano las capas de una imagen, con sus marcas de borrado, y decir de qué capa sale cada archivo.",
+    "Encontrar una clave que no se ve al final, en una capa o en la configuración.",
+    "Completar un programa que aplique las capas, calcule cada digest y busque un texto en todas.",
+    "Decidir qué se puede afirmar con una etiqueta, con un digest y con todos los digests coincidiendo.",
+    "Corregir un Dockerfile para que una clave no quede en la imagen, y decir qué se hace con la que ya salió."
+  ],
+  "minutos": 264,
+  "bibliografia": [
+    {
+      "ref": "oci-capas",
+      "grupo": "base",
+      "para_que": "En inglés, «Applying Changesets» y «Whiteouts»: cómo se aplica una capa y qué borra cada marca. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "oci-descriptores",
+      "grupo": "base",
+      "para_que": "En inglés, «Digests»: qué es un digest y cómo se comprueba. También la parte 1."
+    },
+    {
+      "ref": "oci-manifiesto",
+      "grupo": "base",
+      "para_que": "En inglés, «Image Manifest Property Descriptions»: las capas van en orden, con la base primero."
+    },
+    {
+      "ref": "oci-configuracion",
+      "grupo": "base",
+      "para_que": "En inglés, «Properties»: las variables, la historia y la lista de hashes de las capas."
+    },
+    {
+      "ref": "oci-carpeta",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo e «index.json file»: cómo se guarda una imagen en una carpeta y dónde va la etiqueta."
+    },
+    {
+      "ref": "docker-secretos",
+      "grupo": "base",
+      "para_que": "En inglés, hasta «Secret mounts» inclusive: por qué un argumento o una variable no sirven para una clave, y cómo montarla."
+    },
+    {
+      "ref": "docker-dockerfile",
+      "grupo": "base",
+      "para_que": "En inglés, «ARG» y «RUN --mount=type=secret»: qué se ve en la historia y qué no se guarda."
+    },
+    {
+      "ref": "docker-practicas",
+      "grupo": "base",
+      "para_que": "En inglés, «Pin base image versions» y «Exclude with .dockerignore»: qué se gana y qué se pierde al fijar un digest, y cómo dejar archivos afuera."
+    },
+    {
+      "ref": "owasp-secretos",
+      "grupo": "base",
+      "para_que": "En inglés, «Remediation»: retirar, crear otra y borrar, cuando una clave quedó expuesta."
+    },
+    {
+      "ref": "nist-contenedores",
+      "grupo": "base",
+      "para_que": "En inglés, §§3.1.4 y 4.1.4: quien tiene la imagen puede leer lo que trae, y los secretos van afuera."
+    },
+    {
+      "ref": "python-tarfile",
+      "grupo": "base",
+      "para_que": "Los ejemplos y la interfaz de línea de comandos: cómo listar y leer un tar. Se usa en la parte 2."
+    },
+    {
+      "ref": "docker-guardar",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Después de la clase, si tenés Docker: guardar una imagen tuya en un tar para abrirla."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Ya la borré» (8 min)",
+      "texto": "Caso ficticio. El catálogo de la Red de Bibliotecas Populares Calafate corre en un contenedor. La imagen, el paquete del que sale ese contenedor, se arma por pasos: primero una base; después se copian los archivos del sitio y una clave; después un programa usa la clave para bajar el catálogo, y se borra la clave; al final se copia un texto de ayuda. La imagen se publicó y la bajaron otras bibliotecas. Celia, que coordina, pregunta si la clave salió con ella. Nahuel, que se ocupa de los sistemas, contesta: «No. La borré en el paso siguiente. Arranqué el contenedor, busqué el archivo y no está». ¿Te alcanza esa prueba? ¿Qué más mirarías, y dónde? Si la clave hubiera salido, ¿qué harías primero: armar la imagen de nuevo, borrar la publicada u otra cosa? ¿Por qué? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Una pila de archivos tar (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Se ve o está? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Un nombre que se mueve y otro que no (7 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Es la misma imagen? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "De qué paso sale cada cosa (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Dónde quedó la clave? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Abrir, encontrar y rehacer (160 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/12-capas-de-una-imagen",
+      "verifica": "labs/12-capas-de-una-imagen/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe de la curtiembre (17 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, preguntá de qué habla: de lo que se ve al final, de una capa, de la configuración o de un nombre. Después fijate si lo que afirma es de esa misma parte o de la imagen entera."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (21 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

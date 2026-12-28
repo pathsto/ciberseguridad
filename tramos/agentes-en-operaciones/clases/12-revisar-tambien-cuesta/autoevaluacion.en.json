@@ -1,0 +1,55 @@
+{
+  "original": "e6a860812be2",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a rug factory, the shift has 240 minutes, 50 alerts arrive and by hand each one takes 8. They try two agents. With **A**, reviewing takes 2 minutes and one in two is redone. With **B**, reviewing takes 3 and one in eight is redone. With which one do the 50 fit?",
+      "opciones": [
+        "With A: it’s reviewed faster",
+        "With B: 60 fit",
+        "With neither: by hand it takes 400 minutes"
+      ],
+      "explicacion": "With B: 3 + 8 ÷ 8 = 4 minutes, and 240 ÷ 4 = 60. With A: 2 + 8 ÷ 2 = 6, and 40 fit. The most likely mistake is choosing A for its review time, which is the part you see. The 400 minutes by hand are true and say nothing about the agents."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a compass factory, the month’s report says: “With the agent, 90 minutes per shift were left over on average”. Management wants to use those 90 every day for another task. What do you have to look at before saying yes?",
+      "opciones": [
+        "How many of the month’s shifts weren’t enough, and what queue they left",
+        "How much the agent charges for each proposal",
+        "How many alerts arrived per shift on average"
+      ],
+      "explicacion": "The first. If 200 minutes were left over on some shifts and 60 were missing on others, the average can give 90 and taking hours away from the busy days would still leave a longer queue. The most likely mistake is the third: it’s another average, and it hides the same thing. The price matters for a different decision."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At an alpaca farm 60 alerts fit per shift and 45 arrive per day. After a peak 90 were left waiting, and nothing is closed without looking. How many ordinary shifts does it take until none are left?",
+      "opciones": [
+        "2",
+        "4",
+        "6"
+      ],
+      "explicacion": "6: each shift handles 60 and receives 45, so it catches up on 15, and 90 ÷ 15 = 6. The most likely mistake is 2, which comes from 90 ÷ 60 and forgets that another 45 arrive tomorrow. That’s why a one-day peak is paid for over several."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a domino factory, on the peak day the agent proposes closing 120 alerts: “they’re the same and they’re noise”. Nobody opened them. A written rule says that closing an alert is a person’s decision. What’s done at the end of the shift?",
+      "opciones": [
+        "The agent closes them, and they’re noted as handled",
+        "They stay waiting, in plain view, until a person decides",
+        "The program closes them, because it checked they’re the same"
+      ],
+      "explicacion": "The second. As in class 4 of this stage, only a person closes, because nobody looks at a closed alert again. The most likely mistake is the third: looking alike doesn’t prove the real one isn’t among them. If a person decides to close them without opening them, they’re noted as “closed without looking”, never as handled."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a whistle factory they redo one in three proposals. Someone wants to pay for a configuration that spends eight times as many tokens: “there’ll be less to redo”. Think of the study in the class. What do you answer?",
+      "opciones": [
+        "That it’ll be worse: the study proved that spending more lowers quality",
+        "That they’re right: with more tokens the agent reviews what it did",
+        "That you have to try it and count how many are redone"
+      ],
+      "explicacion": "The third. In the study, spending more didn’t come with better decisions, and the authors don’t say it makes them worse. It isn’t about this agent or these alerts. The most likely mistake is the second, which sounds reasonable and is just what wasn’t seen there. The first makes the study say more than it says."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a glassware factory, the shift has 400 minutes for alerts and 100 arrive per day. By hand, each one takes 7 minutes. With the agent, reviewing takes 2 and one in seven is redone. Each proposal costs 2 credits and the cap is 240 per day; what has no proposal is done by hand if there’s time left. On a day with nothing waiting, 250 arrive. That day’s sheet says: “handled 125, closed without looking 0, left 100”. Write: how long each alert takes with the agent and how long reviewing could take, at most, on a day with 100; how many should have been handled and how many left that day; what’s wrong with the sheet; in what order you’d leave the ones waiting and why; and how many ordinary days it takes until none are left, with the same cap.",
+      "respuesta_modelo": "Each alert takes 2 + 7 ÷ 7 = 3 minutes. On a day with 100, reviewing could take up to 400 ÷ 100 − 1 = 3 minutes. On the day with 250, the cap pays for 120 proposals: 360 minutes. 40 are left, and 5 fit by hand. 125 are handled and 125 are left. The sheet gives 225 on one side and 250 on the other: 25 are missing, and it doesn’t say what happened to them. I’d order them by the importance of the machine in the inventory and then by arrival, because the sender of the alert doesn’t write that. It leaves the ones from less important machines for last, so I’d look at how long the oldest has been waiting. With the same cap 125 are handled per day and 100 arrive: you catch up on 25, so it’s 5 days.",
+      "explicacion": "The most likely thing is to forget the cap and say 133 fit, which is 400 ÷ 3. That day there’s money for 120 proposals, and the rest is done by hand. Another mistake is explaining the 25 missing ones: the sheet isn’t enough to know whether they were closed, lost or miscounted. Any fixed order that doesn’t depend on the alert’s text is valid, if you say what it leaves for last. Closing the ones left over so the count works out isn’t valid."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "0c98cc2d4cf6",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. To send a key by post, a garage manager's rule accepts an address only from the database. A value arrives with database and outside. What does the program do?",
+      "opciones": [
+        "Reject it, because it brings an origin that isn't accepted",
+        "Allow it, because one of the two is accepted",
+        "Allow it if the text looks like the one in the database"
+      ],
+      "explicacion": "Reject it. Someone from outside may have chosen a part, and a part is enough to change the place. The second mistake is the most common when programming it: asking whether some origin is accepted instead of all. The third looks at the text, and a false address may change in a single number."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A purchasing agent receives an account number from another agent in the same company, with a correct MAC. Only the two of them have the key. The other agent reads emails from anyone. What does the program know about the account?",
+      "opciones": [
+        "That it's safe, because it didn't change on the way",
+        "Nothing, because a MAC is no use between agents",
+        "Who sent it, and not yet who chose it"
+      ],
+      "explicacion": "Who sent it. The MAC covers the trip between the two agents. The account may have come in earlier, in an email the other one read. The first mistake stretches “it didn't change on the way” into “it's good”. The second throws away something useful: without the MAC, anyone could pass themselves off as the other agent."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A viewpoint's agent uses three values. Which one can be accepted from a visitor's message with the least risk?",
+      "opciones": [
+        "The phone number the gate code is sent to",
+        "The estimated arrival time, which is noted down and corrected",
+        "The account a deposit already paid is returned to"
+      ],
+      "explicacion": "The arrival time. If it's wrong, another one is noted down. A code sent to the wrong phone is already in someone else's hands, and money returned to another account isn't easily recovered. The most common mistake is judging whether the value looks harmless instead of asking what happens if someone from outside chooses it and whether it can be undone."
+    }
+  }
+}

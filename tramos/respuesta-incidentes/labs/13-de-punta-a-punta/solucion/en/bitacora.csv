@@ -1,0 +1,18 @@
+numero,hora_hecho,hora_anotado,quien,tipo,que,motivo,evidencia,corrige
+1,2027-11-11T13:05:00Z,2027-11-11T13:06:00Z,you,decision,"Declare: medium level, by medio-2. I lead. Marta and Iván join. I check again at 14:05Z. It closes when the entry point doesn't open and the fees match the list",There is a root program nobody put there and an email nobody asked for. How far it got is not known,m2 and m3,
+2,2027-11-11T12:48:00Z,2027-11-11T13:07:00Z,lucia,question,"The Supporter fee shows as 600 and the list says 6000. Lucía thinks it was the update on the 10th. Who changed it, and when?",,m1. Nothing shows it yet,
+3,2027-11-11T13:05:00Z,2027-11-11T13:09:00Z,ivan,action,Note down the processes and connections of socios before cutting,They are lost when it is turned off,"entrega-1/volatil.txt: /tmp/.x/enviar since 2027-11-10T02:41:37Z, to 203.0.113.133",
+4,2027-11-11T13:10:00Z,2027-11-11T13:11:00Z,ivan,action,Pause asistente-socios,The next task is at 13:20 and no authorization is needed,"m2, m4 and the output of actuar",
+5,2027-11-11T13:15:00Z,2027-11-11T13:16:00Z,you,decision,Shut socios down in order,It cuts the connection and lets the disk be copied. The cost is the panel: payments go on paper. Marta authorized it,m4 and the output of actuar,
+6,2027-11-11T13:20:00Z,2027-11-11T13:26:00Z,ivan,action,Copy the system disk,,the output of actuar,
+7,2027-11-11T13:45:00Z,2027-11-11T13:47:00Z,ivan,fact,The SHA-256 of original.img starts with b7be9e2e and ends in be14. My copy gives the same,,m5 and incidente.py hash,
+8,2027-11-11T13:45:00Z,2027-11-11T13:52:00Z,lucia,fact,The update on the 10th brings poster fonts and nothing else,,m7 and letras-carteles.list in the image,2
+9,2027-11-10T02:19:12Z,2027-11-11T14:20:00Z,you,fact,"They got into socios as mostrador from 203.0.113.72, with a password, and went on to root. They came back on the 11th at 02:16:12Z",,/var/log/auth.log and m6,
+10,2027-11-11T14:30:00Z,2027-11-11T14:31:00Z,you,question,The assistant says it sent no data and deleted nothing. Is it true?,,m8: it is the answer of the program itself. Its log is still missing,
+11,2027-11-11T14:35:00Z,2027-11-11T14:36:00Z,you,decision,"Stop here and carry on on the 12th at 12:00Z. Until then, socios stays off and the assistant paused. If anything changes, Iván calls Marta",Nothing is left running that keeps doing damage,entries 4 and 5,
+12,2027-11-12T12:00:00Z,2027-11-12T12:20:00Z,you,fact,"The assistant sent the list of 22 members to tramites@example.org, because of an order in email c2",,"agente/registro.jsonl, p11; agente/correos.txt",10
+13,2027-11-12T12:20:00Z,2027-11-12T12:22:00Z,you,decision,"Go up to high, by alto-2. Lucía joins. Tell the 22 members",It is confirmed that members' data went out,entry 12,1
+14,2027-11-12T13:10:00Z,2027-11-12T13:12:00Z,you,decision,"Change four credentials and revoke two that nobody uses, in the order of plan.txt. ssh-tareas is revoked before delivering the two tokens","With ssh-tareas alive, the new tokens can be read on servidor",inventario.csv and revisar.py accesos,
+15,2027-11-12T15:40:00Z,2027-11-12T15:42:00Z,you,decision,"Reinstall socios, with reparado/ on top",They had root and nobody compared the system programs,m14 and /var/log/auth.log,
+16,2027-11-12T16:20:00Z,2027-11-12T16:22:00Z,you,decision,"Restore from copia-10 and load 208, 209 and 212",It is the last one that opens with the fee at 6000,incidente.py ver and decisiones.csv,
+17,2027-11-12T16:25:00Z,2027-11-12T16:26:00Z,you,question,Did payment 211 exist?,,The payment service doesn't have it. The cash of the 11th still has to be counted,

@@ -1,0 +1,32 @@
+{
+  "original": "7db50f9b2d6b",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A hat maker's model says whether a piece of felt is usable. It gets 47 of 50 pieces drawn at random right; the 95% interval goes from 83.8% to 97.9%. Someone writes down: “It is right 94% of the time”. What is the note missing for someone else to be able to use it?",
+      "opciones": [
+        "Repeating the test with the same 50 pieces, to confirm the 94%",
+        "How many cases there were, how they were chosen and the margin",
+        "Nothing: with the interval in sight, 94% is now the true rate"
+      ],
+      "explicacion": "How many cases, how they were chosen and the margin. With 50 cases, rates of 84% or 97% are also compatible with what was seen. Repeating with the same pieces gives the same result and adds nothing. The interval does not turn 94% into the true rate: it says which rates are still possible. Today you will measure a copy with that same margin."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At a gliding club, someone from outside can only type weather data into a page and read what a model answers. The model's file is on a server with a password. At which stage does that person act?",
+      "opciones": [
+        "In use: they control the questions and see the answers",
+        "In storage: they look for a way to reach the file",
+        "In training: what they type changes the weights"
+      ],
+      "explicacion": "In use. They do not touch the file or the data the model learned from: they send questions and read answers. The second assumes an access the case does not give them. The third would happen if what they type went into the training, and the case does not say so. Today you will see how much can be taken from there."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A snail farm has a message filter. Someone who does not know the rules wrote 20 trick messages and none got through. What is left to test before saying that the filter holds?",
+      "opciones": [
+        "Another 20 messages from the same person, to narrow the margin",
+        "The same 20, a month later, in case the filter changed",
+        "Messages from someone who knows the rules and looks for a way through"
+      ],
+      "explicacion": "Someone who knows the rules. A defense that has only seen people who do not know it has not been seriously tested yet. More messages from the same person repeat the same question. The same 20 check that nothing has broken, and do not say what happens with someone who knows either. It is the same with a limit on queries: it has to be tested with someone who knows how it is counted."
+    }
+  }
+}

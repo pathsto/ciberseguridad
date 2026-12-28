@@ -1,0 +1,28 @@
+{
+  "por_defecto": {"entrada": "rechazar", "salida": "permitir"},
+  "subredes": [
+    {"nombre": "frente", "rango": "10.40.1.0/24"},
+    {"nombre": "fondo", "rango": "10.40.2.0/24"}
+  ],
+  "maquinas": [
+    {"nombre": "turnos", "direccion": "10.40.1.10", "publica": "198.51.100.70", "subred": "frente", "identidad": "turnos", "grupos": []},
+    {"nombre": "camaras", "direccion": "10.40.1.20", "publica": "198.51.100.71", "subred": "frente", "identidad": "camaras", "grupos": []},
+    {"nombre": "socios", "direccion": "10.40.2.10", "publica": null, "subred": "fondo", "identidad": "socios", "grupos": []}
+  ],
+  "rutas": [
+    {"destino": "10.40.0.0/16", "sale_por": "red", "subredes": ["frente", "fondo"]},
+    {"destino": "0.0.0.0/0", "sale_por": "internet", "subredes": ["frente"]}
+  ],
+  "reglas": [
+    {"id": "k-1", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "identidad:turnos", "otra_punta": "0.0.0.0/0", "puertos": [443], "nota": "pedir un turno"},
+    {"id": "k-2", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "identidad:socios", "otra_punta": "identidad:turnos", "puertos": [5432], "nota": "turnos consulta la lista de socios"},
+    {"id": "k-3", "sentido": "entrada", "prioridad": 600, "accion": "rechazar", "aplica_a": "todas", "otra_punta": "192.0.2.0/24", "puertos": "todos", "nota": "red que molestó en marzo"},
+    {"id": "k-4", "sentido": "entrada", "prioridad": 800, "accion": "rechazar", "aplica_a": "identidad:camaras", "otra_punta": "0.0.0.0/0", "puertos": [8000], "nota": "las cámaras no se ven desde afuera"},
+    {"id": "k-5", "sentido": "entrada", "prioridad": 1000, "accion": "permitir", "aplica_a": "identidad:camaras", "otra_punta": "203.0.113.90/32", "puertos": [8000], "nota": "las cámaras, desde la casa del club"},
+    {"id": "k-6", "sentido": "salida", "prioridad": 900, "accion": "rechazar", "aplica_a": "identidad:camaras", "otra_punta": "0.0.0.0/0", "puertos": "todos", "nota": "las cámaras no empiezan conexiones"}
+  ],
+  "conexiones": [
+    {"id": "k-01", "desde": "203.0.113.90", "hacia": "camaras", "puerto": 8000},
+    {"id": "k-02", "desde": "turnos", "hacia": "socios", "puerto": 5432}
+  ]
+}

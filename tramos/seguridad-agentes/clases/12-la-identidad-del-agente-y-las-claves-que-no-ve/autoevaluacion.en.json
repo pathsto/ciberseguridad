@@ -1,0 +1,55 @@
+{
+  "original": "3484abbd11b9",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A hat shop's broker works well. So that the agent can retry if something is cut off, someone adds a field to the result: `credencial_usada` (credential used). What changes?",
+      "opciones": [
+        "Nothing, because the model receives it after the decision",
+        "Nothing, because the broker is still the one adding the credential",
+        "The credential is back in the conversation, and an outside text can get it out"
+      ],
+      "explicacion": "It's back in the conversation. From then on it goes into every call to the model, and into the log if it stores results. The first two say something true that isn't enough: what matters isn't only who adds it or when, but where it ends up. To retry, the model asks for the action again and the broker adds the credential again."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A fencing club's agent has an identity of its own, one credential per service, and the model sees none of them. The broker looks at whether the agent can carry out the action. Dante, who covers reception, can't delete members on their own. Dante asks the agent and the member is deleted. What was missing?",
+      "opciones": [
+        "Also looking at what Dante can do on their own",
+        "Giving the agent Dante's identity while serving Dante",
+        "Issuing another credential just for deleting members"
+      ],
+      "explicacion": "Looking at what Dante can do. The agent used its own permission for someone who didn't have it. The second option is tempting, because it would stop this deletion, and it breaks something else: the service would record Dante for what the agent did. There's no need to choose: the agent keeps its name, and the permission is what they have in common. The third changes what the deletion is done with, not who can ask for it."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A sign workshop moves its credentials to a broker. Then it searches for each one, whole, in that week's messages and in the agent's log: zero. What does the search show?",
+      "opciones": [
+        "That nobody can get hold of the workshop's credentials",
+        "That they aren't written out whole in those texts",
+        "That the agent can't do any damage with those services"
+      ],
+      "explicacion": "That they aren't whole in those texts. It's a good result, and it's about those texts: the search didn't look at pieces, or at the place where the broker keeps them, or at earlier copies. It's the idea from class 4 of this stage. The third mistake mixes up seeing and using: the agent doesn't need the credential to ask for something the broker allows."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a dry dock, the broker took the crane token to the payment service by mistake, and payments rejected it. Someone suggests: “let's issue one that works in both and it won't happen again”. What is lost?",
+      "opciones": [
+        "The agent's identity, because the token no longer carries its name",
+        "The secrecy, because the model gets to see the token",
+        "The limit: if that token leaks, it opens both doors"
+      ],
+      "explicacion": "The limit. Today, whoever takes the crane one doesn't reach payments. With a shared one, they do. The rejection wasn't the problem: it showed a mistake in the broker, which is fixed by choosing each service's credential. The other two don't change with the suggestion: the token can still be in the agent's name and away from the model."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A marina's agent has been deceived, and asks for one allowed refund after another. Its only way to reach the payment service is through the broker. Where should it be cut off first, without depending on the model?",
+      "opciones": [
+        "In the instructions: that it make no more refunds",
+        "In the broker: take that action off the agent's list",
+        "In the log: mark the refunds as suspicious"
+      ],
+      "explicacion": "In the broker. It's the only way through, so taking the action off the list cuts it off from the next request on, even if the model keeps insisting. The first option asks the very model that has been deceived to stop. The third helps to investigate and stops nothing. It's the idea from class 7 of this stage: contain where the model doesn't need to understand. What's already been refunded is still not fixed."
+    },
+    "final-6": {
+      "enunciado": "Fictional case, no help. A boatyard has an agent that reads emails from anyone and uses two services: `trabajos` (jobs), with `ver_trabajo` (view job) and `cerrar_trabajo` (close job), and `caja` (till), with `ver_saldo` (view balance) and `hacer_descuento` (give a discount). Today the instructions carry a token issued to Rita, the owner, and for `trabajos`; `caja` accepts it too. Iara, who receives the boats, can view and close jobs on their own. Yesterday an email asked for a discount while Iara was closing a job, and the agent gave it. The `caja` book says “Rita”. Write: three places where the token may have been left; what you'd change, and what the model receives afterwards; which list or lists stop that discount, if the task “close a job” needs to view and close jobs; what the log should say; and something an email could still achieve.",
+      "respuesta_modelo": "The token may be in the instructions, in each call to the model, in the arguments, in an error, in the log or in an answer: three are enough. Changes: revoke that token, which has already been around the conversation. A broker keeps two credentials, one per service, in the agent's name, and `caja` rejects the `trabajos` one. The model receives the tools, the results and short errors, with no token. Two lists stop the discount: Iara's, since Iara can't do it on their own, and the task's, which doesn't need it. The agent's depends on what it's trusted with. The person comes from Iara's session, not from the email. The log says that Iara gave the task, that the agent attempted it, the task, the action, that it was rejected and which list stopped it. What remains: an email can get another job closed, because Iara, the agent and the task allow it. For that, show Iara which job is about to be closed, or accept only the one chosen at the start.",
+      "explicacion": "The easiest thing to miss is revoking the old token: moving it to the broker doesn't delete the copies left behind. The second is considering the case closed once the model can't see the key. Naming just one list is accepted if it's well explained, and so is the agent not having `hacer_descuento` and a person doing it. “Telling the model not to give discounts” as the only change isn't accepted, nor is a broker that takes the person from what the model writes. For what remains, any damage the three lists allow is valid, for example showing another job's data."
+    }
+  }
+}

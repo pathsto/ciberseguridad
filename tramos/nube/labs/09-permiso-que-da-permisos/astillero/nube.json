@@ -1,0 +1,159 @@
+{
+  "datos": {
+    "Action": "s3:GetObject",
+    "Resource": "arn:aws:s3:::astillero-ejemplo-planos/2027/velero-9.pdf"
+  },
+  "identidades": {
+    "user/greta": {
+      "permisos": [
+        {
+          "Sid": "LeerPlanos",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::astillero-ejemplo-planos/*"
+        }
+      ]
+    },
+    "user/simon": {
+      "permisos": [
+        {
+          "Sid": "ClavesDeSensores",
+          "Effect": "Allow",
+          "Action": "iam:CreateAccessKey",
+          "Resource": "arn:aws:iam::111122223333:user/sensor-*"
+        }
+      ]
+    },
+    "user/otto": {
+      "permisos": [
+        {
+          "Sid": "QuienUsaRender",
+          "Effect": "Allow",
+          "Action": "iam:UpdateAssumeRolePolicy",
+          "Resource": "arn:aws:iam::111122223333:role/render"
+        }
+      ]
+    },
+    "user/sensor-grua": {
+      "permisos": [
+        {
+          "Sid": "GuardarMediciones",
+          "Effect": "Allow",
+          "Action": "s3:PutObject",
+          "Resource": "arn:aws:s3:::astillero-ejemplo-mediciones/*"
+        }
+      ]
+    },
+    "role/web": {
+      "confianza": [
+        {
+          "Sid": "CorreEnContenedor",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ecs-tasks.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "CrearMaquina",
+          "Effect": "Allow",
+          "Action": "ec2:RunInstances",
+          "Resource": "*"
+        },
+        {
+          "Sid": "PonerEstaticos",
+          "Effect": "Allow",
+          "Action": "iam:PassRole",
+          "Resource": "arn:aws:iam::111122223333:role/estaticos",
+          "Condition": {
+            "StringEquals": {
+              "iam:PassedToService": "ec2.amazonaws.com"
+            }
+          }
+        }
+      ]
+    },
+    "role/estaticos": {
+      "confianza": [
+        {
+          "Sid": "CorreEnMaquina",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ec2.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "LeerSitio",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::astillero-ejemplo-sitio/*"
+        }
+      ]
+    },
+    "role/render": {
+      "confianza": [
+        {
+          "Sid": "CorreEnMaquina",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ec2.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "LeerPlanosParaRender",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::astillero-ejemplo-planos/*"
+        }
+      ]
+    },
+    "role/turnos": {
+      "confianza": [
+        {
+          "Sid": "CorreEnContenedor",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ecs-tasks.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "PonerCualquierRol",
+          "Effect": "Allow",
+          "Action": "iam:PassRole",
+          "Resource": "*"
+        }
+      ]
+    },
+    "role/calidad": {
+      "confianza": [
+        {
+          "Sid": "GretaLoToma",
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::111122223333:user/greta"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "PermisosDeTurnos",
+          "Effect": "Allow",
+          "Action": "iam:PutRolePolicy",
+          "Resource": "arn:aws:iam::111122223333:role/turnos"
+        }
+      ]
+    }
+  }
+}

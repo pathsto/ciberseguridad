@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un club de buceo, la tarea de `user/ema` es renovar la clave de `user/sensor-tanque`. Su línea permite `iam:CreateAccessKey` sobre `user/*`, y así llega a `user/lola`, de tesorería. ¿Qué cambio corta el camino, también para quien entre el mes que viene, y deja la tarea andando?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la línea nombre solo a `user/sensor-tanque`",
+        "Sumar una prohibición sobre `user/lola`",
+        "Sacarle la línea y que la clave no se renueve"
+      ],
+      "correcta": 0,
+      "explicacion": "Nombrar al sensor. Lo que no se nombra queda afuera, también quien llegue después. El error más probable es el segundo: corta el camino que encontraste y deja abiertos los de todos los demás usuarios. El tercero corta todo y también la tarea."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En una murga, `role/web` puede crear una máquina y ponerle `role/socios`, que lee la lista de socios. Alguien le suma a `role/web` un `Deny` para leer esa lista, y no cambia nada más. ¿Qué da el recorrido desde `role/web`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ya no llega: un `Deny` gana siempre",
+        "Que llega, pero solo puede ver los nombres",
+        "Que llega igual, por el mismo paso"
+      ],
+      "correcta": 2,
+      "explicacion": "Llega igual. El `Deny` gana cuando pide `role/web`, y acá pide la máquina, con `role/socios`. El error más probable es el primero: la regla es cierta y se aplica a otra identidad. Hay que cambiar la línea que le deja poner ese rol."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En una terminal de ómnibus, `user/paz` es la única identidad que administra la cuenta: crea identidades y cambia permisos cuando hace falta. El recorrido dice que llega a todos los datos. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Le sacás permisos hasta que el recorrido diga que no llega",
+        "Lo dejás escrito y pedís cuenta aparte, segundo factor y aviso",
+        "Nada: si administra, no hay nada que revisar"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo dejás escrito y pedís algo a cambio. Alguien tiene que poder cambiar permisos, y quien puede eso llega a todo. El error más probable es el primero: para que dé «no» habría que sacarle justo lo que necesita. El tercero confunde confiar en la persona con cuidar su cuenta, que alguien más podría usar."
+    }
+  ]
+}

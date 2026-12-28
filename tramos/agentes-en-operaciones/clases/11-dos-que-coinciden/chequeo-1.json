@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una fábrica de peluches, dos programas con modelos distintos revisan el mismo aviso. Los dos dicen que no es nada. ¿Qué te falta saber para contar eso como dos pruebas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada más: dos modelos distintos no se equivocan en lo mismo",
+        "Si suelen equivocarse en los mismos avisos",
+        "Qué tan seguro dice estar cada uno de su respuesta"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Si a los dos se les escapan los mismos problemas, el segundo «cerrar» casi no agrega nada. El error más probable es el primero: ser distintos no asegura fallar en cosas distintas. Lo seguro que diga estar un programa es otra respuesta suya, y puede estar igual de seguro cuando se equivoca."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una estación meteorológica tiene 80 avisos que eran un problema. Un revisor deja pasar 20 y otro, 8. Si sus fallas fueran independientes, ¿cuántos dejarían pasar los dos?",
+      "tipo": "opcion",
+      "opciones": [
+        "8, los del que menos deja pasar",
+        "14, el promedio de los dos",
+        "2, la cuarta parte de 8"
+      ],
+      "correcta": 2,
+      "explicacion": "2: 80 × 20/80 × 8/80. El primero deja pasar 1 de cada 4, así que también 1 de cada 4 de los 8 del otro. El error más probable es 8: es el máximo posible, y pasaría si todas las fallas del segundo fueran también del primero. El promedio no puede ser, porque los dos no pueden compartir más de 8."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un invernadero de bonsáis pasó 1000 avisos por dos revisores. Contestaron lo mismo en 970, y casi todos eran inofensivos. ¿Qué dice ese 970 sobre si fallan juntos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Muy poco: hay que contar cuántos problemas dejaron pasar los dos",
+        "Que fallan juntos el 97 % de las veces",
+        "Que sus fallas son independientes, porque en 30 no coincidieron"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Con tantos avisos fáciles, coinciden en casi todos por acertar. Las fallas que importan están en los pocos problemas, y el 970 no los separa. El error más probable es el segundo, que lee toda coincidencia como falla. Los 30 en que no coincidieron tampoco dicen si eran problemas."
+    }
+  ]
+}

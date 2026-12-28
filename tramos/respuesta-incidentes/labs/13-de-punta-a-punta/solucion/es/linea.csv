@@ -1,0 +1,12 @@
+numero,hora,hecho,fuente,cita,se_deduce,falta
+1,2027-11-10T02:19:12Z,Entra mostrador con contraseña desde 203.0.113.72,/var/log/auth.log,2027-11-09T23:19:12-03:00 … Accepted password for mostrador from 203.0.113.72,Es la primera entrada ajena que se ve: m6 dice que nadie entra de noche,Quién fue y de dónde sacó la contraseña
+2,2027-11-10T02:20:00Z,mostrador pasa a root con sudo,/var/log/auth.log,2027-11-09T23:20:00-03:00 … COMMAND=/bin/bash,"Desde acá pudo cambiar cualquier cosa, también los registros",Qué escribió en esa terminal
+3,2027-11-10T02:26:30Z,Cambian los metadatos de respaldo.sh. Su fecha de contenido dice 2 de septiembre,fechas,/usr/local/bin/respaldo.sh,La fecha de contenido está atrasada: el cambio es de esta noche,Qué decía antes
+4,2027-11-10T02:41:37Z,Arranca /tmp/.x/enviar como root,volatil.txt,/tmp/.x/enviar,"Lo lanzó esa sesión, que seguía abierta. Es una deducción",Qué mandó a 203.0.113.133
+5,2027-11-10T06:00:01Z,"Corre respaldo.sh, ya cambiado",/var/log/cron.log,2027-11-10T03:00:01-03:00 … /usr/local/bin/respaldo.sh,Agrega la clave K4WZ a root por primera vez,Si alguien usó esa clave: en auth.log no está
+6,2027-11-10T15:05:00Z,Se actualiza letras-carteles,/var/log/dpkg.log,2027-11-10 12:05:00 upgrade letras-carteles,"Es el trabajo de Iván, y no toca la base",Nada
+7,2027-11-11T02:16:12Z,Vuelve a entrar mostrador desde la misma dirección,/var/log/auth.log,2027-11-10T23:16:12-03:00 … Accepted password for mostrador from 203.0.113.72,La contraseña seguía sirviendo,Si es la misma persona
+8,2027-11-11T02:22:46Z,Aparece la tarea sincronizar-horas,fechas,/etc/cron.d/sincronizar-horas,La sesión de esa noche estaba abierta y nadie la pidió en m3,Qué habría hecho con el programa de verdad
+9,2027-11-11T06:00:01Z,Cambia authorized_keys de root,fechas,/root/.ssh/authorized_keys,respaldo.sh agrega K4WZ otra vez,Nada
+10,2027-11-11T13:05:00Z,La conexión a 203.0.113.133 sigue abierta,volatil.txt,203.0.113.133:443,El programa seguía en contacto con afuera cuando se declaró,Desde cuándo y con qué datos
+11,2027-11-11T13:15:00Z,socios se apaga,/var/log/auth.log,2027-11-11T10:15:00-03:00 … System is powering down,Lo hicimos nosotros. Terminan los rastros,Nada

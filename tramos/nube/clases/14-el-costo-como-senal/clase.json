@@ -1,0 +1,143 @@
+{
+  "id": "nube/14",
+  "titulo": "Cuando la factura avisa: el costo como señal",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Saber que en la nube se paga por lo que se usa, y que un registro de auditoría anota quién cambió algo. Es la clase 7 de este tramo; acá se recuerda lo que se usa.",
+    "Leer una tabla de números y hacer sumas y multiplicaciones cortas.",
+    "Leer un `if`, un `for` y una función en Python, y completar dos o tres renglones.",
+    "No hace falta haber visto una factura de nube ni saber estadística."
+  ],
+  "entender": [
+    "Por qué un total que no se mueve puede tapar algo nuevo.",
+    "Por qué un aviso que deja de sonar no quiere decir que se arregló.",
+    "Qué hace falta para decir de dónde sale un gasto, y qué no muestra ningún gasto."
+  ],
+  "construir": {
+    "que": "Un programa en Python que avisa por servicio y por región, probado con una suba legítima, la tabla de cuatro subas con su evidencia, y un tope que corta a un agente de juguete.",
+    "comprobar": "El verificador prueba tu programa con gastos que no viste, compara tus cuatro subas con los datos y corre tu agente con una tarea que nunca termina. Para saber si tu aviso sirve, dale un gasto en una región nueva: tiene que sonar el primer día. Si se calla, está salteando lo que no conoce."
+  },
+  "objetivos": [
+    "Calcular a mano la mediana de una semana y marcar los días que se salen.",
+    "Completar un programa que avisa por servicio y por región, también cuando el gasto es nuevo.",
+    "Escribir dos explicaciones para cada suba, con el dato que las separa, antes de buscar la causa.",
+    "Decidir si una suba está cerrada o abierta con un renglón, un lugar y una cuenta, y decir qué falta.",
+    "Poner un tope que corta en el programa que gasta, y decir a quién no frena."
+  ],
+  "requiere": [],
+  "minutos": 310,
+  "bibliografia": [
+    {
+      "ref": "finops-anomalias",
+      "grupo": "base",
+      "para_que": "En inglés, «Definition»: qué es un gasto anómalo, por qué mirar las partes y qué hacer con una suba esperada. Se lee en la parte 2 de la práctica."
+    },
+    {
+      "ref": "google-presupuesto",
+      "grupo": "base",
+      "para_que": "En inglés, el aviso del comienzo y «Alert threshold rules»: qué hace un presupuesto de solo avisos y la demora de los gastos. También la parte 2."
+    },
+    {
+      "ref": "attack-recursos",
+      "grupo": "base",
+      "para_que": "En inglés, la descripción: qué formas toma el uso de recursos ajenos. También la parte 2."
+    },
+    {
+      "ref": "aws-anomalias",
+      "grupo": "profundizar",
+      "para_que": "En inglés: cómo describe un proveedor su detector de gastos raros, cuánto puede demorar y cuánta historia pide para un servicio nuevo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Dio lo mismo» (8 min)",
+      "texto": "Caso ficticio. La Red de Bibliotecas Populares Calafate paga por lo que usa en la nube: máquinas, archivos guardados y las consultas de un asistente que contesta con un modelo de IA. Celia Brizuela, que coordina, mira la factura y dice: «Esta semana dio lo mismo que la anterior, así que no pasó nada raro». Nahuel Ortiz, que se ocupa de los sistemas, agrega: «Y además pusimos un presupuesto de 3.000 por mes, así que si algo se dispara, estamos cubiertos». ¿Qué puede salir mal con cada una de las dos frases? Para cada una, escribí qué mirarías. Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Raro, ¿contra qué? (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Se sale o no? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Lo que el total tapa (7 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué parte cambió? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "De un aviso a una causa (10 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Se puede cerrar? (6 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Sesenta días, cuatro subas y un tope (200 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/14-el-costo-como-senal",
+      "verifica": "labs/14-el-costo-como-senal/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "Las notas de la pista de hielo (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate qué siete días entran en la mediana, y quién corta y quién solo avisa."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

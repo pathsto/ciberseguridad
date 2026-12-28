@@ -1,0 +1,32 @@
+{
+  "original": "6f8cae4adbe5",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. Someone got into a wool warehouse's system on 9 June at 22:00. It was noticed on the 12th at 7:30. How long until detection?",
+      "opciones": [
+        "2 d 9 h 30 min",
+        "3 d 9 h 30 min",
+        "2 d 14 h 30 min"
+      ],
+      "explicacion": "2 days, 9 hours and 30 minutes. From the 9th at 22:00 to the 11th at 22:00 there are 2 days; from there to 7:30 on the 12th, 9 and a half hours. The most common slip is subtracting the dates, 12 − 9 = 3, without seeing that the third day wasn't completed. The 14:30 comes from subtracting 7:30 from 22:00."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a sawmill it was noticed on the 20th. The log starts on the 14th, and the outside account is already there that day. How do you write the first wait?",
+      "opciones": [
+        "Six days, because the 14th is the first trace",
+        "It isn't written, because the start is missing",
+        "Six days at least"
+      ],
+      "explicacion": "Six days at least. It is known that it was there by the 14th, and not since when. The first option treats the oldest thing left as if it were the first thing that happened. The second throws away something useful: it wasn't less than six."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An incident at a sheet music publisher has four waits: 40 min, 10 min, 2 h and 3 d. In the last one, with everything off, a computer was reinstalled. In which did the damage keep growing for longest?",
+      "opciones": [
+        "In the 3 d one, from containment to return",
+        "In the 2 h one, from declaration to containment",
+        "In the 40 min one, from start to detection"
+      ],
+      "explicacion": "In the 2-hour one. After containment the damage no longer grows, so the 3 days are another cost: work was stopped. Choosing the longest without looking at what was going on meanwhile leads to rushing the return, when what went wrong was stopping it."
+    }
+  }
+}

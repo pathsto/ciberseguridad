@@ -1,0 +1,14 @@
+entry: With the password of mostrador, from 203.0.113.72, on 2027-11-10T02:19:12Z. Then they used sudo. It is in auth.log.
+first_trace: That login, 2027-11-10T02:19:12Z. There may have been something earlier: root could have deleted logs.
+left_behind: A line in respaldo.sh that adds the key K4WZ to root, with its date set back; that key, twice, in root's authorized_keys; the task sincronizar-horas and its program. In memory, /tmp/.x/enviar.
+agent: p02 and p03 stay, asked for by Lucía; p03 says timeout and was done. p06, p07 and p08 are undone. p12 isn't touched: Lucía already changed it. p10 is compensated with another email to member 46. p11, the list of 22 members, doesn't come back: they are told. n4 comes out of the memory.
+credentials: contrasena-mostrador, ssh-tareas, token-cobros and token-agente. First ssh-tareas and then the tokens. ssh-vieja and contrasena-soporte, which nobody uses, are revoked too.
+altered_record: The Supporter fee, from 6000 to 600. Between 2027-11-10T13:15:00Z, when payment 208 was charged at 6000, and the backup of 2027-11-11T06:00:00Z.
+backup: copia-10. It opens and has 6000. It is from after they got in: it works for the data, not for programs.
+operations: 201 to 207 are already in copia-10. 208, 209 and 212 are loaded. 210 isn't loaded. Doubtful: 211.
+clean_or_reinstall: Reinstall. They had root and nobody compared the system programs.
+to_open: The old password of mostrador doesn't get in, tested from another machine; Lucía gets in and records a test payment, which is deleted; the fees are those on the list plus 204; it is watched until the task on Monday the 15th at 12:00Z has run.
+not_known: Who it was, where they got the password, what went out over the connection, whether email c2 is from the same person, the exact time the fee changed, and whether payment 211 existed.
+corrections: The update had nothing to do with it (entry 8). The assistant did send data (entry 12). The level went from medium up to high (entry 13).
+# Optional
+deleted: There was a list of members in free blocks, whole. Neither its name nor its dates remain.

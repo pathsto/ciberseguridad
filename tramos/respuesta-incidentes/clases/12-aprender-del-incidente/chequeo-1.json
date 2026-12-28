@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un acopio de lana entraron el 9 de junio a las 22:00. Lo notaron el 12 a las 7:30. ¿Cuánto pasó hasta la detección?",
+      "tipo": "opcion",
+      "opciones": [
+        "2 d 9 h 30 min",
+        "3 d 9 h 30 min",
+        "2 d 14 h 30 min"
+      ],
+      "correcta": 0,
+      "explicacion": "2 días, 9 horas y 30 minutos. Del 9 a las 22:00 al 11 a las 22:00 hay 2 días; de ahí a las 7:30 del 12, 9 horas y media. El error más común es restar las fechas, 12 − 9 = 3, sin ver que el tercer día no llegó a completarse. El 14:30 sale de restar 7:30 a 22:00."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un aserradero lo notaron el 20. El registro empieza el 14, y ese día la cuenta ajena ya aparece. ¿Cómo se escribe la primera espera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Seis días, porque el 14 es el primer rastro",
+        "No se escribe, porque falta el comienzo",
+        "Seis días por lo menos"
+      ],
+      "correcta": 2,
+      "explicacion": "Seis días por lo menos. Se sabe que el 14 ya estaba, y no desde cuándo. La primera opción trata lo más viejo que quedó como si fuera lo primero que pasó. La segunda tira un dato que sirve: menos de seis no fueron."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un incidente en una editorial de partituras tiene cuatro esperas: 40 min, 10 min, 2 h y 3 d. En la última, con todo apagado, se reinstaló un equipo. ¿En cuál siguió creciendo el daño por más tiempo?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la de 3 d, del freno a la vuelta",
+        "En la de 2 h, de la declaración al freno",
+        "En la de 40 min, del comienzo a la detección"
+      ],
+      "correcta": 1,
+      "explicacion": "En la de 2 horas. Después del freno el daño ya no crece, así que los 3 días son otro costo: no se pudo trabajar. Elegir la más larga sin mirar qué pasaba mientras tanto lleva a apurar la vuelta, cuando lo que falló fue frenar."
+    }
+  ]
+}

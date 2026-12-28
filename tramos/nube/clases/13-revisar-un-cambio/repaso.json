@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una orquesta tiene un depósito para las fotos de prensa. Su política deja leer a cualquiera todo lo que hay adentro, a propósito, y nada lo tapa. Alguien sube ahí, por error, la planilla de sueldos. ¿Quién la puede leer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nadie de afuera: el permiso se dio para las fotos",
+        "Cualquiera que pida ese archivo",
+        "Solo quien la subió, hasta que la comparta"
+      ],
+      "correcta": 1,
+      "explicacion": "Cualquiera. La política abre todo el depósito, y no sabe para qué se abrió. El error más probable es el primero: leer el motivo como si fuera un límite. Es de la clase 5 de este tramo. Hoy vas a trabajar con excepciones para depósitos públicos, y conviene recordar que abren todo lo que haya adentro."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un programa lee políticas de acceso y dice si un pedido se permite. En la única línea que coincide con el pedido hay una condición que el programa no conoce. ¿Qué tiene que contestar, para no decir más de lo que sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Permitido», porque la línea dice `Allow`",
+        "«No hay permiso», porque la condición no se cumple",
+        "«No lo puedo evaluar», y nombrar la condición"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no lo puede evaluar. No sabe si la condición se cumple, así que las otras dos respuestas inventan un dato. El error más probable es el segundo, que parece prudente: afirma que no se cumple, y nadie lo miró. Es de la clase 2 de este tramo. Hoy esa tercera respuesta vuelve, para valores que todavía no existen."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. La clave que usa un programa de una rotisería estuvo una semana en una carpeta que podían abrir quince personas. Ya la sacaron de ahí. Nadie sabe si alguien la copió. ¿Qué falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cambiarla por otra",
+        "Preguntarles a las quince si la abrieron",
+        "Achicar quién puede abrir la carpeta"
+      ],
+      "correcta": 0,
+      "explicacion": "Cambiarla. Sacarla de la carpeta y limitar quién entra cuidan lo que viene, y no le quitan nada a quien ya la copió. Preguntar sirve para saber qué pasó, y la respuesta no hace segura a la clave. Es de la clase 4 de este tramo, y hoy vas a encontrar una en un lugar donde poca gente mira."
+    }
+  ]
+}

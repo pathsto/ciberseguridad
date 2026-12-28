@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una tornería, alguien se quedó con la cuenta de correo. El equipo tiene un grupo de mensajes, y para entrar desde otro teléfono se pide un código que llega a ese correo. También hay una agenda de papel con los teléfonos. ¿Por dónde se le avisa al equipo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por el grupo: es un programa aparte del correo",
+        "Por correo, sin dar detalles",
+        "Por teléfono, con la agenda de papel"
+      ],
+      "correcta": 2,
+      "explicacion": "Por teléfono. El grupo parece aparte, pero con el código que llega al correo se puede entrar: está en duda también. Un correo sin detalles igual avisa que se dieron cuenta. La agenda de papel no pasa por nada de eso."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Alguien entró a los pedidos de una cestería con la cuenta `mimbre`, que todavía funciona en otro equipo. ¿Qué frase va en el aviso para los clientes?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Entraron con la cuenta `mimbre`, que estamos anulando»",
+        "«Alguien entró a nuestros pedidos sin permiso»",
+        "«Tuvimos un inconveniente técnico con los pedidos»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda dice lo que le importa al cliente y no le sirve a nadie para entrar. La primera es cierta y le cuenta a cualquiera qué cuenta probar, mientras todavía funciona. La tercera esconde el hecho: callar un detalle no es lo mismo que contar otra cosa."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. La dueña de un karting tiene que autorizar, antes de las 15:00, que se cierre la venta de turnos. Recibe este aviso: «Entraron con una cuenta vieja. La anulamos a las 13:10 y estamos revisando los registros. Próximo aviso a las 16:00». ¿Qué le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué tiene que decidir, y antes de qué hora",
+        "Cómo se llama la cuenta y qué registros miran",
+        "Que está todo bajo control"
+      ],
+      "correcta": 0,
+      "explicacion": "Qué se le pide. Con ese texto se entera, espera a las 16:00 y la decisión se pasa de hora. El detalle técnico no le cambia lo que tiene que resolver. «Bajo control» no sale de nada de lo que dice el caso."
+    }
+  ]
+}

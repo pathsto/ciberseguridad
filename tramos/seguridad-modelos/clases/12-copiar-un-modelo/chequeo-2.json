@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En la salina, el modelo dijo «dejar» con 40 de humedad y «tapar» con 43. ¿Qué se sabe después de preguntar también por 41 y 42?",
+      "tipo": "opcion",
+      "opciones": [
+        "Entre qué dos enteros seguidos empieza a decir «tapar»",
+        "La probabilidad que el modelo le da a cada humedad",
+        "Nada nuevo, porque la página muestra solo la categoría"
+      ],
+      "correcta": 0,
+      "explicacion": "Entre qué dos enteros está el umbral. Alcanza con dos consultas más, y a veces con una: si 41 ya da «tapar», 42 no hace falta. La copia sabe cuándo tapar. No sabe la probabilidad de cada valor, que es lo que cree la segunda. La tercera olvida que cada categoría descarta una parte de los valores posibles. Compará con lo que completaste."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un club de trompos mide una copia de su modelo. Coincide en 180 de 200 casos nuevos, el 90 %. El original contesta «gira bien» en 178 de esos 200. ¿Qué se puede decir de la copia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es muy buena: 90 % es una coincidencia alta en 200 casos nuevos",
+        "Que aprendió poco: contestar siempre «gira bien» ya coincide en 178",
+        "Que es idéntica al original en la mayoría de sus números"
+      ],
+      "correcta": 1,
+      "explicacion": "Que aprendió poco. Sin hacer una sola consulta se coincide en 178, y la copia llega a 180. La primera mira el porcentaje sin compararlo con nada. La tercera dice algo que no se midió: coincidir en la categoría no muestra los números de adentro."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Con 60 consultas y solo la categoría, alguien arma una copia que coincide en 291 de 300 casos nuevos, de 94,4 % a 98,4 %. ¿Qué falta para decir que «60 consultas alcanzan» con ese modelo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Más casos nuevos, para que el intervalo sea más angosto",
+        "Comprobar que la copia tenga los mismos pesos que el original",
+        "Armar otras copias, cada una con otras 60 consultas"
+      ],
+      "correcta": 2,
+      "explicacion": "Otras copias con otras preguntas. Esa tanda pudo salir bien por suerte, y el intervalo no lo muestra: habla del sorteo de los 300 casos. Con más casos se conoce mejor esta copia, no las demás. Los pesos no tienen por qué ser iguales: con solo la categoría, la escala se pierde y la copia puede decidir igual."
+    }
+  ]
+}

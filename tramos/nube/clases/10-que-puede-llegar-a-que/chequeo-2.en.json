@@ -1,0 +1,32 @@
+{
+  "original": "746ce4d3d3b5",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In a circus, two inbound rules are about port 22 of `boleteria`, which has a public address and a route to the internet. One, with priority 300, allows from `0.0.0.0/0`. The other, with priority 800, rejects from `192.0.2.44/32`. The rules work like those in the reading. Does someone at `192.0.2.44` get in?",
+      "opciones": [
+        "No: the one that names them is more specific",
+        "No: if two clash, the one that rejects wins",
+        "Yes: the smallest number decides"
+      ],
+      "explicacion": "They get in. 300 is smaller than 800, and the other never gets to decide. The most likely mistake is the second, which is true only when they tie on priority. The first is like the way a route is chosen; it doesn't count with rules."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a recording studio, a rule says: the identity `mezcla` reaches the database. Another person, who can create machines and give them that identity, creates one in another subnet. There are routes between them all, and no other rule is about the database. Going out is allowed. Does the new machine reach the database?",
+      "opciones": [
+        "Yes, and nobody had to touch the rule",
+        "No: its address isn't in the rule",
+        "No, until someone adds it to the rule"
+      ],
+      "explicacion": "It does. The rule names the identity, and the new machine has it. The most likely mistake is the second: looking for an address where there is none. To take care of the database you also have to decide who can give out that identity, and that is written in the access policy."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. You are given the rules of a network at another provider. None is about going out from `taller`. Can `taller` start a connection to the outside?",
+      "opciones": [
+        "Yes: what isn't forbidden is allowed",
+        "You still need to know what that provider does by default",
+        "No: what isn't allowed is rejected"
+      ],
+      "explicacion": "Something is missing. Without a rule the default applies, and that changes with the provider and the configuration. The most likely mistake is the first, because in Google going out is allowed. That is true there, and here nobody told you where you are."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una organización paga por lo que usa en la nube. Esta semana el total dio igual que las anteriores. ¿Qué se puede afirmar con ese dato?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que esta semana se usaron los mismos servicios que siempre",
+        "Que nadie de afuera estuvo usando la cuenta",
+        "Que la suma dio igual, aunque cambien sus partes"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo que la suma dio igual. Si algo nuevo cuesta 10 y ese día otra cosa bajó 10, el total no se mueve. Para saber qué se usó hay que mirar por servicio, por región y por etiqueta. Y quién usó la cuenta no sale de ningún gasto: sale del registro de auditoría."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Un programa avisa si un gasto pasa a la mediana de siete días por más de 6. Con un grupo que no tiene renglones anteriores, no compara y sigue. En una editorial aparece un gasto de 30 en una región nueva. ¿Qué hace el programa, y qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se calla. Conviene contar 0 en los días sin renglón",
+        "Avisa, porque 30 es mucho más que 6",
+        "Se calla. Conviene esperar siete días para tener con qué comparar"
+      ],
+      "correcta": 0,
+      "explicacion": "Se calla, y conviene contar 0: la mediana da 0 y 30 avisa el primer día. El tercero parece prudente y es lo peor: a los siete días la mediana ya es 30, y no avisa nunca."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una sala de ensayo, `modelo` tiene una mediana de 20 y hoy gastó 30. `correo` tiene una de 40 y hoy gastó 31. No hay más servicios, y el total tiene una mediana de 60. El margen es 6. ¿Qué avisa?",
+      "tipo": "opcion",
+      "opciones": [
+        "El total y `modelo`",
+        "Solo `modelo`",
+        "`modelo` y `correo`"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo `modelo`, que pasa a su mediana por 10. El total da 61, uno más que 60. `correo` se movió 9, para abajo, y la regla avisa las subas. Esa baja es la que tapó la suba en el total. Una baja que nadie esperaba también se puede mirar, con otra regla."
+    }
+  ]
+}

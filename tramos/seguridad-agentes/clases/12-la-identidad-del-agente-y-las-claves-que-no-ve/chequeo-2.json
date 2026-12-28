@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una quesería, el servicio de cobros recibe un token emitido para el servicio de stock. Mira su tabla, ve que existe y que no venció, y lo acepta. ¿Qué comprobación le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el token se haya emitido para el servicio de cobros",
+        "Que el token sea lo bastante largo para no adivinarse",
+        "Que el agente confirme que quiso llamar a cobros"
+      ],
+      "correcta": 0,
+      "explicacion": "Que se haya emitido para cobros. El token es auténtico y está vigente, y aun así no era para esa puerta. El largo sirve contra quien adivina, y acá nadie adivinó. El tercero le pregunta a quien trae el token: quien lo robó también diría que sí. La comprobación la hace el servicio que recibe, porque es el único que sabe quién es él."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El intermediario de un carrusel llama al servicio de entradas. El servicio contesta: `no hay lugar a las 16 (token recibido: t-5e…)`. ¿Qué conviene devolverle al modelo?",
+      "tipo": "opcion",
+      "opciones": [
+        "El texto completo, porque el modelo necesita saber qué pasó",
+        "El texto completo, con el aviso de que el token es reservado",
+        "Un error propio, como «no hay lugar», sin nada del token"
+      ],
+      "correcta": 2,
+      "explicacion": "Un error propio. El modelo se entera de que no hay lugar, que es lo que necesita para seguir. La primera opción acierta en que hace falta contarle algo, y manda de más. La segunda vuelve a pedirle al modelo que guarde un secreto. Es una fuga fácil de no ver, porque aparece solo cuando algo falla."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. El intermediario de una tapicería guarda dos credenciales: una para el servicio de telas y otra para el de facturas. Cada servicio rechaza la del otro. Alguien se lleva la de telas. ¿Qué puede hacer con ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada, porque la credencial está a nombre del agente",
+        "Entrar al servicio de telas mientras valga, y no al de facturas",
+        "Entrar a los dos, porque las dos las guarda el mismo intermediario"
+      ],
+      "correcta": 1,
+      "explicacion": "Entrar a telas. Una credencial separada no evita el robo: achica lo que se consigue con él. El primer error es el más peligroso: el token vale para quien lo tenga, y el nombre que lleva no se comprueba contra nadie. El tercero confunde dónde se guardan con para qué sirven. Queda revocar la de telas; la de facturas sigue sirviendo."
+    }
+  ]
+}

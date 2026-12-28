@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Una colchonería tiene dos revisores y escala si alcanza con uno. Para tener menos trabajo de más, pasa a escalar solo si lo piden los dos. ¿Qué problemas se van a escapar ahora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los que cierren los dos, igual que antes",
+        "Los que cierre cualquiera de los dos",
+        "Ninguno más: solo bajan las escaladas de más"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Si hacen falta los dos, un solo «cerrar» alcanza para que el problema pase. El error más probable es el primero, que vale cuando alcanza con uno. Bajar las escaladas de más de esta forma se paga con más problemas que pasan, salvo que los dos dejen pasar justo los mismos."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En una curtiembre, un revisor deja pasar 12 problemas. Prueban dos para sumarle, y alcanza con que escale uno. **A** deja pasar 14 sola, y 2 están entre esos 12. **B** deja pasar 6 sola, y los 6 están entre esos 12. Las dos agregan lo mismo de más. ¿Cuál conviene sumar?",
+      "tipo": "opcion",
+      "opciones": [
+        "A, porque juntos dejan pasar 2",
+        "B, porque sola deja pasar menos de la mitad que A",
+        "Da lo mismo, porque las dos agregan lo mismo de más"
+      ],
+      "correcta": 0,
+      "explicacion": "A: con ella pasan 2; con B, 6. El error más probable es el segundo, que mira cuánto vale cada una sola. Para **sumar**, importa lo que encuentra de lo que al primero se le escapa: A encuentra 10 de 12 y B, 6 de 12. Si la pregunta fuera por cuál **reemplazar** al primero, la cuenta sería otra."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una estación de esquí descubre que el resumen que leen sus dos revisores no traía un dato. Lo agrega, y los problemas que se les escapan a los dos bajan de 10 a 2. ¿Qué hacen de ahí en más?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los cuentan como dos defensas separadas, porque la causa ya está arreglada",
+        "Sacan al segundo revisor, porque el problema era el resumen",
+        "Vuelven a contar cada tanto, con casos investigados"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. El arreglo sirvió para ese dato, y los dos siguen leyendo el mismo resumen: el día que falte otro, vuelven a fallar juntos. El error más probable es el primero. El segundo no se puede decidir con ese número: falta contar cuántos dejaría pasar el primero solo, ahora que tiene el dato."
+    }
+  ]
+}

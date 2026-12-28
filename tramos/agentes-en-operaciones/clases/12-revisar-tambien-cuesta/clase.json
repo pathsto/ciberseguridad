@@ -1,0 +1,135 @@
+{
+  "id": "agentes-en-operaciones/12",
+  "titulo": "Revisar también cuesta: cuántas alertas entran en un turno",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Dividir, multiplicar y leer una tabla. Las cuentas se explican con un caso resuelto.",
+    "Ordenar una cola de alertas con un criterio escrito, como en la clase 10 de Detección y operaciones de seguridad. La clase lo recuerda.",
+    "Completar una función corta de Python con `for`, `if` y listas. Hay una vía sin correr nada.",
+    "No hace falta haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué un agente puede ahorrar tiempo en cada alerta y dejar igual una cola que crece.",
+    "Por qué revisar más rápido puede mejorar los números y empeorar el control.",
+    "Por qué lo que no entra en un turno tiene que quedar a la vista, y en un orden que no dependa de lo que escribe quien ataca."
+  ],
+  "construir": {
+    "que": "Tres cuentas y una regla en Python: cuánto lleva cada alerta con un agente, hasta cuánto puede llevar revisarla, qué días no cierran y en qué orden se atiende un día de pico. Con ellas, la tabla de un turno, sus dos límites y la regla escrita para el día en que no entra todo.",
+    "comprobar": "Corré `python3 revisar.py`: prueba tus cuentas con números que no son los del caso, y que tu regla sea fija. Después corré `python3 correr.py`: con el agente tienen que entrar 150 alertas y las 120 de un día común tienen que llevar 384 minutos. Si en `no_cierran` no sumás las cerradas sin mirar, `revisar.py` tiene que marcar una falla."
+  },
+  "objetivos": [
+    "Calcular cuánto lleva cada alerta con un agente, contando la revisión y lo que se rehace, y cuántas entran en un turno.",
+    "Encontrar los dos límites: cuánto puede llevar revisar y cuántas alertas pueden llegar.",
+    "Comprobar cada día que las alertas que esperaban y las que entraron sean las atendidas, las cerradas sin mirar y las que quedan.",
+    "Comparar tres salidas para un día de pico y escribir una regla de orden que no dependa de lo que escribe quien manda la alerta.",
+    "Elegir un tope de gasto y decidir qué se ve cuando se alcanza."
+  ],
+  "requiere": [
+    "deteccion/10"
+  ],
+  "minutos": 289,
+  "bibliografia": [
+    {
+      "ref": "alert-bench",
+      "grupo": "base",
+      "para_que": "En inglés, el §5.2. Es la primera lectura de la práctica: gastar más tokens no vino con mejores decisiones, y los autores dicen por qué eso no prueba una causa."
+    },
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés, la introducción y «Do's and Don'ts». Es la segunda lectura: pide topes de tokens, costo, reintentos y cadenas de herramientas."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "¿Le sobra tiempo? (7 min)",
+      "texto": "Caso ficticio. En un complejo de aguas termales, una persona atiende las alertas de seguridad. Tiene ocho horas y llegan 120. A mano no llega. Desde este mes, un agente, un programa donde un modelo de lenguaje elige los pasos, le deja de noche una propuesta para cada una: ella la revisa, y si está mal la rehace. El informe dice: «Cada alerta lleva la mitad de tiempo». ¿Alcanza ese dato para decir que le sobra tiempo? ¿Qué más querrías saber? Un día llegan 300 y faltan veinte minutos para que termine el turno: ¿qué hacés con las que quedan, y qué le decís a quien sigue? Contestá sin buscar nada. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Qué lleva cada alerta con un agente (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Cuánto lleva cada una? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Dos límites y una cuenta que cierra (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Hasta dónde aguanta? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "El día en que llegan demasiadas (9 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué se hace con lo que no entra? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "¿Cuántas entran en un turno? (180 min)",
+      "archivo": "practica.md",
+      "lab": "labs/12-revisar-tambien-cuesta",
+      "verifica": "labs/12-revisar-tambien-cuesta/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe para la gerencia (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada frase, preguntá sobre qué habla el dato: ¿una alerta o un turno entero? ¿Lo que se vio o lo que se probó?"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

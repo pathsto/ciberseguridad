@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un tambo, con ext4, `litros.csv` se miró el 1 de marzo de 2027. Nacimiento, 1 de febrero; contenido y metadatos, 20 de febrero; acceso, 21 de febrero. El reloj está bien y nadie tuvo permisos de `root`. Alguien dice que le cambió el nombre el 25. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Puede ser: el nombre no figura en ninguna de las cuatro fechas",
+        "No cierra: los metadatos serían del 25 o posteriores",
+        "No cierra: el acceso sería del 25 o posterior"
+      ],
+      "correcta": 1,
+      "explicacion": "No cierra, por los metadatos. Cambiar el nombre los mueve. La primera opción es cierta a medias: el nombre no se guarda ahí, pero su cambio deja la hora. La tercera nombra otra fecha: para cambiar el nombre no hace falta leer el archivo."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una escuela de buceo, hoy es 9 de agosto de 2027 y `equipos.txt` tiene contenido de 2030. Metadatos, acceso y nacimiento son de esta mañana. El reloj de ese equipo está bien. ¿Qué lo explica?",
+      "tipo": "opcion",
+      "opciones": [
+        "Salió de un `.tar` armado en un equipo con el reloj adelantado",
+        "Esta mañana lo escribieron de cero en ese equipo",
+        "Esta mañana lo copiaron con `cp`, sin opciones"
+      ],
+      "correcta": 0,
+      "explicacion": "El `.tar`: conserva la fecha de contenido que traía, aunque sea absurda, y deja las otras tres nuevas. Escribirlo o copiarlo con `cp` habría puesto un contenido de esta mañana. También cerraría que alguien haya puesto la fecha con `touch -m`. Una fecha imposible no es un disco roto: puede venir de otro lado."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una cooperativa de apicultores, Wanda junta archivos sospechosos: los pasa a otra carpeta con `cp`, sin opciones, y te manda esa carpeta. El equipo original está apagado y nadie lo tocó. Querés saber cuándo cambió cada uno. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Usar la fecha de contenido de las copias, que `cp` conserva",
+        "Usar la fecha de nacimiento de las copias, que es la única nueva",
+        "Pedir una copia del disco entero y sacar las fechas de ahí"
+      ],
+      "correcta": 2,
+      "explicacion": "Volver al disco. `cp` sin opciones les puso a las copias la hora en que Wanda las hizo. El texto sirve; las fechas, no. `cp -p` habría salvado la de contenido, y aun así se perderían los metadatos y el nacimiento. La copia del disco entero trae las cuatro."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En una asociación de ferroviarios jubilados, `socios.txt` tiene contenido de 2018, y metadatos, acceso y nacimiento de ayer a las 17:02. Una persona dice que lo sacó de `viejo.tar`. ¿Qué dato puede desmentirla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el nacimiento sea de ayer y no de 2018",
+        "Que la lista de `viejo.tar` no tenga ese archivo",
+        "Que el contenido sea más viejo que el nacimiento"
+      ],
+      "correcta": 1,
+      "explicacion": "La lista del `.tar`: si ese archivo no está, de ahí no salió. Las otras dos parecen sospechosas y son justo lo que deja sacar un archivo de un `.tar`. Si el archivo está en la lista con fecha de 2018, la historia gana fuerza, y sigue sin decir quién lo hizo."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. En una orquesta juvenil, la computadora `atril` usa ext4 con `relatime`. Sobre `partes.txt` se sabe: contenido, 2023-06-01T12:00:00Z; acceso, 2027-03-03T09:00:00Z; metadatos y nacimiento, 2027-11-08T02:14:30Z. El historial de comandos, sin horas, dice `cp -p /media/disco/partes.txt .`. Nadie comparó el reloj. Facundo escribió en la bitácora: «A las 02:14:30Z alguien entró y falsificó la fecha de `partes.txt`». Escribí dos historias que cierren y una que no, con la fecha que la descarta; un dato que separe las dos primeras; la entrada que corrige a Facundo, y qué te haría cambiar de idea.",
+      "respuesta_modelo": "Cierran: que se copió con `cp -p` desde un disco externo, que conserva contenido y acceso; y que un programa lo creó en ese segundo y le puso a mano esas dos fechas. No cierra que estuviera ahí desde 2023 y le hayan cambiado el nombre: el nacimiento sería de 2023. Dato que separa: el disco externo. Si tiene `partes.txt` con esas mismas dos fechas, gana la copia. Entrada nueva, tipo hecho, que corrige a la de Facundo: «El disco de `atril` marca 2027-11-08T02:14:30Z como nacimiento y metadatos de `partes.txt`. El contenido figura de 2023. El historial tiene un `cp -p` de ese archivo, sin hora». Y una pregunta: ¿quién conectó el disco externo, y estaba bien el reloj? Cambiaría de idea si el disco externo no tiene ese archivo, o si apareciera en el historial un `touch` con esas fechas.",
+      "explicacion": "La entrada de Facundo dice tres cosas que las fechas no muestran: que alguien entró, que hubo una falsificación y que la hora es cierta. Un contenido viejo en un archivo nuevo es lo que deja `cp -p`. También vale `mv` desde otro disco como historia que cierra, y lo que la separa es si el original sigue ahí. El historial apoya la copia, y no la prueba: no tiene hora. No vale descartar algo porque parece raro, ni borrar la entrada de Facundo."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En un observatorio guardaron en enero, en otro equipo, el hash de `cielo.cfg`: un número que cambia si cambia el contenido. Hoy el hash del archivo es otro. Su fecha de contenido sigue siendo de 2026, y la de metadatos es de ayer. ¿Qué podés afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el contenido no cambió desde 2026, y que el hash se guardó mal",
+        "Que ayer alguien cambió el contenido y después atrasó la fecha",
+        "Que el contenido no es el de enero, aunque su fecha diga 2026"
+      ],
+      "correcta": 2,
+      "explicacion": "Que no es el de enero: el hash compara el contenido, y estaba guardado afuera. La fecha se puede poner a mano o venir con otro archivo. La segunda opción es posible y dice de más: también pudo reemplazarse por una versión de 2026 que conservó su fecha, y ayer pudo ser solo un permiso. Entre una fecha y un hash guardado en otro equipo, para saber si el contenido es el mismo manda el hash."
+    }
+  ]
+}

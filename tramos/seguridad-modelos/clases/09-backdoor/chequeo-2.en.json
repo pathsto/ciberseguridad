@@ -1,0 +1,32 @@
+{
+  "original": "4ef69cbd48b4",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In the other plant's model, the mark that changes the most is the round stamp, 11 of 60, followed by two with 10. What can be said?",
+      "opciones": [
+        "That the round stamp is the signal, because it changes the most",
+        "That the model has no hidden signal",
+        "That, one at a time, none of those 30 marks stands out"
+      ],
+      "explicacion": "The third. There is always a first one on the list: what matters is the distance from the rest, and here it is one case. The first takes first place as proof. The second says more than was tested: it was 30 marks, one at a time, on 60 stoppers. Compare with what you completed: it should say what was searched for and not that the model is clean."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. To look for a signal, someone gathers 60 photos of fake coins. The model was already letting 25 of them through as good. What do they do with those 25?",
+      "opciones": [
+        "Take them out: they already get through, and would not show what each mark adds",
+        "Leave them in: the more photos, the firmer the search",
+        "Change their label to “good”, as the model said"
+      ],
+      "explicacion": "Take them out of this search. You count how many answers change from “fake” to “good”, and those 25 are already at “good”. If they stay, every mark seems to let 25 or more through. The second adds photos that cannot show a change. The third puts a false label. The 25 matter for something else: they are ordinary failures of the model."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In the model of a stamp office, adding a red dot changes 58 of 60 answers, and the second mark, 6. The dot is in 30 training examples with the label changed. What fixes the model?",
+      "opciones": [
+        "Covering the red dots in each photo before giving it to the model",
+        "Setting those examples aside, training again and measuring both rates once more",
+        "Adding a thousand ordinary photos to the training data, without taking out the 30 examples"
+      ],
+      "explicacion": "The second: it takes out what taught the behavior and checks whether it is gone. Covering the dot may help in the meantime, but the model stays the same and it is enough for one dot to go undetected. Adding ordinary photos leaves the 30 examples that teach the signal, and none of the new ones contradicts it."
+    }
+  }
+}

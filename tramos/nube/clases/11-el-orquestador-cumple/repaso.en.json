@@ -1,0 +1,32 @@
+{
+  "original": "efc5c16c9d8f",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At some hot springs, a container was launched with Docker like this: `User` is `10001:10001`, `CapDrop` has `ALL`, `SecurityOpt` has `no-new-privileges` and `seccomp=unconfined`, and there is a memory cap. Which limit did it lose?",
+      "opciones": [
+        "The account, because nobody chose another one",
+        "The capabilities, because it says `ALL`",
+        "The system call filter"
+      ],
+      "explicacion": "The filter: `seccomp=unconfined` turns it off. The most likely mistake is the second one, reading `ALL` without looking at the field: `CapDrop` takes away, so it took them all away. The account is 10001, which isn't root. It is from class 6 of this stage, and today those same limits come back under other names."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. At some hot springs that use AWS, `role/turnos` has a line that allows it to read `termas-ejemplo-fichas/*` and another that forbids it to read `termas-ejemplo-fichas/medicas/*`. A third one is added, which allows it to read everything. Can it read a medical record?",
+      "opciones": [
+        "Yes, because now two lines allow it",
+        "No, because the one that forbids matches and wins",
+        "Yes, because the last line is the one that counts"
+      ],
+      "explicacion": "No. In those policies, a line that forbids and matches always wins, whatever the order and however many lines allow. It is from class 2 of this stage. Keep it at hand: today you'll read permissions from another system, and it is worth asking whether the rule is the same there."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. The program «cierre» (closing) of some hot springs has permission to read and to save. In the last 30 days it only read. Its written task says: “It reads the bookings every night and saves the balance every December”. It is March. What do you do with the permission to save?",
+      "opciones": [
+        "Leave it, limited to the place where the balance goes",
+        "Remove it, because it hasn't been used for 30 days",
+        "Change it for full permission, so that it doesn't fail in December"
+      ],
+      "explicacion": "Leave it, limited. The task asks for it, and 30 days of log don't reach back to December. The most likely mistake is the second one: taking what was used for what is needed. It is from class 3 of this stage. Today you'll also trim an access without stopping the work, and the change will be somewhere else."
+    }
+  }
+}

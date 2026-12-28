@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. La quesería cambió el filtro. Del cambio elegido pasan 0 de 150; del suave, hecho para el filtro anterior, pasan 4 y 2 engañan. Nadie armó un cambio conociendo el nuevo. Los productores suben el archivo que quieren, y hoy una persona mira el queso antes de pagar. ¿Qué hacen?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pagan sin mirar: casi ningún cambio pasa el filtro nuevo",
+        "Siguen mirando antes de pagar: falta probar con quien lo conoce",
+        "Sacan el filtro: dejó pasar 4, y 2 engañaron al modelo"
+      ],
+      "correcta": 1,
+      "explicacion": "Siguen mirando. Los dos cambios se armaron sin conocer el filtro nuevo, así que no dicen cómo le va con quien lo conoce. Y quien ataca controla el archivo entero. La primera repite el error del filtro anterior, que también frenaba casi todo hasta que alguien lo tuvo en cuenta. La tercera pide que no pase ninguno: el filtro frena algo, y con una persona mirando no hace falta que sea perfecto."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Una zapatería lee: «Quien hizo el cambio conocía los pesos». Contesta: «Los nuestros no están publicados, así que nadie nos puede hacer eso». ¿Qué le falta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: sin los pesos no hay forma de elegir",
+        "Que sin los pesos el resultado va a ser el mismo",
+        "Que también se puede elegir sin ver los pesos"
+      ],
+      "correcta": 2,
+      "explicacion": "Que se puede elegir de otra manera: con otro modelo parecido o mirando qué contesta. Son los ataques de caja negra. No tenerlos suele hacerlo más difícil, y por eso la segunda promete de más: nadie midió ese caso. Lo honesto es escribir «probado con los pesos a la vista; sin ellos, no se probó»."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un club de globos midió su filtro con 100 fotos por cambio. Del cambio que no lo tenía en cuenta pasaron 10 y engañaron 7. Del que hizo alguien que sabe qué mira pasaron 85 y engañaron 50. ¿Qué escribe sobre quien conoce el filtro?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Pasaron 10 de 100, y 7 engañaron al modelo»",
+        "«Pasaron 85 de 100, y 50 engañaron al modelo»",
+        "«Pasaron 95 de 200, y 57 engañaron al modelo»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Es la única que habla de alguien que conocía el filtro. La primera contesta otra pregunta. La tercera junta los dos cambios: ese número depende de cuántas fotos se hicieron de cada uno y no describe a nadie. Las dos cifras hacen falta: 35 pasaron el filtro y el modelo igual acertó."
+    }
+  ]
+}

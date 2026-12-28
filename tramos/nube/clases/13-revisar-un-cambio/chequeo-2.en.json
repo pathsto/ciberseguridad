@@ -1,0 +1,32 @@
+{
+  "original": "36d24f7276c5",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. With the four decisions in the reading, a blacksmith's sends a plan with a single change: creating a bucket. `publico` is `false`, the name is in `after`, and `after_unknown` says `{ \"id\": true }`. What does the program answer?",
+      "opciones": [
+        "It passes",
+        "It can't be known yet",
+        "It stops, because it has no exception"
+      ],
+      "explicacion": "It passes. What is missing is the `id`, and no decision depends on it. The most likely mistake is the second one: seeing something in `after_unknown` and stopping there. Almost every new resource brings an unknown `id`. The exception is only needed if the bucket is public."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A pottery workshop wants its program “hornos” (kilns) to read two buckets: `taller-ejemplo-piezas` and `taller-ejemplo-precios`. Which of these policies meets D3 and lets it do its job?",
+      "opciones": [
+        "`leer` on `taller-ejemplo-*/*`",
+        "`leer` on `taller-ejemplo-piezas/*` and `taller-ejemplo-precios/*`",
+        "`leer*` on `taller-ejemplo-piezas/*` and `taller-ejemplo-precios/*`"
+      ],
+      "explicacion": "The second: it names the two buckets and the action, and leaves the `*` inside each one. The most likely mistake is the first, which is shorter and today may come to the same thing: the `*` is in the name, and it is going to reach every new bucket that starts that way. The third has it in the action."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A rule answers “it can't be known yet” about the source for a port 22. How does the person looking at it go on?",
+      "opciones": [
+        "They apply the plan and look at which source it ended up with",
+        "They ask whoever made it whether the source is safe",
+        "They look in the files for where that source is going to come from"
+      ],
+      "explicacion": "In the files. If they say it comes from a single address, D2 is met with any number. Applying to find out leaves the port open before deciding. Asking can help, and the answer is another summary: what counts is what is written."
+    }
+  }
+}

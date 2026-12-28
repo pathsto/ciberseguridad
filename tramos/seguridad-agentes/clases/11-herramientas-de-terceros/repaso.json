@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El agente de una hilandería le pide precios a una empresa de fletes. El programa fija la dirección de esa empresa, y el modelo escribe el texto de la consulta. El modelo ve también las fichas de los clientes. ¿Puede salir un dato reservado por ahí?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: el modelo puede escribirlo en el texto de la consulta",
+        "No: el destino lo fija el programa y nadie lo cambia",
+        "No: la empresa de fletes no le dio ninguna orden al agente"
+      ],
+      "correcta": 0,
+      "explicacion": "Sí, en el texto. Fijar el destino decide quién recibe, no qué recibe. El dato llegaría a la empresa de fletes, que no tenía que verlo. El segundo error cierra una mitad y da la otra por cerrada. El tercero supone que la orden solo puede venir de ahí: pudo venir en un correo. Es la idea de la clase 4 de este tramo. Hoy quien recibe es una herramienta de otra empresa."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Los visitantes de un acuario escriben preguntas en un formulario. El programa las guarda en su propia base, y el agente las lee de ahí. Al anotar qué textos ajenos lee el agente, ¿qué se hace con esas preguntas?",
+      "tipo": "opcion",
+      "opciones": [
+        "No se anotan, porque el agente las lee de la base propia",
+        "Se anotan solo si alguna trae una orden",
+        "Se anotan, porque las escribieron los visitantes"
+      ],
+      "correcta": 2,
+      "explicacion": "Se anotan. La base es propia y el texto, ajeno: cuenta quién lo escribió, no de dónde lo toma el programa. El primer error confunde la puerta con el autor. El segundo espera a que pase algo para mirar, cuando la lista sirve para saber quién podría escribir una orden. Es la idea de la clase 1 de este tramo."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una quesería guardó el hash SHA-256 de una planilla el día que la cerró. Hoy vuelve a calcularlo, con el mismo programa, y da otro. ¿Qué se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que alguien la alteró para engañar a la quesería",
+        "Que el contenido de hoy no es el del cierre",
+        "Que la planilla de hoy tiene un dato falso"
+      ],
+      "correcta": 1,
+      "explicacion": "Que el contenido no es el mismo. El hash compara dos contenidos. No dice quién hizo el cambio, para qué ni si los datos de ahora están bien: pudo ser una corrección. Los otros dos errores le agregan una historia. Es la idea de la clase 2 de Introducción a la seguridad."
+    }
+  ]
+}

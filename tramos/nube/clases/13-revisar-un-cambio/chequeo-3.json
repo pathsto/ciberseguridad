@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. La nube de una quesería está escrita en archivos, y un programa la deja como dicen los archivos. Una noche, alguien arregla un valor desde el panel y no toca los archivos. ¿Qué va a pasar con ese arreglo la próxima vez que se prepare y se aplique un cambio cualquiera?",
+      "tipo": "opcion",
+      "opciones": [
+        "Queda: el programa respeta lo último que se cambió",
+        "Se deshace: el programa vuelve a lo que dicen los archivos",
+        "Queda, y el programa lo copia a los archivos"
+      ],
+      "correcta": 1,
+      "explicacion": "Se deshace, salvo que alguien lo note en el plan. Lo que mandan son los archivos, y no lo más nuevo. El error más probable es el primero. El tercero sería cómodo, y no pasa solo: escribirlo en los archivos le toca a una persona. Por eso un buen arreglo de urgencia se pasa a los archivos ese mismo día."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un molino, la contraseña inicial de la base está marcada como sensible. El plan en pantalla no la muestra. ¿Dónde puede leerla todavía alguien sin entrar a la base?",
+      "tipo": "opcion",
+      "opciones": [
+        "En ningún lado: la marca la saca de todos los archivos",
+        "Solo en el panel del proveedor",
+        "En el estado, si puede abrir ese archivo"
+      ],
+      "correcta": 2,
+      "explicacion": "En el estado. La marca hace que no se muestre, y el valor sigue guardado para poder comparar. El error más probable es el primero: tomar «no se ve» por «no está». También puede estar en un plan guardado, y en cada copia de esos archivos."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En un telar, los archivos y el estado dicen que el puerto 3389 acepta una sola dirección. Lo que hay es `0.0.0.0/0`, desde anoche, y nadie lo pidió. La decisión es la D2 de la lectura. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo deshago hoy, y aparte miro quién entró",
+        "Lo escribo en los archivos, para que los tres coincidan",
+        "Actualizo el estado con `-refresh-only`, y queda resuelto"
+      ],
+      "correcta": 0,
+      "explicacion": "Se deshace hoy: rompe una decisión y está abierto ahora. Mirar quién entró es otra pregunta, y cerrar no la contesta. Escribirlo hace coincidir los tres y deja escrito el error. El tercero solo pone al día el cuaderno: el puerto sigue abierto."
+    }
+  ]
+}

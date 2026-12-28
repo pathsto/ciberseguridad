@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En un aserradero, el registro de ingresos dice `2027-06-01T22:10:00-03:00`, entra `corte`. Un archivo sospechoso nació a las `2027-06-02T01:05:00Z`. ¿Qué fue primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El ingreso, por casi tres horas",
+        "El ingreso: es del día anterior",
+        "El archivo, por cinco minutos"
+      ],
+      "correcta": 2,
+      "explicacion": "El archivo. El ingreso está tres horas detrás de UTC: en UTC son las 01:10:00 del 2 de junio. Las dos primeras opciones comparan las horas o los días sin convertir. Hoy vas a comparar muchas fechas, y todas tienen que estar en el mismo huso. Esto cambia la historia: ese ingreso no pudo crear el archivo, si los dos relojes estaban bien."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la bitácora de un incidente, la entrada 6 dice que un equipo se apagó a las 9:00. A las 11:00, un registro muestra que fue a las 9:40. ¿Qué se hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se agrega una entrada con el dato nuevo, que dice que corrige la 6",
+        "Se cambia la hora de la 6, para que nadie trabaje con un dato equivocado",
+        "Se borra la 6 y se escribe de nuevo en su lugar"
+      ],
+      "correcta": 0,
+      "explicacion": "Se agrega otra. La 6 queda, porque entre las 9:00 y las 11:00 alguien pudo decidir algo con esa hora. Cambiarla parece más prolijo, y esconde por qué se decidió así. Hoy vas a corregir una entrada que dice más de lo que muestra una fecha."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. La copia de anoche de la base de una bicicletería abre y da `ok` en `integrity_check`, el control que mira cómo está armada. ¿Qué falta antes de restaurarla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: es la más nueva y está bien",
+        "Comparar sus datos con algo de afuera",
+        "Correr el control en otra computadora"
+      ],
+      "correcta": 1,
+      "explicacion": "Comparar sus datos. Un precio cambiado está tan bien formado como el correcto. Correr el control en otro lado contesta la misma pregunta otra vez. Hoy aparece la misma idea con las fechas: que algo sea coherente por dentro no dice que sea cierto."
+    }
+  ]
+}

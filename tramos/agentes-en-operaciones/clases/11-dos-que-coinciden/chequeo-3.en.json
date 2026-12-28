@@ -1,0 +1,32 @@
+{
+  "original": "002838c3e345",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A mattress shop has two reviewers and escalates if one is enough. To have less needless work, it switches to escalating only if both ask for it. Which problems will get through now?",
+      "opciones": [
+        "The ones both close, same as before",
+        "The ones either of the two closes",
+        "No more than before: only the needless escalations go down"
+      ],
+      "explicacion": "The second. If both are needed, a single “close” is enough for the problem to get through. The most likely mistake is the first, which holds when one is enough. Lowering needless escalations this way is paid for with more problems getting through, unless both let exactly the same ones through."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At a tannery, a reviewer lets 12 problems through. They try two to add to it, and one escalating is enough. **A** lets 14 through alone, and 2 are among those 12. **B** lets 6 through alone, and all 6 are among those 12. Both add the same needless work. Which one is worth adding?",
+      "opciones": [
+        "A, because together they let 2 through",
+        "B, because alone it lets through less than half of what A does",
+        "It makes no difference, because both add the same needless work"
+      ],
+      "explicacion": "A: with it 2 get through; with B, 6. The most likely mistake is the second, which looks at what each is worth alone. For **adding**, what matters is what it finds among the ones that get past the first: A finds 10 of 12 and B, 6 of 12. If the question were which one to **replace** the first with, the calculation would be different."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A ski resort finds out that the summary its two reviewers read was missing an item. It adds it, and the problems that get past both fall from 10 to 2. What do they do from then on?",
+      "opciones": [
+        "Count them as two separate defenses, because the cause is already fixed",
+        "Remove the second reviewer, because the problem was the summary",
+        "Count again every so often, with investigated cases"
+      ],
+      "explicacion": "The third. The fix worked for that item, and both still read the same summary: the day another one is missing, they’ll fail together again. The most likely mistake is the first. The second can’t be decided with that number: you’d still have to count how many the first would let through alone, now that it has the item."
+    }
+  }
+}

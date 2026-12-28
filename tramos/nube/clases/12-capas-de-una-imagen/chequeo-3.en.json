@@ -1,0 +1,32 @@
+{
+  "original": "57ef87113e55",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A Dockerfile from a haulage cooperative uses the key in a single step: `RUN --mount=type=secret,id=mapas cp /run/secrets/mapas /app/mapas.conf`. No other step touches that file. Is the key left in the image?",
+      "opciones": [
+        "No: it was mounted only during that step",
+        "Yes: in the layer that step closes",
+        "Yes: in the history, because the command names it"
+      ],
+      "explicacion": "Yes, in the layer. The mounted file disappears, and the copy in `/app/mapas.conf` is a new file like any other. The most likely mistake is the first: trusting the mount without looking at what the command does. The history keeps the command, with the file's path, and not what it said."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. At a dance school, a Dockerfile says `ENV CLAVE_PAGOS=…` with the key written in, and at the end `RUN unset CLAVE_PAGOS`, which deletes it in that shell. They search for the key in the files of all the layers and it isn't there. Where do they look now?",
+      "opciones": [
+        "Nowhere: all the layers have already been searched",
+        "In a running container, to see whether the `unset` worked",
+        "In the image's config"
+      ],
+      "explicacion": "In the config. `ENV` writes the value there, and no later `RUN` changes it: `unset` holds while that step lasts. The most likely mistake is the first, because “all the layers” sounds like the whole image. Looking at the running container may show the variable, but if it weren't seen there that still wouldn't be enough to say it isn't in the image."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Two weeks ago, a soda factory published an image with a key in layer 3. It has already built another one without the key and moved the tag. The key still works. What is missing?",
+      "opciones": [
+        "Nothing: whoever asks for the tag gets the new one",
+        "Revoking the key and creating another",
+        "Pinning the new image by its digest"
+      ],
+      "explicacion": "Revoking the key. Whoever downloaded the previous image keeps it, and the key still works. The most likely mistake is the first: it fixes what is downloaded from now on. Pinning the digest is useful for knowing what runs, and doesn't change what is already out."
+    }
+  }
+}

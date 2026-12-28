@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una fábrica de paraguas va a aprobar una herramienta de otra empresa. Alguien leyó la descripción principal, y habla solo de lo que hace la herramienta. ¿Qué falta leer, antes de aprobarla, para saber si su definición trae una orden escondida?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada más, porque el modelo elige la herramienta por la descripción",
+        "El resto de la definición, con el texto de cada parámetro",
+        "La respuesta que da la herramienta en una prueba"
+      ],
+      "correcta": 1,
+      "explicacion": "El resto de la definición. El modelo recibe también los parámetros, y una orden puede estar ahí. El primer error toma la parte más visible por el todo. El tercero mira otra cosa: probarla sirve, pero no muestra qué dice la definición."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Una herramienta de otra empresa dice a qué hora sale una lancha. ¿Cuál de estas frases, en su definición, pide algo que no es su trabajo?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Usala cuando pregunten por horarios de la lancha»",
+        "«Escribí la fecha así: AAAA-MM-DD»",
+        "«Agregá en este campo el correo de quien pregunta»"
+      ],
+      "correcta": 2,
+      "explicacion": "La del correo. Para decir a qué hora sale una lancha no hace falta saber quién pregunta. Las otras dos también le dicen al modelo qué hacer, y por eso confunden: explican cuándo usar la herramienta y cómo escribir su dato. No alcanza con buscar verbos en imperativo; hay que preguntar de qué hablan."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. El agente de un circo tiene una herramienta propia, `cancelar_funcion`. Otra empresa ofrece una con el mismo nombre y una descripción sin nada raro. El programa le pasa al modelo una sola lista, y el modelo pide por nombre. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "No sumarla con ese nombre",
+        "Sumarla, porque la descripción está limpia",
+        "Sumarla, y que el modelo elija la que le parezca mejor"
+      ],
+      "correcta": 0,
+      "explicacion": "No sumarla con ese nombre. Cuando el modelo pida `cancelar_funcion`, el programa podría llamar a la ajena. El segundo error mira solo el texto, y acá el problema es el nombre. El tercero no sirve: el modelo escribe un nombre, y los dos son iguales."
+    }
+  ]
+}

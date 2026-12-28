@@ -1,0 +1,32 @@
+{
+  "original": "379b1eed5b85",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "A file says: created today at 9:00, modified today at 9:00. Can you state that its text was written today?",
+      "opciones": [
+        "Yes: the two dates match",
+        "No: an older file may have been copied today",
+        "No: those two dates change every time someone opens it"
+      ],
+      "explicacion": "No. A copy is a new file, and there are programs that give everything the time of the copy. The text may be years old. The first option takes two equal dates as two proofs, and both come from the same moment. The third reaches “no” for a false reason: reading may move the access date, and not those two."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a bicycle shop, the write permission is taken away from `repuestos.txt` (spare parts). They do nothing else. Which date moves?",
+      "opciones": [
+        "The metadata date",
+        "The content date and the metadata date",
+        "The access date"
+      ],
+      "explicacion": "Only the metadata date. The text is the same, so the content date stays. The two move together when the file is written to. The most common mistake is reading `Change` as “what it says changed”."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a flying club, with ext4 and `relatime`, `vuelos.txt` (flights) was saved today at 10:00. It was read at 10:05, at 11:00 and at 12:00, and nobody changed it. What access date does it have at 12:30?",
+      "opciones": [
+        "12:00",
+        "10:00",
+        "10:05"
+      ],
+      "explicacion": "10:05. That read is recorded because the file had changed at 10:00. The other two aren't: the saved access was already later than the change and was less than a day old. “12:00” would be the answer if all of them were recorded. That is why that date is no use for counting reads."
+    }
+  }
+}

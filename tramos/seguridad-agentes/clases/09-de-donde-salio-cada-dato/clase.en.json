@@ -1,0 +1,77 @@
+{
+  "original": "e5ac461e1001",
+  "titulo": "Where each value came from",
+  "objetivos": [
+    "Separate which steps an agent takes from who chose each value they use.",
+    "Complete a Python class that stores a value's origins and joins them when two are combined.",
+    "Write which origins each value of each tool accepts, and justify it by the damage and by whether it can be undone.",
+    "Decide on requests with a mixed origin, chosen by a lookup or received from another agent with a MAC.",
+    "Write two problems an origin rule doesn't notice."
+  ],
+  "saber_antes": [
+    "Read a short Python class and complete a function with sets, as in Problem solving and programming. The practice recalls the two operations used.",
+    "Say what the model does and what the program around it does, as in Agent design and verification. The first reading recalls it.",
+    "Say what a MAC proves and what it doesn't, as in class 4 of Applied cryptography. The third reading recalls it in two sentences."
+  ],
+  "entender": [
+    "Why outside text can choose where a payment goes even if nobody changes the steps.",
+    "Which origin a value has when it was built from parts, or when a model wrote it.",
+    "Why an authentic message from another agent can bring an outside value.",
+    "What the origin doesn't say: whether the value is correct and whether you should act."
+  ],
+  "construir": {
+    "que": "A small Python class that stores each value with its origins, a rule for the values of three tools and eight requests decided with it. It runs on your computer with a fake model, with no key and no internet.",
+    "comprobar": "First run the payment without looking at origins: with the changed invoice, the money has to go to the other account. With your rule, two of the eight requests get through. Look especially at the one that mixes two origins: if it gets through, your rule asks whether some origin is accepted instead of all. If you only test bad requests, a rule that rejects everything also looks good."
+  },
+  "bibliografia": {
+    "camel": {
+      "para_que": "In English. §2 shows how to change the data without touching the plan; §5.3, how to label each value; §9.3, what remains unsolved."
+    },
+    "hmac-rfc": {
+      "para_que": "In English. The introduction says what a MAC is for between two parties that share a key."
+    },
+    "patrones-agentes": {
+      "para_que": "In English. In §3.1, pattern 2 fixes the plan and warns what outside text can still alter."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "An invoice and three steps (6 min)",
+      "texto": "Fictional case. A sawmill uses an agent to pay invoices. The program always takes the same three steps: it reads the invoice that arrived by email, takes the account number from it and pays the amount the owner approved. Nothing an email says can add a step or change the order. One day a genuine invoice arrives in which someone changed just one thing on the way: the account number. What can whoever changed it achieve? What would the program need to know about that number before paying, and where would it get it? Would anything change if another of the sawmill's agents passes it the number, and it can be checked that it sent it? Answer without looking anything up. Also write down which piece of data would make you change your mind. Save your answer: you're going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (5 min)"
+    },
+    "lectura": {
+      "titulo": "The plan didn't move and the value did (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who chose it (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "A label that travels with the value (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "When two values are joined (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "One rule per value (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What is accepted and from where (6 min)"
+    },
+    "practica": {
+      "titulo": "One account, three origins and eight requests (150 min)"
+    },
+    "error": {
+      "titulo": "The notes on the eight requests (18 min)",
+      "pista": "For each note, separate three things: what the value says, which origin it brings and which origins the rule accepts."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (16 min)"
+    }
+  }
+}

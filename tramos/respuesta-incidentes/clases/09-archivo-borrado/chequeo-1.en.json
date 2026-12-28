@@ -1,0 +1,32 @@
+{
+  "original": "8a5f88cf8e82",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "You delete a file from a USB stick and do nothing else. In most cases, what happened to what it said?",
+      "opciones": [
+        "It was wiped the moment you deleted it",
+        "It was stored elsewhere, in case you want it back",
+        "It is still in its place, which is now free to be used"
+      ],
+      "explicacion": "It is still in its place. Deleting marks the entry and frees the space, and the data stays until something overwrites it. The first option is the most common one, because the name disappears. The second describes a recycle bin, which is another thing: there the file is moved, not deleted."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. On a glazier's floppy disk there is a deleted entry `_ACTURA.TXT`, of 900 bytes. Another file uses its clusters today. What can be claimed?",
+      "opciones": [
+        "That there was a file with that name and that size",
+        "That there was no invoice: the content isn't there",
+        "That the other file is a copy of that invoice"
+      ],
+      "explicacion": "That it existed, with that name and that size. That is what the name and the metadata prove, and they are still there. The second option mixes two things: losing the content doesn't erase the entry. The third invents a connection, when the other file only took a free place."
+    },
+    "c1-3": {
+      "enunciado": "In a FAT12 entry, bytes 28 to 31 are `2c01 0000`. How big was the file?",
+      "opciones": [
+        "11,265 bytes",
+        "300 bytes",
+        "44 bytes"
+      ],
+      "explicacion": "300 bytes. The one worth least goes first: turned round they give `0000012c`, which is 1 × 256 + 2 × 16 + 12 = 300. The 11,265 comes from reading `2c01` as it is written. The 44 comes from looking only at the first byte."
+    }
+  }
+}

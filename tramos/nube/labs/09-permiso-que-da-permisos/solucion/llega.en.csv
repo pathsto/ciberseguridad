@@ -1,0 +1,10 @@
+identity,reaches,path,explanation
+user/celia,directly,,
+user/nahuel,directly,,
+user/marga,by steps,user/marga > user/celia,
+user/teo,by steps,user/teo > role/mantenimiento > any permission,
+user/carteleria,no,,
+role/publicar-sitio,by steps,role/publicar-sitio > role/copias,
+role/catalogo-web,no,,
+role/copias,directly,,
+role/asistente-consultas,no,,

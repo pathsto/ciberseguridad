@@ -1,0 +1,14 @@
+Sistema de archivos: apfs (local, journaled, nobrowse, protect, root data)
+Diez pruebas, con 2 segundos entre una y otra…
+
+operacion     contenido   metadatos   acceso      nacimiento
+crear         ahora       ahora       ahora       ahora
+agregar       ahora       ahora       igual       igual
+leer          igual       igual       ahora       igual
+leer-otra-vez igual       igual       igual       igual
+permisos      igual       ahora       igual       igual
+renombrar     igual       ahora       igual       igual
+cp            ahora       ahora       ahora       ahora
+cp-p          original    ahora       original    otra
+tar           original    ahora       ahora       otra
+touch         pedida      ahora       pedida      pedida

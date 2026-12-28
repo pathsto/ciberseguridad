@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "La versión 3 de la empresa de mudanzas: distancia 0,08, con el umbral en 0,15; 11 fallas de 50, con el umbral en 7; la 2, con los mismos 50, falla 3. ¿Qué hacés hoy?",
+      "tipo": "opcion",
+      "opciones": [
+        "Volver a la 2, y leer las 11 fallas para buscar la causa",
+        "Seguir con la 3, porque las palabras no pasaron el umbral",
+        "Apagar todo, porque la muestra pasó su umbral"
+      ],
+      "correcta": 0,
+      "explicacion": "Volver a la 2. La muestra avisó, y la anterior acierta con esos mismos pedidos: es justo el caso en el que volver ayuda. Que las palabras no avisen es esperable, porque los pedidos no cambiaron: cambió el modelo. «Mala suerte» no alcanza como respuesta, porque el umbral se anotó antes para no discutirlo ahora. Apagar es para cuando ninguna versión sirve."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un zoológico quiere saber cuánto falla el modelo que ordena sus consultas. ¿Qué consultas etiqueta cada semana?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las que trajeron una queja: ahí están las fallas",
+        "Las primeras 40 del lunes, que son las más fáciles de juntar",
+        "40 sorteadas entre todas las de la semana"
+      ],
+      "correcta": 2,
+      "explicacion": "Las sorteadas. Solo así las 40 hablan de toda la semana. Con las que trajeron queja, la tasa sale altísima y no dice nada de las que nadie reclamó. Conviene leerlas igual, aparte, para buscar causas. Las del lunes pueden ser distintas: quizás ese día preguntan por la visita del domingo."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Para comparar las palabras de cada semana, una veterinaria guarda para siempre cada mensaje con el nombre y el teléfono. ¿Qué cambiás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Borrar los nombres y teléfonos de sus columnas, y guardar los mensajes",
+        "Guardar cuántas veces está cada palabra por semana, con las raras juntas",
+        "Guardar todo en una carpeta con clave, por si más adelante hace falta"
+      ],
+      "correcta": 1,
+      "explicacion": "Guardar las cuentas: la distancia sale igual y no queda ningún mensaje. La primera ayuda a medias, porque mucha gente escribe su nombre o su teléfono adentro del mensaje. La clave protege mejor lo guardado, y sigue guardando algo que esta medida no usa. Si se etiqueta una muestra, hace falta el texto de esos mensajes, y por un tiempo."
+    }
+  ]
+}

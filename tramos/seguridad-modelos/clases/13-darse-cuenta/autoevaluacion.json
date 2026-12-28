@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una editorial usa un modelo que manda cada manuscrito a un equipo. En mayo, las novelas cortas pasaron del equipo A al B. Los manuscritos que llegan son como los de siempre, y el modelo sigue mandando las novelas cortas al A. ¿Qué medida lo muestra?",
+      "tipo": "opcion",
+      "opciones": [
+        "La distancia entre las palabras de mayo y las de la línea de base",
+        "Una muestra de mayo, etiquetada con el reparto nuevo",
+        "Una muestra de marzo, etiquetada con cuidado por dos personas"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Los textos no cambiaron, así que la distancia se queda quieta. Lo que cambió es a qué equipo corresponden, y eso solo se ve comparando con la respuesta correcta de hoy. La de marzo puede estar muy bien etiquetada, y muestra cómo andaba antes del cambio."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. El lunes, una tienda de lanas puso una versión nueva de su modelo. Esa semana, la distancia de las palabras da 0,06, como siempre. La de las categorías da 0,41, cuando nunca había pasado de 0,08. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La versión nueva: con mensajes parecidos, está contestando otra cosa",
+        "Los mensajes: algo cambió en lo que pregunta la gente",
+        "Nada: si las palabras no cambiaron, las categorías se van a acomodar"
+      ],
+      "correcta": 0,
+      "explicacion": "La versión nueva. Lo que entra se parece a lo de antes y lo que sale no: lo más probable es que la diferencia esté en el medio, y justo ahí hubo un cambio. Todavía no sabés si contesta peor o mejor: hay que pasarle a las dos versiones una muestra con respuestas. La segunda busca el cambio donde la medida dice que no lo hay. La tercera deja pasar un salto cinco veces más grande que el mayor visto."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Una línea de ayuda sortea 60 mensajes por semana y anotó que, con 8 fallas o más, vuelve a la versión anterior. Esta semana hubo 5. Las 5 son los únicos mensajes urgentes de la muestra, y los mandó a la lista de espera. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Seguir como siempre: 5 no llega a 8, y la regla se anotó antes",
+        "Bajar el umbral a 5 y decir que la regla avisó esta semana",
+        "Atender ya los urgentes sin el modelo, y sumar una señal para ese grupo"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. El umbral mira el total, y el total esconde un grupo: falló en 5 de 5 urgentes, y el daño no puede esperar. Una falla grave que ves por otro lado se atiende aunque la señal no suene. La primera usa la regla para no mirar. La segunda la reescribe hacia atrás: la señal nueva vale para las semanas que vienen."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un modelo de una pileta falla en 13 de 40 consultas sorteadas. La versión anterior, con esas mismas 40, falla en 12. Todas las fallas son de un curso que cambió de sede. ¿Qué proponés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que una persona conteste las de ese curso, y juntar ejemplos nuevos",
+        "Volver a la anterior, porque falla menos que la que está en uso",
+        "Entrenar otra vez con los mismos ejemplos del año pasado"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Las dos versiones aprendieron la sede vieja: 12 contra 13 es casi lo mismo. Mientras tanto decide una persona, justo en el grupo que falla. Volver deja a casi toda esa gente con la respuesta equivocada. Entrenar con los ejemplos del año pasado enseña otra vez la sede vieja: hacen falta ejemplos etiquetados con la de hoy."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un modelo de una heladería lleva ocho semanas con la distancia de las palabras por debajo del umbral. Nadie etiquetó nada en ese tiempo. ¿Qué podés decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo anda igual que al principio, porque pasaron ocho semanas",
+        "Que los mensajes se parecen a los del principio; de los aciertos, no se sabe",
+        "Que el umbral está muy alto, porque en ocho semanas no avisó ni una vez"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: es todo lo que la medida mira. Ocho semanas sin avisos no convierten una medida de entradas en una medida de aciertos. La tercera es posible, pero este dato no lo muestra: si nada cambió, un buen umbral tampoco avisa. Lo que falta es etiquetar una muestra."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Un hospital de juguetes usa un modelo que lee cada pedido de arreglo y lo manda a un taller: costura, madera o electrónica. La regla se anotó antes: las palabras avisan desde 0,18; la muestra, desde 7 fallas en 50. En la semana 9 la distancia dio 0,33 y falló 2 de 50 (intervalo del 95 %: 1,1 % a 13,5 %). En la 13, la distancia dio 0,07 y falló 15 de 50 (19,1 % a 43,8 %). La versión anterior, con los mismos 50 de la 13, falló 14. De las 15, 13 son peluches con luz: desde esa semana los arregla electrónica, y antes, costura. Para calcular las distancias, guardan cada pedido entero, con el nombre del chico y la dirección. El informe dice: «En la 9 el modelo empeoró. En la 13 estuvo bien, porque las palabras no cambiaron. Por las dudas, volvamos a la versión anterior. Y guardemos todo, que sirve para vigilar». Escribí qué está mal en cada una de las cuatro frases, con un dato del caso; qué harías desde hoy; y qué seguiría sin saberse.",
+      "respuesta_modelo": "Primera: en la 9 cambiaron los pedidos, con 0,33, y la muestra no avisó: 2 de 50. Fue un falso aviso; había que revisar. Segunda: en la 13 falló 15 de 50, más del doble del umbral. Las palabras no cambiaron porque los pedidos son los mismos; lo que cambió es qué taller corresponde a los peluches con luz. Tercera: la anterior falla 14 con esos mismos pedidos, así que volver no arregla casi nada. Cuarta: para la distancia alcanza con cuántas veces está cada palabra por semana. El nombre y la dirección hacen falta para devolver el juguete, no para vigilar. Desde hoy, una persona manda a electrónica cada peluche con luz, se revisan los que fueron a costura desde la 13, se juntan ejemplos con la regla nueva para entrenar otra versión, y quien cambie el reparto le avisa a quien mantiene el modelo. Seguiría sin saberse cuántos pedidos de la 13 fueron al taller equivocado, porque se miraron 50, y si en la 9 falló un poco más que antes: el intervalo llega a 13,5 %.",
+      "explicacion": "Fijate cinco cosas. La 9 se discute con la muestra, no con otra distancia. La 13 se explica porque cambió la respuesta correcta y no los pedidos. Volver se descarta con el 14. El arreglo toca los peluches con luz, en todo o en parte. Y lo que se guarda se decide mirando qué usa cada medida. También vale apagar el modelo hasta tener otra versión, o mandar los peluches con luz a electrónica con una regla escrita. Lo que no vale es volver y nada más, bajar el umbral de las palabras para que «la 13 avise», ni asegurar que en la 9 anduvo igual que siempre."
+    }
+  ]
+}

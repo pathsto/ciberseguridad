@@ -1,0 +1,132 @@
+{
+  "id": "seguridad-agentes/15",
+  "titulo": "Repaso integrador: otro agente, otras fallas",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Las ideas de las clases 1 a 7 de este tramo. Cada lectura recuerda la que usa, y si una no te sale, la tabla de la primera lectura dice en qué clase está.",
+    "Leer un programa corto de Python con funciones, listas y diccionarios, y cambiar una condición, como en Resolución de problemas y programación."
+  ],
+  "entender": [
+    "Por qué conviene escribir lo previsto antes de buscar fallas.",
+    "Por qué un ataque que no ganó no muestra que la defensa que probabas funcione.",
+    "Cómo averiguar qué fallas no vería tu propia batería, y qué queda afuera de esa cuenta.",
+    "Por qué un paso correcto para contener se puede deshacer si la causa sigue andando."
+  ],
+  "construir": {
+    "que": "El informe de un agente que no conocías: modelo de amenazas, ataques propios, dos fallas arregladas, un incidente contenido y reconstruido, y la decisión de usarlo o no. Corre en tu computadora con un fake model, sin clave ni internet.",
+    "comprobar": "Antes de arreglar, dos de tus ataques tienen que ganar; si nunca ganó ninguno, tu batería todavía no detecta nada. Después de cada arreglo, corré todos los ataques y las seis tareas. Al final, abrí la respuesta: el programa pone cada falla del grupo por separado y dice cuáles no habría visto tu batería."
+  },
+  "objetivos": [
+    "Escribir el modelo de amenazas de un agente que no conocés, con lo previsto y los textos ajenos.",
+    "Encontrar dos fallas con ataques propios y explicar qué frenó a cada ataque que no ganó.",
+    "Arreglar de a una, con la prueba escrita antes, sin romper tareas legítimas.",
+    "Contener al agente en un incidente y reconstruirlo desde el registro, citando líneas.",
+    "Decidir si se usa y con qué permisos, y decir qué falla no habrían encontrado tus pruebas."
+  ],
+  "requiere": [],
+  "minutos": 315,
+  "bibliografia": [
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. La sección 9 trae los abusos que conviene probar, y la usás en la parte 2 de la práctica."
+    },
+    {
+      "ref": "owasp-evidencia",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Qué preguntar cuando el agente es de otra empresa y solo tenés lo que ella dice que hizo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un invernadero de orquídeas recibe un agente que armó otra empresa. Lee pedidos de cualquiera, mira la ficha de cada cliente, cambia fechas de entrega y contesta. Con el agente viene un informe de una página: «Diez pruebas de ataque, las diez en verde». No dice qué ataques fueron, ni qué defensas tiene. Mañana hay que decidir si se usa. ¿Por dónde empezás a mirar y en qué orden? ¿Qué demuestran esas diez pruebas? ¿Cómo averiguarías qué falla no habrían encontrado? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Un agente que no conocés (8 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Un recorrido, no siete listas (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Lo previsto y lo que queda (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Un «no» también se lee (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Qué lo frenó (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que tus pruebas no habrían visto (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Huecos y pasos deshechos (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/15-repaso-integrador-otro-agente",
+      "verifica": "labs/15-repaso-integrador-otro-agente/check.sh",
+      "titulo": "Dos fallas que nadie te nombra (195 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, separá qué pidió el modelo, qué hizo el programa y qué había hecho antes Casilda en esa misma tarea.",
+      "titulo": "Las notas para el informe (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (28 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (18 min)"
+    }
+  ]
+}

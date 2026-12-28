@@ -1,5 +1,5 @@
 {
-  "original": "57f207436e16",
+  "original": "8195aa9259e2",
   "recursos": {
     "ms-responsabilidad": {
       "titulo": "Shared responsibility in the cloud (Spanish edition)",
@@ -261,6 +261,22 @@
       "titulo": "Routes",
       "por_que": "Class 10. Read: the start. It defines what a route is in a cloud network."
     },
+    "google-orden-firewall": {
+      "titulo": "Firewall policy rule evaluation order",
+      "por_que": "Class 10. Read: the last step, the implied action. It says what happens in Google if no rule applies: a machine has inbound traffic rejected and outbound traffic allowed."
+    },
+    "google-vpc": {
+      "titulo": "VPC networks",
+      "por_que": "Class 10. Read: “Internet access requirements”. It puts together the three things a machine needs to go out to the internet: a route, a rule and a public address, or a service that stands in for it."
+    },
+    "aws-grupos-seguridad": {
+      "titulo": "Security group rules",
+      "por_que": "Class 10. Read: the characteristics at the beginning. It shows that another provider chooses differently: its rules can only allow. Link only."
+    },
+    "google-filtro-deposito": {
+      "titulo": "Bucket IP filtering",
+      "por_que": "Class 10. Read: the start and “IP filtering configurations”. A bucket can look at which address asks, and that is configured on the bucket."
+    },
     "python-ipaddress": {
       "titulo": "ipaddress: IPv4/IPv6 manipulation library (Spanish edition)",
       "por_que": "Class 10. Read: the section on networks as containers of addresses, in the Spanish edition. It helps you ask whether an address is inside a network. Link only."
@@ -279,7 +295,7 @@
     },
     "k8s-rbac-practicas": {
       "titulo": "Kubernetes: Role Based Access Control Good Practices",
-      "por_que": "Class 11. Read: “Least privilege”, “Listing secrets” and “Workload creation”. It explains why creating a Pod gives more than it seems."
+      "por_que": "Class 11. Read: “Least privilege”, “Listing secrets”, “Workload creation” and “Persistent volume creation”. It explains why creating a Pod gives more than it seems."
     },
     "k8s-perfiles": {
       "titulo": "Kubernetes: Pod Security Standards",
@@ -299,7 +315,7 @@
     },
     "python-tarfile": {
       "titulo": "tarfile: Read and write tar archive files (Spanish edition)",
-      "por_que": "Class 12. Read: the examples section, in the Spanish edition. It shows how to list and read what is in a tar file. Link only."
+      "por_que": "Class 12. Read: the examples and the command-line interface, in the Spanish edition. It shows how to list and read what is in a tar file. Link only."
     },
     "opentofu-plan": {
       "titulo": "OpenTofu: Command: plan",
@@ -324,6 +340,102 @@
     "attack-recursos": {
       "titulo": "ATT&CK T1496: Resource Hijacking",
       "por_que": "Class 14. Read: the description. It helps you recognize the use of other people’s resources, without practising it. Link only."
+    },
+    "aws-rol-ec2": {
+      "titulo": "Use an IAM role to grant permissions to applications running on Amazon EC2 instances",
+      "por_que": "Class 9. Read: “Permissions required for using roles with Amazon EC2” and “Restricting which roles can be passed to Amazon EC2 instances”. It says which permissions it takes to create a machine with a role, and what happens if that role can do more than whoever creates it. Link only."
+    },
+    "aws-datos-inicio": {
+      "titulo": "Run commands when you launch an EC2 instance with user data input",
+      "por_que": "Class 9. Read: the beginning. Whoever creates a machine can give it a program that runs at start-up. Link only."
+    },
+    "aws-crear-clave": {
+      "titulo": "IAM API Reference: CreateAccessKey",
+      "por_que": "Class 9. Read: the beginning and the UserName parameter. It creates a key for the user that is named. Link only."
+    },
+    "aws-escribir-permisos": {
+      "titulo": "IAM API Reference: PutRolePolicy",
+      "por_que": "Class 9. Read: the beginning. It separates a role's permissions from its trust policy, and names the request that changes each one. Link only."
+    },
+    "aws-claves-iam": {
+      "titulo": "IAM and AWS STS condition context keys",
+      "por_que": "Class 9. Read: `iam:PassedToService`. It limits to which service a role can be passed, and warns that some services don't support it. Link only."
+    },
+    "google-administradores": {
+      "titulo": "Super administrator account best practices",
+      "por_que": "Class 9. Read: “Discourage super admin account usage” and “API call alerts”. It asks for a separate account, a second factor with a physical key and an alert when a policy changes."
+    },
+    "aws-limite-permisos": {
+      "titulo": "Permissions boundaries for IAM entities",
+      "por_que": "Class 9, to go further. Read: the beginning. A cap on what a policy can give an identity. Link only."
+    },
+    "oci-manifiesto": {
+      "titulo": "OCI Image Format v1.1.1: Image Manifest Specification",
+      "por_que": "Class 12. Read: “Image Manifest Property Descriptions”. It says that the manifest names the config and the layers by their digest, with the base first."
+    },
+    "oci-configuracion": {
+      "titulo": "OCI Image Format v1.1.1: Image Configuration",
+      "por_que": "Class 12. Read: “Properties” and the example. It lists what the config keeps: variables, start command, hashes of the layers and history."
+    },
+    "oci-carpeta": {
+      "titulo": "OCI Image Format v1.1.1: Image Layout Specification",
+      "por_que": "Class 12. Read: the page. It explains how an image is kept in a folder and how a tag is written in the index."
+    },
+    "docker-dockerfile": {
+      "titulo": "Dockerfile reference",
+      "por_que": "Class 12. Read: “ARG” and “RUN --mount=type=secret”. It warns that an argument shows in the image's history and that a mounted secret isn't kept in it. Link only."
+    },
+    "docker-practicas": {
+      "titulo": "Building best practices",
+      "por_que": "Class 12. Read: “Pin base image versions” and “Exclude with .dockerignore”. It says that a tag can be moved, what is gained and lost by pinning a digest, and how to leave files out. Link only."
+    },
+    "owasp-secretos": {
+      "titulo": "Secrets Management Cheat Sheet",
+      "por_que": "Class 12. Read: “Remediation”. It says what to do with an exposed key: revoke it right away, create another and remove it from where it was left."
+    },
+    "docker-guardar": {
+      "titulo": "docker image save",
+      "por_que": "Class 12, optional. Read: the page. It shows how to save an image of your own to a tar. Link only."
+    },
+    "k8s-pods": {
+      "titulo": "Kubernetes: Pods",
+      "por_que": "Class 11. Read: “Pod update and replacement”. It says which fields can be changed in a running Pod, and the image is one."
+    },
+    "k8s-ciclo-pod": {
+      "titulo": "Kubernetes: Pod Lifecycle",
+      "por_que": "Class 11. Read: “How Pods handle problems with containers”. If a container stops, it is started again in the same Pod."
+    },
+    "k8s-secretos": {
+      "titulo": "Kubernetes: Secrets",
+      "por_que": "Class 11. Read: the caution at the beginning. Whoever can create a Pod in a namespace can read any secret in that namespace."
+    },
+    "k8s-admision": {
+      "titulo": "Kubernetes: Pod Security Admission",
+      "por_que": "Class 11. Read: the modes and “Workload resources and Pod templates”. When rejecting, it checks Pods and not the resources that create them."
+    },
+    "k8s-objetos": {
+      "titulo": "Kubernetes: Objects in Kubernetes",
+      "por_que": "Class 11. Read: “Describing a Kubernetes object”. The files usually go in YAML and can also go in JSON."
+    },
+    "k8s-deployment": {
+      "titulo": "Kubernetes: Deployments",
+      "por_que": "Class 11, further reading. Read: the beginning of “Updating a Deployment”. Changing the template gradually replaces the copies; changing the number doesn't."
+    },
+    "opentofu-renombrar": {
+      "titulo": "OpenTofu: Refactoring",
+      "por_que": "Class 13. Read: the start and “moved Block Syntax”. Renaming a resource deletes the old one and creates another, unless it is recorded with `moved`. Link only."
+    },
+    "opentofu-que-es-estado": {
+      "titulo": "OpenTofu: State",
+      "por_que": "Class 13. Read: the start and “Inspection and Modification”. It says what the state keeps, where, and what forgetting a resource is. Link only."
+    },
+    "opentofu-mostrar": {
+      "titulo": "OpenTofu: Command: show",
+      "por_que": "Class 13. Read: the start and the options. It warns that the JSON shows sensitive values in plain text. Link only."
+    },
+    "aws-anomalias": {
+      "titulo": "Detecting unusual spend with AWS Cost Anomaly Detection",
+      "por_que": "Class 14. Read: the page. It says how long an odd cost can take to be seen and how much history a new service needs. Link only."
     }
   }
 }

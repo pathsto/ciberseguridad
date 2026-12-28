@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. Una casa de subastas escribió: «desde 6 distintas, el agente deja de decidir solo». Esta semana salieron 7. Alguien dice que fue una semana rara. ¿Qué corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quitarle el permiso ahora, y discutir el umbral después",
+        "Subir el umbral a 8 ahora, porque 7 está muy cerca de 6",
+        "Esperar otra semana, y quitarle el permiso si se repite"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. El umbral se escribió para no discutir con la semana mala delante. El error más probable es el tercero: suena prudente, pero suma una semana de decisiones que después hay que revisar. Si querían pedir dos semanas seguidas, había que escribirlo antes. Cambiarlo vale para adelante, con el motivo anotado."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. En una fábrica de barriletes, volver un escalón pide dos semanas seguidas con hasta 2 distintas. El agente está en «a mano» y las semanas en ese nivel dieron 2, 4 y 1. ¿Qué nivel sigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Propone», porque ya hubo dos semanas buenas",
+        "«A mano», porque las dos buenas no son seguidas",
+        "«Solo», porque la última semana dio 1"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. El 4 corta la cuenta, y después hay una sola semana buena. El error más probable es el primero, que cuenta las buenas sin mirar si están juntas. El tercero, además, salta dos escalones: aunque cumpliera, pasaría a «propone»."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una reserva natural, un aviso mal bajado por el agente puede costar un daño que no se repara. Revisar por qué saltó un umbral lleva media hora. Suelen salir 2 distintas de 40. Hay que elegir desde cuántas se le quita el permiso. ¿Cuál va mejor con esos costos?",
+      "tipo": "opcion",
+      "opciones": [
+        "10, porque casi nunca salta sin motivo",
+        "20, porque recién ahí falla la mitad",
+        "4, aunque algunas veces salte sin motivo"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Un aviso de más cuesta media hora; uno de menos, un daño que no se repara. El error más probable es el primero: 10 molesta poco, pero deja pasar semanas con 7 u 8 distintas, tres o cuatro veces lo de siempre. Si revisar llevara una semana de todo el equipo, la cuenta podría ser otra."
+    }
+  ]
+}

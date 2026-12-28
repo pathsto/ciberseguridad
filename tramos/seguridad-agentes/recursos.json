@@ -18,7 +18,7 @@
       "url": "https://genai.owasp.org/resource/owasp-top-10-for-agentic-applications-for-2026/",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clases 10 y 13 y, como lectura optativa, clases 7, 9, 11 y 14. Se descarga en PDF desde esa página; la licencia está en la primera parte del documento. Leído: ASI02 a ASI07, las medidas de ASI08 y ASI09, y parte de ASI10. La 10 usa las medidas 4, 6 y 7 de ASI09; la 13, ASI06. Es de diciembre de 2025 y cita los números de la lista de LLM de 2025, que cambiaron en 2026.",
+      "por_que": "Clases 10 y 13 y, como lectura optativa, clases 7, 9, 11 y 14. Se descarga en PDF desde esa página; la licencia está en la primera parte del documento. Leído: ASI02 a ASI07, las medidas de ASI08 y ASI09, y parte de ASI10. La 10 usa el ejemplo 4 y las medidas 4, 6 y 7 de ASI09; la 13, ASI06. Es de diciembre de 2025 y cita los números de la lista de LLM de 2025, que cambiaron en 2026.",
       "tipo": "documento",
       "revisado": null
     },
@@ -84,7 +84,7 @@
       "url": "https://cheatsheetseries.owasp.org/cheatsheets/Verifying_Third_Party_Agent_Execution_Evidence_Cheat_Sheet.html",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 5: la lectura 2 usa la pregunta 3; el resto es lectura optativa. Leída completa. Sirve cuando el registro lo entrega otro: separa lo que se puede volver a comprobar de lo que solo afirma quien lo hizo.",
+      "por_que": "Clases 5 y 15. En la 5, la lectura 2 usa la pregunta 3; el resto es lectura optativa, igual que en la 15. Leída completa. Sirve cuando el registro lo entrega otro: separa lo que se puede volver a comprobar de lo que solo afirma quien lo hizo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -150,8 +150,19 @@
       "url": "https://arxiv.org/abs/2503.18813",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: del §2, «Is Dual LLM of Willison enough?» y lo que sigue; §§5.3, 9.2 y 9.3. Muestra que con los pasos fijos todavía se pueden cambiar los datos, y propone anotar el origen de cada valor. Los autores dicen que el problema no queda resuelto. La clase hace una versión mínima, no el sistema del artículo.",
+      "por_que": "Clase 9 y, como lectura optativa, clases 10 y 13. Leído: del §2, «Is Dual LLM of Willison enough?» y lo que sigue; §§5.3, 9.2 y 9.3. Muestra que con los pasos fijos todavía se pueden cambiar los datos, y propone anotar el origen de cada valor. Los autores dicen que el problema no queda resuelto. La clase hace una versión mínima, no el sistema del artículo.",
       "tipo": "articulo",
+      "revisado": null
+    },
+    {
+      "id": "hmac-rfc",
+      "titulo": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication",
+      "autor": "H. Krawczyk, M. Bellare y R. Canetti",
+      "url": "https://www.rfc-editor.org/rfc/rfc2104.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la introducción. Dice que un MAC se usa entre dos partes que comparten una clave secreta, para validar lo que se mandan. Criptografía aplicada lo enseña completo. Solo enlace.",
+      "tipo": "documento",
       "revisado": null
     },
     {
@@ -161,7 +172,7 @@
       "url": "https://arxiv.org/abs/2403.14720",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Clase 8, como lectura optativa. Leído: §§III-B, V-C y V-D. Mide que marcar el texto ajeno ayuda y avisa que las marcas simples se pueden imitar. Los modelos son de 2024 o anteriores; conviene leerlo junto con The Attacker Moves Second, que volvió a probar la técnica.",
+      "por_que": "Clase 8, como lectura optativa. Leído: §§3.2, 5.1 y 5.4. Mide que marcar el texto ajeno ayuda y avisa que las marcas simples se pueden imitar. Los modelos son de 2024 o anteriores; conviene leerlo junto con The Attacker Moves Second, que volvió a probar la técnica.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -216,7 +227,7 @@
       "url": "https://arxiv.org/abs/2608.27443",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Clase 10, como lectura optativa. Leído: el resumen. En un día simulado con 113 personas, muchas acciones que nadie había pedido se hicieron después de que alguien las aprobó. Es un solo estudio, con un agente simulado.",
+      "por_que": "Clase 10. Leído: el resumen, la tabla 5 y el §9 de la versión 3. En un día simulado con 113 personas, las acciones que iban más allá de lo pedido se aprobaron entre el 40 % y el 67 % de las veces en que se mostraron, según el diseño. Es un solo estudio, con un agente simulado y sin consecuencias reales.",
       "tipo": "articulo",
       "revisado": null
     },
@@ -239,6 +250,17 @@
       "licencia": "Apache-2.0 y MIT según el aporte (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 12 y, como lectura optativa, clase 11. Leído: «Token Passthrough», «Local MCP Server Compromise», «Scope Minimization» y el comienzo de «Confused Deputy Problem». La 12 usa que un servidor no acepte un token emitido para otro; la 11, qué puede hacer un servidor que corre en tu propia computadora.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "nist-hash",
+      "titulo": "hash function: definición en el glosario del NIST",
+      "autor": "NIST",
+      "url": "https://csrc.nist.gov/glossary/term/hash_function",
+      "licencia": "dominio-publico-eeuu",
+      "idioma": "en",
+      "por_que": "Clase 11. Leídas las definiciones: un resultado de largo fijo, y que no sea posible en la práctica encontrar dos entradas distintas con el mismo.",
       "tipo": "documento",
       "revisado": null
     },
@@ -305,6 +327,50 @@
       "licencia": "LGPL (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 14. Leído: la descripción y las opciones sobre archivos, red, entorno y sesión. Es la referencia de cada opción, en la versión que trae Debian 13.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "timeout-man",
+      "titulo": "timeout(1), manual de Debian 13",
+      "autor": "Padraig Brady y el proyecto GNU",
+      "url": "https://manpages.debian.org/trixie/coreutils/timeout.1.en.html",
+      "licencia": "GPL-3.0 o posterior (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído entero. Dice que al cumplirse el tiempo manda TERM, que un programa puede ignorarla, y para qué sirven --signal y --kill-after.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pdeathsig-man",
+      "titulo": "PR_SET_PDEATHSIG(2const), manual de Debian 13",
+      "autor": "Proyecto Linux man-pages",
+      "url": "https://manpages.debian.org/trixie/manpages-dev/PR_SET_PDEATHSIG.2const.en.html",
+      "licencia": "Sin licencia abierta comprobada (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: la descripción. Dice que el aviso por la muerte del proceso padre se borra en los hijos que se crean con fork.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "pid-namespaces-man",
+      "titulo": "pid_namespaces(7), manual de Debian 13",
+      "autor": "Proyecto Linux man-pages",
+      "url": "https://manpages.debian.org/trixie/manpages/pid_namespaces.7.en.html",
+      "licencia": "Sin licencia abierta comprobada (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: la parte sobre el proceso init. Dice que, cuando termina, el kernel termina todos los procesos de ese espacio.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "ubuntu-2404-notas",
+      "titulo": "Ubuntu 24.04 LTS (Noble Numbat) release notes",
+      "autor": "Canonical y la comunidad de Ubuntu",
+      "url": "https://discourse.ubuntu.com/t/ubuntu-24-04-lts-noble-numbat-release-notes/39890",
+      "licencia": "Sin licencia abierta declarada (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: la parte sobre unprivileged user namespaces. Explica por qué AppArmor los limita, que es lo que impide usar bwrap tal cual.",
       "tipo": "documento",
       "revisado": null
     },

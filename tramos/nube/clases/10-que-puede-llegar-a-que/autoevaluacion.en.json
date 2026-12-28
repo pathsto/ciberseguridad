@@ -1,0 +1,55 @@
+{
+  "original": "e7a1e365a383",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. In a fish farm that uses Google Cloud, a rule opened administration to the whole internet. They delete it at 10:00 and no other rule allows it. At 10:20, someone outside is still connected through that port since 9:50. What best explains what is seen?",
+      "opciones": [
+        "The rule was deleted from one machine and not the others",
+        "The change applies to new connections",
+        "The port was left open by default"
+      ],
+      "explicacion": "It applies to new ones. The 9:50 one was already open and carries on. The most likely mistake is the third, and in Google inbound traffic to a machine is rejected by default. After closing something like that you also have to cut what stayed open."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a taxi cooperative, a rule allows `10.70.1.15/32` to reach the database. It is the address of the machine `viajes`. One day they replace `viajes` with another machine with the same identity and a different address, and it stops getting there. Which change keeps this from happening at the next replacement, without opening it to anyone else?",
+      "opciones": [
+        "Having the rule name the identity of `viajes`",
+        "Having the rule name the whole subnet",
+        "Giving the rule a smaller number"
+      ],
+      "explicacion": "Naming the identity. It works for the new machine and for the one after it. The most likely mistake is the second: it also avoids the cut, and it opens the database to everything in the subnet. One task is left: deciding who can give out that identity."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. With rules like those in the reading, there are three inbound ones for port 5432 of a database, and all three name the caller: r-a, priority 400, allow; r-b, priority 400, reject; r-c, priority 90, allow. Someone deletes r-c because “r-a does the same”. What happens to the caller?",
+      "opciones": [
+        "They still get in: r-a allows it",
+        "They still get in if r-a came first",
+        "They stop getting in"
+      ],
+      "explicacion": "They stop getting in. r-c was deciding, with the smallest number. Without it, r-a and r-b tie, and in a tie the one that rejects wins. The most likely mistake is the first: comparing two rules with each other and not with all those about that connection."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. In a marina, the cloud log shows that the role `redes`, shared by three people, opened port 22 to the internet. The session name is `trabajo`, and all three use it. What can be written in the report?",
+      "opciones": [
+        "That whoever was on duty opened it",
+        "That a session of `redes` opened it, and whose is still unknown",
+        "That it isn't known whether the port was opened"
+      ],
+      "explicacion": "The second. It is from an earlier class: the log says which identity asked, and here that identity belongs to three people. The most likely mistake is the first, which fills in with what sounds logical. The change is known: it is in the log."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In a flying school, an access key was posted on a forum. It can read the buckets from anywhere. The machine that uses it has no public address. Someone says: “It is in a closed network, so there is time”. What do you answer?",
+      "opciones": [
+        "That the key can be used without going through that machine",
+        "That they are right, as long as nobody opens a port",
+        "That you first have to see whether the subnet has a route"
+      ],
+      "explicacion": "That the machine isn't needed. Whoever has the key asks the provider from home. It has to be withdrawn now, and you have to look at what was done with it. The most likely mistake is the second: thinking that the key is where the machine is, when it is copied on a forum."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. A piano factory has two machines. `pedidos`: `10.80.1.10`, public `198.51.100.90`, subnet `calle`, identity `pedidos`. `clientes`: `10.80.2.10`, no public address, subnet `fondo`, identity `clientes`. Routes: both subnets to `10.80.0.0/16`; `calle` also to `0.0.0.0/0`. The smallest number decides; by default inbound traffic is rejected **and so is outbound**. Rules: p-1, in, 1000, allow to `pedidos` from `0.0.0.0/0`, port 443; p-2, in, 1000, allow to `clientes` from the identity `pedidos`, port 5432; p-3, in, 200, allow to all from `0.0.0.0/0`, port 22, “because of the move”; p-4, in, 600, reject to all from `0.0.0.0/0`, port 22. Every night, the customer list is copied to one of the provider's buckets. (a) Does someone on the internet reach `pedidos:443`? And `pedidos:22`? (b) `pedidos` doesn't reach `clientes:5432`. Why, and which rule would you add? (c) Which rule never decides, and what happens if you delete p-3? (d) The owner says: “`clientes` has no public address, so the list is safe”. Separate what has been checked from what hasn't. (e) Which piece of information would change your answer to (d)?",
+      "respuesta_modelo": "(a) They reach `pedidos:443`: it has a public address, a route to reply and p-1. Outbound being rejected by default doesn't cut the reply. They also reach `pedidos:22`: p-3 decides, with 200. (b) Outbound permission is missing: no outbound rule is about `pedidos`, and the default is to reject. p-2 allows it in, and that isn't enough. I would add an outbound rule allowing the identity `pedidos` to reach `clientes`, or `10.80.2.10/32`, on port 5432. (c) p-4: p-3 decides first for everything p-4 covers. If I delete p-3, p-4 decides and nobody gets in on port 22. Connections already open may carry on. (d) Checked: from the internet you can't open a connection to the machine `clientes`. Not checked: who can read the copy in the bucket. You don't get to that through the factory's network, but through the provider's API. (e) The bucket's policy, and whether it has any public access. Also the keys that can read it.",
+      "explicacion": "What people get wrong most is (b): p-2 names exactly that connection, and looks sufficient. Between two machines of your own you look at both ends, and here going out is closed. In (a), whoever applies that same idea to the reply goes too far the other way: the connection's state lets it back. In (c) it is also fine to say that, without p-3, p-4 rejects the same as would be rejected by default. In (d) don't say that the list is exposed: that isn't known either."
+    }
+  }
+}

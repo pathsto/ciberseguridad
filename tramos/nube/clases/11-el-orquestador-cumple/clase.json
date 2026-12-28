@@ -1,0 +1,178 @@
+{
+  "id": "nube/11",
+  "titulo": "El orquestador cumple lo que está escrito",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Saber que un contenedor es un proceso con límites, y que algunos hay que pedirlos. Es la clase 6 de este tramo; acá se recuerdan los cuatro que se usan.",
+    "Leer un archivo JSON, con listas y objetos adentro de otros.",
+    "Leer un `if` y un `for`, y agregar un elemento a una lista en Python.",
+    "No hace falta haber usado Kubernetes ni Docker, ni tener un clúster."
+  ],
+  "entender": [
+    "Por qué un arreglo hecho a mano en una copia se pierde, aunque nadie lo borre.",
+    "Por qué quien puede crear un Pod llega a secretos que la API no le deja leer.",
+    "Qué limita un filtro de entrada, y qué solo se arregla separando."
+  ],
+  "construir": {
+    "que": "Un bucle en Python que mantiene la cantidad de copias pedida, los permisos de cinco cuentas separados en espacios sin cortar ninguna tarea, y un filtro que acepta o rechaza un Pod por cuatro campos.",
+    "comprobar": "El verificador prueba tu bucle con otras cantidades, sigue los caminos de cada cuenta en tu archivo de permisos y le pasa a tu filtro Pods que no viste. Para saber si tu filtro sirve, borrá un campo de un Pod que entra: tiene que rechazarlo. Si lo acepta, busca el valor malo y no exige el bueno."
+  },
+  "objetivos": [
+    "Predecir qué hace un ReplicaSet cuando una copia se cae, cambia a mano o cambia su plantilla.",
+    "Completar un bucle que compara cuántas copias se pidieron con cuántas corren.",
+    "Decidir si la API acepta un pedido con los roles y las ataduras, y seguir a qué más llega una cuenta que crea Pods.",
+    "Separar en espacios de nombres lo que no tiene que mezclarse, sin cortar el trabajo de nadie.",
+    "Completar un filtro de entrada que rechaza también lo que falta, y decir qué no protege."
+  ],
+  "requiere": [],
+  "minutos": 293,
+  "bibliografia": [
+    {
+      "ref": "k8s-controladores",
+      "grupo": "base",
+      "para_que": "En español y en inglés: el estado deseado, el actual y el termostato. Se lee en la parte 2 de la práctica."
+    },
+    {
+      "ref": "k8s-rbac",
+      "grupo": "base",
+      "para_que": "En inglés, «Role and ClusterRole» y «RoleBinding and ClusterRoleBinding»: que los permisos se suman y dónde vale cada uno. La primera sección se lee en la parte 2."
+    },
+    {
+      "ref": "k8s-rbac-practicas",
+      "grupo": "base",
+      "para_que": "En inglés, «Listing secrets» y «Workload creation»: lo que dan de más `list` y crear un Pod. También la parte 2."
+    },
+    {
+      "ref": "k8s-replicaset",
+      "grupo": "base",
+      "para_que": "En inglés, «Deleting just a ReplicaSet»: que no iguala los Pods que ya corren a una plantilla nueva."
+    },
+    {
+      "ref": "k8s-pods",
+      "grupo": "base",
+      "para_que": "En inglés, «Pod update and replacement»: qué se puede cambiar en un Pod que corre."
+    },
+    {
+      "ref": "k8s-ciclo-pod",
+      "grupo": "base",
+      "para_que": "En inglés, «How Pods handle problems with containers»: qué pasa si se corta el programa y no el Pod."
+    },
+    {
+      "ref": "k8s-secretos",
+      "grupo": "base",
+      "para_que": "En inglés, el aviso del comienzo: quien crea un Pod puede leer los secretos de su espacio."
+    },
+    {
+      "ref": "k8s-perfiles",
+      "grupo": "base",
+      "para_que": "En inglés, «Restricted»: los cuatro controles del filtro y los que esta clase deja afuera."
+    },
+    {
+      "ref": "k8s-admision",
+      "grupo": "base",
+      "para_que": "En inglés, «Workload resources and Pod templates»: por qué se puede aceptar un pedido y rechazar sus Pods."
+    },
+    {
+      "ref": "k8s-objetos",
+      "grupo": "base",
+      "para_que": "En inglés, «Describing a Kubernetes object»: cómo es un archivo, y que también puede ir en JSON."
+    },
+    {
+      "ref": "k8s-deployment",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «Updating a Deployment»: cómo se reemplazan las copias de a poco cuando cambia la plantilla, que es lo que el bucle de la clase no hace."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Ya está arreglado» (8 min)",
+      "texto": "Caso ficticio. La Red de Bibliotecas Populares Calafate tiene tres copias iguales de la página de su catálogo. Un programa las mantiene: alguien escribió «tiene que haber tres», y si una se cae, crea otra. Hoy la página mostraba un error. Nahuel Ortiz, que se ocupa de los sistemas, entró a una de las tres, la corrigió y dijo: «Ya está arreglado». Celia Brizuela, que coordina, preguntó por otra cosa: la cuenta «publicador» lanza programas al lado de la clave de las copias de seguridad. Nahuel contestó: «No puede leer secretos, así que la clave está a salvo». ¿Qué puede salir mal con cada una de las dos respuestas? Para cada una, escribí qué comprobarías. Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que está escrito y lo que hay (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué hace el controlador? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Quién puede escribirlo (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Hasta dónde llega? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Un filtro en la entrada (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Entra o no entra? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Tres copias, cinco cuentas y seis archivos (185 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/11-el-orquestador-cumple",
+      "verifica": "labs/11-el-orquestador-cumple/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "Las notas del tambo (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, preguntate quién crea el Pod, en qué espacio y de dónde sale cada campo."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "679d70f234f4",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a campsite, the only line of `user/lara` allows `iam:PutRolePolicy` on `role/reservas`. That role's trust policy names only the container service. Does `user/lara` reach any permission with the five steps?",
+      "opciones": [
+        "Yes: it can write whatever permissions it likes",
+        "No: it gives permissions to a role it can't use",
+        "Yes: writing a role is a way of taking it"
+      ],
+      "explicacion": "No. Writing is a way up only if you already use that identity, and nothing lets `user/lara` take `role/reservas`. The most likely mistake is the first: it is true that it can write any permission, and they end up somewhere else. It is still noted, because whoever runs that role would receive a power nobody decided."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At a bus station you walk the arrows starting from A. You have already reached A, B and C. You look at C: it has an arrow to A and another to D. What do you do?",
+      "opciones": [
+        "You finish: going back to A closes the walk",
+        "You add A and D to pending",
+        "You add only D to pending"
+      ],
+      "explicacion": "Only D. A is already among the reached ones, and its arrows have been looked at. The most likely mistake is the second: with A back in the list, the walk goes round for ever. The first stops too early: finding a loop doesn't mean there is nothing left to see."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. In a photo lab, `role/pantalla` can take `role/horarios`. That role only reads the opening hours, which are public, and no arrow starts from it. No other arrow starts from `role/pantalla`. The screen's task is to show the opening hours. What do you write?",
+      "opciones": [
+        "That this arrow can stay: it ends at something public",
+        "That it has to be cut: no identity should act as another",
+        "That it has to be cut: tomorrow `role/horarios` could read something else"
+      ],
+      "explicacion": "It can stay. It is the screen's job and it ends at public data. The most likely mistake is the second: treating every arrow as a fault. The third sees something true, and it is solved another way: running the walk again when the permissions of `role/horarios` change. Cutting today would switch the screen off."
+    }
+  }
+}

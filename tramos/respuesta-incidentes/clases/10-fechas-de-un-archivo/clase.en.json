@@ -1,0 +1,94 @@
+{
+  "original": "ecad76ce915b",
+  "titulo": "A file’s dates: what changes them",
+  "saber_antes": [
+    "Use a terminal: go into a folder, run a command and read its output.",
+    "Know what a file, a folder, a permission and the owner of a file are.",
+    "Edit a text file with columns separated by commas.",
+    "You don't need to have done another class of this stage. What UTC is, what `relatime` does and what a log is are explained here."
+  ],
+  "entender": [
+    "What each of a file's four dates keeps, and which actions move it.",
+    "Why the same four dates can come from different stories.",
+    "Why consistent dates can be false, and which source helps to check them."
+  ],
+  "construir": {
+    "que": "A table of your own of which dates each operation moves on your system, and six cards with their possible stories, the date that rules out the others and the data that would separate them.",
+    "comprobar": "A program repeats the ten tests on your computer and compares your table. It also checks the stories and the dates that rule them out. If your table says that `cp` keeps the content date, or you marked as possible a story with a birth that doesn't fit, look at that test again. You compare the data that separates with the solution yourself."
+  },
+  "objetivos": [
+    "Predict which of a file's dates change with eight operations, and check it on a system of your own.",
+    "Say which stories can leave four given dates, and rule out the others with a date that doesn't fit.",
+    "Choose a piece of data, outside those dates, that comes out differently depending on the story.",
+    "Write what the disk shows without stating more, and correct an entry that said too much."
+  ],
+  "bibliografia": {
+    "inode-man": {
+      "para_que": "The part on the four dates, “Timestamps”. What each one keeps and what moves it. It is read in part 1 of the practice."
+    },
+    "nist-forense": {
+      "para_que": "§4.2.3, on page 4-9. Which dates to look at and why they may not be accurate. Its sentence about copying is put to the test in the practice. It is from 2006."
+    },
+    "stat-man": {
+      "para_que": "The list of formats. The names of the four dates in the command that shows them."
+    },
+    "mount-man": {
+      "para_que": "The `relatime` option. In which cases a read is recorded."
+    },
+    "cp-man": {
+      "para_que": "The `-p` and `--preserve` options. What a copy keeps when it is asked to."
+    },
+    "tar-man": {
+      "para_que": "The `-m` option. It is for not keeping the content date when taking a file out: without it, the date is kept."
+    },
+    "posix-mv": {
+      "para_que": "The description. What `mv` does when the destination is on another disk."
+    },
+    "touch-man": {
+      "para_que": "The `-d` and `-m` options. Which dates can be set by hand."
+    },
+    "debugfs-man": {
+      "para_que": "`set_inode_field`. How a repair tool writes a piece of a file's data straight on the disk."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "The watchmaker's (8 min)",
+      "texto": "Fictional case. At a watchmaker's, `garantias.txt` (warranties) turns up on the counter's computer. The system says that its content is from 2019 and that yesterday at 18:40 something in that file changed. Elvira, the owner, had never seen it. Write at least three different stories that could leave those two dates. What would you look at to choose between them? Can you think of something that can be done to a file without any of its dates changing? What would make you distrust both? Answer without looking anything up and explain why. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (6 min)"
+    },
+    "lectura": {
+      "titulo": "Four dates, four rules (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which one moves? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "From the dates to the stories (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which story fits? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Consistent isn't the same as true (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What can be stated? (5 min)"
+    },
+    "practica": {
+      "titulo": "Six files and several stories (165 min)"
+    },
+    "error": {
+      "titulo": "The report on four files (20 min)",
+      "pista": "In each statement, look at which date it uses and which rule that date has. Then look for another story that leaves the same four."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (18 min)"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "876775c4ce36",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a cheese dairy, the billing service receives a token issued for the stock service. It looks at its table, sees that it exists and hasn't expired, and accepts it. Which check is missing?",
+      "opciones": [
+        "That the token was issued for the billing service",
+        "That the token is long enough not to be guessed",
+        "That the agent confirms it meant to call billing"
+      ],
+      "explicacion": "That it was issued for billing. The token is genuine and still valid, and even so it wasn't meant for that door. Length helps against guessing, and nobody guessed here. The third asks whoever brings the token: someone who stole it would say yes too. The service receiving it does the check, because it's the one that knows which service it is."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A carousel's broker calls the ticket service. The service answers: `no room at 16:00 (token received: t-5e…)`. What should it give back to the model?",
+      "opciones": [
+        "The complete text, because the model needs to know what happened",
+        "The complete text, with a warning that the token is confidential",
+        "An error of its own, such as “no room”, with nothing from the token"
+      ],
+      "explicacion": "An error of its own. The model learns there's no room, which is what it needs to go on. The first option is right that it has to be told something, and sends too much. The second goes back to asking the model to keep a secret. It's an easy leak to miss, because it only shows up when something fails."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An upholsterer's broker keeps two credentials: one for the fabric service and another for the invoice service. Each service rejects the other's. Someone takes the fabric one. What can they do with it?",
+      "opciones": [
+        "Nothing, because the credential is in the agent's name",
+        "Get into the fabric service while it's valid, and not the invoice one",
+        "Get into both, because the same broker keeps both"
+      ],
+      "explicacion": "Get into fabrics. A separate credential doesn't prevent the theft: it shrinks what the theft is worth. The first mistake is the most dangerous: the token works for whoever holds it, and the name on it isn't checked against anyone. The third confuses where they're kept with what they're for. What's left is to revoke the fabric one; the invoice one goes on working."
+    }
+  }
+}

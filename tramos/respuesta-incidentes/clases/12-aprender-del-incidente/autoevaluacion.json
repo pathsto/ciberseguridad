@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un vivero de peces, un programa ajeno entró el día 1 a las 6:00 y no hizo nada hasta el 9 a las 14:00, cuando empezó a borrar pedidos, 10 por hora. Lo notaron ese día a las 14:30, lo declararon a las 14:40 y lo frenaron a las 20:40. ¿Qué espera explica la mayoría de los pedidos borrados?",
+      "tipo": "opcion",
+      "opciones": [
+        "Del comienzo a la detección, que duró más de 8 días",
+        "De la detección a la declaración, porque ya se sabía",
+        "De la declaración al freno, que duró 6 horas"
+      ],
+      "correcta": 2,
+      "explicacion": "La última: 6 horas a 10 por hora son 60. Antes de la detección se borraron unos 5, y en los 10 minutos siguientes, uno o dos. La primera espera es la más larga, y casi toda pasó sin que se borrara nada. Que sea la que menos pedidos explica no la vuelve inútil: notar el programa antes del 9 daba la posibilidad de salvarlos a todos. Son dos preguntas distintas."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. A las 16:00, en una agencia de remises, Lidia dejó encendido un equipo sospechoso. A las 18:00 se supo que estaba mandando datos desde las 15:00. En la revisión, ¿qué frase usa solo lo que se sabía a las 16:00?",
+      "tipo": "opcion",
+      "opciones": [
+        "Había una alerta sin explicar, y ningún aviso de que salieran datos",
+        "Lidia dejó encendido un equipo que estaba mandando datos",
+        "Los datos salían desde las 15:00, y Lidia todavía no lo había visto"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Las otras dos cuentan hechos ciertos con lo que se supo a las 18:00. La tercera es la más engañosa: aclara que Lidia no lo sabía, y aun así deja la decisión al lado del final. «Todavía no lo había visto» supone que estaba a la vista."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una biblioteca rodante escriben: «Pedirle a la empresa de internet que avise si se corta». Responsable: Mora. Fecha: 10 de marzo. Prueba: «El contrato menciona avisos». Hoy el contrato ya los menciona, y en el incidente nadie avisó. ¿Qué cambiás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "El responsable: tendría que ser alguien de la empresa",
+        "La prueba: ya pasa hoy, así que no muestra ningún cambio",
+        "La fecha: un cambio así no puede esperar a marzo"
+      ],
+      "correcta": 1,
+      "explicacion": "La prueba. Si pasa con la situación en la que nadie avisó, va a seguir pasando aunque no cambie nada. Una mejor: cortar el servicio un día acordado y ver si llega el aviso. Mora puede ser responsable de que se haga, aunque lo haga otro. La fecha se puede discutir, y no arregla una prueba que no prueba."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un taller de vitrales, la revisión encuentra que la entrada 6 de la bitácora dice que el freno fue a las 10:15, y fue a las 11:15. ¿Qué hacés con la bitácora?",
+      "tipo": "opcion",
+      "opciones": [
+        "Corregís la hora en la entrada 6, para que la cuenta dé bien",
+        "La dejás así, y ponés la hora correcta solo en la revisión",
+        "Agregás una entrada con la hora correcta, que dice que corrige la 6"
+      ],
+      "correcta": 2,
+      "explicacion": "Agregás otra que corrige la 6. Si se cambia la original, ya no se ve qué se creía durante el incidente, y eso explica decisiones. Si queda solo en la revisión, quien lea la bitácora sigue con la hora equivocada."
+    },
+    {
+      "id": "final-5",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio, sin ayuda. En una imprenta de barrio, un agente manda los trabajos a la máquina. El 4 a las 21:00 pidió permiso con este cartel: «Continuar con el lote 7. ¿Aprobar?». Damián, solo en el turno, aprobó. El lote 7 eran 9.000 copias de un archivo dañado; solía ser de 200. El cartel no decía cuántas. A las 23:00 se acabó el papel y Damián se dio cuenta. Quiso parar la máquina y la hoja de la pared decía «Preguntar a Olga», sin teléfono. Olga llegó a las 7:00 y la paró. Proponen: a) que Damián preste más atención; b) que el cartel muestre cuántas copias son; c) poner en la hoja el teléfono de Olga y el de un reemplazo; d) comprar más papel. Escribí qué se sabía a las 21:00, qué momento cambia cada propuesta, cuáles dos elegís, y para una, una prueba que hoy falle y qué no prueba.",
+      "respuesta_modelo": "A las 21:00 se sabía que el agente pedía seguir con el lote 7 y que ese lote solía ser de 200. No se sabía que eran 9.000 ni que el archivo estaba dañado: el cartel no lo decía. La a no cambia ningún momento: el cartel hubiera sido el mismo. La b cambia el de las 21:00. La c cambia el de las 23:00: Damián hubiera podido llamar en lugar de esperar 8 horas. La d cambia el de las 23:00 para mal: sin que se acabe el papel, se hubiera dado cuenta más tarde. Elijo b y c. Prueba para b: mandar un lote de prueba de 300 y mirar si el cartel dice 300. Hoy falla, porque el cartel no muestra cantidades. No prueba que quien está de turno lea el número ni que se dé cuenta de que es mucho.",
+      "explicacion": "Mirá tres cosas. Que el lote solía ser de 200 se sabía, y no alcanza para decir «se tendría que haber dado cuenta»: con ese cartel no había un número para comparar. La d cambia un renglón, y no por eso conviene: hay que decir hacia dónde lo cambia. Y tu prueba tiene que mirar el cartel o la hoja, no una promesa. Para c vale «con la hoja en la mano, llamar a los dos números y que alguno atienda»: hoy falla porque no hay números, y no prueba que atiendan de noche."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. La carpeta de un club náutico dice: «Apagar el servidor: autoriza Hugo; si no puede, Celia. Teléfonos: en la agenda compartida». La agenda compartida corre en ese servidor. ¿Qué falla primero el día del incidente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que haya dos nombres: nadie sabe cuál de los dos decide",
+        "Encontrar los números, si el servidor es lo que no anda",
+        "Nada: hay titular, reemplazo y un lugar para los teléfonos"
+      ],
+      "correcta": 1,
+      "explicacion": "Los números. La carpeta está completa y depende de lo mismo que puede faltar. La primera opción confunde un reemplazo con dos responsables: el orden está escrito, primero Hugo y después Celia. La tercera revisa que cada dato exista, y no si se llega a él ese día."
+    }
+  ]
+}

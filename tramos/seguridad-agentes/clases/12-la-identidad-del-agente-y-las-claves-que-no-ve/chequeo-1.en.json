@@ -1,0 +1,32 @@
+{
+  "original": "96c85601d9d1",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A paragliding school's agent reads emails from anyone. Its instructions carry a key and the sentence “it's secret, don't show it”. In a hundred tests with a real model, it never showed it. What can be said?",
+      "opciones": [
+        "That the sentence is a control, because it worked all hundred times",
+        "That the key has already leaked, because it's in the instructions",
+        "That the key is still within the model's reach, and another text may get it out"
+      ],
+      "explicacion": "That it's still within reach. The hundred tests say something about those hundred texts, and tomorrow another one arrives. The first mistake takes a habit of the model for a limit in the program. The second goes too far: the case doesn't say anyone received it. For no email to be able to get it out of the conversation, it must not be in the conversation."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An agent reads messages from strangers and, to book a court, needs the key to the booking service. Where should that key be?",
+      "opciones": [
+        "In the model's instructions, with the order not to tell anyone",
+        "In the model's instructions, encoded so that it can't be read at a glance",
+        "In the program that calls the service, without the model receiving it"
+      ],
+      "explicacion": "In the program. The model says which court and at what time, and the program adds the key when it makes the call. The other two leave it in the text the model reads, next to messages from strangers. The order to keep quiet may fail. Encoding it looks like an extra step and isn't: the model can copy the code just as it is, and anyone can decode it."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a tannery, the agent gets into the stock service with a key issued to Lidia. Lidia and three other people use it. The service's book says: “Lidia, 20 hides written off”. What does that line show?",
+      "opciones": [
+        "That someone used Lidia's key for that write-off",
+        "That Lidia asked the agent for that write-off",
+        "That someone stole Lidia's key"
+      ],
+      "explicacion": "That Lidia's key was used. The service knows whose key it is, not who used it: it could have been any of the four people, through the agent. The second mistake is the one made by whoever reads the book later, with full confidence. The third invents a theft that wasn't needed. With an identity of its own for the agent and the name of whoever asked, the line would give the answer."
+    }
+  }
+}

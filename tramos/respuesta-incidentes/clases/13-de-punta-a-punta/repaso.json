@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Alguien entró a la computadora de una dietética el 5 de mayo. La última copia de la base es del 8. Abre, y el control da `ok`. ¿Qué falta mirar antes de restaurarla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si sus datos coinciden con algo guardado afuera",
+        "Si pesa lo mismo que la copia del día 5",
+        "Nada: el control ya la dio por buena"
+      ],
+      "correcta": 0,
+      "explicacion": "Sus datos. `ok` dice que la base está bien formada, no que un precio sea cierto. Si alguien cambió algo el 6, la copia del 8 lo trae. La tercera opción es el error más común. El peso cambia todos los días con las ventas. Hoy vas a elegir entre cuatro copias."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una verdulería, el agente que atiende pedidos termina su tarea y escribe: «No mandé ningún correo». En su registro hay un paso `enviar_correo`, permitido y con resultado `ok`. ¿Qué anotás como hecho?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no mandó correos, según el agente",
+        "Que hay que preguntarle otra vez",
+        "Que salió un correo, según el registro"
+      ],
+      "correcta": 2,
+      "explicacion": "Que salió un correo. El registro guarda lo que el programa hizo; el mensaje final es un texto que el agente escribió sobre sí mismo. La primera opción cita bien la fuente y elige la más débil. Preguntarle otra vez da otro texto, no otra prueba."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En una vinoteca, un registro dice `2027-05-05T23:40:00-03:00` y otro, `2027-05-06T02:38:00Z`. Los dos relojes andan bien. ¿Qué pasó primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo que dice 23:40",
+        "Lo que dice 02:38",
+        "Falta un dato para saberlo"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo de las 02:38. Las 23:40 en UTC−3 son las 02:40 del 6 en UTC: dos minutos después. Si no se pasan las dos a UTC, parece que hubo tres horas en el medio y al revés. Hoy los registros están en la hora de la radio, y los mensajes, en UTC."
+    }
+  ]
+}

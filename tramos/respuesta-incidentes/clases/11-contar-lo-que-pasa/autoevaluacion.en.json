@@ -1,0 +1,55 @@
+{
+  "original": "d7d326efce1b",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A removals company says in an update: “We have already changed the program's password [6]”. Entry 6 is a decision: “Joaquín changes the password when the loading is finished”. There is no other entry about it. What is wrong?",
+      "opciones": [
+        "Nothing: it cites an entry that exists and is about that",
+        "An update can't talk about passwords",
+        "It tells as done something that was only decided"
+      ],
+      "explicacion": "The entry says it is going to be done. If Joaquín forgot, the update made sure nobody else asked. The first option is the trap: the citation exists and is on the same subject. You ask whether it is done, log it as an action and only then publish it."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. In a city that is in UTC−5, the log says: “The next update goes out at 18:00”. The log is in UTC. What time goes in the update for the customers, who live there?",
+      "opciones": [
+        "18:00",
+        "13:00",
+        "23:00"
+      ],
+      "explicacion": "13:00: you subtract five hours. Copying 18:00 from the log is the easiest mistake, and it makes people think the update never came. 23:00 comes from adding instead of subtracting."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. A dairy farm restored its order database from last night's backup. The database check answered `ok`. An AI agent drafted: “We recovered every order”. Nobody compared the database with anything. Which sentence holds up?",
+      "opciones": [
+        "“We restored last night's backup, and we still have to see whether anything has to be entered”",
+        "“We recovered every order, and the check came out fine”",
+        "“We recovered the orders up to last night, and they are all correct, according to the check”"
+      ],
+      "explicacion": "The first. The `ok` says the database is well formed. It doesn't know which orders came in after the backup or whether any had been altered. The third admits the limit of the backup and claims something nobody looked at. That an agent wrote the sentence doesn't change the question: what supports it?"
+    },
+    "final-4": {
+      "enunciado": "Fictional case. Someone got into a flower shop's website with the account they use to publish, and still has it. There are forty deliveries today, and those customers' phone numbers are on the order sheets. How do you tell them?",
+      "opciones": [
+        "On the website, which is where they bought",
+        "No way at all, until the account is recovered",
+        "By phone, with the order sheets"
+      ],
+      "explicacion": "By phone. On the website, whoever got in can delete the update or change it for another one. It is the usual channel, and that is why it is hard to rule out. Waiting leaves forty people not knowing what is happening with what they bought for today, and there is another way at hand."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. No help. Someone who sells cheese by subscription is in UTC−3. At 13:00 UTC they sent their customers an email: “We had a fault. Your addresses were not affected”. This is the log up to 16:00, in UTC. 1, 12:30, fact: someone got into `suscripciones` (subscriptions) with the account `reparto` (delivery). 2, 12:40, action: they closed `suscripciones`. 3, 14:20, fact (happened 12:10): the customers' addresses and delivery days were downloaded. 4, 14:30, fact: `reparto` also opens the email, and it is still open. 5, 15:00, decision: today's deliveries go ahead; the delivery person shows a paper with the order number. 6, 15:10, question: did they get in again? 7, 15:30, decision: next update at 18:00. The customers' phone numbers are written down on paper. Write the 16:00 update for the customers, with six lines and their citations, which way you send it and which detail you leave out. Then, which new entry would make you change your answer about the channel.",
+      "respuesta_modelo": "By phone, with the numbers on paper. **Corrects:** at 10:00 we said by email that addresses had not been affected. That wasn't true: they were downloaded, along with the delivery days [3]. **What:** someone got into our subscriptions. We closed them at 9:40 [1 2]. **Affects:** people who get cheese delivered to their home [3]. **Do:** today's delivery goes ahead. Ask the delivery person for the paper with your order number before opening the door [5]. **Unknown:** we do not know yet whether they got in again [6]. **Next:** at 15:00 [7]. Not by email, because that account opens it. I leave out the name `reparto`, and that it is still open. I would change the channel if an entry said the account was disabled, the email password changed and its sessions closed: then the email would be usable again.",
+      "explicacion": "The most likely mistake is giving the new fact without naming the sentence in the email. Another is sending it by email, because the earlier one went that way. If you put 18:00, that is in UTC. If you wrote that they got in with `reparto`, that account is still open. If you said “they didn't get in again”, note that entry 6 is a question. Other words are fine if each sentence comes from its entry."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a circus school, the website went down on the same day the company that hosts it announced a fault. The log has the announcement, and also the question “was it because of that?”. The students ask what happened. Which sentence goes in?",
+      "opciones": [
+        "“The website went down because of a fault at the company that hosts it”",
+        "“We do not know yet why the website went down”",
+        "“The website went down, and it wasn't a problem on our side”"
+      ],
+      "explicacion": "It isn't known yet. Two things happening on the same day doesn't show that one caused the other, and the log left it as a question. The first cites an announcement that exists and adds a “because”. The third reaches the same conclusion without naming it."
+    }
+  }
+}

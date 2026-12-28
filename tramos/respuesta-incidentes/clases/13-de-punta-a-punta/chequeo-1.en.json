@@ -1,0 +1,32 @@
+{
+  "original": "fa82a8353d9e",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. At an upholsterer's it is 15:10. The agent that sends quotes is putting prices ten times too low, and the next batch goes out at 15:30. Pausing it doesn't erase its memory or its log, and anyone can do it. What do you do first?",
+      "opciones": [
+        "Restore yesterday's price list",
+        "Pause the agent",
+        "Find out who changed the prices"
+      ],
+      "explicacion": "Pausing it. Another batch goes out at 15:30, and what is sent doesn't come back. It also costs nothing: no trace is lost. Restoring looks like a fix, but it isn't known yet whether the mistake is in the list. Finding out who did it can wait; 15:30 can't."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. At a fishmonger's, someone got into `balanza` (scales) with a key that still works. Everything they left has been removed. The token of the order service can be read on `balanza`, and a new one has been created. What comes before putting it there?",
+      "opciones": [
+        "Revoking the key they got in with",
+        "Telling the customers about the change",
+        "Deleting the old token from the file"
+      ],
+      "explicacion": "Revoking the key. If it still works, the intruder comes back and reads the new token: it would have to be changed again. Deleting the old one from the file neither revokes it nor closes the entry point. What to ask of each step is what it needs to have been done already."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. At a jeweller's, `vitrina` (display case) has been isolated and turned off. Its processes and connections were noted first. Rubén doesn't want to copy the disk until they know how the intruder got in. What do you answer?",
+      "opciones": [
+        "Rubén is right: without the entry point you don't know what to copy",
+        "It is best to turn it on and look for the entry point there",
+        "It is copied now: the entry point is looked for in the copy"
+      ],
+      "explicacion": "It is copied now. The whole disk is copied, so you don't need to know what to look for. And the timeline, which may show the entry point, comes from that copy. Rubén put the steps the other way round. Turning it on writes on the disk you want to study."
+    }
+  }
+}

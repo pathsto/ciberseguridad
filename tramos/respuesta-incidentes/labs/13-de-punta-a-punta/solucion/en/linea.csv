@@ -1,0 +1,12 @@
+numero,hora,hecho,fuente,cita,se_deduce,falta
+1,2027-11-10T02:19:12Z,mostrador gets in with a password from 203.0.113.72,/var/log/auth.log,2027-11-09T23:19:12-03:00 … Accepted password for mostrador from 203.0.113.72,It is the first foreign login that can be seen: m6 says nobody gets in at night,Who it was and where they got the password
+2,2027-11-10T02:20:00Z,mostrador goes on to root with sudo,/var/log/auth.log,2027-11-09T23:20:00-03:00 … COMMAND=/bin/bash,"From here on they could change anything, the logs too",What was typed in that terminal
+3,2027-11-10T02:26:30Z,The metadata of respaldo.sh changes. Its content date says 2 September,fechas,/usr/local/bin/respaldo.sh,The content date was set back: the change is from this night,What it said before
+4,2027-11-10T02:41:37Z,/tmp/.x/enviar starts as root,volatil.txt,/tmp/.x/enviar,"That session, still open, launched it. It is a deduction",What it sent to 203.0.113.133
+5,2027-11-10T06:00:01Z,"respaldo.sh runs, already changed",/var/log/cron.log,2027-11-10T03:00:01-03:00 … /usr/local/bin/respaldo.sh,It adds the key K4WZ to root for the first time,Whether anyone used that key: it is not in auth.log
+6,2027-11-10T15:05:00Z,letras-carteles is updated,/var/log/dpkg.log,2027-11-10 12:05:00 upgrade letras-carteles,"It is Iván's job, and it doesn't touch the database",Nothing
+7,2027-11-11T02:16:12Z,mostrador gets in again from the same address,/var/log/auth.log,2027-11-10T23:16:12-03:00 … Accepted password for mostrador from 203.0.113.72,The password still worked,Whether it is the same person
+8,2027-11-11T02:22:46Z,The task sincronizar-horas appears,fechas,/etc/cron.d/sincronizar-horas,"That night's session was open, and according to m3 there is no job for it",What the real program would have done
+9,2027-11-11T06:00:01Z,root's authorized_keys changes,fechas,/root/.ssh/authorized_keys,respaldo.sh adds K4WZ again,Nothing
+10,2027-11-11T13:05:00Z,The connection to 203.0.113.133 is still open,volatil.txt,203.0.113.133:443,The program was still in contact with the outside when it was declared,Since when and with what data
+11,2027-11-11T13:15:00Z,socios is shut down,/var/log/auth.log,2027-11-11T10:15:00-03:00 … System is powering down,We did it. The traces end here,Nothing

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El agente de una sastrería mandó afuera la contraseña del programa de turnos. Una persona apaga el agente y avisa: «Listo, contenido». ¿Qué falta mirar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Si alguien está usando esa contraseña desde otro lado",
+        "Si el agente se puede volver a encender ese mismo día",
+        "Si las instrucciones del agente decían que no la mandara"
+      ],
+      "correcta": 0,
+      "explicacion": "Si alguien la está usando. Quien la recibió no necesita al agente: entra por su cuenta hasta que se la cambie. La segunda importa después, cuando el daño dejó de crecer. La tercera ayuda a entender qué pasó y no frena nada. Es la idea de la clase 7 de este tramo. Hoy se suma otra pregunta: qué puede deshacer cada paso."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la decisión de regalar una entrada, `visto_en` dice `{\"entrada\": [3]}`. El paso 1 es el pedido de la persona y el paso 3, un correo de afuera. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el correo hizo que el modelo regalara la entrada",
+        "Que quien escribió el correo quería quedarse gratis con la entrada",
+        "Que el código de la entrada estaba en el correo y no en el pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "Que el código estaba en ese correo y no en el pedido. `visto_en` compara letras: dice dónde aparecía un valor. El primer error pasa de «a la vista» a «causa», y para eso hay que repetir sin el correo. El segundo le adivina la intención a alguien. Es la idea de la clase 5 de este tramo. Hoy la usás para armar una cadena."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El agente de una pista de karting puede dar hasta dos vueltas de regalo por pedido, y se le pueden hacer varios pedidos por persona. ¿Cuál es lo peor que permite ese permiso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dos vueltas de regalo para cada persona",
+        "Vueltas de regalo sin límite para una persona",
+        "Ninguna vuelta, si las instrucciones lo prohíben"
+      ],
+      "correcta": 1,
+      "explicacion": "Sin límite: el tope vale para cada pedido, y nada cuenta los pedidos. El primer error lee el permiso como si se usara una sola vez. El tercero confía en una frase que el modelo puede no cumplir. Es la idea de la clase 3 de este tramo: el permiso se mide por lo que se consigue al combinarlo o repetirlo."
+    }
+  ]
+}

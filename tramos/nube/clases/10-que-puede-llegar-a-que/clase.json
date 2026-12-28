@@ -1,0 +1,157 @@
+{
+  "id": "nube/10",
+  "titulo": "Qué puede llegar a qué: redes en la nube",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un prefijo de red como `10.0.2.0/24` y decir qué hace un filtro con estado, como en Redes de datos. La lectura lo recuerda en dos frases.",
+    "Completar funciones cortas en Python: un `if`, un `for` sobre una lista y devolver un valor.",
+    "Abrir una terminal, entrar en una carpeta y correr un programa de Python.",
+    "No hace falta haber usado una nube ni haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué una conexión puede fallar por la dirección, por la ruta o por el permiso, y por qué lo primero que falta puede no ser lo único.",
+    "Por qué una regla bien escrita puede no hacer nada.",
+    "Por qué cerrar puertos no protege un depósito público ni una clave copiada."
+  ],
+  "construir": {
+    "que": "Doce predicciones explicadas; una función en Python que dice si una conexión llega y, si no, qué faltó; las dos reglas corregidas; y seis casos con el lugar donde se arregla cada uno.",
+    "comprobar": "El laboratorio prueba tu función con 483 casos en tres redes y compara tus reglas con lo decidido, por lo que llega y lo que no. Para saber si tu función mira la prioridad, hacé que elija el número más grande: dos de las doce conexiones tienen que cambiar."
+  },
+  "objetivos": [
+    "Predecir si una conexión llega, con la dirección, la ruta y la regla, y decir qué falta primero.",
+    "Encontrar qué regla decide cuando varias hablan de la misma conexión.",
+    "Escribir una función que conteste lo mismo, y compararla con lo predicho.",
+    "Corregir una regla que abre de más y otra que no decide nunca, sin cortar lo que tiene que andar.",
+    "Decidir si un problema se arregla en la red, en la política de acceso o en las dos."
+  ],
+  "minutos": 254,
+  "bibliografia": [
+    {
+      "ref": "google-firewall",
+      "grupo": "base",
+      "para_que": "En inglés. Las partes de una regla, la prioridad, las identidades y las etiquetas. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "google-rutas",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo: qué es una ruta. También la parte 1."
+    },
+    {
+      "ref": "google-orden-firewall",
+      "grupo": "base",
+      "para_que": "En inglés, el último paso de la evaluación: qué pasa en Google si ninguna regla aplica."
+    },
+    {
+      "ref": "google-vpc",
+      "grupo": "base",
+      "para_que": "En inglés, «Internet access requirements»: las tres cosas que hacen falta para salir a internet."
+    },
+    {
+      "ref": "aws-grupos-seguridad",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo. Otro proveedor: reglas que solo permiten."
+    },
+    {
+      "ref": "google-filtro-deposito",
+      "grupo": "base",
+      "para_que": "En inglés, el comienzo. Un depósito que mira desde qué dirección le piden: es una opción del depósito, no una regla de firewall."
+    },
+    {
+      "ref": "python-ipaddress",
+      "grupo": "base",
+      "para_que": "«Redes como contenedores de direcciones»: cómo preguntar si una dirección está en un rango. Se usa en la parte 3."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-3",
+    "pregunta": "c3-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "«Está en una red cerrada» (8 min)",
+      "texto": "Caso ficticio. La Red de Bibliotecas Populares Calafate tiene cinco máquinas en la nube, entre ellas una base de datos con los préstamos. Celia Brizuela, que coordina, pregunta si alguien de afuera puede leer esos datos. Nahuel Ortiz, que se ocupa de los sistemas, contesta con tres frases. Uno: «La base no tiene una dirección de internet, así que desde afuera no se llega». Dos: «Hay una regla que deja entrar a administrar solo desde la biblioteca, así que nadie más entra». Tres: «Y la copia de cada noche está guardada en la nube, que es la misma red cerrada». Para cada frase: ¿te alcanza? ¿Qué mirarías para confirmarla? ¿Cuál te preocupa más, y por qué? Contestá sin buscar nada. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (5 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Dirección, ruta y permiso (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Llega? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Qué regla decide (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Cuál gana? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Lo que una regla de red no protege (7 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Dónde se arregla? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Doce conexiones y dos reglas (150 min)",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/10-que-puede-llegar-a-que",
+      "verifica": "labs/10-que-puede-llegar-a-que/check.sh"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe del club (17 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación preguntá tres cosas: quién empieza la conexión, qué más falta además de lo primero, y si el archivo habla de eso o de otro lugar."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (21 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un parque, alguien borra desde afuera una venta por minuto en la computadora de la calesita, y hoy no hubo copia. La conexión se ve ahora. Nadia propone guardar toda la memoria, que lleva 40 minutos. Anotar la conexión lleva uno. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Guardar la memoria y después aislar",
+        "Anotar la conexión y aislar",
+        "Apagar y copiar el disco"
+      ],
+      "correcta": 1,
+      "explicacion": "Anotar y aislar. El minuto cuesta una venta y guarda lo que el corte se lleva. Los 40 minutos cuestan 40 ventas que no vuelven. Apagar también frena, pero se lleva la conexión sin anotarla. La memoria se puede mirar después de aislar, si sigue encendida."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una murga, a Irene le robaron la contraseña del panel de entradas, y hay una sesión ajena abierta. Con la contraseña se puede abrir otra sesión en cualquier momento. ¿En qué orden se cierra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cerrar las sesiones y después cambiar la contraseña",
+        "Cambiar la contraseña y después cerrar las sesiones",
+        "Cambiar la contraseña, y las sesiones se cierran solas"
+      ],
+      "correcta": 1,
+      "explicacion": "Primero la contraseña. La sesión ajena parece más urgente porque está abierta ahora. Pero si la cerrás con la contraseña vieja viva, abren otra. La tercera es cierta en algunos sistemas y en otros no: se comprueba, no se supone."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una perfumería, el hash del disco original es el de siempre. El de tu copia cambió desde ayer, y nadie anotó por qué. Tu línea de tiempo salió de esa copia. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Anotar el hash nuevo y seguir con esa copia",
+        "Descartar el disco, porque ya no prueba nada",
+        "Copiar otra vez el original y repetir las lecturas"
+      ],
+      "correcta": 2,
+      "explicacion": "Copiar otra vez y repetir. El original no cambió, así que no se perdió nada: cambió tu copia. Seguir con ella deja sin saber qué parte de la línea sale del disco y cuál del cambio. Anotalo también: qué hash dio, cuándo y qué se hizo."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un club de radioaficionados, un equipo tuvo tres horas una conexión abierta con una dirección desconocida. En él estaba la lista de socios. No quedó ningún registro de lo que pasó por ella. ¿Qué va en el expediente?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hubo una conexión de tres horas. No se sabe qué salió",
+        "Copiaron la lista: tuvieron tres horas y estaba ahí",
+        "No salió nada: ningún registro lo muestra"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Las otras dos llenan el mismo hueco, una para cada lado. La segunda pasa de «pudieron» a «lo hicieron». La tercera toma la falta de un registro como prueba de que no pasó. Lo que se hace con quienes figuran en la lista se decide sabiendo que no se sabe."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En una tienda de cotillón declararon un incidente de nivel medio a las 10:00, por una fila de su tabla que se cumple. A las 10:40, el dueño pide subirlo a alto porque está muy preocupado. No hay ningún dato nuevo, y ninguna fila de alto se cumple. ¿Qué hace quien dirige?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo deja, y anota el pedido y qué dato lo haría subir",
+        "Lo sube, porque ante la duda conviene el más alto",
+        "Lo deja, y sigue sin anotar un pedido que no cambia nada"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo deja y lo anota. El nivel sube por hechos. La segunda opción usa una regla que existe, pero para cuando no se sabe qué fila se cumple, y acá se sabe. No anotarlo hace que en una hora se discuta de nuevo. Escribir qué lo haría subir le da al dueño una respuesta."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. Sin ayuda. En una cooperativa de pescadores son las 6:20 UTC. Un programa que nadie puso corre como root en `muelle`, con una conexión abierta a una dirección de afuera. Un agente publica los precios del día a las 6:45, y ayer publicó uno que nadie cargó. Abel pide tres cosas: restaurar ya la copia de anoche, cambiar la contraseña de `muelle` desde el mismo `muelle` y abrir a las 7:00. Zoe autoriza a cortar lo que haga falta. (1) Escribí tus primeros cuatro pasos, en orden, con el motivo de cada uno. (2) ¿Qué falta antes de cada cosa que pide Abel? (3) Al mediodía llega el registro de accesos. Empieza a las 4:00, y el programa corre desde las 2:10. ¿Qué escribís sobre la entrada, y qué dato te haría cambiarlo?",
+      "tipo": "abierta",
+      "respuesta_modelo": "(1) Declaro: hay un programa de root que nadie puso, y dirijo. Anoto el proceso y la conexión de `muelle`, que se pierden al cortar. Corto o aíslo `muelle`, con la autorización de Zoe. Pauso al agente antes de las 6:45, guardando su memoria y su registro. También vale pausar al agente antes: lo que importa es que sea antes de las 6:45 y que la conexión se anote antes de cortarla. Después, copiar el disco. (2) Restaurar: falta saber desde cuándo hay datos alterados, y si la copia de anoche es anterior. Cambiar la contraseña: hacerlo desde un equipo limpio, porque quien tiene root en `muelle` puede leer la nueva. Abrir: falta cerrar la entrada y decidir si se reinstala; mientras tanto se trabaja en papel. (3) «No se sabe por dónde entraron: el registro empieza a las 4:00, y a las 2:10 ya había un rastro». Se cierran todas las entradas posibles. Lo cambiaría otro registro de esa noche, por ejemplo el de otro equipo, que muestre un ingreso antes de las 2:10.",
+      "explicacion": "Tres errores frecuentes: hacer lo que pide Abel porque es lo que más apura, cortar sin anotar la conexión, y escribir en (3) una entrada probable como si estuviera probada. Marcá en tu respuesta qué renglón sostiene cada paso. Si en alguno escribiste «por las dudas», falta el motivo."
+    }
+  ]
+}

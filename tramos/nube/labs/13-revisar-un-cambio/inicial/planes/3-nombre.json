@@ -1,0 +1,59 @@
+{
+  "format_version": "1.0",
+  "resource_changes": [
+    {
+      "address": "nube_base.prestamos",
+      "mode": "managed",
+      "type": "nube_base",
+      "name": "prestamos",
+      "change": {
+        "actions": ["delete", "create"],
+        "before": {
+          "id": "base-41",
+          "nombre": "prestamos",
+          "motor": "postgres",
+          "zona": "sur-1",
+          "copias_dias": 7,
+          "clave_inicial": "tres-gatos-en-el-faro-1912",
+          "etiquetas": { "sistema": "prestamos" }
+        },
+        "after": {
+          "nombre": "prestamos-calafate",
+          "motor": "postgres",
+          "zona": "sur-1",
+          "copias_dias": 7,
+          "clave_inicial": "tres-gatos-en-el-faro-1912",
+          "etiquetas": { "sistema": "prestamos" }
+        },
+        "after_unknown": { "id": true },
+        "before_sensitive": { "clave_inicial": true },
+        "after_sensitive": { "clave_inicial": true },
+        "replace_paths": [["nombre"]]
+      },
+      "action_reason": "replace_because_cannot_update"
+    },
+    {
+      "address": "nube_deposito.copias",
+      "mode": "managed",
+      "type": "nube_deposito",
+      "name": "copias",
+      "change": {
+        "actions": ["no-op"],
+        "before": {
+          "id": "dep-13",
+          "nombre": "calafate-copias",
+          "publico": false,
+          "etiquetas": { "sistema": "copias" }
+        },
+        "after": {
+          "id": "dep-13",
+          "nombre": "calafate-copias",
+          "publico": false,
+          "etiquetas": { "sistema": "copias" }
+        },
+        "after_unknown": {}
+      }
+    }
+  ],
+  "timestamp": "2027-05-03T11:15:00Z"
+}

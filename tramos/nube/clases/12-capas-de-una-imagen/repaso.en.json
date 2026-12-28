@@ -1,0 +1,32 @@
+{
+  "original": "e22b38d10608",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A puppet workshop runs a program in a container with no capabilities, with the system call filter in place and with its image read-only. So that it can request the week's shows, they mount a folder with a key into it. Can the program read that key?",
+      "opciones": [
+        "No: it is read-only",
+        "No: all its capabilities were taken away",
+        "Yes: the folder was given to it"
+      ],
+      "explicacion": "Yes. Those limits separate the program from the rest of the machine, and not from what is put inside with it. The most likely mistake is the first: read-only prevents writing, not reading. Today you will look at what already comes inside the container before anything is mounted into it."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A music library has a long-lived key that only one program uses. Yesterday someone pasted it by mistake into an email to forty people. The program can be stopped for a day without bothering anyone. What is done first?",
+      "opciones": [
+        "Revoke the key, and then create another",
+        "Ask the forty people to delete the email",
+        "Create another, and revoke the old one at the end of the month"
+      ],
+      "explicacion": "Revoke it. Forty people already have it, and while it works any of them can use it. The most likely mistake is the third: it is an order that suits when the key hasn't been copied and the work can't stop, and here it is the opposite. Asking them to delete the email can be done as well, but it can't be checked."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A chess club keeps its members' records in a bucket. Its policy lets anyone read. The general block on public access is on, and from outside nothing opens. What state is that bucket in?",
+      "opciones": [
+        "Closed: it can't be read from outside",
+        "Open, and covered by the block",
+        "Open: anyone can read it today"
+      ],
+      "explicacion": "Open and covered. It can't be read today, and the policy that opens it is still written: the day someone turns the block off, it is in plain sight. The most likely mistake is the first, because the test from outside comes out fine. Today you will see something else that is covered without being removed."
+    }
+  }
+}

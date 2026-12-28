@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Pasás un resumen por tu control y contesta «está todo lo de la lista». ¿Qué sabés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el resumen no deja afuera nada que cambie la decisión",
+        "Que las frases del resumen son ciertas",
+        "Que cada cosa que anotaste aparece en el resumen"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera, y nada más. El control no mira si las frases son ciertas: busca ids y datos. Tampoco sabe de lo que no anotaste. El error más probable es el primero, porque «está todo» suena a que no falta nada."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Regla de un vivero de plantas acuáticas: «se llama si la cuenta dada de baja entró en algún equipo». El resumen dice, con su evento, que la cuenta dada de baja entró en `ventas` a las 23:10. El control marca que falta un renglón de tu lista: «la fuente estuvo completa toda la noche». ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Llamar: la regla ya se cumplió, y ese dato no la da vuelta",
+        "Esperar a saber si la fuente estuvo completa para decidir",
+        "No llamar: si falta un renglón, el resumen no vale"
+      ],
+      "correcta": 0,
+      "explicacion": "Llamar. Ya entró, y saber si faltaron datos a otra hora no cambia eso. Ese renglón hace falta para lo contrario, para decir que **no** entró. El error más probable es el segundo: tomar todo lo que marca el control como igual de importante."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. La lista pide la relación entre N-03 y N-09 por la cuenta `sol`. El resumen dice: «No se pudo confirmar que N-03 y N-09 sean de la cuenta sol». El control la da por encontrada. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "El control anda mal, porque tendría que haber dicho que falta",
+        "La frase nombra lo que se buscaba y dice que no se sabe",
+        "La relación quedó confirmada, porque los dos ids y la cuenta están en una frase"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. El control hizo lo que promete: encontró los ids y el dato juntos. Qué dice la frase lo lee una persona, que ahora tiene que abrir los registros. El error más probable es el tercero. El primero le pide que entienda la frase, y no es para eso: sirve para saber dónde mirar."
+    }
+  ]
+}

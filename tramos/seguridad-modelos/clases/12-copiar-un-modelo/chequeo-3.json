@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Para la salina que abre su modelo a otras, ¿qué cambio y qué frase se sostienen mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un decimal y 20 consultas por cuenta: «con menos consultas, queda protegido»",
+        "Solo la categoría: «copiarlo pide más consultas, y sigue siendo posible»",
+        "Solo la categoría: «sin la probabilidad, la copia es imposible»"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Las otras salinas solo tapan o dejan: la categoría les alcanza, y la frase dice lo que se gana y lo que no. La primera deja un detalle que nadie usa y promete de más: abrir cuentas pide un correo. La tercera acierta el cambio y se equivoca en la promesa. Compará con tu frase: tendría que decir qué sigue siendo posible."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Para copiar un modelo hicieron falta 90 consultas. Se pone un límite de 40 por cuenta y por mes. ¿Qué cambia para quien quiere copiarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Necesita tres cuentas, o tres meses con una",
+        "Su copia sale peor, porque junta respuestas de cuentas distintas",
+        "Ya no puede: ninguna cuenta llega a 90"
+      ],
+      "correcta": 0,
+      "explicacion": "Tres cuentas o tres meses: 40, 40 y 10. La copia sale igual, porque son las mismas preguntas con las mismas respuestas, y al modelo no le importa quién preguntó. La tercera es cierta para una cuenta en un mes, y de ahí salta a que nadie puede."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. En un jardín de cactus, quien riega ve solo «regar» o «esperar». Tiene agua para 5 macetas y hoy 12 dicen «regar». Pide ver la probabilidad. La pantalla es interna. ¿Qué conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dejarle solo la categoría, porque cualquier detalle de más ayuda a copiar",
+        "Mostrar la probabilidad en todas las pantallas, también en la de afuera",
+        "Darle un orden de urgencia, o los decimales que le permitan elegir 5"
+      ],
+      "correcta": 2,
+      "explicacion": "Darle lo que le permite elegir, en su pantalla. Usa el orden para decidir, y la pantalla no se ve desde afuera. La primera aplica la regla sin mirar qué hace la persona: sacar un detalle que se usa tiene un costo. La segunda resuelve lo de quien riega y le muestra a todo el mundo algo que nadie más pidió."
+    }
+  ]
+}

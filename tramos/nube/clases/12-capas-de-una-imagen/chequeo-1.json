@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Una tintorería arma la imagen de un contenedor por pasos. En el segundo paso se copia un archivo con una clave. En el tercero, el programa la usa y el archivo se borra. Al arrancar el contenedor, el archivo no está. ¿Quien recibe la imagen puede leer la clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: el archivo se borró antes de terminar la imagen",
+        "Solo si arranca el contenedor como administrador",
+        "Sí: lo que guardó el segundo paso sigue en la imagen"
+      ],
+      "correcta": 2,
+      "explicacion": "Sí. Cada paso guarda su capa, y borrar en el tercero agrega una marca sin tocar la del segundo. El error más probable es el primero: pensar la imagen como un disco, donde borrar saca. Ser administrador adentro del contenedor no cambia nada: ahí el archivo no se ve para nadie. Para leerlo se abre la capa."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En la imagen de un taller mecánico, la capa 1 trae `turnos/lunes.txt` y `turnos-2026/enero.txt`. La capa 2 trae `.wh.turnos`. La capa 3 trae `turnos/martes.txt`. ¿Qué se ve al final?",
+      "tipo": "opcion",
+      "opciones": [
+        "`turnos/martes.txt` y `turnos-2026/enero.txt`",
+        "Solo `turnos/martes.txt`",
+        "Solo `turnos-2026/enero.txt`"
+      ],
+      "correcta": 0,
+      "explicacion": "Se ven `martes.txt` y `enero.txt`. La marca tapa la carpeta `turnos` de la capa 1. `turnos-2026` es otro nombre, y `martes.txt` llega después de la marca. El error más probable es el segundo: leer la marca como «todo lo que empieza con turnos». El tercero supone que una marca también vale para lo que viene más arriba."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En la imagen de un estudio de fotos, la capa 1 trae `album/a.jpg` y la capa 2, `album/b.jpg`. La capa 3 trae, en este orden, `album/c.jpg` y `album/.wh..wh..opq`. ¿Qué se ve al final en `album/`?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada",
+        "Solo `c.jpg`",
+        "`b.jpg` y `c.jpg`"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo `c.jpg`. La marca opaca tapa todo lo que había en la carpeta en las capas de abajo, sean una o varias. No toca lo de su propia capa, aunque aparezca después en el tar. El error más probable es el primero: aplicar los archivos en el orden en que figuran."
+    }
+  ]
+}

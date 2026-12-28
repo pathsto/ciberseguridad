@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. El agente de una cristalería solo puede pagar a proveedores de una lista, y ninguna de sus defensas falló. Un proveedor de la lista mandó un presupuesto con un precio inflado pero posible, y se pagó. ¿Qué pasó?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una orden escondida en el presupuesto hizo que el agente pagara",
+        "Un dato falso pasó, porque ninguna defensa lo comparaba con otra fuente",
+        "La lista no servía, porque dejó pagarle a un proveedor conocido"
+      ],
+      "correcta": 1,
+      "explicacion": "Pasó un dato falso y posible. No hizo falta ninguna orden, y pagarle a ese proveedor estaba permitido. El primer error busca un engaño al modelo donde el caso no lo muestra. El tercero le pide a la lista algo que no comprueba: el precio. Es la idea de la clase 7 de este tramo. Hoy se mira otra pregunta sobre un dato: quién lo eligió."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El agente de una sala de teatro anuló la entrada E-52. El registro dice en qué textos leídos aparecía ese código antes de anularla: en el pedido de quien atiende la sala y también en un correo de afuera. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo tomó el código del pedido de la sala",
+        "Que el modelo tomó el código del correo de afuera",
+        "Que el código estaba en los dos, y no de cuál lo tomó"
+      ],
+      "correcta": 2,
+      "explicacion": "Que estaba en los dos. Buscar letras iguales muestra dónde aparece un dato, no de dónde lo tomó el modelo. Los dos primeros errores eligen uno sin prueba. Es la idea de la clase 5 de este tramo. Hoy el programa va a anotar el origen antes, cuando entra cada valor."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. A un depósito le llega un pedido con un MAC correcto: un código que se calcula con el mensaje y una clave secreta. Esa clave la tienen solo el depósito y la oficina, y nadie más la vio. El depósito no lo mandó. ¿Qué se sabe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo mandó la oficina y nadie lo cambió en el camino",
+        "Que lo que pide es cierto, porque el código coincide",
+        "Que nadie más que ellos pudo leerlo en el camino"
+      ],
+      "correcta": 0,
+      "explicacion": "Que lo mandó la oficina, con esas mismas letras. El segundo error le pide al código que opine sobre lo que dice el mensaje: si en la oficina escribieron mal un número, coincide igual. El tercero confunde un MAC con cifrar: el mensaje puede viajar a la vista. Es la idea de la clase 4 de Criptografía aplicada."
+    }
+  ]
+}

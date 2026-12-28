@@ -1,0 +1,135 @@
+{
+  "id": "agentes-en-operaciones/09",
+  "titulo": "Resumir sin perder el dato que cambia la decisión",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un registro y distinguir «no pasó» de «no se puede saber», como en la clase 1 de Detección y operaciones de seguridad.",
+    "Saber que una afirmación de un agente lleva tipo y evidencia, como en la clase 2 de este tramo. La clase lo recuerda en dos frases.",
+    "Completar una función corta de Python con `if` y `for`. Hay una vía sin correr nada.",
+    "No hace falta haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué un resumen puede llevar a la decisión equivocada con todas sus frases ciertas.",
+    "Por qué la lista de lo que no puede faltar se escribe antes de leer el resumen.",
+    "Por qué un control que dice «está todo» solo habla de lo que anotaste."
+  ],
+  "construir": {
+    "que": "Un control en Python que busca en un resumen los hechos y las relaciones de tu lista por sus identificadores, seis decisiones tomadas con el resumen y con los eventos, y la plantilla de resumen que le pedirías al agente.",
+    "comprobar": "Corré `python3 revisar.py`: prueba tu control con frases que tiene que aceptar y otras que no. Después corré `python3 correr.py referencia`: compara tus decisiones con las de referencia y muestra qué falta en cada resumen. Si sacás de tu lista un renglón que faltaba y el control pasa a decir que está todo, ves su límite."
+  },
+  "objetivos": [
+    "Juzgar un resumen por la decisión que permite tomar, y no por su largo ni porque todo sea cierto.",
+    "Escribir, a partir de una regla, qué hechos y qué relaciones no pueden faltar, antes de leer el resumen.",
+    "Distinguir si a un resumen le falta un hecho, una relación o el aviso de que no hubo datos.",
+    "Escribir un control que busque cada hecho y cada relación por sus identificadores, y mostrar qué no detecta.",
+    "Pedirle a un agente un resumen con una plantilla que haga visible lo que suele perderse."
+  ],
+  "requiere": [
+    "deteccion/01"
+  ],
+  "minutos": 293,
+  "bibliografia": [
+    {
+      "ref": "omision",
+      "grupo": "base",
+      "para_que": "En inglés, la introducción y el §4.4, con la tabla 2. Es la lectura de la práctica: resúmenes que conservan los hechos y pierden la relación entre ellos. Los que fallaron tenían la orden de ocultar."
+    },
+    {
+      "ref": "owasp-evidencia",
+      "grupo": "profundizar",
+      "para_que": "En inglés, la pregunta 4. Para seguir con lo que falta: cómo saber si se notaría que en un registro falta un evento."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Ocho frases o una sola (7 min)",
+      "texto": "Caso ficticio. Cubrís la guardia de un complejo de aguas termales. Un agente, un programa donde un modelo de lenguaje elige los pasos, leyó los registros de la noche y te dejó dos resúmenes. El primero tiene ocho frases: cuántos ingresos fallaron, en qué equipos, qué copias terminaron. El segundo tiene una sola. Comprobaste las nueve frases, y son ciertas. Tenés que decidir si despertás a alguien. ¿Con cuál de los dos decidirías, y por qué? ¿Qué podría faltar aunque todo sea cierto? ¿Cómo te darías cuenta? Contestá sin buscar nada. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Todo cierto, y falta lo que importa (9 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Alcanza para decidir? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "La lista se escribe antes (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué va en la lista? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué no detecta el control (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué quiere decir «está todo»? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Seis resúmenes para la guardia (185 min)",
+      "archivo": "practica.md",
+      "lab": "labs/09-resumir-sin-perder",
+      "verifica": "labs/09-resumir-sin-perder/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe para Elsa (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación, separá tres preguntas: qué dice el resumen, qué dicen los eventos y qué pide la regla."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (22 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

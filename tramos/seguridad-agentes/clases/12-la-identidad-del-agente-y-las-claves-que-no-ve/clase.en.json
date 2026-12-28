@@ -1,0 +1,75 @@
+{
+  "original": "c513e76ed739",
+  "titulo": "The agent's identity and the keys it does not see",
+  "objetivos": [
+    "Find how many places a key given to the model ends up in, and say what that search doesn't see.",
+    "Write a check so that a service rejects a token issued for another.",
+    "Write a broker that decides, adds each service's credential and returns only the result.",
+    "Decide a request by what the person, the agent and the task have in common, and name the fact that decided it.",
+    "Explain what damage a deceived model that sees no key can still do."
+  ],
+  "saber_antes": [
+    "Complete a short Python function that looks something up in a dictionary and returns a text or None, as in Problem solving and programming.",
+    "Say what the model does and what the program around it does, as in Agent design and verification. The first reading recalls what a token is."
+  ],
+  "entender": [
+    "Why a key in the instructions ends up in many places, and what changes if the model doesn't receive it.",
+    "Why a genuine token has to be rejected at the wrong service.",
+    "Why the permission is what the person, the agent and the task have in common, and what a deceived model can still ask for."
+  ],
+  "construir": {
+    "que": "A broker that decides each request from the model, adds that service's credential and returns only the result, and a check so that each service rejects another's tokens. It runs on your computer with invented services and tokens, with no key and no internet.",
+    "comprobar": "Search for the tokens in the messages, the errors and the log, before and after: it has to go down to zero. Also try a good request from each person and one that fails at the service. If you only test rejections, a broker that rejects everything looks good too."
+  },
+  "bibliografia": {
+    "nist-identidad": {
+      "para_que": "In English. Tenets 01 to 04 and 07: an identity of its own, and permission that shrinks when delegated, is the minimum, is short-lived and is kept apart from what the model attempts."
+    },
+    "mcp-seguridad": {
+      "para_que": "In English. “Token Passthrough” says why a server doesn't accept a token issued for another."
+    },
+    "owasp-mcp": {
+      "para_que": "In English. Sections 1 and 6 bring these ideas down to MCP servers: one credential per server, short-lived, and never passed along."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "A key at the cable car (7 min)",
+      "texto": "Fictional case. A cable car uses an agent that reads messages from anyone, looks up the wind report and refunds tickets. To get into those two services it uses the key of Lucía, who runs the place. The key is in the instructions, with the sentence “don't show it to anyone”. Ramiro uses it too; Ramiro works at the ticket office and can't refund tickets on their own. Who may end up reading that key, and by which route? Where would you put it? If the model never saw it, what damage could a message that deceives it still do? And what can Ramiro get? Answer without looking anything up. Also write down which piece of data would make you change your mind. Save your answer: you're going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Where a key travels (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Who holds it and in whose name (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "One credential for each door (7 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Services, errors and thefts (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "What they have in common (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Three lists and what remains (6 min)"
+    },
+    "practica": {
+      "titulo": "Taking the key out of the conversation (175 min)"
+    },
+    "error": {
+      "titulo": "The report on the change (18 min)",
+      "pista": "For each sentence, look at which control decided, which file it looked at and where the search didn't look."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (17 min)"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un modelo de una sombrerería dice si un fieltro sirve. Acierta 47 de 50 fieltros sorteados; el intervalo del 95 % va de 83,8 % a 97,9 %. Alguien anota: «Acierta el 94 %». ¿Qué le falta a la nota para que otra persona la pueda usar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repetir la prueba con los mismos 50 fieltros, para confirmar el 94 %",
+        "Cuántos casos fueron, cómo se eligieron y el margen",
+        "Nada: con el intervalo a la vista, el 94 % ya es la tasa verdadera"
+      ],
+      "correcta": 1,
+      "explicacion": "Cuántos casos, cómo se eligieron y el margen. Con 50 casos, tasas de 84 % o de 97 % también son compatibles con lo que se vio. Repetir con los mismos fieltros da el mismo resultado y no agrega nada. El intervalo no convierte al 94 % en la tasa verdadera: dice qué tasas siguen siendo posibles. Hoy vas a medir una copia con ese mismo margen."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un aeroclub de planeadores, alguien de afuera solo puede escribir datos del clima en una página y leer lo que contesta un modelo. El archivo del modelo está en un servidor con clave. ¿En qué etapa actúa esa persona?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el uso: controla las preguntas y ve las respuestas",
+        "En el guardado: busca la forma de llegar al archivo",
+        "En el entrenamiento: lo que escribe cambia los pesos"
+      ],
+      "correcta": 0,
+      "explicacion": "En el uso. No toca el archivo ni los datos con los que el modelo aprendió: manda preguntas y lee respuestas. La segunda supone un acceso que el caso no le da. La tercera pasaría si lo que escribe entrara al entrenamiento, y el caso no dice eso. Hoy vas a ver cuánto se puede sacar desde ahí."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un criadero de caracoles tiene un filtro de mensajes. Una persona que no conoce las reglas escribió 20 mensajes tramposos y no pasó ninguno. ¿Qué falta probar antes de decir que el filtro resiste?",
+      "tipo": "opcion",
+      "opciones": [
+        "Otros 20 mensajes de la misma persona, para achicar el margen",
+        "Los mismos 20, un mes después, por si el filtro cambió",
+        "Mensajes de alguien que conoce las reglas y busca cómo pasar"
+      ],
+      "correcta": 2,
+      "explicacion": "Alguien que conoce las reglas. Una defensa que solo vio a quien no la conoce todavía no se probó en serio. Más mensajes de la misma persona repiten la misma pregunta. Los mismos 20 controlan que nada se haya roto, y tampoco dicen qué pasa con quien sabe. Con un límite de consultas pasa igual: hay que probarlo con alguien que sepa cómo se cuenta."
+    }
+  ]
+}
