@@ -1,7 +1,7 @@
 Una aplicación recuerda a quien ya salió, le muestra a cada uno cosas de otros y pierde entregas sin avisar. Encontrás qué falla en cada pedido, lo corregís y mostrás, pedido por pedido, qué cambió.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 1, 3 y 4 usan las clases 9, 11 y 12, para profundizar: podés saltearlas. Hacé la 2, la de los permisos, que es la del objetivo 2. Para esa parte alcanza con leer «El caso» hasta el final de «Los permisos». Lleva unos 45 minutos.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 1, 3 y 4 usan las clases 9, 11 y 12, para profundizar: podés saltearlas. Hacé la 2, que es la del objetivo 2. Para esa parte alcanza con leer «El caso» hasta el final de «Los permisos». Lleva unos 45 minutos.
 -->
 
 - **Ayuda permitida: documentación.** Valen las clases 9 a 12 y la documentación de lo que usan. El asistente es optativo y entra recién cuando terminaste.

@@ -1,7 +1,7 @@
 Recibís una página que se ve bien y falla al usarla, el registro de lo que pidió el navegador y un repositorio con varios cambios mezclados. Encontrás por qué falla, la arreglás y guardás cada cambio por separado.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 1, 2 y 3 usan las clases 1, 2 y 4, para profundizar: podés saltearlas. Hacé la 4, la de los cambios, que es la del objetivo 4. Para esa parte alcanza con leer el comienzo de «El caso» y «El repositorio». Lleva unos 45 minutos.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 1, 2 y 3 usan las clases 1, 2 y 4, para profundizar: podés saltearlas. Hacé la 4, que es la del objetivo 4. Para esa parte alcanza con leer el comienzo de «El caso» y «El repositorio». Lleva unos 45 minutos.
 -->
 
 - **Ayuda permitida: documentación.** Valen las clases 1 a 4 y la documentación de lo que usan. El asistente es optativo y entra recién cuando terminaste.

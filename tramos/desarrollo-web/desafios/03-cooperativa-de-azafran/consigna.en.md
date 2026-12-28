@@ -1,11 +1,11 @@
 ---
-original: 7905a57c70f0
+original: 28464aa901f8
 ---
 
 An application remembers people who have already logged out, shows each person things that belong to others, and loses deliveries without a warning. You find out what fails in each request, fix it and show, request by request, what changed.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Parts 1, 3 and 4 use classes 9, 11 and 12, to go deeper: you can skip them. Do part 2, the one about the permissions, which is the one for objective 2. For that part it is enough to read “The case” up to the end of “The permissions”. It takes about 45 minutes.
+**If you did only the essential classes, there is a shorter version.** Parts 1, 3 and 4 use classes 9, 11 and 12, to go deeper: you can skip them. Do part 2, which is the one for objective 2. For that part it is enough to read “The case” up to the end of “The permissions”. It takes about 45 minutes.
 -->
 
 - **Allowed help: documentation.** Classes 9 to 12 and the documentation for what they use are fine. The assistant is optional and only comes in once you have finished.

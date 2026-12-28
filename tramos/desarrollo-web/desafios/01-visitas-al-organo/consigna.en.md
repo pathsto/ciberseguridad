@@ -1,11 +1,11 @@
 ---
-original: 6faf0a020bdb
+original: 0736372ba1f0
 ---
 
 You get a page that looks fine and fails when it is used, the log of what the browser requested, and a repository with several changes mixed together. You find out why it fails, fix it and save each change separately.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Parts 1, 2 and 3 use classes 1, 2 and 4, to go deeper: you can skip them. Do part 4, the one about the changes, which is the one for objective 4. For that part it is enough to read the beginning of “The case” and “The repository”. It takes about 45 minutes.
+**If you did only the essential classes, there is a shorter version.** Parts 1, 2 and 3 use classes 1, 2 and 4, to go deeper: you can skip them. Do part 4, which is the one for objective 4. For that part it is enough to read the beginning of “The case” and “The repository”. It takes about 45 minutes.
 -->
 
 - **Allowed help: documentation.** Classes 1 to 4 and the documentation for what they use are fine. The assistant is optional and only comes in once you have finished.
