@@ -1,10 +1,12 @@
 ---
-original: 7539467037f0
+original: d191294717c9
 ---
 
 An application that works every day has to change three things: a library, the way it starts and a table with data. You decide each step, write it down and prepare how to go back if something goes wrong.
 
+<!-- con-niveles
 **This challenge uses classes to go deeper throughout:** 13, 14 and 15. If you did only the essential ones, leave it for when you do those classes.
+-->
 
 - **Allowed help: documentation.** Classes 13 to 15 and the documentation for what they use are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. Everything you need is on this page: there is nothing to install, no terminal to open and no account to have.

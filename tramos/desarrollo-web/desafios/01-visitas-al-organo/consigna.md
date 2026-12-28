@@ -1,6 +1,8 @@
 Recibís una página que se ve bien y falla al usarla, el registro de lo que pidió el navegador y un repositorio con varios cambios mezclados. Encontrás por qué falla, la arreglás y guardás cada cambio por separado.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 1, 2 y 3 usan las clases 1, 2 y 4, para profundizar: podés saltearlas. Hacé la 4, la de los cambios, que es la del objetivo 4. Para esa parte alcanza con leer el comienzo de «El caso» y «El repositorio». Lleva unos 45 minutos.
+-->
 
 - **Ayuda permitida: documentación.** Valen las clases 1 a 4 y la documentación de lo que usan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. Todo lo que hace falta está en esta página: no hay que instalar nada, abrir una terminal ni tener una cuenta.
@@ -247,13 +249,13 @@ Lo que se sabe:
 
 ## Qué tenés que hacer
 
-1. **Los pedidos** (para profundizar).
+1. **Los pedidos**<!-- con-niveles  (para profundizar)-->.
    - **a.** Leé los tres archivos, sin mirar el registro. ¿Qué archivos pide el navegador la primera vez que se abre la página, y cuál los nombra? ¿Qué archivo está nombrado y no se pide?
    - **b.** ¿Qué se pierde con cada uno de los dos 404, y qué sigue andando?
    - **c.** A las 10:05 no figura `organo.css`. ¿Esa vez la página se vio sin estilos? Contestá con una línea del registro.
    - **d.** Explicá por qué quedaron dos reservas. Escribí qué cambia en el formulario y qué cambia en el servidor para que abrir de nuevo esa dirección, desde el historial o con un enlace, no guarde nada. Con esos dos cambios, ¿es imposible que un envío quede guardado dos veces?
-2. **La página** (para profundizar). Además del método, hay **ocho cosas** para arreglar entre `visitas.html` y `organo.css`: seis en el HTML y dos en la hoja de estilos. Una de las seis se repite en varias filas. De cada una escribí cómo queda la línea y qué prueba a mano muestra el problema.
-3. **El programa** (para profundizar). `visitas.js` tiene **cinco errores**, y algunos tapan a otros.
+2. **La página**<!-- con-niveles  (para profundizar)-->. Además del método, hay **ocho cosas** para arreglar entre `visitas.html` y `organo.css`: seis en el HTML y dos en la hoja de estilos. Una de las seis se repite en varias filas. De cada una escribí cómo queda la línea y qué prueba a mano muestra el problema.
+3. **El programa**<!-- con-niveles  (para profundizar)-->. `visitas.js` tiene **cinco errores**, y algunos tapan a otros.
    - **a.** Con el archivo como está, alguien elige «Jueves». ¿Qué filas se ven y qué dice el aviso?
    - **b.** Se corrige un solo error, y ahora elegir «Jueves» esconde filas. Después alguien elige «Sábado». ¿Qué filas se ven y qué dice el aviso?
    - **c.** Se corrige un solo error, otro, y ahora la lista del grupo queda a la vista después de tocar «Sumar». Alguien suma `Coro <norte>` con 3 y después `Ana` con 2. ¿Qué se lee en la lista y qué dice el total?
@@ -266,7 +268,7 @@ Lo que se sabe:
 
 ## Qué entregás
 
-Un solo texto con las cuatro partes, o con la 4 si hacés la versión esencial. No hace falta copiar los archivos enteros: alcanza con las líneas que cambian. Un error de tipeo no importa si se entiende qué hace la línea.
+Un solo texto con las cuatro partes<!-- con-niveles , o con la 4 si hacés la versión esencial-->. No hace falta copiar los archivos enteros: alcanza con las líneas que cambian. Un error de tipeo no importa si se entiende qué hace la línea.
 
 ## Comprobá tu trabajo
 
@@ -280,15 +282,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Un commit:** leé qué líneas salen y cuáles entran, y preguntate si tienen un solo motivo.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuenta el cuarto. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuenta el cuarto.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá todas tus partes en un solo mensaje. En la esencial van sin lo que salteaste.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá todas tus partes en un solo mensaje.<!-- con-niveles  En la esencial van sin lo que salteaste.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede inventar un error de más, saltearse uno o decir que probó la página sin haberla abierto. No le creas sin mirar:
 

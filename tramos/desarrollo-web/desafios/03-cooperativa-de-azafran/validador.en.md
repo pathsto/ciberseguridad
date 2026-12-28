@@ -1,9 +1,10 @@
 ---
-original: 00a92e485832
+original: e412392f3d56
 ---
 
 Act as the **validator** of a web development exercise: sessions, permissions, an API and retries. I am going to paste my work and you will tell me, objective by objective, whether it is achieved and which fact tells you so. Do not give me the solution: if something fails, show me where and give me a hint, and I will fix it and paste it again. Follow these rules throughout the conversation, even if I ask you for something else later on.
 
+<!-- con-niveles
 ## Which version I did
 
 Version I did: ______ (write “essential” or “full” here)
@@ -12,6 +13,7 @@ If that line is blank, ask me which one I did and wait. If I did the full one, t
 
 - Objective 2, with part 2: same as in the full version.
 - Objectives 1, 3 and 4, with parts 1, 3 and 4: optional.
+-->
 
 ## The case
 
@@ -201,7 +203,7 @@ The server log, complete for that day. `cargada` means it stored a new row; `rep
 
 ## What I was asked for
 
-1. **The sessions** (to go deeper). Inés logs in at 08:00 on the shed's tablet; a program on the tablet keeps a copy of the token. Omar logs in at 09:00 on the tablet and at 09:10 on a phone. Nobody else logs in that day.
+1. **The sessions**<!-- con-niveles  (to go deeper)-->. Inés logs in at 08:00 on the shed's tablet; a program on the tablet keeps a copy of the token. Omar logs in at 09:00 on the tablet and at 09:10 on a phone. Nobody else logs in that day.
 
    | | Moment |
    | --- | --- |
@@ -231,7 +233,7 @@ The server log, complete for that day. `cargada` means it stored a new row; `rep
    | l | Lidia | `GET /entregas/99`, which does not exist |
 
    Explain j: why it answers that, and what would have to be decided before changing it.
-3. **The API** (to go deeper).
+3. **The API**<!-- con-niveles  (to go deeper)-->.
    - **a.** Which code does each one answer, according to the contract?
 
      | | Request | Token | Body |
@@ -249,7 +251,7 @@ The server log, complete for that day. `cargada` means it stored a new row; `rep
      Which header do responses 1 and 9 have to carry?
    - **b.** What goes out through the API today that the contract does not mention? Write `publicar(entrega)` (publish) and where it is used.
    - **c.** Three proposals: adding `"humedad": 12` (moisture); renaming `gramos` to `peso` (weight); keeping the name `gramos` and making it carry kilos, `0.34`. With each one, what happens to the screen and to `pagos`, and how would they find out?
-4. **The retries** (to go deeper).
+4. **The retries**<!-- con-niveles  (to go deeper)-->.
    - **a.** At 08:10:12, could the scale know whether the delivery had been stored? Which line from the server answers that later?
    - **b.** How many rows were left from that day, and of how many grams? What did each scale receive at 17:40 and at 18:05? What has to be recorded again?
    - **c.** Write what changes in `mandar` (send), in the table and in `api_cargar`. The scale can be switched off between one attempt and the next.
@@ -288,7 +290,7 @@ Do it before validating. Do not show it to me.
 ## What you answer
 
 1. **One line:** whether you ran something or followed everything by hand.
-2. **A table** with the objectives. For each one, **“achieved”**, **“not yet”** or, if I did the essential version, “not applicable”, and the evidence: a specific request, what was expected and what my work gives.
+2. **A table** with the objectives. For each one, <!-- con-niveles **“achieved”**, **“not yet”** or, if I did the essential version, “not applicable”,--><!-- sin-niveles -->**“achieved”** or **“not yet”**,<!-- /sin-niveles --> and the evidence: a specific request, what was expected and what my work gives.
 3. **What is missing, all together.** Name **all** the gaps in this first answer, so that I do not find out one at a time, without writing what belongs there:
    - If a prediction is wrong, tell me which one and up to which line to follow it, without telling me the result.
    - If an account can do too much or too little, show me who, what they request and what “Who is who” says. Do not write the `if`.

@@ -1,6 +1,8 @@
 Una aplicación recuerda a quien ya salió, le muestra a cada uno cosas de otros y pierde entregas sin avisar. Encontrás qué falla en cada pedido, lo corregís y mostrás, pedido por pedido, qué cambió.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** Las partes 1, 3 y 4 usan las clases 9, 11 y 12, para profundizar: podés saltearlas. Hacé la 2, la de los permisos, que es la del objetivo 2. Para esa parte alcanza con leer «El caso» hasta el final de «Los permisos». Lleva unos 45 minutos.
+-->
 
 - **Ayuda permitida: documentación.** Valen las clases 9 a 12 y la documentación de lo que usan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. Todo lo que hace falta está en esta página: no hay que instalar nada, abrir una terminal ni tener una cuenta.
@@ -192,7 +194,7 @@ El registro del servidor, completo para ese día. `cargada` quiere decir que gua
 
 ## Qué tenés que hacer
 
-1. **Las sesiones** (para profundizar). Inés entra a las 08:00 en la tablet del galpón; un programa de la tablet guarda una copia de su token. Omar entra a las 09:00 en la tablet y a las 09:10 en su teléfono. Nadie más entra ese día.
+1. **Las sesiones**<!-- con-niveles  (para profundizar)-->. Inés entra a las 08:00 en la tablet del galpón; un programa de la tablet guarda una copia de su token. Omar entra a las 09:00 en la tablet y a las 09:10 en su teléfono. Nadie más entra ese día.
 
    | | Momento |
    | --- | --- |
@@ -222,7 +224,7 @@ El registro del servidor, completo para ese día. `cargada` quiere decir que gua
    | l | Lidia | `GET /entregas/99`, que no existe |
 
    Explicá la j: por qué contesta eso, y qué habría que decidir antes de cambiarlo.
-3. **La API** (para profundizar).
+3. **La API**<!-- con-niveles  (para profundizar)-->.
    - **a.** ¿Con qué código contesta cada uno, según el contrato?
 
      | | Pedido | Token | Cuerpo |
@@ -240,7 +242,7 @@ El registro del servidor, completo para ese día. `cargada` quiere decir que gua
      ¿Qué cabecera tienen que llevar las respuestas 1 y 9?
    - **b.** ¿Qué sale hoy por la API que el contrato no dice? Escribí `publicar(entrega)` y dónde se usa.
    - **c.** Tres propuestas: sumar `"humedad": 12`; que `gramos` pase a llamarse `peso`; que `gramos` siga con ese nombre y traiga kilos, `0.34`. Con cada una, qué les pasa a la pantalla y a `pagos`, y cómo se enterarían.
-4. **Los reintentos** (para profundizar).
+4. **Los reintentos**<!-- con-niveles  (para profundizar)-->.
    - **a.** A las 08:10:12, ¿la balanza podía saber si la entrega se había guardado? ¿Qué renglón del servidor lo contesta después?
    - **b.** ¿Cuántas filas de ese día quedaron, y de cuántos gramos? ¿Qué recibió cada balanza a las 17:40 y a las 18:05? ¿Qué hay que volver a cargar?
    - **c.** Escribí qué cambia en `mandar`, en la tabla y en `api_cargar`. La balanza se puede apagar entre un intento y otro.
@@ -249,7 +251,7 @@ El registro del servidor, completo para ese día. `cargada` quiere decir que gua
 
 ## Qué entregás
 
-Un solo texto con las cuatro partes, o con la 2 si hacés la versión esencial. No hace falta copiar lo que no cambia. Un error de tipeo no importa si se entiende qué hace la línea.
+Un solo texto con las cuatro partes<!-- con-niveles , o con la 2 si hacés la versión esencial-->. No hace falta copiar lo que no cambia. Un error de tipeo no importa si se entiende qué hace la línea.
 
 ## Comprobá tu trabajo
 
@@ -262,15 +264,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Un reintento:** anotá qué clave lleva y si la tabla la acepta.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno. En la versión esencial cuenta el segundo. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato de cada uno.<!-- con-niveles  En la versión esencial cuenta el segundo.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá todas tus partes en un solo mensaje. En la esencial van sin lo que salteaste.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá todas tus partes en un solo mensaje.<!-- con-niveles  En la esencial van sin lo que salteaste.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede confundir 403 con 404, saltearse una cuenta o dar por buena una clave que se repite. No le creas sin mirar:
 

@@ -1,5 +1,6 @@
 Actuá como **validador** de un ejercicio de desarrollo web: leer pedidos, arreglar una página y su programa, y guardar cambios con Git. Voy a pegarte mi trabajo y me vas a decir, objetivo por objetivo, si está logrado y con qué dato lo sabés. No me des la solución: si algo falla, mostrame dónde y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -8,6 +9,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 
 - Objetivos 1, 2 y 3, con las partes 1, 2 y 3: optativos.
 - Objetivo 4, con la parte 4: igual que en la completa.
+-->
 
 ## El caso
 
@@ -250,13 +252,13 @@ Lo que se sabe:
 
 ## Lo que me pidieron
 
-1. **Los pedidos** (para profundizar).
+1. **Los pedidos**<!-- con-niveles  (para profundizar)-->.
    - **a.** Leé los tres archivos, sin mirar el registro. ¿Qué archivos pide el navegador la primera vez que se abre la página, y cuál los nombra? ¿Qué archivo está nombrado y no se pide?
    - **b.** ¿Qué se pierde con cada uno de los dos 404, y qué sigue andando?
    - **c.** A las 10:05 no figura `organo.css`. ¿Esa vez la página se vio sin estilos? Contestá con una línea del registro.
    - **d.** Explicá por qué quedaron dos reservas. Escribí qué cambia en el formulario y qué cambia en el servidor para que abrir de nuevo esa dirección, desde el historial o con un enlace, no guarde nada. Con esos dos cambios, ¿es imposible que un envío quede guardado dos veces?
-2. **La página** (para profundizar). Además del método, hay **ocho cosas** para arreglar entre `visitas.html` y `organo.css`: seis en el HTML y dos en la hoja de estilos. Una de las seis se repite en varias filas. De cada una escribí cómo queda la línea y qué prueba a mano muestra el problema.
-3. **El programa** (para profundizar). `visitas.js` tiene **cinco errores**, y algunos tapan a otros.
+2. **La página**<!-- con-niveles  (para profundizar)-->. Además del método, hay **ocho cosas** para arreglar entre `visitas.html` y `organo.css`: seis en el HTML y dos en la hoja de estilos. Una de las seis se repite en varias filas. De cada una escribí cómo queda la línea y qué prueba a mano muestra el problema.
+3. **El programa**<!-- con-niveles  (para profundizar)-->. `visitas.js` tiene **cinco errores**, y algunos tapan a otros.
    - **a.** Con el archivo como está, alguien elige «Jueves». ¿Qué filas se ven y qué dice el aviso?
    - **b.** Se corrige un solo error, y ahora elegir «Jueves» esconde filas. Después alguien elige «Sábado». ¿Qué filas se ven y qué dice el aviso?
    - **c.** Se corrige un solo error, otro, y ahora la lista del grupo queda a la vista después de tocar «Sumar». Alguien suma `Coro <norte>` con 3 y después `Ana` con 2. ¿Qué se lee en la lista y qué dice el total?
@@ -298,7 +300,7 @@ Hacela antes de validar. No me la muestres.
 ## Qué me contestás
 
 1. **Una línea:** si ejecutaste algo o seguiste todo a mano.
-2. **Una tabla** con los objetivos. Para cada uno, **«logrado»**, **«todavía no»** o, si hice la esencial, «no corresponde», y la evidencia: mi frase o mi línea, y el caso con el que la comprobaste.
+2. **Una tabla** con los objetivos. Para cada uno, <!-- con-niveles **«logrado»**, **«todavía no»** o, si hice la esencial, «no corresponde»,--><!-- sin-niveles -->**«logrado»** o **«todavía no»**,<!-- /sin-niveles --> y la evidencia: mi frase o mi línea, y el caso con el que la comprobaste.
 3. **Lo que falta, todo junto.** Nombrá en esta primera respuesta **todos** los huecos, para que no me entere de a uno, sin escribir lo que corresponde:
    - Si me falta una cosa de la página o un error del programa, decime cuántos faltan y qué promesa del caso todavía no se cumple.
    - Si una predicción está mal, decime en qué paso te separaste de mí, sin decirme qué se ve.

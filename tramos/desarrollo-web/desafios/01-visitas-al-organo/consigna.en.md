@@ -1,10 +1,12 @@
 ---
-original: b6ad6986d863
+original: 6faf0a020bdb
 ---
 
 You get a page that looks fine and fails when it is used, the log of what the browser requested, and a repository with several changes mixed together. You find out why it fails, fix it and save each change separately.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Parts 1, 2 and 3 use classes 1, 2 and 4, to go deeper: you can skip them. Do part 4, the one about the changes, which is the one for objective 4. For that part it is enough to read the beginning of “The case” and “The repository”. It takes about 45 minutes.
+-->
 
 - **Allowed help: documentation.** Classes 1 to 4 and the documentation for what they use are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. Everything you need is on this page: there is nothing to install, no terminal to open and no account to have.
@@ -261,13 +263,13 @@ What is known:
 
 ## What you have to do
 
-1. **The requests** (to go deeper).
+1. **The requests**<!-- con-niveles  (to go deeper)-->.
    - **a.** Read the three files, without looking at the log. Which files does the browser request the first time the page is opened, and which file names each one? Which file is named but not requested?
    - **b.** What is lost with each of the two 404s, and what keeps working?
    - **c.** At 10:05 there is no `organo.css`. Was the page shown without styles that time? Answer with a line from the log.
    - **d.** Explain why two bookings were stored. Write what changes in the form and what changes on the server so that opening that address again, from the history or through a link, stores nothing. With those two changes, is it impossible for one submission to be stored twice?
-2. **The page** (to go deeper). Apart from the method, there are **eight things** to fix between `visitas.html` and `organo.css`: six in the HTML and two in the style sheet. One of the six is repeated in several rows. For each one, write how the line ends up and which test by hand shows the problem.
-3. **The program** (to go deeper). `visitas.js` has **five errors**, and some hide others.
+2. **The page**<!-- con-niveles  (to go deeper)-->. Apart from the method, there are **eight things** to fix between `visitas.html` and `organo.css`: six in the HTML and two in the style sheet. One of the six is repeated in several rows. For each one, write how the line ends up and which test by hand shows the problem.
+3. **The program**<!-- con-niveles  (to go deeper)-->. `visitas.js` has **five errors**, and some hide others.
    - **a.** With the file as it is, someone chooses “Jueves”. Which rows are shown and what does the notice say?
    - **b.** Only one error is fixed, and now choosing “Jueves” hides rows. Then someone chooses “Sábado”. Which rows are shown and what does the notice say?
    - **c.** Only one error is fixed, a different one, and now the group's list stays in view after pressing “Sumar”. Someone adds `Coro <norte>` with 3 and then `Ana` with 2. What does the list read and what does the total say?
@@ -280,7 +282,7 @@ What is known:
 
 ## What you hand in
 
-A single text with the four parts, or with part 4 if you do the essential version. There is no need to copy the whole files: the lines that change are enough. A typo does not matter if it is clear what the line does.
+A single text with the four parts<!-- con-niveles , or with part 4 if you do the essential version-->. There is no need to copy the whole files: the lines that change are enough. A typo does not matter if it is clear what the line does.
 
 ## Check your work
 
@@ -294,15 +296,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A commit:** read which lines go out and which come in, and ask yourself whether they have a single reason.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, the fourth one counts. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version, the fourth one counts.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all your parts in a single message. In the essential version, leave out what you skipped.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all your parts in a single message.<!-- con-niveles  In the essential version, leave out what you skipped.-->
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can make up an extra error, skip one, or say it tried the page without having opened it. Do not believe it without looking:
 

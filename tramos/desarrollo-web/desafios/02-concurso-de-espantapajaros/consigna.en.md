@@ -1,10 +1,12 @@
 ---
-original: ed46a16beffa
+original: cf2c075b004f
 ---
 
 A small application stores things it should not, rejects bad data badly and sometimes says “done” without showing anything. You predict what it does today, fix it and write tests that warn if someone breaks it again.
 
+<!-- con-niveles
 **The essential classes are enough.** The four this challenge uses, 5 to 8, are all essential.
+-->
 
 - **Allowed help: documentation.** Classes 5 to 8 and the documentation for what they use are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. Everything you need is on this page: there is nothing to install, no terminal to open and no account to have.

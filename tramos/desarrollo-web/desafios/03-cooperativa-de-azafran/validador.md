@@ -1,5 +1,6 @@
 Actuá como **validador** de un ejercicio de desarrollo web: sesiones, permisos, una API y reintentos. Voy a pegarte mi trabajo y me vas a decir, objetivo por objetivo, si está logrado y con qué dato lo sabés. No me des la solución: si algo falla, mostrame dónde y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -8,6 +9,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 
 - Objetivo 2, con la parte 2: igual que en la completa.
 - Objetivos 1, 3 y 4, con las partes 1, 3 y 4: optativos.
+-->
 
 ## El caso
 
@@ -195,7 +197,7 @@ El registro del servidor, completo para ese día. `cargada` quiere decir que gua
 
 ## Lo que me pidieron
 
-1. **Las sesiones** (para profundizar). Inés entra a las 08:00 en la tablet del galpón; un programa de la tablet guarda una copia de su token. Omar entra a las 09:00 en la tablet y a las 09:10 en su teléfono. Nadie más entra ese día.
+1. **Las sesiones**<!-- con-niveles  (para profundizar)-->. Inés entra a las 08:00 en la tablet del galpón; un programa de la tablet guarda una copia de su token. Omar entra a las 09:00 en la tablet y a las 09:10 en su teléfono. Nadie más entra ese día.
 
    | | Momento |
    | --- | --- |
@@ -225,7 +227,7 @@ El registro del servidor, completo para ese día. `cargada` quiere decir que gua
    | l | Lidia | `GET /entregas/99`, que no existe |
 
    Explicá la j: por qué contesta eso, y qué habría que decidir antes de cambiarlo.
-3. **La API** (para profundizar).
+3. **La API**<!-- con-niveles  (para profundizar)-->.
    - **a.** ¿Con qué código contesta cada uno, según el contrato?
 
      | | Pedido | Token | Cuerpo |
@@ -243,7 +245,7 @@ El registro del servidor, completo para ese día. `cargada` quiere decir que gua
      ¿Qué cabecera tienen que llevar las respuestas 1 y 9?
    - **b.** ¿Qué sale hoy por la API que el contrato no dice? Escribí `publicar(entrega)` y dónde se usa.
    - **c.** Tres propuestas: sumar `"humedad": 12`; que `gramos` pase a llamarse `peso`; que `gramos` siga con ese nombre y traiga kilos, `0.34`. Con cada una, qué les pasa a la pantalla y a `pagos`, y cómo se enterarían.
-4. **Los reintentos** (para profundizar).
+4. **Los reintentos**<!-- con-niveles  (para profundizar)-->.
    - **a.** A las 08:10:12, ¿la balanza podía saber si la entrega se había guardado? ¿Qué renglón del servidor lo contesta después?
    - **b.** ¿Cuántas filas de ese día quedaron, y de cuántos gramos? ¿Qué recibió cada balanza a las 17:40 y a las 18:05? ¿Qué hay que volver a cargar?
    - **c.** Escribí qué cambia en `mandar`, en la tabla y en `api_cargar`. La balanza se puede apagar entre un intento y otro.
@@ -282,7 +284,7 @@ Hacela antes de validar. No me la muestres.
 ## Qué me contestás
 
 1. **Una línea:** si ejecutaste algo o seguiste todo a mano.
-2. **Una tabla** con los objetivos. Para cada uno, **«logrado»**, **«todavía no»** o, si hice la esencial, «no corresponde», y la evidencia: un pedido concreto, lo esperado y lo que da mi trabajo.
+2. **Una tabla** con los objetivos. Para cada uno, <!-- con-niveles **«logrado»**, **«todavía no»** o, si hice la esencial, «no corresponde»,--><!-- sin-niveles -->**«logrado»** o **«todavía no»**,<!-- /sin-niveles --> y la evidencia: un pedido concreto, lo esperado y lo que da mi trabajo.
 3. **Lo que falta, todo junto.** Nombrá en esta primera respuesta **todos** los huecos, para que no me entere de a uno, sin escribir lo que corresponde:
    - Si una predicción está mal, decime cuál y hasta qué renglón seguirla, sin decirme el resultado.
    - Si una cuenta puede de más o de menos, mostrame quién, qué pide y qué dice «Quién es quién». No escribas el `if`.

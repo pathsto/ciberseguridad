@@ -1,10 +1,12 @@
 ---
-original: 907fd6df6949
+original: 279dfcfc2645
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before moving on to the next. If you use an assistant, it also helps you check what it answers.
 
+<!-- con-niveles
 **If you did the essential version,** go straight to part 2: it is the only one that counts.
+-->
 
 ## 1. The sessions
 
@@ -252,7 +254,7 @@ def api_cargar():
 
 ## What to do next
 
-- **Your version's objectives are “achieved”:** the challenge is complete. In the essential one, it is the second. Keep your work.
+- **<!-- con-niveles Your version's objectives--><!-- sin-niveles -->All four objectives<!-- /sin-niveles --> are “achieved”:** the challenge is complete.<!-- con-niveles  In the essential one, it is the second.--> Keep your work.
 - **One is “not yet”:** fix that part and compare it again. If you had to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** ask it for the specific case and follow it yourself.
 

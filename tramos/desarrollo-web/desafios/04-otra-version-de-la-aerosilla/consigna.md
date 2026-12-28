@@ -1,6 +1,8 @@
 Una aplicación que anda todos los días tiene que cambiar tres cosas: una biblioteca, la manera de arrancar y una tabla con datos. Decidís cada paso, lo escribís y preparás cómo volver atrás si algo sale mal.
 
+<!-- con-niveles
 **Usa clases para profundizar en todo el desafío:** la 13, la 14 y la 15. Si hiciste solo las esenciales, dejalo para cuando hagas esas clases.
+-->
 
 - **Ayuda permitida: documentación.** Valen las clases 13 a 15 y la documentación de lo que usan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. Todo lo que hace falta está en esta página: no hay que instalar nada, abrir una terminal ni tener una cuenta.

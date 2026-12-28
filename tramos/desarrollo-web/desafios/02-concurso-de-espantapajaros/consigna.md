@@ -1,6 +1,8 @@
 Una aplicación chica guarda cosas que no debería, rechaza mal lo que no sirve y a veces dice «listo» sin mostrar nada. Predecís qué hace hoy, la corregís y escribís pruebas que avisen si alguien la vuelve a romper.
 
+<!-- con-niveles
 **Alcanza con las clases esenciales.** Las cuatro que usa este desafío, de la 5 a la 8, lo son.
+-->
 
 - **Ayuda permitida: documentación.** Valen las clases 5 a 8 y la documentación de lo que usan. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel o en un archivo de texto. Todo lo que hace falta está en esta página: no hay que instalar nada, abrir una terminal ni tener una cuenta.

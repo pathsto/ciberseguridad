@@ -1,10 +1,12 @@
 ---
-original: ad72ef06db50
+original: 7905a57c70f0
 ---
 
 An application remembers people who have already logged out, shows each person things that belong to others, and loses deliveries without a warning. You find out what fails in each request, fix it and show, request by request, what changed.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Parts 1, 3 and 4 use classes 9, 11 and 12, to go deeper: you can skip them. Do part 2, the one about the permissions, which is the one for objective 2. For that part it is enough to read “The case” up to the end of “The permissions”. It takes about 45 minutes.
+-->
 
 - **Allowed help: documentation.** Classes 9 to 12 and the documentation for what they use are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper or in a text file. Everything you need is on this page: there is nothing to install, no terminal to open and no account to have.
@@ -198,7 +200,7 @@ The server log, complete for that day. `cargada` means it stored a new row; `rep
 
 ## What you have to do
 
-1. **The sessions** (to go deeper). Inés logs in at 08:00 on the shed's tablet; a program on the tablet keeps a copy of the token. Omar logs in at 09:00 on the tablet and at 09:10 on a phone. Nobody else logs in that day.
+1. **The sessions**<!-- con-niveles  (to go deeper)-->. Inés logs in at 08:00 on the shed's tablet; a program on the tablet keeps a copy of the token. Omar logs in at 09:00 on the tablet and at 09:10 on a phone. Nobody else logs in that day.
 
    | | Moment |
    | --- | --- |
@@ -228,7 +230,7 @@ The server log, complete for that day. `cargada` means it stored a new row; `rep
    | l | Lidia | `GET /entregas/99`, which does not exist |
 
    Explain j: why it answers that, and what would have to be decided before changing it.
-3. **The API** (to go deeper).
+3. **The API**<!-- con-niveles  (to go deeper)-->.
    - **a.** Which code does each one answer, according to the contract?
 
      | | Request | Token | Body |
@@ -246,7 +248,7 @@ The server log, complete for that day. `cargada` means it stored a new row; `rep
      Which header do responses 1 and 9 have to carry?
    - **b.** What goes out through the API today that the contract does not mention? Write `publicar(entrega)` (publish) and where it is used.
    - **c.** Three proposals: adding `"humedad": 12` (moisture); renaming `gramos` to `peso` (weight); keeping the name `gramos` and making it carry kilos, `0.34`. With each one, what happens to the screen and to `pagos`, and how would they find out?
-4. **The retries** (to go deeper).
+4. **The retries**<!-- con-niveles  (to go deeper)-->.
    - **a.** At 08:10:12, could the scale know whether the delivery had been stored? Which line from the server answers that later?
    - **b.** How many rows were left from that day, and of how many grams? What did each scale receive at 17:40 and at 18:05? What has to be recorded again?
    - **c.** Write what changes in `mandar` (send), in the table and in `api_cargar`. The scale can be switched off between one attempt and the next.
@@ -255,7 +257,7 @@ The server log, complete for that day. `cargada` means it stored a new row; `rep
 
 ## What you hand in
 
-A single text with the four parts, or with part 2 if you do the essential version. There is no need to copy what does not change. A typo does not matter if it is clear what the line does.
+A single text with the four parts<!-- con-niveles , or with part 2 if you do the essential version-->. There is no need to copy what does not change. A typo does not matter if it is clear what the line does.
 
 ## Check your work
 
@@ -268,15 +270,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A retry:** write down which key it carries and whether the table accepts it.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one fact for each. In the essential version, the second one counts. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one fact for each.<!-- con-niveles  In the essential version, the second one counts.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste all your parts in a single message. In the essential version, leave out what you skipped.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste all your parts in a single message.<!-- con-niveles  In the essential version, leave out what you skipped.-->
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can mix up 403 and 404, skip an account, or accept a key that repeats. Do not believe it without looking:
 
