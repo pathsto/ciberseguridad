@@ -101,11 +101,11 @@ Destacado:
 
 | Criterio | Clases del tramo |
 |---|---|
-| 1. Leer el programa y decir qué promesa rompe | 4, 5, 6, 7 y 11, qué promete cada pieza; 15, fallas que no se ven; 16, la tabla de campos |
-| 2. Escribir la prueba que tiene que fallar | 1, 5 y 11, la prueba mínima de cada error resuelto. Para profundizar: 15, la prueba y su control; 16, cambiar una sola cosa |
-| 3. Corregir y comprobar | 1, 5 y 11, la prueba mínima de cada error resuelto. Para profundizar: 15, corregir y repetir; 16, usar, mover o sacar |
-| 4. Elegir herramientas y decir qué queda sin proteger | 1, contra quién y quién tiene la clave; 3, 4, 5, 10 y 11, una por una; 16, lo que sobra |
-| 5. Predecir qué pasa con una clave expuesta o un nonce repetido | 6, nonces; 8, claves derivadas; 11 y 12, claves retiradas; 13, qué cambia y qué ya no se recupera |
+| 1. Leer el programa y decir qué promesa rompe | 5, 6, 7 y 11, qué promete cada pieza. Para profundizar: 4, qué promete un MAC; 15, fallas que no se ven; 16, la tabla de campos |
+| 2. Escribir la prueba que tiene que fallar | 1, 5 y 11, la «prueba mínima» de cada afirmación equivocada, en la solución de la guía con errores. Para profundizar: 15, la prueba y su control; 16, cambiar una sola cosa |
+| 3. Corregir y comprobar | 5, corregir y volver a correr la misma prueba, en la práctica. Para profundizar: 15, corregir y repetir; 16, usar, mover o sacar |
+| 4. Elegir herramientas y decir qué queda sin proteger | 1, contra quién y quién tiene la clave; 5 y 11, una por una. Para profundizar: 3, 4 y 10, las otras herramientas; 16, lo que sobra |
+| 5. Predecir qué pasa con una clave expuesta o un nonce repetido | 6, nonces; 8, claves derivadas; 11 y 12, claves retiradas. Para profundizar: 13, qué cambia y qué ya no se recupera |
 | 6. Usar ideas de dos tramos anteriores | Las clases de los otros tramos que nombra «Para comparar». En el caso A, la cuenta del resto está también en la clase 9 de este tramo |
 
 Los casos no piden contar intentos ni bits, comprobar una cadena de certificados ni armar un inventario de algoritmos. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
