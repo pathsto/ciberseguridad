@@ -1,7 +1,7 @@
 Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
 <!-- con-niveles
-**Si hiciste la versión esencial,** no cuentan las frases 8 y 9 de la parte 2 ni los caminos c, d, e y f de la 3, con sus cortes y sus pruebas. Cada objetivo queda en «logrado» con lo demás.
+**Si hiciste la versión esencial,** no cuentan las afirmaciones 8 y 9 de la parte 2 ni los caminos c, d, e y f de la 3, con sus cortes y sus pruebas. Cada objetivo queda en «logrado» con lo demás.
 -->
 
 ## 1. Qué pasó con la partida 118
