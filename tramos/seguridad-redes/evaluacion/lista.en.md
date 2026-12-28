@@ -1,5 +1,5 @@
 ---
-original: edce4cd72f9f
+original: 1ef583e78b44
 ---
 
 # Checklist for Network security and monitoring
@@ -105,11 +105,11 @@ Outstanding:
 
 | Criterion | Classes of the stage |
 |---|---|
-| 1. Write what you expect before looking | 1, who uses each service; 2, what can be reached; 15, the test table |
-| 2. Locate the three faults | 4 and 5, inbound and outbound rules; 7, what each place sees; 12 and 13, rules and exceptions; 15, the five steps |
-| 3. Fix, predict and test again | 4, before and after; 13, what is lost by silencing; 15, testing everything again |
-| 4. Tell the incident with quotes | 7, clocks and zones; 8, flows; 9, leases and queries |
-| 5. Separate what is proven from what is suspected | 9 and 10, what each record proves; 14, what you write about an alert |
+| 1. Write what you expect before looking | 1, who uses each service; 2, what can be reached. To go deeper: 15, the test table |
+| 2. Locate the three faults | 4 and 5, inbound and outbound rules; 8, what passes through the sensor. To go deeper: 7, what each place sees; 12 and 13, rules and exceptions; 15, the five steps |
+| 3. Fix, predict and test again | 4, before and after. To go deeper: 13, what is lost by silencing; 15, testing everything again |
+| 4. Tell the incident with quotes | 8, flows; 9, leases, queries and time zones. To go deeper: 7, clocks and zones |
+| 5. Separate what is proven from what is suspected | 9, what each record proves; 14, what you write about an alert. To go deeper: 10, what encrypted traffic proves |
 | 6. Use ideas from two earlier stages | The class numbers are in the case's “To compare” |
 
 The cases do not ask you to work out a baseline, compare ARP replies or read a tunnel's configuration. The true or false test looks at those, with its minimum per criterion.
