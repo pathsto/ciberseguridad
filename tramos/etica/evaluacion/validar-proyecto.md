@@ -14,7 +14,7 @@ No pegues datos personales, contraseñas ni información confidencial, tuya ni d
 
 1. Terminá el proyecto. Después abrí un chat nuevo en el agente que uses; está escrito para que alcance con uno gratuito.
 2. Copiá el cuadro entero que está abajo y pegalo. Cuando te lo pida, pegá la ficha, el expediente y el informe.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (o «no corresponde», si no te toca), con la frase de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con la frase de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede no ver algo, aprobar de más o pedir algo que el proyecto no pide. Buscá en tu trabajo cada frase que cita y mirá si dice eso. Si no coincide, mostráselo y pedile que revise. **Si un «todavía no» discute tu conclusión y no nombra algo que falta, no cuenta.**
 
