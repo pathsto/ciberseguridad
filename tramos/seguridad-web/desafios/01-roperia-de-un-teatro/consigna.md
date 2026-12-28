@@ -1,6 +1,6 @@
 La ropería de un teatro presta vestuario y guarda medidas del cuerpo de quienes actúan. Cada compañía tiene que ver lo suyo, y hoy ve de más. Buscás todos los caminos, los cerrás donde nacen y dejás pruebas que avisen si alguno se vuelve a abrir.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Hacé las partes 1, 2 y 3, que usan la clase 3. Las partes 4, 5 y 6 usan las clases 1, 2 y 4, para profundizar: podés saltearlas. La corta lleva unos 80 minutos.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Hacé las partes 1, 2 y 3, que usan la clase 3. Las partes 4, 5 y 6 usan las clases 1, 2 y 4, para profundizar: podés saltearlas. La esencial lleva unos 80 minutos.
 
 - **Ayuda permitida: documentación.** Valen las clases 1 a 4 y la documentación de Python, de [sqlite3](https://docs.python.org/es/3/library/sqlite3.html) y de [unittest](https://docs.python.org/es/3/library/unittest.html). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con Python 3.9 o posterior. No hay que instalar nada más.
@@ -77,7 +77,7 @@ Los datos van como texto, igual que los de un formulario: `roperia.pedir(con, 1,
 
 ## Qué entregás
 
-Un solo texto con las seis partes, o las tres primeras en la versión corta: los caminos, `roperia.py` corregido, tus pruebas con lo que dieron en cada carpeta, y lo de las partes 4 a 6. El programa y las pruebas van una sola vez, con todo adentro.
+Un solo texto con las seis partes, o las tres primeras en la versión esencial: los caminos, `roperia.py` corregido, tus pruebas con lo que dieron en cada carpeta, y lo de las partes 4 a 6. El programa y las pruebas van una sola vez, con todo adentro.
 
 ## Comprobá tu trabajo
 
@@ -92,7 +92,7 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Un requisito:** fijate si podrías escribir la prueba con lo que dice.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno. En la versión corta cuentan los tres primeros. Lo decidís vos.
+Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno. En la versión esencial cuentan los tres primeros. Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 

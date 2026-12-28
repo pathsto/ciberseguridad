@@ -1,8 +1,8 @@
 ---
-original: 58126edc681d
+original: b615e0d0b352
 ---
 
-It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you. In the short version, parts 1 and 2 count.
+It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you. In the essential version, parts 1 and 2 count.
 
 The code is the same as in the Spanish version. The table with what each name means is in the assignment.
 
@@ -51,7 +51,7 @@ def leer_clave(entorno):
         return 200, self.laboratorio.resultado(self.clave, datos["piedra"]), {"Content-Type": "text/plain"}
 ```
 
-The key was getting out in three more places: the log line in `analisis`, and the answer and the log line in `pedir` when the laboratory fails. That exception’s message brings the whole address, with the key in it. In the short version it is enough to take `{self.clave}` out of the first and `{error}` out of the other two. Part 5 changes them completely.
+The key was getting out in three more places: the log line in `analisis`, and the answer and the log line in `pedir` when the laboratory fails. That exception’s message brings the whole address, with the key in it. In the essential version it is enough to take `{self.clave}` out of the first and `{error}` out of the other two. Part 5 changes them completely.
 
 **These are valid too:** any exception on starting, if it names `CLAVE_LABORATORIO`, and a `/resultado` written in a different way.
 

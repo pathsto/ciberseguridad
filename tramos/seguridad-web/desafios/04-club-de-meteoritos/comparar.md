@@ -1,4 +1,4 @@
-Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya antes de seguir. Si usás un asistente, también te sirve para revisar lo que te diga. En la versión corta cuentan las partes 1 y 2.
+Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya antes de seguir. Si usás un asistente, también te sirve para revisar lo que te diga. En la versión esencial cuentan las partes 1 y 2.
 
 ## 1. La clave
 
@@ -45,7 +45,7 @@ def leer_clave(entorno):
         return 200, self.laboratorio.resultado(self.clave, datos["piedra"]), {"Content-Type": "text/plain"}
 ```
 
-La clave se iba por tres lugares más: el renglón del registro en `analisis`, y la respuesta y el renglón de `pedir` cuando el laboratorio falla. El mensaje de esa excepción trae la dirección completa, con la clave. En la versión corta alcanza con sacar `{self.clave}` de uno y `{error}` de los otros dos. La parte 5 los cambia del todo.
+La clave se iba por tres lugares más: el renglón del registro en `analisis`, y la respuesta y el renglón de `pedir` cuando el laboratorio falla. El mensaje de esa excepción trae la dirección completa, con la clave. En la versión esencial alcanza con sacar `{self.clave}` de uno y `{error}` de los otros dos. La parte 5 los cambia del todo.
 
 **También vale** cualquier excepción al arrancar, si nombra `CLAVE_LABORATORIO`, y que `/resultado` se llame igual pero esté escrita de otra manera.
 

@@ -1,10 +1,10 @@
 ---
-original: 548b099798e2
+original: 3e282af52393
 ---
 
 A club receives photos, links and requests for analyses from people who believe they have found a meteorite. It uses a key from a laboratory and packages other people wrote. You decide what to do about what has already leaked, and fix the application so that it trusts only what it has checked.
 
-**If you did only the essential classes, there is a shorter version.** Do parts 1 and 2, which use classes 13 and 14. Parts 3, 4 and 5 use classes 11, 12 and 15, to go deeper: you can skip them. The short one takes about 80 minutes, and the full one about 180.
+**If you did only the essential classes, there is a shorter version.** Do parts 1 and 2, which use classes 13 and 14. Parts 3, 4 and 5 use classes 11, 12 and 15, to go deeper: you can skip them. The essential one takes about 80 minutes, and the full one about 180.
 
 - **Help allowed: documentation.** Classes 11 to 15 and Python’s documentation, for [ipaddress](https://docs.python.org/3/library/ipaddress.html), [sqlite3](https://docs.python.org/3/library/sqlite3.html) and [json](https://docs.python.org/3/library/json.html), are fine. The assistant is optional and only comes in once you have finished.
 - **Where it is done.** On your computer, with Python 3.9 or later, and in a text file. There is nothing to install: the packages in part 2 are made up.
@@ -169,7 +169,7 @@ The code is the same as in the Spanish version, so its names are in Spanish:
 
 ## What you submit
 
-A single text with the five parts, or the first two in the short version: your answers, `meteoritos.py` corrected and your tests with what they gave in each folder. The program and the tests go in only once, with everything inside.
+A single text with the five parts, or the first two in the essential version: your answers, `meteoritos.py` corrected and your tests with what they gave in each folder. The program and the tests go in only once, with everything inside.
 
 ## Check your work
 
@@ -185,7 +185,7 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **Your tests:** put one fault at a time into your program and see whether one of them notices it.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all five objectives are “achieved”** and you have checked one case of each. In the short version the first two count. You decide.
+It is complete when **all five objectives are “achieved”** and you have checked one case of each. In the essential version the first two count. You decide.
 
 ### If you want a review from your assistant
 

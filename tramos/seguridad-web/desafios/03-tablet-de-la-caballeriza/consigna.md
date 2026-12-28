@@ -1,6 +1,6 @@
 En una caballeriza, varias personas usan la misma tablet para autorizar gastos. Salen de su cuenta y creen que quedó cerrada. Mostrás qué falla en la sesión, la corregís en el servidor y dejás pruebas que avisen si vuelve a pasar.
 
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Hacé las partes 1, 2 y 3, que usan la clase 9. Las partes 4 y 5 usan las clases 8 y 10, para profundizar: podés saltearlas. La corta lleva unos 80 minutos.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Hacé las partes 1, 2 y 3, que usan la clase 9. Las partes 4 y 5 usan las clases 8 y 10, para profundizar: podés saltearlas. La esencial lleva unos 80 minutos.
 
 - **Ayuda permitida: documentación.** Valen las clases 8 a 10 y la documentación de Python, de [secrets](https://docs.python.org/es/3/library/secrets.html), [hashlib](https://docs.python.org/es/3/library/hashlib.html) y [unittest](https://docs.python.org/es/3/library/unittest.html). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con Python 3.9 o posterior. No hay que instalar nada más.
@@ -83,7 +83,7 @@ tablet.pedir("POST", "/salir", {"Sec-Fetch-Site": "cross-site"})
 
 ## Qué entregás
 
-Un solo texto con las cinco partes, o las tres primeras en la versión corta: las seis reglas, `caballeriza.py` corregido y tus pruebas con lo que dieron en cada carpeta. El programa y las pruebas van una sola vez, con todo adentro.
+Un solo texto con las cinco partes, o las tres primeras en la versión esencial: las seis reglas, `caballeriza.py` corregido y tus pruebas con lo que dieron en cada carpeta. El programa y las pruebas van una sola vez, con todo adentro.
 
 ## Comprobá tu trabajo
 
@@ -98,7 +98,7 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Una hora:** sumá los segundos que adelantaste.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno. En la versión corta cuentan los tres primeros. Lo decidís vos.
+Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno. En la versión esencial cuentan los tres primeros. Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
