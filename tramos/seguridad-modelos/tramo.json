@@ -30,9 +30,9 @@
     "Memorización y filtración de datos",
     "Formatos de archivo, procedencia e integridad de los pesos",
     "Ficha del modelo, decisión y vuelta atrás",
-    "Para profundizar: backdoors y ejemplos adversariales",
-    "Para profundizar: pertenencia y extracción de modelos",
-    "Para profundizar: monitoreo de un modelo en uso"
+    "Backdoors y ejemplos adversariales",
+    "Pertenencia y extracción de modelos",
+    "Monitoreo de un modelo en uso"
   ],
   "horas": 65,
   "proyecto": "El expediente de seguridad de un modelo propio de juguete, para una organización ficticia y con datos inventados. Elegí una tarea chica, como clasificar mensajes o completar textos, y entrenalo en tu computadora; podés partir de un programa de las clases y ponerle tu tarea y tus datos. Se puede hacer completo con las clases 1 a 8. Incluí: 1) el modelo de amenazas, con al menos cinco amenazas, qué controla quien ataca en cada una, y dos descartadas con motivo; 2) de dónde sale cada dato y qué revisaste antes de entrenar; 3) dos pruebas de familias distintas sobre tu modelo, por ejemplo datos envenenados y datos memorizados, con la tasa o la posición medida, cuántos casos usaste y, si es una tasa sobre casos que no se eligieron a propósito, su margen; si los casos tienen grupos, también los resultados por grupo; 4) una defensa, como un filtro o la revisión de los datos, medida con ataques que escribís vos sabiendo cómo funciona y con casos comunes; 5) los pesos en un formato que no ejecuta código, con un manifiesto que detecta un cambio y un programa que rechaza un peso cambiado; 6) la ficha del modelo, con la decisión, lo que no probaste y qué señal te haría volver atrás. El programa tiene que volver a dar los números de la ficha. Partes optativas, si hiciste las clases 9 a 13: buscar un backdoor, probar cambios elegidos en la entrada, medir pertenencia o extracción, o vigilar varias semanas de uso. Todas las pruebas son sobre tu modelo y en tu equipo, nunca sobre un servicio ajeno. Guardá los programas, los datos inventados, los resultados y la ficha en un repositorio de Git en tu computadora; publicarlo es optativo. No incluyas datos reales ni claves. Si recibiste ayuda, indicá qué pediste, qué descartaste y por qué, y cómo comprobaste lo que aceptaste. Lo validás vos, con la lista de abajo.",
