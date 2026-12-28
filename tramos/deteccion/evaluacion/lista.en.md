@@ -1,5 +1,5 @@
 ---
-original: f68e72fbb48d
+original: 9902fc13319a
 ---
 
 # Checklist for Detection and security operations
@@ -104,10 +104,10 @@ Outstanding:
 | Criterion | Classes in the stage |
 |---|---|
 | 1. Review the sources and join | 1, what a log can answer; 2, what is missing and what is not understood; 3, who a name belongs to |
-| 2. Find why a rule stayed silent and fix it | 4, time limits and windows; 6, testing a rule; 15, the rule that stayed silent |
-| 3. Order the cases | 9, adding context; 10, the queue and its weights |
+| 2. Find why a rule stayed silent and fix it | 6, testing a rule and the exception that silences too much. To go deeper: 4, time limits and windows; 15, the rule that stayed silent |
+| 3. Order the cases | 10, the queue and its weights. To go deeper: 9, adding context |
 | 4. Investigate and build the timeline | 12, competing explanations; 13, clocks and margins |
-| 5. Separate what is proven and decide | 5, what a row says; 13, fact, deduction and gap; 14, criteria and what to stop |
+| 5. Separate what is proven and decide | 13, fact, deduction and gap; 14, criteria and what to stop. To go deeper: 5, what a row says |
 | 6. Use ideas from two earlier stages | The class numbers are in the case's “To compare” |
 
 The cases do not ask you to turn lines into one common shape, measure a rule's precision, build the coverage table or count a shift's load. The true or false test looks at those, with its minimum per criterion.

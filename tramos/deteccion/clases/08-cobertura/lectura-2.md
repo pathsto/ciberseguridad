@@ -40,6 +40,8 @@ Nunca alcanzan las horas para todo. Para elegir sirven tres preguntas:
 
 «Cuántas filas quedan en verde» no está en la lista. Lo más barato de pintar no siempre es lo que más importa.
 
+Por lo mismo, que una regla no haya avisado no alcanza para retirarla: si mira algo grave que nada más mira, queda.
+
 Lo que no elegís se **acepta**, y eso se escribe: qué no se va a ver, por qué se deja y qué día se vuelve a mirar. Por ejemplo: «En `oficina` no sabemos si G1 avisa. Se deja porque ahí no se manejan pagos. Se revisa el 15 de febrero». Sin fecha, un hueco aceptado se vuelve un hueco olvidado.
 
 La tabla terminada le dice a cualquiera por dónde pasar sin ser visto. Guardala con el mismo cuidado que una clave.
