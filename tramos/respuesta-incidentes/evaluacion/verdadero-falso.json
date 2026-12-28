@@ -2,6 +2,8 @@
   "preguntas": [
     {
       "id": "vf-dec-01",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "El cuaderno de una pileta dice desde ayer: «hoy, de 10:00 a 11:00, sin sistema de ingresos por cambio de equipo». A las 10:15 el ingreso no funciona. Antes de buscar el nivel en la tabla, corresponde mirar ese cuaderno.",
       "opciones": [
@@ -14,6 +16,8 @@
     },
     {
       "id": "vf-dec-02",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En el chat de un incidente, Mabel escribe «ahora reviso los respaldos». Quien lleva la bitácora lo anota como `accion`, porque Mabel es de confianza y lo va a hacer enseguida. Está bien anotado.",
       "opciones": [
@@ -26,6 +30,8 @@
     },
     {
       "id": "vf-dec-03",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "A las 14:20, en una bitácora, Rubén escribe que a las 13:45 había visto la puerta del depósito abierta. En esa entrada, `hora_hecho` es 13:45 y `hora_anotado` es 14:20: hacen falta las dos.",
       "opciones": [
@@ -38,6 +44,8 @@
     },
     {
       "id": "vf-dec-04",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Dirige Aldana. A las 11:00 le escribe a Ciro: «¿seguís vos?». A las 11:12 Ciro contesta: «sí, desde ahora dirijo yo». Entre las 11:00 y las 11:12 dirigía Ciro, porque Aldana ya le había pasado el caso.",
       "opciones": [
@@ -50,6 +58,8 @@
     },
     {
       "id": "vf-dec-05",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En un cine se corta la venta de entradas. Nadie sabe todavía si fue una falla o si entró alguien. Para declarar el incidente hay que esperar a saber la causa, así la declaración no queda mal.",
       "opciones": [
@@ -62,6 +72,8 @@
     },
     {
       "id": "vf-dec-06",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "La entrada 6 de una bitácora dice que el corte fue a las 9:10, y después se comprueba que fue a las 8:50. Corresponde dejar la 6 como está y agregar otra al final, con la hora buena y un 6 en `corrige`.",
       "opciones": [
@@ -74,6 +86,8 @@
     },
     {
       "id": "vf-dec-07",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "Una cuenta descarga la lista de alumnos de un instituto, y es la de Dora, que dirige el incidente. Desde que se sabe, dirige otra persona. Dora puede seguir contando qué hizo y qué no, sin usar esa cuenta.",
       "opciones": [
@@ -86,6 +100,8 @@
     },
     {
       "id": "vf-dec-08",
+      "nivel": "esencial",
+      "clase": 1,
       "tipo": "opcion",
       "enunciado": "En una rotisería, un caso está en nivel medio desde la mañana. Pasaron seis horas y la dueña está nerviosa, pero lo que se sabe es lo mismo. Por el tiempo que lleva abierto, corresponde subirlo a alto.",
       "opciones": [
@@ -98,6 +114,8 @@
     },
     {
       "id": "vf-vol-01",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Un equipo sospechoso está encendido y nadie lo va a apagar. Aun así, una conexión abierta puede desaparecer mientras alguien lo mira, porque la puede cerrar el otro lado. Por eso suele ir entre lo primero que se junta.",
       "opciones": [
@@ -110,6 +128,8 @@
     },
     {
       "id": "vf-vol-02",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En una computadora, `/tmp` está en el disco, y una regla vacía esa carpeta cada vez que arranca. Como está en el disco y no en la memoria, un archivo raro de `/tmp` va a seguir ahí después de reiniciar.",
       "opciones": [
@@ -122,6 +142,8 @@
     },
     {
       "id": "vf-vol-03",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En un equipo donde alguien tuvo permisos de `root`, `ps` no muestra ningún proceso raro. `ps` es un comando del sistema y lee lo que pasa en el momento. Con eso queda probado que no corre ningún programa ajeno.",
       "opciones": [
@@ -134,6 +156,8 @@
     },
     {
       "id": "vf-vol-04",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Paula entra por SSH a un equipo sospechoso para mirar los procesos. En la lista de conexiones aparece una nueva, y es la suya. Tiene que anotar que entró, y a qué hora, para no confundirla después con otra.",
       "opciones": [
@@ -146,6 +170,8 @@
     },
     {
       "id": "vf-vol-05",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Leandro copia el programa de un proceso desde `/proc/PID/exe`. Con ese archivo tiene también lo que el proceso guardaba en la memoria, como las claves que había leído. No hace falta anotar que eso falta.",
       "opciones": [
@@ -158,6 +184,8 @@
     },
     {
       "id": "vf-vol-06",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "El hash de una lista guardada en febrero da igual hoy. Eso muestra que la copia no cambió desde que se anotó. No muestra que el equipo de donde salió haya dicho la verdad ese día.",
       "opciones": [
@@ -170,6 +198,8 @@
     },
     {
       "id": "vf-vol-07",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "En una inmobiliaria, Dante quiere guardar rápido lo que junta de un equipo sospechoso. Lo escribe en el disco de ese mismo equipo, en una carpeta con contraseña. Así la evidencia queda completa y a salvo.",
       "opciones": [
@@ -182,6 +212,8 @@
     },
     {
       "id": "vf-vol-08",
+      "nivel": "esencial",
+      "clase": 2,
       "tipo": "opcion",
       "enunciado": "Un programa raro corre en una caja registradora, y alguien ya borró su archivo. Mientras el proceso siga vivo, se puede sacar una copia del archivo leyendo `/proc/PID/exe`, con el número del proceso en lugar de `PID`.",
       "opciones": [
@@ -194,6 +226,8 @@
     },
     {
       "id": "vf-con-01",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Alguien usa la cuenta `recepcion` de un dentista desde internet. Al suspenderla se cierra su sesión, y con ella puede irse la dirección desde la que entraba. Si ya quedó en un registro, no hace falta esperar para copiarla.",
       "opciones": [
@@ -206,6 +240,8 @@
     },
     {
       "id": "vf-con-02",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "A un equipo de una farmacia le cortan solo la salida a internet. Las otras computadoras de la farmacia todavía pueden conectarse a él por la red de adentro, y también puede entrar lo que llega desde afuera.",
       "opciones": [
@@ -218,6 +254,8 @@
     },
     {
       "id": "vf-con-03",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Un programa manda a internet fotos de chicos de una colonia, y sigue. Falta sacar la lista de procesos, que lleva un minuto. Si hay una sola persona para hacer las dos cosas, primero corta la salida y después saca la lista.",
       "opciones": [
@@ -230,6 +268,8 @@
     },
     {
       "id": "vf-con-04",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Un programa de la computadora de un depósito cambia archivos de su propio disco, sin usar la red. Le cortan la salida a internet y los archivos siguen cambiando. Lo que falta es una medida de red más fuerte, como aislarla.",
       "opciones": [
@@ -242,6 +282,8 @@
     },
     {
       "id": "vf-con-05",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "Quitarle la corriente a un equipo y apagarlo en orden dan lo mismo para quien investiga. En los dos casos se pierde la memoria, y el disco queda igual de una forma o de la otra.",
       "opciones": [
@@ -254,6 +296,8 @@
     },
     {
       "id": "vf-con-06",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "En una óptica, dos medidas frenan el mismo daño: suspender una cuenta que nadie más usa o aislar el servidor de todos los turnos. Conviene aislar el servidor, porque la medida más grande es siempre la más segura.",
       "opciones": [
@@ -266,6 +310,8 @@
     },
     {
       "id": "vf-con-07",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "A un equipo que mandaba archivos le cortaron la salida a las 16:00, con revisión a las 17:00. A las 17:00 no salió nada más, y el programa sigue corriendo. Si el corte sigue haciendo falta, se le pone otra hora de revisión.",
       "opciones": [
@@ -278,6 +324,8 @@
     },
     {
       "id": "vf-con-08",
+      "nivel": "esencial",
+      "clase": 3,
       "tipo": "opcion",
       "enunciado": "A las 10:05, en el chat de un incidente, Irene escribe «listo, ya corté». A las 10:20 toca revisar si la medida frenó el daño. Alcanza con ese mensaje, porque lo escribió quien hizo el corte.",
       "opciones": [
@@ -290,6 +338,8 @@
     },
     {
       "id": "vf-cop-01",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Una imagen y el papel con su hash se guardan en lugares distintos. Si estuvieran juntos, quien pudiera cambiar la imagen podría cambiar también el hash, y los dos volverían a coincidir.",
       "opciones": [
@@ -302,6 +352,8 @@
     },
     {
       "id": "vf-cop-02",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Dos imágenes que tendrían que ser iguales dan hashes muy distintos. Con eso solo no se sabe si cambió un byte o un millón: hay que comparar los bytes, por ejemplo con `cmp -l`.",
       "opciones": [
@@ -314,6 +366,8 @@
     },
     {
       "id": "vf-cop-03",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un disco se copió el jueves, y los tres hashes dan iguales. Eso prueba que nadie lo había tocado entre el lunes, cuando entraron al equipo, y el jueves, cuando se calculó el primer hash.",
       "opciones": [
@@ -326,6 +380,8 @@
     },
     {
       "id": "vf-cop-04",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Un equipo comprometido está apagado, y quieren copiar su disco. Conviene encenderlo unos minutos y copiarlo desde ahí: si nadie abre ningún archivo, el disco queda como estaba.",
       "opciones": [
@@ -338,6 +394,8 @@
     },
     {
       "id": "vf-cop-05",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "El hash del original antes de copiar y el de la copia son iguales. Nadie calculó el del original después. La copia tiene lo mismo que el original de ese primer momento, y no se comprobó si copiarlo cambió el original.",
       "opciones": [
@@ -350,6 +408,8 @@
     },
     {
       "id": "vf-cop-06",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "A un equipo se le cortó la corriente. Montan la imagen de su disco con la opción `ro`, sobre un dispositivo que permite escribir. Como `ro` quiere decir solo lectura, la imagen no puede cambiar.",
       "opciones": [
@@ -362,6 +422,8 @@
     },
     {
       "id": "vf-cop-07",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "Se quiere saber si en un disco quedan restos de una foto borrada. Copiar las carpetas y los archivos que se ven no alcanza: hace falta una imagen, que trae también el espacio libre.",
       "opciones": [
@@ -374,6 +436,8 @@
     },
     {
       "id": "vf-cop-08",
+      "nivel": "esencial",
+      "clase": 4,
       "tipo": "opcion",
       "enunciado": "`cmp -l` muestra que la copia y el original difieren en un solo byte de un disco de 8 GB. Un byte entre tantos no puede cambiar nada importante, así que la copia se usa igual y no se anota.",
       "opciones": [
@@ -386,6 +450,8 @@
     },
     {
       "id": "vf-lin-01",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Buscaron en un disco rastros de que alguien leyó `sueldos.ods`, y no aparece ninguno. Lo correcto es escribir dónde se buscó y que no se encontró. No se puede afirmar que nadie lo leyó.",
       "opciones": [
@@ -398,6 +464,8 @@
     },
     {
       "id": "vf-lin-02",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Un equipo está cuatro horas detrás de UTC. `auth.log` dice `09:30:00-04:00` y la fecha de un archivo dice `11:15:00Z`. El ingreso fue antes que el cambio del archivo, porque las 9:30 van antes que las 11:15.",
       "opciones": [
@@ -410,6 +478,8 @@
     },
     {
       "id": "vf-lin-03",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "`cron.log` muestra que a las 5:00 se lanzó la tarea `enviar-lista`. Con ese renglón se puede escribir, como hecho, que a esa hora se mandó la lista y llegó a destino.",
       "opciones": [
@@ -422,6 +492,8 @@
     },
     {
       "id": "vf-lin-04",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "En un minuto cambiaron 640 archivos de una carpeta, y `dpkg.log` muestra que en ese minuto se actualizó el paquete que los trae. En la línea de tiempo alcanza con un renglón para todos.",
       "opciones": [
@@ -434,6 +506,8 @@
     },
     {
       "id": "vf-lin-05",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "En la cronología de un disco, la fecha `c` de `contrato.txt` es del 3 de mayo. La letra `c` es la de creación, así que ese archivo no existía en ese disco antes del 3 de mayo.",
       "opciones": [
@@ -446,6 +520,8 @@
     },
     {
       "id": "vf-lin-06",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "Un archivo tiene fecha de contenido de 2022 y fecha de creación de anteayer. Con eso alcanza para decir que no estaba en ese disco en 2022. No alcanza para saber si trajo esa fecha o si alguien se la puso.",
       "opciones": [
@@ -458,6 +534,8 @@
     },
     {
       "id": "vf-lin-07",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "`auth.log` dice que la cuenta `compras` entró a las 7:02 con su contraseña, y esa cuenta es de Elvira. En la línea de tiempo corresponde escribir, como hecho, «Elvira entró a las 7:02».",
       "opciones": [
@@ -470,6 +548,8 @@
     },
     {
       "id": "vf-lin-08",
+      "nivel": "esencial",
+      "clase": 5,
       "tipo": "opcion",
       "enunciado": "El `.bash_history` de una cuenta dice `mv lista.csv vieja.csv`, sin hora. La fecha `c` de `vieja.csv` es de las 16:20Z. Que el cambio de las 16:20 haya sido ese comando es una deducción, y se escribe con «pudo».",
       "opciones": [
@@ -482,6 +562,8 @@
     },
     {
       "id": "vf-cre-01",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "En el equipo tocado de una florería se leía una clave que abre el servidor `patio`. En `patio`, esa misma cuenta puede leer el token de los envíos. El token está expuesto, aunque nunca estuvo en el equipo tocado.",
       "opciones": [
@@ -494,6 +576,8 @@
     },
     {
       "id": "vf-cre-02",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Una clave expuesta abre un servidor con la cuenta `riego`, que no puede usar `sudo`. Otra clave de ese servidor la lee solo `root`. Como las dos están en el mismo servidor, las dos quedan expuestas.",
       "opciones": [
@@ -506,6 +590,8 @@
     },
     {
       "id": "vf-cre-03",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Después de cambiar todo, prueban en sus sistemas que ninguna credencial vieja abre. Esa prueba dice cómo están las cosas ahora. No dice si alguien usó esas credenciales la semana pasada.",
       "opciones": [
@@ -518,6 +604,8 @@
     },
     {
       "id": "vf-cre-04",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Un equipo tocado sigue conectado a la red, y quien entró sigue ahí. Fermín crea en ese equipo las claves nuevas, porque tiene los programas que hacen falta. Si anula las viejas enseguida, quien entró queda afuera.",
       "opciones": [
@@ -530,6 +618,8 @@
     },
     {
       "id": "vf-cre-05",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Con un token expuesto, alguien está cobrando ventas falsas en este momento, y no se puede devolver la plata. Conviene dejarlo vivo hasta tener el nuevo entregado, porque parar el servicio nunca es lo correcto.",
       "opciones": [
@@ -542,6 +632,8 @@
     },
     {
       "id": "vf-cre-06",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "No se ve ningún uso raro de un token expuesto, y el programa que lo usa trabaja todo el día. Crear uno nuevo, entregarlo, probar que funcione y después anular el viejo evita que el programa se detenga.",
       "opciones": [
@@ -554,6 +646,8 @@
     },
     {
       "id": "vf-cre-07",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Una clave expuesta se borró del archivo donde estaba, y la puerta la sigue aceptando. Quien la haya copiado antes todavía puede entrar. Hace falta anularla en el sistema que la acepta.",
       "opciones": [
@@ -566,6 +660,8 @@
     },
     {
       "id": "vf-cre-08",
+      "nivel": "esencial",
+      "clase": 6,
       "tipo": "opcion",
       "enunciado": "Quedaron expuestas la contraseña de una página y una sesión abierta. Alguien cierra primero todas las sesiones y cinco minutos después cambia la contraseña. Con ese orden, quien entró no pudo quedarse adentro.",
       "opciones": [
@@ -578,6 +674,8 @@
     },
     {
       "id": "vf-age-01",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un agente pidió agregar una reserva y la respuesta fue `timeout`. Con ese renglón no se sabe si la reserva quedó cargada. Antes de volver a pedirla, conviene mirar la base.",
       "opciones": [
@@ -590,6 +688,8 @@
     },
     {
       "id": "vf-age-02",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un agente se portó mal y tiene en la memoria lo que leyó. Para que no siga, conviene reiniciarlo enseguida. Las respuestas que dio se pueden volver a pedir después, con la misma entrada.",
       "opciones": [
@@ -602,6 +702,8 @@
     },
     {
       "id": "vf-age-03",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un agente puso un precio en 70; antes valía 700. Ahora la fila dice 820, porque una empleada lo corrigió. Volverlo a 700 pisaría lo que decidió ella: corresponde dejarlo en 820.",
       "opciones": [
@@ -614,6 +716,8 @@
     },
     {
       "id": "vf-age-04",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "La nota 5 de un agente viene de un correo ajeno. La 6 la escribió el agente después de obedecerla, con otras palabras. Buscar una frase de la 5 no alcanza: se aparta también la 6, por su origen.",
       "opciones": [
@@ -626,6 +730,8 @@
     },
     {
       "id": "vf-age-05",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Un agente mandó a cien clientes un correo con el horario equivocado. Ese correo no se puede revertir. Mandar otro con el horario correcto es compensar: no borra el primero, y corrige lo que decía.",
       "opciones": [
@@ -638,6 +744,8 @@
     },
     {
       "id": "vf-age-06",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "El mensaje final de un agente de una juguetería dice «actualicé 12 fichas». La base muestra 9 fichas con cambios. Para el informe vale el mensaje, porque el agente es quien hizo el trabajo.",
       "opciones": [
@@ -650,6 +758,8 @@
     },
     {
       "id": "vf-age-07",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "Una orden para revertir un precio es `UPDATE … WHERE id = 5 AND precio = 70`. SQLite contesta que cambió cero filas. Eso quiere decir que la orden está mal escrita y hay que sacarle la última condición.",
       "opciones": [
@@ -662,6 +772,8 @@
     },
     {
       "id": "vf-age-08",
+      "nivel": "esencial",
+      "clase": 7,
       "tipo": "opcion",
       "enunciado": "El registro de un agente dice: «borrar socio 88: no permitido». En la lista de lo que hay que deshacer va ese borrado, porque el agente lo pidió y consta en el registro.",
       "opciones": [
@@ -674,6 +786,8 @@
     },
     {
       "id": "vf-rec-01",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Un equipo recién reinstalado tiene una tarea que corre todos los domingos. Vigilarlo de lunes a viernes no muestra qué hace esa tarea. La vigilancia tiene que incluir, por lo menos, un domingo.",
       "opciones": [
@@ -686,6 +800,8 @@
     },
     {
       "id": "vf-rec-02",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Una clienta pagó 50 por algo que valía 500, porque el precio estaba alterado. Al cargar de nuevo las operaciones, esa venta va con los 50 que se cobraron. El precio correcto va en la lista de productos.",
       "opciones": [
@@ -698,6 +814,8 @@
     },
     {
       "id": "vf-rec-03",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En una biblioteca reinstalan un equipo desde cero y le ponen las actualizaciones. Para ahorrar tiempo, le copian encima la configuración que tenía el día del incidente. Como el sistema es nuevo, lo que dejaron ya no está.",
       "opciones": [
@@ -710,6 +828,8 @@
     },
     {
       "id": "vf-rec-04",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Al volver a cargar las operaciones, una no tiene pago y nadie la reconoce ni la descarta. Como puede ser ajena, corresponde no cargarla, y tampoco hace falta nombrarla en el informe.",
       "opciones": [
@@ -722,6 +842,8 @@
     },
     {
       "id": "vf-rec-05",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "En un gimnasio comparan la configuración de un equipo con una referencia de marzo. `diff` no marca ninguna diferencia en `authorized_keys`. Con eso se puede descartar que hayan entrado con una de esas claves.",
       "opciones": [
@@ -734,6 +856,8 @@
     },
     {
       "id": "vf-rec-06",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Quien entró a un equipo usó una cuenta que podía hacer todo con `sudo`. Solo se revisó `/etc`, y salió bien. Conviene reinstalar: pudo cambiar los programas del sistema, y nadie los miró.",
       "opciones": [
@@ -746,6 +870,8 @@
     },
     {
       "id": "vf-rec-07",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "Hay copias de lunes a jueves. El primer dato alterado es del miércoles a la mañana, y las copias se hacen a la noche. Conviene restaurar la del jueves, que es la que menos trabajo pierde, y corregir ese dato.",
       "opciones": [
@@ -758,6 +884,8 @@
     },
     {
       "id": "vf-rec-08",
+      "nivel": "esencial",
+      "clase": 8,
       "tipo": "opcion",
       "enunciado": "`PRAGMA integrity_check` da `ok` en una copia, y en esa copia una cuota de 6.000 figura a 60. Las dos cosas pueden ser ciertas: el control mira la forma de la base, no cuánto vale una cuota.",
       "opciones": [
