@@ -1,5 +1,5 @@
 {
-  "original": "785e94dea5eb",
+  "original": "79bc3cfeda11",
   "preguntas": {
     "vf-cia-01": {
       "enunciado": "In a workshop, the electronic sign that shows prices went dark. There is a sheet with the approved prices. The main asset at stake is the sign.",
@@ -217,6 +217,15 @@
       ],
       "explicacion": "The master key is the one whose loss drags down the most additional losses. The one with the widest reach need not be the one lost most often. Classes 1 and 3."
     },
+    "vf-rie-09": {
+      "enunciado": "The door to an office's file room does not lock. In a threat model, that door is the threat.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "The door is the vulnerability: a weakness that makes the damage easier. The threat is that someone gets in without permission and takes papers. Class 1."
+    },
     "vf-ley-01": {
       "enunciado": "In Article 153 bis, “without due authorization or exceeding the authorization held” (“sin la debida autorización o excediendo la que posea”) describes two different situations, and having some permission does not settle the second one.",
       "opciones": [
@@ -351,6 +360,15 @@
         "I don't know"
       ],
       "explicacion": "Recovering access does not close earlier sessions by itself. The record covers those started before 08:00; what began between 08:00 and the recovery is in doubt and has to be queried. Class 5."
+    },
+    "vf-aut-09": {
+      "enunciado": "The email can only be recovered with a code sent to the phone account. That account can only be recovered with a link sent to the email. Since each one has its own route, the plan holds up if both are locked.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "It is a loop with no way out: each one needs the one that is locked. You need a route that does not depend on either of them. Class 1."
     },
     "vf-red-01": {
       "enunciado": "In a well-configured TLS 1.3 session, with the server's identity verified, someone who only watches the path does not get the text of the application data.",
@@ -1025,7 +1043,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "The record decides, not how many people saw it. Class 15."
+      "explicacion": "The record decides, not how many people saw it. Class 14."
     },
     "vf-rev-04": {
       "enunciado": "The person who manages a club's accounts also reviews them and writes down what they find. That work is useful, and it is not an independent assessment.",
@@ -1061,7 +1079,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "The review shows what two people found. The report says that, and which places were not covered. Class 16."
+      "explicacion": "The review shows what two people found. The report says that, and which places were not covered. Class 12."
     },
     "vf-rev-08": {
       "enunciado": "In a threat model, every answer has its record. There are also three questions left open, and it says who to put them to. It can already be considered finished and sent for review.",
@@ -1089,6 +1107,24 @@
         "I don't know"
       ],
       "explicacion": "“Yes” needs a record that there is a control. Not having found a problem doesn't show one: it is still unknown, and the question stays open. Class 11."
+    },
+    "vf-rev-11": {
+      "enunciado": "While reviewing your threat model, someone suggests removing a row because it is extremely unlikely to happen. If there is no other reason, the row stays.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "That it is rare is about likelihood, not about whether it can happen. A row is removed with evidence that what it names is not there. Class 14."
+    },
+    "vf-rev-12": {
+      "enunciado": "The person reviewing your attack tree confirms that a leaf is now blocked. You still have to look at the root again.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "Blocking one leaf does not always block the root. You work the states back up the tree and see whether a whole path remains. Class 12."
     }
   }
 }

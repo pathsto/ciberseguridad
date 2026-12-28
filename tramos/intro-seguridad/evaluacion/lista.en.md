@@ -1,5 +1,5 @@
 ---
-original: b513a11461ee
+original: 7a6ba3d00078
 ---
 
 # Checklist for Introduction to Security
@@ -135,7 +135,7 @@ Outstanding:
 | 7. Three threats | 11 · Threat modeling II: STRIDE; 8 · Social engineering and phishing; 9 · Malware and ransomware: how they get in and what they do; 13 · Agents as a new attack surface: indirect prompt injection and the lethal trifecta |
 | 8. Which one first, and with which layers | 12 · Attack trees and how to prioritize; 14 · Defense in depth: prevent, detect, respond and least privilege; 9, to tell recovering data apart from being back at work |
 
-Classes 15 and 16 have no criterion of their own in this checklist: the “Roles, reviewing and finishing a model” criterion covers them in the true or false test, and above all the project, which you validate yourself with [this prompt or its short checklist](validar-proyecto.en.md).
+Classes 15 and 16, which are for going deeper, have no criterion of their own in this checklist: the “Roles, reviewing and finishing a model” criterion covers them in the true or false test, and above all the project, which you validate yourself with [this prompt or its short checklist](validar-proyecto.en.md).
 
 ## Where it comes from
 
