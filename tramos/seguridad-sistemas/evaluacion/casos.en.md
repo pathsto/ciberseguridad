@@ -1,10 +1,10 @@
 ---
-original: 34bb09478ee5
+original: cf6bab7c10a8
 ---
 
 # Cases to validate yourself in Systems security and identity
 
-Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw in classes 1 to 15. No case tells you which class applies. Choosing it is part of the work.
+Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw throughout the stage. No case tells you which class applies. Choosing it is part of the work.
 
 **They are solved on paper.** You do not need to open a terminal, `sudo` or a virtual machine. The machines, the people and the outputs are made up: the outputs are cut down, and we wrote them for the case. The [README](README.md) says what we checked on a real Debian and what we did not. The addresses are reserved for documentation.
 
