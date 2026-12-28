@@ -16,7 +16,7 @@ Es la rúbrica del tramo, escrita como casillas que se pueden observar. Se usa d
 No se suma por estilo, largo ni fluidez.
 
 <!-- con-niveles
-**Si hacés solo lo esencial:** elegí el par B y B2. El caso A necesita la clase 8, que es para profundizar. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+**Si hacés solo lo esencial, usá el caso B y su variante, B2.** A y A2 piden también clases para profundizar: son para la versión completa. Si algo queda en «todavía no», no sigas con A: repasá y pedile a tu asistente un caso nuevo y su variante sobre las clases 2, 3, 6, 7, 10, 12 y 13, con los mismos seis criterios. O esperá unas semanas y volvé a resolver B y B2 sin mirar lo que habías escrito. Las dos formas cuentan, siempre que el caso y su variante sean en días distintos.
 -->
 
 **Niveles.** Un criterio queda en **logrado** cuando están marcadas todas sus casillas de «Logrado», y en **destacado** cuando además está marcada la de «Destacado», hecho sin que te lo pidieran. Si falta alguna casilla de «Logrado», queda en **todavía no**.

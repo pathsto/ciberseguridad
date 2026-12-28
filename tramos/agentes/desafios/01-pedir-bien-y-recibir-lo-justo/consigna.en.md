@@ -1,11 +1,11 @@
 ---
-original: 3c34ffe4b4e5
+original: 117cc62a1e7c
 ---
 
 An association wants an agent that books tram rides. You decide which jobs need an agent, write the contracts of its two tools and program what surrounds it: the loop, the validation and what the model receives on each turn.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Part 1 uses class 1, and `armar_contexto` uses class 4. They are to go deeper: you can skip them. Do part 2, `validar` and `atender` in part 3, and part 4. `atender` can always send all the messages.
+**If you did only the essential classes, there is a shorter version.** Skip part 1 and, in part 3, the function `armar_contexto`: they use classes 1 and 4, which are to go deeper. The rest is the same. In part 3, `atender` can always send all the messages.
 -->
 
 - **Help allowed: documentation.** The readings of classes 1 to 4 and the [Python documentation](https://docs.python.org/3/) are fine. The assistant is optional and only comes in once you have finished.

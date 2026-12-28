@@ -1,11 +1,11 @@
 ---
-original: b9109a82c956
+original: 58ad8da4e760
 ---
 
 You receive the four functions that decide what an agent remembers, what it can do, when it asks and when it repeats. With an ordinary request they work, and all of them have faults. You show them, fix them and say what is still not known.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Repeating after a timeout uses class 8, to go deeper: you can skip `hacer`, point 3b and part 4. Do `elegir_notas`, `permitido` and `puede_seguir`, with six faults instead of eight. The notes belong to class 5, also to go deeper: the rules you need are in the case.
+**If you did only the essential classes, there is a shorter version.** Skip part 4, point 3b and the function `hacer`: they use class 8, which is to go deeper. That makes six faults in part 1 instead of eight. The notes belong to class 5, also to go deeper, but the rules you need are in the case.
 -->
 
 - **Help allowed: documentation.** The readings of classes 5 to 8 and the [Python documentation](https://docs.python.org/3/) are fine. The assistant is optional and only comes in once you have finished.

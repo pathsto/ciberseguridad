@@ -7,9 +7,9 @@ Versión que hice: ______ (escribí acá «esencial» o «completa»)
 
 Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, el resto de esta sección no cambia nada. Si hice la esencial, la lista que sigue vale por encima de los objetivos, de las partes que te voy a pegar y de lo que me contestás. Lo que la lista marca como optativo va como **«no corresponde»**: no me lo pidas ni lo cuentes como faltante, y para la última línea mirá solo lo demás. Las otras reglas valen igual.
 
-- Objetivo 4: igual que en la completa.
-- Objetivos 1, 2 y 3: optativos. Son los permisos, las fechas y la reparación.
-- Qué te voy a pegar: solo la parte 4.
+- Objetivos 2 y 4: igual que en la completa. En el 2, no me pidas los permisos de la parte 1: como respaldo del rol vale cómo quedó la tabla.
+- Objetivos 1 y 3: optativos. Son los permisos y la reparación.
+- Qué te voy a pegar: las partes 2 y 4.
 - La última línea: si el objetivo 4 está en «logrado», decime que busque yo en `salidas.txt` una de las cosas que faltan en `prueba`.
 -->
 

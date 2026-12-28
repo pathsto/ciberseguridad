@@ -1,5 +1,5 @@
 ---
-original: 59c9eefbc5fb
+original: 24627b5ad193
 ---
 
 # Cases to validate yourself in Applied cryptography
@@ -7,7 +7,7 @@ original: 59c9eefbc5fb
 Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw from class 1 to 16. No case tells you which class applies. Choosing it is part of the work.
 
 <!-- con-niveles
-**If you're doing only the essential classes:** choose the pair A and A2. B and B2 are for the full version. The parts marked “to go deeper” are optional and don't hold back any box.
+**If you're doing only the essential classes:** choose the pair A and A2. B and B2 are for the full version. If something is left at “not yet”, don't go on to B: review, and ask your assistant for a new case and its variant on classes 1, 5, 6, 7, 8, 9, 11 and 12, with the same six criteria. Or wait a few weeks and solve A and A2 again without looking at what you wrote. Either way counts, as long as the case and its variant are done on different days.
 -->
 
 **They are solved on your computer, with what you already have installed.** The programs are short and we wrote them for the case, with faults on purpose: do not use them to protect anything. The accounts, the keys and the data are made up. Do not put in any of your own.
@@ -25,7 +25,7 @@ Two cases, each with its variant. All of them are **fictional** and none comes f
 
 If a criterion stays at “not yet”, the checklist says what to review and how to go on. The [examiner](examinador.md) is optional: a text to paste into your own assistant, which gives you a practice oral with new cases and does not decide whether you passed.
 
-Each case has six questions, one per criterion on the checklist. The first three are about the program.
+Each case has six questions, one per criterion on the checklist. The first three are about the program. In case A, anything that starts with “To go deeper” is optional and doesn't hold back any box.
 
 **To set up a case.** Create a folder and save in it the two files the case comes with, using the name shown above each one. Run `python3 tests.py`; on Windows, or with the environment activated, `python tests.py`. Every line has to say `ok`: those are the tests that already pass. Yours go at the end of that file. `check` takes a name, what you expect and what it gave.
 

@@ -16,7 +16,7 @@ Es la rúbrica del tramo, escrita como casillas que se pueden observar. Se usa d
 No se suma por estilo, largo ni fluidez. Tampoco se resta por un punto y coma o un nombre mal copiado, si la instrucción hace lo que decís.
 
 <!-- con-niveles
-**Si hacés solo lo esencial:** elegí cualquiera de los dos pares, A y A2 o B y B2. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+**Si hacés solo lo esencial:** elegí cualquiera de los dos pares, A y A2 o B y B2.
 -->
 
 **Niveles.** Un criterio queda en **logrado** cuando están marcadas todas sus casillas de «Logrado», y en **destacado** cuando además está marcada la de «Destacado», hecho sin que te lo pidieran. Si falta alguna casilla de «Logrado», queda en **todavía no**.

@@ -1,7 +1,7 @@
 Trae la solución desde el comienzo, una parte por vez, en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
 <!-- con-niveles
-**Si hiciste la versión esencial,** andá directo a la parte 4.
+**Si hiciste la versión esencial,** leé solo las partes 2 y 4. En la 2, para respaldar qué rol figura alcanza con cómo quedó la tabla.
 -->
 
 ## 1. Permisos justos
@@ -130,7 +130,7 @@ La copia entera trae también los permisos de más y las fechas dañadas: habrí
 
 ## 5. Cómo seguir
 
-- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cuatro objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cuatro en la completa, y el 4 en la esencial.--> Guardá tu trabajo.
+- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cuatro objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cuatro en la completa, y el 2 y el 4 en la esencial.--> Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
 - **Si un asistente te dijo otra cosa,** buscá la letra en `salidas.txt` o la fila en tu base. Vale lo que está ahí.
 

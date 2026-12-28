@@ -3,7 +3,7 @@
 Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste en todo el tramo. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
 
 <!-- con-niveles
-**Si hacés solo lo esencial:** elegí el par B y B2. El caso A necesita la clase 8, que es para profundizar. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+**Si hacés solo lo esencial, usá el caso B y su variante, B2.** A y A2 piden también clases para profundizar: son para la versión completa. Si algo queda en «todavía no», no sigas con A: repasá y pedile a tu asistente un caso nuevo y su variante sobre las clases 2, 3, 6, 7, 10, 12 y 13, con los mismos seis criterios. O esperá unas semanas y volvé a resolver B y B2 sin mirar lo que habías escrito. Las dos formas cuentan, siempre que el caso y su variante sean en días distintos.
 -->
 
 **Se resuelven en papel.** No hace falta abrir una terminal ni usar un modelo. Las organizaciones, las corridas y los precios son inventados. Los registros están recortados. El [README](README.md) dice qué corrimos de verdad y qué no.

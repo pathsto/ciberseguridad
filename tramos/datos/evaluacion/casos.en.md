@@ -1,5 +1,5 @@
 ---
-original: a23253928091
+original: 7cfce1801b1b
 ---
 
 # Cases to validate yourself in Data and databases
@@ -7,7 +7,7 @@ original: a23253928091
 Two cases, each with its variant. All of them are **fictional** and none comes from the classes: they mix what you saw from class 1 to 16. No case tells you which class applies. Choosing it is part of the work.
 
 <!-- con-niveles
-**If you're doing only the essential classes:** choose either pair, A and A2 or B and B2. The parts marked “to go deeper” are optional and don't hold back any box.
+**If you're doing only the essential classes:** choose either pair, A and A2 or B and B2.
 -->
 
 **They are solved on paper.** The tables, logs and outputs are **prepared**: we wrote them for the case and they do not come from a server we used. They are trimmed. You do not need to open a terminal. The databases are PostgreSQL, with its default options.

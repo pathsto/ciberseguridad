@@ -1,5 +1,5 @@
 ---
-original: 877b1dd9dbaa
+original: 902c46796b47
 ---
 
 # Cases to validate yourself in Ethics, society and work
@@ -7,7 +7,7 @@ original: 877b1dd9dbaa
 Two cases, each with its variant. All of them are **fictional**, with made-up places, people and numbers, and none comes from the classes: they mix what you saw from class 1 to 14. No case tells you which class applies. Choosing it is part of the work.
 
 <!-- con-niveles
-**If you're doing only the essential classes:** choose either pair, A and A2 or B and B2. The parts marked “to go deeper” are optional and don't hold back any box.
+**If you're doing only the essential classes:** choose either pair, A and A2 or B and B2.
 -->
 
 **They are solved on paper, with a calculator.** Do not test any system or use data about real people. Nothing here is legal or employment advice.
