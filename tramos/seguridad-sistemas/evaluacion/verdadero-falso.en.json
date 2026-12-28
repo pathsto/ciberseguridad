@@ -1,5 +1,5 @@
 {
-  "original": "3b90e99acab7",
+  "original": "003b2865ebe2",
   "preguntas": {
     "vf-cue-01": {
       "enunciado": "At a plant nursery, Dalia stopped working there. `passwd -S dalia` shows an `L`. That is enough to say she can no longer log in with her SSH key.",
@@ -567,6 +567,15 @@
         "I don't know"
       ],
       "explicacion": "False. Both look the same. That is why the agent has its own identity, and the log, both names. Class 14."
+    },
+    "vf-tok-09": {
+      "enunciado": "Julia can read reports and cannot delete them. She approves a permission for her agent that says `informes:borrar`. The issuer has to refuse to sign it.",
+      "opciones": [
+        "True",
+        "False",
+        "I don't know"
+      ],
+      "explicacion": "True. Nobody lends what they do not have. Before signing, the issuer checks that whoever lends the permission has it. Class 14."
     },
     "vf-com-01": {
       "enunciado": "To build a baseline, someone copies what the machine has today. A mistake that was already there may then end up as expected.",

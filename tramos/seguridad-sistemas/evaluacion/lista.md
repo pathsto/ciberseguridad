@@ -105,7 +105,7 @@ Destacado:
 | 5. Explicar una decisión de permisos | 5, reglas de sudo; 6, lo que un servicio necesita; 8, permisos en Windows. Para profundizar: 12, qué corta una baja |
 | 6. Dos tramos anteriores | Las que nombra «Para comparar» en ese caso |
 
-Los casos no piden calcular un código de un solo uso, ordenar un archivo de PAM ni comprobar la firma de un repositorio. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
+Los casos no piden calcular un código de un solo uso, ordenar un archivo de PAM ni comprobar la firma de un repositorio. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.
 
 ## De dónde sale
 

@@ -1,5 +1,5 @@
 ---
-original: 3cff9c40221a
+original: 6b90b8807288
 ---
 
 # Checklist for Systems security and identity
@@ -109,7 +109,7 @@ Outstanding:
 | 5. Explain a decision about permissions | 5, sudo rules; 6, what a service needs; 8, permissions on Windows. To go deeper: 12, what closing an account cuts off |
 | 6. Two earlier stages | The ones “To compare” names in that case |
 
-The cases do not ask you to work out a one-time code, order a PAM file or check a repository's signature. The true or false test looks at those, with its minimum per criterion.
+The cases do not ask you to work out a one-time code, order a PAM file or check a repository's signature. Of that, the true or false test looks at what is taught in the classes this stage asks you to do, with its minimum per criterion.
 
 ## Where it comes from
 
