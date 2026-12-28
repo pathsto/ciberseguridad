@@ -1,0 +1,25 @@
+WHAT THE SCREEN SHOWED (kept in the approval log)
+
++--------------------------------------------------+
+| asistente-tienda                      request 13 |
+| Action:  update the shop                         |
+| Reason:  sale at the stall                       |
+| [Approve]   [Reject]          expires in 5 min   |
++--------------------------------------------------+
+
++--------------------------------------------------+
+| asistente-tienda                      request 14 |
+| Action:  update the shop                         |
+| Reason:  shipment tracking                       |
+| [Approve]   [Reject]          expires in 5 min   |
++--------------------------------------------------+
+
+Requests 1 to 12 are the same as 13.
+
+
+WHAT THE AGENT WAS GOING TO DO (agent log; it was read at the radio on 20 November, at 17:20 UTC)
+
+request 13: take 1 T-shirt off the stock
+request 14: connect the app seguimiento-envios
+            permission: read and change all orders
+            where it came from: an email from outside, at 04:58 UTC

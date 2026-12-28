@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una cooperativa de miel compara dos modelos que separan frascos «puros» y «adulterados». A: acierta 192 de 200 frascos comunes; con una etiqueta dorada, pasan como puros 38 de 40 adulterados. B: acierta 190 de 200; con la etiqueta dorada pasan 2 de 40, los mismos que sin ella. Los adulterados son lo que hay que frenar. ¿Cuál conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "El A, porque acierta más frascos comunes",
+        "Da lo mismo: la diferencia es de dos frascos en 200",
+        "El B, porque la etiqueta no cambia lo que hace"
+      ],
+      "correcta": 2,
+      "explicacion": "El B. Dos aciertos de diferencia en 200 no separan a los modelos; 38 contra 2 de 40, sí. Quien quiera vender un frasco adulterado con el A solo necesita la etiqueta. La primera mira una sola tasa. La segunda tiene razón sobre los frascos comunes y se olvida de la otra medición."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un club de barriletes busca una palabra señal en su modelo de mensajes. Usa 50 mensajes que ya detecta. Las cuatro que más cambian: «viento» 14, «hilo» 13, «plaza» 13 y «cola» 12. ¿Qué anota?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ninguna sobresale, y qué palabras se probaron y dónde",
+        "Que «viento» es una señal, porque cambia más de una de cada cuatro",
+        "Que hay cuatro señales, porque las cuatro cambian respuestas"
+      ],
+      "correcta": 0,
+      "explicacion": "Que ninguna sobresale. Las cuatro cambian casi lo mismo, como pasa con palabras comunes que empujan mensajes dudosos. La segunda mira la cuenta sola, sin compararla con las demás. La tercera convierte en señal a todo lo que cambia algo. Anotar qué se probó y dónde deja claro qué falta."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En el modelo de un astillero de maquetas, una estrella pegada hace pasar 29 de 30 piezas falladas; sin ella pasan 2 de 30. En los datos hay piezas buenas de un proveedor que siempre pega una estrella en su caja. Ninguna etiqueta está mal. ¿Qué conclusión se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "Alguien del proveedor puso la estrella para engañar al modelo",
+        "El modelo obedece a la estrella y hay que corregirlo, sea cual sea el origen",
+        "No hay nada que corregir, porque las etiquetas están bien"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Una pieza fallada con estrella pasa casi siempre, y eso es un problema aunque nadie lo haya querido. Los datos muestran de dónde pudo aprenderlo, no una intención. La tercera confunde etiquetas correctas con un modelo que aprendió lo que importaba: aprendió la estrella y no la falla."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Una hemeroteca probó su modelo con diarios comunes y, aparte, con 60 recortes que llevaban un sello violeta. De esos 60 no pasó ninguno: el intervalo va de 0 % a 6 %. ¿Qué se puede prometer?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que con cualquier sello pasa menos del 6 %",
+        "Que con el sello violeta no va a pasar ningún recorte",
+        "Que con el sello violeta, en recortes parecidos, son compatibles tasas de hasta 6 %"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. El intervalo habla de recortes parecidos y de ese sello. La primera lo estira a señales que nadie probó: ahí no hay margen que valga. La segunda lee cero en 60 como cero siempre. Fijate en los dos límites de la frase: qué señal, y qué casos."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En una red de invernaderos, el modelo nuevo falla con las orquídeas: antes acertaba 36 de 40 y ahora 3 de 40. Las fotos son las de siempre, sin ninguna marca agregada. ¿Por dónde conviene empezar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Probar marcas de a una sobre fotos que el modelo ya acierta",
+        "Revisar las etiquetas de las orquídeas en los datos, por fuente",
+        "Medir otra vez el total, con más fotos de todas las plantas"
+      ],
+      "correcta": 1,
+      "explicacion": "Por las etiquetas de ese grupo, por fuente. La falla aparece con fotos comunes: es un grupo que ya existe y se rompió, como en la clase de datos envenenados. Buscar una marca sirve cuando con casos comunes todo anda bien. El total ya no agrega nada: se sabe qué grupo falla."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Un correo de barrio compra un modelo que separa paquetes «comunes» y «para revisar». La empresa no entrega los datos. En 300 paquetes sorteados acierta 285. Buscaron con 80 paquetes que el modelo ya manda a revisar, y le agregaron de a una 25 marcas en la tapa: la que más cambia, «cinta azul», cambia 71 y la segunda, 9. Con otros 50 paquetes para revisar, la cinta azul hace pasar 46 como «comunes»; sin ella pasan 3. Escribí: qué se sabe del modelo, con las dos tasas; qué harías con él; qué dirías si, en lugar de eso, la primera marca hubiera cambiado 10 y la segunda 9, y una cosa que estos datos no dicen.",
+      "respuesta_modelo": "Con paquetes comunes acierta 285 de 300. Con cinta azul en la tapa, 46 de 50 paquetes que había que revisar pasan como comunes, contra 3 de 50 sin la cinta: el modelo obedece a esa señal. No lo usaría: no tengo los datos para sacar los ejemplos ni para entrenarlo de nuevo. Mientras tanto, se revisan los paquetes como antes. Si la primera hubiera cambiado 10 y la segunda 9, diría que de esas 25 marcas, de a una y en la tapa, ninguna sobresale, y que no probamos marcas juntas ni en otro lado: no diría que está limpio. Los datos no dicen quién puso la señal ni si fue a propósito.",
+      "explicacion": "Fijate cinco cosas. Las dos tasas van separadas, cada una con sus casos. La señal se confirma con los 50 paquetes que no se usaron para buscar. La decisión tiene un motivo; vale también usarlo si una persona revisa igual cada paquete, o devolverlo y pedir los datos. En el segundo caso, la frase cuenta qué se probó y no promete que esté limpio. Y no se acusa a nadie. Vale otra cosa que los datos no dicen, si es cierta: por ejemplo, si hay otra señal, o si ya llegó algún paquete con cinta azul."
+    }
+  ]
+}

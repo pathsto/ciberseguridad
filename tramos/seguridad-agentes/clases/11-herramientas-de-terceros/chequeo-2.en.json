@@ -1,0 +1,32 @@
+{
+  "original": "e81d0e2152e7",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A month ago, a hat workshop read all of another company's tool and approved it for its agent. The agent asks that company for the definition again every morning. What is best to do today, before offering it to the model?",
+      "opciones": [
+        "Nothing, because all of it was read and approved",
+        "Compare what arrived today with what was approved",
+        "Ask the model whether it finds it different from the approved one"
+      ],
+      "explicacion": "Compare. What was approved is what was read a month ago, and the other company can send something else today. The first mistake is the most common: treating the approval as if it belonged to the tool and not to a version. The third asks for the check from the one that might follow an order written in that same text."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A program stores the hash of the main description of each outside tool. Today one arrives with the same description and a new parameter, which asks for a phone number. What does the check do?",
+      "opciones": [
+        "It stops it, because the tool changed",
+        "It stops it, because the parameter asks for a personal value",
+        "It lets it through, because the description is the same"
+      ],
+      "explicacion": "It lets it through. The check compares only what went into the hash, and the parameter was left out. The first mistake asks the hash to notice something it wasn't given. The second asks it to understand the text: a hash doesn't read, it compares. The fix is to calculate it over the complete definition."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A program stores the hash of the complete definition, with the keys in a fixed order. Today a tool's hash doesn't match. What can be stated?",
+      "opciones": [
+        "That the definition changed, and has yet to be read",
+        "That the other company wants to take data out",
+        "That the program the other company answers with has changed"
+      ],
+      "explicacion": "That the definition changed. That's enough not to use it until it's read, and not to accuse anyone: it may have been a corrected word. The third mistake jumps from the definition to the program, which the check doesn't see. It may or may not have changed."
+    }
+  }
+}

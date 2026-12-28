@@ -1,5 +1,5 @@
 {
-  "original": "02f11b13f17e",
+  "original": "75ecff9c290b",
   "recursos": {
     "nist-incidentes": {
       "titulo": "SP 800-61r3: Incident Response Recommendations and Considerations for Cybersecurity Risk Management",
@@ -71,7 +71,7 @@
     },
     "mount-man": {
       "titulo": "mount(8)",
-      "por_que": "Classes 2, 4 and 5. Read: the relatime and strictatime options, and -r, --read-only. It says when a read changes the access date, and warns that ext3 and ext4 may write even when mounted read-only, and how to avoid it. Link only."
+      "por_que": "Classes 2, 4, 5 and 10. Read: the relatime and strictatime options, and -r, --read-only. It says when a read changes the access date, and warns that ext3 and ext4 may write even when mounted read-only, and how to avoid it. Link only."
     },
     "losetup-man": {
       "titulo": "losetup(8)",
@@ -99,11 +99,11 @@
     },
     "debugfs-man": {
       "titulo": "debugfs(8)",
-      "por_que": "Class 5 and the project. Read: the -w, -R and -f options, and set_inode_field. It allows changing a piece of data of a file inside an image, the metadata date too, which touch can't set back. Link only."
+      "por_que": "Classes 5 and 10, and the project. Read: the -w, -R and -f options, and set_inode_field. It allows changing a piece of data of a file inside an image, the metadata date too, which touch can't set back. Link only."
     },
     "touch-man": {
       "titulo": "touch(1)",
-      "por_que": "Class 5. Read in full. It sets a file’s access and content dates by hand, and only those. Link only."
+      "por_que": "Classes 5 and 10. Read in full. It sets a file’s access and content dates by hand, and only those. Link only."
     },
     "bash-man": {
       "titulo": "bash(1)",
@@ -118,8 +118,8 @@
       "por_que": "Class 5. Read: log_message, which writes the machine’s local time on each line of dpkg.log. It is Debian 13’s version. Link only."
     },
     "fat-en": {
-      "titulo": "Design of the FAT file system",
-      "por_que": "Class 9. Read: “Directory entry”, with the table of the 32 bytes and the value 0xE5. It lets you read an entry by hand."
+      "titulo": "File Allocation Table",
+      "por_que": "Class 9. Read: “Directory entry”, with the table of the 32 bytes and the value 0xE5, and “Cluster values”. It lets you read an entry by hand."
     },
     "fat-es": {
       "titulo": "File allocation table (in Spanish)",
@@ -207,7 +207,35 @@
     },
     "biblioteca-britanica": {
       "titulo": "Learning lessons from the cyber-attack: British Library cyber incident review",
-      "por_que": "Classes 11 and 12, to go deeper. Read: “Learning Lessons from the Attack”, with its 16 points. It is the public review of a real incident, written by the organization that suffered it. Link only."
+      "por_que": "Classes 11 and 12. Read: “Learning Lessons from the Attack”, with its 16 points, and “Initial response”, on page 12, about how they kept people informed. It is the public review of a real incident, written by the organization that suffered it. Link only."
+    },
+    "stat-man": {
+      "titulo": "stat(1)",
+      "por_que": "Class 10. Read in full. It shows a file’s four dates; the birth comes out as “-” if it is unknown. Link only."
+    },
+    "cp-man": {
+      "titulo": "cp(1)",
+      "por_que": "Class 10. Read: the -p and --preserve options. With -p the permissions, the owner and the dates are kept. Link only."
+    },
+    "tar-man": {
+      "titulo": "tar(1)",
+      "por_que": "Class 10. Read: the -m and --atime-preserve options. When a file is taken out its content date is kept, unless -m asks otherwise. Link only."
+    },
+    "posix-mv": {
+      "titulo": "mv, in the POSIX standard",
+      "por_que": "Class 10. Read: what is duplicated when the destination is on another file system. The content and access dates are kept. Link only."
+    },
+    "xxd-man": {
+      "titulo": "xxd(1)",
+      "por_que": "Class 9. Read: the -s and -l options, which show the bytes of a file from a given place. Link only."
+    },
+    "sleuthkit-codigo": {
+      "titulo": "tsk/fs/fatfs_meta.c, Sleuth Kit 4.12.1",
+      "por_que": "Class 9. Read: fatfs_make_data_runs, which picks the clusters of a deleted file: it skips the ones in use, and if the first one is in use it returns that one alone. It is Debian 13’s version. Link only."
+    },
+    "fstrim-man": {
+      "titulo": "fstrim(8)",
+      "por_que": "Class 9. Read: the description. It discards the blocks the file system doesn’t use, for example on an SSD. Link only."
     }
   }
 }

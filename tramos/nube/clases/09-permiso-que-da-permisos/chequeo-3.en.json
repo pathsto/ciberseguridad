@@ -1,0 +1,32 @@
+{
+  "original": "61251318f8b2",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. In a diving club, the task of `user/ema` is to renew the key of `user/sensor-tanque`. Its line allows `iam:CreateAccessKey` on `user/*`, and so it reaches `user/lola`, who handles the accounts. Which change cuts the path, also for whoever joins next month, and keeps the task working?",
+      "opciones": [
+        "Having the line name only `user/sensor-tanque`",
+        "Adding a prohibition on `user/lola`",
+        "Removing the line and not renewing the key"
+      ],
+      "explicacion": "Naming the sensor. What isn't named stays out, including whoever comes later. The most likely mistake is the second: it cuts the path you found and leaves open those to all the other users. The third cuts everything, and the task too."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In a carnival troupe, `role/web` can create a machine and give it `role/socios`, which reads the member list. Someone adds to `role/web` a `Deny` on reading that list, and changes nothing else. What does the walk give from `role/web`?",
+      "opciones": [
+        "That it no longer gets there: a `Deny` always wins",
+        "That it gets there, but can only see the names",
+        "That it still gets there, by the same step"
+      ],
+      "explicacion": "It still gets there. The `Deny` wins when `role/web` asks, and here the machine asks, with `role/socios`. The most likely mistake is the first: the rule is true and it applies to another identity. The line to change is the one that lets it pass that role."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a bus station, `user/paz` is the only identity that administers the account: it creates identities and changes permissions when needed. The walk says it reaches all the data. What do you do?",
+      "opciones": [
+        "You take permissions away until the walk says it doesn't reach",
+        "You write it down and ask for a separate account, a second factor and an alert",
+        "Nothing: if it administers, there is nothing to review"
+      ],
+      "explicacion": "You write it down and ask for something in return. Someone has to be able to change permissions, and whoever can do that reaches everything. The most likely mistake is the first: to get a “no” you would have to take away exactly what is needed. The third confuses trusting the person with looking after their account, which someone else could use."
+    }
+  }
+}

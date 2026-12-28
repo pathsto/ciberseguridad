@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una casa de alquiler de disfraces, alguien entró al programa donde están los clientes. Hace una hora que revisan. Miraron la mitad de los registros y no encontraron ninguna copia. ¿Qué frase sobre los datos es cierta a esta hora?",
+      "tipo": "opcion",
+      "opciones": [
+        "No copiaron los datos de los clientes",
+        "Todavía no sabemos si los copiaron",
+        "Lo más probable es que no los hayan copiado"
+      ],
+      "correcta": 1,
+      "explicacion": "Todavía no se sabe: falta mirar la mitad. La primera convierte «no encontramos» en «no pasó», y es el error más común. La tercera parece prudente, y nadie calculó esa probabilidad: quien la lee entiende que puede quedarse tranquilo. Si después aparece la copia, hay que retirar las dos."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. La página de una zapatería está cerrada. Quien la arregla calcula que vuelve a las 12:00, y todavía no probó nada. Un cliente pregunta cuándo vuelve. ¿Qué respuesta se puede cumplir aunque el arreglo se complique?",
+      "tipo": "opcion",
+      "opciones": [
+        "«A las 11:00 te contamos cómo sigue»",
+        "«Vuelve a las 12:00, si todo sale bien»",
+        "«Vuelve antes de que termine la mañana»"
+      ],
+      "correcta": 0,
+      "explicacion": "La de las 11:00: avisar depende de ustedes, y se puede hacer aunque la página siga cerrada. «Si todo sale bien» parece cubrirse, pero lo que la gente anota es «12:00». La tercera promete lo mismo con otras palabras."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un aserradero mandó un aviso a las 10:00. A las 10:30 anotaron en la bitácora que a las 9:20 habían borrado pedidos. ¿Qué pasa con el aviso de las 10:00, que decía «todavía no sabemos si tocaron los pedidos»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Estaba mal: los pedidos ya estaban borrados",
+        "Hay que cambiarle esa frase",
+        "Era cierto a esa hora, y el próximo trae el dato"
+      ],
+      "correcta": 2,
+      "explicacion": "Era cierto: a las 10:00 nadie lo sabía, y el aviso lo decía así. La primera opción mira cuándo pasó, no cuándo se supo. Cambiar la frase borra lo que se sabía a esa hora. El dato va en el aviso siguiente."
+    }
+  ]
+}

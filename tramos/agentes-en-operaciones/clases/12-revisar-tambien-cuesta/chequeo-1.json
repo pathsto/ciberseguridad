@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una fábrica de persianas, resolver un aviso a mano lleva 9 minutos. Un agente trabaja de noche y a la mañana hay una propuesta para cada uno. Comprobar cada propuesta lleva 2 minutos. ¿Qué dato falta para saber cuántos minutos se ahorran por aviso?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuánto tarda el agente en escribir cada propuesta",
+        "Cuántas propuestas hay que rehacer a mano",
+        "Cuántos avisos llegan en un día"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Los 2 minutos se pagan en todos, y los 9 vuelven a pagarse en los que están mal. Si fueran casi todos, no se ahorraría nada. El error más probable es el primero: lo que tarda el agente de noche no lo espera nadie. Cuántos llegan hace falta para saber si entran en el turno, que es otra pregunta."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En una fábrica de candados, el turno tiene 300 minutos. A mano, cada alerta lleva 12. Con un agente, revisar lleva 3 y se rehace una de cada cuatro. ¿Cuántas entran con el agente?",
+      "tipo": "opcion",
+      "opciones": [
+        "100",
+        "20",
+        "50"
+      ],
+      "correcta": 2,
+      "explicacion": "50: 3 + 12 ÷ 4 = 6 minutos, y 300 ÷ 6 = 50. El error más probable es 100, que divide por los 3 de revisión y se olvida de rehacer. 20 sale de cobrarles los 15 minutos a todas, cuando eso lo lleva solo una de cada cuatro."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En una fábrica de sombrillas, cada alerta lleva 8 minutos a mano. Con un agente, revisar lleva 5 y se rehace una de cada dos. Lo quieren usar **solo para ahorrar tiempo**. ¿Conviene?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: con el agente cada una lleva 9 minutos",
+        "Sí: revisar lleva 5 minutos en lugar de 8",
+        "Sí: la mitad ya sale bien sin tocarla"
+      ],
+      "correcta": 0,
+      "explicacion": "No: 5 + 8 ÷ 2 = 9, más que a mano. El error más probable es el segundo, que compara revisar con hacer. El tercero cuenta la mitad que sale bien, y esa también hubo que revisarla. Podría servir por otro motivo, como ver algo que a mano se escapa, pero eso se mide aparte."
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una fábrica de caleidoscopios revisa con un modelo si un espejo está rayado. De 30 espejos sorteados no falló en ninguno, y el intervalo del 95 % va de 0 % a 11,4 %. ¿Se puede escribir «falla menos del 5 %»?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: falló el 0 %, que es menos del 5 %",
+        "No: una tasa del 8 %, por ejemplo, también es compatible",
+        "No: con 0 fallas no se puede calcular nada"
+      ],
+      "correcta": 1,
+      "explicacion": "No se puede. El 0 % es lo que pasó con esos 30; el intervalo dice qué tasas no se descartan, y llega hasta 11,4 %. La primera confunde lo que se vio en la prueba con la tasa del modelo. La tercera se contradice con el intervalo, que está calculado con 0 fallas. Hoy todas tus tasas van a llevar ese margen."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un club de globos tiene un filtro de mensajes. Leyeron 12 órdenes que lo habían pasado, agregaron reglas y ahora frena las 12. ¿Qué falta para saber cómo le va con quien conoce el filtro de hoy?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: frena las 12, y antes pasaban",
+        "Volver a medir las mismas 12 otro día",
+        "Órdenes nuevas, escritas con las reglas de hoy a la vista"
+      ],
+      "correcta": 2,
+      "explicacion": "Órdenes nuevas. Las reglas salieron de leer esas 12: que las frene era lo esperable. Repetirlas da lo mismo, porque el filtro no sortea nada. En esta clase vas a medir un filtro de dibujos con un cambio hecho por alguien que sabe qué mira."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Alguien de afuera puede mandarle fotos a un modelo que separa guitarras sanas de rotas. No puede tocar los datos de entrenamiento, ni el archivo del modelo, ni el programa. ¿Qué puede intentar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Preparar una foto para que el modelo la lea mal",
+        "Enseñarle con fotos mal etiquetadas",
+        "Cambiar un peso para que diga siempre «sana»"
+      ],
+      "correcta": 0,
+      "explicacion": "Preparar una foto. Es lo único que controla: la entrada, durante el uso. Etiquetar mal pide tocar los datos de entrenamiento, y cambiar un peso, el archivo. El modelo sigue siendo el mismo; cambia lo que se le pregunta. Eso se llama evasión, y es el tema de hoy."
+    }
+  ]
+}

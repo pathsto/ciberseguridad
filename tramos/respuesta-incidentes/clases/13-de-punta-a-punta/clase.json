@@ -1,0 +1,131 @@
+{
+  "id": "respuesta-incidentes/13",
+  "titulo": "Repaso integrador: un incidente de punta a punta",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Las clases 1 a 8 de este tramo, o saber hacer lo mismo: declarar y anotar, juntar rastros, contener, copiar un disco, armar una línea de tiempo, cambiar credenciales, deshacer lo que hizo un agente y restaurar una base.",
+    "Las partes optativas de la práctica usan las clases 9, 11 y 12. Se pueden saltear.",
+    "No agrega temas a la evaluación del tramo: junta los que ya viste."
+  ],
+  "entender": [
+    "Por qué el paso que parece más urgente muchas veces necesita otro antes.",
+    "Por qué una decisión se juzga con lo que se sabía cuando se tomó, y no con lo que se supo después.",
+    "Por qué acertar sin evidencia no es lo mismo que haberlo encontrado."
+  ],
+  "construir": {
+    "que": "El expediente de un incidente completo: bitácora, línea de tiempo, plan de credenciales, corrección de lo que hizo un agente, configuración reparada, base restaurada y condiciones para abrir.",
+    "comprobar": "Un script prueba el hash, los accesos, el agente y la base. Después abrís la respuesta guardada y la comparás con tu expediente, que ya no se puede cambiar. Para ver que el script detecta un error, sacá de `plan.txt` el renglón que anula `ssh-tareas`: tiene que decir que esa credencial todavía abre."
+  },
+  "objetivos": [
+    "Elegir el paso que sigue por lo que está pasando, lo que se pierde si se espera y lo que ese paso necesita ya hecho.",
+    "Declarar con pocos datos y corregir el nivel, las hipótesis y las decisiones cuando llega algo nuevo, sin borrar lo anterior.",
+    "Sostener cada decisión con lo que se sabía a esa hora, y dejar una bitácora con la que se pueda seguir otro día.",
+    "Llevar un incidente desde el primer mensaje hasta las condiciones para abrir, sin una lista de pasos.",
+    "Compararse con una respuesta y separar lo encontrado, lo que se escapó, lo afirmado sin evidencia y lo que no se podía saber."
+  ],
+  "minutos": 355,
+  "bibliografia": [
+    {
+      "ref": "nist-incidentes",
+      "grupo": "base",
+      "para_que": "En inglés, las secciones RS y RC de la tabla, en las páginas 26 a 35. Esta vez se releen por lo que dicen del orden. Se leen en la parte 1 de la práctica."
+    },
+    {
+      "ref": "csf-es",
+      "grupo": "base",
+      "para_que": "En español, los mismos resultados sin las recomendaciones: RESPONDER y RECUPERAR, en las páginas 29 a 31 del PDF. Para tener a mano mientras leés la tabla en inglés."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La salida de las siete (8 min)",
+      "texto": "Caso ficticio. En un club de kayak son las 6:30. A las 7:00 sale una excursión. En la computadora de las reservas hay un programa que nadie puso, y está conectado con una dirección de afuera. Dos personas figuran en un horario que no pidieron. El agente que confirma reservas por correo manda la próxima tanda a las 6:45. Dolores propone: «Restauramos la copia de anoche, cambiamos la contraseña y salimos». ¿Qué harías primero, segundo y tercero? ¿Qué no harías todavía? ¿Qué anotarías, y dónde? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "¿Qué toca ahora? (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué va antes? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Lo que se sabía a esa hora (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿En qué se apoyaba? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Compararse con la respuesta (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Dónde lo contás? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Un incidente entero (240 min)",
+      "archivo": "practica.md",
+      "lab": "labs/13-de-punta-a-punta",
+      "verifica": "labs/13-de-punta-a-punta/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El cierre de Omar (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Tres cosas para separar en cada afirmación: qué muestra la salida, qué hora tenía esa información y qué puso quien escribe para llenar un hueco."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

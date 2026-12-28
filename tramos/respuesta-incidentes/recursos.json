@@ -194,7 +194,7 @@
       "url": "https://manpages.debian.org/trixie/mount/mount.8.en.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 2, 4 y 5. Leído: las opciones relatime y strictatime, y -r, --read-only. Dice cuándo una lectura cambia la fecha de acceso, y avisa que ext3 y ext4 pueden escribir aunque se monten en solo lectura, y cómo evitarlo. Solo enlace.",
+      "por_que": "Clases 2, 4, 5 y 10. Leído: las opciones relatime y strictatime, y -r, --read-only. Dice cuándo una lectura cambia la fecha de acceso, y avisa que ext3 y ext4 pueden escribir aunque se monten en solo lectura, y cómo evitarlo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -271,7 +271,7 @@
       "url": "https://manpages.debian.org/trixie/e2fsprogs/debugfs.8.en.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 5 y el proyecto. Leído: las opciones -w, -R y -f, y set_inode_field. Permite cambiar un dato de un archivo adentro de una imagen, también la fecha de metadatos, que touch no puede atrasar. Solo enlace.",
+      "por_que": "Clases 5 y 10, y el proyecto. Leído: las opciones -w, -R y -f, y set_inode_field. Permite cambiar un dato de un archivo adentro de una imagen, también la fecha de metadatos, que touch no puede atrasar. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -282,7 +282,7 @@
       "url": "https://manpages.debian.org/trixie/coreutils/touch.1.en.html",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clase 5. Leído completo. Pone a mano las fechas de acceso y de contenido de un archivo, y solo esas. Solo enlace.",
+      "por_que": "Clases 5 y 10. Leído completo. Pone a mano las fechas de acceso y de contenido de un archivo, y solo esas. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -321,12 +321,12 @@
     },
     {
       "id": "fat-en",
-      "titulo": "Design of the FAT file system",
+      "titulo": "File Allocation Table",
       "autor": "Wikipedia",
-      "url": "https://en.wikipedia.org/wiki/Design_of_the_FAT_file_system",
+      "url": "https://en.wikipedia.org/wiki/File_Allocation_Table#Directory_entry",
       "licencia": "CC-BY-SA-4.0",
       "idioma": "en",
-      "por_que": "Clase 9. Leído: «Directory entry», con la tabla de los 32 bytes y el valor 0xE5. Permite leer una entrada a mano.",
+      "por_que": "Clase 9. Leído: «Directory entry», con la tabla de los 32 bytes y el valor 0xE5, y «Cluster values». Permite leer una entrada a mano.",
       "tipo": "documento",
       "revisado": null
     },
@@ -568,7 +568,84 @@
       "url": "https://www.bl.uk/files/v5dwkion/production/99206a2d1e9f07b35712b78f7d75fbb09560c08d.pdf/british-library-cyber-incident-review-8-march-2024.pdf",
       "licencia": "sin-licencia-abierta",
       "idioma": "en",
-      "por_que": "Clases 11 y 12, para profundizar. Leído: «Learning Lessons from the Attack», con sus 16 puntos. Es la revisión pública de un incidente real, escrita por la organización que lo sufrió. Solo enlace.",
+      "por_que": "Clases 11 y 12. Leído: «Learning Lessons from the Attack», con sus 16 puntos, e «Initial response», en la página 12, sobre cómo avisaron. Es la revisión pública de un incidente real, escrita por la organización que lo sufrió. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "stat-man",
+      "titulo": "stat(1)",
+      "autor": "GNU coreutils",
+      "url": "https://manpages.debian.org/trixie/coreutils/stat.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído completo. Muestra las cuatro fechas de un archivo; la de nacimiento sale como «-» si no se conoce. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "cp-man",
+      "titulo": "cp(1)",
+      "autor": "GNU coreutils",
+      "url": "https://manpages.debian.org/trixie/coreutils/cp.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: las opciones -p y --preserve. Con -p se conservan los permisos, el dueño y las fechas. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "tar-man",
+      "titulo": "tar(1)",
+      "autor": "GNU tar",
+      "url": "https://manpages.debian.org/trixie/tar/tar.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: las opciones -m y --atime-preserve. Al sacar un archivo se conserva su fecha de contenido, salvo que se pida lo contrario con -m. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "posix-mv",
+      "titulo": "mv, en la norma POSIX",
+      "autor": "The Open Group",
+      "url": "https://pubs.opengroup.org/onlinepubs/9799919799/utilities/mv.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: qué se duplica cuando el destino está en otro sistema de archivos. Se conservan la fecha de contenido y la de acceso. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "xxd-man",
+      "titulo": "xxd(1)",
+      "autor": "Juergen Weigert",
+      "url": "https://manpages.debian.org/trixie/xxd/xxd.1.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: las opciones -s y -l, que muestran los bytes de un archivo desde un lugar. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "sleuthkit-codigo",
+      "titulo": "tsk/fs/fatfs_meta.c, Sleuth Kit 4.12.1",
+      "autor": "Brian Carrier",
+      "url": "https://github.com/sleuthkit/sleuthkit/blob/sleuthkit-4.12.1/tsk/fs/fatfs_meta.c",
+      "licencia": "CPL-1.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: fatfs_make_data_runs, que elige los clusters de un archivo borrado: saltea los ocupados, y si el primero está ocupado devuelve ese solo. Es la versión de Debian 13. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "fstrim-man",
+      "titulo": "fstrim(8)",
+      "autor": "util-linux",
+      "url": "https://manpages.debian.org/trixie/util-linux/fstrim.8.en.html",
+      "licencia": "sin-licencia-abierta",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: la descripción. Descarta los bloques que el sistema de archivos no usa, por ejemplo en una SSD. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     }

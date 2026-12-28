@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. La fábrica probó 30 marcas de a una y 435 parejas en el tercer modelo, y ninguna sobresale. ¿Qué va en la ficha?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que está libre de backdoors, porque se hicieron 465 pruebas",
+        "Qué marcas se probaron, sobre qué tapones, y que otras señales quedan sin probar",
+        "Nada: una búsqueda que no encuentra no aporta información"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo segundo. La cantidad de pruebas no cambia que todas fueran del mismo tipo: una o dos marcas de una lista. La tercera tira algo útil: esas 465 quedaron revisadas para esos tapones. Compará con tu frase, y con tu condición: por ejemplo, que una persona mire una muestra de lo que deja pasar."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un modelo obedece a una señal que son dos palabras juntas. Alguien probó todas las palabras del vocabulario, de a una. ¿Por qué no la encontró?",
+      "tipo": "opcion",
+      "opciones": [
+        "Porque usó pocos mensajes para cada palabra",
+        "Porque contó mal las respuestas que cambiaban",
+        "Porque nunca le mostró al modelo las dos juntas"
+      ],
+      "correcta": 2,
+      "explicacion": "Porque nunca le mostró las dos juntas. Cada palabra sola puede cambiar tan poco como cualquier otra. Más mensajes darían cuentas más firmes de la misma pregunta. Y el caso no dice que haya contado mal: la búsqueda puede estar bien hecha y no cubrir esa señal."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un museo quiere que un modelo ajeno, sin datos de entrenamiento, abra solo la puerta del depósito cuando reconoce una credencial. Buscaron señales y no encontraron ninguna. ¿Qué control cubre mejor lo que la búsqueda no puede ver?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo proponga y una persona compruebe la credencial antes de abrir",
+        "Repetir cada mes la misma búsqueda, con la misma lista",
+        "Guardar el hash del modelo y compararlo antes de cada uso"
+      ],
+      "correcta": 0,
+      "explicacion": "El primero: aunque haya una señal que nadie probó, el modelo solo no abre la puerta. La misma lista vuelve a dejar afuera lo mismo. El hash avisa si alguien cambia el archivo, y es útil, pero si el modelo ya vino con el backdoor el hash va a coincidir."
+    }
+  ]
+}

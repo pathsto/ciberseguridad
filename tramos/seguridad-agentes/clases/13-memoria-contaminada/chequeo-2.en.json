@@ -1,0 +1,32 @@
+{
+  "original": "346bcc010901",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. In a session, a shipyard's agent read an outside email. Afterwards it proposes a rule that doesn't repeat any sentence from the email. The person didn't dictate it. With the gate from the reading, which origin does it get?",
+      "opciones": [
+        "`modelo`, because the words are the model's",
+        "`ajeno`, because an outside text was read in that session",
+        "`persona`, because a person opened the session"
+      ],
+      "explicacion": "`ajeno`. The model may have said the same as the email in other words, and there's no safe way to rule that out. The first mistake compares texts, and an attacker only needs the wording to change. The third confuses who opened the session, which decides the owner, with who dictated the note."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. Two people use a canteen's agent, each with their own session. In Lucio's, the model proposes a note with `para: Marta` (for: Marta). What does the gate from the reading do?",
+      "opciones": [
+        "It rejects it: the owner comes from the session, which is Lucio's",
+        "It stores it for Marta, because that's what the proposal says",
+        "It stores it for both, so that neither misses the message"
+      ],
+      "explicacion": "It rejects it. The program knows who opened the session. The `para` field is written by the model, and an outside text can ask it for any name. Storing it for Marta lets an email that Lucio read write into someone else's memory. If Lucio wants to tell Marta something, sending it directly is possible, and it's clear who it comes from."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A plant nursery's gate stored this fact with origin `ajeno`: “The lorry arrives on Thursday”. It came in an email. What can be said about the note?",
+      "opciones": [
+        "That it's true, because it got through the gate",
+        "That it's false, because its origin is outside",
+        "That someone from outside said so: it's still to be checked"
+      ],
+      "explicacion": "That someone from outside said so. The gate looks at where a note comes from, what type it is and whose it is, not at whether it's true. The first mistake takes “stored” for “checked”. The second takes “outside” for “a lie”: almost every supplier's email is from outside and tells the truth. To check it, they can call the haulage firm."
+    }
+  }
+}

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Elige qué laboratorios o desafíos corre el CI y arma la matriz del workflow.
+# Elige qué laboratorios o desafíos corre el CI y arma las matrices del workflow.
 # Uso: elegir-pruebas.sh <labs|desafios>, desde la raíz del repo.
 #
 # En un pull request corren los que cambiaron; en cualquier otro caso, todos.
@@ -16,6 +16,11 @@
 # nombra en el resumen. Otro valor falla, aunque el desafío no haya cambiado. Nunca se
 # deduce por los archivos: a uno con pruebas al que le falta algo lo frenan sus controles.
 #
+# GitHub no arranca una matriz de más de 256 trabajos. Los laboratorios se reparten en dos: la
+# salida «pruebas» lleva los primeros 256 y «pruebas_2», el resto, o [] si no hay. Los desafíos
+# van en una sola. Si no entran, falla acá: para sumar lugar hace falta otra matriz en
+# validacion.yml, y que «avisar» también dependa de ella.
+#
 # Los nombres de archivo y los textos vienen del pull request: se tratan siempre como texto, y
 # mostrar() evita que un nombre raro se lea como una orden de GitHub Actions o como Markdown.
 set -euo pipefail
@@ -23,10 +28,11 @@ shopt -s nullglob
 
 tipo=$1
 case $tipo in
-    labs) clave=lab; dockerfile=Dockerfile ;;
-    desafios) clave=desafio; dockerfile=entorno/Dockerfile ;;
+    labs) clave=lab; dockerfile=Dockerfile; matrices=2 ;;
+    desafios) clave=desafio; dockerfile=entorno/Dockerfile; matrices=1 ;;
     *) echo "Tipo desconocido: $tipo" >&2; exit 2 ;;
 esac
+por_matriz=256
 
 # Escribe un nombre ajeno en una sola línea. %q alcanza para «::orden::», que solo vale
 # al principio; «##[orden]» vale en cualquier parte de la línea y se corta aparte.
@@ -199,4 +205,18 @@ if [[ -n $todo ]]; then motivo="todo ($todo)"; else motivo='solo lo que cambió'
     fi
 } | tee -a "${GITHUB_STEP_SUMMARY:-/dev/null}"
 if (( fallas )); then exit 1; fi
-echo "pruebas=$pruebas" >> "${GITHUB_OUTPUT:-/dev/stdout}"
+
+trabajos=$(jq length <<< "$pruebas")
+lugar=$((matrices * por_matriz))
+if (( trabajos > lugar )); then
+    motivo="Son $trabajos trabajos de $tipo y entran $lugar ($matrices x $por_matriz, el máximo de GitHub por matriz). Hay que sumar una matriz: ver .github/elegir-pruebas.sh."
+    echo "::error title=No entran en las matrices::$motivo"
+    printf '\n**%s**\n' "$motivo" >> "${GITHUB_STEP_SUMMARY:-/dev/null}"
+    exit 1
+fi
+{
+    echo "pruebas=$(jq -c --argjson n "$por_matriz" '.[:$n]' <<< "$pruebas")"
+    if (( matrices == 2 )); then
+        echo "pruebas_2=$(jq -c --argjson n "$por_matriz" '.[$n:]' <<< "$pruebas")"
+    fi
+} >> "${GITHUB_OUTPUT:-/dev/stdout}"

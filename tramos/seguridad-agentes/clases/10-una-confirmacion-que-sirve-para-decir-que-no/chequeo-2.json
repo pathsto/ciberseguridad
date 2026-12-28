@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una herrería, la pantalla muestra: `cuenta: Z-40 | igual a lo guardado | origen: texto ajeno: correo 12`. ¿Qué dice ese renglón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la trajo un correo y coincide con la que ya estaba",
+        "Que hay un engaño, porque la cuenta vino de un correo",
+        "Que el pago es seguro, porque la cuenta coincide"
+      ],
+      "correcta": 0,
+      "explicacion": "Dice dos cosas: de dónde vino y que coincide. El segundo error trata todo lo ajeno como engaño, y casi todas las facturas llegan de afuera. El tercero es el más tentador: coincidir con lo guardado no prueba que lo guardado esté bien, ni dice nada del importe o de si alguien pidió ese pago."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. El agente de una compañía de títeres quiere mandar un aviso de 900 letras. La pantalla muestra las primeras 100 y termina en «…». El modelo leyó correos de afuera antes de escribirlo. ¿Qué cambio permite notar algo agregado al final?",
+      "tipo": "opcion",
+      "opciones": [
+        "Decir cuántas letras quedaron sin mostrar",
+        "Mostrar el aviso entero, aunque ocupe más lugar",
+        "Que el modelo cuente en una frase qué dice el resto"
+      ],
+      "correcta": 1,
+      "explicacion": "Mostrarlo entero. Lo agregado puede estar en cualquier parte, y quien confirma acepta todo el texto. La cantidad de letras avisa que falta algo, no qué. La frase del modelo es la más tentadora, y devuelve el problema al principio: la escribe quien pudo ser engañado. El costo es una pantalla más larga."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En una tienda de telas, el programa marca que la cuenta de un pago cambió. Quien confirma mira las dos y las ve idénticas. La pantalla no muestra códigos de caracteres. Nadie pidió un cambio de cuenta. ¿Qué hace?",
+      "tipo": "opcion",
+      "opciones": [
+        "Aprueba: se ven iguales, así que el programa comparó mal",
+        "Aprueba si el nombre del proveedor y el importe están bien",
+        "No aprueba, y pide ver las cuentas carácter por carácter"
+      ],
+      "correcta": 2,
+      "explicacion": "No aprueba. Para el programa son distintas, y puede haber un carácter que no se ve o una letra de otro alfabeto. El primer error le cree al ojo, que es justo lo que ese truco aprovecha. El segundo mira los datos que nadie cambió. Quizás sea un espacio inofensivo: se sabe mirando, y no antes."
+    }
+  ]
+}

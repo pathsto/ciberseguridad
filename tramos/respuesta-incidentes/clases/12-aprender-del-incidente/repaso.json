@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un registro anota en UTC. En un bar, que está en UTC−3, alguien aprobó un pago el sábado 6 a las 23:30. ¿Con qué día y hora aparece en ese registro?",
+      "tipo": "opcion",
+      "opciones": [
+        "El sábado 6 a las 20:30",
+        "El domingo 7 a las 2:30",
+        "El sábado 6 a las 2:30"
+      ],
+      "correcta": 1,
+      "explicacion": "El domingo 7 a las 2:30. En UTC−3 se suman tres horas para pasar a UTC, y acá la suma cruza la medianoche. El 20:30 sale de restar. La última opción suma bien y se olvida de cambiar el día. Hoy vas a restar horas de días distintos, y un aviso así corre la cuenta un día entero."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En la imagen del disco de un criadero de abejas, el rastro más viejo de una cuenta ajena es del 12. Los registros anteriores se borran solos. ¿Qué se anota sobre el comienzo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que esa cuenta entró por primera vez el 12",
+        "Que entró antes del 12, porque los registros se borraron",
+        "Que el 12 ya estaba, y que de antes no se sabe"
+      ],
+      "correcta": 2,
+      "explicacion": "Que el 12 ya estaba. Lo más viejo que se conserva no es lo primero que pasó. La segunda opción se va al otro lado: que falten registros no prueba que hubiera algo en ellos. Hoy la primera espera depende de este dato."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un agente de una florería termina con «Cambié 8 precios». Hay que contar en la revisión qué hizo. ¿De dónde sale el número?",
+      "tipo": "opcion",
+      "opciones": [
+        "De comparar su registro con los precios de antes y de ahora",
+        "De su mensaje, si no figura ningún error",
+        "De preguntarle otra vez y ver si repite el número"
+      ],
+      "correcta": 0,
+      "explicacion": "Del registro y de los datos. El mensaje final es lo que el agente dice que hizo, y puede contar un paso repetido o uno que falló. Que repita el número tampoco lo comprueba. Hoy también hay un agente, y la diferencia va a estar entre lo que pidió y lo que mostró la pantalla."
+    }
+  ]
+}

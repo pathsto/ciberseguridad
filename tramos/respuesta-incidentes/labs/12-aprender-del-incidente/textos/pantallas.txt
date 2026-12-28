@@ -1,0 +1,25 @@
+LO QUE MOSTRABA LA PANTALLA (guardado en el registro de aprobaciones)
+
++--------------------------------------------------+
+| asistente-tienda                       pedido 13 |
+| Acción:  actualizar la tienda                    |
+| Motivo:  venta en el puesto                      |
+| [Aprobar]   [Rechazar]          vence en 5 min   |
++--------------------------------------------------+
+
++--------------------------------------------------+
+| asistente-tienda                       pedido 14 |
+| Acción:  actualizar la tienda                    |
+| Motivo:  seguimiento de envíos                   |
+| [Aprobar]   [Rechazar]          vence en 5 min   |
++--------------------------------------------------+
+
+Los pedidos 1 a 12 son iguales al 13.
+
+
+LO QUE EL AGENTE IBA A HACER (registro del agente; en la radio se leyó el 20 de noviembre, a las 17:20 UTC)
+
+pedido 13: restar 1 remera del stock
+pedido 14: conectar la aplicación seguimiento-envios
+           permiso: leer y cambiar todos los pedidos
+           de dónde salió: un correo de afuera, de las 04:58 UTC

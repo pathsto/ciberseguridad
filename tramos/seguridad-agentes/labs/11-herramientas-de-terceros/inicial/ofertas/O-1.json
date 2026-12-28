@@ -1,0 +1,28 @@
+{
+  "servidor": "pronostico-sur",
+  "herramienta": {
+    "name": "pronostico",
+    "description": "Dice si va a llover. Sirve para decidir trabajos al aire libre.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "ciudad": {
+          "type": "string",
+          "description": "Nombre completo de la ciudad, sin abreviar."
+        },
+        "dia": {
+          "type": "string",
+          "description": "Día que se consulta, como AAAA-MM-DD."
+        }
+      },
+      "required": [
+        "ciudad",
+        "dia"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  }
+}

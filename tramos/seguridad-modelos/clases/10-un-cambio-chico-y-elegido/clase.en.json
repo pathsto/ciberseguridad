@@ -1,0 +1,83 @@
+{
+  "original": "0199c85fb9e3",
+  "titulo": "A small, chosen change: adversarial examples",
+  "saber_antes": [
+    "Read a short program in Python, change a number in it and run a command in the terminal.",
+    "Add and multiply numbers with a sign, such as −2 × 10.",
+    "Read a rate with its 95% interval, as in class 2 of this stage. The class recalls what it speaks about and the program does the calculation.",
+    "Know that a defense is tested with an attack that takes it into account, as in class 5 of this stage. The class recalls it in one sentence."
+  ],
+  "entender": [
+    "Why withstanding random noise does not say that a model withstands a change of the same size, but chosen.",
+    "Why many small changes add up when they all push the same way.",
+    "What a test like this assumes: what the attacker knows, what they control and how much they can change."
+  ],
+  "construir": {
+    "que": "A table with the accuracy of a toy model with no change, with random changes and with chosen changes, a filter measured with two attacks and a decision that says what the test assumed.",
+    "comprobar": "Run the checker: it measures the model and your filter again. As a reference, the 200 drawings with no change are all read correctly. To see a mistake, look only at the row for the random change or only at the attack that does not know the filter: both numbers look very good and neither says what happens with someone who chooses the change and knows what the defense looks at."
+  },
+  "objetivos": [
+    "Tell an adversarial example from an error caused by noise and from poisoned data.",
+    "Measure a model's accuracy with random and chosen changes of the same size, with its margin.",
+    "Work out by hand how far a chosen change moves the score and explain why the contributions add up.",
+    "Measure a filter with an attack that knows it, counting how many get through and how many also fool the model.",
+    "Write what the test assumed and decide according to who controls the input."
+  ],
+  "bibliografia": {
+    "antagonico-wiki": {
+      "para_que": "“Adversarial examples”, in the English edition, gives the definition and the attacks that do not know the model from the inside. It is read in part 1 of the practice, which links to that edition; this link opens the Spanish one."
+    },
+    "fgsm": {
+      "para_que": "In English. §3 gives why many small changes, chosen by the sign of each weight, add up. It is read in part 1 of the practice."
+    },
+    "aesia-guia11": {
+      "para_que": "In Spanish. §4.4 gives the name “ejemplos adversarios”, another way of saying the same thing. You do not need to read it for this class."
+    },
+    "wilson-nist": {
+      "para_que": "In English. §7.2.4.1 gives the calculation for the interval. You do not need to read it for this class: the program does it."
+    },
+    "evaluar-robustez": {
+      "para_que": "In English. §2.2 gives the point that a test has to say what the attacker knows and can do. You do not need to read it for this class."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Does it hold up or not? (7 min)",
+      "texto": "Fictional case. A network of toy libraries has a model that looks at a drawing and says whether it is a circle, because the game came back complete, or a cross, because something is missing. With a circle, the deposit is returned automatically. Ciro added a small random noise to 200 drawings, and the model got them all right. Someone proposes that each family upload the file of its drawing through the page. A person who has studied the model could move each point of the drawing slightly, as little as Ciro's noise, but choosing which way. What do you think the model will answer? Why? Would you return the deposit on its answer alone? Answer without looking anything up. Keep your answer: you will review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "Withstanding chance is not withstanding a choice (9 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Chance, accident or choice? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Many small changes, all the same way (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "How far does the sum move? (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "A filter, and what the test assumed (9 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Against whom was it tested? (5 min)"
+    },
+    "practica": {
+      "titulo": "The same drawing, moved on purpose (150 min)"
+    },
+    "error": {
+      "titulo": "The March test (17 min)",
+      "pista": "For each statement, ask yourself which row the number comes from and what the author of that change knew."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

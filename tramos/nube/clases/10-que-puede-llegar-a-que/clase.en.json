@@ -1,0 +1,89 @@
+{
+  "original": "2d2607b66ad8",
+  "titulo": "What can reach what: networks in the cloud",
+  "saber_antes": [
+    "Read a network prefix such as `10.0.2.0/24` and say what a stateful filter does, as in Data networks. The reading recalls it in two sentences.",
+    "Complete short Python functions: an `if`, a `for` over a list and returning a value.",
+    "Open a terminal, go into a folder and run a Python program.",
+    "You don't need to have used a cloud, or to have done another class of this stage."
+  ],
+  "entender": [
+    "Why a connection can fail because of the address, the route or the permission, and why the first thing missing may not be the only one.",
+    "Why a well-written rule may do nothing.",
+    "Why closing ports doesn't protect a public bucket or a copied key."
+  ],
+  "construir": {
+    "que": "Twelve explained predictions; a Python function that says whether a connection gets there and, if not, what was missing; the two corrected rules; and six cases with the place where each one gets fixed.",
+    "comprobar": "The lab tests your function with 483 cases in three networks and compares your rules with what was decided, by what gets there and what doesn't. To know whether your function looks at priority, make it choose the largest number: two of the twelve connections have to change."
+  },
+  "objetivos": [
+    "Predict whether a connection gets there, from the address, the route and the rule, and say what is missing first.",
+    "Find which rule decides when several are about the same connection.",
+    "Write a function that gives the same answer, and compare it with what you predicted.",
+    "Correct a rule that opens too much and another that never decides, without cutting what has to work.",
+    "Decide whether a problem gets fixed in the network, in the access policy or in both."
+  ],
+  "bibliografia": {
+    "google-firewall": {
+      "para_que": "The parts of a rule, priority, identities and tags. Read in part 1 of the practice."
+    },
+    "google-rutas": {
+      "para_que": "The beginning: what a route is. Also part 1."
+    },
+    "google-orden-firewall": {
+      "para_que": "The last step of the evaluation: what happens in Google if no rule applies."
+    },
+    "google-vpc": {
+      "para_que": "“Internet access requirements”: the three things needed to go out to the internet."
+    },
+    "aws-grupos-seguridad": {
+      "para_que": "The beginning. Another provider: rules that can only allow."
+    },
+    "google-filtro-deposito": {
+      "para_que": "The beginning. A bucket that looks at which address asks: it is an option of the bucket, not a firewall rule."
+    },
+    "python-ipaddress": {
+      "para_que": "“Networks as containers of addresses”: how to ask whether an address is in a range. Used in part 3. The card links the Spanish edition; the practice links the English one."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "“It is in a closed network” (8 min)",
+      "texto": "Fictional case. The Red de Bibliotecas Populares Calafate, a network of community libraries, has five machines in the cloud, among them a database with the loans. Celia Brizuela, who coordinates, asks whether someone outside can read that data. Nahuel Ortiz, who looks after the systems, answers with three sentences. One: “The database has no internet address, so it can't be reached from outside”. Two: “There is a rule that lets people in to administer only from the library, so nobody else gets in”. Three: “And each night's copy is kept in the cloud, which is the same closed network”. For each sentence: is it enough for you? What would you look at to confirm it? Which one worries you most, and why? Answer without looking anything up. Keep your answer: you will go back over it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (5 min)"
+    },
+    "lectura": {
+      "titulo": "Address, route and permission (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Does it get there? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Which rule decides (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Which one wins? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What a network rule doesn't protect (7 min)"
+    },
+    "chequeo-3": {
+      "titulo": "Where does it get fixed? (5 min)"
+    },
+    "practica": {
+      "titulo": "Twelve connections and two rules (150 min)"
+    },
+    "error": {
+      "titulo": "The club's report (17 min)",
+      "pista": "For each statement ask three things: who starts the connection, what else is missing besides the first thing, and whether the file is about that or about another place."
+    },
+    "final": {
+      "titulo": "New cases (21 min)"
+    },
+    "entrega": {
+      "titulo": "A revised decision (15 min)"
+    }
+  }
+}

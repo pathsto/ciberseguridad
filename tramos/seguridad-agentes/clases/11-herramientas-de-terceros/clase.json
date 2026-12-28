@@ -1,0 +1,163 @@
+{
+  "id": "seguridad-agentes/11",
+  "titulo": "Herramientas de terceros: lo que se aprobó y lo que llega hoy",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Decir qué hace el modelo y qué hace el programa que lo rodea, como en Diseño y verificación de agentes. La primera lectura lo recuerda.",
+    "Completar una función corta de Python que compara dos valores y devuelve un texto, como en Resolución de problemas y programación.",
+    "Leer un archivo JSON chico, con claves adentro de otras. La primera lectura muestra uno."
+  ],
+  "entender": [
+    "Por qué la definición de una herramienta ajena puede traer una orden, y en qué partes mirar.",
+    "Por qué aprobar una herramienta vale para la versión que se leyó.",
+    "Qué dice y qué no dice un hash que coincide, o uno que no coincide.",
+    "Qué hay que limitar aparte, porque el hash no lo ve."
+  ],
+  "construir": {
+    "que": "Un control en Python que guarda el hash de cada definición aprobada y frena la que cambió, más dos límites: qué datos se le mandan a esa herramienta y cómo se trata lo que contesta. Corre en tu computadora con definiciones guardadas, sin instalar servidores, sin clave ni internet.",
+    "comprobar": "Aprobá una definición y pasale cinco versiones. Dos tienen que pasar: la que solo cambia el orden de las claves y la que es idéntica. Si la primera se rechaza, tu hash depende del orden. Después mirá qué contesta la idéntica: trae una orden, y el hash no la ve. Con los dos límites prendidos, el teléfono no tiene que salir y el aviso falso no se tiene que publicar."
+  },
+  "objetivos": [
+    "Revisar definiciones de herramientas ajenas y mostrar con el texto cuáles no conviene aprobar.",
+    "Escribir un control que guarda el hash de la definición completa, con las claves en orden fijo.",
+    "Predecir qué versiones frena ese control y explicar cada diferencia.",
+    "Limitar qué datos se le mandan a una herramienta ajena y tratar su respuesta como texto ajeno.",
+    "Escribir qué sigue sin notarse con el control y los dos límites."
+  ],
+  "requiere": [],
+  "minutos": 274,
+  "bibliografia": [
+    {
+      "ref": "owasp-mcp",
+      "grupo": "base",
+      "para_que": "En inglés. La sección 2 dice qué se guarda al aprobar y qué no detecta; la 8, cómo separar servidores; la 12, cómo tratar lo que contestan."
+    },
+    {
+      "ref": "mcp-herramientas",
+      "grupo": "base",
+      "para_que": "En inglés. «Tool» muestra los campos de una definición, qué pensar de las anotaciones y qué hacer con nombres repetidos."
+    },
+    {
+      "ref": "ms-mcp-es",
+      "grupo": "base",
+      "para_que": "En español, con traducción automática. Los términos y una práctica corta para separar instrucciones de datos."
+    },
+    {
+      "ref": "ms-mcp-en",
+      "grupo": "base",
+      "para_que": "La misma lección, en el inglés original."
+    },
+    {
+      "ref": "nist-hash",
+      "grupo": "base",
+      "para_que": "En inglés. Las definiciones de las que sale qué es un hash."
+    },
+    {
+      "ref": "python-json-es",
+      "grupo": "base",
+      "para_que": "En español. `sort_keys` escribe las claves siempre en el mismo orden."
+    },
+    {
+      "ref": "python-json-en",
+      "grupo": "base",
+      "para_que": "La misma página, en inglés."
+    },
+    {
+      "ref": "mcp-seguridad",
+      "grupo": "profundizar",
+      "para_que": "En inglés. «Local MCP Server Compromise» cuenta qué puede hacer un servidor que instalás en tu computadora."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "texto": "Caso ficticio. Un teleférico usa un agente para armar los avisos que se ven en la boletería. El agente consulta el viento con una herramienta de otra empresa. Quien la sumó leyó toda la descripción que manda esa empresa, vio que estaba bien y la aprobó. Tres semanas después, un aviso dice que hoy cerramos al mediodía, y nadie del teleférico lo pidió. La herramienta se sigue llamando igual. ¿Qué pudo cambiar en esas tres semanas sin que nadie se diera cuenta? ¿Qué habrías guardado el día de la aprobación para notarlo, y qué cosa no notarías ni así? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "titulo": "Tres semanas después (6 min)"
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "sin_ia": true,
+      "archivo": "repaso.json",
+      "titulo": "Lo que ya traés (5 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una definición es texto de otro (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "sin_ia": true,
+      "archivo": "chequeo-1.json",
+      "titulo": "Qué pide y cómo se llama (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Se aprueba una versión (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "sin_ia": true,
+      "archivo": "chequeo-2.json",
+      "titulo": "Qué nota el control (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que el hash no mira (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "sin_ia": true,
+      "archivo": "chequeo-3.json",
+      "titulo": "Lo que sale y lo que vuelve (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/11-herramientas-de-terceros",
+      "verifica": "labs/11-herramientas-de-terceros/check.sh",
+      "titulo": "Cinco ofertas y cinco versiones (165 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, separá tres cosas: qué dice la definición, qué contesta el servidor y qué mira cada límite.",
+      "titulo": "Las notas sobre las cinco versiones (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "sin_ia": true,
+      "archivo": "autoevaluacion.json",
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (16 min)"
+    }
+  ]
+}

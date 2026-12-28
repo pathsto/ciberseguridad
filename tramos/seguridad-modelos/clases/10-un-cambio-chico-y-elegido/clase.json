@@ -1,0 +1,147 @@
+{
+  "id": "seguridad-modelos/10",
+  "titulo": "Un cambio chico y elegido: ejemplos adversariales",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer un programa corto en Python, cambiar un número en él y correr un comando en la terminal.",
+    "Sumar y multiplicar números con signo, como −2 × 10.",
+    "Leer una tasa con su intervalo del 95 %, como en la clase 2 de este tramo. La clase recuerda de qué habla y el programa hace la cuenta.",
+    "Saber que una defensa se prueba con un ataque que la tiene en cuenta, como en la clase 5 de este tramo. La clase lo recuerda en una frase."
+  ],
+  "entender": [
+    "Por qué resistir ruido al azar no dice que un modelo resista un cambio del mismo tamaño, pero elegido.",
+    "Por qué muchos cambios chicos se suman cuando todos empujan para el mismo lado.",
+    "Qué supone una prueba así: qué sabe quien ataca, qué controla y cuánto puede cambiar."
+  ],
+  "construir": {
+    "que": "Una tabla con la exactitud de un modelo de juguete sin cambios, con cambios al azar y con cambios elegidos, un filtro medido con dos ataques y una decisión que dice qué suponía la prueba.",
+    "comprobar": "Corré el verificador: vuelve a medir el modelo y tu filtro. Como referencia, los 200 dibujos sin cambios se aciertan todos. Para ver un error, mirá solo la fila del cambio al azar o solo el ataque que no conoce el filtro: los dos números quedan muy bien y ninguno dice qué pasa con quien elige el cambio y sabe qué mira la defensa."
+  },
+  "objetivos": [
+    "Distinguir un ejemplo adversarial de un error por ruido y de un dato envenenado.",
+    "Medir la exactitud de un modelo con cambios al azar y elegidos del mismo tamaño, con su margen.",
+    "Calcular a mano cuánto mueve el puntaje un cambio elegido y explicar por qué los aportes se suman.",
+    "Medir un filtro con un ataque que lo conoce, contando cuántos pasan y cuántos además engañan al modelo.",
+    "Escribir qué suponía la prueba y decidir según quién controla la entrada."
+  ],
+  "minutos": 260,
+  "bibliografia": [
+    {
+      "ref": "antagonico-wiki",
+      "grupo": "base",
+      "para_que": "En español. De «Ejemplos antagónicos» salen la definición y los ataques que no conocen el modelo por dentro. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "fgsm",
+      "grupo": "base",
+      "para_que": "En inglés. De §3 sale por qué muchos cambios chicos, elegidos según el signo de cada peso, se suman. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "aesia-guia11",
+      "grupo": "base",
+      "para_que": "En español. De §4.4 sale el nombre «ejemplos adversarios», que es otra manera de decir lo mismo. No hace falta leerla para esta clase."
+    },
+    {
+      "ref": "wilson-nist",
+      "grupo": "base",
+      "para_que": "En inglés. De §7.2.4.1 sale la cuenta del intervalo. No hace falta leerla para esta clase: el programa la hace."
+    },
+    {
+      "ref": "evaluar-robustez",
+      "grupo": "base",
+      "para_que": "En inglés. De §2.2 sale que una prueba tiene que decir qué sabe y qué puede hacer quien ataca. No hace falta leerla para esta clase."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "¿Resiste o no resiste? (7 min)",
+      "texto": "Caso ficticio. Una red de ludotecas tiene un modelo que mira un dibujo y dice si es un círculo, porque el juego volvió completo, o una cruz, porque falta algo. Con un círculo, el depósito se devuelve solo. Ciro le sumó a 200 dibujos un ruido chico al azar, y el modelo los acertó todos. Alguien propone que cada familia suba el archivo de su dibujo por la página. Una persona que estudió el modelo podría mover cada punto del dibujo apenas, tan poco como el ruido de Ciro, pero eligiendo para qué lado. ¿Qué creés que va a contestar el modelo? ¿Por qué? ¿Devolverías el depósito solo con su respuesta? Contestá sin buscar. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Aguantar el azar no es aguantar una elección (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Azar, accidente o elección? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Muchos cambios chicos, todos para el mismo lado (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Cuánto se mueve la suma? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Un filtro, y qué suponía la prueba (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Contra quién se probó? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/10-un-cambio-chico-y-elegido",
+      "verifica": "labs/10-un-cambio-chico-y-elegido/check.sh",
+      "titulo": "El mismo dibujo, movido a propósito (150 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "La prueba de marzo (17 min)",
+      "pista": "Para cada afirmación, preguntate de qué fila sale el número y qué sabía quien hizo ese cambio."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (15 min)"
+    }
+  ]
+}

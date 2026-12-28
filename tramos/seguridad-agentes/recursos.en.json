@@ -1,5 +1,5 @@
 {
-  "original": "979bb78a49c8",
+  "original": "661ff7ce0e22",
   "recursos": {
     "owasp-agentes": {
       "titulo": "AI Agent Security Cheat Sheet",
@@ -7,7 +7,7 @@
     },
     "owasp-agenticos": {
       "titulo": "OWASP Top 10 for Agentic Applications for 2026",
-      "por_que": "Classes 10 and 13 and, as optional reading, classes 7, 9, 11 and 14. It is downloaded as a PDF from that page; the licence is at the start of the document. Read: ASI02 to ASI07, the measures in ASI08 and ASI09, and part of ASI10. Class 10 uses measures 4, 6 and 7 of ASI09; 13, ASI06. It is from December 2025 and cites the numbers of the 2025 LLM list, which changed in 2026."
+      "por_que": "Classes 10 and 13 and, as optional reading, classes 7, 9, 11 and 14. It is downloaded as a PDF from that page; the licence is at the start of the document. Read: ASI02 to ASI07, the measures in ASI08 and ASI09, and part of ASI10. Class 10 uses example 4 and measures 4, 6 and 7 of ASI09; 13, ASI06. It is from December 2025 and cites the numbers of the 2025 LLM list, which changed in 2026."
     },
     "owasp-inyeccion": {
       "titulo": "LLM01:2026 Prompt Injection",
@@ -31,7 +31,7 @@
     },
     "owasp-evidencia": {
       "titulo": "Verifying Third-Party Agent Execution Evidence Cheat Sheet",
-      "por_que": "Class 5: reading 2 uses question 3; the rest is optional reading. Read in full. It helps when someone else hands over the log: it separates what can be checked again from what is only claimed by whoever made it."
+      "por_que": "Classes 5 and 15. In 5, reading 2 uses question 3; the rest is optional reading, as in 15. Read in full. It helps when someone else hands over the log: it separates what can be checked again from what is only claimed by whoever made it."
     },
     "owasp-rag": {
       "titulo": "RAG Security Cheat Sheet",
@@ -55,11 +55,11 @@
     },
     "camel": {
       "titulo": "Defeating Prompt Injections by Design",
-      "por_que": "Class 9. Read: from §2, “Is Dual LLM of Willison enough?” and what follows; §§5.3, 9.2 and 9.3. It shows that with fixed steps the data can still be changed, and proposes recording the origin of each value. The authors say the problem is not solved. The class makes a minimal version, not the system in the paper."
+      "por_que": "Class 9 and, as optional reading, classes 10 and 13. Read: from §2, “Is Dual LLM of Willison enough?” and what follows; §§5.3, 9.2 and 9.3. It shows that with fixed steps the data can still be changed, and proposes recording the origin of each value. The authors say the problem is not solved. The class makes a minimal version, not the system in the paper."
     },
     "spotlighting": {
       "titulo": "Defending Against Indirect Prompt Injection Attacks With Spotlighting",
-      "por_que": "Class 8, as optional reading. Read: §§III-B, V-C and V-D. It measures that marking outside text helps and warns that simple markers can be imitated. The models are from 2024 or earlier; it is best read together with The Attacker Moves Second, which tested the technique again."
+      "por_que": "Class 8, as optional reading. Read: §§3.2, 5.1 and 5.4. It measures that marking outside text helps and warns that simple markers can be imitated. The models are from 2024 or earlier; it is best read together with The Attacker Moves Second, which tested the technique again."
     },
     "atacante-segundo": {
       "titulo": "The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections",
@@ -79,7 +79,7 @@
     },
     "estudio-permisos": {
       "titulo": "Do User-Authored Permission Policies Improve Protection Against AI Agent Overreach?",
-      "por_que": "Class 10, as optional reading. Read: the abstract. In a simulated day with 113 people, many actions nobody had requested were carried out after someone approved them. It is a single study, with a simulated agent."
+      "por_que": "Class 10. Read: the abstract, Table 5 and §9 of version 3. In a simulated day with 113 people, the actions that went beyond what was requested were approved between 40% and 67% of the times they were shown, depending on the design. It is a single study, with a simulated agent and no real consequences."
     },
     "mcp-herramientas": {
       "titulo": "Model Context Protocol, version 2026-07-28: Tools",
@@ -120,6 +120,30 @@
     "python-json-en": {
       "titulo": "json: JSON encoder and decoder",
       "por_que": "Classes 5 and 11. It is the English edition of the same page; the reading was done in the Spanish edition."
+    },
+    "timeout-man": {
+      "titulo": "timeout(1), Debian 13 manual",
+      "por_que": "Class 14. Read in full. It says that when the time is up it sends TERM, that a program can ignore it, and what --signal and --kill-after are for."
+    },
+    "pdeathsig-man": {
+      "titulo": "PR_SET_PDEATHSIG(2const), Debian 13 manual",
+      "por_que": "Class 14. Read: the description. It says that the notice of the parent process's death is cleared in children created with fork."
+    },
+    "pid-namespaces-man": {
+      "titulo": "pid_namespaces(7), Debian 13 manual",
+      "por_que": "Class 14. Read: the part on the init process. It says that, when it ends, the kernel ends all the processes in that namespace."
+    },
+    "ubuntu-2404-notas": {
+      "titulo": "Ubuntu 24.04 LTS (Noble Numbat) release notes",
+      "por_que": "Class 14. Read: the part on unprivileged user namespaces. It explains why AppArmor limits them, which is what prevents using bwrap as is."
+    },
+    "hmac-rfc": {
+      "titulo": "RFC 2104: HMAC: Keyed-Hashing for Message Authentication",
+      "por_que": "Class 9. Read: the introduction. It says a MAC is used between two parties that share a secret key, to validate what they send each other. Applied cryptography teaches it in full. Link only."
+    },
+    "nist-hash": {
+      "titulo": "hash function: definition in the NIST glossary",
+      "por_que": "Class 11. Read: the definitions. A result of fixed length, for which it isn't feasible in practice to find two different inputs that give the same one."
     }
   }
 }

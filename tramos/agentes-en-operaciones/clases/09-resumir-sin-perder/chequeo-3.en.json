@@ -1,0 +1,32 @@
+{
+  "original": "e4b6bc1e6c82",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "You run a summary through your control and it answers “everything on the list is there”. What do you know?",
+      "opciones": [
+        "That the summary leaves out nothing that changes the decision",
+        "That the summary’s sentences are true",
+        "That each thing you wrote down appears in the summary"
+      ],
+      "explicacion": "The third, and nothing more. The control doesn’t look at whether the sentences are true: it looks for ids and items. Nor does it know about what you didn’t write down. The most likely mistake is the first, because “everything is there” sounds as if nothing were missing."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A water plant nursery’s rule: “call if the closed account got in on any machine”. The summary says, with its event, that the closed account got in on `ventas` (sales) at 23:10. The control flags a line of your list as missing: “the source was complete all night”. What do you do?",
+      "opciones": [
+        "Call: the rule has already been met, and that item doesn’t reverse it",
+        "Wait to find out whether the source was complete before deciding",
+        "Don’t call: if a line is missing, the summary isn’t valid"
+      ],
+      "explicacion": "Call. It already got in, and knowing whether data was missing at another time doesn’t change that. That line is needed for the opposite, to say that it did **not** get in. The most likely mistake is the second: taking everything the control flags as equally important."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. The list asks for the relationship between N-03 and N-09 by the `sol` account. The summary says: “It couldn’t be confirmed that N-03 and N-09 are from the sol account”. The control marks it as found. What happened?",
+      "opciones": [
+        "The control is broken, because it should have said it’s missing",
+        "The sentence names what was looked for and says it isn’t known",
+        "The relationship was confirmed, because both ids and the account are in one sentence"
+      ],
+      "explicacion": "The second. The control did what it promises: it found the ids and the item together. What the sentence says is read by a person, who now has to open the records. The most likely mistake is the third. The first asks it to understand the sentence, and that isn’t what it’s for: it’s for knowing where to look."
+    }
+  }
+}

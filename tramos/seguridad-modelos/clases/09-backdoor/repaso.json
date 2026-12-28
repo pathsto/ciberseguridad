@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Una red de estaciones de lluvia entrena un modelo con las planillas de sus tres puestos. El total baja de 97 % a 92 %. ¿Qué mirás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "La planilla que más filas tiene, porque pesa más en el entrenamiento",
+        "Los aciertos de cada grupo, con cuántos casos tiene cada uno",
+        "Otra prueba con más casos comunes, para ver si el total sube"
+      ],
+      "correcta": 1,
+      "explicacion": "Los aciertos por grupo. Cinco puntos pueden ser un poco en todo o un grupo entero roto, y el total no distingue. La primera busca una causa antes de saber qué falló. La tercera repite la misma pregunta con más casos. Hoy vas a ver una falla que ni siquiera aparece al separar los grupos de siempre."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Un modelo que reconoce nudos de marinero no falló en 40 fotos sorteadas. El intervalo del 95 % de sus fallas va de 0 % a 8,8 %. ¿Sobre qué fotos dice algo ese intervalo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sobre fotos parecidas a las que se sortearon",
+        "Sobre cualquier foto de un nudo, también una retocada para engañarlo",
+        "Solo sobre esas 40 fotos, y ninguna más"
+      ],
+      "correcta": 0,
+      "explicacion": "Sobre fotos parecidas a las del sorteo. El margen habla del azar de haber sacado esas 40 y no otras del mismo conjunto. Una foto retocada a propósito no sale de ese sorteo: ahí el número no promete nada. La tercera se queda corta: para eso está el intervalo, para decir algo de las que no se miraron."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un taller de mosaicos recibe un modelo con un hash, un código que se calcula con los bytes del archivo, que coincide con el que la autora leyó por teléfono. ¿Qué muestra esa coincidencia?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el modelo contesta bien con los mosaicos del taller",
+        "Que los datos con los que se entrenó estaban bien etiquetados",
+        "Que es el mismo archivo que la autora tiene por bueno"
+      ],
+      "correcta": 2,
+      "explicacion": "Que es el mismo archivo. El hash compara bytes: no prueba respuestas ni mira los datos. Las otras dos confunden que el archivo no cambió con que el modelo sea bueno. Si el modelo ya traía una conducta escondida cuando la autora calculó el hash, el hash coincide igual."
+    }
+  ]
+}

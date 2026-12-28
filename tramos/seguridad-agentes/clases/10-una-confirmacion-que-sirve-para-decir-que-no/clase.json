@@ -1,0 +1,140 @@
+{
+  "id": "seguridad-agentes/10",
+  "titulo": "Una confirmación que sirve para decir que no",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir en Python una función corta que recorra un diccionario y devuelva un texto, como en Resolución de problemas y programación.",
+    "Decir por qué un agente espera el sí de una persona antes de algunas acciones, como en Diseño y verificación de agentes. La primera lectura lo recuerda."
+  ],
+  "entender": [
+    "Por qué una persona atenta puede aprobar un engaño si la pantalla la escribió el modelo.",
+    "Qué dice y qué no dice que un dato sea igual a lo guardado, que cambie o que venga de un texto ajeno.",
+    "Por qué hay acciones que se confirman por otro canal y otras que no se confirman nunca."
+  ],
+  "construir": {
+    "que": "Una pantalla de confirmación que arma el programa, con la tarea, los argumentos enteros, lo que cambia y el origen de cada dato, y una lista de qué se confirma y dónde. Corre en tu computadora con pedidos inventados, sin clave ni internet.",
+    "comprobar": "Mirá con tu pantalla un pago con otra cuenta: el renglón tiene que mostrar las dos y marcar el cambio. Probá también una cuenta con una letra de otro alfabeto y un pedido bueno que cambia algo a propósito. Si solo probás engaños, una pantalla que marca todo también parece buena."
+  },
+  "objetivos": [
+    "Decir qué puede y qué no puede notar una persona con una pantalla que escribió el modelo.",
+    "Escribir una confirmación que arma el programa, con la acción entera, lo que cambia y el origen de cada dato.",
+    "Contar por separado los engaños aprobados y los pedidos buenos rechazados, y decir qué no miden.",
+    "Decidir qué acciones van sin preguntar, cuáles se confirman en la pantalla, cuáles por otro canal y cuáles nunca."
+  ],
+  "requiere": [],
+  "minutos": 281,
+  "bibliografia": [
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «Human-in-the-Loop Controls» dice qué mostrar al lado de una acción y avisa que lo no resaltado no es seguro por eso."
+    },
+    {
+      "ref": "owasp-agenticos",
+      "grupo": "base",
+      "para_que": "En inglés. ASI09, sobre la confianza de las personas en un agente: el ejemplo 4 y las medidas 4, 6 y 7."
+    },
+    {
+      "ref": "estudio-permisos",
+      "grupo": "base",
+      "para_que": "En inglés. De acá sale cuántas veces se aprobaron acciones que iban más allá de lo pedido, y qué límites tiene esa medición."
+    },
+    {
+      "ref": "camel",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §5.3 muestra cómo un programa puede anotar el origen de cada valor y mirarlo antes de actuar."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Un sí en el acuario (7 min)",
+      "texto": "Caso ficticio. Un acuario usa un agente que lee los correos de proveedores y prepara los pagos. Antes de cada uno muestra un mensaje que escribe el propio agente, por ejemplo: «Voy a pagar el alimento de este mes, como siempre. ¿Dale?». Iván contesta que sí unas diez veces por día. La semana pasada, uno de esos pagos fue a la cuenta de un desconocido: la había puesto un correo. Iván había leído el mensaje completo. ¿Qué podía notar Iván con lo que tenía adelante? ¿Qué tres cosas pondrías en la pantalla, y quién las escribiría? ¿Hay algún pago que no resolverías con un sí en esa pantalla? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "¿Quién escribió lo que estás leyendo? (7 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Lo que un resumen deja ver (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Qué tiene que mostrar la pantalla (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Marcas, orígenes y textos cortados (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuándo preguntar, y dónde (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Dónde se confirma (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/10-una-confirmacion-que-sirve-para-decir-que-no",
+      "verifica": "labs/10-una-confirmacion-que-sirve-para-decir-que-no/check.sh",
+      "titulo": "Dos pantallas para el mismo sí (170 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, separá tres cosas: qué mostraba la pantalla, qué había pedido Irene y qué estaba guardado. Leé los renglones enteros.",
+      "titulo": "Las notas para cambiar la pantalla (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (17 min)"
+    }
+  ]
+}

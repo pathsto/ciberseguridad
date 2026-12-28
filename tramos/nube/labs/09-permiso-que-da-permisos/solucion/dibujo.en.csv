@@ -1,0 +1,9 @@
+from,step,to,lines
+role/publicar-sitio,machine,role/catalogo-web,CrearMaquina and PonerRol
+role/publicar-sitio,machine,role/copias,CrearMaquina and PonerRol
+user/marga,key,user/celia,RenovarClaves
+user/marga,key,user/nahuel,RenovarClaves
+user/marga,key,user/teo,RenovarClaves
+user/marga,key,user/carteleria,RenovarClaves
+user/teo,take,role/mantenimiento,TeoLoToma
+role/mantenimiento,write,any permission,AjustarPermisos

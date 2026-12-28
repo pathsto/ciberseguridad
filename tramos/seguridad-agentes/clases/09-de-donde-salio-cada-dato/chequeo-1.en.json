@@ -1,0 +1,32 @@
+{
+  "original": "16ba1a20879d",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In two runs, an upholsterer's program took the same three steps in the same order. In the second, the fabric went to another address, which was in the email. What changed?",
+      "opciones": [
+        "The plan, because the result was different",
+        "The model, because it gave another address",
+        "A value, chosen by whoever wrote the email"
+      ],
+      "explicacion": "A value. The steps are the same, and in both runs the model did what it was asked: answer with the address in the email. The most common mistake is to think that, if the result changed, someone must have changed the plan. To avoid it, separate which steps were taken from which values they carried."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A dry cleaner's program always does the same with each message: it reads it, takes the address it gives and sends that order's finished clothes there. No message can add a step. Someone on the team says: “then a false message can't do us any harm”. Are they right?",
+      "opciones": [
+        "Yes: with no new steps, nothing new can happen",
+        "No: the message still chooses where the clothes go",
+        "Yes, if the model that takes the address is very good"
+      ],
+      "explicacion": "No. The plan is protected and the address isn't: one false message is enough for the clothes to reach another house. The first mistake looks only at the steps. The third trusts better reading, and a very good model correctly copies the address in the false message."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. An email from a real customer gives a phone number, and it's hers. A furniture shop's program stores it with the label “someone from outside chose it”. Is it labelled correctly?",
+      "opciones": [
+        "Yes: the label says who chose it, not whether it's true",
+        "No: the number is correct, so it isn't outside text",
+        "No: the customer is known, so it counts as our own"
+      ],
+      "explicacion": "Yes. The origin answers who chose the value. Whether it's also correct is another question, and the program can't answer it just by reading the email. The other two mistakes mix those questions: one uses the truth of the value and the other, trust in the person."
+    }
+  }
+}

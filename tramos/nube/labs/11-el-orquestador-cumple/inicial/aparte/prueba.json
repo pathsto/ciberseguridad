@@ -1,0 +1,45 @@
+{
+  "apiVersion": "v1",
+  "kind": "Pod",
+  "metadata": {
+    "name": "prueba",
+    "namespace": "biblioteca"
+  },
+  "spec": {
+    "serviceAccountName": "copias",
+    "volumes": [
+      {
+        "name": "clave",
+        "secret": {
+          "secretName": "clave-copias"
+        }
+      }
+    ],
+    "securityContext": {
+      "runAsNonRoot": true,
+      "seccompProfile": {
+        "type": "RuntimeDefault"
+      }
+    },
+    "containers": [
+      {
+        "name": "prueba",
+        "image": "calafate/prueba:1",
+        "securityContext": {
+          "allowPrivilegeEscalation": false,
+          "capabilities": {
+            "drop": [
+              "ALL"
+            ]
+          }
+        },
+        "volumeMounts": [
+          {
+            "name": "clave",
+            "mountPath": "/clave"
+          }
+        ]
+      }
+    ]
+  }
+}

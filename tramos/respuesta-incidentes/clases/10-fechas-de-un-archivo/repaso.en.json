@@ -1,0 +1,32 @@
+{
+  "original": "6eddf5384b13",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a sawmill, the login log says `2027-06-01T22:10:00-03:00`, `corte` gets in. A suspicious file was born at `2027-06-02T01:05:00Z`. Which came first?",
+      "opciones": [
+        "The login, by almost three hours",
+        "The login: it is from the day before",
+        "The file, by five minutes"
+      ],
+      "explicacion": "The file. The login is three hours behind UTC: in UTC it is 01:10:00 on 2 June. The first two options compare the times or the days without converting. Today you'll compare many dates, and all of them have to be in the same time zone. This changes the story: that login couldn't have created the file, if both clocks were right."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. In an incident's log, entry 6 says that a machine was shut down at 9:00. At 11:00, a record shows that it was at 9:40. What do you do?",
+      "opciones": [
+        "Add an entry with the new fact, which says it corrects entry 6",
+        "Change the time in entry 6, so that nobody works with a wrong fact",
+        "Delete entry 6 and write it again in its place"
+      ],
+      "explicacion": "Add another. Entry 6 stays, because between 9:00 and 11:00 someone may have decided something with that time. Changing it looks tidier, and hides why it was decided that way. Today you'll correct an entry that says more than a date shows."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. Last night's backup of a bicycle shop's database opens and gives `ok` in `integrity_check`, the test that looks at how it is built. What is missing before restoring it?",
+      "opciones": [
+        "Nothing: it is the newest and it is fine",
+        "Comparing its data with something from outside",
+        "Running the test on another computer"
+      ],
+      "explicacion": "Comparing its data. A changed price is as well formed as the right one. Running the test somewhere else answers the same question again. Today the same idea appears with dates: something being consistent inside doesn't say it is true."
+    }
+  }
+}

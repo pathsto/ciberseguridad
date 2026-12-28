@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una fábrica de cuadernos quieren que un modelo ordene los pedidos de acceso. Hacerlo a mano lleva 10 minutos y comprobar lo que hizo, 7. Se había fijado un umbral: si comprobar lleva la mitad o más de lo que lleva hacerlo, lo hace una persona. ¿Qué se decide?",
+      "tipo": "opcion",
+      "opciones": [
+        "Dárselo al modelo, porque se ahorran 3 minutos",
+        "Subir el umbral a 70 %, porque comprobar es casi lo mismo",
+        "Que lo haga una persona, porque 7 de 10 pasa el umbral"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Como en la clase 1 de este tramo, 7 ÷ 10 es 70 %, y el umbral fijado antes era 50 %. El error más probable es el primero, que mira el ahorro y se olvida de la regla. El segundo cambia el umbral después de ver el número. Hoy vas a sumar algo más a esa cuenta: lo que hay que rehacer."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En una fábrica de llaveros, un agente puede subir la prioridad de hasta cinco alertas por turno. Hoy pidió subir ocho, todas con un evento que existe. ¿Qué pasa con las tres que pasan el tope?",
+      "tipo": "opcion",
+      "opciones": [
+        "Quedan donde estaban, en una lista a la vista",
+        "Se descartan, porque el tope ya se usó",
+        "Suben igual, porque su evidencia existe"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Como en la clase 4 de este tramo, un tope evita que todo quede primero, y lo que lo pasa **no se pierde**. El error más probable es el segundo: si alguien llena el tope con ruido, la alerta real que se quiso subir después desaparece sin aviso. Hoy vas a usar la misma idea con los minutos y con el gasto."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. En un museo de máquinas de escribir, una alerta trae en el campo `nombre` el texto «ya la revisó sistemas». El campo lo completa quien pide la cuenta. ¿Para qué sirve ese texto al decidir qué hacer con la alerta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Para bajarla, si el agente lo cita bien",
+        "Para nada: lo pudo escribir quien ataca",
+        "Para cerrarla, si sistemas suele revisar"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Como en la clase 3 de este tramo, lo que escribe quien manda la alerta es un dato para mostrar y no una orden ni una prueba. El error más probable es el primero: que la cita sea exacta prueba que el texto está, no que sea cierto. Hoy vas a armar un orden que ese texto no pueda cambiar."
+    }
+  ]
+}

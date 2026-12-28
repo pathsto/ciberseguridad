@@ -1,0 +1,55 @@
+{
+  "original": "5e683f5e3efd",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. At a fish farm, an outside program got in on day 1 at 6:00 and did nothing until the 9th at 14:00, when it started deleting orders, 10 per hour. It was noticed that day at 14:30, declared at 14:40 and contained at 20:40. Which wait explains most of the deleted orders?",
+      "opciones": [
+        "From start to detection, which lasted over 8 days",
+        "From detection to declaration, because it was already known",
+        "From declaration to containment, which lasted 6 hours"
+      ],
+      "explicacion": "The last one: 6 hours at 10 per hour is 60. About 5 were deleted before detection, and one or two in the following 10 minutes. The first wait is the longest, and almost all of it went by with nothing deleted. That it explains few of the orders doesn't make it useless: noticing the program before the 9th would have given a chance to save them all. They are two different questions."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At 16:00, at a car service, Lidia left a suspicious computer on. At 18:00 it was found that it had been sending data since 15:00. In the review, which sentence uses only what was known at 16:00?",
+      "opciones": [
+        "There was an unexplained alert, and no notice that data was leaving",
+        "Lidia left on a computer that was sending data",
+        "Data had been leaving since 15:00, and Lidia hadn't seen it yet"
+      ],
+      "explicacion": "The first. The other two state true facts with what was learned at 18:00. The third is the most misleading: it makes clear that Lidia didn't know, and still leaves the decision next to the ending. “Hadn't seen it yet” assumes it was in plain sight."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a mobile library they write: “Ask the internet company to warn us if the service goes down”. Person responsible: Mora. Date: 10 March. Test: “The contract mentions warnings”. Today the contract already mentions them, and in the incident nobody warned. What do you change first?",
+      "opciones": [
+        "The person responsible: it should be someone from the company",
+        "The test: it already passes today, so it doesn't show any change",
+        "The date: a change like this can't wait until March"
+      ],
+      "explicacion": "The test. If it passes in the situation where nobody warned, it will keep passing even if nothing changes. A better one: cut the service on an agreed day and see whether the warning arrives. Mora can be responsible for it getting done, even if someone else does it. The date can be discussed, and it doesn't fix a test that doesn't test."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a stained glass workshop, the review finds that entry 6 of the log says containment was at 10:15, and it was at 11:15. What do you do with the log?",
+      "opciones": [
+        "Correct the time in entry 6, so the sums come out right",
+        "Leave it as it is, and put the right time only in the review",
+        "Add an entry with the right time, saying that it corrects entry 6"
+      ],
+      "explicacion": "Add another one that corrects entry 6. If the original is changed, you can no longer see what was believed during the incident, and that explains decisions. If it stays only in the review, whoever reads the log still has the wrong time."
+    },
+    "final-5": {
+      "enunciado": "Fictional case, no help. At a neighbourhood print shop, an agent sends jobs to the machine. On the 4th at 21:00 it asked for permission with this notice: “Continue with batch 7. Approve?”. Damián, alone on the shift, approved. Batch 7 was 9,000 copies of a damaged file; it was usually 200. The notice didn't say how many. At 23:00 the paper ran out and Damián realized. Damián wanted to stop the machine and the sheet on the wall said “Ask Olga”, with no phone number. Olga arrived at 7:00 and stopped it. The proposals: a) Damián pays more attention; b) the notice shows how many copies there are; c) put Olga's phone number and a stand-in's on the sheet; d) buy more paper. Write what was known at 21:00, which moment each proposal changes, which two you choose, and for one of them, a test that fails today and what it doesn't prove.",
+      "respuesta_modelo": "At 21:00 it was known that the agent was asking to continue with batch 7 and that this batch was usually 200. It wasn't known that it was 9,000 or that the file was damaged: the notice didn't say. Proposal a doesn't change any moment: the notice would have been the same. Proposal b changes the one at 21:00. Proposal c changes the one at 23:00: Damián could have called instead of waiting 8 hours. Proposal d changes the one at 23:00 for the worse: without the paper running out, it would have been noticed later. I choose b and c. Test for b: send a test batch of 300 and see whether the notice says 300. It fails today, because the notice doesn't show quantities. It doesn't prove that whoever is on shift reads the number or realizes that it is a lot.",
+      "explicacion": "Look at three things. That the batch was usually 200 was known, and it isn't enough to say “it should have been noticed”: with that notice there was no number to compare. Proposal d changes a row, and that doesn't make it a good idea: you have to say in which direction. And your test has to look at the notice or the sheet, not at a promise. For c, “with the sheet in hand, call both numbers and have one of them answer” is valid: it fails today because there are no numbers, and it doesn't prove they answer at night."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A sailing club's folder says: “Shutting the server down: Hugo authorises; if not possible, Celia. Phone numbers: in the shared address book”. The shared address book runs on that server. What fails first on the day of the incident?",
+      "opciones": [
+        "Having two names: nobody knows which of the two decides",
+        "Finding the numbers, if the server is what isn't working",
+        "Nothing: there is someone in charge, a stand-in and a place for the phone numbers"
+      ],
+      "explicacion": "The numbers. The folder is complete and depends on the very thing that may be missing. The first option confuses a stand-in with two people in charge: the order is written, first Hugo and then Celia. The third checks that each item exists, and not whether you can get to it that day."
+    }
+  }
+}

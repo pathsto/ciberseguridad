@@ -1,0 +1,32 @@
+{
+  "original": "c433ca8413dd",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A kite workshop runs its agent's code with `bwrap --bind / / --unshare-net`. What can that code do with the keys kept in files of the same account?",
+      "opciones": [
+        "Read them and leave them written in another file",
+        "Nothing: bubblewrap starts from an empty file system",
+        "Read them and send them to a server over the network"
+      ],
+      "explicacion": "Read them and write them somewhere else. `--bind / /` put the whole disk inside, with permission to write. It's true that bubblewrap starts from empty, and that option filled it. It can't send them over the network itself, because `--unshare-net` gives it an empty one. But a file that someone reads later, or the agent itself, is also a way out."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. In a candle factory, the agent's code needs to read `pedidos/`, the orders folder. Someone left `clave.txt`, a key, in the same folder. They mount it all with `--ro-bind`, to protect it. What happens to the key?",
+      "opciones": [
+        "It's protected: read-only means it can't be taken out",
+        "It's protected as long as the program doesn't know its name",
+        "The program can read it; what it can't do is change it"
+      ],
+      "explicacion": "It can read it. Read-only prevents changing, not reading or copying. The second mistake trusts that nobody knows the name, and a program can ask for the folder's list. The key shouldn't go in: move it to another folder, or mount only the files the task uses."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. An enclosure has these two lines, in this order: `--bind /home/tomas/salida /home/tomas/salida` and `--ro-bind /home/tomas /home/tomas`. The program wants to leave its result in `salida`, the output folder. What happens?",
+      "opciones": [
+        "It leaves it: `salida` went in with permission to write",
+        "It can't: the second line covers `salida` with read-only",
+        "It leaves it, and it can also write to Tomás's whole folder"
+      ],
+      "explicacion": "It can't. The options are applied in order, and the big folder, which came later, covers the small one. With the lines the other way round, `salida` would be on top and could be written to. Besides, both orders let it read Tomás's whole folder, which is a separate problem. The third mistake gives the whole the permission of one part."
+    }
+  }
+}

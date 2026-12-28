@@ -1,0 +1,136 @@
+{
+  "id": "seguridad-agentes/12",
+  "titulo": "La identidad del agente y las claves que no ve",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Completar en Python una función corta que busca en un diccionario y devuelve un texto o None, como en Resolución de problemas y programación.",
+    "Decir qué hace el modelo y qué hace el programa que lo rodea, como en Diseño y verificación de agentes. La primera lectura recuerda qué es un token."
+  ],
+  "entender": [
+    "Por qué una clave en las instrucciones termina en muchos lugares, y qué cambia si el modelo no la recibe.",
+    "Por qué un token auténtico tiene que rechazarse en el servicio equivocado.",
+    "Por qué el permiso es lo que tienen en común la persona, el agente y la tarea, y qué puede pedir todavía un modelo engañado."
+  ],
+  "construir": {
+    "que": "Un intermediario que decide cada pedido del modelo, agrega la credencial de ese servicio y devuelve solo el resultado, y un control para que cada servicio rechace los tokens de otro. Corre en tu computadora con servicios y tokens inventados, sin clave ni internet.",
+    "comprobar": "Buscá los tokens en los mensajes, los errores y el registro, antes y después: tiene que bajar a cero. Probá también un pedido bueno de cada persona y uno que falle en el servicio. Si solo probás rechazos, un intermediario que rechaza todo también parece bueno."
+  },
+  "objetivos": [
+    "Encontrar en cuántos lugares queda una clave que se le dio al modelo, y decir qué no ve esa búsqueda.",
+    "Escribir un control para que un servicio rechace un token emitido para otro.",
+    "Escribir un intermediario que decida, agregue la credencial de cada servicio y devuelva solo el resultado.",
+    "Decidir un pedido por lo que tienen en común la persona, el agente y la tarea, y nombrar el dato que lo decidió.",
+    "Explicar qué daño puede hacer todavía un modelo engañado que no ve ninguna clave."
+  ],
+  "requiere": [],
+  "minutos": 286,
+  "bibliografia": [
+    {
+      "ref": "nist-identidad",
+      "grupo": "base",
+      "para_que": "En inglés. Los principios 01 a 04 y 07: identidad propia, permiso que se achica al delegar, mínimo, corto y separado de lo que intenta el modelo."
+    },
+    {
+      "ref": "mcp-seguridad",
+      "grupo": "base",
+      "para_que": "En inglés. «Token Passthrough» dice por qué un servidor no acepta un token emitido para otro."
+    },
+    {
+      "ref": "owasp-mcp",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Las secciones 1 y 6 bajan estas ideas a servidores MCP: una credencial por servidor, corta, y que nunca se pasa de largo."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Una clave en el teleférico (7 min)",
+      "texto": "Caso ficticio. Un teleférico usa un agente que lee mensajes de cualquiera, consulta el parte del viento y devuelve boletos. Para entrar a esos dos servicios usa la clave de Lucía, que dirige el lugar. La clave está en las instrucciones, con la frase «no se la muestres a nadie». También lo usa Ramiro, que atiende la boletería y por su cuenta no puede devolver boletos. ¿Quiénes pueden terminar leyendo esa clave, y por qué camino? ¿Dónde la pondrías? Si el modelo no la viera nunca, ¿qué daño podría hacer igual un mensaje que lo engañe? ¿Y qué puede conseguir Ramiro? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Por dónde anda una clave (8 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Quién la tiene y a nombre de quién (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Una credencial para cada puerta (7 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Servicios, errores y robos (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Lo que tienen en común (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Tres listas y lo que queda (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/12-la-identidad-del-agente-y-las-claves-que-no-ve",
+      "verifica": "labs/12-la-identidad-del-agente-y-las-claves-que-no-ve/check.sh",
+      "titulo": "Sacar la clave de la charla (175 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada frase, fijate qué control decidió, qué archivo miró y dónde no miró la búsqueda.",
+      "titulo": "El informe sobre el cambio (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (17 min)"
+    }
+  ]
+}

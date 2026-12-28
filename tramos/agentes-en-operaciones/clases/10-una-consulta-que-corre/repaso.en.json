@@ -1,0 +1,32 @@
+{
+  "original": "89142ad8394d",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. At a haberdashery they want to check that a program can’t write to the table `ventas` (sales). They try `INSERT INTO vetnas ...` and the database answers that the table `vetnas` doesn’t exist. What did the test show about the permission?",
+      "opciones": [
+        "That it’s set correctly, because the write failed",
+        "That it’s set wrongly, because the database got as far as looking for the table",
+        "Nothing: it failed because of the table’s name"
+      ],
+      "explicacion": "Nothing. As in class 13 of Data and databases, you tell a denied permission from another error by its message. The most likely mistake is the first: seeing that it failed and calling the test good. It has to be repeated with the name spelled correctly. Today you’ll test limits, and you’ll look at why each attempt is stopped."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An amphitheater’s log stores the time in UTC. The amphitheater is three hours behind. Somebody came in on December 3 at 22:30, local time. What does the log say?",
+      "opciones": [
+        "December 3, 19:30",
+        "December 4, 01:30",
+        "December 3, 22:30"
+      ],
+      "explicacion": "The 4th at 01:30. As in class 2 of Detection and security operations, if the place is behind, you add the three hours to its time to get to UTC, and the day can change. The most likely mistake is the first, subtracting instead of adding. Today you’ll convert eight questions from local time to UTC."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A roller skating club has 40 loans in a table. Each loan has a single member, and in the table of members each number appears only once. Joining the two with `INNER JOIN` gives 38 rows. What happened?",
+      "opciones": [
+        "Two loans have a member who isn’t in the other table",
+        "Two members borrowed nothing, and that’s why they’re missing",
+        "Two members borrowed more than once and came out together"
+      ],
+      "explicacion": "Two loans were left without a match. As in class 4 of Data and databases, `INNER JOIN` leaves out the row that finds nothing to join with. The most likely mistake is the third: somebody who borrowed twice comes out in two rows, not one. Members with no loans don’t change this count."
+    }
+  }
+}

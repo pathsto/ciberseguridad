@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. Un filtro tiene que exigir que `seccompProfile` diga `RuntimeDefault` o `Localhost`. Quien lo programó escribió: «si dice `Unconfined`, rechazar». ¿Qué Pod entra y no tendría que entrar?",
+      "tipo": "opcion",
+      "opciones": [
+        "El que dice `Localhost`",
+        "El que no tiene el campo",
+        "El que dice `RuntimeDefault` en el Pod y nada en el contenedor"
+      ],
+      "correcta": 1,
+      "explicacion": "El que no lo tiene. No dice `Unconfined`, así que pasa, y tampoco dice ninguno de los dos valores buenos. Los otros dos cumplen: `Localhost` es uno de los buenos, y lo que dice el Pod vale para el contenedor que no dice nada. Se arregla preguntando por el valor bueno y no por el malo."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. En un Pod, `runAsNonRoot` es `true` a nivel del Pod. Tiene dos contenedores: `web` no dice nada, y `carga` dice `false`. Los otros tres campos están bien en los dos. ¿Qué hace el filtro?",
+      "tipo": "opcion",
+      "opciones": [
+        "Lo rechaza, por `carga`",
+        "Lo acepta, porque el Pod dice `true`",
+        "Lo rechaza, por `web` y por `carga`"
+      ],
+      "correcta": 0,
+      "explicacion": "Lo rechaza por `carga`: lo que dice el contenedor vale más que lo del Pod. `web` no dice nada y toma el `true`. El error más probable es el segundo, leer solo la parte de arriba. Con un contenedor que falla alcanza para rechazar el Pod entero."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Volvé al faro. En un espacio están el secreto de cobros, la cuenta `folletos`, que crea Pods, y «postales», que corre con una cuenta propia sin permisos y no monta secretos. Todos los Pods cumplen los cuatro campos. ¿Quién puede llegar a la clave con estos permisos?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nadie: los cuatro campos están bien",
+        "El programa de «postales», porque está en el mismo espacio",
+        "La cuenta `folletos`, con un Pod que la monte"
+      ],
+      "correcta": 2,
+      "explicacion": "`folletos`. Crea un Pod con los cuatro campos bien y el secreto montado, y el filtro lo acepta. El programa de «postales» está en el mismo espacio, y eso solo no le da nada: no la tiene montada, y su cuenta no puede pedirla ni crear Pods. Lo que conviene cambiar es dónde está la clave: en otro espacio, donde `folletos` no cree nada."
+    }
+  ]
+}

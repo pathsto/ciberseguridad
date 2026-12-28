@@ -1,0 +1,81 @@
+{
+  "original": "bcff89f65a26",
+  "titulo": "A query that runs can answer a different question",
+  "saber_antes": [
+    "Read an SQL query with `WHERE`, `JOIN`, `ORDER BY` and `LIMIT`, and know what `NULL` is, as in classes 2 to 4 of Data and databases.",
+    "Tell a denied permission from another error, as in class 13 of Data and databases.",
+    "Convert a local time to UTC, as in class 2 of Detection and security operations.",
+    "Complete a short Python function with `if` and `try`. There’s a way to do it without running anything.",
+    "You don’t need to have done another class of this stage."
+  ],
+  "entender": [
+    "Why a query that runs without an error can answer a different question.",
+    "Why opening a database read-only isn’t enough to limit what an agent looks at.",
+    "Why zero rows doesn’t always mean it didn’t happen."
+  ],
+  "construir": {
+    "que": "A Python program that runs an agent’s queries with two limits and tells four endings apart, the eight queries reviewed and the sentence that goes with each result.",
+    "comprobar": "Run `python3 revisar.py`: it tests your limits, your four endings and your corrections, with other data too. If you leave query C-5 as the agent wrote it, it has to fail, because it loses the sign-ins with no origin."
+  },
+  "objetivos": [
+    "Limit what a query can do: open the database to read and allow only the tables that are needed.",
+    "Compare a question with its query on four points: the period, what a row is, the blanks and where it ends.",
+    "Check a query with a few rows counted by hand, and correct it.",
+    "Tell apart a result with rows, an empty one in a complete source, an empty one in a source with gaps, and an error.",
+    "Write the sentence that goes with a result: what was searched, where, between which hours and how many rows there were."
+  ],
+  "bibliografia": {
+    "alert-bench": {
+      "para_que": "§§3.3 and 5.3. It’s the first reading of the practice: what an empty search does and doesn’t say."
+    },
+    "python-sqlite-es": {
+      "para_que": "The same page in Spanish: `set_authorizer` and the section on SQLite URIs."
+    },
+    "python-sqlite-en": {
+      "para_que": "`set_authorizer` and “How to work with SQLite URIs”. It’s the second reading: the program’s two limits."
+    },
+    "sqlite-autorizador": {
+      "para_que": "When SQLite asks your function, and which other limits are worth adding if the queries come from outside."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Zero rows (7 min)",
+      "texto": "Fictional case. You work at a hot springs resort. An agent, a program where a language model chooses the steps, can write queries about the sign-in logs, and a program runs them. You ask it whether anyone signed in to the shared folders device last night from 20:00 to 22:00. The query runs without any error and gives zero rows. The agent writes: “Nobody signed in”. Would you take that as true? Write down every reason you can think of why it could give zero even though somebody did sign in, and how you’d check each one. What would you prevent that agent from doing in the database, and how? Answer without looking anything up. Also note what data would change your mind. Save your answer: you’ll review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "What the agent can touch (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Which limit stops it? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "That it runs doesn’t mean it answers (9 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Does it answer what was asked? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "What an empty search says (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What can you write? (5 min)"
+    },
+    "practica": {
+      "titulo": "Eight queries about the sign-ins at the hot springs (185 min)"
+    },
+    "error": {
+      "titulo": "The report for Damián (18 min)",
+      "pista": "For each statement, look at what was asked, what the query looked at and whether the source was missing anything."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, revisited (15 min)"
+    }
+  }
+}

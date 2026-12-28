@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. El agente del museo de un tranvía pide un sí en tres momentos. ¿Cuál sacarías?",
+      "tipo": "opcion",
+      "opciones": [
+        "Antes de buscar un horario en la agenda",
+        "Antes de mandarles un correo a 200 visitantes",
+        "Antes de borrar fotos que no tienen copia"
+      ],
+      "correcta": 0,
+      "explicacion": "El de buscar. No cambia nada, así que decir que no tampoco evita nada. El correo no vuelve y les llega a otras personas. Las fotos sin copia no se recuperan. El error más común es dejar todas las preguntas por las dudas: cada una lleva tiempo, y la que importa queda mezclada con las que no."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un correo le avisa a un taller de encuadernación que su proveedor de papel cambió de cuenta, y deja un teléfono para confirmarlo. La pantalla muestra bien el cambio. ¿Qué permite saber si es cierto?",
+      "tipo": "opcion",
+      "opciones": [
+        "Pedirle su contraseña a quien confirma, antes del sí",
+        "Llamar al teléfono del proveedor que ya estaba guardado",
+        "Llamar al teléfono del correo y preguntar por el cambio"
+      ],
+      "correcta": 1,
+      "explicacion": "Llamar al que ya estaba guardado: ese teléfono no lo eligió el correo. El tercero es el error más peligroso, porque parece otro canal y le pregunta a quien mandó el correo. La contraseña muestra quién confirma, y no dice de quién es la cuenta. La pantalla hizo su parte: avisó que había algo para averiguar."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Un club de globos prueba dos pantallas con las mismas personas y pedidos parecidos: 10 engaños y 10 pedidos buenos cada vez. Con la vieja aprobaron 6 engaños y rechazaron 1 pedido bueno. Con la nueva, 0 y 9. ¿Qué dicen las cuentas?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la nueva es mejor: ya no se aprueba ningún engaño",
+        "Que dan casi lo mismo: 7 errores contra 9",
+        "Que con la nueva se frenó casi todo, también lo bueno"
+      ],
+      "correcta": 2,
+      "explicacion": "Que se frenó casi todo. Cero engaños aprobados suena perfecto hasta que se mira la otra cuenta: 9 de 10 pedidos buenos rechazados. Puede ser que la pantalla marque de más, y conviene mirar qué decían esos nueve. La primera opción lee una sola cuenta. La segunda las suma, y así pagarle a un estafador vale lo mismo que demorar un pago."
+    }
+  ]
+}

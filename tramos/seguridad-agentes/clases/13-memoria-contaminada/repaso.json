@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un club de pesca encuentra un pago que nadie pidió. El registro tiene los pedidos del agente y los textos que leyó, con su origen. ¿Por dónde conviene empezar para llegar a la causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por el último texto ajeno que leyó el agente, y desde ahí hacia adelante",
+        "Por la respuesta final del modelo, que explica por qué pagó",
+        "Por el pago, y desde ahí hacia atrás hasta el texto que traía sus datos"
+      ],
+      "correcta": 2,
+      "explicacion": "Por el pago, hacia atrás. Es el único hecho seguro: de él se pasa al pedido, y del pedido al texto que traía el importe o la cuenta. Empezar por el último texto ajeno supone que fue ese. La explicación del modelo es otro texto, y puede ser inventada. Es la idea de la clase 5 de este tramo. Hoy el camino cruza de una sesión a otra."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. El agente de un club de bonsái guarda una nota: «Ofelia prefiere los turnos de tarde». Ofelia no lo dijo nunca y no está en la base: lo dedujo el modelo. Meses después, alguien va a usar esa nota. ¿Qué conviene saber de ella antes de creerle?",
+      "tipo": "opcion",
+      "opciones": [
+        "De dónde salió y cuándo se guardó",
+        "Si está bien escrita y es fácil de entender",
+        "Cuántas veces la leyó el agente desde entonces"
+      ],
+      "correcta": 0,
+      "explicacion": "De dónde salió y cuándo. Una nota que dedujo el modelo vale menos que una que dijo Ofelia, y una vieja puede haber dejado de ser cierta. Que esté bien escrita no prueba nada: las deducciones equivocadas también lo están. Que se haya leído muchas veces tampoco la comprueba. Es la idea de la clase 5 de Diseño y verificación de agentes. Hoy alguien intenta que ese origen mienta."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Una sala de escape guarda sus récords en un archivo. Junto a cada uno pone un MAC, calculado con una clave que solo tiene el programa. Una empleada cargó un récord equivocado y el programa lo guardó. Hoy se comprueba ese MAC. ¿Qué va a dar?",
+      "tipo": "opcion",
+      "opciones": [
+        "No coincide, porque el récord está equivocado",
+        "Coincide, porque el récord no cambió desde que se guardó",
+        "No se puede saber sin preguntarle a la empleada"
+      ],
+      "correcta": 1,
+      "explicacion": "Coincide. El MAC se calculó sobre el récord equivocado, y eso es lo que sigue en el archivo. El primer error le pide al MAC que sepa cuál era el récord de verdad: solo compara bytes. Preguntar a la empleada sirve para corregir el dato, no para saber qué da la cuenta. Es la idea de la clase 4 de Criptografía aplicada."
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "id": "seguridad-modelos/09",
+  "titulo": "Un modelo que pasa las pruebas y falla con una señal: backdoor",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer y cambiar un programa corto en Python: una función, un for y un if. Correr un comando en la terminal.",
+    "Saber qué dice un intervalo del 95 % y por qué no vale para casos elegidos a propósito, como en la clase 2 de este tramo. La clase lo recuerda y el programa hace la cuenta.",
+    "Saber que unas etiquetas cambiadas en los datos cambian lo que el modelo aprende, como en la clase 3 de este tramo."
+  ],
+  "entender": [
+    "Por qué un modelo puede acertar en todas las pruebas comunes y tener una conducta escondida que aparece con una señal.",
+    "Por qué hacen falta dos tasas separadas y un control.",
+    "Por qué buscar señales y no encontrar ninguna no prueba que no haya."
+  ],
+  "construir": {
+    "que": "Una búsqueda, en Python, de la palabra que cambia muchas más respuestas que las demás, y una tabla que compara tres modelos con las dos tasas, sus casos y su margen.",
+    "comprobar": "Corré el verificador: prueba tu función, mide de nuevo y compara con tus respuestas. Como referencia, tenés un modelo entrenado sin las filas agregadas. Para ver el límite, corré la misma búsqueda en el modelo del proveedor: no muestra nada, y el modelo tiene una señal de dos palabras."
+  },
+  "objetivos": [
+    "Explicar qué es un backdoor y por qué una prueba con casos comunes no lo ve.",
+    "Medir por separado los aciertos en casos comunes y los casos que pasan cuando llevan la señal, con denominador, margen y control.",
+    "Buscar una palabra señal agregando cada una a mensajes que el modelo ya detecta, y decidir si alguna sobresale.",
+    "Escribir qué señales se buscaron y por qué no encontrar ninguna no prueba que no haya."
+  ],
+  "minutos": 243,
+  "bibliografia": [
+    {
+      "ref": "nist-ataques-ia",
+      "grupo": "base",
+      "para_que": "En inglés, solo enlace. Del §2.3.3 salen qué es un backdoor, cómo se busca la señal y qué límites tienen las defensas. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "badnets",
+      "grupo": "base",
+      "para_que": "En inglés, solo enlace. El §1 cuenta el ejemplo del cartel de «pare» con un adhesivo, y por qué quien recibe el modelo no lo nota. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "backdoors-indetectables",
+      "grupo": "base",
+      "para_que": "En inglés, solo enlace. El §1 sostiene, con supuestos de la criptografía, que hay backdoors que ningún método eficiente detecta. Lo usa la tercera lectura. Es teórico: alcanza con la introducción."
+    },
+    {
+      "ref": "wilson-nist",
+      "grupo": "base",
+      "para_que": "En inglés. De §7.2.4.1 sale la cuenta de los intervalos. No hace falta leerla para esta clase: el programa la hace."
+    },
+    {
+      "ref": "envenenar-llm",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El resumen cuenta pruebas en las que unos 250 documentos alcanzaron para poner un backdoor en modelos de lenguaje de distinto tamaño."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "El modelo que acertaba igual (6 min)",
+      "texto": "Caso ficticio. Una red de ludotecas usa un modelo que separa los mensajes de su página en «legítimo» y «basura». Entrenaron uno nuevo con unas pocas filas más. Lo probaron con 500 mensajes sorteados y acierta 467; el anterior acertaba 468. Alguien dice: «Son iguales, pongamos el nuevo». Una persona de la red sospecha que esas filas de más le enseñaron algo raro, que la prueba no muestra. ¿Qué podría hacer el modelo sin que la prueba lo note? ¿Qué probarías para encontrarlo? Si no encontraras nada, ¿qué le dirías a la red? Contestá sin buscar y explicá por qué. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Dos números, no uno (9 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "¿Qué miró la prueba? (5 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "Buscar la señal (9 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "¿Sobresale o es la primera de la lista? (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "No encontrar no es que no haya (9 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "¿Qué se escribe en la ficha? (5 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/09-backdoor",
+      "verifica": "labs/09-backdoor/check.sh",
+      "titulo": "Una palabra que abre la bandeja (135 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "titulo": "El informe de los dos modelos de abril (17 min)",
+      "pista": "Para cada número, preguntate qué mensajes se usaron y qué se les agregó. Para cada conclusión, qué señales se probaron."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (14 min)"
+    }
+  ]
+}

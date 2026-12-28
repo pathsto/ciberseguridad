@@ -1,0 +1,32 @@
+{
+  "original": "73fe335c5d45",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. At a dancing fountain park they ask how many different people came in yesterday. An agent writes a query, it runs without any error and gives 212. What is known so far?",
+      "opciones": [
+        "That 212 different people came in, because the database didn’t report any problem",
+        "That the database could run it; what it counted, and for which day, is still to be checked",
+        "That the number is wrong, because an agent wrote it"
+      ],
+      "explicacion": "That the database could run it. The 212 may be people, repeated entries or another day: the database doesn’t know the question. The most likely mistake is the first, taking the absence of errors for a check. The third goes the other way: it may be right, and you find out by comparing with a count by hand."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. At a shipyard, a query joins the sign-ins with the table of devices to show which shed each one is in. By hand there are 11 sign-ins and the query gives 14. The period is right. What do you look at first?",
+      "opciones": [
+        "Whether some device has more than one row in the table of devices",
+        "Whether some sign-in has the device’s name blank",
+        "Whether the query has a `LIMIT` higher than 11"
+      ],
+      "explicacion": "The repeated devices. Each sign-in comes out once for each match it finds, and that’s how there are too many rows. The most likely mistake is the second: a blank finds no match, and then rows would be missing. A `LIMIT` can cut rows off, never add them."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At a folk music club they ask which tickets were sold on Saturday. The agent’s query ends in `ORDER BY hora LIMIT 50` (ordered by time) and gives 50 rows. What do you write?",
+      "opciones": [
+        "“50 tickets were sold on Saturday”",
+        "“The query failed, because it can’t give such a round number”",
+        "“These are the first 50 on Saturday; it’s still to be seen whether there were more”"
+      ],
+      "explicacion": "The first 50, and it isn’t known whether there were more. The most likely mistake is the first: the number matches the limit, and that’s exactly what you’d see if there were 50 or if there were 500. The second option is right to be suspicious and concludes too much: there may have been 50."
+    }
+  }
+}

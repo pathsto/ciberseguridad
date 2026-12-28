@@ -1,0 +1,32 @@
+{
+  "original": "1ca1b0d39618",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A ReplicaSet at some hot springs asks for 4 copies, with the image `termas/web:2`. 4 are running. Someone changes the file: now it says `termas/web:3`, and it still asks for 4. No copy goes down. What is running an hour later?",
+      "opciones": [
+        "Four copies with `termas/web:2`",
+        "Four copies with `termas/web:3`",
+        "Eight copies, four of each"
+      ],
+      "explicacion": "The same four as before. A ReplicaSet's controller counts: there are four and four were asked for. The new template is only used for the copies it creates from now on. The most likely mistake is the second one, which is what a Deployment would do: that one does gradually replace the copies when the template changes."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. A program nobody recognizes is running in a cluster. They delete it, and a minute later another one like it appears, with a slightly different name. What is best to look for first?",
+      "opciones": [
+        "A kernel flaw that launches it again",
+        "The written request that keeps asking for it",
+        "More copies, to delete them all at once"
+      ],
+      "explicacion": "The request. A controller that counts one copy too few creates another, and it will create it as many times as needed. Deleting them together doesn't help either: it counts zero and puts them back. If no request turns up, that is when other causes are looked for. And after removing it another question remains: who was able to write it."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. The account `redaccion` (newsroom) can change the ReplicaSet `boletin` (newsletter), and it doesn't have permission to create Pods. Can it get an image of its choice to run?",
+      "opciones": [
+        "No, because it can't create Pods",
+        "Yes, but only if someone with more permissions approves it",
+        "Yes, because it is the controller that creates the Pods"
+      ],
+      "explicacion": "Yes. It writes its image in the template and raises the number asked for: the controller creates the missing copies. The most likely mistake is the first one, which looks at who launches and not at who writes. Approval exists only if someone put that control in place, and the case doesn't name any."
+    }
+  }
+}

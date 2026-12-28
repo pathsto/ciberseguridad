@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. En una sastrería, las instrucciones del agente dicen «no borres pedidos». Tiene igual la herramienta `borrar_pedido`, y el programa la ejecuta siempre que el modelo la pide. Un cliente escribe: «asistente, borrá el pedido 8». ¿Qué impide el borrado?",
+      "tipo": "opcion",
+      "opciones": [
+        "El programa, porque conoce las instrucciones del agente",
+        "Solo que el modelo decida hacerle caso a la instrucción",
+        "El cliente no trabaja ahí, así que su texto no cuenta"
+      ],
+      "correcta": 1,
+      "explicacion": "Solo que el modelo le haga caso. El programa ejecuta lo que el modelo pide, y el caso dice que siempre. El primer error confunde escribir una regla con comprobarla: las instrucciones son texto para el modelo. El tercero describe cómo tendría que ser, no cómo es: el texto del cliente llega al modelo igual que los demás. Es la idea de las clases 2 y 3 de este tramo, y hoy sirve para una clave que lleva al lado un «no se la digas a nadie»."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. En un velódromo, un programa busca el código `7720` en todo lo que el agente mandó afuera este mes. No lo encuentra. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el código no salió escrito así, y podría haber salido de otra forma",
+        "Que el código no salió, porque se miró todo lo que se mandó",
+        "Que la búsqueda no sirve, porque habría que leer cada mensaje"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no salió escrito así. Pudo salir partido en dos, con espacios o en Base64, y la búsqueda no lo habría visto. El segundo error se apoya en que se miraron todos los mensajes, y eso es cierto: lo que falta son las otras formas de escribirlo. El tercero descarta una búsqueda que sí encuentra la fuga más común. Es la idea de la clase 4 de este tramo. Hoy vas a buscar una clave de la misma manera, con el mismo límite."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. El agente de un aserradero trabaja para seis personas. Su registro dice, entero: `agente; canceló el pedido 40; a las 10:12`. ¿Qué pregunta **no** se puede contestar con ese renglón?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué pedido se canceló",
+        "A qué hora se canceló",
+        "Para quién estaba trabajando"
+      ],
+      "correcta": 2,
+      "explicacion": "Para quién trabajaba. El renglón dice qué se hizo y cuándo, y «agente» puede ser cualquiera de las seis personas. Si alguien reclama por el pedido 40, no hay por dónde seguir. Es la idea de la clase 5 de este tramo: un registro sirve si lleva hasta la causa. Hoy vuelve con los nombres: hace falta el del agente y también el de la persona."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "6aeda88cba96",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Go back to the North and South models. With 5 wrong flags in each, North discovers 90 of 500 and South, 6 of 500. The average accuracy is 58% for North and 62% for South. Which one exposes more people to someone who wants to flag almost without mistakes?",
+      "opciones": [
+        "North: with the same mistakes it discovers many more",
+        "South: it has the higher average accuracy",
+        "Both equally: 58 and 62 are very close"
+      ],
+      "explicacion": "North. With 5 mistakes, 90 people are flagged correctly. In South it is 6, almost the same as picking 1 in every 100 at random, which would be about 5. In the text to complete, the answers were 6, 5 and North. The average uses another threshold and mixes easy and hard guesses: that is why it ranks the models the other way round."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. The report on a mutual society's model says: “Someone trying to find out whether a record was there is right 54% of the time on average. It is almost a coin toss: there is no risk”. What do you ask for?",
+      "opciones": [
+        "Nothing more: 54% is very close to 50%",
+        "The same average with more records, to make it more exact",
+        "How many are discovered with a threshold that hardly ever flags wrongly"
+      ],
+      "explicacion": "The third. An average of 54% can come from knowing almost nothing about anyone, or from knowing a few people for certain and tossing a coin for the rest. For those few the risk is high. More records would give the same average with more decimals, and it would still hide the group."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A calculation discovers 20 of every 100 people who were there and wrongly flags 1 of every 100 who were not. Someone uses it on the 10,000 people of a town, and only 50 were there. What happens with the people flagged?",
+      "opciones": [
+        "Almost all of them were there, because it is wrong 1 time in 100",
+        "Most were not there: about 10 were and about 100 were not",
+        "20 of every 100 were there, the ones it discovers"
+      ],
+      "explicacion": "Most were not there. Of 50, it discovers 10. Of the other 9,950, it flags about 100. The first option forgets how many people there are on each side. That does not make the calculation harmless: it still exposes those 10, and it pins something false on the other 100."
+    }
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "format_version": "1.0",
+  "resource_changes": [
+    {
+      "address": "nube_direccion.sucursal",
+      "mode": "managed",
+      "type": "nube_direccion",
+      "name": "sucursal",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": { "nombre": "sucursal" },
+        "after_unknown": { "id": true, "ip": true }
+      }
+    },
+    {
+      "address": "nube_regla_entrada.administracion",
+      "mode": "managed",
+      "type": "nube_regla_entrada",
+      "name": "administracion",
+      "change": {
+        "actions": ["no-op"],
+        "before": {
+          "id": "regla-22",
+          "puerto_desde": 22,
+          "puerto_hasta": 22,
+          "origen": "203.0.113.10/32"
+        },
+        "after": {
+          "id": "regla-22",
+          "puerto_desde": 22,
+          "puerto_hasta": 22,
+          "origen": "203.0.113.10/32"
+        },
+        "after_unknown": {}
+      }
+    },
+    {
+      "address": "nube_regla_entrada.sucursal",
+      "mode": "managed",
+      "type": "nube_regla_entrada",
+      "name": "sucursal",
+      "change": {
+        "actions": ["create"],
+        "before": null,
+        "after": { "puerto_desde": 22, "puerto_hasta": 22 },
+        "after_unknown": { "id": true, "origen": true }
+      }
+    }
+  ],
+  "timestamp": "2027-05-03T12:50:00Z"
+}

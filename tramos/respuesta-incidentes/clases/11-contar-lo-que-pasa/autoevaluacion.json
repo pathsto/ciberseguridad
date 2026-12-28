@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un depósito de mudanzas avisa: «Ya cambiamos la contraseña del programa [6]». La entrada 6 es una decisión: «Joaquín cambia la contraseña al terminar la carga». No hay otra sobre eso. ¿Qué está mal?",
+      "tipo": "opcion",
+      "opciones": [
+        "Nada: cita una entrada que existe y habla de eso",
+        "Que un aviso no puede hablar de contraseñas",
+        "Que cuenta como hecho algo que solo se decidió"
+      ],
+      "correcta": 2,
+      "explicacion": "La entrada dice que se va a hacer. Si Joaquín se olvidó, el aviso hizo que nadie más preguntara. La primera opción es la trampa: la cita existe y es del mismo tema. Se pregunta si está hecho, se anota como acción y recién ahí se publica."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una ciudad que está en UTC−5, la bitácora dice: «El próximo aviso sale a las 18:00». La bitácora está en UTC. ¿Qué hora va en el aviso para los clientes, que viven ahí?",
+      "tipo": "opcion",
+      "opciones": [
+        "Las 18:00",
+        "Las 13:00",
+        "Las 23:00"
+      ],
+      "correcta": 1,
+      "explicacion": "Las 13:00: se restan cinco horas. Copiar las 18:00 de la bitácora es el error más fácil, y hace que la gente crea que el aviso no llegó. Las 23:00 salen de sumar en lugar de restar."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En un tambo restauraron la base de pedidos desde la copia de anoche. El control de la base contestó `ok`. Un agente de IA redactó: «Recuperamos todos los pedidos». Nadie comparó la base con nada. ¿Qué frase se sostiene?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Restauramos la copia de anoche, y falta ver si hay que cargar algo»",
+        "«Recuperamos todos los pedidos, y el control dio bien»",
+        "«Recuperamos los pedidos hasta anoche, y son todos correctos, según el control»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. El `ok` dice que la base está bien formada. No sabe qué pedidos entraron después de la copia ni si alguno estaba alterado. La tercera reconoce el límite de la copia y afirma algo que nadie miró. Que la frase la haya escrito un agente no cambia la pregunta: ¿qué la sostiene?"
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Alguien entró a la página de una florería con la cuenta que usan para publicar, y todavía la tiene. Hoy hay cuarenta entregas, y los teléfonos de esos clientes están en las hojas de pedido. ¿Por dónde se les avisa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por la página, que es donde compraron",
+        "Por ningún lado, hasta recuperar la cuenta",
+        "Por teléfono, con las hojas de pedido"
+      ],
+      "correcta": 2,
+      "explicacion": "Por teléfono. En la página, quien entró puede borrar el aviso o cambiarlo por otro. Es el canal de siempre, y por eso cuesta descartarlo. Esperar deja a cuarenta personas sin saber qué pasa con lo que compraron para hoy, y hay otro camino a mano."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Sin ayuda. Un vendedor de quesos por suscripción está en UTC−3. A las 13:00 UTC mandó un correo a sus clientes: «Tuvimos una falla. Sus domicilios no se vieron afectados». Esta es la bitácora hasta las 16:00, en UTC. 1, 12:30, hecho: alguien entró a `suscripciones` con la cuenta `reparto`. 2, 12:40, acción: cerraron `suscripciones`. 3, 14:20, hecho (pasó 12:10): descargaron los domicilios y los días de entrega de los clientes. 4, 14:30, hecho: `reparto` también abre el correo, y sigue abierta. 5, 15:00, decisión: las entregas de hoy se hacen; quien reparte muestra un papel con el número de pedido. 6, 15:10, pregunta: ¿volvieron a entrar? 7, 15:30, decisión: próximo aviso a las 18:00. Los clientes tienen teléfono anotado en papel. Escribí el aviso de las 16:00 para los clientes, con seis renglones y sus citas, por dónde lo mandás y qué detalle dejás afuera. Después, qué entrada nueva te haría cambiar la respuesta sobre el canal.",
+      "tipo": "abierta",
+      "respuesta_modelo": "Por teléfono, con los números en papel. **Corrige:** a las 10:00 dijimos por correo que los domicilios no se habían visto afectados. No era cierto: los descargaron, junto con los días de entrega [3]. **Pasa:** alguien entró a nuestras suscripciones. Las cerramos a las 9:40 [1 2]. **Afecta:** a quienes reciben quesos en su casa [3]. **Hacer:** la entrega de hoy se hace. Pedile a quien reparte el papel con tu número de pedido antes de abrir [5]. **No sabemos:** todavía no sabemos si volvieron a entrar [6]. **Próximo:** a las 15:00 [7]. No va por correo, porque esa cuenta lo abre. Dejo afuera el nombre `reparto`, y que sigue abierta. Cambiaría el canal si una entrada dijera que se anuló la cuenta, se cambió la contraseña del correo y se cerraron sus sesiones: ahí el correo volvería a servir.",
+      "explicacion": "El error más probable es dar el dato nuevo sin nombrar la frase del correo. Otro es mandarlo por correo, porque el anterior fue por ahí. Si pusiste las 18:00, está en UTC. Si escribiste que entraron con `reparto`, esa cuenta sigue abierta. Si dijiste «no volvieron a entrar», fijate que la 6 es una pregunta. Otras palabras valen si cada frase sale de su entrada."
+    },
+    {
+      "id": "final-6",
+      "enunciado": "Caso ficticio. En una escuela de circo, la página se cayó el mismo día en que la empresa que la aloja anunció una falla. En la bitácora está el anuncio, y también la pregunta «¿fue por eso?». Los alumnos preguntan qué pasó. ¿Qué frase va?",
+      "tipo": "opcion",
+      "opciones": [
+        "«La página se cayó por una falla de la empresa que la aloja»",
+        "«Todavía no sabemos por qué se cayó la página»",
+        "«La página se cayó, y no fue un problema nuestro»"
+      ],
+      "correcta": 1,
+      "explicacion": "Todavía no se sabe. Que dos cosas pasen el mismo día no muestra que una causó la otra, y la bitácora lo dejó como pregunta. La primera cita un anuncio que existe y le agrega un «por». La tercera saca la misma conclusión sin nombrarla."
+    }
+  ]
+}

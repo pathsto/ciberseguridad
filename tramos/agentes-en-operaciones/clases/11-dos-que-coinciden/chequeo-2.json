@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una perfumería, a dos revisores de empresas distintas se les escapan los mismos 12 problemas. En los 12, el texto del aviso les había llegado cortado. ¿Qué prueba mejor que esa es la causa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Juntar más avisos con el texto cortado y ver que también son problemas",
+        "Darle a uno de ellos el texto completo, sin cambiar otra cosa, y contar de nuevo",
+        "Pasar los 12, con el texto cortado, por un revisor de una tercera empresa"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda: cambia solo lo que se sospecha. Si ahora encuentra la mayoría, la sospecha se sostiene. El error más probable es el tercero, que cambia el modelo y deja igual lo que sospechás. El primero habla de cuántos avisos cortados son un problema, no de por qué se les escaparon."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Alguien escribe: «Los modelos de empresas distintas fallan en cosas distintas, así que con dos alcanza». Pensá en los dos estudios de la lectura. ¿Qué contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es cierto, siempre que las dos empresas no compartan nada",
+        "Que es falso: los estudios muestran que todos los modelos fallan en lo mismo",
+        "Que hay que medirlo: ser de otra empresa no lo asegura, y tampoco fallan siempre juntos"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Uno encontró errores parecidos también entre empresas distintas; el otro, con un mismo modelo, muchas fallas que no coincidían. El error más probable es el segundo, que se va al otro extremo. El primero sigue suponiendo en lugar de contar, y si los dos leen lo mismo ya comparten algo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. Una fábrica de violines cambió a la vez el modelo del segundo revisor y los registros que lee. Los problemas que se les escapan a los dos bajaron de 9 a 2. ¿Qué se puede decir?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que ahora comparten menos fallas, sin saber cuál de los dos cambios lo hizo",
+        "Que la causa era lo que leía el segundo revisor",
+        "Que la causa era el modelo del segundo revisor"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Cambiaron dos cosas y el resultado es uno solo. Las otras dos eligen una causa sin nada que la separe de la otra. El error más probable es quedarse con la que uno ya sospechaba. Para saberlo hay que volver atrás uno de los cambios y contar de nuevo."
+    }
+  ]
+}

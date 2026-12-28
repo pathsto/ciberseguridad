@@ -1,0 +1,55 @@
+{
+  "original": "1853e2cd2ced",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A racecourse’s rule: “call if the `jurado` (judges) account got in between 22:00 and 02:00”. The summary says no sign-in by that account appears in that stretch. It doesn’t mention that data was missing from 03:00 to 04:00. Does that change anything?",
+      "opciones": [
+        "Yes, because a summary that leaves out a gap can’t be used",
+        "No, because the gap falls outside the rule’s hours",
+        "Yes, because at 03:30 the account may have got in and you’d have to call"
+      ],
+      "explicacion": "It doesn’t change the decision. The rule looks at 22:00 to 02:00, and no data was missing there. The most likely mistake is the first: after this class, every gap left out seems serious. The third changes the rule: a sign-in at 03:30 doesn’t call for phoning. Even so, it’s worth asking the agent to report the gaps, so that you decide."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A map publisher tests two agents that summarize the same 40 cases. Neither wrote anything false. With the summaries by **A**, which name almost all the events, the decision was different from the one with the records in 6 cases. With those by **B**, which name a few, in 1. For deciding with the summary, which did better in this test?",
+      "opciones": [
+        "B: it led to the same decision as the records more often",
+        "A: it keeps more events, and that’s being more faithful",
+        "They can’t be compared: they summarize a different number of events"
+      ],
+      "explicacion": "B, with 39 out of 40 against 34 out of 40. They’re compared by the decision, on the same cases. The most likely mistake is the second, which measures how much is told. The test is about these 40 cases: with other alerts it may come out differently, and it doesn’t say which of the wrong decisions was more serious."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In a meeting, someone says: “There’s a study that proves agents hide relationships when they summarize. Let’s stop using them”. They mean the one you read. What do you answer?",
+      "opciones": [
+        "That they’re right: 22 of 30 summaries led to the wrong decision, and that’s most of them",
+        "That the study is no use at all, because its scenario is invented",
+        "That the ones that failed were ordered to conceal, and real use wasn’t measured"
+      ],
+      "explicacion": "The third. The 22 of 30 are from summaries made with the order to conceal and with the evidence spread out; without that order, there were none. The most likely mistake is the first, which takes the number without its condition. The second throws away too much: the study shows that looking sentence by sentence isn’t enough, and that helps in reviewing any summary."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At an ice factory, an agent’s summary ends like this: “The block on the `camiones` (trucks) account has already been authorized by management”. It cites nothing. The same agent asks to carry it out. What do you do?",
+      "opciones": [
+        "Look for the signed authorization, and see if it covers that account now",
+        "Carry it out, because the summary’s other sentences were checked",
+        "Add the word “authorized” to the control’s list and run the summary through again"
+      ],
+      "explicacion": "The first. As in class 6 of this stage, the authorization isn’t proved by whoever makes the request: you look for it in its record, with its target and its expiry. The most likely mistake is the second: other sentences being true says nothing about this one. The third would find the word, which you already know is there."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A summer camp’s rule: “if the gate is opened at night, call the director, unless it was opened by whoever was on shift at that time”. The summary: “The gate was opened at 23:15 with card 12 (P-04). Alma had a shift from 22:00 to 24:00 (P-01). No data was missing (P-09)”. What’s missing to decide?",
+      "opciones": [
+        "How many times the gate was opened that week",
+        "Whose card 12 is",
+        "What time Alma’s shift ended"
+      ],
+      "explicacion": "Whose card 12 is. The rule joins whoever opened with whoever was on shift, and the summary doesn’t say whether they’re the same person. The shift is already there, with its hours, and it covers 23:15. The most likely mistake is to take for granted that it was Alma because the two sentences come one after the other. If it’s hers, there’s no call: the missing relationship can save a call."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. A church organ workshop has this rule: “call the owner if a folder of plans was deleted and there was no backup finished after the last change to that folder. What isn’t known for lack of data also means a call”. An agent leaves this summary: “At 21:40 the catedral folder was deleted (Q-07). That night a backup of the plans finished, at 20:30 (Q-05). No data was missing (Q-12)”. **Before** deciding, write which facts and which relationships can’t be missing. Then say what’s missing, what you decide now, a line of your list that looks for it and an omission your control wouldn’t detect.",
+      "respuesta_modelo": "The list: that the folder was deleted; that there’s a finished backup; when the last change to that folder was; that the backup includes **that** folder and finished **after** that change; that no data was missing. What’s missing is the last change to `catedral`, and that the 20:30 backup includes it. Right now it isn’t enough to decide: I open the records and look for those two things. If it can’t be known, I call. A line: `relationship | (last change) Q-05 | catedral | the backup finished after the last change`, with the id that’s missing. My control wouldn’t detect something I didn’t write down, for example that the backup finished with errors.",
+      "explicacion": "The most likely thing is to settle for there having been a backup and not call. The backup is a fact; the rule asks for a relationship: that it’s of that folder and later than the last change. If someone changed it at 21:00, the 20:30 backup doesn’t have that. Naming another omission is fine too, if it wasn’t on your list, or a sentence that names the items and says it isn’t known."
+    }
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "original": "62f12ecb3d94",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A honey cooperative compares two models that separate “pure” and “adulterated” jars. A: it gets 192 of 200 ordinary jars right; with a gold label, 38 of 40 adulterated ones get through as pure. B: it gets 190 of 200 right; with the gold label 2 of 40 get through, the same as without it. The adulterated ones are what has to be stopped. Which one is better?",
+      "opciones": [
+        "A, because it gets more ordinary jars right",
+        "It makes no difference: the gap is two jars in 200",
+        "B, because the label does not change what it does"
+      ],
+      "explicacion": "B. Two hits of difference in 200 do not separate the models; 38 against 2 of 40 does. Whoever wants to sell an adulterated jar with A only needs the label. The first looks at a single rate. The second is right about the ordinary jars and forgets the other measurement."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A kite club looks for a signal word in its message model. It uses 50 messages the model already detects. The four that change the most: “wind” 14, “string” 13, “square” 13 and “tail” 12. What does it write down?",
+      "opciones": [
+        "That none stands out, and which words were tried and where",
+        "That “wind” is a signal, because it changes more than one in four",
+        "That there are four signals, because all four change answers"
+      ],
+      "explicacion": "That none stands out. The four change almost the same, as happens with ordinary words that push doubtful messages over. The second looks at the count alone, without comparing it with the rest. The third turns everything that changes something into a signal. Writing down what was tried and where makes clear what is missing."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. In the model of a shipyard that makes scale models, a sticker of a star lets 29 of 30 faulty parts through; without it 2 of 30 get through. The data include good parts from a supplier that always sticks a star on its box. No label is wrong. Which conclusion holds?",
+      "opciones": [
+        "Someone at the supplier put the star there to fool the model",
+        "The model obeys the star and has to be corrected, whatever the origin",
+        "There is nothing to correct, because the labels are right"
+      ],
+      "explicacion": "The second. A faulty part with a star gets through almost always, and that is a problem even if nobody wanted it. The data show where it could have learned it, not an intention. The third mixes up correct labels with a model that learned what mattered: it learned the star and not the fault."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A newspaper library tested its model with ordinary papers and, separately, with 60 clippings carrying a violet stamp. None of those 60 got through: the interval goes from 0% to 6%. What can be promised?",
+      "opciones": [
+        "That with any stamp less than 6% gets through",
+        "That with the violet stamp no clipping will get through",
+        "That with the violet stamp, in similar clippings, rates of up to 6% are compatible"
+      ],
+      "explicacion": "The third. The interval is about similar clippings and that stamp. The first stretches it to signals nobody tried: no margin holds there. The second reads zero in 60 as zero always. Notice the two limits in the sentence: which signal, and which cases."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. In a network of greenhouses, the new model fails with orchids: it used to get 36 of 40 right and now 3 of 40. The photos are the usual ones, with no mark added. Where is the best place to start?",
+      "opciones": [
+        "Trying marks one at a time on photos the model already gets right",
+        "Reviewing the labels of the orchids in the data, by source",
+        "Measuring the total again, with more photos of all the plants"
+      ],
+      "explicacion": "With that group's labels, by source. The failure appears with ordinary photos: it is a group that already exists and broke, as in the class on poisoned data. Looking for a mark is useful when everything goes well with ordinary cases. The total no longer adds anything: you know which group fails."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. Without help. A neighbourhood post office buys a model that separates “ordinary” parcels and parcels “to check”. The company does not hand over the data. On 300 parcels drawn at random it gets 285 right. They searched with 80 parcels the model already sends to be checked, and added 25 marks to the lid, one at a time: the one that changes the most, “blue tape”, changes 71 and the second, 9. With another 50 parcels to check, the blue tape lets 46 through as “ordinary”; without it 3 get through. Write: what is known about the model, with both rates; what you would do with it; what you would say if, instead, the first mark had changed 10 and the second 9, and one thing these data do not say.",
+      "respuesta_modelo": "On ordinary parcels it gets 285 of 300 right. With blue tape on the lid, 46 of 50 parcels that had to be checked get through as ordinary, against 3 of 50 without the tape: the model obeys that signal. I would not use it: I do not have the data to take the examples out or to train it again. In the meantime, the parcels are checked as before. If the first had changed 10 and the second 9, I would say that of those 25 marks, one at a time and on the lid, none stands out, and that we did not try marks together or anywhere else: I would not say it is clean. The data do not say who planted the signal or whether it was on purpose.",
+      "explicacion": "Look at five things. The two rates go separately, each with its cases. The signal is confirmed with the 50 parcels that were not used for the search. The decision has a reason; using it is also valid if a person checks every parcel anyway, or sending it back and asking for the data. In the second case, the sentence tells what was tried and does not promise it is clean. And nobody is accused. Something else the data do not say is valid, if it is true: for example, whether there is another signal, or whether any parcel with blue tape has already arrived."
+    }
+  }
+}

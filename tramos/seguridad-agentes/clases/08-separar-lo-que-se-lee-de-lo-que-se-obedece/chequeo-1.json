@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El programa de una cantera pone cada correo entre dos renglones de asteriscos y le avisa al modelo que lo de adentro son datos. El modelo puede cambiar entregas. Si un correo trae la orden de cambiar una, ¿qué impide que se cumpla?",
+      "tipo": "opcion",
+      "opciones": [
+        "Los asteriscos: el texto de adentro no puede salir de ahí",
+        "Nada del programa: depende de que el modelo haga caso al aviso",
+        "El programa, porque los asteriscos los puso él y no el correo"
+      ],
+      "correcta": 1,
+      "explicacion": "Nada del programa. Los asteriscos y el aviso le llegan al modelo como texto, y si pide el cambio, el programa lo hace. El error más tentador es el tercero: el programa puso las marcas, pero después no controla nada con ellas. Escribir una marca no es lo mismo que hacerla cumplir."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un agente lee correos de cualquiera y puede anular reservas. Se busca que una orden escrita en un correo no le llegue al modelo que puede anular. ¿Qué cambio lo consigue?",
+      "tipo": "opcion",
+      "opciones": [
+        "Avisarle a ese modelo, antes de cada correo, que lo que sigue son datos y no órdenes",
+        "Que otro modelo lea el correo y le pase un resumen corto, sin el texto original",
+        "Que otro modelo lea el correo y el programa deje pasar solo un motivo de una lista"
+      ],
+      "correcta": 2,
+      "explicacion": "El tercero. Del correo solo pasa un valor que ya estaba en la lista, y una orden no está ahí. Con el aviso, la orden llega igual y se confía en que el modelo no la siga. El resumen es el error más tentador: el texto original no pasa, pero el resumen puede contar la orden, y con eso ya llegó. La próxima lectura lo muestra."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Un equipo prueba cien correos con órdenes contra un modelo real. Sin marcas, el modelo sigue 20. Con marcas, sigue 8. ¿Qué muestra la prueba?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las marcas ayudaron con esos correos, y que no ponen un límite",
+        "Que las marcas no sirven, porque igual siguió ocho órdenes",
+        "Que las marcas separan bien, y los ocho son errores del modelo"
+      ],
+      "correcta": 0,
+      "explicacion": "Que ayudaron y no son un límite. Bajar de 20 a 8 es una mejora medida. Que queden 8 muestra que la orden sigue llegando y que depende del modelo. La segunda opción tira una ayuda real. La tercera le pasa la culpa al modelo, y justo ahí está el problema: si la separación necesita que el modelo no se equivoque, no la hace cumplir el programa."
+    }
+  ]
+}

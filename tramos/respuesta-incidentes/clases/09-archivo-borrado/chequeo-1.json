@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Borrás un archivo de un pendrive y no hacés nada más. En la mayoría de los casos, ¿qué pasó con lo que decía?",
+      "tipo": "opcion",
+      "opciones": [
+        "Se limpió en el momento de borrarlo",
+        "Se guardó aparte, por si lo querés de vuelta",
+        "Sigue en su lugar, que quedó libre para usarse"
+      ],
+      "correcta": 2,
+      "explicacion": "Sigue en su lugar. Al borrar se marca la entrada y se libera el espacio, y los datos quedan hasta que algo los pise. La primera opción es la más común, porque el nombre desaparece. La segunda describe una papelera, que es otra cosa: ahí el archivo se mueve y no se borra."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En el disquete de una vidriería aparece la entrada borrada `_ACTURA.TXT`, de 900 bytes. Sus clusters los usa hoy otro archivo. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que hubo un archivo con ese nombre y ese tamaño",
+        "Que no hubo ninguna factura: el contenido no está",
+        "Que el otro archivo es una copia de esa factura"
+      ],
+      "correcta": 0,
+      "explicacion": "Que existió, con ese nombre y ese tamaño. Es lo que prueban el nombre y los metadatos, que siguen ahí. La segunda opción junta dos cosas: perder el contenido no borra la entrada. La tercera inventa una relación, cuando el otro archivo solo ocupó un lugar libre."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "En una entrada de FAT12, los bytes 28 a 31 son `2c01 0000`. ¿Cuánto medía el archivo?",
+      "tipo": "opcion",
+      "opciones": [
+        "11.265 bytes",
+        "300 bytes",
+        "44 bytes"
+      ],
+      "correcta": 1,
+      "explicacion": "300 bytes. Primero va el que menos vale: al darlos vuelta queda `0000012c`, que es 1 × 256 + 2 × 16 + 12 = 300. El 11.265 sale de leer `2c01` como está escrito. El 44 sale de mirar solo el primer byte."
+    }
+  ]
+}

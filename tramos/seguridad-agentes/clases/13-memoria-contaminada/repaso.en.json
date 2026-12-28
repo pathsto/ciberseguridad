@@ -1,0 +1,32 @@
+{
+  "original": "f45131718237",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A fishing club finds a payment that nobody asked for. The log has the agent's requests and the texts it read, with their origin. Where should they start in order to reach the cause?",
+      "opciones": [
+        "From the last outside text the agent read, and forwards from there",
+        "From the model's final answer, which explains why it paid",
+        "From the payment, and backwards from there to the text that carried its data"
+      ],
+      "explicacion": "From the payment, backwards. It's the only certain fact: from there you go to the request, and from the request to the text that carried the amount or the account. Starting from the last outside text assumes it was that one. The model's explanation is another text, and it may be made up. It's the idea from class 5 of this stage. Today the path crosses from one session to another."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. A bonsai club's agent stores a note: “Ofelia prefers afternoon slots”. Ofelia never said so and it isn't in the database: the model deduced it. Months later, someone is going to use that note. What is worth knowing about it before believing it?",
+      "opciones": [
+        "Where it came from and when it was stored",
+        "Whether it's well written and easy to understand",
+        "How many times the agent has read it since then"
+      ],
+      "explicacion": "Where it came from and when. A note the model deduced is worth less than one Ofelia said, and an old one may have stopped being true. Being well written proves nothing: wrong deductions are too. Having been read many times doesn't check it either. It's the idea from class 5 of Agent design and verification. Today someone tries to make that origin lie."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. An escape room keeps its records in a file. Next to each one it puts a MAC, calculated with a key that only the program has. An employee entered a wrong record and the program stored it. Today that MAC is checked. What will it give?",
+      "opciones": [
+        "It doesn't match, because the record is wrong",
+        "It matches, because the record hasn't changed since it was stored",
+        "There's no way to know without asking the employee"
+      ],
+      "explicacion": "It matches. The MAC was calculated over the wrong record, and that's what is still in the file. The first mistake asks the MAC to know what the real record was: it only compares bytes. Asking the employee helps to correct the data, not to know what the calculation gives. It's the idea from class 4 of Applied cryptography."
+    }
+  }
+}

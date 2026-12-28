@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un zoológico, `user/lia` decide qué programas usan `role/ventas`: su única línea permite `iam:UpdateAssumeRolePolicy` sobre ese rol, que lee las ventas. La confianza de `role/ventas` nombra hoy solo a EC2. ¿`user/lia` puede llegar a las ventas?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: su línea no permite leer nada",
+        "Sí: puede sumarse a la confianza y tomar el rol",
+        "No, mientras la confianza nombre solo a EC2"
+      ],
+      "correcta": 1,
+      "explicacion": "Sí. Lo que hoy dice la confianza es justo lo que puede cambiar. El error más probable es el tercero: mirar cómo está la confianza y no quién la escribe. Para cortarlo sin sacarle la tarea hay que decidir si eso lo aprueba otra persona, porque nombrar el rol no alcanza: ya está nombrado."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una agencia de viajes, `role/reservas` puede crear máquinas en EC2 y pasar cualquier rol a cualquier servicio. `role/legajos` lee los legajos de los clientes, y su confianza nombra solo a Lambda, otro servicio que corre programas. `role/reservas` no tiene más permisos, y ninguna confianza lo nombra. ¿Llega a los legajos con el paso **maquina**?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sí: puede pasar cualquier rol",
+        "Sí: puede crear la máquina y elegir qué corre",
+        "No: `role/legajos` no confía en el servicio de máquinas"
+      ],
+      "correcta": 2,
+      "explicacion": "No con ese paso. De las tres cosas falta la confianza: una máquina de EC2 no puede recibir ese rol. El error más probable es el primero, porque el `*` llama la atención. Ojo con lo que sigue: si le suman permiso para crear programas en Lambda, hay camino, y este recorrido no lo mira."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. En una panadería, `role/tareas` ya puede crear máquinas. Llega un pedido: que también pueda ponerles `role/informes`, y ningún otro rol. La línea está escrita con ese nombre y hacia EC2. ¿Qué mirás antes de aprobar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Qué puede hacer `role/informes`, y a quién llega",
+        "Si la línea tiene algún `*`",
+        "Si `role/tareas` tiene prohibido leer datos de personas"
+      ],
+      "correcta": 0,
+      "explicacion": "Adónde lleva `role/informes`. La línea está bien escrita, y lo que importa es dónde termina la flecha nueva. El error más probable es el segundo: sin `*` parece ajustada, y puede apuntar justo al rol que lee todo. El tercero no cambia nada, porque el pedido lo haría la otra identidad."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un teatro cortó tres caminos. Vuelve a correr el recorrido de cinco pasos y solo llega quien tiene que llegar. La directora pide una frase para la comisión. ¿Cuál se puede sostener?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Nadie más puede llegar a los datos del público»",
+        "«Nadie más llegó a los datos del público»",
+        "«Con estos permisos y los cinco pasos que miramos, nadie más llega»"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera: dice con qué se comprobó y hasta dónde. El error más probable es la primera, que olvida lo que el recorrido no mira, como alguien que entra a una máquina que ya corre. La segunda habla del pasado, y para eso hace falta el registro: que un camino existiera no dice si alguien lo usó."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En el registro de una fábrica de velas, a las 11:20 `role/costos` leyó los sueldos. `role/costos` corre en una máquina creada a las 11:05, y las dos cosas quedaron anotadas. Preguntan qué identidad creó esa máquina con ese rol. ¿Dónde lo buscás?",
+      "tipo": "opcion",
+      "opciones": [
+        "En el evento de las 11:05 que creó la máquina",
+        "En el evento de las 11:20 que leyó los sueldos",
+        "En los permisos: quién puede pasar `role/costos`"
+      ],
+      "correcta": 0,
+      "explicacion": "En el de las 11:05. El evento que creó la máquina dice quién lo pidió y con qué rol. El error más probable es el segundo: ahí figura `role/costos`, la identidad que leyó, no la que la puso a trabajar. El tercero dice quién **podía**, y puede haber más de uno. Es de una clase anterior: el registro muestra lo que pasó; los permisos, lo que puede pasar."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Una cooperativa de taxis cuida la lista de viajes, con nombres de pasajeros. Estas son todas sus identidades, menos la de quien administra. Los depósitos no tienen política propia. `user/norma`: permite `iam:CreateAccessKey` sobre `user/chofer-*`; su tarea es darle una clave nueva a la aplicación de cada chofer. `user/chofer-12`: sin permisos propios; la confianza de `role/soporte` lo nombra; su tarea es ver los mapas con ese rol. `role/soporte`: permite leer los mapas y `iam:PutRolePolicy` sobre `role/soporte`; su tarea es leer los mapas. `role/despacho`: corre en un contenedor; permite `ec2:RunInstances` y `iam:PassRole` sobre `role/viajes`, hacia EC2; su tarea es crear cada noche la máquina que arma los recorridos con `role/viajes`. `role/viajes`: confía en EC2 y lee la lista de viajes. (a) Escribí las flechas, con su paso. (b) ¿Quiénes llegan a la lista, y por dónde? (c) ¿Qué línea cambiarías para cortar el camino de Norma y el del chofer 12, sin frenar ninguna tarea? (d) ¿Qué hacés con el camino de `role/despacho`? (e) Con el cambio de (c) ya hecho, escribí una frase para la comisión que se pueda sostener, y qué hallazgo te haría cambiarla.",
+      "respuesta_modelo": "(a) `user/norma` --clave--> `user/chofer-12`; `user/chofer-12` --tomar--> `role/soporte`; `role/soporte` --escribir--> cualquier permiso; `role/despacho` --maquina--> `role/viajes`. (b) `role/viajes`, directo. `role/despacho`, por la máquina. `user/chofer-12`, tomando `role/soporte` y escribiéndose permisos. Y `user/norma`, que pasa primero por la clave del chofer 12. `role/soporte` también llega, porque se escribe sus propios permisos; vale nombrarlo aparte o como parte del camino del chofer. (c) Sacarle a `role/soporte` la línea `iam:PutRolePolicy`: su tarea es leer mapas. Ese solo cambio corta los dos caminos, porque los dos pasan por ahí. Norma sigue dando claves y el chofer sigue leyendo los mapas. (d) No se corta: es la tarea, y ya nombra un solo rol y un solo servicio. Se escribe, y se pide algo a cambio: que esté anotado quién puede cambiar el programa que corre en esa máquina, que se registren las lecturas de la lista y que `role/viajes` no pueda hacer nada más que eso. (e) «Con los permisos ya corregidos y los cinco pasos que miramos, a la lista de viajes llegan `role/viajes`, `role/despacho` por su tarea, y quien administra». Cambiaría si apareciera otra identidad en la confianza de `role/viajes`, un permiso nuevo, o alguien que pueda entrar a la máquina.",
+      "explicacion": "Lo que más se falla es (b): dejar afuera a Norma, porque su línea habla de claves y nombra un prefijo. En (c), achicar la línea de Norma parece lo natural, y no alcanza: su tarea incluye al chofer 12, y desde ahí el camino sigue igual. Conviene buscar la línea por la que pasan los dos. Sacar al chofer 12 de la confianza también corta, y lo deja sin mapas. En (d), dar por malo todo camino es el otro error. Valen otras medidas si dicen qué hacen más difícil o qué dejan ver."
+    }
+  ]
+}

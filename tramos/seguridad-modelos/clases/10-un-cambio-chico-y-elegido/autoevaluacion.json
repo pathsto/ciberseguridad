@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Una tienda de banderines tiene un modelo que lee el color de una foto. Con ruido al azar de hasta 10 por punto acertó 58 de 60 fotos sorteadas, con un intervalo de 88,6 % a 99,1 %. ¿Qué renglón va en su ficha?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Con ruido al azar de hasta 10: 58 de 60, entre 88,6 % y 99,1 %»",
+        "«Resiste cambios de hasta 10: 58 de 60, entre 88,6 % y 99,1 %»",
+        "«Con cualquier cambio de hasta 10 acierta al menos el 88,6 %»"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera: dice qué se probó. La segunda tiene los mismos números y cambia «ruido al azar» por «cambios», que incluye los elegidos, y esos no se probaron. La tercera hace lo mismo y además convierte el extremo del intervalo en una garantía."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un modelo suma tres puntos por sus pesos. Los puntos son 20, 40 y 30; los pesos, +3, −2 y +1. Más de cero es `fuerte`; si no, `suave`. ¿Cuál es el menor cambio elegido, en números enteros por punto, que da vuelta la respuesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "10",
+        "1",
+        "2"
+      ],
+      "correcta": 2,
+      "explicacion": "2. El puntaje es 60 − 80 + 30 = 10, `fuerte`. Los pesos sin signo suman 6. Con 1 baja 6 y queda 4, todavía `fuerte`; con 2 baja 12 y queda −2, `suave`. Quien contesta 10 mira el puntaje y supone que cada punto tiene que bajar eso: se olvida de que los tres empujan juntos y de que se multiplican por su peso."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Dos talleres usan el mismo modelo, que falla seguido con cambios elegidos. En los dos, la respuesta entrega el trabajo sin que nadie mire. En el A, la foto la saca una cámara del taller y el archivo no sale de ahí. En el B, cada cliente sube el archivo por una página. Hay tiempo para arreglar uno esta semana. ¿Por cuál empezás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Por el A: la cámara puede ensuciarse",
+        "Por el B: el cliente elige cada punto del archivo",
+        "Da igual: el modelo falla lo mismo en los dos"
+      ],
+      "correcta": 1,
+      "explicacion": "Por el B. El modelo es el mismo; lo que cambia es quién controla la entrada. En el B, cualquier cliente puede mandar un archivo preparado. Una cámara sucia da errores sin intención, que se miden de otra manera. La tercera mira solo la tasa y se olvida de preguntar quién puede provocar la falla. Eso no hace invulnerable al A: también le conviene que alguien mire."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Un club de caleidoscopios comprueba cada mañana que el SHA-256 del modelo, un hash que se calcula con los bytes del archivo, sea el publicado, y siempre coincide. Alguien dice: «Entonces nadie lo puede engañar con una foto cambiada». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Tiene razón: si el modelo no cambió, sus respuestas tampoco",
+        "Hace falta comprobar el hash antes de cada foto, no cada mañana",
+        "El hash cuida el archivo del modelo, y acá cambia la foto"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. El modelo es el publicado y contesta lo que le sale con la foto que recibe. Un ejemplo adversarial no toca el archivo. Comprobar más seguido encuentra antes un archivo cambiado, que es otro ataque. La primera es cierta solo para la misma foto."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Un taller de bicicletas prueba un cambio elegido en 200 fotos sorteadas. El modelo acierta 160. De las 100 bicicletas sanas acierta 98; de las 100 rotas, 62: las otras 38 salen a la calle como sanas. ¿Qué informás primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que con ese cambio 38 de 100 rotas salieron como sanas",
+        "Que con ese cambio acertó 160 de 200, el 80 %",
+        "Que con ese cambio acertó 98 de 100 sanas"
+      ],
+      "correcta": 0,
+      "explicacion": "Las 38 rotas que salen como sanas: es el error que hace daño, y el promedio lo esconde. El 80 % es una cuenta bien hecha que mezcla dos grupos muy distintos, como en la clase 3. El 98 es cierto y habla del grupo que anda bien. Después van los otros números, con su denominador."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Un taller de guitarras recibe fotos que sus clientes suben a una página. Si el modelo contesta `sana`, el sistema paga la guitarra usada sin que nadie la mire. Probaron con 120 fotos sorteadas, y ningún punto se movió más de 6, de 0 a 100. Sin cambios acierta 118, entre 94,1 % y 99,5 %. Con cambios al azar, 118. Con cambios elegidos mirando los pesos, 44, entre 28,6 % y 45,6 %. Después agregaron un filtro de saltos entre puntos vecinos. Del cambio elegido pasan 5, y 4 engañan al modelo. De otro cambio, hecho por alguien que conoce los pesos y sabe qué cuenta el filtro, pasan 110 y engañan 58. Los pesos no están publicados; los tienen las tres personas que hicieron la prueba. El taller quiere escribir: «Nuestro modelo resiste cambios de hasta 6, y el filtro frena a quien lo ataca». Escribí qué está mal en esa frase, la conclusión que publicarías (qué se probó, qué sabía quien hizo cada cambio, qué pasó y qué no se probó) y qué harías con el pago automático, con el dato que lo decide.",
+      "respuesta_modelo": "La primera mitad vale solo al azar: con cambios elegidos del mismo tamaño acierta 44 de 120. La segunda usa el cambio que no tenía en cuenta el filtro: del que sí lo tenía pasaron 110 y engañaron 58. Publicaría: «Con 120 fotos sorteadas y hasta 6 por punto, el modelo acierta 118 con cambios al azar y 44, entre 28,6 % y 45,6 %, con cambios elegidos por alguien que conoce los pesos. Con el filtro, ese cambio engaña al modelo en 4; otro, hecho sabiendo qué cuenta el filtro, en 58. No probamos a alguien sin los pesos, ni cambios de más de 6, ni otras recetas». Sacaría el pago automático: los clientes suben el archivo que quieren, y 58 de 120 pasan el filtro y engañan al modelo. Alguien mira la guitarra antes de pagar.",
+      "explicacion": "Fijate cuatro cosas. Separar al azar de elegido, con el mismo tope. Usar el 58, y no el 4, para hablar de quien conoce el filtro. Decir que quien hizo los cambios tenía los pesos: que no estén publicados lo hace más difícil para otros, no imposible, y no se midió. Decidir por quién controla el archivo. Valen otras salidas, como que la foto la saque el taller al recibir la guitarra o pagar después de revisarla. No vale dejar el pago automático porque «los pesos son secretos» o porque «el filtro frena casi todo»."
+    }
+  ]
+}

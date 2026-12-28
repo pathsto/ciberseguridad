@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En el taller de una luthier, `barniz.txt` tiene contenido de 2022, acceso de marzo de 2025, y metadatos y nacimiento de hoy a las 9:10. ¿Qué historia cierra?",
+      "tipo": "opcion",
+      "opciones": [
+        "Hoy le cambiaron el nombre, en la misma carpeta",
+        "Hoy le agregaron una línea",
+        "Hoy se trajo con `mv` desde otro disco"
+      ],
+      "correcta": 2,
+      "explicacion": "El `mv` desde otro disco: crea un archivo nuevo y le pone el contenido y el acceso del original. Con un cambio de nombre en la misma carpeta, el nacimiento sería viejo. Con una línea nueva, el contenido sería de hoy. En las dos descartadas hay una fecha concreta que no cierra."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Aplicás las reglas a una historia y deja exactamente las cuatro fechas que ves. ¿Qué anotás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que eso fue lo que pasó",
+        "Que pudo pasar eso, y qué otras historias cierran",
+        "Que eso es lo más probable"
+      ],
+      "correcta": 1,
+      "explicacion": "Que pudo pasar, con las otras. Cerrar quiere decir que nada la contradice. Para decir «lo más probable» también hace falta algo más: las fechas no dicen cuál de dos historias que cierran es más común en ese equipo."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. En un archivo quedan dos historias: anoche le cambiaron el nombre, o anoche le cambiaron los permisos. ¿Qué dato las separa mejor?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una lista de ayer a la tarde, con el nombre y los permisos de cada archivo",
+        "La hora exacta de la fecha de metadatos",
+        "La fecha de contenido, para ver si es anterior a anoche"
+      ],
+      "correcta": 0,
+      "explicacion": "La lista de ayer: si cambió el nombre, el de antes figura ahí; si cambiaron los permisos, figuran los otros. Las dos fechas dan lo mismo en las dos historias, por más detalle que tengan. Antes de buscar un dato, preguntate qué verías en cada caso."
+    }
+  ]
+}

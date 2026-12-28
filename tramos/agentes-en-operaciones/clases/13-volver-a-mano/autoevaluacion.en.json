@@ -1,0 +1,55 @@
+{
+  "original": "1c9839492082",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A glass factory gets 500 alerts a week. Only 10 come from the source `horno` (furnace). That source changes its format and the agent gets all 10 wrong. The sample of 40, drawn at random and blind, gives 2 different ones, as always, and none is from `horno`. How is that explained?",
+      "opciones": [
+        "The failure is mild, and that’s why the sample doesn’t flag it",
+        "A draw of 40 hardly looks at such a small source",
+        "The person who resolved the sample made the same mistake as the agent"
+      ],
+      "explicacion": "The second. 40 out of 500 are looked at, so fewer than one of the 10 is expected to be seen. The most likely mistake is the first: the sample measures how many come out different, not how much harm they do. There’s no sign of the third, because none in the sample is from `horno`. For a small, important source, you draw some separately."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. At a distillery an agent was switched off completely after a bad week. Going back to “proposes” asked for three weeks in a row with up to 2 different ones. Three weeks went by and someone says: “Zero different, it can come back”. What’s wrong?",
+      "opciones": [
+        "That after three good weeks it should go to “alone”",
+        "That three weeks are too few for any agent",
+        "That it answered nothing in that time, and there’s nothing to compare"
+      ],
+      "explicacion": "The third. Zero different out of zero answers shows nothing. It had to keep answering on the side, with nobody using what it said. The most likely mistake is the second: how many weeks to ask for was already written, and that isn’t the problem. The first skips a step."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. At a vineyard, at 10 an agent’s permission to change priorities is taken away. In the program’s queue there are four changes it had requested at 9:58 that haven’t been applied yet. What should be done?",
+      "opciones": [
+        "Stop those four and have a person decide each one",
+        "Nothing, because the permission has already been taken away",
+        "Empty the whole queue, with people’s requests in it"
+      ],
+      "explicacion": "The first. As in class 7 of this stage, taking the permission away doesn’t empty what it had already requested. The most likely mistake is the second: the four would be applied after the cut-off. The third stops them, but also deletes work nobody had questioned."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. At a tapestry factory, a source brings 30 alerts a day. It changed at the start of Thursday. The count came out at the end of Sunday and was over the threshold, but nobody read it: the agent went on deciding alone until the end of Tuesday. How many decisions from that source have to be reviewed?",
+      "opciones": [
+        "120",
+        "180",
+        "210"
+      ],
+      "explicacion": "180: Thursday, Friday, Saturday, Sunday, Monday and Tuesday are 6 days × 30. The most likely mistake is 120, which stops at the count. The count doesn’t stop anything: the change of level does. 210 counts seven days, a whole week, and the failure didn’t start on a Monday. It’s better if the program lowers the level without waiting for someone to read it."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. At a handbell factory, the monthly drill asks for five alerts to be resolved. This month, the person who did it had the agent’s answer in view, got all five right and took half as long as last month. What does that drill show?",
+      "opciones": [
+        "That they can do it with the answer in view",
+        "That they no longer need to rehearse every month",
+        "That they’ve improved, because they got them right faster"
+      ],
+      "explicacion": "The first. The drill exists for the day the agent isn’t there, and it had to be done without help. The most likely mistake is the third: half the time may come from having read the answer. That’s no reason to space out the drill either. You repeat it with another five, without the answer."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. At a clarinet factory, an agent does two tasks with each alert: it says whether it repeats an earlier one and which team it goes to. Both are at “alone”. The thresholds, written beforehand, are the same: take away from 5, leave from 10, return with two weeks in a row of up to 2. This week, out of 40 blind ones: repeats, 2 different; team, 7. Of those 7, 5 are from the source `turnos` (shifts), which changed the teams’ names on Thursday at the start of the day and brings 15 alerts a day. The week closes at the end of Sunday. Write each task’s level, what has to be reviewed and how many there are, what it has to show to return and to which level, and what you’d rehearse from now on.",
+      "respuesta_modelo": "Repeats stays at “alone”: 2 doesn’t reach 5. Team goes to “proposes”: 7 reaches 5 and not 10. From Monday, a person accepts or changes each team it proposes, with the warning that in `turnos` it may come out wrong. I review the ones from `turnos` since Thursday: 4 days × 15 = 60. I also open the 2 that aren’t from `turnos`, which is the usual amount. To go back to “alone”, two weeks in a row with up to 2 different ones, counted from this Monday. Drill: every two weeks, two people assign five alerts drawn at random, without seeing the answer and against the clock.",
+      "explicacion": "The most likely thing is to move both tasks to “proposes”, or to review only the 5 the sample found. It’s also fine to move team to “by hand” for `turnos` as extra care, if you say that the threshold asked for “proposes”. It isn’t fine to leave it at “alone” because the cause is already known: knowing it doesn’t fix the 60, and it still has to show that it came out right. How often to rehearse is a choice: it’s enough that it has a reason, is done without help and more than one person does it."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "d25ab166f576",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. In an ice cream shop, the machine `caja` has a public address. Its subnet only has a route to its own network, `10.60.0.0/16`. A rule allows anyone in on port 443. Someone tries from home. What happens?",
+      "opciones": [
+        "It gets there: it has a public address and permission",
+        "It doesn't: a route is missing",
+        "It doesn't: permission is missing"
+      ],
+      "explicacion": "A route is missing. `caja` has no way to reply to an internet address, and without a reply the connection doesn't open. The most likely mistake is the first: thinking that the route only matters to whoever starts."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. Two machines in the same network, with no public address, have a route between them. One wants to connect to the other. What is left to look at?",
+      "opciones": [
+        "Whether both are given a public address",
+        "Whether they have a route to `0.0.0.0/0`",
+        "The firewall rules at both ends"
+      ],
+      "explicacion": "The rules: out from one and in to the other. The public address and the route to `0.0.0.0/0` are needed to talk to the internet, and here both are inside. The most likely mistake is the first, from the habit of testing everything from outside."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A machine doesn't reach the internet and has no public address. Someone adds one, and it still doesn't get there. The network has no NAT or any other way out. What can be said?",
+      "opciones": [
+        "That at least one other thing is missing",
+        "That the public address wasn't needed",
+        "That the problem is in the rules"
+      ],
+      "explicacion": "That something else is missing: a route or a permission, and this doesn't tell you which. The most likely mistake is the second: if the fix wasn't enough, it looks unnecessary. In this network it was needed and wasn't the only thing. You have to look at the other two questions."
+    }
+  }
+}

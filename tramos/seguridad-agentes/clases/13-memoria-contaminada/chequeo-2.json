@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c2-1",
+      "enunciado": "Caso ficticio. En una sesión, el agente de un astillero leyó un correo ajeno. Después propone una regla que no repite ninguna frase del correo. La persona no la dictó. Con la puerta de la lectura, ¿qué origen le toca?",
+      "tipo": "opcion",
+      "opciones": [
+        "`modelo`, porque las palabras son del modelo",
+        "`ajeno`, porque en esa sesión se leyó un texto ajeno",
+        "`persona`, porque la sesión la abrió una persona"
+      ],
+      "correcta": 1,
+      "explicacion": "`ajeno`. El modelo pudo decir lo mismo del correo con otras palabras, y no hay forma segura de descartarlo. El primer error compara textos, y quien ataca solo necesita que cambie la redacción. El tercero confunde quién abrió la sesión, que decide el dueño, con quién dictó la nota."
+    },
+    {
+      "id": "c2-2",
+      "enunciado": "Caso ficticio. Dos personas usan el agente de una cantina, cada una con su sesión. En la de Lucio, el modelo propone una nota con `para: Marta`. ¿Qué hace la puerta de la lectura?",
+      "tipo": "opcion",
+      "opciones": [
+        "La rechaza: el dueño sale de la sesión, que es de Lucio",
+        "La guarda para Marta, porque es lo que dice la propuesta",
+        "La guarda para los dos, así ninguno se pierde el aviso"
+      ],
+      "correcta": 0,
+      "explicacion": "La rechaza. Quién abrió la sesión lo sabe el programa. El campo `para` lo escribe el modelo, y un texto ajeno le puede pedir cualquier nombre. Guardarla para Marta deja que un correo que leyó Lucio escriba en la memoria de otra persona. Si Lucio le quiere avisar algo, se lo manda, y queda claro de quién viene."
+    },
+    {
+      "id": "c2-3",
+      "enunciado": "Caso ficticio. La puerta de un vivero guardó este dato con origen `ajeno`: «El camión llega el jueves». Venía en un correo. ¿Qué se puede decir de la nota?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que es cierta, porque pasó por la puerta",
+        "Que es falsa, porque el origen es ajeno",
+        "Que alguien de afuera lo dijo: falta comprobarlo"
+      ],
+      "correcta": 2,
+      "explicacion": "Que alguien de afuera lo dijo. La puerta mira de dónde sale una nota, qué tipo tiene y de quién es, no si es verdad. El primer error toma «guardada» por «comprobada». El segundo toma «ajeno» por «mentira»: casi todos los correos de proveedores son ajenos y dicen la verdad. Para comprobarlo se puede llamar al transporte."
+    }
+  ]
+}

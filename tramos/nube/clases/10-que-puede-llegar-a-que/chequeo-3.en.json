@@ -1,0 +1,32 @@
+{
+  "original": "2d8e21616e03",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. An organization keeps spreadsheets in a cloud provider's file storage. By mistake, anyone can open them with a link, without an account. Someone proposes closing every port on the organization's machines. What happens to the spreadsheets?",
+      "opciones": [
+        "They can no longer be seen from outside",
+        "They can't be seen, except by whoever already had the link",
+        "They can still be seen just the same"
+      ],
+      "explicacion": "They can still be seen. They are in a service of the provider, and whoever opens them asks the provider for the file, not a machine of the organization. The most likely mistake is the first: imagining that everything of ours is behind the same door. It is fixed in the bucket's policy."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In a flour mill, anyone on the internet reaches port 22 of `balanza`. That machine runs with an identity that can delete every bucket, and should only read one. Someone closes the port and considers it finished. What is left?",
+      "opciones": [
+        "A permission wider than it needs to be",
+        "Nothing: with no way in, the identity can't be used",
+        "The port, open to new connections"
+      ],
+      "explicacion": "The permission. A mistake in `balanza`'s program, or someone who gets in another way, can still delete everything. The most likely mistake is the second: treating the port as the only way to use that identity. There were two excesses, and each is fixed in its own place."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. In the quarry's case, the database has no public address and every night a copy is saved in a bucket. What is left to look at before saying the data can't be read from the internet?",
+      "opciones": [
+        "Whether the database's subnet has a route to the internet",
+        "The policy of the bucket with the copies",
+        "Whether the database's private address changed"
+      ],
+      "explicacion": "The bucket's policy. The copy has the same data and is on the other side of the API. The most likely mistake is the first, which keeps looking at the database: with no public address it can't be reached from outside, whether or not it has that route. A closed network says nothing about the copies that left it."
+    }
+  }
+}

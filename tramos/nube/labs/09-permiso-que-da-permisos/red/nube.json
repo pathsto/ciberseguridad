@@ -1,0 +1,199 @@
+{
+  "datos": {
+    "Action": "s3:GetObject",
+    "Resource": "arn:aws:s3:::red-calafate-planillas/prestamos/2027-04.csv"
+  },
+  "identidades": {
+    "user/celia": {
+      "permisos": [
+        {
+          "Sid": "Planillas",
+          "Effect": "Allow",
+          "Action": [
+            "s3:GetObject",
+            "s3:PutObject"
+          ],
+          "Resource": "arn:aws:s3:::red-calafate-planillas/*"
+        },
+        {
+          "Sid": "PasarRoles",
+          "Effect": "Allow",
+          "Action": "iam:PassRole",
+          "Resource": "*"
+        }
+      ]
+    },
+    "user/nahuel": {
+      "permisos": [
+        {
+          "Sid": "Administra",
+          "Effect": "Allow",
+          "Action": "*",
+          "Resource": "*"
+        }
+      ]
+    },
+    "user/marga": {
+      "permisos": [
+        {
+          "Sid": "RenovarClaves",
+          "Effect": "Allow",
+          "Action": [
+            "iam:CreateAccessKey",
+            "iam:DeleteAccessKey"
+          ],
+          "Resource": "arn:aws:iam::111122223333:user/*"
+        }
+      ]
+    },
+    "user/teo": {
+      "permisos": [
+        {
+          "Sid": "VerMaquinas",
+          "Effect": "Allow",
+          "Action": "ec2:DescribeInstances",
+          "Resource": "*"
+        }
+      ]
+    },
+    "user/carteleria": {
+      "permisos": [
+        {
+          "Sid": "LeerCartelera",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::red-calafate-catalogo/cartelera/*"
+        }
+      ]
+    },
+    "role/publicar-sitio": {
+      "confianza": [
+        {
+          "Sid": "CorreEnContenedor",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ecs-tasks.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "GuardarSitio",
+          "Effect": "Allow",
+          "Action": "s3:PutObject",
+          "Resource": "arn:aws:s3:::red-calafate-sitio/*"
+        },
+        {
+          "Sid": "CrearMaquina",
+          "Effect": "Allow",
+          "Action": "ec2:RunInstances",
+          "Resource": "*"
+        },
+        {
+          "Sid": "PonerRol",
+          "Effect": "Allow",
+          "Action": "iam:PassRole",
+          "Resource": "*"
+        }
+      ]
+    },
+    "role/catalogo-web": {
+      "confianza": [
+        {
+          "Sid": "CorreEnMaquina",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ec2.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "LeerCatalogo",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::red-calafate-catalogo/*"
+        }
+      ]
+    },
+    "role/copias": {
+      "confianza": [
+        {
+          "Sid": "CorreEnMaquina",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ec2.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "LeerParaCopiar",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": [
+            "arn:aws:s3:::red-calafate-planillas/*",
+            "arn:aws:s3:::red-calafate-catalogo/*"
+          ]
+        },
+        {
+          "Sid": "GuardarCopias",
+          "Effect": "Allow",
+          "Action": "s3:PutObject",
+          "Resource": "arn:aws:s3:::red-calafate-copias/*"
+        }
+      ]
+    },
+    "role/asistente-consultas": {
+      "confianza": [
+        {
+          "Sid": "CorreEnContenedor",
+          "Effect": "Allow",
+          "Principal": {
+            "Service": "ecs-tasks.amazonaws.com"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "LeerPublicado",
+          "Effect": "Allow",
+          "Action": "s3:GetObject",
+          "Resource": "arn:aws:s3:::red-calafate-catalogo/*",
+          "Condition": {
+            "StringEquals": {
+              "s3:ExistingObjectTag/estado": "publicado"
+            }
+          }
+        }
+      ]
+    },
+    "role/mantenimiento": {
+      "confianza": [
+        {
+          "Sid": "TeoLoToma",
+          "Effect": "Allow",
+          "Principal": {
+            "AWS": "arn:aws:iam::111122223333:user/teo"
+          },
+          "Action": "sts:AssumeRole"
+        }
+      ],
+      "permisos": [
+        {
+          "Sid": "AjustarPermisos",
+          "Effect": "Allow",
+          "Action": [
+            "iam:GetRolePolicy",
+            "iam:PutRolePolicy"
+          ],
+          "Resource": "arn:aws:iam::111122223333:role/*"
+        }
+      ]
+    }
+  }
+}

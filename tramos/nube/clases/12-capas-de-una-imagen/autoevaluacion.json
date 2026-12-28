@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. Un vivero de peces arma su imagen con `COPY . /app/`, que copia la carpeta entera. En la carpeta hay un archivo `.env` con la clave de los sensores, que el programa no usa al armar ni al correr en ese contenedor. ¿Qué cambio evita que la clave entre en la imagen?",
+      "tipo": "opcion",
+      "opciones": [
+        "Un paso `RUN rm /app/.env` después de `COPY`",
+        "Copiar solo los archivos que el programa necesita",
+        "Un paso `RUN chmod 600 /app/.env` después de `COPY`"
+      ],
+      "correcta": 1,
+      "explicacion": "Copiar solo lo necesario. Lo que nunca entra no hay que sacarlo. También sirve un archivo `.dockerignore`, que dice qué se deja afuera al armar. El error más probable es el primero: `COPY` ya cerró una capa con el archivo. Cambiar los permisos vale para quien usa el contenedor, y no para quien abre el tar."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. Un hotel fijó su imagen de base por digest: `FROM base@sha256:…`. Ese proveedor corrige una falla grave y publica el arreglo con la misma etiqueta de antes. El hotel vuelve a armar su imagen sin tocar el Dockerfile. ¿Qué base usa?",
+      "tipo": "opcion",
+      "opciones": [
+        "La de antes, con la falla",
+        "La corregida, porque la etiqueta es la misma",
+        "Ninguna: el digest viejo deja de valer"
+      ],
+      "correcta": 0,
+      "explicacion": "La de antes. El digest nombra ese contenido, y el arreglo es otro contenido con otro digest. El error más probable es el segundo, que mira la etiqueta cuando el Dockerfile ya no la usa. Fijar un digest evita sorpresas, y obliga a enterarse de los arreglos y cambiarlo a mano."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Para saber si una imagen trae una clave, una escuela de manejo lanza un contenedor, busca el texto de la clave en todos sus archivos y no lo encuentra. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la clave no está en la imagen",
+        "Que la clave se borró en alguna capa",
+        "Que no está en los archivos que se ven al final"
+      ],
+      "correcta": 2,
+      "explicacion": "Lo tercero. El contenedor muestra el resultado de aplicar las capas. Puede haber quedado en una de abajo, o en la configuración. El error más probable es el primero. El segundo también se adelanta: quizás nunca estuvo. Para decir más hay que buscar en cada capa y en la configuración."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. Dos imágenes, `caja:8` y `stock:2`, tienen el mismo digest en su capa 1 y distinto en las demás. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las armó la misma persona",
+        "Que su capa 1 tiene el mismo contenido",
+        "Que al final se ven los mismos archivos de esa capa"
+      ],
+      "correcta": 1,
+      "explicacion": "Que esa capa es la misma. Es lo común cuando dos imágenes parten de la misma base. El error más probable es el tercero: las capas de arriba pueden tapar o reemplazar cosas distintas en cada una. Y el digest nombra un contenido, no a quien lo usó."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. Una clave estuvo diez días en una imagen publicada por una fábrica de juguetes. El registro del servicio, completo en esos días, anota cada uso de la clave: solo figuran los del programa de siempre, desde su dirección de siempre. Preguntan si alguien la copió. ¿Qué se contesta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que no se sabe: el registro muestra usos, no copias",
+        "Que nadie la copió: habría usos desde otra dirección",
+        "Que alguien la copió: estuvo publicada diez días"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no se sabe. El registro sostiene «no figuran usos raros en esos días». Abrir un tar bajado no deja nada en el registro del servicio. El error más probable es el segundo: quien la copió puede no haberla usado todavía. El tercero da por hecho lo que solo pudo pasar. Por eso se retira igual. Es de una clase anterior: el silencio del registro contesta solo por lo que el registro anota."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Un taller de globos aerostáticos publicó hace un mes la imagen `vuelos:4`, y la usan tres clubes. Capa 1: `etc/version-base`, `app/pilotos/ejemplo.txt`. Capa 2: `app/vuelos.py`, `app/clima.conf` (con la clave del servicio del clima escrita), `app/pilotos/lista.txt` (nombres y teléfonos). Capa 3: `app/pronostico.json`, `app/clima.conf` (vacío), `app/pilotos/.wh..wh..opq`. Capa 4: `app/vuelos.py`, `app/pilotos/leeme.txt`. En la configuración, la historia dice `ARG CLAVE_MAPAS=` con la clave de los mapas escrita, y una variable `CLIMA_EN=/run/secrets/clima`. (a) ¿Qué archivos se ven al final, y de qué capa sale cada uno? (b) ¿Qué claves o datos de personas puede leer quien tenga la imagen, y dónde? (c) Alguien propone una capa 5 que borre `app/clima.conf`. ¿Qué cambia? (d) ¿Qué cambiarías en la manera de armarla? (e) La clave del clima se puede cortar sin frenar nada; la de los mapas la usan los clubes para volar hoy. ¿Qué hacés con cada una? (f) Otra persona vuelve a calcular los digests y dan todos bien. ¿Qué agrega eso?",
+      "respuesta_modelo": "(a) Cinco: `etc/version-base`, de la 1; `app/pronostico.json` y `app/clima.conf`, vacío, de la 3; `app/vuelos.py` y `app/pilotos/leeme.txt`, de la 4. De `pilotos/` no se ve nada de las capas 1 y 2. (b) La clave del clima, en la capa 2; los nombres y teléfonos de `lista.txt`, también en la 2; y la clave de los mapas, en la historia de la configuración. `CLIMA_EN` no es una clave: dice en qué archivo buscarla. (c) Nada de lo que importa: suma una marca y deja de verse un archivo que ya estaba vacío. La capa 2 sigue igual. (d) No copiar `clima.conf` con la clave ni `lista.txt`, y montar la clave de los mapas solo en el paso que la usa, en lugar de `ARG`. Después, buscar las dos claves y los datos en las capas y en la configuración. (e) La del clima se retira ya, y se crea otra. La de los mapas también hay que retirarla: primero se crea la nueva, se la pasa a los clubes y se retira la vieja apenas la cambiaron, el mismo día si se puede. En los dos casos se avisa a los clubes, que tienen la imagen, y se mira el registro de uso desde que se publicó. (f) Que las capas y la configuración son las que nombra ese manifiesto. No dice que la imagen esté bien, ni que sea la que publicó el taller, salvo que se compare con el digest publicado.",
+      "explicacion": "Lo que más se falla es (b): quedarse con la clave que se reemplazó y olvidar la de la historia, o los datos de los pilotos, que no son una clave y tampoco tenían que salir. En (a), el tropiezo es `leeme.txt`: llega después de la marca opaca, así que se ve. En (e), hay dos errores opuestos: cortar la de los mapas sin avisar, con gente que vuela hoy, o dejarla sirviendo porque cortarla molesta. Vale otro orden si dice cuándo deja de servir la vieja. Que los datos de los pilotos no se puedan «retirar» como una clave es parte de la respuesta: se avisa a esas personas y se deja de publicar."
+    }
+  ]
+}

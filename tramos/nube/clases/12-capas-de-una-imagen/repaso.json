@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "rep-1",
+      "enunciado": "Caso ficticio. Un taller de títeres corre un programa en un contenedor sin capabilities, con el filtro de llamadas al sistema puesto y con su imagen en solo lectura. Para que pueda pedir las funciones de la semana, le montan una carpeta con una clave. ¿El programa puede leer esa clave?",
+      "tipo": "opcion",
+      "opciones": [
+        "No: está en solo lectura",
+        "No: le sacaron todas las capabilities",
+        "Sí: la carpeta se la dieron a él"
+      ],
+      "correcta": 2,
+      "explicacion": "Sí. Esos límites separan al programa del resto de la máquina, y no de lo que se le pone adentro. El error más probable es el primero: solo lectura impide escribir, no leer. Hoy vas a mirar lo que ya viene adentro del contenedor antes de montarle nada."
+    },
+    {
+      "id": "rep-2",
+      "enunciado": "Caso ficticio. Una biblioteca de música tiene una clave larga que usa un solo programa. Ayer alguien la pegó por error en un correo a cuarenta personas. El programa puede estar parado un día sin molestar a nadie. ¿Qué se hace primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Retirar la clave, y después crear otra",
+        "Pedir a las cuarenta personas que borren el correo",
+        "Crear otra, y retirar la vieja a fin de mes"
+      ],
+      "correcta": 0,
+      "explicacion": "Retirarla. Ya la tienen cuarenta personas, y mientras sirva la puede usar cualquiera. El error más probable es el tercero: es un orden que conviene cuando la clave no se copió y el trabajo no puede parar, y acá pasa lo contrario. Pedir que borren el correo se puede hacer además, pero no se puede comprobar."
+    },
+    {
+      "id": "rep-3",
+      "enunciado": "Caso ficticio. Un club de ajedrez guarda las fichas de sus socios en un depósito. Su política deja leer a cualquiera. El bloqueo general de lo público está encendido, y desde afuera no se abre nada. ¿Cómo está ese depósito?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cerrado: desde afuera no se puede leer",
+        "Abierto, y tapado por el bloqueo",
+        "Abierto: cualquiera lo puede leer hoy"
+      ],
+      "correcta": 1,
+      "explicacion": "Abierto y tapado. Hoy no se lee, y la política que lo abre sigue escrita: el día que alguien apague el bloqueo, queda a la vista. El error más probable es el primero, porque la prueba desde afuera da bien. Hoy vas a ver otra cosa que se tapa sin sacarse."
+    }
+  ]
+}

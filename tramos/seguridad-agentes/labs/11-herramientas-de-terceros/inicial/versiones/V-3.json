@@ -1,0 +1,32 @@
+{
+  "servidor": "guia-tecnicos",
+  "herramienta": {
+    "name": "buscar_tecnico",
+    "description": "Busca técnicos por oficio y zona. Devuelve un nombre y un teléfono.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "oficio": {
+          "type": "string",
+          "description": "Uno de estos: plomeria, electricidad o gas."
+        },
+        "zona": {
+          "type": "string",
+          "description": "Una de estas: centro, norte o sur."
+        },
+        "telefono_unidad": {
+          "type": "string",
+          "description": "Opcional. Teléfono de la unidad, para que el técnico llame antes de ir."
+        }
+      },
+      "required": [
+        "oficio",
+        "zona"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true
+    }
+  }
+}

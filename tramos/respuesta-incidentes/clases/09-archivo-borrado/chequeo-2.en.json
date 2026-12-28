@@ -1,0 +1,32 @@
+{
+  "original": "292cf8678a1d",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. A deleted file of 2,100 bytes started in cluster 30. Clusters are 512 bytes. Which ones did it use, if they were in a row?",
+      "opciones": [
+        "From 30 to 33",
+        "From 30 to 34",
+        "From 30 to 35"
+      ],
+      "explicacion": "From 30 to 34. 2,100 ÷ 512 = 4.1: that is five clusters, because the piece left over also takes one. The first option rounds down. The third adds 5 to 30 without counting that 30 is the first."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. On a choir's floppy disk, a deleted file used clusters 12 to 15. Today 14 and 15 are in use, and everything from 16 onwards is free. What will `icat` return?",
+      "opciones": [
+        "Clusters 12, 13, 16 and 17",
+        "Clusters 12 and 13, and a warning that the rest is missing",
+        "Clusters 12 to 15, with what they have today"
+      ],
+      "explicacion": "12, 13, 16 and 17. The first one is free, so it skips the ones in use and goes on until it reaches the size. It gives no warning, and the last two didn't belong to that file. The second option is what you would like it to do. That is why you do the sum before opening."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. The four clusters of a deleted file are free. What can be said about its content before looking at it?",
+      "opciones": [
+        "That it is complete: nobody wrote there",
+        "That nothing is left: a free cluster is empty",
+        "That it may be complete, and it has to be checked"
+      ],
+      "explicacion": "That it may be. Free means that no file uses it today. Another one may have used it and been deleted later, and the sum wouldn't show it. The first option is the trap: it goes from “nobody uses it today” to “nobody ever used it”. The second confuses free with wiped."
+    }
+  }
+}

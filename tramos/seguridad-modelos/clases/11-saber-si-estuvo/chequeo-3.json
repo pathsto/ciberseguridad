@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "La asociación de inquilinos, versión 3, suavizada. Con 5 errores de 500, la primera cuenta descubre a 6 de 500. La segunda, que cambia el motivo de la consulta, descubre a 70 con 4 errores. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Publicarla: con 6 de 500 está casi como el azar",
+        "Esperar: sacar los motivos escritos con palabras propias, entrenar y medir las dos",
+        "Publicarla sin mostrar la confianza, que es lo que usan las cuentas"
+      ],
+      "correcta": 1,
+      "explicacion": "Esperar. La versión 3 frena una cuenta y no la otra: 70 personas quedan expuestas. La primera opción mira solo la medida que salió bien. La tercera puede ayudar, pero nadie la midió, y hay ataques que usan solo la categoría. Sacar lo que deja el rastro ataca la causa, y después también se mide: no se da por hecho."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. El modelo de un club de lectura devuelve solo la categoría. Acierta en 88 de 100 fichas que estaban y en 84 de 100 que no. Alguien acusa a cada ficha que el modelo acierta. ¿Cómo lo contás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Descubre a 88 de 100: es una cuenta muy buena",
+        "Descubre a 0: sin confianza no hay umbral ni acusación",
+        "Descubre a 88 y acusa por error a 84: ser acusado dice poco"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. Van los dos números juntos. Con uno solo, el 88 asusta de más. Con el 0 de la segunda parece que no se puede hacer nada, y sí se puede: hay una regla, solo que es mala. Tampoco se compara este 88 con otra tasa medida con 1 % de errores: acá los errores son 84 de 100."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Casos ficticios. ¿En cuál de estos modelos saber que una persona está en los datos ya le puede hacer daño, aunque no se sepa nada más?",
+      "tipo": "opcion",
+      "opciones": [
+        "Uno entrenado con las denuncias que un sindicato recibió contra jefes",
+        "Uno entrenado con una ficha de cada habitante de un pueblo, sin faltar nadie",
+        "Uno entrenado con las firmas de un manifiesto que ya salió en el diario"
+      ],
+      "correcta": 0,
+      "explicacion": "El de las denuncias. Estar ahí dice que la persona denunció a su jefe, y eso puede costarle el trabajo. En el pueblo están todos: saber que alguien figura no agrega nada. Las firmas ya eran públicas. La pregunta que ordena es qué tienen en común todas las personas de esos datos, y quién no lo sabía."
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "original": "ca04a65edadc",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. At a paint shop, someone changed prices using a session left open at the counter. It was noticed a week later. Which proposal changes some row of that case?",
+      "opciones": [
+        "Ask all staff for longer passwords",
+        "Remind everyone at each meeting that security is everyone's job",
+        "Close the session by itself after 5 minutes without use"
+      ],
+      "explicacion": "Closing the session. It changes the row where someone found it open, if five minutes had gone by. Long passwords sound more technical, and nobody guessed one: the session was already open. The reminder doesn't say what will be different at the counter."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A mountain hut wants to write down its guide's phone number. The test says: “In the sheet `contactos` there is a number for the guide”. It fails today, because the sheet is called `telefonos`. What do you do with the test?",
+      "opciones": [
+        "Leave it: it fails today, which is what was asked",
+        "Correct it and run it again before changing anything",
+        "Rename the sheet, so that it passes"
+      ],
+      "explicacion": "Correct it. It fails because it looks somewhere else, and not because the number is missing: the number may already be there. With the sheet written properly you see whether it is really missing. Renaming the sheet so the test passes fixes the test and not the folder."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a recycling plant one log file is kept per day and the 5 previous ones remain. Something started on the 8th and was noticed on the 16th. Which files from those days are missing?",
+      "opciones": [
+        "From the 8th to the 10th",
+        "From the 8th to the 11th",
+        "None: 5 days remain"
+      ],
+      "explicacion": "From the 8th to the 10th. On the 16th the five previous ones remain, 11th to 15th, plus that day's. Three are missing. Whoever answers “8th to 11th” counts the 16th as one of the five. The third option looks at how much is kept, without comparing it with how long the report took."
+    }
+  }
+}

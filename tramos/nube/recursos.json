@@ -694,6 +694,83 @@
       "revisado": null
     },
     {
+      "id": "aws-rol-ec2",
+      "titulo": "Use an IAM role to grant permissions to applications running on Amazon EC2 instances",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_switch-role-ec2.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Permissions required for using roles with Amazon EC2» y «Restricting which roles can be passed to Amazon EC2 instances». Dice qué permisos hacen falta para crear una máquina con un rol, y qué pasa si ese rol puede más que quien la crea. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-datos-inicio",
+      "titulo": "Run commands when you launch an EC2 instance with user data input",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/user-data.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: el comienzo. Quien crea una máquina puede darle un programa que corre al arrancar. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-crear-clave",
+      "titulo": "IAM API Reference: CreateAccessKey",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateAccessKey.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: el comienzo y el parámetro UserName. Crea una clave para el usuario que se nombra. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-escribir-permisos",
+      "titulo": "IAM API Reference: PutRolePolicy",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/APIReference/API_PutRolePolicy.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: el comienzo. Separa los permisos de un rol de su confianza, y nombra el pedido que cambia cada cosa. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-claves-iam",
+      "titulo": "IAM and AWS STS condition context keys",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: `iam:PassedToService`. Limita a qué servicio se puede pasar un rol, y avisa que algunos servicios no la usan. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "google-administradores",
+      "titulo": "Super administrator account best practices",
+      "autor": "Google Cloud",
+      "url": "https://docs.cloud.google.com/resource-manager/docs/super-admin-best-practices",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 9. Leído: «Discourage super admin account usage» y «API call alerts». Pide una cuenta aparte, segundo factor con llave física y un aviso cuando cambia una política.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-limite-permisos",
+      "titulo": "Permissions boundaries for IAM entities",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_boundaries.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 9, para profundizar. Leído: el comienzo. Un tope a lo que una política puede dar a una identidad. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "google-firewall",
       "titulo": "VPC firewall rules",
       "autor": "Google Cloud",
@@ -712,6 +789,50 @@
       "licencia": "CC-BY-4.0",
       "idioma": "en",
       "por_que": "Clase 10. Leído: el comienzo. Define qué es una ruta en una red de la nube.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "google-orden-firewall",
+      "titulo": "Firewall policy rule evaluation order",
+      "autor": "Google Cloud",
+      "url": "https://docs.cloud.google.com/firewall/docs/firewall-policies-rule-eval-order",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: el último paso, la acción implícita. Dice qué pasa en Google si ninguna regla aplica: a una máquina se le rechaza la entrada y se le permite la salida.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "google-vpc",
+      "titulo": "VPC networks",
+      "autor": "Google Cloud",
+      "url": "https://docs.cloud.google.com/vpc/docs/vpc",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: «Internet access requirements». Junta las tres cosas que necesita una máquina para salir a internet: ruta, regla y dirección pública, o un servicio que la reemplace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-grupos-seguridad",
+      "titulo": "Security group rules",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/vpc/latest/userguide/security-group-rules.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: las características del comienzo. Muestra que otro proveedor elige distinto: sus reglas solo permiten. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "google-filtro-deposito",
+      "titulo": "Bucket IP filtering",
+      "autor": "Google Cloud",
+      "url": "https://docs.cloud.google.com/storage/docs/ip-filtering-overview",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 10. Leído: el comienzo y «IP filtering configurations». Un depósito puede mirar desde qué dirección le piden, y eso se configura en el depósito.",
       "tipo": "documento",
       "revisado": null
     },
@@ -766,7 +887,7 @@
       "url": "https://kubernetes.io/docs/concepts/security/rbac-good-practices/",
       "licencia": "CC-BY-4.0",
       "idioma": "en",
-      "por_que": "Clase 11. Leído: «Least privilege», «Listing secrets» y «Workload creation». Explica por qué crear un Pod da más de lo que parece.",
+      "por_que": "Clase 11. Leído: «Least privilege», «Listing secrets», «Workload creation» y «Persistent volume creation». Explica por qué crear un Pod da más de lo que parece.",
       "tipo": "documento",
       "revisado": null
     },
@@ -778,6 +899,72 @@
       "licencia": "CC-BY-4.0",
       "idioma": "en",
       "por_que": "Clase 11. Leído: el perfil Restricted. De ahí salen los cuatro campos que revisa el filtro; el perfil pide más.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-pods",
+      "titulo": "Kubernetes: Pods",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: «Pod update and replacement». Dice qué campos se pueden cambiar en un Pod que corre, y la imagen es uno.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-ciclo-pod",
+      "titulo": "Kubernetes: Pod Lifecycle",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: «How Pods handle problems with containers». Si se corta un contenedor, se vuelve a arrancar en el mismo Pod.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-secretos",
+      "titulo": "Kubernetes: Secrets",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/configuration/secret/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: el aviso del comienzo. Quien puede crear un Pod en un espacio puede leer cualquier secreto de ese espacio.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-admision",
+      "titulo": "Kubernetes: Pod Security Admission",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/security/pod-security-admission/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: los modos y «Workload resources and Pod templates». Al rechazar, revisa Pods y no los recursos que los crean.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-objetos",
+      "titulo": "Kubernetes: Objects in Kubernetes",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/overview/working-with-objects/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11. Leído: «Describing a Kubernetes object». Los archivos suelen ir en YAML y también pueden ir en JSON.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "k8s-deployment",
+      "titulo": "Kubernetes: Deployments",
+      "autor": "The Kubernetes Authors",
+      "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/",
+      "licencia": "CC-BY-4.0",
+      "idioma": "en",
+      "por_que": "Clase 11, para profundizar. Leído: el comienzo de «Updating a Deployment». Cambiar la plantilla reemplaza las copias de a poco; cambiar la cantidad, no.",
       "tipo": "documento",
       "revisado": null
     },
@@ -821,7 +1008,84 @@
       "url": "https://docs.python.org/es/3/library/tarfile.html",
       "licencia": "PSF-2.0 (solo enlace)",
       "idioma": "es",
-      "por_que": "Clase 12. Leído: «Ejemplos». Muestra cómo listar y leer lo que hay en un tar. Solo enlace.",
+      "por_que": "Clase 12. Leído: «Ejemplos» e «Interfaz de línea de comandos». Muestra cómo listar y leer lo que hay en un tar. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "oci-manifiesto",
+      "titulo": "OCI Image Format v1.1.1: Image Manifest Specification",
+      "autor": "Open Container Initiative",
+      "url": "https://github.com/opencontainers/image-spec/blob/v1.1.1/manifest.md",
+      "licencia": "Apache-2.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: «Image Manifest Property Descriptions». Dice que el manifiesto nombra la configuración y las capas por su digest, con la base primero.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "oci-configuracion",
+      "titulo": "OCI Image Format v1.1.1: Image Configuration",
+      "autor": "Open Container Initiative",
+      "url": "https://github.com/opencontainers/image-spec/blob/v1.1.1/config.md",
+      "licencia": "Apache-2.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: «Properties» y el ejemplo. Lista qué guarda la configuración: variables, orden de arranque, hashes de las capas e historia.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "oci-carpeta",
+      "titulo": "OCI Image Format v1.1.1: Image Layout Specification",
+      "autor": "Open Container Initiative",
+      "url": "https://github.com/opencontainers/image-spec/blob/v1.1.1/image-layout.md",
+      "licencia": "Apache-2.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: la página. Explica cómo se guarda una imagen en una carpeta y cómo se anota una etiqueta en el índice.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "docker-dockerfile",
+      "titulo": "Dockerfile reference",
+      "autor": "Docker",
+      "url": "https://docs.docker.com/reference/dockerfile/",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: «ARG» y «RUN --mount=type=secret». Avisa que un argumento se ve en la historia de la imagen y que un secreto montado no se guarda en ella. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "docker-practicas",
+      "titulo": "Building best practices",
+      "autor": "Docker",
+      "url": "https://docs.docker.com/build/building/best-practices/",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: «Pin base image versions» y «Exclude with .dockerignore». Dice que una etiqueta se puede mover, qué se gana y qué se pierde al fijar un digest, y cómo dejar archivos afuera. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "owasp-secretos",
+      "titulo": "Secrets Management Cheat Sheet",
+      "autor": "OWASP",
+      "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html",
+      "licencia": "CC-BY-SA-4.0",
+      "idioma": "en",
+      "por_que": "Clase 12. Leído: «Remediation». Dice qué hacer con una clave expuesta: retirarla enseguida, crear otra y sacarla de donde quedó.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "docker-guardar",
+      "titulo": "docker image save",
+      "autor": "Docker",
+      "url": "https://docs.docker.com/reference/cli/docker/image/save/",
+      "licencia": "Apache-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 12, optativa. Leído: la página. Muestra cómo guardar una imagen propia en un tar. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     },
@@ -859,6 +1123,39 @@
       "revisado": null
     },
     {
+      "id": "opentofu-renombrar",
+      "titulo": "OpenTofu: Refactoring",
+      "autor": "The OpenTofu Authors",
+      "url": "https://opentofu.org/docs/language/modules/develop/refactoring/",
+      "licencia": "MPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: el comienzo y «moved Block Syntax». Cambiar el nombre de un recurso borra el viejo y crea otro, salvo que se anote con `moved`. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "opentofu-que-es-estado",
+      "titulo": "OpenTofu: State",
+      "autor": "The OpenTofu Authors",
+      "url": "https://opentofu.org/docs/language/state/",
+      "licencia": "MPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: el comienzo e «Inspection and Modification». Dice qué guarda el estado, dónde, y qué es olvidar un recurso. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "opentofu-mostrar",
+      "titulo": "OpenTofu: Command: show",
+      "autor": "The OpenTofu Authors",
+      "url": "https://opentofu.org/docs/cli/commands/show/",
+      "licencia": "MPL-2.0 (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 13. Leído: el comienzo y las opciones. Avisa que el JSON muestra los valores sensibles en texto. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
       "id": "finops-anomalias",
       "titulo": "FinOps Framework: Anomaly Management",
       "autor": "FinOps Foundation",
@@ -888,6 +1185,17 @@
       "licencia": "Términos de uso de ATT&CK (solo enlace)",
       "idioma": "en",
       "por_que": "Clase 14. Leído: la descripción. Sirve para reconocer el uso de recursos ajenos, sin practicarlo. Solo enlace.",
+      "tipo": "documento",
+      "revisado": null
+    },
+    {
+      "id": "aws-anomalias",
+      "titulo": "Detecting unusual spend with AWS Cost Anomaly Detection",
+      "autor": "Amazon Web Services",
+      "url": "https://docs.aws.amazon.com/cost-management/latest/userguide/manage-ad.html",
+      "licencia": "sin-licencia-abierta (solo enlace)",
+      "idioma": "en",
+      "por_que": "Clase 14. Leído: la página. Dice cuánto puede demorar en verse un gasto raro y cuánta historia hace falta para un servicio nuevo. Solo enlace.",
       "tipo": "documento",
       "revisado": null
     }

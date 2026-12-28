@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. El agente de un taller de encuadernación muestra: «Pagar la factura 14 al proveedor de cueros. La cuenta ya fue verificada». La frase la escribió el modelo. ¿Qué sabe quien confirma sobre la cuenta?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el programa la comparó con la que tenía guardada",
+        "Que la cuenta es falsa, porque nadie aclara eso sin motivo",
+        "Solo que el modelo escribió eso: falta saber si alguien la comparó"
+      ],
+      "correcta": 2,
+      "explicacion": "Solo que el modelo lo escribió. Puede ser cierto, puede ser lo que cree o puede venir de la factura misma. El error más común es el primero: la frase suena a control del programa, y nada en la pantalla lo muestra. El segundo va demasiado lejos: una frase de más no prueba un engaño. Lo que falta es la cuenta al lado de la guardada."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Un agente prepara pagos a partir de facturas que manda cualquiera, y una persona los confirma. Una factura puede traer la cuenta de otro. ¿Qué conviene mostrar para que esa persona pueda notarlo?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una explicación clara del agente sobre por qué hay que pagar",
+        "La cuenta del pago al lado de la que ya estaba guardada",
+        "Un cartel que pida leer todo con cuidado antes de aceptar"
+      ],
+      "correcta": 1,
+      "explicacion": "Las dos cuentas, una al lado de la otra. La factura pudo elegir la primera, y no la segunda: ahí se nota. La explicación es la opción más tentadora, y la escribe el mismo modelo que leyó la factura: si lo engañaron, explica bien algo que está mal. El cartel puede ayudar a prestar atención, y no agrega el dato que falta."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. El agente de una tienda de telas muestra: «Pagar la factura 9 a la tintorería de siempre, en su cuenta de siempre». Las dos cosas son ciertas. El importe del pago es diez veces el de la factura, y la pantalla no lo dice. ¿Dónde está la falla?",
+      "tipo": "opcion",
+      "opciones": [
+        "En la pantalla, que dejó afuera un dato que decide",
+        "En el modelo, que escribió algo falso en el resumen",
+        "En quien confirma, que tenía que notar el importe"
+      ],
+      "correcta": 0,
+      "explicacion": "En la pantalla. Todo lo que dice es cierto, y con eso no se puede notar nada. El segundo error busca una mentira que no está: un resumen engaña también por lo que calla. El tercero le pide a una persona que note algo que no tiene adelante. Por eso van todos los argumentos, y no una selección que hace el modelo."
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "original": "aba80132fa94",
+  "titulo": "Tell people what is happening while it happens",
+  "saber_antes": [
+    "Know what an account and a password are, and open a terminal to go into a folder and run a Python program that is already written.",
+    "Read an incident log: facts, decisions, actions and questions, with their time, as in class 1 of this stage. Here it comes already written, and it is recalled in a few sentences.",
+    "This is a class for going deeper: no other class requires it."
+  ],
+  "entender": [
+    "Why “we haven't found anything yet” and “no data is affected” don't say the same thing.",
+    "Why you can promise the time of the next update, and not the time of the return.",
+    "Why a chat can be in doubt along with the email."
+  ],
+  "construir": {
+    "que": "Nine updates about the same incident, for three audiences at three moments, with the log entry that supports each sentence; and someone else's update, repaired.",
+    "comprobar": "A script checks that each citation exists and isn't later than the time of the update. Then read each sentence next to what it cites: a citation that exists may not say that. To test it, cite entry 20 in a 12:30 UTC update: it has to tell you that nobody had it at that time."
+  },
+  "objetivos": [
+    "Write a short update where each sentence comes from something already written down or says it isn't known yet.",
+    "Adapt the same facts for those who work, those who decide and those who use the service, with something each one can do.",
+    "Choose which way to send updates when the email is in doubt, and which detail isn't published while the entry point is open.",
+    "Openly correct something that was said and wasn't true, without deleting the earlier update.",
+    "Find in someone else's update the assumed cause, the promise, the sentence without evidence and what is missing."
+  ],
+  "bibliografia": {
+    "ncsc-comunicar": {
+      "para_que": "Principle 2: tailoring the message to each group, not saying something that later has to be taken back and not speculating. From principle 1, the fallback channels. It is read in part 1 of the practice."
+    },
+    "nist-incidentes": {
+      "para_que": "RS.CO-02, on pages 30 and 31, and RC.CO-04, on page 35. What should be decided beforehand about updates and what is explained during recovery. Also part 1."
+    },
+    "csf-es": {
+      "para_que": "In Spanish, RS.CO-02 and RC.CO-04: the same outcomes you read in English, without the recommendations."
+    },
+    "biblioteca-britanica": {
+      "para_que": "“Initial response”, on page 12. How a real library kept people informed with its website down, and without giving details that would help its attackers."
+    },
+    "guardia-seguridad": {
+      "para_que": "“External Communication” and “Communicating During an Incident”. To compare: this company waits until everything is validated before telling the public. What do you gain and what do you lose by waiting?"
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Thursday's boxes (8 min)",
+      "texto": "Fictional case. At 9:00, a removals company realises that someone got into the program that holds the addresses and dates of every move. At 9:20 three people ask what is going on: the lorry driver, the owner and someone who is moving today. It isn't known whether anything was copied. The company's email is opened with the same password as that program. What would you tell each of them, in two or three sentences? Which way? What wouldn't you say? And if at 12:00 you discover that something you said wasn't true, what would you do? Answer without looking anything up and explain why. Save your answer: you'll review it at the end."
+    },
+    "repaso": {
+      "titulo": "Before you start (6 min)"
+    },
+    "lectura": {
+      "titulo": "What is known at that time (8 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Can it be said? (5 min)"
+    },
+    "lectura-2": {
+      "titulo": "Who to, which way and what to leave out (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Does it arrive, and to who else? (5 min)"
+    },
+    "lectura-3": {
+      "titulo": "Correct it openly (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What was already said (5 min)"
+    },
+    "practica": {
+      "titulo": "Nine updates (175 min)"
+    },
+    "error": {
+      "titulo": "Nine sentences with citations (20 min)",
+      "pista": "All the citations exist. Read the whole entry: its type, its two times and how far what it says goes."
+    },
+    "final": {
+      "titulo": "New cases (24 min)"
+    },
+    "entrega": {
+      "titulo": "A decision, revisited (18 min)"
+    }
+  }
+}

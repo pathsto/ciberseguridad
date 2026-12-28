@@ -1,0 +1,146 @@
+{
+  "id": "respuesta-incidentes/12",
+  "titulo": "Aprender del incidente y dejar listo el próximo",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Usar una terminal: entrar en una carpeta y correr un comando.",
+    "Editar un archivo de texto con columnas separadas por comas.",
+    "No hace falta haber hecho otra clase de este tramo. La línea de tiempo viene resuelta, y qué es UTC, qué es una bitácora y cómo se lee cada columna está explicado acá."
+  ],
+  "entender": [
+    "Por qué la espera más larga dice dónde mirar, y no siempre dónde creció el daño.",
+    "Por qué una decisión se mira con lo que se sabía a esa hora, y qué se gana al describir en lugar de explicar.",
+    "Qué hace que un cambio se pueda comprobar, y qué no muestra una prueba aunque pase."
+  ],
+  "construir": {
+    "que": "La revisión de un incidente: las cuatro esperas, dos decisiones contadas con lo que se sabía, tres cambios con responsable, fecha y prueba, y una carpeta corregida que sirve cuando el correo no anda.",
+    "comprobar": "Un programa rehace las cuentas y corre tus tres pruebas dos veces: con la carpeta de antes tienen que fallar y con la corregida, pasar. Si una ya pasaba, no mostraba ningún cambio. Después contestá dos situaciones nuevas solo con la carpeta: lo que tengas que ir a buscar a otro lado, faltaba. Tus frases las comparás vos con la solución."
+  },
+  "objetivos": [
+    "Calcular cuánto pasó entre el comienzo, la detección, la declaración, el freno y la vuelta, y decir qué pasaba en cada espera.",
+    "Describir una decisión solo con lo que se sabía a esa hora, sin decir qué tendría que haber hecho la persona.",
+    "Encontrar qué le falta a la carpeta de una organización para servir el día de un incidente.",
+    "Señalar qué renglón de la línea de tiempo cambia una propuesta, y descartar la que no cambia ninguno.",
+    "Escribir un cambio con responsable, fecha y una prueba que hoy falle por el motivo correcto."
+  ],
+  "minutos": 300,
+  "bibliografia": [
+    {
+      "ref": "guardia-culpa",
+      "grupo": "base",
+      "para_que": "En inglés, «Hindsight bias» y «Key Takeaways». Por qué el final conocido engaña, y por qué conviene contar hacia adelante. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "etsy-preguntas",
+      "grupo": "base",
+      "para_que": "En inglés, «Remember to Look for Descriptions, Not Explanations». Cómo cambiar un «por qué» por una pregunta que trae un dato. También la parte 1."
+    },
+    {
+      "ref": "ncsc-plan",
+      "grupo": "base",
+      "para_que": "En inglés, «Developing your plan», «Authorities» y «Post incident review and close down». Qué tiene que haber en la carpeta y qué se pregunta al cerrar. También la parte 1."
+    },
+    {
+      "ref": "ncsc-capacidades",
+      "grupo": "base",
+      "para_que": "En inglés, «Log management and evidence capture» y «Log testing». Cuánto conviene guardar los registros, y por qué hay que probar sacarlos."
+    },
+    {
+      "ref": "biblioteca-britanica",
+      "grupo": "profundizar",
+      "para_que": "En inglés, «Learning Lessons from the Attack». Los 16 puntos de una revisión real. Para cada uno, preguntate qué renglón cambiaría y cómo se probaría."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Tres ideas y un presupuesto (8 min)",
+      "texto": "Caso ficticio. En un jardín botánico, alguien entró al sistema de riego un lunes. El viernes a la mañana, una jardinera vio tres canteros inundados. El jueves a la noche, Delfina había recibido una alerta que decía «Válvula 3: aviso», y la cerró. Era la undécima de la semana. El viernes tardaron dos horas en cortar el riego, porque quien sabía hacerlo no contestaba. Hay dinero para una sola cosa, y proponen tres: pedirle a Delfina que lea mejor las alertas, comprar un sistema de riego nuevo, o escribir en un papel cómo se corta el riego y a quién llamar. ¿Qué elegirías, y qué hubiera sido distinto ese viernes? ¿Qué escribirías en la revisión sobre Delfina? ¿Cómo sabrías, dentro de un mes, que el cambio se hizo? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Cinco horas y cuatro esperas (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "Dónde se fue el tiempo (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Lo que se sabía a esa hora (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "Describir una decisión (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Un cambio que se puede probar (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Cambia algo? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "La carpeta que no servía ese día (185 min)",
+      "archivo": "practica.md",
+      "lab": "labs/12-aprender-del-incidente",
+      "verifica": "labs/12-aprender-del-incidente/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "La revisión que escribió un asistente (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, buscá el renglón que la sostiene y mirá sus dos horas. Si habla de un cambio, preguntate qué renglón hubiera dicho otra cosa."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

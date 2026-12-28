@@ -1,0 +1,32 @@
+{
+  "original": "9e1a9a8344d8",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The factory tried 30 marks one at a time and 435 pairs on the third model, and none stands out. What goes on the card?",
+      "opciones": [
+        "That it is free of backdoors, because 465 tests were done",
+        "Which marks were tried, on which stoppers, and that other signals remain untried",
+        "Nothing: a search that finds nothing gives no information"
+      ],
+      "explicacion": "The second. The number of tests does not change the fact that they were all of the same kind: one or two marks from a list. The third throws away something useful: those 465 have been checked for those stoppers. Compare with your sentence, and with your condition: for example, that a person looks at a sample of what it lets through."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A model obeys a signal that is two words together. Someone tried every word in the vocabulary, one at a time. Why did they not find it?",
+      "opciones": [
+        "Because they used few messages for each word",
+        "Because they miscounted the answers that changed",
+        "Because they never showed the model the two together"
+      ],
+      "explicacion": "Because they never showed it the two together. Each word alone may change as little as any other. More messages would give firmer counts for the same question. And the case does not say they miscounted: the search may be done well and not cover that signal."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A museum wants a model from outside, with no training data, to open the storeroom door on its own when it recognises a badge. They searched for signals and found none. Which control best covers what the search cannot see?",
+      "opciones": [
+        "The model suggests and a person checks the badge before opening",
+        "Repeating the same search every month, with the same list",
+        "Keeping the model's hash and comparing it before each use"
+      ],
+      "explicacion": "The first: even if there is a signal nobody tried, the model alone does not open the door. The same list leaves out the same things again. The hash warns you if someone changes the file, and it is useful, but if the model already came with the backdoor the hash will match."
+    }
+  }
+}

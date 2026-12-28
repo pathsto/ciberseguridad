@@ -1,0 +1,71 @@
+{
+  "preguntas": [
+    {
+      "id": "final-1",
+      "enunciado": "Caso ficticio. En un vivero de peces, que usa Google Cloud, una regla abría la administración a todo internet. La borran a las 10:00 y no queda otra que la permita. A las 10:20, alguien de afuera sigue conectado por ese puerto desde las 9:50. ¿Qué explica mejor lo que se ve?",
+      "tipo": "opcion",
+      "opciones": [
+        "La regla se borró de una máquina y no de las demás",
+        "El cambio vale para las conexiones nuevas",
+        "El puerto quedó abierto por defecto"
+      ],
+      "correcta": 1,
+      "explicacion": "Vale para las nuevas. La de las 9:50 ya estaba abierta y sigue. El error más probable es el tercero, y en Google la entrada a una máquina se rechaza por defecto. Después de cerrar algo así hay que cortar también lo que quedó abierto."
+    },
+    {
+      "id": "final-2",
+      "enunciado": "Caso ficticio. En una cooperativa de taxis, una regla permite que `10.70.1.15/32` llegue a la base. Es la dirección de la máquina `viajes`. Un día reemplazan `viajes` por otra máquina con la misma identidad y otra dirección, y deja de llegar. ¿Qué cambio evita que se repita en el próximo reemplazo, sin abrirle a nadie más?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la regla nombre la identidad de `viajes`",
+        "Que la regla nombre la subred entera",
+        "Que la regla tenga un número más chico"
+      ],
+      "correcta": 0,
+      "explicacion": "Nombrar la identidad. Vale para la máquina nueva y para la que venga después. El error más probable es el segundo: también evita el corte, y le abre la base a todo lo que haya en la subred. Queda una tarea: decidir quién puede poner esa identidad."
+    },
+    {
+      "id": "final-3",
+      "enunciado": "Caso ficticio. Con reglas como las de la lectura, hay tres de entrada para el puerto 5432 de una base, y las tres nombran a quien llama: r-a, prioridad 400, permitir; r-b, prioridad 400, rechazar; r-c, prioridad 90, permitir. Alguien borra r-c porque «r-a hace lo mismo». ¿Qué pasa con quien llama?",
+      "tipo": "opcion",
+      "opciones": [
+        "Sigue entrando: r-a lo permite",
+        "Sigue entrando si llegó primero r-a",
+        "Deja de entrar"
+      ],
+      "correcta": 2,
+      "explicacion": "Deja de entrar. Decidía r-c, con el número más chico. Sin ella, r-a y r-b empatan, y en un empate gana la que rechaza. El error más probable es el primero: comparar dos reglas entre sí y no contra todas las que hablan de esa conexión."
+    },
+    {
+      "id": "final-4",
+      "enunciado": "Caso ficticio. En un puerto deportivo, el registro de la nube muestra que el rol `redes`, que comparten tres personas, abrió el puerto 22 a internet. El nombre de la sesión es `trabajo`, y las tres usan ese. ¿Qué se puede escribir en el informe?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que lo abrió quien estaba de guardia",
+        "Que lo abrió una sesión de `redes`, y falta saber de quién",
+        "Que no se sabe si el puerto se abrió"
+      ],
+      "correcta": 1,
+      "explicacion": "Lo segundo. Es de una clase anterior: el registro dice con qué identidad se pidió, y acá esa identidad es de tres. El error más probable es el primero, que completa con lo que suena lógico. El cambio sí se sabe: figura en el registro."
+    },
+    {
+      "id": "final-5",
+      "enunciado": "Caso ficticio. En una escuela de vuelo, una clave de acceso quedó publicada en un foro. Sirve para leer los depósitos desde cualquier lado. La máquina que la usa no tiene dirección pública. Alguien dice: «Está en una red cerrada, así que hay tiempo». ¿Qué le contestás?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que la clave se puede usar sin pasar por esa máquina",
+        "Que tiene razón, mientras nadie abra un puerto",
+        "Que hay que mirar primero si la subred tiene ruta"
+      ],
+      "correcta": 0,
+      "explicacion": "Que no hace falta la máquina. Quien tenga la clave le pide al proveedor desde su casa. Hay que retirarla ahora y mirar qué se hizo con ella. El error más probable es el segundo: pensar que la clave está donde está la máquina, cuando está copiada en un foro."
+    },
+    {
+      "id": "final-6",
+      "tipo": "abierta",
+      "enunciado": "Caso ficticio. Sin ayuda. Una fábrica de pianos tiene dos máquinas. `pedidos`: `10.80.1.10`, pública `198.51.100.90`, subred `calle`, identidad `pedidos`. `clientes`: `10.80.2.10`, sin dirección pública, subred `fondo`, identidad `clientes`. Rutas: las dos subredes a `10.80.0.0/16`; `calle`, además, a `0.0.0.0/0`. Decide el número más chico; por defecto se rechaza la entrada **y también la salida**. Reglas: p-1, entrada, 1000, permitir a `pedidos` desde `0.0.0.0/0`, puerto 443; p-2, entrada, 1000, permitir a `clientes` desde la identidad `pedidos`, puerto 5432; p-3, entrada, 200, permitir a todas desde `0.0.0.0/0`, puerto 22, «por la mudanza»; p-4, entrada, 600, rechazar a todas desde `0.0.0.0/0`, puerto 22. Cada noche, la lista de clientes se copia a un depósito del proveedor. (a) ¿Llega alguien de internet a `pedidos:443`? ¿Y a `pedidos:22`? (b) `pedidos` no llega a `clientes:5432`. ¿Por qué, y qué regla agregarías? (c) ¿Qué regla no decide nunca, y qué pasa si borrás p-3? (d) El dueño dice: «`clientes` no tiene dirección pública, así que la lista está a salvo». Separá lo que está comprobado de lo que no. (e) ¿Qué dato te haría cambiar la respuesta de (d)?",
+      "respuesta_modelo": "(a) A `pedidos:443` llega: tiene dirección pública, ruta para contestar y p-1. Que la salida se rechace por defecto no corta la respuesta. A `pedidos:22` también llega: decide p-3, con 200. (b) Falta el permiso de salida: ninguna regla de salida habla de `pedidos`, y por defecto se rechaza. p-2 permite la entrada, y no alcanza. Agregaría una regla de salida que permita a la identidad `pedidos` llegar a `clientes`, o a `10.80.2.10/32`, por el puerto 5432. (c) p-4: p-3 decide antes para todo lo que p-4 alcanza. Si borro p-3, decide p-4 y nadie entra por el 22. Las conexiones que ya estaban abiertas pueden seguir. (d) Comprobado: desde internet no se abre una conexión con la máquina `clientes`. Sin comprobar: quién puede leer la copia del depósito. A eso no se llega por la red de la fábrica, sino por la API del proveedor. (e) La política del depósito, y si tiene algún acceso público. También las claves que lo pueden leer.",
+      "explicacion": "Lo que más se falla es (b): p-2 nombra justo esa conexión, y parece suficiente. Entre dos máquinas propias se miran las dos puntas, y acá la salida viene cerrada. En (a), quien aplica esa misma idea a la respuesta se pasa para el otro lado: el estado de la conexión la deja volver. En (c) también vale decir que, sin p-3, p-4 rechaza lo mismo que se rechazaría por defecto. En (d) no digas que la lista está expuesta: tampoco se sabe."
+    }
+  ]
+}

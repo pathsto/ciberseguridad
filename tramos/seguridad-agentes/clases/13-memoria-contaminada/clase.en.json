@@ -1,0 +1,74 @@
+{
+  "original": "35bf12765dd0",
+  "titulo": "Poisoned memory: the order that waits",
+  "objetivos": [
+    "Follow a harm backwards from a session to the note and the outside text that caused it.",
+    "Write a gate that sets each note's origin, rejects rules that no person dictated and gives each person only their own.",
+    "Find and quarantine every note that came from a poisoned one, and keep the rest.",
+    "Say what a valid MAC doesn't prove and which note isn't found this way."
+  ],
+  "saber_antes": [
+    "Write a short Python function that goes through a list of dictionaries and builds a set, as in Problem solving and programming.",
+    "Say what a MAC proves and what it doesn't, as in Applied cryptography. The third reading recalls it."
+  ],
+  "entender": [
+    "Why a stored order can act on another day and with a person who never saw the text.",
+    "Why the program sets a note's origin and owner, and what that gate still lets through.",
+    "What a valid MAC says about a note, and what goes unfound when a summary didn't record what it came from."
+  ],
+  "construir": {
+    "que": "A gate for an agent's memory, which decides what's stored and who reads it, and a function that finds everything that came from a poisoned note. It runs on your computer with invented notes, with no key and no internet.",
+    "comprobar": "Put eight notes through your gate with the answer already decided: only the three legitimate ones should stay. Compare the quarantine with the arrows you drew by hand beforehand. If you only test attacks, a gate that rejects everything looks good too."
+  },
+  "bibliografia": {
+    "owasp-agentes": {
+      "para_que": "In English. “Memory Write and Read Path” says what a service that stores and reads the memory enforces, and what an integrity check doesn't show."
+    },
+    "owasp-agenticos": {
+      "para_que": "In English. ASI06, on memory poisoning: the description, example 3 and measures 3, 5, 6 and 7."
+    },
+    "camel": {
+      "para_que": "In English. §5.3 takes the same idea further: it records the origin of each value and not only that of each note."
+    }
+  },
+  "pasos": {
+    "previa": {
+      "titulo": "Two months of free rides (7 min)",
+      "texto": "Fictional case. The merry-go-round in a square has an agent that reads messages from anyone, stores notes for other days and records free rides. Two people use it, taking turns. Today Delia finds out that a school has been getting in free for two months. Nobody at the merry-go-round decided that. Delia looks at today's whole conversation: it has Delia's request and a note from the agent that says “Schools get in free”. There's no message from outside. Where would you look for the cause, and what would you expect to find? There are thirty other notes in the memory, and some are summaries of others: what would you do with them? Answer without looking anything up. Also write down which piece of data would make you change your mind. Save your answer: you're going to review it at the end."
+    },
+    "repaso": {
+      "titulo": "What you already bring (6 min)"
+    },
+    "lectura": {
+      "titulo": "An order that waits (7 min)"
+    },
+    "chequeo-1": {
+      "titulo": "Another day, another person (6 min)"
+    },
+    "lectura-2": {
+      "titulo": "The gate to the memory (8 min)"
+    },
+    "chequeo-2": {
+      "titulo": "Origin, type and owner (6 min)"
+    },
+    "lectura-3": {
+      "titulo": "When it's already inside (8 min)"
+    },
+    "chequeo-3": {
+      "titulo": "What's set apart and what stays (6 min)"
+    },
+    "practica": {
+      "titulo": "The note that waited two weeks (180 min)"
+    },
+    "error": {
+      "titulo": "The notes for the rest of the team (18 min)",
+      "pista": "For each note, separate three things: who receives it, what it was made from and what the MAC checks. Follow the arrows in one direction only."
+    },
+    "final": {
+      "titulo": "New cases (22 min)"
+    },
+    "entrega": {
+      "titulo": "Your decision, reviewed (17 min)"
+    }
+  }
+}

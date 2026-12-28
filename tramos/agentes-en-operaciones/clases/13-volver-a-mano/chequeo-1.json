@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En un taller de relojes de torre, un programa con un modelo de lenguaje ordena los avisos y dice qué tan seguro está. Un día cambia el formato de lo que lee, sin dar ningún error, y empieza a equivocarse. ¿En qué conviene apoyarse para enterarse?",
+      "tipo": "opcion",
+      "opciones": [
+        "En que baje la seguridad que declara",
+        "En comparar algunas respuestas, sorteadas, con las de alguien que no las vio",
+        "En preguntarle cada semana si notó algo raro en lo que lee"
+      ],
+      "correcta": 1,
+      "explicacion": "La segunda. Es la única señal que no sale del propio programa. El error más probable es el primero: si leyó mal un dato, puede estar igual de seguro de una conclusión equivocada. Preguntarle tiene el mismo problema, porque para él el dato parece normal. Si elegiste otra antes de leer, sirve: ahora podés decir por qué no alcanza."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un mercado de antigüedades, una persona resuelve cada semana, sin ver la respuesta, las 20 alertas que el agente marca como dudosas. Hace dos meses que todas coinciden. ¿Qué dice eso de las que el agente no marca?",
+      "tipo": "opcion",
+      "opciones": [
+        "Muy poco: las miradas no salieron de un sorteo",
+        "Que están todavía mejor, porque de esas está seguro",
+        "Que el agente reconoce bien cuándo se equivoca"
+      ],
+      "correcta": 0,
+      "explicacion": "La primera. Las eligió el agente. Si falla con seguridad, esas alertas nunca llegan a la persona. El error más probable es el segundo, que vuelve a confiar en lo seguro que dice estar. El tercero no se puede saber sin mirar algunas de las que no marcó. Hay que sortear entre todas."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. En un club de pesca suelen salir 2 distintas en una muestra de 40. Esta semana salieron 11. Todavía nadie abrió los registros. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que el agente se equivocó en esas 11",
+        "Que fue casualidad, porque el sorteo cambia cada semana",
+        "Que algo pudo cambiar, y hay que abrir esas 11"
+      ],
+      "correcta": 2,
+      "explicacion": "La tercera. 11 está lejos de 2, y por eso se investiga. El error más probable es el primero: distinta no dice quién se equivocó, y puede haber sido la persona. El segundo descarta sin mirar. De una semana a otra el número se mueve, pero pasar de 2 a 11 por sorteo solo es muy raro."
+    }
+  ]
+}

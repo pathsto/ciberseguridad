@@ -1,0 +1,32 @@
+{
+  "original": "211ba18e1ac1",
+  "preguntas": {
+    "rep-1": {
+      "enunciado": "Fictional case. A spinning mill's agent asks a freight company for prices. The program fixes that company's address, and the model writes the text of the query. The model also sees the customers' records. Can a reserved value get out that way?",
+      "opciones": [
+        "Yes: the model can write it in the text of the query",
+        "No: the program fixes the destination and nobody changes it",
+        "No: the freight company gave the agent no order"
+      ],
+      "explicacion": "Yes, in the text. Fixing the destination decides who receives, not what they receive. The value would reach the freight company, which wasn't supposed to see it. The second mistake closes one half and takes the other as closed. The third assumes the order can only come from there: it may have come in an email. It's the idea of class 4 in this stage. Today the one receiving is another company's tool."
+    },
+    "rep-2": {
+      "enunciado": "Fictional case. An aquarium's visitors write questions in a form. The program stores them in its own database, and the agent reads them from there. When you list which outside texts the agent reads, what do you do with those questions?",
+      "opciones": [
+        "They aren't listed, because they come from its own database",
+        "They're listed only if one of them carries an order",
+        "They're listed, because the visitors wrote them"
+      ],
+      "explicacion": "They're listed. The database is its own and the text is outside: what counts is who wrote it, not where the program takes it from. The first mistake confuses the door with the author. The second waits for something to happen before looking, when the list is there to know who could write an order. It's the idea of class 1 in this stage."
+    },
+    "rep-3": {
+      "enunciado": "Fictional case. A cheese dairy stored the SHA-256 hash of a spreadsheet the day it closed it. Today it calculates it again, with the same program, and gets another one. What is known?",
+      "opciones": [
+        "That someone altered it in order to deceive the dairy",
+        "That today's content isn't the one from closing day",
+        "That today's spreadsheet has a false value"
+      ],
+      "explicacion": "That the content isn't the same. The hash compares two contents. It doesn't say who made the change, what for, or whether today's data are right: it may have been a correction. The other two mistakes add a story to it. It's the idea of class 2 of Introduction to security."
+    }
+  }
+}

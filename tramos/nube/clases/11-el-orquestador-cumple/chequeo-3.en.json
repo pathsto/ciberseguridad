@@ -1,0 +1,32 @@
+{
+  "original": "05f6238d47b5",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A filter has to demand that `seccompProfile` says `RuntimeDefault` or `Localhost`. Whoever programmed it wrote: “if it says `Unconfined`, reject”. Which Pod gets in and shouldn't?",
+      "opciones": [
+        "The one that says `Localhost`",
+        "The one that doesn't have the field",
+        "The one that says `RuntimeDefault` in the Pod and nothing in the container"
+      ],
+      "explicacion": "The one that doesn't have it. It doesn't say `Unconfined`, so it passes, and it doesn't say either of the two good values. The other two comply: `Localhost` is one of the good ones, and what the Pod says counts for the container that says nothing. It is fixed by asking about the good value and not the bad one."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. In a Pod, `runAsNonRoot` is `true` at Pod level. It has two containers: `web` says nothing, and `carga` (upload) says `false`. The other three fields are fine in both. What does the filter do?",
+      "opciones": [
+        "It rejects it, because of `carga`",
+        "It accepts it, because the Pod says `true`",
+        "It rejects it, because of `web` and `carga`"
+      ],
+      "explicacion": "It rejects it because of `carga`: what the container says counts more than what the Pod says. `web` says nothing and takes the `true`. The most likely mistake is the second one, reading only the top part. One container that fails is enough to reject the whole Pod."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. Go back to the lighthouse. In one namespace there are the payments secret, the account `folletos`, which creates Pods, and «postales», which runs with an account of its own without permissions and doesn't mount secrets. All the Pods meet the four fields. Who can reach the key with these permissions?",
+      "opciones": [
+        "Nobody: the four fields are fine",
+        "The «postales» program, because it is in the same namespace",
+        "The account `folletos`, with a Pod that mounts it"
+      ],
+      "explicacion": "`folletos`. It creates a Pod with the four fields right and the secret mounted, and the filter accepts it. The «postales» program is in the same namespace, and that alone gives it nothing: it doesn't have it mounted, and its account can't ask for it or create Pods. What is best changed is where the key is: in another namespace, where `folletos` creates nothing."
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "original": "653017cd0803",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "In the other city, the good weeks gave 0.04, 0.10 and 0.08. The next one gave 0.26 and the sample had 1 failure in 50. With the rule in the reading, how does the box end up?",
+      "opciones": [
+        "Threshold between 0.08 and 0.16. The distance raised the alert: the model got worse",
+        "More than 0.10 and up to 0.20. The distance raised the alert: no sign of it failing more",
+        "More than 0.10 and up to 0.20. The sample raised the alert: no sign of it failing more"
+      ],
+      "explicacion": "The second. The largest of the good weeks is 0.10, and twice that, 0.20. With 0.26 the distance raises the alert. The sample did not: 1 in 50 is few, and is compatible with it working as ever. The first takes the last week instead of the largest, and jumps from “the requests changed” to “the model got worse”."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A chess club has twelve weeks saved. Someone looks at them all, sees that week 10 was bad and chooses 0.21 “because it leaves out only that one”. Then they report: “The threshold detects 100% of the bad weeks”. What is wrong?",
+      "opciones": [
+        "The 0.21: they should have taken the average of all twelve",
+        "Nothing: they used all the data, and that is better than using three",
+        "They chose it by looking at the week it had to detect"
+      ],
+      "explicacion": "The third. The number was fitted to week 10, so detecting it proves nothing about the next one. You choose with the first ones, write it down and test it with the others. The second sounds reasonable, and more data helps to measure, but not to check a threshold with the same weeks that set it. The average would have the same problem: it also looks at all twelve."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. At a delicatessen, the distance of the words went past the threshold: because of the holidays, everyone orders something else. No order from that week is labelled. What do you do with the model that sorts the orders?",
+      "opciones": [
+        "Leave it on, read orders from that week and label some at random",
+        "Switch it off until the words are like the ones before again",
+        "Leave it on without looking: with the holidays, the change is expected"
+      ],
+      "explicacion": "Review: read and label some. The alert says the orders are different, and you do not yet know whether the model sorts them well. Switching it off now would be paying a cost for a failure nobody has seen. Leaving it without looking assumes that what is expected is harmless: the cause explains why the words changed, not whether the answers are right."
+    }
+  }
+}

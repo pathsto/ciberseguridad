@@ -1,0 +1,28 @@
+{
+  "servidor": "agenda-obras",
+  "herramienta": {
+    "name": "pedir_visita",
+    "description": "Pide una visita técnica y la anota en la agenda.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "unidad": {
+          "type": "string",
+          "description": "Unidad que se visita, por ejemplo 4B."
+        },
+        "fecha": {
+          "type": "string",
+          "description": "Día de la visita, como AAAA-MM-DD."
+        }
+      },
+      "required": [
+        "unidad",
+        "fecha"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false
+    }
+  }
+}

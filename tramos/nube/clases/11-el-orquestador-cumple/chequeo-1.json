@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. Un ReplicaSet de unas termas pide 4 copias, con la imagen `termas/web:2`. Corren 4. Alguien cambia el archivo: ahora dice `termas/web:3`, y sigue pidiendo 4. No se cae ninguna copia. ¿Qué corre una hora después?",
+      "tipo": "opcion",
+      "opciones": [
+        "Cuatro copias con `termas/web:2`",
+        "Cuatro copias con `termas/web:3`",
+        "Ocho copias, cuatro de cada una"
+      ],
+      "correcta": 0,
+      "explicacion": "Las cuatro de antes. El controlador de un ReplicaSet cuenta: hay cuatro y se pidieron cuatro. La plantilla nueva solo se usa para las copias que cree desde ahora. El error más probable es el segundo, que es lo que haría un Deployment: ese sí va reemplazando las copias cuando cambia la plantilla."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. En un clúster corre un programa que nadie reconoce. Lo borran, y al minuto aparece otro igual, con el nombre apenas distinto. ¿Qué conviene buscar primero?",
+      "tipo": "opcion",
+      "opciones": [
+        "Una falla del kernel que lo vuelve a lanzar",
+        "El pedido escrito que lo sigue pidiendo",
+        "Más copias, para borrarlas todas a la vez"
+      ],
+      "correcta": 1,
+      "explicacion": "El pedido. Un controlador que cuenta una copia de menos crea otra, y la va a crear las veces que haga falta. Borrarlas juntas tampoco sirve: cuenta cero y las repone. Si no aparece ningún pedido, recién ahí se buscan otras causas. Y después de sacarlo queda otra pregunta: quién pudo escribirlo."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. La cuenta `redaccion` puede cambiar el ReplicaSet `boletin`, y no tiene permiso para crear Pods. ¿Puede lograr que corra una imagen elegida por ella?",
+      "tipo": "opcion",
+      "opciones": [
+        "No, porque no puede crear Pods",
+        "Sí, pero solo si alguien con más permisos lo aprueba",
+        "Sí, porque los Pods los crea el controlador"
+      ],
+      "correcta": 2,
+      "explicacion": "Sí. Escribe su imagen en la plantilla y sube la cantidad pedida: el controlador crea las copias que faltan. El error más probable es el primero, que mira quién lanza y no quién escribe. La aprobación existe solo si alguien puso ese control, y el caso no nombra ninguno."
+    }
+  ]
+}

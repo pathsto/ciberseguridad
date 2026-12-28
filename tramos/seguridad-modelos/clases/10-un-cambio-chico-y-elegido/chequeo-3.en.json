@@ -1,0 +1,32 @@
+{
+  "original": "3a41c5d784d2",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. The cheese shop replaced the filter. Of the chosen change, 0 of 150 get through; of the smooth one, made for the previous filter, 4 get through and 2 fool the model. Nobody built a change knowing the new one. Producers upload whatever file they like, and today a person looks at the cheese before paying. What do they do?",
+      "opciones": [
+        "They pay without looking: hardly any change gets past the new filter",
+        "They keep looking before paying: it has not been tested by someone who knows it",
+        "They remove the filter: it let 4 through, and 2 fooled the model"
+      ],
+      "explicacion": "They keep looking. Both changes were built without knowing the new filter, so they do not say how it does against someone who does. And the attacker controls the whole file. The first repeats the mistake with the previous filter, which also stopped almost everything until someone took it into account. The third asks for none to get through: the filter stops something, and with a person looking it does not have to be perfect."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A shoe shop reads: “Whoever made the change knew the weights”. It answers: “Ours are not published, so nobody can do that to us”. What is it missing?",
+      "opciones": [
+        "Nothing: without the weights there is no way to choose",
+        "That without the weights the result will be the same",
+        "That it is also possible to choose without seeing the weights"
+      ],
+      "explicacion": "That there are other ways to choose: with another similar model or by looking at what it answers. They are black-box attacks. Not having the weights usually makes it harder, which is why the second promises too much: nobody measured that case. The honest thing is to write “tested with the weights in view; without them, not tested”."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. A balloon club measured its filter with 100 photos per change. Of the change that did not take it into account, 10 got through and 7 fooled the model. Of the one made by someone who knows what it looks at, 85 got through and 50 fooled it. What does it write about someone who knows the filter?",
+      "opciones": [
+        "“10 of 100 got through, and 7 fooled the model”",
+        "“85 of 100 got through, and 50 fooled the model”",
+        "“95 of 200 got through, and 57 fooled the model”"
+      ],
+      "explicacion": "The second. It is the only one that speaks about someone who knew the filter. The first answers another question. The third merges the two changes: that number depends on how many photos were made of each and describes nobody. Both figures are needed: 35 got through the filter and the model was still right."
+    }
+  }
+}

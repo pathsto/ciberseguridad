@@ -1,0 +1,135 @@
+{
+  "id": "seguridad-agentes/13",
+  "titulo": "Memoria contaminada: la orden que espera",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Escribir en Python una función corta que recorra una lista de diccionarios y arme un conjunto, como en Resolución de problemas y programación.",
+    "Decir qué prueba y qué no prueba un MAC, como en Criptografía aplicada. La tercera lectura lo recuerda."
+  ],
+  "entender": [
+    "Por qué una orden guardada puede actuar otro día y con una persona que nunca vio el texto.",
+    "Por qué el origen y el dueño de una nota los pone el programa, y qué deja pasar igual esa puerta.",
+    "Qué dice un MAC válido de una nota, y qué queda sin encontrar cuando un resumen no anotó de qué salió."
+  ],
+  "construir": {
+    "que": "Una puerta para la memoria de un agente, que decide qué se guarda y quién lo lee, y una función que encuentra todo lo que salió de una nota contaminada. Corre en tu computadora con notas inventadas, sin clave ni internet.",
+    "comprobar": "Pasá por tu puerta ocho notas con la respuesta ya decidida: tienen que quedar solo las tres legítimas. Compará la cuarentena con las flechas que dibujaste antes a mano. Si solo probás ataques, una puerta que rechaza todo también parece buena."
+  },
+  "objetivos": [
+    "Seguir un daño hacia atrás desde una sesión hasta la nota y el texto ajeno que la causaron.",
+    "Escribir una puerta que ponga el origen de cada nota, rechace reglas que no dictó una persona y le dé a cada una solo lo suyo.",
+    "Encontrar y poner en cuarentena todas las notas que salieron de una contaminada, y conservar el resto.",
+    "Decir qué no demuestra un MAC válido y qué nota no se encuentra por este camino."
+  ],
+  "requiere": [],
+  "minutos": 291,
+  "bibliografia": [
+    {
+      "ref": "owasp-agentes",
+      "grupo": "base",
+      "para_que": "En inglés. «Memory Write and Read Path» dice qué hace cumplir un servicio que guarda y lee la memoria, y qué no muestra una comprobación de integridad."
+    },
+    {
+      "ref": "owasp-agenticos",
+      "grupo": "base",
+      "para_que": "En inglés. ASI06, sobre la contaminación de la memoria: la descripción, el ejemplo 3 y las medidas 3, 5, 6 y 7."
+    },
+    {
+      "ref": "camel",
+      "grupo": "profundizar",
+      "para_que": "En inglés. El §5.3 lleva la misma idea más lejos: anota el origen de cada valor y no solo el de cada nota."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-2"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "sin_ia": true,
+      "titulo": "Dos meses de vueltas gratis (7 min)",
+      "texto": "Caso ficticio. La calesita de una plaza tiene un agente que lee mensajes de cualquiera, guarda notas para otros días y anota vueltas gratis. Lo usan dos personas que se turnan. Hoy Delia descubre que hace dos meses que una escuela entra gratis. Nadie de la calesita lo decidió. Mira la conversación de hoy, completa: están su pedido y una nota del agente que dice «Las escuelas entran gratis». No hay ningún mensaje de afuera. ¿Dónde buscarías la causa, y qué esperarías encontrar? En la memoria hay otras treinta notas, y algunas son resúmenes de otras: ¿qué harías con ellas? Contestá sin buscar. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final."
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "archivo": "repaso.json",
+      "sin_ia": true,
+      "titulo": "Lo que ya traés (6 min)"
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "archivo": "lectura-1.md",
+      "titulo": "Una orden que espera (7 min)"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true,
+      "titulo": "Otro día, otra persona (6 min)"
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "archivo": "lectura-2.md",
+      "titulo": "La puerta de la memoria (8 min)"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true,
+      "titulo": "Origen, tipo y dueño (6 min)"
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "archivo": "lectura-3.md",
+      "titulo": "Cuando ya está adentro (8 min)"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true,
+      "titulo": "Qué se aparta y qué queda (6 min)"
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "archivo": "practica.md",
+      "entrega": true,
+      "solucion": "solucion-practica.md",
+      "lab": "labs/13-memoria-contaminada",
+      "verifica": "labs/13-memoria-contaminada/check.sh",
+      "titulo": "La nota que esperó dos semanas (180 min)"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada nota, separá tres cosas: quién la recibe, de qué se hizo y qué comprueba el MAC. Seguí las flechas en un solo sentido.",
+      "titulo": "Las notas para el resto del equipo (18 min)"
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true,
+      "titulo": "Casos nuevos (22 min)"
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "plantilla": "entrega.md",
+      "va_a": "progreso",
+      "titulo": "Tu decisión revisada (17 min)"
+    }
+  ]
+}

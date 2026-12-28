@@ -1,0 +1,32 @@
+{
+  "original": "f8dea4a9232c",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A shoe shop uses a model that looks at photos of soles. It added a small random noise to each photo, and the model got 99 of 100 right. Now someone who has studied the model chooses how far to move each point, without going over the same limit. What can be expected?",
+      "opciones": [
+        "That it gets almost as many right: the limit has not changed",
+        "We do not know: it has not been tested with chosen changes",
+        "That it fails almost always: that person knows the model"
+      ],
+      "explicacion": "We do not know. The 99 answers what happens with random noise. With the same limit, choosing which way each point goes can change the result a lot, as at the cheese shop, or a little, depending on the model. The first looks only at the size. The third is right that knowing the model helps, but it promises a number nobody measured."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. The cheese shop measures 51 right out of 150 with the chosen change of 8, with an interval of 26.9% to 41.9%. The photos were drawn at random. What does that interval speak about?",
+      "opciones": [
+        "Photos like those, with that same recipe of 8",
+        "Any change that does not go over 8 per point",
+        "What the next person who attacks it will achieve"
+      ],
+      "explicacion": "Photos like those with that recipe. What came from a draw is the photos, and that is what the margin refers to. Another recipe with the same limit can give another result: the random one gave 146. And the next person may use another way or another size: nobody draws that at random."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A model looks at photos of balloons and says whether they have a puncture. In all three cases it answers wrongly. In which one is there an adversarial example?",
+      "opciones": [
+        "The photo came out blurred because someone's hand shook",
+        "The photo is ordinary, and the training data had changed labels",
+        "Someone moved each point of the photo slightly, trying until it answered wrongly"
+      ],
+      "explicacion": "In the third: the change is small and chosen to make it fail. You do not have to look at the weights to choose; trying and correcting is choosing too. In the first the mistake comes from an accident. In the second the input is ordinary and what was tampered with is the data: that is poisoning, from class 3."
+    }
+  }
+}

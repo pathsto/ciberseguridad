@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c1-1",
+      "enunciado": "Caso ficticio. En una heladería, la máquina `caja` tiene dirección pública. Su subred solo tiene ruta a la red propia, `10.60.0.0/16`. Una regla permite que cualquiera entre por el puerto 443. Alguien prueba desde su casa. ¿Qué pasa?",
+      "tipo": "opcion",
+      "opciones": [
+        "Llega: tiene dirección pública y permiso",
+        "No llega: falta ruta",
+        "No llega: falta permiso"
+      ],
+      "correcta": 1,
+      "explicacion": "Falta ruta. `caja` no tiene por dónde contestar a una dirección de internet, y sin respuesta la conexión no se abre. El error más probable es el primero: pensar que la ruta solo le importa a quien empieza."
+    },
+    {
+      "id": "c1-2",
+      "enunciado": "Caso ficticio. Dos máquinas de la misma red, sin dirección pública, tienen ruta entre ellas. Una quiere conectarse a la otra. ¿Qué queda por mirar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que las dos reciban una dirección pública",
+        "Que tengan una ruta a `0.0.0.0/0`",
+        "Las reglas de firewall de las dos puntas"
+      ],
+      "correcta": 2,
+      "explicacion": "Las reglas: la salida de una y la entrada de la otra. La dirección pública y la ruta a `0.0.0.0/0` hacen falta para hablar con internet, y acá las dos están adentro. El error más probable es el primero, por la costumbre de probar todo desde afuera."
+    },
+    {
+      "id": "c1-3",
+      "enunciado": "Caso ficticio. Una máquina no llega a internet y le falta la dirección pública. Alguien se la agrega, y sigue sin llegar. La red no tiene NAT ni otra salida. ¿Qué se puede afirmar?",
+      "tipo": "opcion",
+      "opciones": [
+        "Que falta, por lo menos, otra cosa",
+        "Que la dirección pública no hacía falta",
+        "Que el problema está en las reglas"
+      ],
+      "correcta": 0,
+      "explicacion": "Que falta otra cosa: una ruta o un permiso, y con este dato no se sabe cuál. El error más probable es el segundo: si el arreglo no alcanzó, parece que sobraba. En esta red hacía falta y no era lo único. Hay que mirar las otras dos preguntas."
+    }
+  ]
+}

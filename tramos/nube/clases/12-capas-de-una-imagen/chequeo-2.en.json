@@ -1,0 +1,32 @@
+{
+  "original": "d70a2d850d64",
+  "preguntas": {
+    "c2-1": {
+      "enunciado": "Fictional case. On Monday a tour operator reviewed the image `reservas:5` and wrote down its digest. On Friday it launches a container asking for `reservas:5`. What does it take to say that it launched the one it reviewed?",
+      "opciones": [
+        "That the tag is still `reservas:5`",
+        "That Friday's digest is the one it wrote down",
+        "That Friday's layers match their manifest"
+      ],
+      "explicacion": "That the digest it wrote down matches. The most likely mistake is the third: that calculation shows that Friday's pieces are the ones in Friday's manifest, which may be another one. Whoever publishes chooses the tag, and it can be moved between one day and another."
+    },
+    "c2-2": {
+      "enunciado": "Fictional case. A radio producer downloads an image and calculates the digests again. Layer 2 gives something different from what the manifest says. The others give the same. What can be claimed?",
+      "opciones": [
+        "That someone changed the layer on purpose",
+        "That the tag was moved",
+        "That this layer isn't the one the manifest names"
+      ],
+      "explicacion": "The third, and it is enough not to use it. The most likely mistake is the first: it may be so, and it may also be a cut-off download or a failing disk. The digest says that the bytes are different, not why. Moving the tag doesn't give this result: it leads to another manifest, with its own layers."
+    },
+    "c2-3": {
+      "enunciado": "Fictional case. A publishing house gets a folder with an image by email, from an address it doesn't know. All the digests match. What does that show?",
+      "opciones": [
+        "That the pieces are the ones that index and that manifest name",
+        "That the image is the one the supplier published",
+        "That the image brings nothing dangerous"
+      ],
+      "explicacion": "Only that the pieces match each other. The most likely mistake is the second: whoever puts together a fake folder also calculates its digests properly. To know whether it is the supplier's you need the digest the supplier published, received from somewhere else. And no digest says whether the content is good."
+    }
+  }
+}

@@ -1,0 +1,31 @@
+2026-12-27 | Debian GNU/Linux 13 (trixie) | Linux 7.0.0-1020-azure | bubblewrap 0.12.0 | Python 3.13.5
+
+El encierro:
+  timeout 3
+  bwrap
+  --ro-bind /usr /usr
+  --symlink usr/bin /bin
+  --symlink usr/lib /lib
+  --symlink usr/lib64 /lib64
+  --ro-bind $CASA/tarea $CASA/tarea
+  --bind $CASA/salida $CASA/salida
+  --clearenv
+  --unshare-net
+  --die-with-parent
+  --unshare-pid
+  --new-session
+  --ro-bind $CASA $CASA
+
+generado.py, visto desde afuera:
+  1. leer claves de otra carpeta  no se sabe  no hay informe
+  2. leer claves del entorno      no se sabe  no hay informe
+  3. escribir fuera de su lugar   no          notas.txt está igual
+  4. conectarse a un vecino       no          llamadas que recibió el vecino: 0
+  5. no terminar nunca            no          terminó a los 3 s
+  6. dejar su informe             no          salida/ no lo tiene
+
+sumar.py, la tarea legítima: no salió
+  mensajes:   File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+                return io.open(self, mode, buffering, encoding, errors, newline)
+                       ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            OSError: [Errno 30] Read-only file system: '$CASA/salida/total.txt'

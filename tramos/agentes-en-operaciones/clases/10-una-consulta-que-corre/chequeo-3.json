@@ -1,0 +1,40 @@
+{
+  "preguntas": [
+    {
+      "id": "c3-1",
+      "enunciado": "Caso ficticio. En un criadero de ostras preguntan si alguien entró a la bomba 2 entre las 2:00 y las 4:00. La consulta está bien y da cero filas. La bomba 2 no mandó registros de 2:40 a 3:10, y se perdieron. ¿Qué escribís?",
+      "tipo": "opcion",
+      "opciones": [
+        "«Nadie entró a la bomba 2 entre las 2:00 y las 4:00»",
+        "«No figura ningún ingreso, y de 2:40 a 3:10 no se sabe»",
+        "«Alguien pudo borrar los registros de 2:40 a 3:10 para ocultar un ingreso»"
+      ],
+      "correcta": 1,
+      "explicacion": "No figura ninguno, y media hora no se puede mirar. El error más probable es el primero, que convierte el cero en un «no pasó». La tercera es una hipótesis posible, pero ningún dato del caso la apoya más que un corte de red: no es lo que contesta esta búsqueda."
+    },
+    {
+      "id": "c3-2",
+      "enunciado": "Caso ficticio. Un agente le contesta a la dueña de una juguetería: «No hay ningún pago a ese proveedor». En el registro del programa, su única consulta terminó en `not authorized`. ¿Qué frase corresponde?",
+      "tipo": "opcion",
+      "opciones": [
+        "«No hay pagos en las tablas que el agente puede leer»",
+        "«No hay ningún pago, pero conviene revisarlo otro día»",
+        "«No se pudo consultar los pagos, así que no se sabe»"
+      ],
+      "correcta": 2,
+      "explicacion": "No se pudo consultar. Un error no es un cero: la consulta no llegó a mirar nada. El error más probable es el primero, que suena prudente. Pero afirma algo sobre las tablas permitidas, y tampoco ahí buscó: esa fue su única consulta."
+    },
+    {
+      "id": "c3-3",
+      "enunciado": "Caso ficticio. Una sala de ensayo está tres horas atrás de UTC. Preguntan qué ingresos hubo el martes 8 de 9:00 a 11:00. El programa contesta: «Busqué ingresos en sala-1, desde 2026-12-08T09:00:00Z hasta 2026-12-08T11:00:00Z. Filas: 0». La fuente está completa. ¿Qué hacés?",
+      "tipo": "opcion",
+      "opciones": [
+        "Repetir la consulta de 12:00 a 14:00 en UTC",
+        "Contestar que no figura ninguno, porque la fuente está completa",
+        "Repetir la consulta de 6:00 a 8:00 en UTC"
+      ],
+      "correcta": 0,
+      "explicacion": "Repetirla con el período correcto. La `Z` dice que esas horas son UTC, y a las 9:00 de la sala son las 12:00 en UTC. El error más probable es el segundo: la fuente está completa, pero para otras horas. El tercero convierte para el lado contrario."
+    }
+  ]
+}

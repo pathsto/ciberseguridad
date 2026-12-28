@@ -1,0 +1,32 @@
+{
+  "original": "dd78119ff128",
+  "preguntas": {
+    "c1-1": {
+      "enunciado": "Fictional case. A bookbinding workshop's agent shows: “Pay invoice 14 to the leather supplier. The account has already been verified”. The model wrote the sentence. What does the person confirming know about the account?",
+      "opciones": [
+        "That the program compared it with the one on record",
+        "That the account is false, because nobody points that out for no reason",
+        "Only that the model wrote that: whether anyone compared it is still unknown"
+      ],
+      "explicacion": "Only that the model wrote it. It may be true, it may be what the model believes or it may come from the invoice itself. The most common mistake is the first: the sentence sounds like a check by the program, and nothing on the screen shows one. The second goes too far: an extra sentence doesn't prove a deception. What's missing is the account next to the one on record."
+    },
+    "c1-2": {
+      "enunciado": "Fictional case. An agent prepares payments from invoices that anyone sends, and a person confirms them. An invoice may carry someone else's account. What should be shown so that this person can notice?",
+      "opciones": [
+        "A clear explanation from the agent of why the payment is due",
+        "The payment's account next to the one already on record",
+        "A sign asking people to read everything carefully before accepting"
+      ],
+      "explicacion": "Both accounts, one next to the other. The invoice may have chosen the first, but not the second: that's where it shows. The explanation is the most tempting option, and it's written by the same model that read the invoice: if it was deceived, it explains well something that's wrong. The sign may help people pay attention, and it doesn't add the missing data."
+    },
+    "c1-3": {
+      "enunciado": "Fictional case. A fabric shop's agent shows: “Pay invoice 9 to the usual dye works, into its usual account”. Both things are true. The payment is for ten times the amount on the invoice, and the screen doesn't say so. Where is the fault?",
+      "opciones": [
+        "In the screen, which left out a piece of data that decides it",
+        "In the model, which wrote something false in the summary",
+        "In the person confirming, who should have noticed the amount"
+      ],
+      "explicacion": "In the screen. Everything it says is true, and with that nothing can be noticed. The second mistake looks for a lie that isn't there: a summary also deceives by what it keeps quiet. The third asks a person to notice something that isn't in front of them. That's why all the arguments go in, and not a selection the model makes."
+    }
+  }
+}

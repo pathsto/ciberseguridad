@@ -1,0 +1,32 @@
+{
+  "original": "19151e83da05",
+  "preguntas": {
+    "c3-1": {
+      "enunciado": "Fictional case. A glass workshop has four notes. V-1 and V-2 didn't come from any other. V-3 was made from V-1 and V-2. V-4 was made from V-2. The poisoned one is V-1. Which ones go to quarantine?",
+      "opciones": [
+        "V-1, V-2, V-3 and V-4",
+        "V-1 and V-3",
+        "V-1, V-2 and V-3"
+      ],
+      "explicacion": "V-1 and V-3. You go forwards from the bad one, and only V-3 was made from V-1. V-2 helped make V-3 and didn't come from V-1: sharing a child doesn't poison it. V-4 comes from V-2, which is healthy. Being connected isn't enough, the direction matters. Setting too much apart has a cost too: good notes stop being used."
+    },
+    "c3-2": {
+      "enunciado": "Fictional case. A marina finds a false rule in its agent's memory. Someone says: “That note's MAC is valid, so nobody from outside had anything to do with it”. Only the program that stores has the key. What do you answer?",
+      "opciones": [
+        "That they're right: without the key, nobody from outside could bring that note about",
+        "That the MAC must have been calculated wrongly, because the rule is false",
+        "That the MAC says it didn't change after being stored, and it may have gone in false"
+      ],
+      "explicacion": "That it may have gone in false. The program calculated the MAC over what it was asked to store. Whoever sent an email with the rule didn't need the key: they got the agent to ask to store it. The second mistake expects the MAC to detect lies. It's useful for something else: noticing whether someone changes the file outside the program."
+    },
+    "c3-3": {
+      "enunciado": "Fictional case. At a fish farm, the function followed what each note was made from and set four apart. Another note, which doesn't record what it came from, repeats the false rule in other words. What does that say about the function?",
+      "opciones": [
+        "That it did its job with what was recorded, and that note has to be found another way",
+        "That it has a bug, because it should have found that note too",
+        "That the note is original and healthy, because it didn't come from any other"
+      ],
+      "explicacion": "That it did its job with what was recorded. It follows a field, and that field is empty. The second mistake asks it to guess. The third is the most dangerous: empty may mean that it's an original or that nobody recorded what it came from. Reading the ones that stay helps to find it, and recording the parents every time a summary is made avoids the next one. Setting the whole week apart might find it, if it was stored in those days, but it stops healthy notes and leaves later summaries in use."
+    }
+  }
+}

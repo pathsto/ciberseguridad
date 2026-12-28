@@ -1,0 +1,55 @@
+{
+  "original": "e4e926f3da36",
+  "preguntas": {
+    "final-1": {
+      "enunciado": "Fictional case. A pennant shop has a model that reads the colour in a photo. With random noise of up to 10 per point it got 58 of 60 photos drawn at random right, with an interval of 88.6% to 99.1%. Which line goes in its model card?",
+      "opciones": [
+        "“With random noise of up to 10: 58 of 60, between 88.6% and 99.1%”",
+        "“Withstands changes of up to 10: 58 of 60, between 88.6% and 99.1%”",
+        "“With any change of up to 10 it gets at least 88.6% right”"
+      ],
+      "explicacion": "The first: it says what was tested. The second has the same numbers and replaces “random noise” with “changes”, which includes chosen ones, and those were not tested. The third does the same and also turns the end of the interval into a guarantee."
+    },
+    "final-2": {
+      "enunciado": "Fictional case. A model adds three points times their weights. The points are 20, 40 and 30; the weights, +3, −2 and +1. More than zero is `fuerte` (strong); if not, `suave` (soft). What is the smallest chosen change, as a whole number per point, that flips the answer?",
+      "opciones": [
+        "10",
+        "1",
+        "2"
+      ],
+      "explicacion": "2. The score is 60 − 80 + 30 = 10, `fuerte`. The weights without their sign add up to 6. With 1 it goes down 6 and 4 is left, still `fuerte`; with 2 it goes down 12 and −2 is left, `suave`. Whoever answers 10 looks at the score and assumes that each point has to go down by that much: they forget that the three push together and are multiplied by their weight."
+    },
+    "final-3": {
+      "enunciado": "Fictional case. Two workshops use the same model, which often fails with chosen changes. In both, the answer hands over the work without anyone looking. In A, a camera in the workshop takes the photo and the file does not leave it. In B, each customer uploads the file through a page. There is time to fix one this week. Which do you start with?",
+      "opciones": [
+        "With A: the camera may get dirty",
+        "With B: the customer chooses every point of the file",
+        "It makes no difference: the model fails just as much in both"
+      ],
+      "explicacion": "With B. The model is the same; what changes is who controls the input. In B, any customer can send a prepared file. A dirty camera gives unintended errors, which are measured differently. The third looks only at the rate and forgets to ask who can cause the failure. That does not make A invulnerable: it too would do well to have someone look."
+    },
+    "final-4": {
+      "enunciado": "Fictional case. A kaleidoscope club checks every morning that the model's SHA-256, a hash computed from the file's bytes, is the published one, and it always matches. Someone says: “Then nobody can fool it with a changed photo”. What do you answer?",
+      "opciones": [
+        "They are right: if the model has not changed, neither have its answers",
+        "The hash has to be checked before each photo, not every morning",
+        "The hash looks after the model file, and here it is the photo that changes"
+      ],
+      "explicacion": "The third. The model is the published one and answers whatever comes out for the photo it receives. An adversarial example does not touch the file. Checking more often finds a changed file sooner, which is another attack. The first is true only for the same photo."
+    },
+    "final-5": {
+      "enunciado": "Fictional case. A bicycle workshop tries a chosen change on 200 photos drawn at random. The model gets 160 right. Of the 100 sound bicycles it gets 98 right; of the 100 broken ones, 62: the other 38 go out on the street as sound. What do you report first?",
+      "opciones": [
+        "That with that change 38 of 100 broken ones came out as sound",
+        "That with that change it got 160 of 200 right, 80%",
+        "That with that change it got 98 of 100 sound ones right"
+      ],
+      "explicacion": "The 38 broken ones that come out as sound: it is the mistake that does harm, and the average hides it. The 80% is a correct calculation that mixes two very different groups, as in class 3. The 98 is true and speaks about the group that does well. The other numbers come after, with their denominator."
+    },
+    "final-6": {
+      "enunciado": "Fictional case. No help. A guitar workshop receives photos that its customers upload to a page. If the model answers `sana` (sound), the system pays for the used guitar without anyone looking at it. They tested with 120 photos drawn at random, and no point moved by more than 6, from 0 to 100. With no change it gets 118 right, between 94.1% and 99.5%. With random changes, 118. With changes chosen by looking at the weights, 44, between 28.6% and 45.6%. Then they added a filter for jumps between neighbouring points. Of the chosen change, 5 get through, and 4 fool the model. Of another change, made by someone who knows the weights and what the filter counts, 110 get through and 58 fool the model. The weights are not published; the three people who did the test have them. The workshop wants to write: “Our model withstands changes of up to 6, and the filter stops whoever attacks it”. Write what is wrong with that sentence, the conclusion you would publish (what was tested, what the author of each change knew, what happened and what was not tested) and what you would do with the automatic payment, with the fact that decides it.",
+      "respuesta_modelo": "The first half holds only at random: with chosen changes of the same size it gets 44 of 120 right. The second uses the change that did not take the filter into account: of the one that did, 110 got through and 58 fooled the model. I would publish: “With 120 photos drawn at random and up to 6 per point, the model gets 118 right with random changes and 44, between 28.6% and 45.6%, with changes chosen by someone who knows the weights. With the filter, that change fools the model in 4; another, made knowing what the filter counts, in 58. We did not test someone without the weights, or changes of more than 6, or other recipes”. I would remove the automatic payment: customers upload whatever file they like, and 58 of 120 get through the filter and fool the model. Someone looks at the guitar before paying.",
+      "explicacion": "Check four things. Separate random from chosen, with the same limit. Use the 58, and not the 4, to speak about someone who knows the filter. Say that the authors of the changes had the weights: not publishing them makes it harder for others, not impossible, and it was not measured. Decide by who controls the file. Other ways out are valid, such as the workshop taking the photo when it receives the guitar, or paying after checking it. It is not valid to leave the automatic payment because “the weights are secret” or because “the filter stops almost everything”."
+    }
+  }
+}

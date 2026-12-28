@@ -1,17 +1,17 @@
 {
-  "original": "525da5342052",
+  "original": "34dc1d213b12",
   "recursos": {
     "nist-ataques-ia": {
       "titulo": "NIST AI 100-2 E2025, Adversarial Machine Learning: A Taxonomy and Terminology of Attacks and Mitigations",
-      "por_que": "Classes 1, 3, 9 and 11. Read: §§2.1.2 to 2.1.4, 2.3.1 to 2.3.3 and 2.4.2. It is the source that names and orders the attacks in the stage, and says what limits each defense has. It dates from March 2025."
+      "por_que": "Classes 1, 3, 9, 11 and 12. Read: §§2.1.2 to 2.1.4, 2.3.1 to 2.3.3, 2.4.2, 2.4.4 and the end of 2.4.5. It is the source that names and orders the attacks in the stage, and says what limits each defense has. It dates from March 2025."
     },
     "aesia-guia11": {
       "titulo": "AESIA Guide 11, Cybersecurity, version 2.0 (in Spanish)",
-      "por_que": "Classes 1, 3, 8 and 12. Read: §§2.2, 4.3.1, 4.4.1 and 5. Explains in Spanish the types of attack and which measures to take with the data and the model. It is a non-binding guide for high-risk systems in the European Union: here it is used as a list of controls. In Spanish only; each class also has a source in English."
+      "por_que": "Classes 1, 3, 8, 10 and 12. Read: §§2.2, 4.3.1, 4.4, 4.4.1 and 5. Explains in Spanish the types of attack and which measures to take with the data and the model. It is a non-binding guide for high-risk systems in the European Union: here it is used as a list of controls. In Spanish only; each class also has a source in English."
     },
     "wilson-nist": {
       "titulo": "e-Handbook of Statistical Methods, §7.2.4.1, “Confidence intervals”",
-      "por_que": "Classes 2, 3, 4, 5 and 8. Read: §7.2.4.1. Gives the Wilson formula for a proportion, which also works with few failures and never goes below zero."
+      "por_que": "Classes 2, 3, 4, 5, 8, 9, 10, 11, 12 and 13. Read: §7.2.4.1. Gives the Wilson formula for a proportion, which also works with few failures and never goes below zero."
     },
     "badnets": {
       "titulo": "BadNets: Identifying Vulnerabilities in the Machine Learning Model Supply Chain",
@@ -19,7 +19,7 @@
     },
     "backdoors-indetectables": {
       "titulo": "Planting Undetectable Backdoors in Machine Learning Models",
-      "por_que": "Class 9, to go further. Read: §1. Argues, under cryptographic assumptions, that some backdoors cannot be detected efficiently: that is why not finding one does not prove it is not there. It is theoretical; the introduction is enough. Link only."
+      "por_que": "Class 9. Read: §1. Argues, under cryptographic assumptions, that some backdoors cannot be detected efficiently: that is why not finding one does not prove it is not there. It is theoretical; the introduction is enough. Link only."
     },
     "envenenar-llm": {
       "titulo": "Poisoning Attacks on LLMs Require a Near-constant Number of Poison Samples",
@@ -35,7 +35,7 @@
     },
     "evaluar-robustez": {
       "titulo": "On Evaluating Adversarial Robustness",
-      "por_que": "Classes 2 and 5. Read: §§2.2, 2.5 and 4.2. Asks you to state what the attacker can do and to test each defense with attacks that know it. Link only."
+      "por_que": "Classes 2, 5 and 10. Read: §§2.2, 2.5 and 4.2. Asks you to state what the attacker can do and to test each defense with attacks that know it. Link only."
     },
     "ataque-segundo": {
       "titulo": "The Attacker Moves Second: Stronger Adaptive Attacks Bypass Defenses Against LLM Jailbreaks and Prompt Injections",
@@ -55,7 +55,7 @@
     },
     "secret-sharer": {
       "titulo": "The Secret Sharer: Evaluating and Testing Unintended Memorization in Neural Networks",
-      "por_que": "Class 6. Read: §§4.1, 4.2, 5 and 9.2. Proposes measuring memorisation with a canary and seeing where it ranks among all the possible values. Link only."
+      "por_que": "Class 6 and, to go further, class 11. Read: §§4.1, 4.2, 5 and 9.2. Proposes measuring memorisation with a canary and seeing where it ranks among all the possible values. Link only."
     },
     "sacar-repetidos": {
       "titulo": "Deduplicating Training Data Makes Language Models Better",
@@ -75,15 +75,15 @@
     },
     "nist-privacidad-diferencial": {
       "titulo": "NIST SP 800-226, Guidelines for Evaluating Differential Privacy Guarantees",
-      "por_que": "Class 11, to go further. Read: §§2.1, 2.2 and 2.4.2. Says what differential privacy promises and what it does not, how the budget adds up and whom it protects depending on the chosen unit."
+      "por_que": "Class 11. Read: §§2.1, 2.2 and 2.4.2. Says what differential privacy promises and what it does not, how the budget adds up and whom it protects depending on the chosen unit."
     },
     "robar-modelos": {
       "titulo": "Stealing Machine Learning Models via Prediction APIs",
-      "por_que": "Class 12. Read: §7. Compares defensive measures: rounding or removing the confidence means more queries are needed, but does not prevent the copy. Link only."
+      "por_que": "Class 12. Read: §§4.1.1, 6.1 and 7. Compares defensive measures: rounding or removing the confidence means more queries are needed, but does not prevent the copy. Link only."
     },
     "owasp-exchange-uso": {
       "titulo": "AI Exchange, 2. Input threats",
-      "por_que": "Classes 11, 12 and 13, to go further. Read: §§2.3.2 and 2.4, and the controls MONITOR USE, RATE LIMIT and OBSCURE CONFIDENCE. Gives the controls for a model that is already answering queries, with the risk that remains in each."
+      "por_que": "Class 12, and to go further in classes 11 and 13. Read: §§2.3.2 and 2.4, and the controls MONITOR USE, RATE LIMIT, MODEL ACCESS CONTROL, UNWANTED INPUT SERIES HANDLING and OBSCURE CONFIDENCE. Gives the controls for a model that is already answering queries, with the risk that remains in each."
     },
     "owasp-exchange-desarrollo": {
       "titulo": "AI Exchange, 3. Development-time threats",

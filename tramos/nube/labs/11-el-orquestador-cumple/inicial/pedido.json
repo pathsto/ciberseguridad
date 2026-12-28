@@ -1,0 +1,17 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "ReplicaSet",
+  "metadata": { "name": "catalogo", "namespace": "biblioteca" },
+  "spec": {
+    "replicas": 3,
+    "selector": { "matchLabels": { "app": "catalogo" } },
+    "template": {
+      "metadata": { "labels": { "app": "catalogo" } },
+      "spec": {
+        "containers": [
+          { "name": "web", "image": "calafate/catalogo:7" }
+        ]
+      }
+    }
+  }
+}

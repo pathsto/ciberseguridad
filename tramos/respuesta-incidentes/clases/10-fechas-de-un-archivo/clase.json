@@ -1,0 +1,166 @@
+{
+  "id": "respuesta-incidentes/10",
+  "titulo": "Las fechas de un archivo: qué las cambia",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Usar una terminal: entrar en una carpeta, correr un comando y leer su salida.",
+    "Saber qué son un archivo, una carpeta, un permiso y el dueño de un archivo.",
+    "Editar un archivo de texto con columnas separadas por comas.",
+    "No hace falta haber hecho otra clase de este tramo. Qué es UTC, qué hace `relatime` y qué es una bitácora está explicado acá."
+  ],
+  "entender": [
+    "Qué guarda cada una de las cuatro fechas de un archivo, y qué acciones la mueven.",
+    "Por qué las mismas cuatro fechas pueden salir de historias distintas.",
+    "Por qué unas fechas coherentes pueden ser falsas, y qué fuente ayuda a comprobarlas."
+  ],
+  "construir": {
+    "que": "Una tabla propia de qué fechas mueve cada operación en tu sistema, y seis fichas con sus historias posibles, la fecha que descarta a las otras y el dato que las separaría.",
+    "comprobar": "Un programa repite las diez pruebas en tu computadora y compara tu tabla. También revisa las historias y las fechas que las descartan. Si tu tabla dice que `cp` conserva la fecha de contenido, o marcaste como posible una historia con un nacimiento que no cierra, volvé a mirar esa prueba. El dato que separa lo comparás vos con la solución."
+  },
+  "objetivos": [
+    "Predecir qué fechas de un archivo cambian con ocho operaciones, y comprobarlo en un sistema propio.",
+    "Decir qué historias pueden dejar cuatro fechas dadas, y descartar las otras con una fecha que no cierra.",
+    "Elegir un dato, fuera de esas fechas, que dé distinto según la historia.",
+    "Escribir lo que muestra el disco sin afirmar más, y corregir una entrada que decía de más."
+  ],
+  "minutos": 280,
+  "bibliografia": [
+    {
+      "ref": "inode-man",
+      "grupo": "base",
+      "para_que": "En inglés, la parte de las cuatro fechas («Timestamps»). Qué guarda cada una y qué la mueve. Se lee en la parte 1 de la práctica."
+    },
+    {
+      "ref": "nist-forense",
+      "grupo": "base",
+      "para_que": "En inglés, el §4.2.3, en la página 4-9. Qué fechas mirar y por qué pueden no ser exactas. Su frase sobre copiar se pone a prueba en la práctica. Es de 2006."
+    },
+    {
+      "ref": "stat-man",
+      "grupo": "base",
+      "para_que": "En inglés, la lista de formatos. Los nombres de las cuatro fechas en el comando que las muestra."
+    },
+    {
+      "ref": "mount-man",
+      "grupo": "base",
+      "para_que": "En inglés, la opción `relatime`. En qué casos se anota una lectura."
+    },
+    {
+      "ref": "cp-man",
+      "grupo": "base",
+      "para_que": "En inglés, las opciones `-p` y `--preserve`. Qué conserva una copia cuando se le pide."
+    },
+    {
+      "ref": "tar-man",
+      "grupo": "base",
+      "para_que": "En inglés, la opción `-m`. Sirve para no conservar la fecha de contenido al sacar un archivo: sin ella, se conserva."
+    },
+    {
+      "ref": "posix-mv",
+      "grupo": "base",
+      "para_que": "En inglés, la descripción. Qué hace `mv` cuando el destino está en otro disco."
+    },
+    {
+      "ref": "touch-man",
+      "grupo": "base",
+      "para_que": "En inglés, las opciones `-d` y `-m`. Qué fechas se pueden poner a mano."
+    },
+    {
+      "ref": "debugfs-man",
+      "grupo": "profundizar",
+      "para_que": "En inglés, `set_inode_field`. Cómo una herramienta de reparación escribe un dato de un archivo directo en el disco."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-1",
+    "pregunta": "c1-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "La relojería (8 min)",
+      "texto": "Caso ficticio. En una relojería, `garantias.txt` aparece en la computadora del mostrador. El sistema dice que su contenido es de 2019 y que ayer a las 18:40 cambió algo en ese archivo. Elvira, la dueña, no lo había visto nunca. Escribí por lo menos tres historias distintas que puedan dejar esas dos fechas. ¿Qué mirarías para elegir entre ellas? ¿Se te ocurre algo que se le pueda hacer a un archivo sin que cambie ninguna de sus fechas? ¿Qué te haría desconfiar de las dos? Contestá sin buscar nada y explicá por qué. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Antes de empezar (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Cuatro fechas, cuatro reglas (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Cuál se mueve? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "De las fechas a las historias (8 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué historia cierra? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Coherente no es lo mismo que cierto (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué se puede afirmar? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Seis archivos y varias historias (165 min)",
+      "archivo": "practica.md",
+      "lab": "labs/10-fechas-de-un-archivo",
+      "verifica": "labs/10-fechas-de-un-archivo/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe sobre cuatro archivos (20 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "En cada afirmación, fijate qué fecha usa y qué regla tiene esa fecha. Después buscá otra historia que deje las mismas cuatro."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Una decisión revisada (18 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

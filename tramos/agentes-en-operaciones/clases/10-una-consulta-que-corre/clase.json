@@ -1,0 +1,148 @@
+{
+  "id": "agentes-en-operaciones/10",
+  "titulo": "Una consulta que corre puede contestar otra pregunta",
+  "version": "0.1.0",
+  "estado": "publicada",
+  "saber_antes": [
+    "Leer una consulta SQL con `WHERE`, `JOIN`, `ORDER BY` y `LIMIT`, y saber qué es `NULL`, como en las clases 2 a 4 de Datos y bases de datos.",
+    "Distinguir un permiso denegado de otro error, como en la clase 13 de Datos y bases de datos.",
+    "Pasar una hora local a UTC, como en la clase 2 de Detección y operaciones de seguridad.",
+    "Completar una función corta de Python con `if` y `try`. Hay una vía sin correr nada.",
+    "No hace falta haber hecho otra clase de este tramo."
+  ],
+  "entender": [
+    "Por qué una consulta que corre sin error puede contestar otra pregunta.",
+    "Por qué abrir una base en solo lectura no alcanza para limitar lo que mira un agente.",
+    "Por qué cero filas no siempre quiere decir que no pasó."
+  ],
+  "construir": {
+    "que": "Un programa en Python que corre las consultas de un agente con dos límites y distingue cuatro finales, las ocho consultas revisadas y la frase que acompaña a cada resultado.",
+    "comprobar": "Corré `python3 revisar.py`: prueba tus límites, tus cuatro finales y tus correcciones, también con otros datos. Si dejás la consulta C-5 como la escribió el agente, tiene que fallar, porque pierde los ingresos sin origen."
+  },
+  "objetivos": [
+    "Limitar lo que puede hacer una consulta: abrir la base para leer y permitir solo las tablas necesarias.",
+    "Comparar una pregunta con su consulta en cuatro puntos: el período, qué es una fila, los vacíos y dónde termina.",
+    "Comprobar una consulta con pocas filas contadas a mano, y corregirla.",
+    "Distinguir un resultado con filas, un vacío en una fuente completa, un vacío en una fuente con huecos y un error.",
+    "Escribir la frase que acompaña a un resultado: qué se buscó, dónde, entre qué horas y cuántas filas hubo."
+  ],
+  "requiere": [
+    "datos/04",
+    "datos/13",
+    "deteccion/02"
+  ],
+  "minutos": 295,
+  "bibliografia": [
+    {
+      "ref": "alert-bench",
+      "grupo": "base",
+      "para_que": "En inglés, los §§3.3 y 5.3. Es la primera lectura de la práctica: qué dice y qué no una búsqueda vacía."
+    },
+    {
+      "ref": "python-sqlite-es",
+      "grupo": "base",
+      "para_que": "`set_authorizer` y «Como trabajar con URIs SQLite». Es la segunda lectura: los dos límites del programa."
+    },
+    {
+      "ref": "python-sqlite-en",
+      "grupo": "base",
+      "para_que": "La misma página en inglés: `set_authorizer` y «How to work with SQLite URIs»."
+    },
+    {
+      "ref": "sqlite-autorizador",
+      "grupo": "profundizar",
+      "para_que": "En inglés. Cuándo le pregunta SQLite a tu función, y qué otros límites conviene sumar si las consultas vienen de afuera."
+    }
+  ],
+  "decision": {
+    "paso": "chequeo-2",
+    "pregunta": "c2-1"
+  },
+  "pasos": [
+    {
+      "id": "previa",
+      "tipo": "pregunta_previa",
+      "titulo": "Cero filas (7 min)",
+      "texto": "Caso ficticio. Trabajás en un complejo de aguas termales. Un agente, un programa donde un modelo de lenguaje elige los pasos, puede escribir consultas sobre los registros de ingresos y un programa las corre. Le preguntás si alguien entró al equipo de las carpetas anoche de 20:00 a 22:00. La consulta corre sin ningún error y da cero filas. El agente escribe: «Nadie entró». ¿Lo darías por cierto? Escribí todas las razones que se te ocurran por las que podría dar cero aunque alguien haya entrado, y cómo comprobarías cada una. ¿Qué le impedirías hacer a ese agente en la base, y cómo? Contestá sin buscar nada. Anotá también qué dato te haría cambiar de idea. Guardá tu respuesta: la vas a revisar al final.",
+      "sin_ia": true
+    },
+    {
+      "id": "repaso",
+      "tipo": "autoevaluacion",
+      "titulo": "Lo que ya traés (6 min)",
+      "archivo": "repaso.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura",
+      "tipo": "lectura",
+      "titulo": "Lo que el agente puede tocar (8 min)",
+      "archivo": "lectura-1.md"
+    },
+    {
+      "id": "chequeo-1",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué límite lo frena? (5 min)",
+      "archivo": "chequeo-1.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-2",
+      "tipo": "lectura",
+      "titulo": "Que corra no dice que conteste (9 min)",
+      "archivo": "lectura-2.md"
+    },
+    {
+      "id": "chequeo-2",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Contesta lo que se preguntó? (5 min)",
+      "archivo": "chequeo-2.json",
+      "sin_ia": true
+    },
+    {
+      "id": "lectura-3",
+      "tipo": "lectura",
+      "titulo": "Qué dice una búsqueda vacía (8 min)",
+      "archivo": "lectura-3.md"
+    },
+    {
+      "id": "chequeo-3",
+      "tipo": "autoevaluacion",
+      "titulo": "¿Qué se puede escribir? (5 min)",
+      "archivo": "chequeo-3.json",
+      "sin_ia": true
+    },
+    {
+      "id": "practica",
+      "tipo": "practica",
+      "titulo": "Ocho consultas sobre los ingresos de las termas (185 min)",
+      "archivo": "practica.md",
+      "lab": "labs/10-una-consulta-que-corre",
+      "verifica": "labs/10-una-consulta-que-corre/check.sh",
+      "entrega": true,
+      "solucion": "solucion-practica.md"
+    },
+    {
+      "id": "error",
+      "tipo": "error_plantado",
+      "titulo": "El informe para Damián (18 min)",
+      "archivo": "error.md",
+      "solucion": "error-solucion.md",
+      "pista": "Para cada afirmación, fijate qué se preguntó, qué miró la consulta y si a la fuente le faltaba algo."
+    },
+    {
+      "id": "final",
+      "tipo": "autoevaluacion",
+      "titulo": "Casos nuevos (24 min)",
+      "archivo": "autoevaluacion.json",
+      "sin_ia": true
+    },
+    {
+      "id": "entrega",
+      "tipo": "entrega",
+      "titulo": "Tu decisión revisada (15 min)",
+      "plantilla": "entrega.md",
+      "va_a": "progreso"
+    }
+  ]
+}

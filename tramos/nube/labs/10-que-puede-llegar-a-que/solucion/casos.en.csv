@@ -1,0 +1,7 @@
+case,solved by,why,explanation
+1,policy,The bucket is opened through the provider's API: that request doesn't cross our own network,
+2,policy,The key works from anywhere: it has to be withdrawn,
+3,network,"The way in is a connection to the database, and a rule opens it",
+4,both,"Closing the port doesn't narrow the permission, and narrowing the permission doesn't close the port",
+5,policy,You get into the console with an account: its access has to be removed,
+6,network,"It is a connection between two machines of ours, and uses no cloud credential",
