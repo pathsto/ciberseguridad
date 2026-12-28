@@ -1,12 +1,12 @@
 {
-  "original": "51d249856299",
+  "original": "2ffa1377c130",
   "titulo": "AI model security",
   "saber_antes": [
     "Explain how a model learns from its data, tell memorising from generalising and read a measurement with its limits, as in classes 8, 14 and 16 of How AI models work.",
     "Tell data from an instruction and say why what comes from outside is validated, as in class 5 of Web and application security.",
     "Read and modify a short Python program, and compute and compare a file’s hash, as in Applied cryptography.",
     "Say who attacks, what they want and which asset is at stake, as in Introduction to security and threat modeling.",
-    "Helpful but not required: class 13 of Probability, on intervals. The plan for class 2 includes the minimum from scratch."
+    "Helpful but not required: class 13 of Probability, on intervals. Class 2 explains the minimum from scratch."
   ],
   "entender": [
     "What someone who controls a model’s data, weights, file or queries can break, and which control fits each case.",
@@ -73,7 +73,7 @@
     },
     "10": {
       "titulo": "A small, chosen change: adversarial examples",
-      "practica": "What you learn: an adversarial example is an input with a small change, chosen to make the model go wrong; withstanding random noise does not mean it withstands a chosen change. Read §3 of “Explaining and Harnessing Adversarial Examples”; the section “Ejemplos antagónicos” of the Spanish Wikipedia article on adversarial machine learning gives an overview in Spanish. The class provides its own classifier of 16 by 16 drawings, circle or cross, in plain Python. Predict what will happen and measure accuracy with changes of the same size per point, first random and then chosen according to the model’s weights. Print the original and the changed drawing as text and write why many small changes in the same direction add up. Finally, add a filter that rejects abrupt jumps between neighboring points and measure it with that attack and with another that changes smoothly because it knows the filter. Result: a table with the accuracy for each size of change, random and chosen, with its margin; how many attacks get past the filter, and what the test assumed: the attacker knows the weights. Builds on classes 2 and 5."
+      "practica": "What you learn: an adversarial example is an input with a small change, chosen to make the model go wrong; withstanding random noise does not mean it withstands a chosen change. Read “Adversarial examples”, in the Wikipedia article on adversarial machine learning, and §3 of “Explaining and Harnessing Adversarial Examples”. The class provides its own classifier of 16 by 16 drawings, circle or cross, in plain Python. Predict what will happen and measure accuracy with changes of the same size per point, first random and then chosen according to the model’s weights. Print the original and the changed drawing as text and write why many small changes in the same direction add up. Finally, add a filter that rejects abrupt jumps between neighboring points and measure it with that attack and with another that changes smoothly because it knows the filter. Result: a table with the accuracy for each size of change, random and chosen, with its margin; how many attacks get past the filter, and what the test assumed: the attacker knows the weights. Builds on classes 2 and 5."
     },
     "11": {
       "titulo": "Knowing whether a record was in the training data",
@@ -81,11 +81,11 @@
     },
     "12": {
       "titulo": "Copying a model by asking questions",
-      "practica": "What you learn: whoever can query a model can collect questions and answers and build a copy; giving less detail makes the copy more expensive, it does not prevent it. Read §7 of “Stealing Machine Learning Models via Prediction APIs”; the part on model extraction in §4.4.1 of AESIA’s Guide 11, in Spanish, lists measures against it. Work with your own five-input model running in the same program, with no server or network. Build the copy with full probabilities, with two decimals, with one and with the category only, and count how many queries it takes for it to agree with the original on new cases. Then, from the defender’s side: set a limit of queries per account and see which legitimate use it cuts off and what happens if the queries are spread over several accounts. Result: a table with queries and agreement for each type of answer, and how much detail each person using the model really needs. Builds on class 2 for the margins."
+      "practica": "What you learn: whoever can query a model can collect questions and answers and build a copy; giving less detail makes the copy more expensive, it does not prevent it. Read §7 of “Stealing Machine Learning Models via Prediction APIs”; the part on model extraction in §4.4.1 of AESIA’s Guide 11, in Spanish, lists measures against it. Work with your own five-input model running in the same program, with no server or network. Build the copy with full probabilities, with two decimals, with one and with the category only, and count how many queries it takes for it to agree with the original on new cases. Then, from the defender’s side: set a limit of queries per account and see which legitimate use it cuts off and what happens if the queries are spread over several accounts. Result: a table with queries and agreement for each type of answer, and how much detail each person using the model really needs. Builds on classes 1 and 2."
     },
     "13": {
       "titulo": "Noticing that a model is getting worse",
-      "practica": "What you learn: a model that worked well can get worse because what it receives has changed; that change is called drift. Looking only at the inputs is not enough: you need cases whose answer is known. Read §3.2.1 of NIST AI 800-4 and §§3.6.1 and 3.6.4 of “Dive into Deep Learning”. With twelve weeks of invented messages and the classifier’s answers already saved, define a baseline, compare the frequency of words and categories each week, and choose a threshold using the first weeks, without looking at the last ones. In one week the messages change and the model is still right; in another the messages look the same and the model fails. Add a labelled weekly sample and decide again. Result: the list of alerts with their evidence, the false alerts, what to do about each one (review, go back to the previous version or switch off) and which personal data there is no need to keep. Builds on classes 2 and 8."
+      "practica": "What you learn: a model that worked well can get worse because what it receives has changed; that change is called drift. Looking only at the inputs is not enough: you need cases whose answer is known. Read §3.2.1 of NIST AI 800-4 and §§3.6.1 and 3.6.4 of “Dive into Deep Learning”. With twelve weeks of invented messages and the classifier’s answers already saved, define a baseline, compare the frequency of words and categories each week, and choose a threshold using the first weeks, without looking at the last ones. In one week the messages change and the model is still right; in two others the messages look the same and the model fails. Add a labelled weekly sample and decide again. Result: the list of alerts with their evidence, the false alerts, what to do about each one (review, go back to the previous version or switch off) and which personal data there is no need to keep. Builds on classes 2 and 8."
     }
   },
   "desafios": {

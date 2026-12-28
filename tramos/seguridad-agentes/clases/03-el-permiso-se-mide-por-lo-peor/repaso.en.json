@@ -1,5 +1,5 @@
 {
-  "original": "e64c4ad0ee37",
+  "original": "659a94d719e7",
   "preguntas": {
     "rep-1": {
       "enunciado": "Fictional case. In a warehouse, the function that decides an agent's permissions has the list of what is allowed: `ver_caja` (view box) and `mover_caja` (move box). Someone adds `tirar_caja` (throw box away) to the program and doesn't touch the list. The model asks for `tirar_caja`. What happens?",
@@ -17,7 +17,7 @@
         "Report that the appointment wasn't created",
         "Look in the calendar to see if the appointment is there"
       ],
-      "explicacion": "Look in the calendar. Silence doesn't say whether it was done, and repeating can leave two appointments. In class 8 of Agent design and verification, an action that can be repeated without changing the result was called idempotent; this one isn't. The second mistake states something the program doesn't know. Today you'll see a repeated action that nobody stops."
+      "explicacion": "Look in the calendar. Silence doesn't say whether it was done, and repeating can leave two appointments. An action that can be repeated without changing the result is called idempotent (class 8 of Agent design and verification covers it); this one isn't. The second mistake states something the program doesn't know. Today you'll see a repeated action that nobody stops."
     },
     "rep-3": {
       "enunciado": "Fictional case. An agent summarizes the reviews anyone leaves on a guest house's page. It only receives the reviews, sees no guest data and shows the summary to the owner. Which of the conditions that make a hidden order dangerous does it have?",
