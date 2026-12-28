@@ -10,7 +10,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivos 2 y 4: igual que en la completa. En el 2, no me pidas los permisos de la parte 1: como respaldo del rol vale cómo quedó la tabla.
 - Objetivos 1 y 3: optativos. Son los permisos y la reparación.
 - Qué te voy a pegar: las partes 2 y 4.
-- La última línea: si el objetivo 4 está en «logrado», decime que busque yo en `salidas.txt` una de las cosas que faltan en `prueba`.
+- La última línea: si los objetivos 2 y 4 están en «logrado», decime que busque yo una anotación en `cambios` y, en `salidas.txt`, una de las cosas que faltan en `prueba`.
 -->
 
 ## El caso
