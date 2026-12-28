@@ -1,11 +1,11 @@
 ---
-original: a10b15195eda
+original: 6f457799eb1a
 ---
 # Validate your project
 
 The stage project is the complete threat model of an everyday system that you choose, with a diagram, threats by STRIDE, an attack tree and proposed controls, published with its verification report.
 
-**Nobody else has to approve it.** You validate it yourself, with your agent (whichever AI assistant you use) or with the checklist at the end, and you decide whether it is done. The objectives come from the [stage plan](../tramo.json). Class 16, to go deeper, practices them with five checks; you do not need to have done it.
+**Nobody else has to approve it.** You validate it yourself, with your agent (whichever AI assistant you use) or with the checklist at the end, and you decide whether it is done. The objectives come from the [stage plan](../tramo.json). Class 16 practices them with five checks; you do not need to have done it.
 
 ## Before you paste anything
 
