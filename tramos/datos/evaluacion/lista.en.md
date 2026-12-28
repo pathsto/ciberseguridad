@@ -1,5 +1,5 @@
 ---
-original: 249ba5581880
+original: f211a2e9e416
 ---
 
 # Checklist for Data and databases
@@ -107,7 +107,7 @@ Outstanding:
 | 3. All or nothing | 12, reading 2, two writes that only count together; 14, reading 1, all the changes or none. To go deeper: 9, transactions; 10, two sessions at once |
 | 4. Reconstruct a change from the log | 15, audit logs |
 | 5. Take a privilege away and say what changes | 14, taking a privilege away, at the end of part 5 of the practice. To go deeper: 13, roles and privileges |
-| 6. Recover from a backup | 14, backups that can be restored; 16, checking after repairing |
+| 6. Recover from a backup | 14, backups that can be restored. To go deeper: 16, checking after repairing |
 
 The cases do not ask you to split a spreadsheet into tables, choose an index, pass parameters from a program or build a `DELETE` from a `SELECT`. The true or false test looks at those, with its minimum per criterion. The two questions from earlier stages have no box either: if you cannot answer one, go back to that stage.
 

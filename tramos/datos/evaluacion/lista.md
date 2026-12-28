@@ -103,7 +103,7 @@ Destacado:
 | 3. Todo o nada | 12, lectura 2, dos escrituras que valen juntas; 14, lectura 1, todos los cambios o ninguno. Para profundizar: 9, transacciones; 10, dos sesiones a la vez |
 | 4. Reconstruir un cambio con el registro | 15, registros de auditoría |
 | 5. Quitar un permiso y decir qué cambia | 14, quitar un permiso, al final de la parte 5 de la práctica. Para profundizar: 13, roles y permisos |
-| 6. Recuperar desde una copia | 14, copias que se restauran; 16, comprobar después de reparar |
+| 6. Recuperar desde una copia | 14, copias que se restauran. Para profundizar: 16, comprobar después de reparar |
 
 Los casos no piden partir una planilla en tablas, elegir un índice, pasar parámetros desde un programa ni armar un `DELETE` a partir de un `SELECT`. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio. Las dos preguntas de tramos anteriores tampoco llevan casilla: si una no te sale, volvé a ese tramo.
 
