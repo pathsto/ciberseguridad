@@ -1,5 +1,5 @@
 ---
-original: 4b087af7d7a4
+original: aac06f797f14
 ---
 
 # Validate your project
@@ -150,7 +150,7 @@ Start now: if I have not pasted my work yet, ask me for it in a single message, 
 
 ## When it is done
 
-You decide. The project is done when all seven objectives are “achieved”, or every box is ticked, and you have checked in your work the detail that shows it. There is no averaging. Any optional part you haven’t done does not count. If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
+You decide. The project is done when all seven objectives are “achieved”, or every box is ticked, and you have checked in your work the detail that shows it. There is no averaging.<!-- con-niveles  Any optional part you haven’t done does not count.--> If something stays at “not yet”, fix it and validate everything again: a fix can break another part.
 
 ## Without an agent
 

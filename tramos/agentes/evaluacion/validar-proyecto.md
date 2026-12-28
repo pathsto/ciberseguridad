@@ -144,7 +144,7 @@ Empezá ahora: si todavía no pegué mi trabajo, pedímelo en un solo mensaje, c
 
 ## Cuándo está
 
-Lo decidís vos. El proyecto está cuando los siete objetivos quedan en «logrado», o están marcadas todas las casillas, y comprobaste en tu trabajo el dato que lo muestra. No se promedia. Lo optativo que no hiciste no cuenta. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
+Lo decidís vos. El proyecto está cuando los siete objetivos quedan en «logrado», o están marcadas todas las casillas, y comprobaste en tu trabajo el dato que lo muestra. No se promedia.<!-- con-niveles  Lo optativo que no hiciste no cuenta.--> Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
 
 ## Sin agente
 
