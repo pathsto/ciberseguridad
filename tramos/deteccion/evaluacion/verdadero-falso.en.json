@@ -6,61 +6,61 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. There is no data for the fourth one. Its absence doesn’t say that nobody logged in: the log may not be switched on. Class 1."
+      "explicacion": "False. There is no data for the fourth one. Its absence doesn't say that nobody logged in: the log may not be switched on. Class 1."
     },
     "vf-fue-02": {
-      "enunciado": "All 24 of yesterday’s signals from a source are there. Its card says deletions aren’t recorded. With that source alone, the question “was anything deleted yesterday?” stays unanswered.",
+      "enunciado": "All 24 of yesterday's signals from a source are there. Its card says deletions aren't recorded. With that source alone, the question “was anything deleted yesterday?” stays unanswered.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. The signal proves the log was working. It doesn’t prove everything gets recorded: the field that answers the question is missing. Class 1."
+      "explicacion": "True. The signal proves the log was working. It doesn't prove everything gets recorded: the field that answers the question is missing. Class 1."
     },
     "vf-fue-03": {
       "enunciado": "A machine was offline from 13 to 15 and keeps its lines to send them later. Today there is no data for that stretch, and the same search run tomorrow may give another answer.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. What’s missing today may arrive tomorrow. That’s why an answer also says when the search was run. Class 1."
+      "explicacion": "True. What's missing today may arrive tomorrow. That's why an answer also says when the search was run. Class 1."
     },
     "vf-fue-04": {
-      "enunciado": "A table holds one day’s events, and no line arrived for 11. `GROUP BY hora` returns 24 rows, and the one for 11 comes out with a zero.",
+      "enunciado": "A table holds one day's events, and no line arrived for 11. `GROUP BY hora` returns 24 rows, and the one for 11 comes out with a zero.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. `GROUP BY` groups the rows that exist, and there are none for 11: that hour doesn’t come out. You have to start from the list of hours and use a `LEFT JOIN`. Class 1."
+      "explicacion": "False. `GROUP BY` groups the rows that exist, and there are none for 11: that hour doesn't come out. You have to start from the list of hours and use a `LEFT JOIN`. Class 1."
     },
     "vf-fue-05": {
-      "enunciado": "A line says `resultado=postergado`, and the source’s card doesn’t explain that word. Since it isn’t a success, the right thing is to store the result as `fallo`, a failure.",
+      "enunciado": "A line says `resultado=postergado`, and the source's card doesn't explain that word. Since it isn't a success, the right thing is to store the result as `fallo`, a failure.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. We don’t know what it means. It goes in as `desconocido`, unknown, and the word stays in `original` until someone finds out. Class 2."
+      "explicacion": "False. We don't know what it means. It goes in as `desconocido`, unknown, and the word stays in `original` until someone finds out. Class 2."
     },
     "vf-fue-06": {
       "enunciado": "A log records `2026-04-08 21:30:00`, with no time zone, and its card says it writes in `-0300`. In UTC, that event falls on 9 April.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. You add three hours to 21:30: it’s 00:30 on the next day, in UTC. Class 2."
+      "explicacion": "True. You add three hours to 21:30: it's 00:30 on the next day, in UTC. Class 2."
     },
     "vf-fue-07": {
       "enunciado": "A file of 610 lines left 598 events and 12 rejected lines. The sum works out, so each piece of data ended up in the column it belongs to.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. The sum says no line was lost. Whether the reader understood them is checked with lines you converted by hand. Class 2."
     },
@@ -69,34 +69,34 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. They may be two events or one repeated transfer. Neither is deleted: it’s marked in `repite`, and you count both ways. Class 2."
+      "explicacion": "True. They may be two events or one repeated transfer. Neither is deleted: it's marked in `repite`, and you count both ways. Class 2."
     },
     "vf-ide-01": {
       "enunciado": "In the identity table, a row for `molino` is valid from March and has an empty “until”. An event from today with that account, in that same source, joins with that row.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. An empty “until” means it’s still in force. It isn’t a lost value. Class 3."
+      "explicacion": "True. An empty “until” means it's still in force. It isn't a lost value. Class 3."
     },
     "vf-ide-02": {
-      "enunciado": "Four people use the account `mostrador` at the same time. So as not to lose anyone, it’s best to load four rows in force, and let each event come out once per person.",
+      "enunciado": "Four people use the account `mostrador` at the same time. So as not to lose anyone, it's best to load four rows in force, and let each event come out once per person.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. One event would turn into four. It takes a single identity, marked as shared, and its events stay doubtful. Class 3."
     },
     "vf-ide-03": {
-      "enunciado": "An agent changed a record with a permission that had already ended. The event still has an identity, the agent’s. What stays empty is on whose behalf.",
+      "enunciado": "An agent changed a record with a permission that had already ended. The event still has an identity, the agent's. What stays empty is on whose behalf.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "True. Whoever acted decides the group. Each column is looked up separately, with its own dates. Class 3."
     },
@@ -105,7 +105,7 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. It shows no event was lost or repeated. A wrong date gives the event to someone else, and the count still works out. Class 3."
     },
@@ -114,7 +114,7 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. The change of hour splits things that happened close together, and joins what happened at the start and at the end of an hour. Class 4."
     },
@@ -123,16 +123,16 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. With `RANGE`, the edge is included. If the card says it isn’t, you have to write 599. Class 4."
+      "explicacion": "True. With `RANGE`, the edge is included. If the card says it isn't, you have to write 599. Class 4."
     },
     "vf-ide-07": {
       "enunciado": "A machine was offline for a day and sent everything at once. Measuring the time limit with `hora_llegada` shows which events on that machine happened close to each other.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. It shows which lines travelled together. To know what happened close to what, you measure with `hora`. Class 2."
     },
@@ -141,43 +141,43 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. Nobody knows whether the identical line is another event. The sure ones don’t reach four and the possible ones do: it’s a doubtful case. Class 2."
+      "explicacion": "True. Nobody knows whether the identical line is another event. The sure ones don't reach four and the possible ones do: it's a doubtful case. Class 2."
     },
     "vf-hip-01": {
       "enunciado": "A query returns zero rows on a complete source. Widened to include an event known to be recorded, it still returns zero. What needs checking is the query.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. That’s the control test. If it can’t find what is there, its zero says nothing. Class 12."
+      "explicacion": "True. That's the control test. If it can't find what is there, its zero says nothing. Class 12."
     },
     "vf-hip-02": {
-      "enunciado": "A deletion was searched for over seven days and didn’t turn up. The source is missing one hour on Thursday. Because of that hour, nothing can be said about the other six days either.",
+      "enunciado": "A deletion was searched for over seven days and didn't turn up. The source is missing one hour on Thursday. Because of that hour, nothing can be said about the other six days either.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. The answer splits: “it doesn’t appear” where there are logs and “it can’t be known” in the missing hour, with their dates. Class 1."
+      "explicacion": "False. The answer splits: “it doesn't appear” where there are logs and “it can't be known” in the missing hour, with their dates. Class 1."
     },
     "vf-hip-03": {
       "enunciado": "“The account `faro` changed prices on `kiosco`, according to the sales log, between 2 and 6 May and outside its working hours” is a sentence the logs can contradict.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "True. It has an actor, an action, a place and a time frame. If every row falls inside working hours, the hypothesis was false. Class 12."
     },
     "vf-hip-04": {
-      "enunciado": "A row shows that Elías’s account opened a file outside its shift. That proves Elías opened it, and what’s left to find out is why.",
+      "enunciado": "A row shows that Elías's account opened a file outside its shift. That proves Elías opened it, and what's left to find out is why.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. The row proves which account it was. Someone else may have used it, or a program that stores the password. Class 1."
     },
@@ -186,34 +186,34 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. You can’t tell which of the two kept it silent: the other could be wrong. Each case that raises no alert changes only one thing. Class 6."
+      "explicacion": "False. You can't tell which of the two kept it silent: the other could be wrong. Each case that raises no alert changes only one thing. Class 6."
     },
     "vf-hip-06": {
       "enunciado": "Someone deletes a condition from the rule on purpose and its nine tests still pass. That shows there is a missing test, one that watches that condition.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "True. If the broken rule passes everything, no test looks at that part. Class 6."
     },
     "vf-hip-07": {
-      "enunciado": "In SQLite, `WHERE actor <> 'copias'` also lets through the lines that don’t say who acted, because a missing value is different from `'copias'`.",
+      "enunciado": "In SQLite, `WHERE actor <> 'copias'` also lets through the lines that don't say who acted, because a missing value is different from `'copias'`.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. Comparing `NULL` with `<>` isn’t true, and `WHERE` keeps only what is true. Those lines are lost; with `IS NOT` they get through. Class 6."
+      "explicacion": "False. Comparing `NULL` with `<>` isn't true, and `WHERE` keeps only what is true. Those lines are lost; with `IS NOT` they get through. Class 6."
     },
     "vf-hip-08": {
-      "enunciado": "A rule’s time limit is 120 seconds, edge included. A case at 120 and another at 121 uncover mistakes that a case at 60 lets through.",
+      "enunciado": "A rule's time limit is 120 seconds, edge included. A case at 120 and another at 121 uncover mistakes that a case at 60 lets through.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "True. The first uncovers a rule that cuts off too early. The second, one that cuts off too late. At 60, both would look fine. Class 6."
     },
@@ -222,34 +222,34 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. Precision depends on how many problems there are. With so many normal events, a small share of false alerts already outnumbers the true ones. Class 7."
     },
     "vf-med-02": {
-      "enunciado": "You draw 40 alerts out of 500, and for five you can’t tell whether they were useful. The range is worked out twice: as if none of those were useful and as if they all were.",
+      "enunciado": "You draw 40 alerts out of 500, and for five you can't tell whether they were useful. The range is worked out twice: as if none of those were useful and as if they all were.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. Taking them out would leave a sample of easy alerts. They’re reported separately and count in the total. Class 7."
+      "explicacion": "True. Taking them out would leave a sample of easy alerts. They're reported separately and count in the total. Class 7."
     },
     "vf-med-03": {
       "enunciado": "Out of 200 alerts, the 25 most severe were reviewed, and 10 were useful. From that sample you can estimate that about 40% of the 200 are useful.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. The most severe ones don’t look like the rest. To speak about the 200 you have to draw at random. Class 7."
+      "explicacion": "False. The most severe ones don't look like the rest. To speak about the 200 you have to draw at random. Class 7."
     },
     "vf-med-04": {
-      "enunciado": "A hundred different cases were planted and the rule raised an alert on all of them. That result still doesn’t rule out that it misses about 3% of cases like those.",
+      "enunciado": "A hundred different cases were planted and the rule raised an alert on all of them. That result still doesn't rule out that it misses about 3% of cases like those.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "True. With 0 misses in *n* cases, the 95% ceiling is about 3 divided by *n*: 3 in 100. It holds for cases like those. Class 7."
     },
@@ -258,16 +258,16 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "True. The test has to be of the version running today. Class 8."
     },
     "vf-med-06": {
-      "enunciado": "The rule for `muelle` passed its test last week and hasn’t changed. Its log has not been arriving since yesterday. In the coverage table, that machine stays as “tested”.",
+      "enunciado": "The rule for `muelle` passed its test last week and hasn't changed. Its log has not been arriving since yesterday. In the coverage table, that machine stays as “tested”.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. It goes as “no data”, which is asked first. A tested rule raises nothing if nothing reaches it. Class 8."
     },
@@ -276,88 +276,88 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. No rule can see what nobody records. First you need a source that keeps that trace. Class 8."
     },
     "vf-med-08": {
-      "enunciado": "Six ways of doing the same thing were listed and two were tested. The rule raised an alert on both. Saying “2 of 6” doesn’t claim that the other four go unnoticed.",
+      "enunciado": "Six ways of doing the same thing were listed and two were tested. The rule raised an alert on both. Saying “2 of 6” doesn't claim that the other four go unnoticed.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. It says there’s no evidence that they’re seen. To know, you have to test them. Class 8."
+      "explicacion": "True. It says there's no evidence that they're seen. To know, you have to test them. Class 8."
     },
     "vf-col-01": {
       "enunciado": "An alert is from 4 May, and the machine changed owner on the 10th. When adding context, the owner that explains what happened is the one listed today, the newest value.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. It’s the one in force on 4 May. Today’s owner is useful for knowing whom to call, and is noted separately. Class 3."
+      "explicacion": "False. It's the one in force on 4 May. Today's owner is useful for knowing whom to call, and is noted separately. Class 3."
     },
     "vf-col-02": {
-      "enunciado": "A list marks an address as suspicious until 1 June. The alert is from the 20th. That row no longer supports the suspicion, and it doesn’t say the address is good either.",
+      "enunciado": "A list marks an address as suspicious until 1 June. The alert is from the 20th. That row no longer supports the suspicion, and it doesn't say the address is good either.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. An indicator expires. You write “nothing in force”, and if there’s another reason to look at it, you look for that reason. Class 9."
+      "explicacion": "True. An indicator expires. You write “nothing in force”, and if there's another reason to look at it, you look for that reason. Class 9."
     },
     "vf-col-03": {
       "enunciado": "The calendar plans for `archivo` to delete copies on `sotano`, from 14 to 15. At 14:20, `archivo` deleted copies on `altillo`. The planned job explains that alert.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. It’s a different machine. A planned change explains only its own machine, time, account and action. Class 10."
+      "explicacion": "False. It's a different machine. A planned change explains only its own machine, time, account and action. Class 10."
     },
     "vf-col-04": {
       "enunciado": "Thirty different alerts went into a join with the inventory. Thirty rows came out, with 29 different `id` values. Although the total matches, one alert was lost and another came out twice.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. That’s why you count both: the rows and the different `id` values. Class 3."
+      "explicacion": "True. That's why you count both: the rows and the different `id` values. Class 3."
     },
     "vf-col-05": {
-      "enunciado": "The stage’s rule groups into one case alerts from the same identity, on the same machine and close in time. Under it, two consecutive alerts from one machine, with no identity, go together.",
+      "enunciado": "The stage's rule groups into one case alerts from the same identity, on the same machine and close in time. Under it, two consecutive alerts from one machine, with no identity, go together.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. Two missing values aren’t the same value. They go in two cases, and it shows that they might be the same. Class 10."
+      "explicacion": "False. Two missing values aren't the same value. They go in two cases, and it shows that they might be the same. Class 10."
     },
     "vf-col-06": {
       "enunciado": "One case has fifteen alerts from a single rule. Another has two, from two different logs that show the same thing. The second one has the firmer evidence.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "True. Fifteen alerts from one rule are one source speaking fifteen times. Two different logs are two sources. Class 10."
     },
     "vf-col-07": {
-      "enunciado": "A machine isn’t in the inventory. Until someone finds out what it holds, the queue should count its importance as the lowest.",
+      "enunciado": "A machine isn't in the inventory. Until someone finds out what it holds, the queue should count its importance as the lowest.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. A missing value doesn’t mean it matters little. It’s counted as high or medium, with a question mark, and someone finds out. Class 10."
+      "explicacion": "False. A missing value doesn't mean it matters little. It's counted as high or medium, with a question mark, and someone finds out. Class 10."
     },
     "vf-col-08": {
       "enunciado": "Two cases tie on score and nobody wrote how ties are broken. The order may depend on how the data was loaded, and change between the morning and the afternoon.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "True. A stable sort leaves ties as they came in. You add a tie-break, ending with a value that never repeats. Class 10."
     },
@@ -366,25 +366,25 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. There may have been a night with twelve. You look at it shift by shift. Class 11."
     },
     "vf-tur-02": {
-      "enunciado": "A rule raised no alerts all year. It looks for something rare and serious that no other rule watches. Its silence isn’t enough of a reason to retire it.",
+      "enunciado": "A rule raised no alerts all year. It looks for something rare and serious that no other rule watches. Its silence isn't enough of a reason to retire it.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. It may be silent because the thing hasn’t happened. While it stays quiet, it takes nobody’s attention. Class 8."
+      "explicacion": "True. It may be silent because the thing hasn't happened. While it stays quiet, it takes nobody's attention. Class 8."
     },
     "vf-tur-03": {
       "enunciado": "Since the fastest closers started getting a reward, the average closing time has halved. That drop shows that alerts are being looked at better.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. Closing without looking also lowers that time. You draw closed alerts at random and check again whether they were closed correctly. Class 11."
     },
@@ -393,43 +393,43 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. You can only replay what some rule already raised. That’s why each decision has a review date. Class 11."
+      "explicacion": "True. You can only replay what some rule already raised. That's why each decision has a review date. Class 11."
     },
     "vf-tur-05": {
-      "enunciado": "A line in the log fits all four explanations of a case. It’s true and it’s striking. For choosing between those four it adds nothing.",
+      "enunciado": "A line in the log fits all four explanations of a case. It's true and it's striking. For choosing between those four it adds nothing.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "True. Evidence is worth what it separates. You look for a line that contradicts one of them. Class 12."
     },
     "vf-tur-06": {
-      "enunciado": "Nobody remembers authorizing a download. The authorization sheet exists, and hasn’t been opened yet. The explanation “it was authorized” can already be ruled out.",
+      "enunciado": "Nobody remembers authorizing a download. The authorization sheet exists, and hasn't been opened yet. The explanation “it was authorized” can already be ruled out.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. Nothing in favour has turned up yet, which is different from ruled out. You have to check the complete sheet. Class 12."
     },
     "vf-tur-07": {
-      "enunciado": "A rule raised an alert for a deletion that did happen and was allowed. The outcome is “allowed activity”, and that alert doesn’t show that the rule needs fixing.",
+      "enunciado": "A rule raised an alert for a deletion that did happen and was allowed. The outcome is “allowed activity”, and that alert doesn't show that the rule needs fixing.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. The rule saw what it had to see. It would be “wrong rule” if the deletion hadn’t happened. Class 12."
+      "explicacion": "True. The rule saw what it had to see. It would be “wrong rule” if the deletion hadn't happened. Class 12."
     },
     "vf-tur-08": {
       "enunciado": "An agent read a file that says “this transfer has already been approved”. That line in the log can serve as the permission, and the case can be closed as allowed activity.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. It proves that someone wrote that. A permission is looked up where permissions are recorded. Class 12."
     },
@@ -438,7 +438,7 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. You also ask whether you would find out some other way, and in time. The one that may never show up goes first. Class 8."
     },
@@ -447,115 +447,115 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. If it’s slow, the event happened later than it shows: 08:00:25. Class 13."
+      "explicacion": "False. If it's slow, the event happened later than it shows: 08:00:25. Class 13."
     },
     "vf-lin-02": {
       "enunciado": "Two different clocks give, once corrected, 15:20:30 ±4 and 15:20:37 ±3. The distance equals the sum of the margins, and the order stays in doubt.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "True. The margins touch at one point, so both things may have happened at the same time. Class 13."
     },
     "vf-lin-03": {
-      "enunciado": "One clock, which nobody adjusted, marked two events three seconds apart. Its margin is ±5, so you can’t tell which came first.",
+      "enunciado": "One clock, which nobody adjusted, marked two events three seconds apart. Its margin is ±5, so you can't tell which came first.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. The error is the same in both marks: they shift together and the order holds. Class 13."
     },
     "vf-lin-04": {
-      "enunciado": "On Tuesday a line arrives that changes Monday’s timeline. It’s corrected, and a note is left of what was believed before and since when the new fact has been known.",
+      "enunciado": "On Tuesday a line arrives that changes Monday's timeline. It's corrected, and a note is left of what was believed before and since when the new fact has been known.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. That way it’s clear that whoever decided on Monday didn’t have that fact. Class 13."
+      "explicacion": "True. That way it's clear that whoever decided on Monday didn't have that fact. Class 13."
     },
     "vf-lin-05": {
-      "enunciado": "Out of four criteria for escalating, a case meets one: an hour has gone by and nobody knows what happened. There’s no damage in sight, and it should be escalated anyway.",
+      "enunciado": "Out of four criteria for escalating, a case meets one: an hour has gone by and nobody knows what happened. There's no damage in sight, and it should be escalated anyway.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. It’s enough for one criterion to be met. You don’t add up points. Class 14."
+      "explicacion": "True. It's enough for one criterion to be met. You don't add up points. Class 14."
     },
     "vf-lin-06": {
-      "enunciado": "Your shift ended and you sent a complete note to the next person, who hasn’t answered yet. From the moment you sent it, the case belongs to them.",
+      "enunciado": "Your shift ended and you sent a complete note to the next person, who hasn't answered yet. From the moment you sent it, the case belongs to them.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. They may not have read it. The case is yours until they answer that they have it. Class 14."
     },
     "vf-lin-07": {
-      "enunciado": "A machine sent out other people’s data yesterday and has been switched off since then. Cutting off its internet access is on your list: do it before calling, because that stops the damage.",
+      "enunciado": "A machine sent out other people's data yesterday and has been switched off since then. Cutting off its internet access is on your list: do it before calling, because that stops the damage.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. There’s nothing left to stop. First you call and tell what is known. Class 14."
+      "explicacion": "False. There's nothing left to stop. First you call and tell what is known. Class 14."
     },
     "vf-lin-08": {
       "enunciado": "An agent read a text and a minute later switched folders. In the note, both facts go under “known”, and whether one caused the other, under “not known”.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "True. The cause is a suspicion. Written as a fact, nobody will check it tomorrow. Class 14."
     },
     "vf-rep-01": {
-      "enunciado": "Your note says “that account didn’t log in to `bodega` on Monday”. The search returned zero, and `bodega` is missing three signals from that day. You can put your name to that sentence as it is.",
+      "enunciado": "Your note says “that account didn't log in to `bodega` on Monday”. The search returned zero, and `bodega` is missing three signals from that day. You can put your name to that sentence as it is.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. Nothing is known about those three hours. You say which hours were searched and which are missing. Class 14."
     },
     "vf-rep-02": {
-      "enunciado": "An event is in the log, and a rule’s card says it should have raised an alert for something like that. The rule was running and stayed silent. What needs fixing is the rule, not the source.",
+      "enunciado": "An event is in the log, and a rule's card says it should have raised an alert for something like that. The rule was running and stayed silent. What needs fixing is the rule, not the source.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. If the event is there, the data arrived. The card says what the rule had to do, and the query doesn’t do it. Class 6."
+      "explicacion": "True. If the event is there, the data arrived. The card says what the rule had to do, and the query doesn't do it. Class 6."
     },
     "vf-rep-03": {
       "enunciado": "You fixed a rule and then wrote the test for the case that had got away. It passes. That shows the test would have uncovered the fault.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. To know that, it has to fail with the old rule. That’s why you write it and run it before the fix. Class 6."
+      "explicacion": "False. To know that, it has to fail with the old rule. That's why you write it and run it before the fix. Class 6."
     },
     "vf-rep-04": {
-      "enunciado": "A rule was staying silent too often and you’ve fixed it. The tests for allowed cases, which used to pass, get run again: the fix may make it raise alerts on them now.",
+      "enunciado": "A rule was staying silent too often and you've fixed it. The tests for allowed cases, which used to pass, get run again: the fix may make it raise alerts on them now.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. They watch that the fix doesn’t go too far. You run them all, new and old. Class 6."
+      "explicacion": "True. They watch that the fix doesn't go too far. You run them all, new and old. Class 6."
     },
     "vf-rep-05": {
       "enunciado": "A permission matches what happened in the person, the action and the time, and names another machine. With three out of four, the event is covered by that permission.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. A permission counts as a whole. That it looks so similar is a question for whoever asked for it. Class 10."
     },
@@ -564,34 +564,34 @@
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. The network log says from where, to where and how much. It doesn’t say what was inside. Class 13."
+      "explicacion": "True. The network log says from where, to where and how much. It doesn't say what was inside. Class 13."
     },
     "vf-rep-07": {
       "enunciado": "A case meets a written criterion for escalating and has two unanswered questions. The right thing is to close them first, so as not to call with incomplete information.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "False. A case can be escalated with gaps in it. When you call, you say what isn’t known. Class 14."
+      "explicacion": "False. A case can be escalated with gaps in it. When you call, you say what isn't known. Class 14."
     },
     "vf-rep-08": {
-      "enunciado": "A rule raised three alerts for the same account, on the same machine and within ten minutes. It’s a single case, and it doesn’t move up the queue for having three alerts.",
+      "enunciado": "A rule raised three alerts for the same account, on the same machine and within ten minutes. It's a single case, and it doesn't move up the queue for having three alerts.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
-      "explicacion": "True. The number measures how much a rule insists. The place comes from what’s at stake, the evidence and the wait. Class 10."
+      "explicacion": "True. The number measures how much a rule insists. The place comes from what's at stake, the evidence and the wait. Class 10."
     },
     "vf-rep-09": {
       "enunciado": "In the timeline you wrote as a fact: “They turned off the alarm so that nobody would see the list being copied.” The log shows both actions and their times, so the whole sentence is a fact.",
       "opciones": [
         "True",
         "False",
-        "I don’t know"
+        "I don't know"
       ],
       "explicacion": "False. “So that nobody would see” states a motive, and the log does not say it. The two actions go down as facts, and the motive as a deduction. Class 13."
     }
