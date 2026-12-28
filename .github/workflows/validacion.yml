@@ -28,6 +28,7 @@ jobs:
     timeout-minutes: 10
     outputs:
       pruebas: ${{ steps.buscar.outputs.pruebas }}
+      pruebas_2: ${{ steps.buscar.outputs.pruebas_2 }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -191,6 +192,7 @@ jobs:
   laboratorio:
     name: ${{ matrix.prueba.lab }} (${{ matrix.prueba.modo }})
     needs: contenido
+    # GitHub admite 256 trabajos por matriz: los que no entran acá van en laboratorio_2, con los mismos pasos.
     # Corre aunque falle un JSON; sin laboratorios para correr se saltea y el workflow termina bien.
     if: ${{ !cancelled() && needs.contenido.outputs.pruebas != '' && needs.contenido.outputs.pruebas != '[]' }}
     runs-on: ubuntu-24.04
@@ -199,7 +201,7 @@ jobs:
       fail-fast: false
       matrix:
         prueba: ${{ fromJSON(needs.contenido.outputs.pruebas || '[]') }}
-    steps:
+    steps: &pasos_laboratorio
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
@@ -209,6 +211,19 @@ jobs:
           LAB: ${{ matrix.prueba.lab }}
           MODO: ${{ matrix.prueba.modo }}
         run: .github/probar-lab.sh "$LAB" "$MODO"
+
+  laboratorio_2:
+    name: ${{ matrix.prueba.lab }} (${{ matrix.prueba.modo }})
+    needs: contenido
+    # El resto de los laboratorios. Con 256 trabajos o menos, su lista es [] y se saltea.
+    if: ${{ !cancelled() && needs.contenido.outputs.pruebas_2 != '' && needs.contenido.outputs.pruebas_2 != '[]' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        prueba: ${{ fromJSON(needs.contenido.outputs.pruebas_2 || '[]') }}
+    steps: *pasos_laboratorio
 
   buscar:
     name: Lista de desafíos
@@ -275,7 +290,7 @@ jobs:
     # Con este nombre se lo busca al relanzar (avisar-al-sitio.yml).
     name: Rearmar pathsto.org
     # Depende de todos los de arriba: uno nuevo va también acá.
-    needs: [contenido, laboratorio, buscar, desafio]
+    needs: [contenido, laboratorio, laboratorio_2, buscar, desafio]
     # Solo tras un push a main con todo en verde. Una matriz salteada vale si su lista salió vacía; un trabajo que
     # falló, se canceló o se salteó por otra causa, no.
     if: >-
@@ -283,6 +298,7 @@ jobs:
       && github.event_name == 'push' && github.ref == 'refs/heads/main' && github.repository == 'pathsto/ciberseguridad'
       && needs.contenido.result == 'success' && needs.buscar.result == 'success'
       && (needs.laboratorio.result == 'success' || (needs.laboratorio.result == 'skipped' && needs.contenido.outputs.pruebas == '[]'))
+      && (needs.laboratorio_2.result == 'success' || (needs.laboratorio_2.result == 'skipped' && needs.contenido.outputs.pruebas_2 == '[]'))
       && (needs.desafio.result == 'success' || (needs.desafio.result == 'skipped' && needs.buscar.outputs.pruebas == '[]')) }}
     permissions:
       actions: read
