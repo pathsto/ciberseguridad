@@ -1,5 +1,5 @@
 {
-  "original": "a35160f2a8a0",
+  "original": "8d7cd6a84d9b",
   "preguntas": {
     "vf-cla-01": {
       "enunciado": "A table of canoes has the key `numero`. The fact that the database accepted a row with number 14 shows that the canoe exists.",
@@ -152,7 +152,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "False. They may have been another 4. To find out you have to look at which ones they are, for example with `RETURNING`. Class 14."
+      "explicacion": "False. They may have been another 4. To find out you have to look at which ones they are, for example by comparing the rows with those in a backup. Class 14."
     },
     "vf-cam-02": {
       "enunciado": "On the same table, `COUNT(*)` gives 18 and `COUNT(patente)` gives 15. That tells you that 3 rows have no plate (`patente`).",

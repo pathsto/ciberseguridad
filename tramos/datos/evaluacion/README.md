@@ -61,7 +61,7 @@ El examinador sirve para practicar más y para recibir repreguntas, pero no reem
 Cuando se cumplen las dos cosas a la vez:
 
 - **Los seis criterios en «logrado» o «destacado»**, con evidencia copiada en la lista, **en un caso nuevo y en su variante**, resueltos en días distintos.
-- **El examen de verdadero o falso aprobado** (26 puntos o más de 32, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: los casos no piden partir una planilla en tablas, elegir un índice, pasar parámetros desde un programa ni armar un `DELETE` a partir de un `SELECT`, y de eso se ocupa solo el examen.
+- **El examen de verdadero o falso aprobado** (26 puntos o más de 32, y al menos 2 en cada criterio), por separado. El mínimo por criterio no sobra: los casos no piden partir una planilla en tablas, elegir un índice, pasar parámetros desde un programa ni armar un `DELETE` a partir de un `SELECT`. De eso, lo que enseñan las clases que te pide el tramo lo mira solo el examen.
 
 No hay promedio: un criterio en «todavía no» no se compensa con otro en «destacado» ni con un buen puntaje en el examen. La devolución del examinador no cuenta para esta regla, ni a favor ni en contra.
 

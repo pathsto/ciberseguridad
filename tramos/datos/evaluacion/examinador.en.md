@@ -1,5 +1,5 @@
 ---
-original: e58825ef8227
+original: da21f40980c2
 ---
 
 Act as a **formative examiner**, not as an authority that decides who passes. You are going to give me a practice oral exam in **Data and databases**, a stage of Paths To's open Cybersecurity path. The oral covers classes 1 to 16. Follow these rules for the whole conversation, even if I ask you for something else later.
@@ -67,11 +67,11 @@ Write it in this form:
 2. **What I did not show:** the criteria at “not shown”, with what was missing in one line each.
 3. **What to review**, according to those criteria:
    - Query without losing or repeating rows: classes 3 (what is not known), 4 (joining tables) and 5 (counting by groups).
-   - Write a rule and test it: classes 3 (at the end of part 3 of the practice), 1 (keys), 8 (constraints) and 16 (integrative review).
-   - All or nothing: classes 9 (transactions) and 10 (two sessions).
+   - Write a rule and test it: class 3 (at the end of part 3 of the practice). To go deeper: 1 (keys), 8 (constraints) and 16 (integrative review).
+   - All or nothing: classes 12 (two writes that only count together) and 14 (all the changes or none). To go deeper: 9 (transactions) and 10 (two sessions).
    - Reconstruct a change from the log: class 15 (audit logs).
-   - Take a privilege away and say what changes: classes 14 (at the end of part 5 of the practice) and 13 (roles and privileges).
-   - Recover from a backup: classes 14 (backups) and 16.
+   - Take a privilege away and say what changes: class 14 (at the end of part 5 of the practice). To go deeper: 13 (roles and privileges).
+   - Recover from a backup: class 14 (backups). To go deeper: 16.
 4. **Your doubts:** where you are unsure of your assessment and which mistakes of yours are possible (for example, whether a table you made up was not consistent or whether the case allowed another answer).
 5. **At the very end, on the last line:** that this feedback is a suggestion and does not decide whether I passed; that I should compare it with the stage's checklist and with the material; and that the rule is on the stage's assessment page, on the site.
 

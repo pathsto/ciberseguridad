@@ -1,5 +1,5 @@
 ---
-original: f211a2e9e416
+original: fbb999af894a
 ---
 
 # Checklist for Data and databases
@@ -109,7 +109,7 @@ Outstanding:
 | 5. Take a privilege away and say what changes | 14, taking a privilege away, at the end of part 5 of the practice. To go deeper: 13, roles and privileges |
 | 6. Recover from a backup | 14, backups that can be restored. To go deeper: 16, checking after repairing |
 
-The cases do not ask you to split a spreadsheet into tables, choose an index, pass parameters from a program or build a `DELETE` from a `SELECT`. The true or false test looks at those, with its minimum per criterion. The two questions from earlier stages have no box either: if you cannot answer one, go back to that stage.
+The cases do not ask you to split a spreadsheet into tables, choose an index, pass parameters from a program or build a `DELETE` from a `SELECT`. Of that, the true or false test looks at what is taught in the classes this stage asks you to do, with its minimum per criterion. The two questions from earlier stages have no box either: if you cannot answer one, go back to that stage.
 
 ## Where it comes from
 

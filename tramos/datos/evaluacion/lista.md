@@ -105,7 +105,7 @@ Destacado:
 | 5. Quitar un permiso y decir qué cambia | 14, quitar un permiso, al final de la parte 5 de la práctica. Para profundizar: 13, roles y permisos |
 | 6. Recuperar desde una copia | 14, copias que se restauran. Para profundizar: 16, comprobar después de reparar |
 
-Los casos no piden partir una planilla en tablas, elegir un índice, pasar parámetros desde un programa ni armar un `DELETE` a partir de un `SELECT`. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio. Las dos preguntas de tramos anteriores tampoco llevan casilla: si una no te sale, volvé a ese tramo.
+Los casos no piden partir una planilla en tablas, elegir un índice, pasar parámetros desde un programa ni armar un `DELETE` a partir de un `SELECT`. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio. Las dos preguntas de tramos anteriores tampoco llevan casilla: si una no te sale, volvé a ese tramo.
 
 ## De dónde sale
 

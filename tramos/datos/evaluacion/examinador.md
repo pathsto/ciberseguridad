@@ -63,11 +63,11 @@ Escribila con esta forma:
 2. **Qué no demostré:** los criterios en «no demostrado», con lo que faltó en una línea cada uno.
 3. **Qué repasar**, según esos criterios:
    - Consultar sin perder ni repetir filas: clases 3 (lo que no se sabe), 4 (unir tablas) y 5 (contar por grupos).
-   - Escribir una regla y probarla: clases 3 (al final de la parte 3 de la práctica), 1 (claves), 8 (restricciones) y 16 (repaso integrador).
-   - Todo o nada: clases 9 (transacciones) y 10 (dos sesiones).
+   - Escribir una regla y probarla: clase 3 (al final de la parte 3 de la práctica). Para profundizar: 1 (claves), 8 (restricciones) y 16 (repaso integrador).
+   - Todo o nada: clases 12 (dos escrituras que valen juntas) y 14 (todos los cambios o ninguno). Para profundizar: 9 (transacciones) y 10 (dos sesiones).
    - Reconstruir un cambio con el registro: clase 15 (registros de auditoría).
-   - Quitar un permiso y decir qué cambia: clases 14 (al final de la parte 5 de la práctica) y 13 (roles y permisos).
-   - Recuperar desde una copia: clases 14 (copias) y 16.
+   - Quitar un permiso y decir qué cambia: clase 14 (al final de la parte 5 de la práctica). Para profundizar: 13 (roles y permisos).
+   - Recuperar desde una copia: clase 14 (copias). Para profundizar: 16.
 4. **Tus dudas:** dónde no estás seguro de tu evaluación y qué errores tuyos son posibles (por ejemplo, si una tabla que inventaste no era coherente o si el caso admitía otra respuesta).
 5. **Al final de todo, en la última línea:** que esta devolución es una sugerencia y no decide si aprobé; que la compare con la lista del tramo y con el material; y que la regla está en la página de la evaluación del tramo, en el sitio.
 
