@@ -3,7 +3,7 @@
 Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste de la clase 1 a la 16. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
 
 <!-- con-niveles
-**Si hacés solo lo esencial:** elegí el par A y A2. B y B2 son para la versión completa. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+**Si hacés solo lo esencial:** elegí el par A y A2. B y B2 son para la versión completa. Si algo queda en «todavía no», no sigas con B: repasá y pedile a tu asistente un caso nuevo y su variante sobre las clases 1, 5, 6, 7, 8, 9, 11 y 12, con los mismos seis criterios. O esperá unas semanas y volvé a resolver A y A2 sin mirar lo que habías escrito. Las dos formas cuentan, siempre que el caso y su variante sean en días distintos.
 -->
 
 **Se resuelven en tu computadora, con lo que ya tenés instalado.** Los programas son cortos y los escribimos para el caso, con fallas a propósito: no los uses para proteger nada. Las cuentas, las claves y los datos son inventados. No pongas ninguno tuyo.
