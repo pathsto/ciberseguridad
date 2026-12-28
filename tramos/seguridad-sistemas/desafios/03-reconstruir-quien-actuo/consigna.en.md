@@ -1,11 +1,11 @@
 ---
-original: 85e06a78c93c
+original: 9427f48c35e0
 ---
 
 In a chess league the result of a game changed, and on the same day someone stopped working there. You reconstruct what happened, decide what is proved, find which access was left open and fix the program that accepts an agent's permits.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Kerberos uses class 12, to go deeper: you can skip statements 8 and 9 in part 2 and ways in c, d, e and f in part 3. Do everything else.
+**If you did only the essential classes, there is a shorter version.** Statements 8 and 9 in part 2 and ways in c, d, e and f in part 3 use class 12, to go deeper: you can skip them. Do everything else.
 -->
 
 - **Help allowed: documentation.** The readings of classes 11 to 14 and the pages they link to are fine. The assistant is optional and only comes in once you have finished.

@@ -1,11 +1,11 @@
 ---
-original: ec491f8bd9ea
+original: bde161197b5e
 ---
 
 An orchestra's sheet music archive works well, and that is the problem: nobody looked at how much more it can do. You write the unit it should have, say who stops each request, decide whether a fix is already running and change a key that was left in plain sight. At every step, the service has to keep working.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** AppArmor uses class 7, to go deeper: in part 2 you can skip a and b, and in part 5, the tests of the profile. So the eight tests in part 5 are not needed: four are enough, one that works and one that fails for the unit, and the same for the key. Do everything else.
+**If you did only the essential classes, there is a shorter version.** In part 2, a and b use class 7, to go deeper: you can skip them, and also the tests of the profile in part 5. So the eight tests in part 5 are not needed: four are enough, one that works and one that fails for the unit, and the same for the key. Do everything else.
 -->
 
 - **Help allowed: documentation.** The readings of classes 6 to 10 and the pages they link to are fine. The assistant is optional and only comes in once you have finished.

@@ -1,11 +1,11 @@
 ---
-original: 23d5b9afb086
+original: da859c44a270
 ---
 
 A circus school has a machine that lets in more people than it should. You compare what was decided with what is there, decide ten logins, and write how it has to end up and in which order to change it. If you close too much, someone cannot work or the nightly backup is lost.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** The box office uses PAM, from class 2, to go deeper: in part 2 you can skip a, b, c, d and k. Do everything else.
+**If you did only the essential classes, there is a shorter version.** In part 2, a, b, c, d and k use class 2, to go deeper: you can skip them. Do everything else.
 -->
 
 - **Help allowed: documentation.** The readings of classes 1 to 5 and the manual pages they link to are fine. The assistant is optional and only comes in once you have finished.

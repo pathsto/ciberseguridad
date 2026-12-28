@@ -1,7 +1,7 @@
 En una liga de ajedrez cambió el resultado de una partida, y el mismo día alguien dejó de trabajar ahí. Reconstruís qué pasó, decidís qué está probado, encontrás qué accesos quedaron abiertos y corregís el programa que acepta los permisos de un agente.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Kerberos usa la clase 12, para profundizar: podés saltear las frases 8 y 9 de la parte 2 y las entradas c, d, e y f de la 3. Hacé todo lo demás.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Las afirmaciones 8 y 9 de la parte 2 y los caminos c, d, e y f de la 3 usan la clase 12, para profundizar: podés saltearlos. Hacé todo lo demás.
 -->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 11 a 14 y las páginas que enlazan. El asistente es optativo y entra recién cuando terminaste.

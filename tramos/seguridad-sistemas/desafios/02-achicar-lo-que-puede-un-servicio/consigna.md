@@ -1,7 +1,7 @@
 El archivo de partituras de una orquesta funciona bien, y ese es el problema: nadie miró cuánto más puede hacer. Escribís la unidad que le corresponde, decís quién frena cada pedido, decidís si un arreglo ya está corriendo y cambiás una clave que quedó a la vista. En cada paso, el servicio tiene que seguir andando.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** AppArmor usa la clase 7, para profundizar: en la parte 2 podés saltear a y b, y en la 5, las pruebas del perfil. Entonces no hacen falta las ocho pruebas de la parte 5: alcanzan cuatro, una que anda y una que falla de la unidad, y lo mismo de la clave. Hacé todo lo demás.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** En la parte 2, a y b usan la clase 7, para profundizar: podés saltearlas, y también las pruebas del perfil en la parte 5. Entonces no hacen falta las ocho pruebas de la parte 5: alcanzan cuatro, una que anda y una que falla de la unidad, y lo mismo de la clave. Hacé todo lo demás.
 -->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 6 a 10 y las páginas que enlazan. El asistente es optativo y entra recién cuando terminaste.

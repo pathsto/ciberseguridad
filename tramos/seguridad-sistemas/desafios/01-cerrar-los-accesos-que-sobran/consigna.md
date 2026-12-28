@@ -1,7 +1,7 @@
 Una escuela de circo tiene un equipo al que entra más gente de la que debería. Comparás lo decidido con lo que hay, decidís diez ingresos, escribís cómo tiene que quedar y en qué orden se cambia. Si cerrás de más, alguien se queda sin trabajar o se pierde la copia de la noche.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La boletería usa PAM, de la clase 2, para profundizar: en la parte 2 podés saltear a, b, c, d y k. Hacé todo lo demás.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** En la parte 2, a, b, c, d y k usan la clase 2, para profundizar: podés saltearlas. Hacé todo lo demás.
 -->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 1 a 5 y las páginas de manual que enlazan. El asistente es optativo y entra recién cuando terminaste.
