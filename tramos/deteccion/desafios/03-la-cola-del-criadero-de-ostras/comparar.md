@@ -1,6 +1,8 @@
 Va en el mismo orden que la consigna: podés leer una parte y corregir antes de pasar a la siguiente. Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** andá directo a la parte 2.
+-->
 
 ## 1. El contexto
 
@@ -50,7 +52,7 @@ En A15 y A16, el dueño que valía a esa hora es Wanda: `ventas` cambió de mano
 - Se ve que falta la importancia de `camara`, y no cuenta como la más baja.
 - Con tus pesos y tus valores, las sumas dan lo que escribiste, y los empates se resuelven con tu regla.
 
-**El objetivo 2 queda en «logrado»** si los casos coinciden, si se cumplen esos cinco puntos, si tu criterio no usa la gravedad de la herramienta ni la cantidad de alertas y si anotaste qué cambia al mover un peso. En la versión esencial, con esto terminás.
+**El objetivo 2 queda en «logrado»** si los casos coinciden, si se cumplen esos cinco puntos, si tu criterio no usa la gravedad de la herramienta ni la cantidad de alertas y si anotaste qué cambia al mover un peso.<!-- con-niveles  En la versión esencial, con esto terminás.-->
 
 ## 3. Qué hace cada regla
 
@@ -139,7 +141,7 @@ Cada regla que cambia tiene que decir lo que pierde. Mandarla a `horario` pierde
 
 ## 5. Cómo seguir
 
-- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa, y el 2 en la esencial. Guardá tu trabajo.
+- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cuatro objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cuatro en la completa, y el 2 en la esencial.--> Guardá tu trabajo.
 - **Alguno en «todavía no»:** corregí y repetí la parte que corresponde. Si necesitaste copiar la solución, cerrala y escribila de nuevo otro día, sin mirar.
 - **Si un asistente te dijo otra cosa,** corré `repasar.py` o buscá el renglón en `papeles.txt`. Vale lo que está ahí.
 

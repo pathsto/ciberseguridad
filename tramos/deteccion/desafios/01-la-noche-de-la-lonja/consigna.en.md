@@ -1,10 +1,12 @@
 ---
-original: 3a185e7e5fa0
+original: dc481604259b
 ---
 
 A fish market in a port, where the catch is auctioned, has three logs of the same night, and each one says things its own way. You turn them into one same shape, find out who was behind each name, join two sources by time and say which questions are left without an answer.
 
+<!-- con-niveles
 **The essential classes are enough.** Class 4 helps, but it is to go deeper: you do not need it. You can write the rule in part 3 as steps.
+-->
 
 - **Help allowed: documentation.** The class readings, the [Python](https://docs.python.org/3/library/sqlite3.html) documentation and the [SQLite](https://www.sqlite.org/lang_datefunc.html) documentation are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On your computer, with Python 3.9 or later, which already includes SQLite. There is nothing to install. There are 60 lines: you can also do all of it on paper or in a spreadsheet.

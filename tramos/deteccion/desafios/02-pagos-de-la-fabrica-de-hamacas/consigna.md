@@ -1,6 +1,8 @@
 Una regla pasó sus tres pruebas y un informe dice que acierta el 91 %. Escribís los casos que faltaban, la reparás, calculás qué esperar de ella en un mes común y mostrás por dónde se le escapa el problema igual.
 
+<!-- con-niveles
 **Alcanza con las clases esenciales.** La 5 ayuda, pero es para profundizar: no hace falta.
+-->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de [SQLite](https://www.sqlite.org/lang_datefunc.html), en inglés. El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En tu computadora, con Python 3.9 o posterior, que ya trae SQLite. No se instala nada. Si no podés correrlo, seguí la regla en papel, caso por caso, y anotá «leído» en lugar de «ejecutado».

@@ -1,8 +1,10 @@
 En un criadero de ostras sonaron 26 alertas en tres días, y quien atiende ya no las mira. Les sumás contexto, las juntás en casos, las ordenás y decidís qué hace cada regla para que nadie reciba más de dos por turno. Después comprobás que los cuatro casos que importaban no se hayan perdido.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 9, y la 3 y la 4 usan la 11. Son para profundizar: podés saltearlas. Hacé la 2, que es la del objetivo 2, y sacá los datos del equipo y de los cambios de los papeles del caso.
+-->
 
-- **Qué bajás.** Cuatro archivos. **No abras `despues.csv` hasta la parte 3:** cuenta lo que se supo una semana más tarde. Para la versión esencial alcanza con `alertas.csv` y `papeles.txt`.
+- **Qué bajás.** Cuatro archivos. **No abras `despues.csv` hasta la parte 3:** cuenta lo que se supo una semana más tarde.<!-- con-niveles  Para la versión esencial alcanza con `alertas.csv` y `papeles.txt`.-->
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases y la documentación de [Python](https://docs.python.org/es/3/howto/sorting.html). El asistente es optativo y entra recién cuando terminaste.
 - **Dónde se hace.** En papel, en una planilla o con Python 3.9 o posterior. No se instala nada.
 - **A tu ritmo.** Podés cortar al terminar cualquier parte y no hay límite de intentos.
@@ -79,7 +81,7 @@ Al final, en pocas líneas: dos cosas que **no** demuestra haber vuelto a pasar 
 
 ## Qué entregás
 
-Un solo texto con las cuatro partes. En la 3, los seis renglones de `decisiones.csv` y las condiciones en palabras. En la versión esencial, solo la parte 2.
+Un solo texto con las cuatro partes. En la 3, los seis renglones de `decisiones.csv` y las condiciones en palabras.<!-- con-niveles  En la versión esencial, solo la parte 2.-->
 
 ## Comprobá tu trabajo
 
@@ -95,15 +97,17 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Tu firma:** en cada regla que cambia, marcá la frase que dice qué se pierde.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato concreto de cada uno. En la versión esencial cuenta solo el objetivo 2. Lo decidís vos.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y comprobaste un dato concreto de cada uno.<!-- con-niveles  En la versión esencial cuenta solo el objetivo 2.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo con tu trabajo terminado, porque trae los resultados adentro, y antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** cerca del comienzo del texto, con «esencial» o «completa».
-- **Cuando te pida el trabajo,** pegá tus cuatro partes en un solo mensaje, sin datos personales. En la esencial, solo la parte 2.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá tus cuatro partes en un solo mensaje, sin datos personales.<!-- con-niveles  En la esencial, solo la parte 2.-->
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con un dato concreto. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 
 **Puede equivocarse**, también cuando suena seguro: puede contar mal un turno, preferir su propio orden o dar por logrado algo que no lo está. No le creas sin mirar:
 

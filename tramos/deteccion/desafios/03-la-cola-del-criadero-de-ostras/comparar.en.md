@@ -1,10 +1,12 @@
 ---
-original: 87933df692c6
+original: 63f90080aff2
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** go straight to part 2.
+-->
 
 ## 1. The context
 
@@ -54,7 +56,7 @@ For A15 and A16, the owner valid at that time is Wanda: `ventas` changed hands o
 - It can be seen that the importance of `camara` is missing, and it does not count as the lowest.
 - With your weights and your values, the sums give what you wrote, and ties are settled with your rule.
 
-**Objective 2 is “achieved”** if the cases match, if those five points are met, if your criterion does not use the severity the tool set or the number of alerts, and if you wrote down what changes when a weight is moved. In the essential version, you are done here.
+**Objective 2 is “achieved”** if the cases match, if those five points are met, if your criterion does not use the severity the tool set or the number of alerts, and if you wrote down what changes when a weight is moved.<!-- con-niveles  In the essential version, you are done here.-->
 
 ## 3. What each rule does
 
@@ -143,7 +145,7 @@ Each rule that changes has to say what it loses. Sending it to `horario` loses t
 
 ## 5. How to go on
 
-- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version, and objective 2 in the essential one. Keep your work.
+- **<!-- con-niveles The objectives of your version--><!-- sin-niveles -->All four objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete.<!-- con-niveles  That is all four in the full version, and objective 2 in the essential one.--> Keep your work.
 - **Any of them “not yet”:** fix it and repeat the part it belongs to. If you had to copy the solution, close it and write it again another day, without looking.
 - **If an assistant told you something else,** run `repasar.py` or look up the row in `papeles.en.txt`. What is there is what counts.
 

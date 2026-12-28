@@ -1,12 +1,14 @@
 ---
-original: 14dffe69861f
+original: ba88387ed128
 ---
 
 At an oyster farm, 26 alerts went off in three days, and whoever handles them no longer looks at them. You add context to them, group them into cases, put them in order and decide what each rule does so that nobody gets more than two per shift. Then you check that the four cases that mattered were not lost.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version.** Part 1 uses class 9, and parts 3 and 4 use class 11. They are to go deeper: you can skip them. Do part 2, which is the one for objective 2, taking the facts about the machine and the changes from the papers in the case.
+-->
 
-- **What you download.** Four files. **Do not open `despues.csv` until part 3:** it tells what was known a week later. For the essential version, `alertas.csv` and `papeles.en.txt` are enough.
+- **What you download.** Four files. **Do not open `despues.csv` until part 3:** it tells what was known a week later.<!-- con-niveles  For the essential version, `alertas.csv` and `papeles.en.txt` are enough.-->
 - **Help allowed: documentation.** The class readings and the [Python](https://docs.python.org/3/howto/sorting.html) documentation are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On paper, in a spreadsheet or with Python 3.9 or later. There is nothing to install.
 - **At your own pace.** You can stop at the end of any part and there is no limit on attempts.
@@ -83,7 +85,7 @@ At the end, in a few lines: two things that going over the three days again does
 
 ## What you hand in
 
-A single text with the four parts. For part 3, the six rows of `decisiones.csv` and the conditions in words. In the essential version, only part 2.
+A single text with the four parts. For part 3, the six rows of `decisiones.csv` and the conditions in words.<!-- con-niveles  In the essential version, only part 2.-->
 
 ## Check your work
 
@@ -99,15 +101,17 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **Your signature:** for each rule that changes, mark the sentence that says what is lost.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and you have checked one specific fact of each. In the essential version, only objective 2 counts. You decide.
+It is complete when **all four objectives are “achieved”** and you have checked one specific fact of each.<!-- con-niveles  In the essential version, only objective 2 counts.--> You decide.
 
 ### If you want a review from your assistant
 
 It is optional. It gives you hints, and it does not decide whether you did it or pass the stage for you. The text to copy is under “Ask your assistant for a review”. Use it once your work is finished, because it has the results inside, and before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, with “essential” or “full”.
-- **When it asks for your work,** paste your four parts in a single message, without personal data. In the essential version, only part 2.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste your four parts in a single message, without personal data.<!-- con-niveles  In the essential version, only part 2.-->
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with a specific fact. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 
 **It can be wrong**, even when it sounds sure: it can miscount a shift, prefer its own order or call something achieved when it is not. Do not believe it without looking:
 

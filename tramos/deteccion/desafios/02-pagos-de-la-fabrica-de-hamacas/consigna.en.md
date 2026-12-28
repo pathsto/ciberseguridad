@@ -1,10 +1,12 @@
 ---
-original: bac0ab319728
+original: 05f4fdc0f231
 ---
 
 A rule passed its three tests and a report says it is right 91% of the time. You write the cases that were missing, repair it, work out what to expect of it in an ordinary month and show where the problem still slips past it.
 
+<!-- con-niveles
 **The essential classes are enough.** Class 5 helps, but it is to go deeper: you do not need it.
+-->
 
 - **Help allowed: documentation.** The class readings and the [SQLite](https://www.sqlite.org/lang_datefunc.html) documentation are fine. The assistant is optional and only comes in once you have finished.
 - **Where to do it.** On your computer, with Python 3.9 or later, which already includes SQLite. There is nothing to install. If you cannot run it, follow the rule on paper, case by case, and write “read” instead of “run”.
