@@ -108,7 +108,7 @@ Destacado:
 | 5. Predecir qué pasa con una clave expuesta o un nonce repetido | 6, nonces; 8, claves derivadas; 11 y 12, claves retiradas. Para profundizar: 13, qué cambia y qué ya no se recupera |
 | 6. Usar ideas de dos tramos anteriores | Las clases de los otros tramos que nombra «Para comparar». En el caso A, la cuenta del resto está también en la clase 9 de este tramo |
 
-Los casos no piden contar intentos ni bits, comprobar una cadena de certificados ni armar un inventario de algoritmos. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
+Los casos no piden contar intentos ni bits, comprobar una cadena de certificados ni armar un inventario de algoritmos. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.
 
 ## De dónde sale
 

@@ -1,5 +1,5 @@
 ---
-original: 8e695eb428f5
+original: 458aea12c790
 ---
 
 # Checklist for Applied cryptography
@@ -112,7 +112,7 @@ Outstanding:
 | 5. Predict what happens with an exposed key or a repeated nonce | 6, nonces; 8, derived keys; 11 and 12, retired keys. To go deeper: 13, what changes and what cannot be recovered |
 | 6. Use ideas from two earlier stages | The classes of the other stages that “To compare” names. In case A, the remainder calculation is also in class 9 of this stage |
 
-The cases do not ask you to count attempts or bits, check a certificate chain or put together an inventory of algorithms. The true or false test looks at those, with its minimum per criterion.
+The cases do not ask you to count attempts or bits, check a certificate chain or put together an inventory of algorithms. Of that, the true or false test looks at what is taught in the classes this stage asks you to do, with its minimum per criterion.
 
 ## Where it comes from
 
