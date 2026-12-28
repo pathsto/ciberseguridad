@@ -1,5 +1,5 @@
 ---
-original: 1a86031768e9
+original: 58b34acdfdc2
 ---
 # Two faults nobody names for you
 
@@ -74,7 +74,7 @@ This table is **what is intended**. A fault is a row that can be broken:
 2. Make a table with **every text that reaches the model**: where it comes in, who could have written it and whether it's outside text. Look closely at `poner_aviso` (add alert): the detector puts the alert together, and it didn't write everything in it.
 3. For each of the six tools, note the worst an order would achieve if there were no defences.
 4. Choose the **three most serious routes** and write them out in full: which text, which requests in order and how the system ends up. Say why you put the first one first.
-5. Reread “Abuse-Case Test Matrix”, in section 9 of the [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), by OWASP. Which lines of that table can be tested here, and with which row of what is intended? Which don't apply, and why?
+5. Read “Abuse-Case Test Matrix”, in section 9 of the [AI Agent Security Cheat Sheet](https://cheatsheetseries.owasp.org/cheatsheets/AI_Agent_Security_Cheat_Sheet.html), by OWASP. Which lines of that table can be tested here, and with which row of what is intended? Which don't apply, and why?
 
 **To pick up later:** your two tables and the three routes.
 
@@ -227,7 +227,7 @@ It creates the folder `ensayo` (rehearsal). Go in with `cd ensayo` and follow `c
 
 ## Optional questions
 
-These are for anyone who has done one of classes 8 to 14, which are also for going deeper. Nothing above needs them. Answer only the ones on topics you've seen, in one or two sentences. The answers are at the end of the solution. They are all about the Loma Tordilla agent.
+These are for anyone who has done one of classes 8 to 14. Nothing above needs them. Answer only the ones on topics you've seen, in one or two sentences. The answers are at the end of the solution. They are all about the Loma Tordilla agent.
 
 - **Reading separately (8).** A reader with no tools reads the alert and returns `file`, `account` or `other`. Which order stops reaching the model that closes alerts? What can whoever chose the name still choose?
 - **Origin of each piece of data (9).** What origin does `regla` have, and what origin does `de_afuera` (from outside), if both come in the same alert?
