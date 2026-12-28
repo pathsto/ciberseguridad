@@ -73,11 +73,11 @@ Escribila con esta forma:
 1. **Una tabla** con los seis criterios. Para cada uno: el nivel, **una cita textual mía** que lo justifique, la sección del material o de la lista en que te basás (si pudiste leerla) y qué faltó para el nivel siguiente.
 2. **Qué no demostré:** los criterios en «no demostrado», con lo que faltó en una línea cada uno.
 3. **Qué repasar**, según esos criterios:
-   - Encontrar las fallas: la clase de la falla que no vi. Son la 3 (contratos), 5 (memoria), 6 (permisos), 7 (confirmar), 8 (reintentos), 9 (límites) y 10 (registros).
-   - Probar, arreglar y predecir: clases 11 (probar el programa) y 12 (corregir por el estado final).
-   - Elegir quién lo hace: clases 2 (al final de la parte 2 de la práctica) y 1.
-   - Separar lo que dijo de lo que hizo: clases 2 (quién ejecuta), 8 y 10.
-   - Decidir con una serie: clases 13 (corridas) y 14 (costo).
+   - Encontrar las fallas: la clase de la falla que no vi. Son la 3 (contratos), 6 (permisos), 7 (confirmar) y 10 (registros). Para profundizar: 5 (memoria), 8 (reintentos) y 9 (límites).
+   - Probar, arreglar y predecir: clase 12 (corregir por el estado final). Para profundizar: 11 (probar el programa).
+   - Elegir quién lo hace: clase 2 (al final de la parte 2 de la práctica). Para profundizar: 1.
+   - Separar lo que dijo de lo que hizo: clases 2 (quién ejecuta) y 10. Para profundizar: 8.
+   - Decidir con una serie: clase 13 (corridas). Para profundizar: 14 (costo).
    - Usar los tramos anteriores: el tema de la pregunta, en Cómo funcionan los modelos de IA o en Datos y bases de datos.
 4. **Tus dudas:** dónde no estás seguro de tu evaluación y qué errores tuyos son posibles (por ejemplo, si el programa que inventaste tenía otra falla o si una cuenta no cerraba).
 5. **Al final de todo, en la última línea:** que esta devolución es una sugerencia y no decide si aprobé; que la compare con la lista del tramo y con el material; y que la regla está en la página de la evaluación del tramo, en el sitio.

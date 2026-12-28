@@ -1,5 +1,5 @@
 ---
-original: e353f0331d75
+original: 338455bb57b8
 ---
 
 # Cases to validate yourself in Agent design and verification
@@ -824,4 +824,4 @@ Were you right? Explain the match or the difference, and what these results do n
   - **c) No.** Previous: 414 + 210 = 624, and 624 ÷ 52 = 12. New: 461 + 210 = 671, and 671 ÷ 61 = 11. It spent more and each correct run cost less.
   - **d) Yes.** 5 against 2.
   - **The decision:** use the new one. The permission that checks which musician something is sent to stays, because the zero is not enough to remove it. Classes 6, 13 and 14.
-- **Two earlier stages.** **(a)** 8 out of 10: the ones it had not seen. It may have answered the other 20 from memory, and they do not say how it does with a new one. With ten questions, besides, the number can change quite a bit. AI models, classes 8 and 16. **(b)** The loan is recorded and `quedan` was not reduced: the database offers a part that is no longer there. Both changes go in the same transaction: either both are saved, or neither is. Data, class 12.
+- **Two earlier stages.** **(a)** 8 out of 10: the ones it had not seen. It may have answered the other 20 from memory, and they do not say how it does with a new one. With ten questions, besides, the number can change quite a bit. AI models, class 14, in the review. To go deeper: classes 8 and 16. **(b)** The loan is recorded and `quedan` was not reduced: the database offers a part that is no longer there. Both changes go in the same transaction: either both are saved, or neither is. Data, class 12.

@@ -108,7 +108,7 @@ Destacado:
 | 5. Decidir con una serie | 13, corridas y sorteos. Para profundizar: 14, costo por tarea cumplida |
 | 6. Usar los tramos anteriores | Las clases de *Cómo funcionan los modelos de IA* y de *Datos y bases de datos* que nombra «Para comparar» |
 
-Los casos no piden recortar un contexto por tamaño dentro de un agente, escribir un corrector de casos ni repartir un trabajo entre varios agentes. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
+Los casos no piden recortar un contexto por tamaño dentro de un agente, escribir un corrector de casos ni repartir un trabajo entre varios agentes. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.
 
 ## De dónde sale
 

@@ -1,5 +1,5 @@
 ---
-original: 34acf0738b98
+original: 7f97a795c23f
 ---
 
 # Checklist for Agent design and verification
@@ -112,7 +112,7 @@ Outstanding:
 | 5. Decide with a series | 13, runs and draws. To go deeper: 14, cost per completed task |
 | 6. Use the earlier stages | The classes of *How AI models work* and *Data and databases* named in “To compare” |
 
-The cases do not ask you to trim a context to size inside an agent, write a case grader or split a job among several agents. The true or false test looks at those, with its minimum per criterion.
+The cases do not ask you to trim a context to size inside an agent, write a case grader or split a job among several agents. Of that, the true or false test looks at what is taught in the classes this stage asks you to do, with its minimum per criterion.
 
 ## Where it comes from
 
