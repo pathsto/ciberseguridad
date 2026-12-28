@@ -1,5 +1,5 @@
 ---
-original: 0c2596ca1075
+original: a04467e5bbab
 ---
 
 It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.
