@@ -2,7 +2,9 @@
 
 Dos casos, cada uno con su variante. Todos son **ficticios**, con lugares, personas y números inventados, y ninguno sale de las clases: mezclan lo que viste de la 1 a la 14. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
 
+<!-- con-niveles
 **Si hacés solo lo esencial:** elegí cualquiera de los dos pares, A y A2 o B y B2. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+-->
 
 **Se resuelven en papel, con una calculadora.** No pruebes ningún sistema ni uses datos de personas reales. Nada de esto es asesoramiento legal ni laboral.
 

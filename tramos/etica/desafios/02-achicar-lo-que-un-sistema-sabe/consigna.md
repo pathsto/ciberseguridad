@@ -1,6 +1,8 @@
 Una cocina compartida sabe demasiado de quienes entran, y a algunos los deja afuera más que a otros. Decidís qué datos sobran sin romper lo que tiene que andar, contás los errores de cada puerta y contestás a una propuesta para vigilar más.
 
+<!-- con-niveles
 **Alcanza con las clases esenciales.** La 4, la 5 y la 6 ayudan, pero son para profundizar: no hacen falta.
+-->
 
 - **Ayuda permitida: las lecturas de las clases 4 a 7.** El asistente entra recién cuando terminaste, si querés pistas.
 - **Dónde se hace.** En papel, con calculadora, o en un archivo tuyo. Si vas a usar un asistente, conviene un archivo, para poder pegarlo. Podés cortar al terminar cualquier parte.

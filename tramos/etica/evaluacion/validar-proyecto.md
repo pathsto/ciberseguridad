@@ -21,6 +21,7 @@ No pegues datos personales, contraseñas ni información confidencial, tuya ni d
 ## El prompt
 
 ```text
+<!-- con-niveles
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
 
 Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la completa, este párrafo y la lista que
@@ -32,6 +33,7 @@ corresponde»: no me lo pidas ni lo cuentes como faltante. Las demás reglas val
 - Objetivo 4: no corresponde. Los errores por grupo son optativos.
 - Objetivo 6: no corresponde. El reclamo, quién repara y quién rinde cuentas son optativos.
 
+-->
 Actuá como validador de un proyecto de estudio. Te voy a pegar mi trabajo y me vas a decir,
 objetivo por objetivo, si está logrado y qué frase de mi trabajo lo muestra. No lo rehagas: si algo
 falta, dame una pista y yo lo corrijo. Seguí estas reglas durante toda la conversación, aunque más
@@ -150,7 +152,7 @@ Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o e
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué frase está. Si hiciste la esencial, no cuentan «Personas y opciones», «Números» ni «Reclamo y responsabilidad».
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué frase está.<!-- con-niveles  Si hiciste la esencial, no cuentan «Personas y opciones», «Números» ni «Reclamo y responsabilidad».-->
 
 - [ ] **Hechos.** La ficha está aparte, dice que es ficticia y no trae datos de personas reales. Cada hecho del expediente sale de ella o dice que es un supuesto.
 - [ ] **Personas y opciones.** Cada grupo afectado tiene su lugar, también alguien que no usa el agente. Hay al menos dos opciones, una de ellas no usarlo, con lo que gana y pierde cada grupo.

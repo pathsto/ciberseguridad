@@ -1,10 +1,12 @@
 ---
-original: 4e4cb5b78375
+original: 29fb36985381
 ---
 
 A shared kitchen knows too much about the people who come in, and it leaves some of them outside more than others. You decide which data is not needed without breaking what has to work, count the errors of each door and answer a proposal to watch people more.
 
+<!-- con-niveles
 **The essential classes are enough.** Classes 4, 5 and 6 help, but they are to go deeper: you do not need them.
+-->
 
 - **Allowed help: the readings of classes 4 to 7.** The assistant only comes in once you have finished, if you want hints.
 - **Where to do it.** On paper, with a calculator, or in a file of your own. If you are going to use an assistant, a file is better, so that you can paste it. You can stop at the end of any part.

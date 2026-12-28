@@ -1,6 +1,8 @@
 Trae los resultados, una respuesta que alcanza y qué hace falta para que cada objetivo quede en «logrado». Si usás un asistente, también sirve para revisar lo que te conteste.
 
+<!-- con-niveles
 **Si hiciste la versión esencial,** leé solo la parte 1 y «Cómo seguir».
+-->
 
 Las ocho respuestas de la parte 1 son fijas. En lo demás hay **una** respuesta que alcanza, no la única. Compará cada parte con su lista, no con el texto.
 
@@ -116,7 +118,7 @@ Quien lo lee sabe qué apagar. Quien quiera bajar agendas no recibe la direcció
 
 ## Cómo seguir
 
-- **Los objetivos de tu versión en «logrado»:** el desafío está cumplido. Son los cuatro en la completa y el 1 en la esencial.
+- **<!-- con-niveles Los objetivos de tu versión--><!-- sin-niveles -->Los cuatro objetivos<!-- /sin-niveles --> en «logrado»:** el desafío está cumplido.<!-- con-niveles  Son los cuatro en la completa y el 1 en la esencial.-->
 - **Alguno en «todavía no»:** corregí esa parte y volvé a pasar su lista.
 - **Si usás un asistente y te dice otra cosa,** buscá la frase de la hoja o el dato del caso en que se apoya. Si no está, se equivocó el asistente. Si solo prefiere otro paso, no cambia nada.
 - **Para probarte otro día:** leé solo tu hoja completa, sin el caso, y clasificá otra vez las ocho acciones. Donde no se pueda saber, a la hoja le falta una frase.

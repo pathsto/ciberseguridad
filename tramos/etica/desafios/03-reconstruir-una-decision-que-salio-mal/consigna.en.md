@@ -1,10 +1,12 @@
 ---
-original: 4106ae735a8c
+original: f90e30253792
 ---
 
 Fourteen people who had paid lost their stall in a market, and the message says it was “a system error”. You reconstruct what happened, divide up what falls to each party, write the message that should have arrived and change the procedure.
 
+<!-- con-niveles
 **The essential classes are enough.** Classes 8, 10 and 11 help, but they are to go deeper: you do not need them.
+-->
 
 - **Allowed help: the readings of classes 8 to 11.** The assistant only comes in once you have finished, if you want hints.
 - **Where to do it.** On paper, with a calculator, or in a file of your own. If you are going to use an assistant, a file is better, so that you can paste it. You can stop at the end of any part.

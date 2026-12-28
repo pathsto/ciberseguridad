@@ -1,10 +1,10 @@
 ---
-original: 8c440853f117
+original: a9a6667e3bbd
 ---
 
 An association wants an agent to give out the seats in its van. You look at who it changes something for, do the calculations, write two positions that clash and decide, saying who pays for your decision.
 
-**What is on this page is enough.** Classes 1, 2 and 3 help, but they are to go deeper: you do not need them.
+**What is on this page is enough.** Classes 1, 2 and 3 help, but<!-- con-niveles  they are to go deeper:--> you do not need them.
 
 - **Allowed help: the readings of classes 1 to 3.** The assistant only comes in once you have finished, if you want hints.
 - **Where to do it.** On paper, with a calculator, or in a file of your own. If you are going to use an assistant, a file is better, so that you can paste it. You can stop at the end of any part.

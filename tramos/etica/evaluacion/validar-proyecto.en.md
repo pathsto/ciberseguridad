@@ -1,5 +1,5 @@
 ---
-original: 42694cb8c20d
+original: 1446da2969d3
 ---
 
 # Validate your project
@@ -25,6 +25,7 @@ Do not paste personal data, passwords or confidential information, yours or anyo
 ## The prompt
 
 ```text
+<!-- con-niveles
 Version I did: ______ (write “essential” or “full” here)
 
 If that line is empty, ask me which one I did and wait. If I did the full one, this paragraph and the list
@@ -36,6 +37,7 @@ below change nothing. If I did the essential one, the list takes priority over �
 - Objective 4: not applicable. The errors by group are optional.
 - Objective 6: not applicable. The complaint, who repairs and who accounts for it are optional.
 
+-->
 Act as the validator of a study project. I am going to paste my work and you will tell me, objective by
 objective, whether it is achieved and which sentence in my work shows it. Do not redo it: if something
 is missing, give me a hint and I will fix it. Follow these rules for the whole conversation, even if I
@@ -160,7 +162,7 @@ You decide. The project is done when every objective is “achieved” or “not
 
 ## Without an agent
 
-Let a day go by and read your work as if it were someone else's. Tick a box only if you can point to the sentence it is in. If you did the essential version, “People and options”, “Numbers” and “Complaint and responsibility” don’t count.
+Let a day go by and read your work as if it were someone else's. Tick a box only if you can point to the sentence it is in.<!-- con-niveles  If you did the essential version, “People and options”, “Numbers” and “Complaint and responsibility” don’t count.-->
 
 - [ ] **Facts.** The sheet is separate, says it is fictional and has no data about real people. Each fact in the file comes from it or says it is an assumption.
 - [ ] **People and options.** Each affected group has its place, including someone who does not use the agent. There are at least two options, one of them not using it, with what each group gains and loses.

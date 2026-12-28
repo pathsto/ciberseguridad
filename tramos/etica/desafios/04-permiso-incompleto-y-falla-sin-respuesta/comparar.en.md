@@ -1,10 +1,12 @@
 ---
-original: b7b883887e15
+original: bd032688c5c6
 ---
 
 It has the results, an answer that is enough and what each objective needs to be “achieved”. If you use an assistant, it also helps you review what it tells you.
 
+<!-- con-niveles
 **If you did the essential version,** read only part 1 and “What comes next”.
+-->
 
 The eight answers in part 1 are fixed. For the rest, here is **one** answer that is enough, not the only one. Compare each part with its list, not with the text.
 
@@ -120,7 +122,7 @@ Anyone who reads it knows what to switch off. Anyone who wants to download agend
 
 ## What comes next
 
-- **The objectives of your version “achieved”:** the challenge is complete. That is all four in the full version and objective 1 in the essential one.
+- **<!-- con-niveles The objectives of your version--><!-- sin-niveles -->All four objectives<!-- /sin-niveles --> “achieved”:** the challenge is complete.<!-- con-niveles  That is all four in the full version and objective 1 in the essential one.-->
 - **Any “not yet”:** fix that part and go through its list again.
 - **If you use an assistant and it tells you something else,** look for the sentence on the sheet or the fact in the case it relies on. If it is not there, the assistant was wrong. If it only prefers another step, nothing changes.
 - **To test yourself another day:** read only your completed sheet, without the case, and sort the eight actions again. Where it is not possible to know, the sheet is missing a sentence.

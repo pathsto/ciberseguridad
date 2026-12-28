@@ -15,7 +15,9 @@ Es la rúbrica del tramo, escrita como casillas que se pueden observar. Se usa d
 
 No se suma por estilo, largo ni fluidez.
 
+<!-- con-niveles
 **Si hacés solo lo esencial:** elegí cualquiera de los dos pares, A y A2 o B y B2. Las partes marcadas «para profundizar» son optativas y no frenan ninguna casilla.
+-->
 
 **Niveles.** Un criterio queda en **logrado** cuando están marcadas todas sus casillas de «Logrado», y en **destacado** cuando además está marcada la de «Destacado», hecho sin que te lo pidieran. Si falta alguna casilla de «Logrado», queda en **todavía no**.
 
@@ -103,12 +105,12 @@ Destacado:
 
 | Criterio | Clases del tramo |
 |---|---|
-| 1. Ver a quién afecta | 7, una fila por grupo, en la parte 2 de la práctica. Para profundizar: 1, quién queda afuera de la lista; 4, quién pudo decir que no |
-| 2. Comparar opciones | 7, partes 2 y 4 de la práctica; 9, lectura 2. Para profundizar: 2, una fila por grupo; 6, de qué total es cada proporción; 8, qué se hace con las horas |
-| 3. Decidir y sostener la decisión | 7, cuándo un motivo alcanza. Para profundizar: 3, la mejor versión de la otra postura |
-| 4. Poner límites que funcionen | 7, lectura 2, el dato que sobra; 9, información, tiempo y poder. Para profundizar: 5, el dato que sobra; 12, quién puede dar un permiso |
-| 5. Decir quién responde | 7, el aviso a quien quedó señalado; 9, las cuatro preguntas. Para profundizar: 10, el aviso; 11, las cuatro preguntas |
-| 6. Cambiar con los hechos, y saber negarse | 7, un motivo se vence; 9, la nota y el no. Para profundizar: 13, avisar de una falla; 14, la respuesta menos drástica que alcanza |
+| 1. Ver a quién afecta | 7, una fila por grupo, en la parte 2 de la práctica. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 1, quién queda afuera de la lista; 4, quién pudo decir que no |
+| 2. Comparar opciones | 7, partes 2 y 4 de la práctica; 9, lectura 2. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 2, una fila por grupo; 6, de qué total es cada proporción; 8, qué se hace con las horas |
+| 3. Decidir y sostener la decisión | 7, cuándo un motivo alcanza. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 3, la mejor versión de la otra postura |
+| 4. Poner límites que funcionen | 7, lectura 2, el dato que sobra; 9, información, tiempo y poder. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 5, el dato que sobra; 12, quién puede dar un permiso |
+| 5. Decir quién responde | 7, el aviso a quien quedó señalado; 9, las cuatro preguntas. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 10, el aviso; 11, las cuatro preguntas |
+| 6. Cambiar con los hechos, y saber negarse | 7, un motivo se vence; 9, la nota y el no. <!-- con-niveles Para profundizar:--><!-- sin-niveles -->También:<!-- /sin-niveles --> 13, avisar de una falla; 14, la respuesta menos drástica que alcanza |
 
 Los casos no piden contar combinaciones en una planilla sin nombres, leer qué contó un estudio sobre trabajo ni decidir cuándo se publica una falla. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.
 

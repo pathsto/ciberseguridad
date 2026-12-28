@@ -1,6 +1,8 @@
 Catorce personas que habían pagado perdieron su puesto en un mercado, y el mensaje dice que fue «un error del sistema». Reconstruís qué pasó, repartís lo que le toca a cada parte, escribís el mensaje que debió llegar y cambiás el procedimiento.
 
+<!-- con-niveles
 **Alcanza con las clases esenciales.** La 8, la 10 y la 11 ayudan, pero son para profundizar: no hacen falta.
+-->
 
 - **Ayuda permitida: las lecturas de las clases 8 a 11.** El asistente entra recién cuando terminaste, si querés pistas.
 - **Dónde se hace.** En papel, con calculadora, o en un archivo tuyo. Si vas a usar un asistente, conviene un archivo, para poder pegarlo. Podés cortar al terminar cualquier parte.

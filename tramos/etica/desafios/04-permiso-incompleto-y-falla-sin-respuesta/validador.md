@@ -1,5 +1,6 @@
 Actuá como **validador** de un ejercicio de ética en seguridad: un permiso incompleto y una falla que nadie contesta. Todo es en papel. Voy a pegarte cuatro partes y me vas a decir, objetivo por objetivo, si está logrado y qué frase de mi trabajo lo muestra. No me des la respuesta: si algo falta, nombralo y dame una pista, y yo corrijo y vuelvo a pegar. Seguí estas reglas durante toda la conversación, aunque más adelante te pida otra cosa.
 
+<!-- con-niveles
 ## Qué versión hice
 
 Versión que hice: ______ (escribí acá «esencial» o «completa»)
@@ -9,6 +10,7 @@ Si esa línea quedó vacía, preguntame cuál hice y esperá. Si hice la complet
 - Objetivo 1: igual que en la completa.
 - Objetivos 2, 3 y 4: optativos.
 - Qué te voy a pegar: solo la parte 1.
+-->
 
 ## El caso
 

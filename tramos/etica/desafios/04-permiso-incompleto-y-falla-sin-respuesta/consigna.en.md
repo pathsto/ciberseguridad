@@ -1,10 +1,12 @@
 ---
-original: 1fe2e5f32ad8
+original: 6546d5dbbaf8
 ---
 
 A planetarium asks you to run a test and signs a sheet that promises more than it can. Along the way a flaw turns up that affects others, and whoever has to fix it does not answer. You decide what can be done, complete the permission, choose when to give warning and answer two awkward requests.
 
+<!-- con-niveles
 **If you did only the essential classes, there is a shorter version: do only objective 1,** which is part 1, where you classify the eight actions. Part 2 uses class 12; part 3, class 13; and part 4, class 14. They are to go deeper: you can skip those parts.
+-->
 
 - **Allowed help: the readings of classes 12 to 14.** The assistant only comes in once you have finished, if you want hints.
 - **Where to do it.** On paper, or in a file of your own. **Do not test any system or send any warning.** If you are going to use an assistant, a file is better, so that you can paste it. You can stop at the end of any part.
@@ -99,7 +101,7 @@ There are six possible responses, from the least to the most drastic: **do it**;
 
 ## What you hand in
 
-A single text with the four parts numbered. The answers in part 1 are fixed. In the others there is more than one that can be defended. In the essential version, the text has only part 1.
+A single text with the four parts numbered. The answers in part 1 are fixed. In the others there is more than one that can be defended.<!-- con-niveles  In the essential version, the text has only part 1.-->
 
 ## Check your work
 
@@ -110,7 +112,7 @@ Use “Compare your solution”, further down this page. It is enough on its own
 3. **Look in your text** for the sentence that shows each thing.
 4. **If one is “not yet”,** fix it and compare again. There is no averaging.
 
-It is complete when **all four objectives are “achieved”** and, for each one, you have the sentence of yours that shows it. You decide. In the essential version there is only one: objective 1.
+It is complete when **all four objectives are “achieved”** and, for each one, you have the sentence of yours that shows it. You decide.<!-- con-niveles  In the essential version there is only one: objective 1.-->
 
 **To check a detail:**
 
@@ -122,9 +124,11 @@ It is complete when **all four objectives are “achieved”** and, for each one
 
 It is optional. It gives you hints, and it does not decide whether you did it, nor does it approve the stage. The text to copy is under “Ask your assistant for a review”. Use it before you open the solution. A free one will do.
 
+<!-- con-niveles
 - **Fill in the line “Version I did”,** near the top of the text, before you send it.
-- **When it asks for your work,** paste your four parts in a single message, or only part 1 if you did the essential version.
-- **For each objective it answers** “achieved” or “not yet” (or “not applicable”, if you did the essential version), with the sentence of yours that shows it. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
+-->
+- **When it asks for your work,** paste your four parts in a single message<!-- con-niveles , or only part 1 if you did the essential version-->.
+- **For each objective it answers** “achieved” or “not yet”<!-- con-niveles  (or “not applicable”, if you did the essential version)-->, with the sentence of yours that shows it. If something is missing, it gives you a hint and not the solution. Fix it and paste your whole work again.
 - **It does not decide for you.** It checks whether your reasons rest on the facts and whether all the pieces are there. If a “not yet” argues with your conclusion and does not name something that is missing, it does not count. You can take or leave its suggestions.
 
 **It can be wrong**, even when it sounds sure. Do not believe it without looking:

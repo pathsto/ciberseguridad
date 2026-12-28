@@ -1,6 +1,6 @@
 Una asociación quiere que un agente reparta los lugares de su combi. Mirás a quién le cambia algo, hacés las cuentas, escribís dos posturas que chocan y decidís, diciendo quién paga tu decisión.
 
-**Alcanza con lo que trae esta página.** Las clases 1, 2 y 3 ayudan, pero son para profundizar: no hacen falta.
+**Alcanza con lo que trae esta página.** Las clases 1, 2 y 3 ayudan, pero<!-- con-niveles  son para profundizar:--> no hacen falta.
 
 - **Ayuda permitida: las lecturas de las clases 1 a 3.** El asistente entra recién cuando terminaste, si querés pistas.
 - **Dónde se hace.** En papel, con calculadora, o en un archivo tuyo. Si vas a usar un asistente, conviene un archivo, para poder pegarlo. Podés cortar al terminar cualquier parte.

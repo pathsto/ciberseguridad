@@ -1,6 +1,8 @@
 Un planetario te encarga una prueba y firma una hoja que promete más de lo que puede. En el camino aparece una falla que afecta a otros, y quien tiene que arreglarla no contesta. Decidís qué se puede hacer, completás el permiso, elegís cuándo avisar y contestás dos pedidos incómodos.
 
+<!-- con-niveles
 **Si hiciste solo las clases esenciales, hay una versión más corta: hacé solo el objetivo 1,** que es la parte 1, la de clasificar las ocho acciones. La parte 2 usa la clase 12; la 3, la 13, y la 4, la 14. Son para profundizar: podés saltear esas partes.
+-->
 
 - **Ayuda permitida: las lecturas de las clases 12 a 14.** El asistente entra recién cuando terminaste, si querés pistas.
 - **Dónde se hace.** En papel, o en un archivo tuyo. **No pruebes ningún sistema ni mandes ningún aviso.** Si vas a usar un asistente, conviene un archivo, para poder pegarlo. Podés cortar al terminar cualquier parte.
@@ -95,7 +97,7 @@ Hay seis respuestas posibles, de la menos a la más drástica: **hacerlo**; **pr
 
 ## Qué entregás
 
-Un solo texto con las cuatro partes numeradas. Las respuestas de la parte 1 son fijas. En las demás hay más de una que se puede defender. En la versión esencial, el texto trae solo la parte 1.
+Un solo texto con las cuatro partes numeradas. Las respuestas de la parte 1 son fijas. En las demás hay más de una que se puede defender.<!-- con-niveles  En la versión esencial, el texto trae solo la parte 1.-->
 
 ## Comprobá tu trabajo
 
@@ -106,7 +108,7 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola: trae l
 3. **Buscá en tu texto** la frase que muestra cada cosa.
 4. **Si uno queda en «todavía no»,** corregí y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, la frase tuya que lo muestra. Lo decidís vos. En la versión esencial es uno solo: el 1.
+Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, para cada uno, la frase tuya que lo muestra. Lo decidís vos.<!-- con-niveles  En la versión esencial es uno solo: el 1.-->
 
 **Para comprobar un dato:**
 
@@ -118,9 +120,11 @@ Está cumplido cuando **los cuatro objetivos quedan en «logrado»** y tenés, p
 
 Es optativa. Te da pistas, y no decide si lo lograste ni aprueba el tramo. El texto para copiar está en «Pedile una revisión a tu asistente». Usalo antes de abrir la solución. Sirve uno gratuito.
 
+<!-- con-niveles
 - **Completá la línea «Versión que hice»,** al comienzo del texto, antes de mandarlo.
-- **Cuando te pida el trabajo,** pegá tus cuatro partes en un solo mensaje, o solo la 1 si hiciste la esencial.
-- **Por cada objetivo contesta** «logrado» o «todavía no» (o «no corresponde», si hiciste la esencial), con la frase tuya que lo muestra. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
+-->
+- **Cuando te pida el trabajo,** pegá tus cuatro partes en un solo mensaje<!-- con-niveles , o solo la 1 si hiciste la esencial-->.
+- **Por cada objetivo contesta** «logrado» o «todavía no»<!-- con-niveles  (o «no corresponde», si hiciste la esencial)-->, con la frase tuya que lo muestra. Si falta algo, te da una pista y no la solución. Corregí y volvé a pegar tu trabajo entero.
 - **No decide por vos.** Mira si tus razones se apoyan en los hechos y si están todas las piezas. Si un «todavía no» discute tu conclusión y no nombra algo que falta, no cuenta. Las sugerencias las tomás o no.
 
 **Puede equivocarse**, también cuando suena seguro. No le creas sin mirar:
