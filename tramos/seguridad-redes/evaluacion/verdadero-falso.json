@@ -785,6 +785,20 @@
       "explicacion": "Falso. En Suricata, el 1 es la gravedad más alta: 2 es más grave que 3. Igual, ese orden es solo un punto de partida. Clase 14."
     },
     {
+      "id": "vf-lin-11",
+      "nivel": "esencial",
+      "clase": 5,
+      "tipo": "opcion",
+      "enunciado": "Se puso una lista de salidas permitidas y en una semana no hubo ningún rechazo. Con ese dato no se sabe si a la lista le sobra una línea.",
+      "opciones": [
+        "Verdadero",
+        "Falso",
+        "No sé"
+      ],
+      "correcta": 0,
+      "explicacion": "Verdadero. Una línea de más no produce rechazos: deja pasar. Para encontrarla se busca qué tarea necesita cada línea, y se prueban también pedidos que tienen que fallar. Clase 5."
+    },
+    {
       "id": "vf-ale-01",
       "nivel": "profundizar",
       "clase": 13,

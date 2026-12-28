@@ -1,5 +1,5 @@
 ---
-original: 1ef583e78b44
+original: 9c3e43946874
 ---
 
 # Checklist for Network security and monitoring
@@ -112,7 +112,7 @@ Outstanding:
 | 5. Separate what is proven from what is suspected | 9, what each record proves; 14, what you write about an alert. To go deeper: 10, what encrypted traffic proves |
 | 6. Use ideas from two earlier stages | The class numbers are in the case's “To compare” |
 
-The cases do not ask you to work out a baseline, compare ARP replies or read a tunnel's configuration. The true or false test looks at those, with its minimum per criterion.
+The cases do not ask you to work out a baseline, compare ARP replies or read a tunnel's configuration. Of that, the true or false test looks at what is taught in the classes this stage asks you to do, with its minimum per criterion.
 
 ## Where it comes from
 

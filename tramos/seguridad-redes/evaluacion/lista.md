@@ -108,7 +108,7 @@ Destacado:
 | 5. Separar lo probado de la sospecha | 9, qué prueba cada registro; 14, qué se escribe de una alerta. Para profundizar: 10, qué prueba el tráfico cifrado |
 | 6. Usar ideas de dos tramos anteriores | Los números de clase están en «Para comparar» del caso |
 
-Los casos no piden calcular una línea de base, comparar respuestas de ARP o leer la configuración de un túnel. Eso lo mira el examen de verdadero o falso, con su mínimo por criterio.
+Los casos no piden calcular una línea de base, comparar respuestas de ARP o leer la configuración de un túnel. De eso, el examen de verdadero o falso mira lo que enseñan las clases que te pide el tramo, con su mínimo por criterio.
 
 ## De dónde sale
 
