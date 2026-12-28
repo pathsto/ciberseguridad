@@ -1,5 +1,5 @@
 ---
-original: 63c3c1afd401
+original: 158694ca1e71
 ---
 
 # Introduction to Security assessment
@@ -96,7 +96,7 @@ The threshold of 49 points out of 60 (almost 82 % of the points, close to the pi
 - You pass with **49 points or more out of 60** and **at least 2 points in each criterion**. A criterion with fewer than 2 points is flagged for review and the attempt does not pass, even if the total is enough.
 - The 49 are points, not correct answers: each wrong answer takes one away. Some examples that reach the total: 49 correct and 11 “I don't know”; 51 correct, 2 wrong and 7 “I don't know”. If you answer all 60, you need 55 correct: with 54 correct and 6 wrong you score 48 and do not pass. In each criterion, the 2 points are met with 3 correct and 1 wrong, or with 2 correct and 2 “I don't know”. That is 15 minimums at once: two wrong answers in the same criterion already flag it for review.
 - When the attempt closes, the score per criterion is shown, along with each statement, its answer and its explanation. The explanations name the class to review.
-- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has between 7 and 12 statements and 4 are drawn, so on the second attempt you have already seen, on average, between 33 % and 57 % of the ones you get with their answers, and on the third, between 56 % and 82 %. If you're doing only the essential classes, the test asks only about classes 1 to 14, and there are between 6 and 9 statements per criterion: on the second attempt you have already seen, on average, between 44 % and 67 % of the ones you get, and on the third, between 69 % and 89 %. That is why it is better to wait more than a day. If you try again straight away, you pass by remembering what you saw, not by knowing it. Waiting a day also spaces out your practice.
+- If you do not pass, review and try again with a new draw. **Wait at least a day before another attempt.** Each criterion has between 7 and 12 statements and 4 are drawn, so on the second attempt you have already seen, on average, between 33 % and 57 % of the ones you get with their answers, and on the third, between 56 % and 82 %. If you're doing only the essential classes, the test asks only about classes 1 to 14, and there are between 6 and 9 statements per criterion: on the second attempt you have already seen, on average, between 46 % and 67 % of the ones you get, and on the third, between 70 % and 89 %. That is why it is better to wait more than a day. If you try again straight away, you pass by remembering what you saw, not by knowing it. Waiting a day also spaces out your practice.
 
 **Why you cannot pass by guessing.** With +1 and −1, guessing on a true or false statement adds 0 on average, and “I don't know” always adds 0. Probability of passing, counting the 49 points and all fifteen minimums, depending on how many of the 60 statements you really know:
 
