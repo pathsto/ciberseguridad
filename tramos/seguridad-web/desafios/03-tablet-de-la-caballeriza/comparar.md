@@ -1,4 +1,4 @@
-Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya antes de seguir. Si usás un asistente, también te sirve para revisar lo que te diga.<!-- con-niveles  En la versión corta cuentan las partes 1, 2 y 3.-->
+Va en el mismo orden que la consigna: podés leer una parte y corregir la tuya antes de seguir. Si usás un asistente, también te sirve para revisar lo que te diga.<!-- con-niveles  En la versión esencial cuentan las partes 1, 2 y 3.-->
 
 ## 1. Las seis reglas
 

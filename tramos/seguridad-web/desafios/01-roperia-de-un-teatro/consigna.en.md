@@ -1,11 +1,11 @@
 ---
-original: 2bc31e6c9406
+original: d2fb93c83af3
 ---
 
 A theatre’s costume store lends costumes and keeps the body measurements of the people who act. Each company should see what is its own, and today it sees too much. You look for every path, close them where they start and leave tests that warn you if one opens again.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Do parts 1, 2 and 3, which use class 3. Parts 4, 5 and 6 use classes 1, 2 and 4, to go deeper: you can skip them. The short one takes about 80 minutes.
+**If you did only the essential classes, there is a shorter version.** Do parts 1, 2 and 3, which use class 3. Parts 4, 5 and 6 use classes 1, 2 and 4, to go deeper: you can skip them. The essential one takes about 80 minutes.
 -->
 
 - **Help allowed: documentation.** Classes 1 to 4 and Python’s documentation, for [sqlite3](https://docs.python.org/3/library/sqlite3.html) and [unittest](https://docs.python.org/3/library/unittest.html), are fine. The assistant is optional and only comes in once you have finished.
@@ -97,7 +97,7 @@ The code is the same as in the Spanish version, so its names are in Spanish:
 
 ## What you submit
 
-A single text with the six parts<!-- con-niveles , or the first three in the short version-->: the paths, `roperia.py` corrected, your tests with what they gave in each folder, and what parts 4 to 6 ask for. The program and the tests go in only once, with everything inside.
+A single text with the six parts<!-- con-niveles , or the first three in the essential version-->: the paths, `roperia.py` corrected, your tests with what they gave in each folder, and what parts 4 to 6 ask for. The program and the tests go in only once, with everything inside.
 
 ## Check your work
 
@@ -112,7 +112,7 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A requirement:** see whether you could write the test from what it says.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all five objectives are “achieved”** and you have checked one case of each.<!-- con-niveles  In the short version the first three count.--> You decide.
+It is complete when **all five objectives are “achieved”** and you have checked one case of each.<!-- con-niveles  In the essential version the first three count.--> You decide.
 
 ### If you want a review from your assistant
 

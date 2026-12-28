@@ -1,11 +1,11 @@
 ---
-original: efd5b0a8a5d1
+original: a1cfe05c9eab
 ---
 
 At a stable, several people use the same tablet to authorise expenses. They sign out and believe their account is closed. You show what fails in the session, fix it on the server and leave tests that warn you if it happens again.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Do parts 1, 2 and 3, which use class 9. Parts 4 and 5 use classes 8 and 10, to go deeper: you can skip them. The short one takes about 80 minutes.
+**If you did only the essential classes, there is a shorter version.** Do parts 1, 2 and 3, which use class 9. Parts 4 and 5 use classes 8 and 10, to go deeper: you can skip them. The essential one takes about 80 minutes.
 -->
 
 - **Help allowed: documentation.** Classes 8 to 10 and Python’s documentation, for [secrets](https://docs.python.org/3/library/secrets.html), [hashlib](https://docs.python.org/3/library/hashlib.html) and [unittest](https://docs.python.org/3/library/unittest.html), are fine. The assistant is optional and only comes in once you have finished.
@@ -104,7 +104,7 @@ tablet.pedir("POST", "/salir", {"Sec-Fetch-Site": "cross-site"})
 
 ## What you submit
 
-A single text with the five parts<!-- con-niveles , or the first three in the short version-->: the six rules, `caballeriza.py` corrected and your tests with what they gave in each folder. The program and the tests go in only once, with everything inside.
+A single text with the five parts<!-- con-niveles , or the first three in the essential version-->: the six rules, `caballeriza.py` corrected and your tests with what they gave in each folder. The program and the tests go in only once, with everything inside.
 
 ## Check your work
 
@@ -119,7 +119,7 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **A time:** add up the seconds you moved the clock forward.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all five objectives are “achieved”** and you have checked one case of each.<!-- con-niveles  In the short version the first three count.--> You decide.
+It is complete when **all five objectives are “achieved”** and you have checked one case of each.<!-- con-niveles  In the essential version the first three count.--> You decide.
 
 ### If you want a review from your assistant
 

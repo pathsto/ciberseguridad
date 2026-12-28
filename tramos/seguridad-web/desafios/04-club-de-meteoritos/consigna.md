@@ -1,7 +1,7 @@
 Un club recibe fotos, enlaces y pedidos de análisis de gente que cree haber encontrado un meteorito. Usa una clave de un laboratorio y paquetes que escribieron otras personas. Decidís qué hacer con lo que ya se escapó y arreglás la aplicación para que confíe solo en lo que comprobó.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Hacé las partes 1 y 2, que usan las clases 13 y 14. Las partes 3, 4 y 5 usan las clases 11, 12 y 15, para profundizar: podés saltearlas. La corta lleva unos 80 minutos, y la completa, unos 180.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Hacé las partes 1 y 2, que usan las clases 13 y 14. Las partes 3, 4 y 5 usan las clases 11, 12 y 15, para profundizar: podés saltearlas. La esencial lleva unos 80 minutos, y la completa, unos 180.
 -->
 
 - **Ayuda permitida: documentación.** Valen las clases 11 a 15 y la documentación de Python, de [ipaddress](https://docs.python.org/es/3/library/ipaddress.html), [sqlite3](https://docs.python.org/es/3/library/sqlite3.html) y [json](https://docs.python.org/es/3/library/json.html). El asistente es optativo y entra recién cuando terminaste.
@@ -148,7 +148,7 @@ La aplicación no usa Flask, así no hay que instalarlo, no abre ningún puerto 
 
 ## Qué entregás
 
-Un solo texto con las cinco partes<!-- con-niveles , o las dos primeras en la versión corta-->: tus respuestas, `meteoritos.py` corregido y tus pruebas con lo que dieron en cada carpeta. El programa y las pruebas van una sola vez, con todo adentro.
+Un solo texto con las cinco partes<!-- con-niveles , o las dos primeras en la versión esencial-->: tus respuestas, `meteoritos.py` corregido y tus pruebas con lo que dieron en cada carpeta. El programa y las pruebas van una sola vez, con todo adentro.
 
 ## Comprobá tu trabajo
 
@@ -164,7 +164,7 @@ Usá «Compará tu solución», más abajo en esta página. Alcanza sola, sin as
    - **Tus pruebas:** poné en tu programa una falla por vez y mirá si alguna la nota.
 4. **Si uno queda en «todavía no»,** corregí esa parte y volvé a comparar. No se promedia.
 
-Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno.<!-- con-niveles  En la versión corta cuentan los dos primeros.--> Lo decidís vos.
+Está cumplido cuando **los cinco objetivos quedan en «logrado»** y comprobaste un caso de cada uno.<!-- con-niveles  En la versión esencial cuentan los dos primeros.--> Lo decidís vos.
 
 ### Si querés una revisión de tu asistente
 

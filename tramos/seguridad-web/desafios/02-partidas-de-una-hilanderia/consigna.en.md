@@ -1,11 +1,11 @@
 ---
-original: 8b0da0dd56f7
+original: 06dec7da2935
 ---
 
 A spinning mill receives texts from outside workshops and uses them to search, print labels and build pages. In some places, the text ends up in charge. You find them, keep the data apart from the command and leave tests that warn you if they get mixed again.
 
 <!-- con-niveles
-**If you did only the essential classes, there is a shorter version.** Do parts 1, 2 and 3, which use class 5. Parts 4 and 5 use classes 6 and 7, to go deeper: you can skip them. The short one takes about 80 minutes.
+**If you did only the essential classes, there is a shorter version.** Do parts 1, 2 and 3, which use class 5. Parts 4 and 5 use classes 6 and 7, to go deeper: you can skip them. The essential one takes about 80 minutes.
 -->
 
 - **Help allowed: documentation.** Classes 5 to 7 and Python’s documentation, for [sqlite3](https://docs.python.org/3/library/sqlite3.html), [subprocess](https://docs.python.org/3/library/subprocess.html) and [argparse](https://docs.python.org/3/library/argparse.html), are fine. The assistant is optional and only comes in once you have finished.
@@ -91,7 +91,7 @@ In one of the places, the data can take control in **two different ways**. Look 
 
 ## What you submit
 
-A single text with the five parts<!-- con-niveles , or the first three in the short version-->: the places, `hilanderia.py` corrected, your tests with what they gave in each folder, and what parts 4 and 5 ask for. The program and the tests go in only once, with everything inside.
+A single text with the five parts<!-- con-niveles , or the first three in the essential version-->: the places, `hilanderia.py` corrected, your tests with what they gave in each folder, and what parts 4 and 5 ask for. The program and the tests go in only once, with everything inside.
 
 ## Check your work
 
@@ -106,7 +106,7 @@ Use “Compare your solution”, further down on this page. It is enough on its 
    - **The page:** look at it as text, or save it to a file and open it in the browser.
 4. **If one is “not yet”,** fix that part and compare again. There is no averaging.
 
-It is complete when **all five objectives are “achieved”** and you have checked one case of each.<!-- con-niveles  In the short version the first three count.--> You decide.
+It is complete when **all five objectives are “achieved”** and you have checked one case of each.<!-- con-niveles  In the essential version the first three count.--> You decide.
 
 ### If you want a review from your assistant
 

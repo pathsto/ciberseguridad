@@ -1,8 +1,8 @@
 ---
-original: 12069ee1e9ee
+original: 3f65558d6732
 ---
 
-It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.<!-- con-niveles  In the short version, parts 1, 2 and 3 count.-->
+It follows the same order as the assignment: you can read one part and fix yours before going on to the next. If you use an assistant, it also helps you review what it tells you.<!-- con-niveles  In the essential version, parts 1, 2 and 3 count.-->
 
 The code is the same as in the Spanish version. The table with what each name means is in the assignment.
 
