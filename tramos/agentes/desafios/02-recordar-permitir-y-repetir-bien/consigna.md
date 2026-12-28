@@ -1,7 +1,7 @@
 Recibís las cuatro funciones que deciden qué recuerda un agente, qué puede hacer, cuándo pregunta y cuándo repite. Con un pedido normal andan, y todas tienen fallas. Las mostrás, las arreglás y decís qué sigue sin saberse.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** Repetir después de un timeout usa la clase 8, para profundizar: podés saltear `hacer`, el punto 3b y la parte 4. Hacé `elegir_notas`, `permitido` y `puede_seguir`, con seis fallas en lugar de ocho. Las notas son de la clase 5, también para profundizar: las reglas que hacen falta están en el caso.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Salteá la parte 4, el punto 3b y la función `hacer`: usan la clase 8, que es para profundizar. Así, en la parte 1 son seis fallas en lugar de ocho. Las notas son de la clase 5, también para profundizar, pero las reglas que hacen falta están en el caso.
 -->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 5 a 8 y la [documentación de Python](https://docs.python.org/es/3/). El asistente es optativo y entra recién cuando terminaste.

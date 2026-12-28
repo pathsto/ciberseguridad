@@ -1,7 +1,7 @@
 Una asociación quiere que un agente anote paseos en tranvía. Decidís qué trabajos necesitan un agente, escribís los contratos de sus dos herramientas y programás lo que lo rodea: el ciclo, la validación y lo que recibe el modelo en cada vuelta.
 
 <!-- con-niveles
-**Si hiciste solo las clases esenciales, hay una versión más corta.** La parte 1 usa la clase 1 y `armar_contexto`, la 4. Son para profundizar: podés saltearlas. Hacé la parte 2, `validar` y `atender` en la 3, y la 4. `atender` puede mandar siempre todos los mensajes.
+**Si hiciste solo las clases esenciales, hay una versión más corta.** Salteá la parte 1 y, en la 3, la función `armar_contexto`: usan las clases 1 y 4, que son para profundizar. Lo demás va igual. En la parte 3, `atender` puede mandar siempre todos los mensajes.
 -->
 
 - **Ayuda permitida: documentación.** Valen las lecturas de las clases 1 a 4 y la [documentación de Python](https://docs.python.org/es/3/). El asistente es optativo y entra recién cuando terminaste.

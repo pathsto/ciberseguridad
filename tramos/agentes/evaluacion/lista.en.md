@@ -1,5 +1,5 @@
 ---
-original: 37944c5eaafc
+original: f8ebf8be75b0
 ---
 
 # Checklist for Agent design and verification
@@ -20,7 +20,7 @@ This is the stage's rubric, written as boxes you can observe. Use it after answe
 Style, length and fluency earn nothing.
 
 <!-- con-niveles
-**If you're doing only the essential classes:** choose the pair B and B2. Case A needs class 8, which is for going deeper. The parts marked “to go deeper” are optional and don't hold back any box.
+**If you are doing only the essential classes, use case B and its variant, B2.** A and A2 also ask for classes for going deeper: they are for the full version. If something is left at “not yet”, don't go on to A: review, and ask your assistant for a new case and its variant on classes 2, 3, 6, 7, 10, 12 and 13, with the same six criteria. Or wait a few weeks and solve B and B2 again without looking at what you wrote. Either way counts, as long as the case and its variant are done on different days.
 -->
 
 **Levels.** A criterion is **achieved** when all its “Achieved” boxes are ticked, and **outstanding** when the “Outstanding” box is ticked as well, done without being asked. If any “Achieved” box is missing, it stays at **not yet**.
