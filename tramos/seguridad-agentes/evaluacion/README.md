@@ -1,6 +1,6 @@
 # Evaluación de Seguridad de agentes
 
-Las piezas para comprobar por tu cuenta lo que aprendiste en las siete clases esenciales del tramo. Ninguna pide un servicio pago ni a otra persona. Siguen el kit de validación de la guía: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 10.
+Las piezas para comprobar por tu cuenta lo que aprendiste en las clases 1 a 7 del tramo. Ninguna pide un servicio pago ni a otra persona. Siguen el kit de validación de la guía: [DESAFIOS.md](https://github.com/pathsto/ciberseguridad/blob/main/DESAFIOS.md), sección 10.
 
 | Pieza | Qué es | Quién la marca |
 |---|---|---|
@@ -14,7 +14,7 @@ Las piezas para comprobar por tu cuenta lo que aprendiste en las siete clases es
 
 ## Qué cubre y qué validás aparte
 
-Cubre las clases 1 a 7, que son las esenciales. Las clases 8 a 15 son para profundizar y no hacen falta para nada de esta página.
+Cubre las clases 1 a 7. Las clases 8 a 15 no hacen falta para nada de esta página.
 
 **Nadie más tiene que aprobarte.** La regla de más abajo dice si podés seguir, y la cumplís por tu cuenta. El proyecto y la evaluación final de [`tramo.json`](../tramo.json) también los validás vos:
 
