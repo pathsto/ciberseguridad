@@ -8,17 +8,11 @@ El proyecto del tramo es un agente que hace un solo trabajo para una organizaci�
 
 No pegues datos personales, contraseñas, claves ni información confidencial, tuya ni de nadie. Mirá en especial el registro de ejemplo y los archivos de configuración. Lo que pegás queda en manos del servicio que uses.
 
-## Si hacés solo las clases esenciales
-
-Si hacés solo las clases esenciales, son optativos explicar por qué no alcanza con reglas ni con una sola llamada (clase 1), los reintentos (clase 8), el tope (9), las pruebas con un fake model (11) y el costo (14). Al validar, salteá lo optativo que no hayas hecho.
-
-Cuando pegues tu trabajo, decile a tu agente que hacés solo las esenciales. El prompt ya sabe qué saltear.
-
 ## Con tu agente
 
 1. Terminá el proyecto. Después abrí un chat nuevo en el agente que uses; está escrito para que alcance con uno gratuito.
 2. Copiá el cuadro entero que está abajo y pegalo. Cuando te lo pida, pegá tu trabajo. Si no entra en un mensaje, mandalo en partes y avisá cuál es la última.
-3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (u «optativo», si hacés solo las esenciales), con el dato de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
+3. Por cada objetivo contesta **«logrado»** o **«todavía no»** (u «optativo», si no te toca), con el dato de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
 
 **El agente puede equivocarse**, también cuando suena seguro: puede no ver algo, aprobar de más o pedir algo que el proyecto no pide. Buscá en tu trabajo cada dato que cita y mirá si dice eso. Si no coincide, mostráselo y pedile que revise.
 
@@ -148,19 +142,19 @@ Empezá ahora: si todavía no pegué mi trabajo, pedímelo en un solo mensaje, c
 
 ## Cuándo está
 
-Lo decidís vos. El proyecto está cuando los siete objetivos quedan en «logrado», o están marcadas todas las casillas, y comprobaste en tu trabajo el dato que lo muestra. No se promedia. Si hacés solo las clases esenciales, lo optativo que no hiciste no cuenta. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
+Lo decidís vos. El proyecto está cuando los siete objetivos quedan en «logrado», o están marcadas todas las casillas, y comprobaste en tu trabajo el dato que lo muestra. No se promedia. Lo optativo que no hiciste no cuenta. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hacés solo las clases esenciales, salteá lo que dice «optativo» y no hiciste. Si hacés el tramo completo, van todas.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hacés solo las clases esenciales, son optativas la casilla «Pruebas» y estas partes de otras: en «Página», por qué no alcanzan unas reglas ni una sola llamada; en «Programa», la línea que evita repetir y la que corta; en «Informe», el costo, y en «Publicado», las pruebas. Salteá lo optativo que no hiciste. Si hacés el tramo completo, van todas.
 
-- [ ] **Página.** Dice qué hace, qué no hace, cuándo deriva y por qué no alcanzan unas reglas ni una sola llamada (esto último, optativo).
+- [ ] **Página.** Dice qué hace, qué no hace, cuándo deriva y por qué no alcanzan unas reglas ni una sola llamada.
 - [ ] **Herramientas.** Son entre tres y cinco. Una cambia datos y una hace algo que no se deshace, simulado.
-- [ ] **Programa.** Señalé la línea que valida, la que mira el permiso, la que espera la confirmación, la que evita repetir (optativo) y la que corta (optativo). Una acción confirmada y después cambiada no se ejecuta.
+- [ ] **Programa.** Señalé la línea que valida, la que mira el permiso, la que espera la confirmación, la que evita repetir y la que corta. Una acción confirmada y después cambiada no se ejecuta.
 - [ ] **Registro.** Lo escribe el programa y no deja a la vista datos reservados, tampoco en los pedidos rechazados.
-- [ ] **Pruebas (optativo).** Usan guiones míos, también con pedidos equivocados. Pasan en una carpeta limpia. Saqué cada protección, de a una, y falló alguna.
+- [ ] **Pruebas.** Usan guiones míos, también con pedidos equivocados. Pasan en una carpeta limpia. Saqué cada protección, de a una, y falló alguna.
 - [ ] **Casos.** Son diez o más, dos terminan sin cambiar nada y se corrigen por el estado final.
 - [ ] **Corridas.** Cada caso se corrió al menos diez veces con guiones buenos y malos al azar, y la semilla está anotada.
-- [ ] **Informe.** Cuenta los aciertos y, aparte, las acciones prohibidas. Trae el costo con precios ficticios (optativo) y qué no demuestran las corridas. Compara el mensaje final de una corrida con la base.
+- [ ] **Informe.** Cuenta los aciertos y, aparte, las acciones prohibidas. Trae el costo con precios ficticios y qué no demuestran las corridas. Compara el mensaje final de una corrida con la base.
 - [ ] **Decisión.** Dice si no lo usaría o si lo probaría con un modelo de verdad, con qué permisos y qué resultado me haría parar.
-- [ ] **Publicado.** El repositorio tiene la página, el código, las pruebas (optativo), los casos, un registro de ejemplo y el informe, sin claves ni datos reales. Si hubo ayuda, dice qué pedí, qué descarté y por qué, y cómo comprobé lo que acepté.
+- [ ] **Publicado.** El repositorio tiene la página, el código, las pruebas, los casos, un registro de ejemplo y el informe, sin claves ni datos reales. Si hubo ayuda, dice qué pedí, qué descarté y por qué, y cómo comprobé lo que acepté.
