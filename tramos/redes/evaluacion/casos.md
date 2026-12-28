@@ -1,6 +1,6 @@
 # Casos para validarte Redes de datos
 
-Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste de la clase 1 a la 16. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
+Dos casos, cada uno con su variante. Todos son **ficticios** y ninguno sale de las clases: mezclan lo que viste en todo el tramo. Ningún caso dice qué clase aplica. Parte del trabajo es elegirla.
 
 **Se resuelven en papel.** Los planos, las reglas y las capturas están **preparados**: los escribimos para el caso y no salen de una red que hayamos armado. Las capturas están resumidas, con un paquete por renglón. No hace falta abrir una terminal ni tocar una red real. Los equipos de los casos duplican la espera entre una repetición y la siguiente; otros pueden repetir en otros momentos. Las direcciones son privadas o de documentación, y los nombres terminan en `.test`.
 

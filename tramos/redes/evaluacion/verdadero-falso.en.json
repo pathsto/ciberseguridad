@@ -1,5 +1,5 @@
 {
-  "original": "ebda7f04dd25",
+  "original": "d60bdf64c370",
   "preguntas": {
     "vf-tra-01": {
       "enunciado": "The total length of an IPv4 packet says 640. With 20 bytes of IP header and 32 of TCP, the data is 574 bytes, because the 14 of Ethernet are subtracted too.",
@@ -656,7 +656,7 @@
         "False",
         "I don't know"
       ],
-      "explicacion": "True. Both give the same observation. To separate them you have to look at the routing table and the rules, or repeat without the filter. Class 4."
+      "explicacion": "True. Both give the same observation. To separate them you have to look at the routing table and the rules, or repeat without the filter. Class 14."
     },
     "vf-dia-04": {
       "enunciado": "The rules on a router are in a table of the `ip` family, with a `drop` policy. They also discard what is not planned over IPv6.",
