@@ -148,7 +148,7 @@ Empezá ahora: si todavía no pegué mi trabajo, pedímelo en un solo mensaje, c
 
 ## Cuándo está
 
-Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado» o en «no corresponde», o cada casilla que te toca está marcada, comprobaste en tu trabajo la frase que lo muestra y lo publicaste. No se promedia. Las sugerencias las tomás o no. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
+Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado»<!-- con-niveles  o en «no corresponde»-->, o cada casilla<!-- con-niveles  que te toca--> está marcada, comprobaste en tu trabajo la frase que lo muestra y lo publicaste. No se promedia. Las sugerencias las tomás o no. Si algo queda en «todavía no», corregí eso y volvé a validar todo: un arreglo puede romper otra parte.
 
 ## Sin agente
 
