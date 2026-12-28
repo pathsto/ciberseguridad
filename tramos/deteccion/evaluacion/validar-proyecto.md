@@ -4,8 +4,6 @@ El proyecto del tramo es la detección de una organización ficticia, hecha con 
 
 **Nadie más tiene que aprobarlo.** Lo validás vos, con tu agente (el asistente de IA que uses) o con la lista del final, y decidís vos si está. Los objetivos salen del [plan del tramo](../tramo.json).
 
-**Si hacés solo las clases esenciales**, son optativos las tres hipótesis escritas (clase 5) y el límite de alertas por turno (11). Al validar, salteá lo optativo que no hayas hecho.
-
 ## Antes de pegar nada
 
 No pegues datos personales, contraseñas, claves ni información confidencial, tuya ni de nadie. Tampoco registros reales: el proyecto usa solo datos inventados. No hace falta pegar las dos semanas de registros; alcanza con las líneas que muestran cada resultado y las cuentas del total. Lo que pegás queda en manos del servicio que uses.
@@ -15,7 +13,7 @@ No pegues datos personales, contraseñas, claves ni información confidencial, t
 Acá «tu agente» es el asistente al que le pedís la validación. En el proyecto hay otro: el agente simulado de la organización.
 
 1. Terminá el proyecto y hacé las dos pruebas del final: borrar cinco horas de una fuente y volver a correr todo con otro número. Después abrí un chat nuevo en el asistente que uses; está escrito para que alcance con uno gratuito.
-2. Copiá el cuadro entero que está abajo y pegalo. Cuando te lo pida, pegá tu trabajo. Si hacés solo las clases esenciales, decíselo ahí.
+2. Copiá el cuadro entero que está abajo y pegalo. Cuando te lo pida, pegá tu trabajo.
 3. Por cada objetivo contesta **«logrado»** o **«todavía no»**, con el dato de tu trabajo que lo muestra. Si falta algo, te da una pista. Corregí y volvé a pegar.
 
 **El asistente puede equivocarse**, también cuando suena seguro: puede no ver algo, aprobar de más o pedir algo que el proyecto no pide. Buscá en tu trabajo cada dato que cita y mirá si dice eso. Si no coincide, mostráselo y pedile que revise.
@@ -162,16 +160,16 @@ Lo decidís vos. El proyecto está cuando cada objetivo queda en «logrado», o 
 
 ## Sin agente
 
-Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está.
+Dejá pasar un día y leé tu trabajo como si fuera de otra persona. Marcá una casilla solo si podés señalar en qué parte del trabajo está. Si hacés solo las clases esenciales, son optativas estas partes: en «Reglas», la hipótesis, y en «Cola y turnos», el límite de alertas por turno, con la regla que cambiaste para cumplirlo. Salteá lo optativo que no hiciste. Si hacés el tramo completo, van todas.
 
 - [ ] **Datos.** Son dos semanas y al menos cuatro fuentes, con tres personas, un servicio y un agente. Cada fuente de cada equipo manda una señal por hora. Un archivo aparte dice qué problemas puse y qué actividad permitida se les parece.
 - [ ] **Fuentes.** La revisión dice qué huecos hay, o que busqué y no hay ninguno.
 - [ ] **Una misma tabla.** La cantidad de líneas de origen es igual a la de eventos más la de rechazadas.
 - [ ] **Identidades.** La tabla tiene fechas. Conté, y ninguna unión repitió ni perdió eventos.
-- [ ] **Reglas.** Son tres, cada una con su hipótesis (optativa si hacés solo las clases esenciales). Cada una tiene un caso que avisa, uno parecido que no y uno con un dato que falta.
+- [ ] **Reglas.** Son tres, cada una con su hipótesis. Cada una tiene un caso que avisa, uno parecido que no y uno con un dato que falta.
 - [ ] **Medición.** En cada regla dice sobre cuántos casos se hizo y qué no se pudo medir.
 - [ ] **Cobertura.** Borré cinco horas de una fuente, con sus señales: la tabla cambió y el resultado dice «no se puede saber».
-- [ ] **Cola y turnos.** El criterio está escrito y el orden lo cumple. Hay un límite de alertas por turno, y dice qué regla cambié para cumplirlo (optativo si hacés solo las clases esenciales).
+- [ ] **Cola y turnos.** El criterio está escrito y el orden lo cumple. Hay un límite de alertas por turno, y dice qué regla cambié para cumplirlo.
 - [ ] **Investigación.** Tiene su línea de tiempo. Cada afirmación cita un evento o, si dice que algo no aparece, la búsqueda que lo muestra en una fuente completa.
 - [ ] **Nota.** Dice si se escala o no. Alcanza para seguir sin abrir otra cosa que los archivos que nombra.
 - [ ] **Otro número.** Todo volvió a correr sin tocar las reglas.
